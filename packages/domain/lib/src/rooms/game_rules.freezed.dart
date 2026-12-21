@@ -1,0 +1,531 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'game_rules.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$GameRules {
+
+ int get timer;
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GameRulesCopyWith<GameRules> get copyWith => _$GameRulesCopyWithImpl<GameRules>(this as GameRules, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as GameRules;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameRules&&(identical(other.timer, _this.timer) || other.timer == _this.timer));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as GameRules;
+  return Object.hash(runtimeType,_this.timer);
+}
+
+@override
+String toString() {
+  final _this = this as GameRules;
+  return 'GameRules(timer: ${_this.timer})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GameRulesCopyWith<$Res>  {
+  factory $GameRulesCopyWith(GameRules value, $Res Function(GameRules) _then) = _$GameRulesCopyWithImpl;
+@useResult
+$Res call({
+ int timer
+});
+
+
+
+
+}
+/// @nodoc
+class _$GameRulesCopyWithImpl<$Res>
+    implements $GameRulesCopyWith<$Res> {
+  _$GameRulesCopyWithImpl(this._self, this._then);
+
+  final GameRules _self;
+  final $Res Function(GameRules) _then;
+
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? timer = null,}) {
+  return _then(_self.copyWith(
+timer: null == timer ? _self.timer : timer // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [GameRules].
+extension GameRulesPatterns on GameRules {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( DoubleSixRules value)?  doubleSix,TResult Function( SnakesRules value)?  snakes,TResult Function( KatRules value)?  kat,TResult Function( CarromRules value)?  carrom,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case DoubleSixRules() when doubleSix != null:
+return doubleSix(_that);case SnakesRules() when snakes != null:
+return snakes(_that);case KatRules() when kat != null:
+return kat(_that);case CarromRules() when carrom != null:
+return carrom(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( DoubleSixRules value)  doubleSix,required TResult Function( SnakesRules value)  snakes,required TResult Function( KatRules value)  kat,required TResult Function( CarromRules value)  carrom,}){
+final _that = this;
+switch (_that) {
+case DoubleSixRules():
+return doubleSix(_that);case SnakesRules():
+return snakes(_that);case KatRules():
+return kat(_that);case CarromRules():
+return carrom(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( DoubleSixRules value)?  doubleSix,TResult? Function( SnakesRules value)?  snakes,TResult? Function( KatRules value)?  kat,TResult? Function( CarromRules value)?  carrom,}){
+final _that = this;
+switch (_that) {
+case DoubleSixRules() when doubleSix != null:
+return doubleSix(_that);case SnakesRules() when snakes != null:
+return snakes(_that);case KatRules() when kat != null:
+return kat(_that);case CarromRules() when carrom != null:
+return carrom(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int dice,  int results,  int timer,  int rerolls)?  doubleSix,TResult Function( bool exact,  bool sixRollsAgain,  SnakesLevel level,  int timer)?  snakes,TResult Function( int pieces,  bool fly,  KatTake take,  bool doubleTake,  int quietLimit,  int timer)?  kat,TResult Function( int players,  int target,  int timer)?  carrom,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case DoubleSixRules() when doubleSix != null:
+return doubleSix(_that.dice,_that.results,_that.timer,_that.rerolls);case SnakesRules() when snakes != null:
+return snakes(_that.exact,_that.sixRollsAgain,_that.level,_that.timer);case KatRules() when kat != null:
+return kat(_that.pieces,_that.fly,_that.take,_that.doubleTake,_that.quietLimit,_that.timer);case CarromRules() when carrom != null:
+return carrom(_that.players,_that.target,_that.timer);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int dice,  int results,  int timer,  int rerolls)  doubleSix,required TResult Function( bool exact,  bool sixRollsAgain,  SnakesLevel level,  int timer)  snakes,required TResult Function( int pieces,  bool fly,  KatTake take,  bool doubleTake,  int quietLimit,  int timer)  kat,required TResult Function( int players,  int target,  int timer)  carrom,}) {final _that = this;
+switch (_that) {
+case DoubleSixRules():
+return doubleSix(_that.dice,_that.results,_that.timer,_that.rerolls);case SnakesRules():
+return snakes(_that.exact,_that.sixRollsAgain,_that.level,_that.timer);case KatRules():
+return kat(_that.pieces,_that.fly,_that.take,_that.doubleTake,_that.quietLimit,_that.timer);case CarromRules():
+return carrom(_that.players,_that.target,_that.timer);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int dice,  int results,  int timer,  int rerolls)?  doubleSix,TResult? Function( bool exact,  bool sixRollsAgain,  SnakesLevel level,  int timer)?  snakes,TResult? Function( int pieces,  bool fly,  KatTake take,  bool doubleTake,  int quietLimit,  int timer)?  kat,TResult? Function( int players,  int target,  int timer)?  carrom,}) {final _that = this;
+switch (_that) {
+case DoubleSixRules() when doubleSix != null:
+return doubleSix(_that.dice,_that.results,_that.timer,_that.rerolls);case SnakesRules() when snakes != null:
+return snakes(_that.exact,_that.sixRollsAgain,_that.level,_that.timer);case KatRules() when kat != null:
+return kat(_that.pieces,_that.fly,_that.take,_that.doubleTake,_that.quietLimit,_that.timer);case CarromRules() when carrom != null:
+return carrom(_that.players,_that.target,_that.timer);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class DoubleSixRules extends GameRules {
+  const DoubleSixRules({this.dice = 2, this.results = 5, this.timer = 15, this.rerolls = 0}): super._();
+  
+
+@JsonKey() final  int dice;
+/// Results each player needs, 1 to 50.
+@JsonKey() final  int results;
+@override@JsonKey() final  int timer;
+/// Gem re-rolls each player may buy: 0, 1 or 3.
+@JsonKey() final  int rerolls;
+
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DoubleSixRulesCopyWith<DoubleSixRules> get copyWith => _$DoubleSixRulesCopyWithImpl<DoubleSixRules>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is DoubleSixRules&&(identical(other.dice, dice) || other.dice == dice)&&(identical(other.results, results) || other.results == results)&&(identical(other.timer, timer) || other.timer == timer)&&(identical(other.rerolls, rerolls) || other.rerolls == rerolls));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,dice,results,timer,rerolls);
+}
+
+@override
+String toString() {
+    return 'GameRules.doubleSix(dice: $dice, results: $results, timer: $timer, rerolls: $rerolls)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DoubleSixRulesCopyWith<$Res> implements $GameRulesCopyWith<$Res> {
+  factory $DoubleSixRulesCopyWith(DoubleSixRules value, $Res Function(DoubleSixRules) _then) = _$DoubleSixRulesCopyWithImpl;
+@override @useResult
+$Res call({
+ int dice, int results, int timer, int rerolls
+});
+
+
+
+
+}
+/// @nodoc
+class _$DoubleSixRulesCopyWithImpl<$Res>
+    implements $DoubleSixRulesCopyWith<$Res> {
+  _$DoubleSixRulesCopyWithImpl(this._self, this._then);
+
+  final DoubleSixRules _self;
+  final $Res Function(DoubleSixRules) _then;
+
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? dice = null,Object? results = null,Object? timer = null,Object? rerolls = null,}) {
+  return _then(DoubleSixRules(
+dice: null == dice ? _self.dice : dice // ignore: cast_nullable_to_non_nullable
+as int,results: null == results ? _self.results : results // ignore: cast_nullable_to_non_nullable
+as int,timer: null == timer ? _self.timer : timer // ignore: cast_nullable_to_non_nullable
+as int,rerolls: null == rerolls ? _self.rerolls : rerolls // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class SnakesRules extends GameRules {
+  const SnakesRules({this.exact = true, this.sixRollsAgain = true, this.level = SnakesLevel.hard, this.timer = 15}): super._();
+  
+
+/// An exact roll is needed to land on 100.
+@JsonKey() final  bool exact;
+/// A six gives another roll.
+@JsonKey() final  bool sixRollsAgain;
+@JsonKey() final  SnakesLevel level;
+@override@JsonKey() final  int timer;
+
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SnakesRulesCopyWith<SnakesRules> get copyWith => _$SnakesRulesCopyWithImpl<SnakesRules>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SnakesRules&&(identical(other.exact, exact) || other.exact == exact)&&(identical(other.sixRollsAgain, sixRollsAgain) || other.sixRollsAgain == sixRollsAgain)&&(identical(other.level, level) || other.level == level)&&(identical(other.timer, timer) || other.timer == timer));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,exact,sixRollsAgain,level,timer);
+}
+
+@override
+String toString() {
+    return 'GameRules.snakes(exact: $exact, sixRollsAgain: $sixRollsAgain, level: $level, timer: $timer)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SnakesRulesCopyWith<$Res> implements $GameRulesCopyWith<$Res> {
+  factory $SnakesRulesCopyWith(SnakesRules value, $Res Function(SnakesRules) _then) = _$SnakesRulesCopyWithImpl;
+@override @useResult
+$Res call({
+ bool exact, bool sixRollsAgain, SnakesLevel level, int timer
+});
+
+
+
+
+}
+/// @nodoc
+class _$SnakesRulesCopyWithImpl<$Res>
+    implements $SnakesRulesCopyWith<$Res> {
+  _$SnakesRulesCopyWithImpl(this._self, this._then);
+
+  final SnakesRules _self;
+  final $Res Function(SnakesRules) _then;
+
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? exact = null,Object? sixRollsAgain = null,Object? level = null,Object? timer = null,}) {
+  return _then(SnakesRules(
+exact: null == exact ? _self.exact : exact // ignore: cast_nullable_to_non_nullable
+as bool,sixRollsAgain: null == sixRollsAgain ? _self.sixRollsAgain : sixRollsAgain // ignore: cast_nullable_to_non_nullable
+as bool,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
+as SnakesLevel,timer: null == timer ? _self.timer : timer // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class KatRules extends GameRules {
+  const KatRules({this.pieces = 9, this.fly = true, this.take = KatTake.protect, this.doubleTake = false, this.quietLimit = 50, this.timer = 30}): super._();
+  
+
+/// Pieces each: 3, 6, 9 or 12.
+@JsonKey() final  int pieces;
+/// A player down to three pieces may move anywhere.
+@JsonKey() final  bool fly;
+@JsonKey() final  KatTake take;
+/// Two rows at once take two pieces.
+@JsonKey() final  bool doubleTake;
+/// Moves without a capture before it's a draw. 0 is never.
+@JsonKey() final  int quietLimit;
+@override@JsonKey() final  int timer;
+
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$KatRulesCopyWith<KatRules> get copyWith => _$KatRulesCopyWithImpl<KatRules>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is KatRules&&(identical(other.pieces, pieces) || other.pieces == pieces)&&(identical(other.fly, fly) || other.fly == fly)&&(identical(other.take, take) || other.take == take)&&(identical(other.doubleTake, doubleTake) || other.doubleTake == doubleTake)&&(identical(other.quietLimit, quietLimit) || other.quietLimit == quietLimit)&&(identical(other.timer, timer) || other.timer == timer));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,pieces,fly,take,doubleTake,quietLimit,timer);
+}
+
+@override
+String toString() {
+    return 'GameRules.kat(pieces: $pieces, fly: $fly, take: $take, doubleTake: $doubleTake, quietLimit: $quietLimit, timer: $timer)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $KatRulesCopyWith<$Res> implements $GameRulesCopyWith<$Res> {
+  factory $KatRulesCopyWith(KatRules value, $Res Function(KatRules) _then) = _$KatRulesCopyWithImpl;
+@override @useResult
+$Res call({
+ int pieces, bool fly, KatTake take, bool doubleTake, int quietLimit, int timer
+});
+
+
+
+
+}
+/// @nodoc
+class _$KatRulesCopyWithImpl<$Res>
+    implements $KatRulesCopyWith<$Res> {
+  _$KatRulesCopyWithImpl(this._self, this._then);
+
+  final KatRules _self;
+  final $Res Function(KatRules) _then;
+
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? pieces = null,Object? fly = null,Object? take = null,Object? doubleTake = null,Object? quietLimit = null,Object? timer = null,}) {
+  return _then(KatRules(
+pieces: null == pieces ? _self.pieces : pieces // ignore: cast_nullable_to_non_nullable
+as int,fly: null == fly ? _self.fly : fly // ignore: cast_nullable_to_non_nullable
+as bool,take: null == take ? _self.take : take // ignore: cast_nullable_to_non_nullable
+as KatTake,doubleTake: null == doubleTake ? _self.doubleTake : doubleTake // ignore: cast_nullable_to_non_nullable
+as bool,quietLimit: null == quietLimit ? _self.quietLimit : quietLimit // ignore: cast_nullable_to_non_nullable
+as int,timer: null == timer ? _self.timer : timer // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class CarromRules extends GameRules {
+  const CarromRules({this.players = 2, this.target = 0, this.timer = 20}): super._();
+  
+
+/// 2 for singles, 4 for two teams of two.
+@JsonKey() final  int players;
+/// Points to win the game. 0 plays one board.
+@JsonKey() final  int target;
+@override@JsonKey() final  int timer;
+
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CarromRulesCopyWith<CarromRules> get copyWith => _$CarromRulesCopyWithImpl<CarromRules>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CarromRules&&(identical(other.players, players) || other.players == players)&&(identical(other.target, target) || other.target == target)&&(identical(other.timer, timer) || other.timer == timer));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,players,target,timer);
+}
+
+@override
+String toString() {
+    return 'GameRules.carrom(players: $players, target: $target, timer: $timer)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CarromRulesCopyWith<$Res> implements $GameRulesCopyWith<$Res> {
+  factory $CarromRulesCopyWith(CarromRules value, $Res Function(CarromRules) _then) = _$CarromRulesCopyWithImpl;
+@override @useResult
+$Res call({
+ int players, int target, int timer
+});
+
+
+
+
+}
+/// @nodoc
+class _$CarromRulesCopyWithImpl<$Res>
+    implements $CarromRulesCopyWith<$Res> {
+  _$CarromRulesCopyWithImpl(this._self, this._then);
+
+  final CarromRules _self;
+  final $Res Function(CarromRules) _then;
+
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? players = null,Object? target = null,Object? timer = null,}) {
+  return _then(CarromRules(
+players: null == players ? _self.players : players // ignore: cast_nullable_to_non_nullable
+as int,target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
+as int,timer: null == timer ? _self.timer : timer // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+// dart format on
