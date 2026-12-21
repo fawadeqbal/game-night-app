@@ -1,4 +1,4 @@
-import 'failure.dart';
+import 'package:gn_core/src/failure.dart';
 
 /// The outcome of an operation that can fail: either [Ok] or [Err].
 sealed class Result<T> {
