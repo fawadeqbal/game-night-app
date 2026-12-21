@@ -1,4 +1,5 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/color/glow.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/game/table_card.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
@@ -111,50 +112,38 @@ class TableBackdrop extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final box = Offset.zero & size;
-    canvas
-      ..drawRect(
-        box,
-        Paint()
-          ..shader = LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              mixOklab(dark, TableCard.ink, .52),
-              mixOklab(dark, TableCard.deep, .26),
-            ],
-          ).createShader(box),
-      )
-      // radial-gradient(70% 30% at 50% 0%, rgba(255,236,190,.16), transparent 80%)
-      ..save()
-      ..translate(size.width / 2, 0)
-      ..scale(size.width * .7, size.height * .3)
-      ..drawCircle(
-        Offset.zero,
-        1,
-        Paint()
-          ..shader = const RadialGradient(
-            colors: [warm, Color(0x00FFECBE)],
-            stops: [0, .8],
-          ).createShader(Rect.fromCircle(center: Offset.zero, radius: 1)),
-      )
-      ..restore()
-      // radial-gradient(90% 55% at 50% 50%, color-mix(t1 34%, transparent), transparent 72%)
-      ..save()
-      ..translate(size.width / 2, size.height / 2)
-      ..scale(size.width * .9, size.height * .55)
-      ..drawCircle(
-        Offset.zero,
-        1,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [
-              mixOklab(light, TableCard.clear, .34),
-              light.withValues(alpha: 0),
-            ],
-            stops: const [0, .72],
-          ).createShader(Rect.fromCircle(center: Offset.zero, radius: 1)),
-      )
-      ..restore();
+    canvas.drawRect(
+      box,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            mixOklab(dark, TableCard.ink, .52),
+            mixOklab(dark, TableCard.deep, .26),
+          ],
+        ).createShader(box),
+    );
+    // radial-gradient(70% 30% at 50% 0%, rgba(255,236,190,.16),
+    // transparent 80%)
+    paintGlow(
+      canvas,
+      size,
+      center: const Offset(.5, 0),
+      radius: const Size(.7, .3),
+      color: warm,
+      reach: .8,
+    );
+    // radial-gradient(90% 55% at 50% 50%, color-mix(t1 34%, transparent),
+    // transparent 72%)
+    paintGlow(
+      canvas,
+      size,
+      center: const Offset(.5, .5),
+      radius: const Size(.9, .55),
+      color: mixOklab(light, TableCard.clear, .34),
+      reach: .72,
+    );
   }
 
   @override

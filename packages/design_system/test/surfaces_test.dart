@@ -4,34 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'helpers/fonts.dart';
 import 'helpers/pixels.dart';
-
-/// The plain tile icon in tools/tokens/extract_components.py: a 16/24
-/// rounded square in the icon colour.
-class _Square extends StatelessWidget {
-  const _Square();
-
-  @override
-  Widget build(BuildContext context) {
-    final icon = IconTheme.of(context);
-    final size = icon.size!;
-    return SizedBox.square(
-      dimension: size,
-      child: Center(
-        child: Container(
-          width: size * 16 / 24,
-          height: size * 16 / 24,
-          decoration: BoxDecoration(
-            color: icon.color,
-            borderRadius: BorderRadius.circular(size * 3 / 24),
-          ),
-        ),
-      ),
-    );
-  }
-}
+import 'helpers/square.dart';
 
 MenuTile _tile(String label, {Color? color}) => MenuTile(
-  icon: const _Square(),
+  icon: const SquareIcon(),
   label: label,
   iconColor: color,
   onPressed: () {},

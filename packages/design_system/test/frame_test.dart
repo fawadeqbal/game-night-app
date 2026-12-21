@@ -4,29 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'helpers/fonts.dart';
 import 'helpers/pixels.dart';
-
-/// The plain 22 px icon in tools/tokens/extract_components.py.
-class _Square extends StatelessWidget {
-  const _Square();
-
-  @override
-  Widget build(BuildContext context) {
-    final icon = IconTheme.of(context);
-    return SizedBox.square(
-      dimension: icon.size,
-      child: Center(
-        child: Container(
-          width: icon.size! * 16 / 24,
-          height: icon.size! * 16 / 24,
-          decoration: BoxDecoration(
-            color: icon.color,
-            borderRadius: BorderRadius.circular(icon.size! * 3 / 24),
-          ),
-        ),
-      ),
-    );
-  }
-}
+import 'helpers/square.dart';
 
 const _me = SeatInfo(
   name: 'You',
@@ -72,10 +50,10 @@ Widget _game({SeatInfo second = _done}) => GameFrame(
   bar: const GameBar(
     title: 'Double Six',
     subtitle: 'Table 4 · 100 coins',
-    leading: GameBarButton(label: 'Back', icon: _Square(), onPressed: _tap),
+    leading: GameBarButton(label: 'Back', icon: SquareIcon(), onPressed: _tap),
     trailing: GameBarButton(
       label: 'Settings',
-      icon: _Square(),
+      icon: SquareIcon(),
       onPressed: _tap,
     ),
   ),
@@ -87,7 +65,7 @@ Widget _game({SeatInfo second = _done}) => GameFrame(
     center: RollButton(onPressed: _tap),
     right: GameBarButton(
       label: 'Scores',
-      icon: _Square(),
+      icon: SquareIcon(),
       inHud: true,
       onPressed: _tap,
     ),
@@ -113,10 +91,14 @@ final _samples = <String, (Widget, Size)>{
       child: GameBar(
         title: 'Double Six',
         subtitle: 'Table 4 · 100 coins',
-        leading: GameBarButton(label: 'Back', icon: _Square(), onPressed: _tap),
+        leading: GameBarButton(
+          label: 'Back',
+          icon: SquareIcon(),
+          onPressed: _tap,
+        ),
         trailing: GameBarButton(
           label: 'Settings',
-          icon: _Square(),
+          icon: SquareIcon(),
           onPressed: _tap,
         ),
       ),

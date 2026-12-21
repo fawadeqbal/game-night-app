@@ -2,6 +2,7 @@ import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_widgetbook/use_cases/buttons.dart';
 import 'package:gn_widgetbook/use_cases/game.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
+import 'package:gn_widgetbook/use_cases/results.dart';
 import 'package:gn_widgetbook/use_cases/surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -58,6 +59,21 @@ class GameNightWidgetbook extends StatelessWidget {
                   WidgetbookUseCase(name: 'Default', builder: builder),
                 ],
               ),
+          ],
+        ),
+        WidgetbookFolder(
+          name: 'Results',
+          children: [
+            WidgetbookComponent(
+              name: 'Results screen',
+              useCases: [
+                for (final tone in ResultTone.values)
+                  WidgetbookUseCase(
+                    name: tone.name,
+                    builder: (context) => resultsUseCase(context, tone),
+                  ),
+              ],
+            ),
           ],
         ),
         WidgetbookFolder(

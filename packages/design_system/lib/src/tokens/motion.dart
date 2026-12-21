@@ -54,5 +54,14 @@ final class Motion {
   /// One turn of the tumble while waiting for a roll: .5 s, linear.
   Duration get dieTumble => _d(500);
 
+  /// The result banner's entrance, all its parts included: .95 s.
+  Duration get resultEntrance => _d(950);
+
+  /// The level bar filling after a game: 1 s, starting .3 s in.
+  Duration get levelFill => _d(1300);
+
+  /// Loading blocks fading out and back: 1.2 s each way.
+  Duration get skeleton => _d(1200);
+
   bool get isReduced => _reduced;
 }
