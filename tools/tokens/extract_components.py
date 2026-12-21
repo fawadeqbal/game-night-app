@@ -75,6 +75,34 @@ def table(cls='', extra='', lock=''):
 
 
 LOCK = '<span class="tslock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>'
+CROWN = '<svg class="crown" viewBox="0 0 84 60" aria-hidden="true"><path d="M8 50 4 14l20 16L42 4l18 26 20-16-4 36z" fill="#ffc94d" stroke="#b8862a" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="48" width="68" height="9" rx="3" fill="#e0a92c"/><circle cx="42" cy="34" r="6" fill="#c42a40"/><circle cx="22" cy="40" r="4" fill="#2ec4b6"/><circle cx="62" cy="40" r="4" fill="#2ec4b6"/></svg>'
+
+
+def stand(place, label, name, color, score, me='', unit='points'):
+    return (f'<div class="pd pd{place} {me}">{CROWN if place == 1 else ""}<span class="av" style="background:{color}">{name[0]}</span>'
+            f'<b>{name}</b><span class="v">{score}</span><span class="l">{unit}</span><div class="blk">{label}</div></div>')
+
+
+FAWAD = ('Fawad', '#2ec4b6')
+SARA = ('Sara', '#ff8fa3')
+OMAR = ('Omar', '#8ecae6')
+
+
+def hero(tone, head, sub, stands, n, tag, rest='', chips=''):
+    return (f'<section class="schero rsh sc-{tone}"><div class="shtop"><span class="shart">{SQUARE}</span><span class="shnm"><b>Double Six</b><span>Friday night</span></span>{tag}</div>'
+            f'<h2 class="shres">{head}</h2><p class="rssub">{sub}</p><div class="podium3 scpod n{n}">{stands}</div>{rest}{chips}</section>')
+
+
+TAG = f'<span class="rsmode m-friends">{SQUARE}<b>Friends</b></span>'
+TAG_GOLD = f'<span class="rsmode m-ranked">{SQUARE}<b>Ranked</b><i>Season 3</i></span>'
+SCREST = '<ol class="screst"><li class="me"><span class="rk">4</span><span class="av" style="background:#b9e769">Z</span><b>Zain</b><span class="v">21</span></li></ol>'
+FACTS = f'<div class="shchips"><span>{SQUARE}12 min</span><span>{SQUARE}Rules</span></div>'
+
+
+def row(cls, rk, name, color, tag, note, score):
+    return (f'<li class="{cls}"><span class="rk">{rk}</span><span class="av" style="background:{color}">{name[0]}</span>'
+            f'<span class="n"><b>{name}{tag}</b><small>{note}</small></span><span class="t">{score}</span></li>')
+
 # A tall phone page, for the frame's default row sizes.
 TALL = 780
 
@@ -121,6 +149,14 @@ SAMPLES = {
     'table_on': (table('on', '<span class="tspop">Popular</span>'), 340, 300, TALL),
     'table_grand': (table('ttx'), 340, 300, TALL),
     'table_locked': (table('tlk', lock=LOCK), 340, 300, TALL),
+    'hero_win': (hero('win', 'Victory!', 'Top score of 48.', stand(2, '2nd', *SARA, 36) + stand(1, '1st', *FAWAD, 48, 'me') + stand(3, '3rd', *OMAR, 30), 3, TAG_GOLD, SCREST, FACTS), 340, 580, TALL),
+    'hero_lose': (hero('lose', 'Defeat', 'Top score of 48.', stand(2, '2nd', *FAWAD, 36, 'me') + stand(1, '1st', *SARA, 48), 2, TAG), 340, 480, TALL),
+    'hero_tie': (hero('tie', 'Draw!', 'Same score.', stand(1, '1st', *FAWAD, 36, 'me') + stand(1, '1st', *SARA, 36), 2, TAG), 340, 480, TALL),
+    'rewards': (f'<section class="card rwd"><h3>Rewards</h3><div class="rwt"><span class="rw c">{COIN}<b>+200</b><small>coins</small></span><span class="rw g">{GEM}<b>+5</b><small>gems</small></span>'
+                f'<span class="rw rp">{SQUARE}<b>+12</b><small>ranked · 240 total</small></span><span class="rw lv"><b>Lv 7</b><i class="xpb" style="--f:20%;--w:60%"><i></i></i><small>60% to Lv 8</small></span></div>'
+                '<ul class="rwl"><li>Challenge done</li></ul></section>', 340, 340, TALL),
+    'level_up': ('<section class="card rwd"><h3>Rewards</h3><div class="rwt"><span class="rw lv up"><b>Lv 8</b><i class="xpb" style="--f:0%;--w:30%"><i></i></i><small>Level up!</small></span><span class="rw rp down"><b>-8</b><small>ranked</small></span></div></section>', 340, 200, TALL),
+    'result_rows': ('<section class="card rsst"><h3>How everyone played</h3><ol>' + row('w me', 1, *FAWAD, ' <i>you</i>', '12 rolls · 1 cancelled', 48) + row('', 2, *SARA, '', '11 rolls · 3 cancelled', 36) + '</ol></section>', 340, 260, TALL),
     'tiles': f'<div class="tiles" style="margin:0"><a>{SQUARE}<span>Shop</span></a><a>{SQUARE}<span>Friends</span></a><a>{SQUARE}<span>Clubs</span></a></div>',
 }
 

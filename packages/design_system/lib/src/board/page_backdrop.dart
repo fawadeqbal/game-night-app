@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:gn_design_system/src/board/felt.dart';
 import 'package:gn_design_system/src/color/board_palette.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/color/glow.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What every screen sits on (the web's `body` background): the felt
@@ -52,22 +53,16 @@ class _BackdropPainter extends CustomPainter {
             const [0, .4, .4, 1],
             TileMode.repeated,
           ),
-      )
-      // radial-gradient(ellipse 80% 50% at 50% 0%, felt2, transparent 70%)
-      ..save()
-      ..clipRect(box)
-      ..translate(size.width / 2, 0)
-      ..scale(size.width * .8, size.height * .5)
-      ..drawCircle(
-        Offset.zero,
-        1,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [felt2, felt2.withValues(alpha: 0)],
-            stops: const [0, .7],
-          ).createShader(Rect.fromCircle(center: Offset.zero, radius: 1)),
-      )
-      ..restore();
+      );
+    // radial-gradient(ellipse 80% 50% at 50% 0%, felt2, transparent 70%)
+    paintGlow(
+      canvas,
+      size,
+      center: const Offset(.5, 0),
+      radius: const Size(.8, .5),
+      color: felt2,
+      reach: .7,
+    );
   }
 
   @override
