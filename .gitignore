@@ -13,3 +13,4 @@ coverage/
 **/android/local.properties
 .env
 *.env
+__pycache__/
