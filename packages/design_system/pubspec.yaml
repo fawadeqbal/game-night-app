@@ -16,3 +16,19 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+flutter:
+  fonts:
+    - family: LilitaOne
+      fonts:
+        - asset: fonts/LilitaOne-Regular.ttf
+    - family: Nunito
+      fonts:
+        - asset: fonts/Nunito-500.ttf
+          weight: 500
+        - asset: fonts/Nunito-700.ttf
+          weight: 700
+        - asset: fonts/Nunito-800.ttf
+          weight: 800
+        - asset: fonts/Nunito-900.ttf
+          weight: 900

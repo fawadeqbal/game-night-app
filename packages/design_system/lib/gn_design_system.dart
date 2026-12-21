@@ -9,3 +9,4 @@ export 'src/color/oklab.dart';
 export 'src/theme/game_theme.dart';
 export 'src/tokens/breakpoints.dart';
 export 'src/tokens/radii.dart';
+export 'src/tokens/typography.dart';

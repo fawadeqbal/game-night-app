@@ -1,0 +1,74 @@
+{
+ "brand": {
+  "family": "LilitaOne",
+  "weight": 400,
+  "size": 30,
+  "letterSpacing": 0.01,
+  "text": "Game Night",
+  "width": 150.1875,
+  "height": 31.5
+ },
+ "button": {
+  "family": "LilitaOne",
+  "weight": 400,
+  "size": 20,
+  "letterSpacing": 0.02,
+  "text": "Quick match",
+  "width": 109.6875,
+  "height": 21
+ },
+ "h2": {
+  "family": "LilitaOne",
+  "weight": 400,
+  "size": 22,
+  "letterSpacing": 0.01,
+  "text": "Double six",
+  "width": 99.421875,
+  "height": 23.09375
+ },
+ "number": {
+  "family": "LilitaOne",
+  "weight": 400,
+  "size": 42,
+  "letterSpacing": 0.01,
+  "text": "1,250",
+  "width": 102.859375,
+  "height": 44.09375
+ },
+ "body": {
+  "family": "Nunito",
+  "weight": 500,
+  "size": 16,
+  "letterSpacing": 0,
+  "text": "Roll the dice and race your friends home.",
+  "width": 294.1875,
+  "height": 24
+ },
+ "label": {
+  "family": "Nunito",
+  "weight": 700,
+  "size": 13,
+  "letterSpacing": 0,
+  "text": "Invite friends",
+  "width": 78.8125,
+  "height": 19.5
+ },
+ "small": {
+  "family": "Nunito",
+  "weight": 800,
+  "size": 12,
+  "letterSpacing": 0,
+  "text": "Level 12 · 340 XP",
+  "width": 98.859375,
+  "height": 18
+ },
+ "caption": {
+  "family": "Nunito",
+  "weight": 900,
+  "size": 11,
+  "letterSpacing": 0,
+  "text": "WAITING FOR SARA",
+  "width": 111.265625,
+  "height": 16.5
+ }
+}
