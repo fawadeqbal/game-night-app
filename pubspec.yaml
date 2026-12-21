@@ -6,6 +6,7 @@ environment:
 
 workspace:
   - apps/game
+  - apps/widgetbook
   - packages/core
   - packages/domain
   - packages/game_engines

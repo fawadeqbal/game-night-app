@@ -38,7 +38,7 @@ jobs:
           done
       - name: Test Flutter packages and the app
         run: |
-          for d in packages/design_system packages/game_render apps/game; do
+          for d in packages/design_system packages/game_render apps/game apps/widgetbook; do
             (cd "$d" && flutter test)
           done
       - name: Keep golden diffs when a golden test fails
