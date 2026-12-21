@@ -32,6 +32,7 @@ class GameButton extends StatelessWidget {
     this.kind = GameButtonKind.primary,
     this.icon,
     this.fullWidth,
+    this.compact = false,
     super.key,
   });
 
@@ -45,7 +46,13 @@ class GameButton extends StatelessWidget {
   /// Full width, like the web's `width:100%`. When null, secondary buttons
   /// size to their label, like `.sec`, and the rest fill the width.
   final bool? fullWidth;
-  bool get expand => fullWidth ?? kind != GameButtonKind.secondary;
+
+  /// The smaller button inside a panel (`.state .btn`): 17 px type, as
+  /// wide as its label.
+  final bool compact;
+
+  bool get expand =>
+      fullWidth ?? (kind != GameButtonKind.secondary && !compact);
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +64,9 @@ class GameButton extends StatelessWidget {
       GameButtonKind.secondary => (c.line, c.ink),
       GameButtonKind.danger => (const Color(0x00000000), c.bad),
     };
-    final style = kind == GameButtonKind.secondary
+    final style = compact
+        ? GameType.display(FontSizes.title)
+        : kind == GameButtonKind.secondary
         ? GameType.body(FontSizes.base, weight: GameFonts.extraBold)
         : kind == GameButtonKind.danger
         ? GameType.display(FontSizes.titleL, letterSpacing: .02)
@@ -83,14 +92,14 @@ class GameButton extends StatelessWidget {
           ),
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: kind == GameButtonKind.secondary
+              minHeight: compact || kind == GameButtonKind.secondary
                   ? HitTarget.button
                   : HitTarget.mainButton,
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: Space.x18,
-                vertical: Space.x10,
+              padding: EdgeInsets.symmetric(
+                horizontal: compact ? Space.x22 : Space.x18,
+                vertical: compact ? Space.x8 : Space.x10,
               ),
               child: Row(
                 mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,

@@ -72,6 +72,7 @@ final List<CatalogEntry> catalogEntries = [
     ),
   const CatalogEntry('Surfaces', 'GameCard', cardUseCase, height: 160),
   const CatalogEntry('Surfaces', 'GameSheet', sheetUseCase, height: 320),
+  const CatalogEntry('Surfaces', 'StatePanel', statesUseCase, height: 640),
   const CatalogEntry('Surfaces', 'ToastCard', toastsUseCase, height: 260),
   const CatalogEntry(
     'Surfaces',

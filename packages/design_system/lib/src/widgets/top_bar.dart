@@ -26,13 +26,16 @@ class TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final phone = isPhone(context);
     final width = MediaQuery.sizeOf(context).width;
+    final insets = MediaQuery.paddingOf(context);
+    final side = phone ? Space.x12 : (width * .04).clamp(16.0, double.infinity);
     final size = phone ? 22.0 : (width * .034).clamp(24.0, 30.0);
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: phone
-            ? Space.x12
-            : (width * .04).clamp(16.0, double.infinity),
-        vertical: Space.x12,
+      // Clear of the notch and rounded corners, with the felt running under.
+      padding: EdgeInsets.fromLTRB(
+        side + insets.left,
+        Space.x12 + insets.top,
+        side + insets.right,
+        Space.x12,
       ),
       child: Row(
         spacing: phone ? Space.x8 : Space.x12,

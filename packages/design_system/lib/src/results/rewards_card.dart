@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:gn_design_system/src/color/game_colors.dart';
@@ -6,6 +5,7 @@ import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/states.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,7 +21,11 @@ class RewardsCard extends StatelessWidget {
 
   /// Placeholder tiles while the server works the rewards out.
   const RewardsCard.loading({required this.title, super.key})
-    : tiles = const [_Skeleton(), _Skeleton(), _Skeleton()],
+    : tiles = const [
+        Skeleton(height: 84),
+        Skeleton(height: 84),
+        Skeleton(height: 84),
+      ],
       lines = const [];
 
   final String title;
@@ -267,53 +271,6 @@ class _Tile extends StatelessWidget {
             ).copyWith(color: labelColor),
           ),
         ],
-      ),
-    ),
-  );
-}
-
-/// `.sk`: a soft block that fades to 45% and back.
-class _Skeleton extends StatefulWidget {
-  const _Skeleton();
-
-  @override
-  State<_Skeleton> createState() => _SkeletonState();
-}
-
-class _SkeletonState extends State<_Skeleton>
-    with SingleTickerProviderStateMixin {
-  late final _pulse = AnimationController(vsync: this);
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final motion = Motion.of(context);
-    if (motion.isReduced) {
-      _pulse
-        ..stop()
-        ..value = 0;
-    } else {
-      _pulse.duration = motion.skeleton;
-      if (!_pulse.isAnimating) unawaited(_pulse.repeat(reverse: true));
-    }
-  }
-
-  @override
-  void dispose() {
-    _pulse.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => FadeTransition(
-    opacity: _pulse
-        .drive(CurveTween(curve: Curves.easeInOut))
-        .drive(Tween(begin: 1, end: .45)),
-    child: Container(
-      height: 84,
-      decoration: BoxDecoration(
-        color: GameColors.of(context).soft,
-        borderRadius: BorderRadius.circular(16),
       ),
     ),
   );

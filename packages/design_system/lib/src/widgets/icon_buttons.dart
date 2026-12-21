@@ -1,10 +1,12 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/game/game_bar.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/inset_highlight.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// `.ib`: a 40 px icon button on cards and sheets, muted until pressed.
+/// `.ib`: a 48 px icon button on cards and sheets, muted until pressed.
 class GameIconButton extends StatelessWidget {
   const GameIconButton({
     required this.icon,
@@ -26,8 +28,8 @@ class GameIconButton extends StatelessWidget {
       builder: (context, {required pressed}) => DisabledLook(
         disabled: onPressed == null,
         child: Container(
-          width: 40,
-          height: 40,
+          width: HitTarget.button,
+          height: HitTarget.button,
           decoration: BoxDecoration(
             color: pressed ? c.soft : null,
             borderRadius: BorderRadius.circular(12),
@@ -43,7 +45,7 @@ class GameIconButton extends StatelessWidget {
   }
 }
 
-/// `.tbtn`: a see-through button on the felt (top bar, game header).
+/// `.tbtn`: a dark glass button on the felt (top bar, game header).
 class FeltButton extends StatelessWidget {
   const FeltButton({
     required this.label,
@@ -58,7 +60,7 @@ class FeltButton extends StatelessWidget {
   final bool showLabel;
   final VoidCallback? onPressed;
 
-  static const fill = Color(0x24FFFFFF);
+  static const double radius = 14;
 
   @override
   Widget build(BuildContext context) => Pressable(
@@ -75,8 +77,12 @@ class FeltButton extends StatelessWidget {
           vertical: Space.x6,
         ),
         decoration: BoxDecoration(
-          color: fill,
-          borderRadius: BorderRadius.circular(14),
+          color: GameBarButton.fill,
+          borderRadius: BorderRadius.circular(radius),
+        ),
+        foregroundDecoration: const InsetShine(
+          radius: radius,
+          color: GameBarButton.shine,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

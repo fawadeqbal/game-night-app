@@ -60,7 +60,7 @@ enum Board {
   emerald(
     BoardPalette(
       felt: Color(0xFF0F5A33),
-      felt2: Color(0xFF1D8A50),
+      felt2: Color(0xFF1A7946),
       rim: Color(0xFF4A2E18),
     ),
     SnakesPalette(
@@ -140,7 +140,7 @@ enum Board {
   wood(
     BoardPalette(
       felt: Color(0xFF6B4220),
-      felt2: Color(0xFFA5703A),
+      felt2: Color(0xFF916333),
       rim: Color(0xFF3A2210),
     ),
     SnakesPalette(
@@ -216,7 +216,7 @@ enum Board {
   arctic(
     BoardPalette(
       felt: Color(0xFF0F4458),
-      felt2: Color(0xFF22789A),
+      felt2: Color(0xFF1E6C8B),
       rim: Color(0xFFCFE8F0),
       rimDark: Color(0xFF7FA9B8),
     ),

@@ -16,27 +16,29 @@ Widget radiiUseCase(BuildContext context) {
     'buttonSmall': Radii.buttonSmall,
   };
   return Center(
-    child: Wrap(
-      spacing: 16,
-      runSpacing: 16,
-      children: [
-        for (final MapEntry(key: name, value: r) in radii.entries)
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 96,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: scheme.primaryContainer,
-                  borderRadius: BorderRadius.circular(r),
+    child: GameCard(
+      child: Wrap(
+        spacing: 16,
+        runSpacing: 16,
+        children: [
+          for (final MapEntry(key: name, value: r) in radii.entries)
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 96,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: scheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(r),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text('$name ${r.toStringAsFixed(0)}'),
-            ],
-          ),
-      ],
+                const SizedBox(height: 4),
+                Text('$name ${r.toStringAsFixed(0)}'),
+              ],
+            ),
+        ],
+      ),
     ),
   );
 }

@@ -1,5 +1,6 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/frame_metrics.dart';
+import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/inset_highlight.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
@@ -21,15 +22,17 @@ class GameBar extends StatelessWidget {
   final Widget? leading;
   final Widget? trailing;
 
-  static const subtitleOpacity = .75;
-
   @override
   Widget build(BuildContext context) {
-    final m = FrameMetrics.of(MediaQuery.sizeOf(context));
+    final m = FrameMetrics.of(context);
     return SizedBox(
       height: m.bar,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: m.pad, vertical: 4),
+        // The buttons' tap boxes reach past what is drawn; the drawn part
+        // still lines up with the rows below.
+        padding: EdgeInsets.symmetric(
+          horizontal: m.pad - (HitTarget.button - m.barButton) / 2,
+        ),
         child: Row(
           spacing: 8,
           children: [
@@ -51,7 +54,7 @@ class GameBar extends StatelessWidget {
                     ),
                     if (subtitle != null)
                       Opacity(
-                        opacity: subtitleOpacity,
+                        opacity: GameColors.onFeltSoft,
                         child: Text(
                           subtitle!,
                           maxLines: 1,
@@ -101,39 +104,55 @@ class GameBarButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = FrameMetrics.of(MediaQuery.sizeOf(context));
+    final m = FrameMetrics.of(context);
     final s = inHud ? m.hudButton : m.barButton;
     final radius = inHud ? 13.0 : 14.0;
     return Pressable(
       label: label,
       onTap: onPressed,
-      builder: (context, {required pressed}) => Container(
-        height: s,
-        constraints: BoxConstraints(minWidth: s),
-        padding: showLabel ? const EdgeInsets.symmetric(horizontal: 14) : null,
-        decoration: BoxDecoration(
-          color: fill,
-          borderRadius: BorderRadius.circular(radius),
+      // Drawn at the web's size inside a 48 px tap box.
+      builder: (context, {required pressed}) => ConstrainedBox(
+        constraints: const BoxConstraints(
+          minWidth: HitTarget.button,
+          minHeight: HitTarget.button,
         ),
-        // inset 0 1px 0 rgba(255,255,255,.12)
-        foregroundDecoration: InsetShine(radius: radius, color: shine),
-        child: IconTheme.merge(
-          data: IconThemeData(color: GameColors.onFelt, size: inHud ? 20 : 22),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: 6,
-            children: [
-              ?icon,
-              if (showLabel)
-                Text(
-                  label,
-                  style: GameType.body(
-                    15,
-                    weight: GameFonts.extraBold,
-                  ).copyWith(color: GameColors.onFelt),
-                ),
-            ],
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Container(
+            height: s,
+            constraints: BoxConstraints(minWidth: s),
+            padding: showLabel
+                ? const EdgeInsets.symmetric(horizontal: 14)
+                : null,
+            decoration: BoxDecoration(
+              color: fill,
+              borderRadius: BorderRadius.circular(radius),
+            ),
+            // inset 0 1px 0 rgba(255,255,255,.12)
+            foregroundDecoration: InsetShine(radius: radius, color: shine),
+            child: IconTheme.merge(
+              data: IconThemeData(
+                color: GameColors.onFelt,
+                size: inHud ? 20 : 22,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 6,
+                children: [
+                  ?icon,
+                  if (showLabel)
+                    Text(
+                      label,
+                      style: GameType.body(
+                        15,
+                        weight: GameFonts.extraBold,
+                      ).copyWith(color: GameColors.onFelt),
+                    ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

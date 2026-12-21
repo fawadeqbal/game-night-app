@@ -6,6 +6,8 @@ import 'helpers/fonts.dart';
 import 'helpers/pixels.dart';
 import 'helpers/square.dart';
 
+void _tap() {}
+
 MenuTile _tile(String label, {Color? color}) => MenuTile(
   icon: const SquareIcon(),
   label: label,
@@ -52,6 +54,21 @@ final _samples = <String, (Widget, Size)>{
       ],
     ),
     const Size(340, 150),
+  ),
+  'state_error': (
+    const SizedBox(
+      width: 300,
+      child: GameCard(
+        child: StatePanel(
+          icon: SquareIcon(size: 34),
+          message: 'Could not load your friends.',
+          isError: true,
+          actionLabel: 'Try again',
+          onAction: _tap,
+        ),
+      ),
+    ),
+    const Size(340, 240),
   ),
 };
 

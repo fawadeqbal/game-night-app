@@ -15,6 +15,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
+from web import web_css
+
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 FONTS = ROOT / 'packages/design_system/fonts'
@@ -31,7 +33,8 @@ COLORS = ROOT / 'packages/design_system/test/fixtures/web_colors.json'
 EVERY_SET = [tuple(k.split('/')) for k in json.loads(COLORS.read_text())['colors']]
 EVERY_BOARD = {'game'}
 
-COIN = '<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc94d" stroke="#b8862a" stroke-width="2"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#e0a92c" stroke-width="1.6"/><path d="M12 8.2v7.6M9.8 10.2h4.4" stroke="#8a5a12" stroke-width="1.8" stroke-linecap="round"/></svg>'
+# The web's coin with a star for its mark, which looked like a cross.
+COIN = '<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc94d" stroke="#b8862a" stroke-width="2"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#e0a92c" stroke-width="1.6"/><path d="M12 7.4l1.35 2.74 3.03.44-2.19 2.13.52 3.01L12 14.3l-2.71 1.42.52-3.01-2.19-2.13 3.03-.44z" fill="#8a5a12"/></svg>'
 GEM = '<svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z" fill="#6fe3ff" stroke="#155f7d" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 9h18M9 3l3 6 3-6M12 9v12" stroke="#155f7d" stroke-width="1.1" fill="none" opacity=".75"/><path d="M8 5l-2 3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/></svg>'
 
 # The toast as the web shows it, held in place.
@@ -114,6 +117,7 @@ TALL = 780
 # A sample is its HTML, or (HTML, width, height[, page height]) when it
 # needs a bigger box than 340x150 or a page taller than the box.
 SAMPLES = {
+    'state_error': (f'<div class="card" style="width:300px"><div class="state st-error"><span style="width:34px;height:34px;line-height:1">{SQUARE}</span><p>Could not load your friends.</p><button class="btn">Try again</button></div></div>', 340, 240),
     'btn': '<button class="btn">Play now</button>',
     'btn_gold': '<button class="btn gold">Collect</button>',
     'btn_soft': '<button class="btn soft">Maybe later</button>',
@@ -190,7 +194,7 @@ def main(web_root, only=None):
     root = pathlib.Path(web_root)
     css = face('Lilita One', 400, 'LilitaOne-Regular.ttf')
     css += ''.join(face('Nunito', w, f'Nunito-{w}.ttf') for w in (500, 700, 800, 900))
-    css += (root / 'css/theme.css').read_text() + (root / 'css/app.css').read_text() + (root / 'css/frame.css').read_text() + (root / 'css/economy.css').read_text()
+    css += web_css(root, 'theme.css', 'app.css', 'frame.css', 'economy.css')
     css += ".ref{box-sizing:border-box;padding:20px;background:var(--felt);overflow:hidden}"
     css += 'body{margin:0}body:not(.page){background:none!important}*,*::before,*::after{animation:none!important;transition:none!important}'
     out = ROOT / 'packages/design_system/test/fixtures/components'

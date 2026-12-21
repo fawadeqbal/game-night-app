@@ -102,7 +102,8 @@ Widget diceUseCase(BuildContext context) => OnFelt(
 Widget tablesUseCase(BuildContext context) => PageBackdrop(
   child: Center(
     child: SizedBox(
-      height: 340,
+      // Taller with larger text, so the cards still fit.
+      height: 280 + MediaQuery.textScalerOf(context).scale(60),
       child: SwipePager(
         count: 4,
         itemWidth: 280,
