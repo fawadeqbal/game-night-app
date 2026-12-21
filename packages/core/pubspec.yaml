@@ -1,0 +1,13 @@
+name: gn_core
+description: "Shared tools: Result, Failure, logging, clock, localization helpers."
+publish_to: none
+version: 0.0.1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+
+dev_dependencies:
+  test: any

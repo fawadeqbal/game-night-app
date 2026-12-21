@@ -1,0 +1,14 @@
+name: gn_domain
+description: "Pure Dart entities, value objects and repository interfaces. No Flutter, no Supabase."
+publish_to: none
+version: 0.0.1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  gn_core: any
+
+dev_dependencies:
+  test: any

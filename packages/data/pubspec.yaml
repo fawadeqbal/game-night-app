@@ -1,0 +1,15 @@
+name: gn_data
+description: "Supabase repositories, DTOs, mappers and realtime. The only package that imports Supabase."
+publish_to: none
+version: 0.0.1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  gn_core: any
+  gn_domain: any
+
+dev_dependencies:
+  test: any

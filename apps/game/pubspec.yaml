@@ -1,0 +1,26 @@
+name: game_night
+description: "Game Night: the player app for iOS and Android."
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  gn_core: any
+  gn_data: any
+  gn_design_system: any
+  gn_domain: any
+  gn_game_engines: any
+  gn_game_render: any
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

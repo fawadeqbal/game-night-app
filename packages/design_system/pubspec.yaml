@@ -1,0 +1,17 @@
+name: gn_design_system
+description: "Tokens, board themes, typography and shared widgets. The only place colours and sizes are defined."
+publish_to: none
+version: 0.0.1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  gn_core: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
