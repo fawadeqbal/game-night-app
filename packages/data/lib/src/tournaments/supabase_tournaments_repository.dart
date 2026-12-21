@@ -11,31 +11,32 @@ final class SupabaseTournamentsRepository implements TournamentsRepository {
   final Backend _backend;
 
   @override
-  Future<Result<List<TournamentSummary>>> mine({int limit = 60}) =>
-      _backend.guard(() async {
-        final me = _backend.client.auth.currentUser!.id;
-        final rows = await _backend.client
-            .from('tournaments')
-            .select(
-              '*, total:tournament_players(count), '
-              'me:tournament_players!inner(out_round), '
-              'my_matches:tournament_matches(id)',
-            )
-            .eq('me.user_id', me)
-            .or('p1_id.eq.$me,p2_id.eq.$me', referencedTable: 'my_matches')
-            .inFilter('my_matches.status', ['ready', 'playing'])
-            .order('updated_at', ascending: false)
-            .limit(limit);
-        return asList(rows, mySummaryFromRow, where: knowsGame);
-      });
+  Kept<List<TournamentSummary>> mine({int limit = 60}) => _backend.kept(
+    'tournaments',
+    fetch: () {
+      final me = _backend.playerId!;
+      return _backend.client
+          .from('tournaments')
+          .select(
+            '*, total:tournament_players(count), '
+            'me:tournament_players!inner(out_round), '
+            'my_matches:tournament_matches(id)',
+          )
+          .eq('me.user_id', me)
+          .or('p1_id.eq.$me,p2_id.eq.$me', referencedTable: 'my_matches')
+          .inFilter('my_matches.status', ['ready', 'playing'])
+          .order('updated_at', ascending: false)
+          .limit(limit);
+    },
+    decode: (json) => asList(json, mySummaryFromRow, where: knowsGame),
+  );
 
   @override
-  Future<Result<List<TournamentSummary>>> open({int limit = 40}) =>
-      _backend.rpc(
-        'public_tournaments',
-        params: {'p_limit': limit},
-        decode: (json) => asList(json, openSummaryFromJson, where: knowsGame),
-      );
+  Kept<List<TournamentSummary>> open({int limit = 40}) => _backend.kept(
+    'public_tournaments',
+    params: {'p_limit': limit},
+    decode: (json) => asList(json, openSummaryFromJson, where: knowsGame),
+  );
 
   @override
   Future<Result<TournamentDetail?>> byCode(String code) =>

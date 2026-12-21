@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/src/backend_config.dart';
 import 'package:gn_data/src/remote/failures.dart';
+import 'package:gn_data/src/sync/kept_answer.dart';
+import 'package:gn_data/src/sync/local_copies.dart';
+import 'package:gn_domain/gn_domain.dart' show Kept;
 import 'package:http/http.dart' as http;
 import 'package:supabase/supabase.dart';
 
@@ -13,11 +16,16 @@ typedef Decode<T> = T Function(Object? json);
 /// The one door to Supabase. Every repository goes through [rpc] or [guard],
 /// so time limits and errors are handled in one way.
 final class Backend {
-  Backend(this.client, {this.timeout = const Duration(seconds: 12)});
+  Backend(
+    this.client, {
+    this.copies,
+    this.timeout = const Duration(seconds: 12),
+  });
 
   /// Connects to the backend in [config].
   factory Backend.connect(
     BackendConfig config, {
+    LocalCopies? copies,
     http.Client? httpClient,
     Duration timeout = const Duration(seconds: 12),
   }) => Backend(
@@ -29,10 +37,15 @@ final class Backend {
       // no redirect for PKCE to protect.
       authOptions: const AuthClientOptions(authFlowType: AuthFlowType.implicit),
     ),
+    copies: copies,
     timeout: timeout,
   );
 
   final SupabaseClient client;
+
+  /// The copies on this phone, which every answer goes through. Null where
+  /// nothing is kept, such as in a test of one repository.
+  final LocalCopies? copies;
 
   /// How long to wait before saying the connection is too slow. The same 12
   /// seconds as the web app.
@@ -49,9 +62,35 @@ final class Backend {
     final sent = {
       for (final MapEntry(:key, :value) in params.entries) key: ?value,
     };
+    final asked = copies?.asking(name, sent, playerId);
     final Object? json = await client.rpc<Object?>(name, params: sent);
-    return decode(json);
+    final value = decode(json);
+    if (asked != null) unawaited(copies!.answered(asked, json, playerId));
+    return value;
   });
+
+  /// The same as [rpc], for an answer the phone keeps a copy of. A [fetch]
+  /// asks in another way than calling the function [name].
+  Kept<T> kept<T>(
+    String name, {
+    Map<String, Object?> params = const {},
+    required Decode<T> decode,
+    Future<Object?> Function()? fetch,
+  }) {
+    final sent = {
+      for (final MapEntry(:key, :value) in params.entries) key: ?value,
+    };
+    return KeptAnswer(
+      this,
+      name,
+      sent,
+      decode: decode,
+      fetch: fetch ?? () => client.rpc<Object?>(name, params: sent),
+    );
+  }
+
+  /// Who is signed in.
+  String? get playerId => client.auth.currentUser?.id;
 
   /// Calls a function whose answer doesn't matter.
   Future<Result<void>> run(

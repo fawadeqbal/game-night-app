@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/src/game_kind.dart';
+import 'package:gn_domain/src/kept.dart';
 import 'package:gn_domain/src/profile/profile.dart';
 import 'package:gn_domain/src/rooms/room.dart';
 
@@ -58,10 +59,10 @@ abstract class LiveGame with _$LiveGame {
 /// Friends, invites, and games to watch.
 abstract interface class FriendsRepository {
   /// Friends, and requests both ways.
-  Future<Result<List<Person>>> all();
+  Kept<List<Person>> all();
 
   /// People played with lately who aren't friends yet.
-  Future<Result<List<Person>>> suggestions();
+  Kept<List<Person>> suggestions();
 
   /// Players by the start of their name, from two letters.
   Future<Result<List<Person>>> search(String name);
@@ -76,14 +77,14 @@ abstract interface class FriendsRepository {
   /// Ends a friendship or takes a request back.
   Future<Result<void>> remove(String userId);
 
-  Future<Result<List<GameInvite>>> invites();
+  Kept<List<GameInvite>> invites();
   Future<Result<void>> invite(String userId, {required String code});
 
   /// Tells the friend no. Dismissing says nothing to them.
   Future<Result<void>> declineInvite(String inviteId);
   Future<Result<void>> dismissInvite(String inviteId);
 
-  Future<Result<List<LiveGame>>> gamesToWatch();
+  Kept<List<LiveGame>> gamesToWatch();
 
   /// Says when friends, requests or invites may have changed: once on
   /// connecting, and after each change.

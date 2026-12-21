@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gn_core/gn_core.dart';
+import 'package:gn_domain/src/kept.dart';
 
 part 'notifications.freezed.dart';
 
@@ -46,6 +47,12 @@ abstract class WaitingCounts with _$WaitingCounts {
 }
 
 abstract interface class NotificationsRepository {
+  /// The newest kept on this phone, newest first, now and after every change.
+  Stream<List<AppNotification>> watch({NotificationCategory? category});
+
+  /// How many of those are unread, by category.
+  Stream<Map<NotificationCategory, int>> watchUnread();
+
   /// Newest first. Pass the last id for more.
   Future<Result<NotificationPage>> page({
     NotificationCategory? category,
@@ -54,7 +61,7 @@ abstract interface class NotificationsRepository {
   });
 
   Future<Result<int>> unread();
-  Future<Result<WaitingCounts>> waiting();
+  Kept<WaitingCounts> waiting();
 
   Future<Result<void>> markRead(List<int> ids, {bool read = true});
   Future<Result<void>> markAllRead({NotificationCategory? category});

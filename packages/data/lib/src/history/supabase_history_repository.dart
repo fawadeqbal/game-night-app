@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/src/remote/backend.dart';
 import 'package:gn_data/src/remote/json.dart';
+import 'package:gn_data/src/sync/answer_rules.dart';
 import 'package:gn_domain/gn_domain.dart';
 
 final class SupabaseHistoryRepository implements HistoryRepository {
@@ -14,24 +17,49 @@ final class SupabaseHistoryRepository implements HistoryRepository {
   final Backend _backend;
 
   @override
-  Future<Result<List<GameRecord>>> mine({DateTime? before, int limit = 50}) =>
+  Stream<List<GameRecord>> watchMine() => _backend.copies!.games.watch().map(
+    (games) => [
+      for (final game in games)
+        if (knowsGame(game.body)) gameRecordFromJson(game.body),
+    ],
+  );
+
+  @override
+  Future<Result<List<GameRecord>>> mine({
+    DateTime? before,
+    int limit = 50,
+  }) async => (await page(
+    before: before,
+    limit: limit,
+  )).map((rows) => asList(rows, gameRecordFromJson, where: knowsGame));
+
+  /// The same page as the server sent it, for the sync.
+  Future<Result<List<Json>>> page({DateTime? before, int limit = 50}) =>
       _backend.guard(() async {
         var query = _backend.client.from('game_results').select(_listed);
         if (before != null) {
           query = query.lt('finished_at', before.toUtc().toIso8601String());
         }
-        final rows = await query
-            .order('finished_at', ascending: false)
-            .limit(limit);
-        return asList(rows, gameRecordFromJson, where: knowsGame);
+        return await query.order('finished_at', ascending: false).limit(limit);
       });
 
   @override
-  Future<Result<GameRecord?>> game(String id) => _backend.rpc(
-    'game_card',
-    params: {'p_id': id},
-    decode: (json) => json == null ? null : gameRecordFromJson(asJson(json)),
-  );
+  Future<Result<GameRecord?>> game(String id) async {
+    final result = await _backend.rpc(
+      'game_card',
+      params: {'p_id': id},
+      decode: (json) => json == null ? null : gameRecordFromJson(asJson(json)),
+    );
+    final games = _backend.copies?.games;
+    if (games == null ||
+        result.fold((_) => true, (f) => f is! NetworkFailure)) {
+      return result;
+    }
+    final saved = await games.read(id);
+    if (saved == null) return result;
+    unawaited(games.touchReplay(id));
+    return Ok(gameRecordFromJson({...saved.body, 'moves': saved.moves}));
+  }
 
   @override
   Future<Result<GameRecord?>> ofRoom(String roomId, {required int round}) =>
@@ -42,7 +70,14 @@ final class SupabaseHistoryRepository implements HistoryRepository {
             .eq('room_id', roomId)
             .eq('round', round)
             .maybeSingle();
-        return row == null ? null : gameRecordFromJson(row);
+        if (row == null) return null;
+        final record = gameRecordFromJson(row);
+        if (_backend.copies case final copies?) {
+          final me = _backend.playerId;
+          unawaited(copies.write(me, me, () => copies.keepReplay(row, me)));
+          copies.changed(afterGame);
+        }
+        return record;
       });
 
   @override

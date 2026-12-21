@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/src/economy/reward.dart';
+import 'package:gn_domain/src/kept.dart';
 import 'package:gn_domain/src/progress/progress.dart';
 
 part 'store.freezed.dart';
@@ -125,9 +126,9 @@ abstract class OpenedBox with _$OpenedBox {
 /// Spending: the shop, items, looks and boxes. Purchases answer with the
 /// player's new [Progress].
 abstract interface class StoreRepository {
-  Future<Result<Store>> store();
-  Future<Result<PriceList>> prices();
-  Future<Result<Map<BoxKind, List<BoxOdds>>>> boxOdds();
+  Kept<Store> store();
+  Kept<PriceList> prices();
+  Kept<Map<BoxKind, List<BoxOdds>>> boxOdds();
 
   Future<Result<Progress>> buyOffer(String offerId);
   Future<Result<Progress>> buyDeal(LookId look);

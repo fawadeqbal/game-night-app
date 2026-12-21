@@ -19,14 +19,14 @@ class $DocumentsTable extends Documents
     requiredDuringInsert: true,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<Object, String> body =
+  late final GeneratedColumnWithTypeConverter<Object?, String> body =
       GeneratedColumn<String>(
         'body',
         aliasedName,
         false,
         type: DriftSqlType.string,
         requiredDuringInsert: true,
-      ).withConverter<Object>($DocumentsTable.$converterbody);
+      ).withConverter<Object?>($DocumentsTable.$converterbody);
   static const VerificationMeta _savedAtMeta = const VerificationMeta(
     'savedAt',
   );
@@ -99,23 +99,19 @@ class $DocumentsTable extends Documents
     return $DocumentsTable(attachedDatabase, alias);
   }
 
-  static TypeConverter<Object, String> $converterbody = const JsonText();
+  static TypeConverter<Object?, String> $converterbody = const JsonText();
 }
 
 class SavedDocument extends DataClass implements Insertable<SavedDocument> {
   final String name;
-  final Object body;
+  final Object? body;
   final DateTime savedAt;
-  const SavedDocument({
-    required this.name,
-    required this.body,
-    required this.savedAt,
-  });
+  const SavedDocument({required this.name, this.body, required this.savedAt});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['name'] = Variable<String>(name);
-    {
+    if (!nullToAbsent || body != null) {
       map['body'] = Variable<String>(
         $DocumentsTable.$converterbody.toSql(body),
       );
@@ -127,7 +123,7 @@ class SavedDocument extends DataClass implements Insertable<SavedDocument> {
   DocumentsCompanion toCompanion(bool nullToAbsent) {
     return DocumentsCompanion(
       name: Value(name),
-      body: Value(body),
+      body: body == null && nullToAbsent ? const Value.absent() : Value(body),
       savedAt: Value(savedAt),
     );
   }
@@ -139,7 +135,7 @@ class SavedDocument extends DataClass implements Insertable<SavedDocument> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return SavedDocument(
       name: serializer.fromJson<String>(json['name']),
-      body: serializer.fromJson<Object>(json['body']),
+      body: serializer.fromJson<Object?>(json['body']),
       savedAt: serializer.fromJson<DateTime>(json['savedAt']),
     );
   }
@@ -148,17 +144,20 @@ class SavedDocument extends DataClass implements Insertable<SavedDocument> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'name': serializer.toJson<String>(name),
-      'body': serializer.toJson<Object>(body),
+      'body': serializer.toJson<Object?>(body),
       'savedAt': serializer.toJson<DateTime>(savedAt),
     };
   }
 
-  SavedDocument copyWith({String? name, Object? body, DateTime? savedAt}) =>
-      SavedDocument(
-        name: name ?? this.name,
-        body: body ?? this.body,
-        savedAt: savedAt ?? this.savedAt,
-      );
+  SavedDocument copyWith({
+    String? name,
+    Value<Object?> body = const Value.absent(),
+    DateTime? savedAt,
+  }) => SavedDocument(
+    name: name ?? this.name,
+    body: body.present ? body.value : this.body,
+    savedAt: savedAt ?? this.savedAt,
+  );
   SavedDocument copyWithCompanion(DocumentsCompanion data) {
     return SavedDocument(
       name: data.name.present ? data.name.value : this.name,
@@ -190,7 +189,7 @@ class SavedDocument extends DataClass implements Insertable<SavedDocument> {
 
 class DocumentsCompanion extends UpdateCompanion<SavedDocument> {
   final Value<String> name;
-  final Value<Object> body;
+  final Value<Object?> body;
   final Value<DateTime> savedAt;
   final Value<int> rowid;
   const DocumentsCompanion({
@@ -201,7 +200,7 @@ class DocumentsCompanion extends UpdateCompanion<SavedDocument> {
   });
   DocumentsCompanion.insert({
     required String name,
-    required Object body,
+    required Object? body,
     required DateTime savedAt,
     this.rowid = const Value.absent(),
   }) : name = Value(name),
@@ -223,7 +222,7 @@ class DocumentsCompanion extends UpdateCompanion<SavedDocument> {
 
   DocumentsCompanion copyWith({
     Value<String>? name,
-    Value<Object>? body,
+    Value<Object?>? body,
     Value<DateTime>? savedAt,
     Value<int>? rowid,
   }) {
@@ -302,14 +301,14 @@ class $GamesTable extends Games with TableInfo<$GamesTable, SavedGame> {
         requiredDuringInsert: true,
       ).withConverter<Json>($GamesTable.$converterbody);
   @override
-  late final GeneratedColumnWithTypeConverter<Object?, String> moves =
+  late final GeneratedColumnWithTypeConverter<List<Object?>?, String> moves =
       GeneratedColumn<String>(
         'moves',
         aliasedName,
         true,
         type: DriftSqlType.string,
         requiredDuringInsert: false,
-      ).withConverter<Object?>($GamesTable.$convertermovesn);
+      ).withConverter<List<Object?>?>($GamesTable.$convertermovesn);
   static const VerificationMeta _movesOpenedAtMeta = const VerificationMeta(
     'movesOpenedAt',
   );
@@ -406,8 +405,9 @@ class $GamesTable extends Games with TableInfo<$GamesTable, SavedGame> {
   }
 
   static TypeConverter<Json, String> $converterbody = const JsonObjectText();
-  static TypeConverter<Object, String> $convertermoves = const JsonText();
-  static TypeConverter<Object?, String?> $convertermovesn =
+  static TypeConverter<List<Object?>, String> $convertermoves =
+      const JsonListText();
+  static TypeConverter<List<Object?>?, String?> $convertermovesn =
       NullAwareTypeConverter.wrap($convertermoves);
 }
 
@@ -417,7 +417,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
   final Json body;
 
   /// The replay, once it has been opened, with when it last was.
-  final Object? moves;
+  final List<Object?>? moves;
   final DateTime? movesOpenedAt;
   const SavedGame({
     required this.id,
@@ -468,7 +468,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
       id: serializer.fromJson<String>(json['id']),
       finishedAt: serializer.fromJson<DateTime>(json['finishedAt']),
       body: serializer.fromJson<Json>(json['body']),
-      moves: serializer.fromJson<Object?>(json['moves']),
+      moves: serializer.fromJson<List<Object?>?>(json['moves']),
       movesOpenedAt: serializer.fromJson<DateTime?>(json['movesOpenedAt']),
     );
   }
@@ -479,7 +479,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
       'id': serializer.toJson<String>(id),
       'finishedAt': serializer.toJson<DateTime>(finishedAt),
       'body': serializer.toJson<Json>(body),
-      'moves': serializer.toJson<Object?>(moves),
+      'moves': serializer.toJson<List<Object?>?>(moves),
       'movesOpenedAt': serializer.toJson<DateTime?>(movesOpenedAt),
     };
   }
@@ -488,7 +488,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
     String? id,
     DateTime? finishedAt,
     Json? body,
-    Value<Object?> moves = const Value.absent(),
+    Value<List<Object?>?> moves = const Value.absent(),
     Value<DateTime?> movesOpenedAt = const Value.absent(),
   }) => SavedGame(
     id: id ?? this.id,
@@ -542,7 +542,7 @@ class GamesCompanion extends UpdateCompanion<SavedGame> {
   final Value<String> id;
   final Value<DateTime> finishedAt;
   final Value<Json> body;
-  final Value<Object?> moves;
+  final Value<List<Object?>?> moves;
   final Value<DateTime?> movesOpenedAt;
   final Value<int> rowid;
   const GamesCompanion({
@@ -585,7 +585,7 @@ class GamesCompanion extends UpdateCompanion<SavedGame> {
     Value<String>? id,
     Value<DateTime>? finishedAt,
     Value<Json>? body,
-    Value<Object?>? moves,
+    Value<List<Object?>?>? moves,
     Value<DateTime?>? movesOpenedAt,
     Value<int>? rowid,
   }) {
@@ -2031,13 +2031,13 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
 
 typedef $$DocumentsTableCreateCompanionBuilder = DocumentsCompanion Function({
   required String name,
-  required Object body,
+  required Object? body,
   required DateTime savedAt,
   Value<int> rowid,
 });
 typedef $$DocumentsTableUpdateCompanionBuilder = DocumentsCompanion Function({
   Value<String> name,
-  Value<Object> body,
+  Value<Object?> body,
   Value<DateTime> savedAt,
   Value<int> rowid,
 });
@@ -2056,7 +2056,7 @@ class $$DocumentsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnWithTypeConverterFilters<Object, Object, String> get body =>
+  ColumnWithTypeConverterFilters<Object?, Object, String> get body =>
       $composableBuilder(
         column: $table.body,
         builder: (column) => ColumnWithTypeConverterFilters(column),
@@ -2105,7 +2105,7 @@ class $$DocumentsTableAnnotationComposer
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumnWithTypeConverter<Object, String> get body =>
+  GeneratedColumnWithTypeConverter<Object?, String> get body =>
       $composableBuilder(column: $table.body, builder: (column) => column);
 
   GeneratedColumn<DateTime> get savedAt =>
@@ -2144,7 +2144,7 @@ class $$DocumentsTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> name = const Value.absent(),
-                Value<Object> body = const Value.absent(),
+                Value<Object?> body = const Value.absent(),
                 Value<DateTime> savedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DocumentsCompanion(
@@ -2156,7 +2156,7 @@ class $$DocumentsTableTableManager
           createCompanionCallback:
               ({
                 required String name,
-                required Object body,
+                required Object? body,
                 required DateTime savedAt,
                 Value<int> rowid = const Value.absent(),
               }) => DocumentsCompanion.insert(
@@ -2203,7 +2203,7 @@ typedef $$GamesTableCreateCompanionBuilder = GamesCompanion Function({
   required String id,
   required DateTime finishedAt,
   required Json body,
-  Value<Object?> moves,
+  Value<List<Object?>?> moves,
   Value<DateTime?> movesOpenedAt,
   Value<int> rowid,
 });
@@ -2211,7 +2211,7 @@ typedef $$GamesTableUpdateCompanionBuilder = GamesCompanion Function({
   Value<String> id,
   Value<DateTime> finishedAt,
   Value<Json> body,
-  Value<Object?> moves,
+  Value<List<Object?>?> moves,
   Value<DateTime?> movesOpenedAt,
   Value<int> rowid,
 });
@@ -2241,11 +2241,11 @@ class $$GamesTableFilterComposer
         builder: (column) => ColumnWithTypeConverterFilters(column),
       );
 
-  ColumnWithTypeConverterFilters<Object?, Object, String> get moves =>
-      $composableBuilder(
-        column: $table.moves,
-        builder: (column) => ColumnWithTypeConverterFilters(column),
-      );
+  ColumnWithTypeConverterFilters<List<Object?>?, List<Object>?, String>
+  get moves => $composableBuilder(
+    column: $table.moves,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
 
   ColumnFilters<DateTime> get movesOpenedAt => $composableBuilder(
     column: $table.movesOpenedAt,
@@ -2308,7 +2308,7 @@ class $$GamesTableAnnotationComposer
   GeneratedColumnWithTypeConverter<Json, String> get body =>
       $composableBuilder(column: $table.body, builder: (column) => column);
 
-  GeneratedColumnWithTypeConverter<Object?, String> get moves =>
+  GeneratedColumnWithTypeConverter<List<Object?>?, String> get moves =>
       $composableBuilder(column: $table.moves, builder: (column) => column);
 
   GeneratedColumn<DateTime> get movesOpenedAt => $composableBuilder(
@@ -2348,7 +2348,7 @@ class $$GamesTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<DateTime> finishedAt = const Value.absent(),
                 Value<Json> body = const Value.absent(),
-                Value<Object?> moves = const Value.absent(),
+                Value<List<Object?>?> moves = const Value.absent(),
                 Value<DateTime?> movesOpenedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => GamesCompanion(
@@ -2364,7 +2364,7 @@ class $$GamesTableTableManager
                 required String id,
                 required DateTime finishedAt,
                 required Json body,
-                Value<Object?> moves = const Value.absent(),
+                Value<List<Object?>?> moves = const Value.absent(),
                 Value<DateTime?> movesOpenedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => GamesCompanion.insert(

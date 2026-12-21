@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/src/game_kind.dart';
+import 'package:gn_domain/src/kept.dart';
 import 'package:gn_domain/src/rooms/game_rules.dart';
 
 part 'app_config.freezed.dart';
@@ -97,5 +97,5 @@ abstract class TableLook with _$TableLook {
 
 // ignore: one_member_abstracts, a repository like the others.
 abstract interface class ConfigRepository {
-  Future<Result<AppConfig>> load();
+  Kept<AppConfig> current();
 }

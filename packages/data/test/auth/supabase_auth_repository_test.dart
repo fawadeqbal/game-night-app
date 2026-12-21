@@ -12,29 +12,10 @@ import '../helpers.dart';
 class FakeAuth {
   final requests = <http.Request>[];
   bool offline = false;
-  Map<String, Object?> user = {
-    'id': 'u1',
-    'aud': 'authenticated',
-    'created_at': '2026-01-01T00:00:00Z',
-    'app_metadata': <String, Object?>{},
-    'user_metadata': <String, Object?>{},
-    'is_anonymous': false,
-  };
+  Map<String, Object?> user = userWithId('u1');
 
-  Map<String, Object?> session({bool expired = false}) {
-    final now = DateTime.utc(2026).millisecondsSinceEpoch ~/ 1000;
-    final exp = expired ? now - 9000 : now + 100 * 365 * 86400;
-    String part(Object v) =>
-        base64Url.encode(utf8.encode(jsonEncode(v))).replaceAll('=', '');
-    return {
-      'access_token':
-          '${part({'alg': 'HS256'})}.${part({'exp': exp, 'sub': 'u1'})}.x',
-      'refresh_token': 'r1',
-      'token_type': 'bearer',
-      'expires_in': 3600,
-      'user': user,
-    };
-  }
+  Map<String, Object?> session({bool expired = false}) =>
+      sessionOf(user, expired: expired);
 
   Future<http.Response> call(http.Request r) async {
     requests.add(r);

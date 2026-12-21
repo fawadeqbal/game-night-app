@@ -10,6 +10,35 @@ final class SupabaseNotificationsRepository implements NotificationsRepository {
   final Backend _backend;
 
   @override
+  Stream<List<AppNotification>> watch({NotificationCategory? category}) =>
+      _backend.copies!.inbox
+          .watchNotifications(category: category?.name)
+          .map(
+            (rows) => [
+              for (final row in rows)
+                _notification({...row.body, 'read': row.read}),
+            ],
+          );
+
+  @override
+  Stream<Map<NotificationCategory, int>> watchUnread() =>
+      _backend.copies!.inbox.watchUnread().map(
+        (unread) => {
+          for (final category in NotificationCategory.values)
+            category: unread[category.name] ?? 0,
+        },
+      );
+
+  /// The newest hundred, as the server sent them, for the sync.
+  Future<Result<List<Json>>> newest() => _backend.rpc(
+    'notif_list',
+    params: const {'p_limit': newestCount},
+    decode: (json) => asList(asJson(json)['items'], (row) => row),
+  );
+
+  static const newestCount = 100;
+
+  @override
   Future<Result<NotificationPage>> page({
     NotificationCategory? category,
     int? before,
@@ -35,7 +64,7 @@ final class SupabaseNotificationsRepository implements NotificationsRepository {
       _backend.rpc('notif_unread', decode: (json) => json! as int);
 
   @override
-  Future<Result<WaitingCounts>> waiting() => _backend.rpc(
+  Kept<WaitingCounts> waiting() => _backend.kept(
     'inbox_counts',
     decode: (answer) {
       final json = asJson(answer);

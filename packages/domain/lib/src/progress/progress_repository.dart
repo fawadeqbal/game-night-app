@@ -1,9 +1,10 @@
 import 'package:gn_core/gn_core.dart';
+import 'package:gn_domain/src/kept.dart';
 import 'package:gn_domain/src/progress/progress.dart';
 
 /// The player's own level, streak, challenges and wallet.
 abstract interface class ProgressRepository {
-  Future<Result<Progress>> load();
+  Kept<Progress> mine();
 
   Future<Result<DailyReward>> claimDaily();
 
@@ -12,6 +13,9 @@ abstract interface class ProgressRepository {
 
   /// Swaps one of today's challenges for another.
   Future<Result<Progress>> swapChallenge(String challengeId);
+
+  /// The wallet changes kept on this phone, newest first.
+  Stream<List<WalletEntry>> watchWallet();
 
   /// Wallet changes, newest first, 50 at a time. Pass the last id for more.
   Future<Result<List<WalletEntry>>> wallet({int? before});

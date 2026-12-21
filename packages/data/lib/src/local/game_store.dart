@@ -43,7 +43,7 @@ final class GameStore {
         .into(_database.games)
         .insertOnConflictUpdate(
           _companion(row).copyWith(
-            moves: Value(row['moves']),
+            moves: Value(row['moves'] as List?),
             movesOpenedAt: Value(_clock.now().toUtc()),
           ),
         );

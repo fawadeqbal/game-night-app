@@ -28,7 +28,7 @@ void main() {
             'games_together': 3,
           },
         ]),
-      ).all()).value;
+      ).all().load()).value;
       expect(people.single.relation, Relation.received);
       expect(people.single.friendshipId, 'f1');
       expect(people.single.gamesTogether, 3);
@@ -119,7 +119,7 @@ void main() {
           'owner_id': 'u1',
           'trophies': 1,
         }),
-      ).club()).value!;
+      ).club().load()).value!;
       expect(club.badge.emblem, ClubEmblem.lion);
       expect(club.badge.members, 1);
       expect(club.members.single.isOwner, isTrue);
@@ -201,7 +201,7 @@ void main() {
             'startsAt': null,
           },
         ]),
-      ).open()).value;
+      ).open().load()).value;
       expect(open.single.tournament.format, TournamentFormat.roundRobin);
       expect(open.single.joined, isTrue);
     });
@@ -242,7 +242,7 @@ void main() {
             'me': {'points': 20, 'games': 1, 'wins': 0, 'tier': 'bronze'},
           },
         ]),
-      ).history()).value;
+      ).history().load()).value;
       expect(past.first.podium.single.tier, isNull);
       expect(past.first.mine?.reward, const Money(coins: 200, gems: 5));
       expect(past.last.mine?.place, isNull);
@@ -250,21 +250,25 @@ void main() {
     });
 
     test('asks for a leaderboard among friends', () async {
-      final table = (await SupabaseSeasonsRepository(
-        answering([
-          {
-            'user_id': 'u1',
-            'name': 'a',
-            'games': 1,
-            'wins': 1,
-            'best': 12,
-            'avg_score': 12.5,
-            'points': 12,
-            'last_played': _at,
-            'is_me': true,
-          },
-        ]),
-      ).leaderboard(GameKind.carrom, scope: LeaderboardScope.friends)).value;
+      final table =
+          (await SupabaseSeasonsRepository(
+                    answering([
+                      {
+                        'user_id': 'u1',
+                        'name': 'a',
+                        'games': 1,
+                        'wins': 1,
+                        'best': 12,
+                        'avg_score': 12.5,
+                        'points': 12,
+                        'last_played': _at,
+                        'is_me': true,
+                      },
+                    ]),
+                  )
+                  .leaderboard(GameKind.carrom, scope: LeaderboardScope.friends)
+                  .load())
+              .value;
       expect(bodyOf(sent), {'p_game': 'carrom', 'p_scope': 'friends'});
       expect(table.single.average, 12.5);
     });

@@ -11,7 +11,7 @@ final class SupabaseStoreRepository implements StoreRepository {
   final Backend _backend;
 
   @override
-  Future<Result<Store>> store() => _backend.rpc(
+  Kept<Store> store() => _backend.kept(
     'store',
     decode: (answer) {
       final json = asJson(answer);
@@ -36,7 +36,7 @@ final class SupabaseStoreRepository implements StoreRepository {
   );
 
   @override
-  Future<Result<PriceList>> prices() => _backend.rpc(
+  Kept<PriceList> prices() => _backend.kept(
     'game_prices',
     decode: (answer) {
       final json = asJson(answer);
@@ -72,7 +72,7 @@ final class SupabaseStoreRepository implements StoreRepository {
   );
 
   @override
-  Future<Result<Map<BoxKind, List<BoxOdds>>>> boxOdds() => _backend.rpc(
+  Kept<Map<BoxKind, List<BoxOdds>>> boxOdds() => _backend.kept(
     'box_odds',
     decode: (answer) {
       final json = asJson(answer);

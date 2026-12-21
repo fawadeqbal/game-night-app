@@ -18,7 +18,7 @@ void playerContracts() {
   tearDownAll(() => Future.wait([ali.dispose(), sara.dispose()]));
 
   test('profile, looks and standing', () async {
-    final mine = (await ali.profiles.mine()).value;
+    final mine = (await ali.profiles.mine().load()).value;
     expect(mine.userId, ali.id);
     expect(mine.friendCode, isNotEmpty);
 
@@ -44,7 +44,7 @@ void playerContracts() {
     } else {
       (await ali.profiles.removePhoto('${ali.id}/1.jpg')).value;
     }
-    expect((await ali.profiles.mine()).value.photo, isNull);
+    expect((await ali.profiles.mine().load()).value.photo, isNull);
     expect(
       (await ali.profiles.setFriendsCanWatch(allowed: false)).value,
       isFalse,
@@ -57,13 +57,13 @@ void playerContracts() {
   });
 
   test('daily reward, top-up, challenges and wallet', () async {
-    final before = (await sara.progress.load()).value;
+    final before = (await sara.progress.mine().load()).value;
     expect(before.claimedToday, isFalse);
     expect(before.challenges, hasLength(3));
     final reward = (await sara.progress.claimDaily()).value;
     expect(reward.day, 1);
     expect((await sara.progress.claimDaily()).failure, isA<RuleFailure>());
-    expect((await sara.progress.load()).value.claimedToday, isTrue);
+    expect((await sara.progress.mine().load()).value.claimedToday, isTrue);
 
     await sara.give(coins: 50);
     expect((await sara.progress.claimTopUp()).value.balance.coins, 200);
@@ -80,10 +80,10 @@ void playerContracts() {
 
   test('buying, wearing and opening', () async {
     await ali.give(coins: 100000, gems: 1000);
-    final prices = (await ali.store.prices()).value;
-    final store = (await ali.store.store()).value;
+    final prices = (await ali.store.prices().load()).value;
+    final store = (await ali.store.store().load()).value;
     expect(prices.dailyCoins, hasLength(7));
-    expect((await ali.store.boxOdds()).value, hasLength(3));
+    expect((await ali.store.boxOdds().load()).value, hasLength(3));
 
     LookId cheapest(int? Function(LookPrice price) of, Set<LookId> not) =>
         prices.looks.entries
@@ -114,7 +114,7 @@ void playerContracts() {
     expect(boosted.items['boost'], 2);
     (await ali.store.buyItem('freeze', withGems: true)).value;
     expect((await ali.store.useItem('boost')).value.boostGames, isPositive);
-    final coins = (await ali.progress.load()).value.balance.coins;
+    final coins = (await ali.progress.mine().load()).value.balance.coins;
     expect(
       (await ali.store.swapGemsForCoins()).value.balance.coins,
       greaterThan(coins),
@@ -130,7 +130,7 @@ void playerContracts() {
   });
 
   test('stash, activities, calendar and invites', () async {
-    final activities = (await ali.rewards.activities()).value;
+    final activities = (await ali.rewards.activities().load()).value;
     expect(activities.all, isNotEmpty);
     final notDone = activities.all.firstWhere((a) => a.progress < a.goal);
     expect(
@@ -139,24 +139,36 @@ void playerContracts() {
     );
     final day = (await ali.rewards.collectCalendar()).value;
     expect(day.day, 1);
-    expect((await ali.rewards.calendar()).value.claims, 1);
+    expect((await ali.rewards.calendar().load()).value.claims, 1);
 
-    final code = (await ali.rewards.invites()).value.code;
+    final code = (await ali.rewards.invites().load()).value.code;
     final redeemed = (await sara.rewards.redeemInvite(code)).value;
     expect(redeemed.canRedeem, isFalse);
     expect(redeemed.invitedBy, ali.name);
-    expect((await ali.rewards.invites()).value.friends.single.userId, sara.id);
+    expect(
+      (await ali.rewards.invites().load()).value.friends.single.userId,
+      sara.id,
+    );
 
-    final stash = (await sara.rewards.stash()).value;
+    final stash = (await sara.rewards.stash().load()).value;
     expect(stash.waiting, isNotEmpty, reason: 'the invite gift');
     final first = stash.waiting.first;
     expect((await sara.rewards.collect(first.id)).value, first.reward);
     (await sara.rewards.collectAll()).value;
-    expect((await sara.rewards.stash()).value.waiting, isEmpty);
+    expect((await sara.rewards.stash().load()).value.waiting, isEmpty);
+  });
+
+  test('a new phone gets a copy of everything', () async {
+    for (final job in PlayerSync(ali.backend).jobs) {
+      final result = await job.run();
+      expect(result.isOk, isTrue, reason: '${job.name}: $result');
+    }
+    expect(await ali.progress.watchWallet().first, isNotEmpty);
+    expect((await ali.store.store().watch().first)?.value.offers, isNotEmpty);
   });
 
   test("app settings, and the server's clock", () async {
-    final config = (await ali.config.load()).value;
+    final config = (await ali.config.current().load()).value;
     expect(config.games.keys, containsAll(GameKind.values));
     expect(config.tables, isNotEmpty);
     final clock = ServerClock(ali.backend);

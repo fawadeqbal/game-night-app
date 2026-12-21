@@ -35,24 +35,19 @@ final class InboxStore {
 
   /// Replaces the newest page. What the server no longer has in that stretch
   /// was hidden or cleared somewhere else, so it goes here too.
-  Future<void> saveNewest(
-    List<Json> rows, {
-    required bool isAll,
-  }) => _database.transaction(() async {
-    final table = _database.notifications;
-    final oldest = rows.isEmpty ? 0 : rows.last.integer('id');
-    await (_database.delete(table)..where(
-          (n) =>
-              isAll ? const Constant(true) : n.id.isBiggerOrEqualValue(oldest),
-        ))
-        .go();
-    await saveNotifications(rows);
-    final kept = _database.selectOnly(table)
-      ..addColumns([table.id])
-      ..orderBy([OrderingTerm.desc(table.id)])
-      ..limit(InboxStore.kept);
-    await (_database.delete(table)..where((n) => n.id.isNotInQuery(kept))).go();
-  });
+  Future<void> saveNewest(List<Json> rows, {required bool isAll}) =>
+      _database.transaction(() async {
+        final table = _database.notifications;
+        final oldest = rows.isEmpty ? 0 : rows.last.integer('id');
+        await (_database.delete(table)..where(
+              (n) => isAll
+                  ? const Constant(true)
+                  : n.id.isBiggerOrEqualValue(oldest),
+            ))
+            .go();
+        await saveNotifications(rows);
+        await _keepNewest(table, table.id);
+      });
 
   Future<void> saveNotifications(Iterable<Json> rows) => _database.batch(
     (batch) => batch.insertAllOnConflictUpdate(_database.notifications, [
@@ -88,10 +83,28 @@ final class InboxStore {
             ..limit(kept))
           .watch();
 
-  Future<void> saveWallet(Iterable<Json> rows) => _database.batch(
-    (batch) => batch.insertAllOnConflictUpdate(_database.walletEntries, [
-      for (final row in rows)
-        WalletEntriesCompanion.insert(id: Value(row.integer('id')), body: row),
-    ]),
-  );
+  Future<void> saveWallet(Iterable<Json> rows) =>
+      _database.transaction(() async {
+        final table = _database.walletEntries;
+        await _database.batch(
+          (batch) => batch.insertAllOnConflictUpdate(table, [
+            for (final row in rows)
+              WalletEntriesCompanion.insert(
+                id: Value(row.integer('id')),
+                body: row,
+              ),
+          ]),
+        );
+        await _keepNewest(table, table.id);
+      });
+
+  Future<void> _keepNewest(TableInfo<Table, Object?> table, Column<int> id) {
+    final newest = _database.selectOnly(table)
+      ..addColumns([id])
+      ..orderBy([OrderingTerm.desc(id)])
+      ..limit(kept);
+    return (_database.delete(
+      table,
+    )..where((_) => id.isNotInQuery(newest))).go();
+  }
 }

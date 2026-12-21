@@ -14,25 +14,31 @@ void socialContracts() {
   tearDownAll(() => Future.wait([ali.dispose(), sara.dispose()]));
 
   test('from strangers to friends who invite and watch', () async {
-    final code = (await sara.profiles.mine()).value.friendCode;
+    final code = (await sara.profiles.mine().load()).value.friendCode;
     expect((await ali.friends.byCode(code)).value?.userId, sara.id);
     expect((await ali.friends.byCode('ZZZZZZ')).value, isNull);
     final found = (await ali.friends.search(sara.name)).value;
     expect(found.map((p) => p.userId), contains(sara.id));
-    (await ali.friends.suggestions()).value;
+    (await ali.friends.suggestions().load()).value;
 
     await ali.befriend(sara);
-    expect((await ali.friends.all()).value.single.relation, Relation.friend);
+    expect(
+      (await ali.friends.all().load()).value.single.relation,
+      Relation.friend,
+    );
 
     final room = (await ali.rooms.create(const GameRules.kat())).value;
     (await ali.friends.invite(sara.id, code: room)).value;
-    final invite = (await sara.friends.invites()).value.single;
+    final invite = (await sara.friends.invites().load()).value.single;
     expect(invite.code, room);
     expect(invite.isTournament, isFalse);
     (await sara.friends.dismissInvite(invite.id)).value;
-    expect((await sara.friends.invites()).value.single.dismissed, isTrue);
+    expect(
+      (await sara.friends.invites().load()).value.single.dismissed,
+      isTrue,
+    );
     (await sara.friends.declineInvite(invite.id)).value;
-    (await sara.friends.gamesToWatch()).value;
+    (await sara.friends.gamesToWatch().load()).value;
 
     final inbox = (await sara.inbox.page()).value;
     expect(inbox.items, isNotEmpty);
@@ -45,10 +51,10 @@ void socialContracts() {
     (await sara.inbox.markAllRead()).value;
     expect((await sara.inbox.unread()).value, 0);
     expect((await sara.inbox.clearRead()).value, isPositive);
-    (await sara.inbox.waiting()).value;
+    (await sara.inbox.waiting().load()).value;
 
     (await ali.friends.remove(sara.id)).value;
-    expect((await ali.friends.all()).value, isEmpty);
+    expect((await ali.friends.all().load()).value, isEmpty);
   });
 
   test('a club from start to handing it over', () async {
@@ -62,10 +68,10 @@ void socialContracts() {
     expect(preview.inAClub, isFalse);
     expect(preview.badge.emblem, ClubEmblem.lion);
     (await sara.clubs.join(code)).value;
-    final club = (await ali.clubs.club()).value!;
+    final club = (await ali.clubs.club().load()).value!;
     expect(club.members, hasLength(2));
     expect((await ali.clubs.search(name)).value.single.id, club.badge.id);
-    (await ali.clubs.standings()).value;
+    (await ali.clubs.standings().load()).value;
     (await ali.clubs.makeOwner(sara.id)).value;
     (await sara.clubs.remove(ali.id)).value;
 
@@ -110,7 +116,9 @@ void socialContracts() {
     expect(preview.name, 'Friday Cup');
     expect(preview.canJoin, isTrue);
     expect(
-      (await sara.tournaments.open()).value.map((t) => t.tournament.code),
+      (await sara.tournaments.open().load()).value.map(
+        (t) => t.tournament.code,
+      ),
       contains(code),
     );
     (await sara.tournaments.join(code)).value;
@@ -120,7 +128,7 @@ void socialContracts() {
     (await sara.tournaments.join(code)).value;
     (await cups.start(id)).value;
 
-    final mine = (await cups.mine()).value.first;
+    final mine = (await cups.mine().load()).value.first;
     expect(mine.isMyTurn, isTrue);
     expect(mine.players, 2);
     final match = (await cups.byCode(code)).value!.nextFor(ali.id)!;
@@ -135,16 +143,16 @@ void socialContracts() {
   });
 
   test('seasons and leaderboards', () async {
-    final season = (await ali.seasons.current()).value;
+    final season = (await ali.seasons.current().load()).value;
     expect(season.place, isNull);
-    (await ali.seasons.standings()).value;
-    (await ali.seasons.standings(friendsOnly: true)).value;
-    (await ali.seasons.history()).value;
+    (await ali.seasons.standings().load()).value;
+    (await ali.seasons.standings(friendsOnly: true).load()).value;
+    (await ali.seasons.history().load()).value;
     expect((await ali.seasons.news()).value, isEmpty);
-    expect((await ali.seasons.rules()).value.rewards, hasLength(4));
+    expect((await ali.seasons.rules().load()).value.rewards, hasLength(4));
     for (final scope in LeaderboardScope.values) {
-      (await ali.seasons.leaderboard(GameKind.kat, scope: scope)).value;
+      (await ali.seasons.leaderboard(GameKind.kat, scope: scope).load()).value;
     }
-    (await ali.seasons.doubleSixLengths()).value;
+    (await ali.seasons.doubleSixLengths().load()).value;
   });
 }

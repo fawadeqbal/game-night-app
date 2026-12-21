@@ -10,7 +10,7 @@ final class SupabaseRewardsRepository implements RewardsRepository {
   final Backend _backend;
 
   @override
-  Future<Result<Stash>> stash() => _backend.rpc(
+  Kept<Stash> stash() => _backend.kept(
     'stash_list',
     decode: (answer) {
       final json = asJson(answer);
@@ -30,7 +30,7 @@ final class SupabaseRewardsRepository implements RewardsRepository {
   Future<Result<Reward>> collectAll() => _collect('stash_claim_all');
 
   @override
-  Future<Result<Activities>> activities() => _backend.rpc(
+  Kept<Activities> activities() => _backend.kept(
     'activity_list',
     decode: (answer) {
       final json = asJson(answer);
@@ -54,7 +54,7 @@ final class SupabaseRewardsRepository implements RewardsRepository {
       );
 
   @override
-  Future<Result<RewardCalendar>> calendar() => _backend.rpc(
+  Kept<RewardCalendar> calendar() => _backend.kept(
     'my_calendar',
     decode: (answer) {
       final json = asJson(answer);
@@ -92,8 +92,7 @@ final class SupabaseRewardsRepository implements RewardsRepository {
   );
 
   @override
-  Future<Result<Invites>> invites() =>
-      _backend.rpc('referral_info', decode: _invites);
+  Kept<Invites> invites() => _backend.kept('referral_info', decode: _invites);
 
   @override
   Future<Result<Invites>> redeemInvite(String code) => _backend.rpc(

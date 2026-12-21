@@ -9,7 +9,7 @@ final class SupabaseClubsRepository implements ClubsRepository {
   final Backend _backend;
 
   @override
-  Future<Result<Club?>> club({String? id}) => _backend.rpc(
+  Kept<Club?> club({String? id}) => _backend.kept(
     'club_card',
     params: {'p_club': id},
     decode: (json) => json == null ? null : _club(asJson(json)),
@@ -39,7 +39,7 @@ final class SupabaseClubsRepository implements ClubsRepository {
   );
 
   @override
-  Future<Result<List<ClubStanding>>> standings({String? month}) => _backend.rpc(
+  Kept<List<ClubStanding>> standings({String? month}) => _backend.kept(
     'club_board',
     params: {'p_month': month},
     decode: (json) => asList(

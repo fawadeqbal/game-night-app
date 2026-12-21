@@ -71,10 +71,14 @@ abstract class DiceFairness with _$DiceFairness {
 
 /// Finished games.
 abstract interface class HistoryRepository {
+  /// The games kept on this phone, newest first, now and after every change.
+  Stream<List<GameRecord>> watchMine();
+
   /// The player's games, newest first. Pass the last one's time for more.
   Future<Result<List<GameRecord>>> mine({DateTime? before, int limit = 50});
 
   /// One game with its moves. Null when it isn't there or can't be seen.
+  /// Without a connection, the one kept on this phone.
   Future<Result<GameRecord?>> game(String id);
 
   /// The game a room just finished.
