@@ -3,27 +3,37 @@ import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/services.dart';
 import 'package:game_night/bootstrap/crashlytics_reporter.dart';
 import 'package:game_night/bootstrap/error_handlers.dart';
 import 'package:game_night/bootstrap/firebase_settings.dart';
+import 'package:game_night/bootstrap/live_services.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Starts the app inside a guarded zone, so no error goes unreported.
 ///
-/// Every entry point calls this; [app] builds the root widget once the
-/// crash reporter is ready.
-void bootstrap(Widget Function() app) {
+/// Every entry point calls this. [app] shows once the crash reporter and the
+/// services are ready; until then the launch screen stays.
+void bootstrap(Widget app) {
   CrashReporter crash = LogCrashReporter(debugPrint);
   runZonedGuarded(() {
     WidgetsFlutterBinding.ensureInitialized();
-    unawaited(
-      _crashReporter().then((ready) {
-        crash = ready;
-        installErrorHandlers(ready);
-        runApp(app());
-      }),
-    );
+    unawaited(() async {
+      crash = await _crashReporter();
+      installErrorHandlers(crash);
+      final services = await liveServices(crash);
+      services.auth.watch().listen(
+        (account) => unawaited(crash.setUser(account?.id)),
+      );
+      runApp(
+        ProviderScope(
+          overrides: [servicesProvider.overrideWithValue(services)],
+          child: app,
+        ),
+      );
+    }());
   }, (error, stack) => unawaited(crash.record(error, stack, fatal: true)));
 }
 

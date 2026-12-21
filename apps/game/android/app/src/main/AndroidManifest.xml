@@ -2,7 +2,8 @@
     <!-- Release builds need this too: the debug manifest only covers debug. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="game_night"
+        android:label="Game Night"
+        android:allowBackup="false"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -25,6 +26,15 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <!-- Links to the website open in the app. Android checks this with
+                 /.well-known/assetlinks.json on the site; until that is there,
+                 the player turns it on in the phone's settings. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="gamenight.fawadiqbal.dev"/>
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

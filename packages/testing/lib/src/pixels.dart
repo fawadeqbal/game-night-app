@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_testing/src/workspace.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How far a Flutter render is from a web reference shot.
@@ -101,20 +102,78 @@ Future<PixelDiff> diffAgainstWeb(
   await tester.pumpAndSettle();
   final boundary =
       key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-  return (await tester.runAsync(() async {
-    final mine = await boundary.toImage();
-    final codec = await ui.instantiateImageCodec(
-      File(reference).readAsBytesSync(),
-    );
-    final web = (await codec.getNextFrame()).image;
-    expect((mine.width, mine.height), (web.width, web.height));
-    // DUMP_DIR=/tmp/x flutter test ... writes each render, for a side by side.
-    final dump = Platform.environment['DUMP_DIR'];
-    if (dump != null) {
-      final png = await mine.toByteData(format: ui.ImageByteFormat.png);
-      File('$dump/${reference.split('/').last}')
-          .writeAsBytesSync(png!.buffer.asUint8List());
-    }
-    return _compare(await _rgba(mine), await _rgba(web));
-  }))!;
+  return _diff(tester, boundary, reference);
 }
+
+/// How far what is on the screen now is from [reference], a shot of a whole
+/// page such as `base/auth/email.png`. Set the view to its size first, with
+/// [usePhone].
+Future<PixelDiff> screenAgainstWeb(WidgetTester tester, String reference) =>
+    _diff(
+      tester,
+      _boundaryOf(tester),
+      '${workspace.path}/test/reference/$reference',
+    );
+
+/// A phone of [size], 1x and with real shadows, for the rest of the test.
+void usePhone(WidgetTester tester, [Size size = const Size(390, 844)]) {
+  tester.view
+    ..physicalSize = size
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  debugDisableShadows = false;
+  addTearDown(() => debugDisableShadows = true);
+}
+
+/// Saves what is on the screen as a PNG, twice as sharp, to show to people.
+Future<void> shoot(WidgetTester tester, String file) async {
+  final boundary = _boundaryOf(tester);
+  await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: 2);
+    final png = await image.toByteData(format: ui.ImageByteFormat.png);
+    File(file)
+      ..parent.createSync(recursive: true)
+      ..writeAsBytesSync(png!.buffer.asUint8List());
+  });
+}
+
+/// Wrap the app in this for [screenAgainstWeb] and [shoot].
+class ScreenShot extends StatelessWidget {
+  const ScreenShot({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(child: child);
+}
+
+RenderRepaintBoundary _boundaryOf(WidgetTester tester) =>
+    tester.renderObject<RenderRepaintBoundary>(
+      find
+          .descendant(
+            of: find.byType(ScreenShot),
+            matching: find.byType(RepaintBoundary),
+          )
+          .first,
+    );
+
+Future<PixelDiff> _diff(
+  WidgetTester tester,
+  RenderRepaintBoundary boundary,
+  String reference,
+) async => (await tester.runAsync(() async {
+  final mine = await boundary.toImage();
+  final codec = await ui.instantiateImageCodec(
+    File(reference).readAsBytesSync(),
+  );
+  final web = (await codec.getNextFrame()).image;
+  expect((mine.width, mine.height), (web.width, web.height));
+  // DUMP_DIR=/tmp/x flutter test ... writes each render, for a side by side.
+  final dump = Platform.environment['DUMP_DIR'];
+  if (dump != null) {
+    final png = await mine.toByteData(format: ui.ImageByteFormat.png);
+    File('$dump/${reference.split('/').last}')
+        .writeAsBytesSync(png!.buffer.asUint8List());
+  }
+  return _compare(await _rgba(mine), await _rgba(web));
+}))!;

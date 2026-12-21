@@ -1,8 +1,15 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/services.dart';
+import 'package:game_night/features/shell/maintenance_screen.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/router/app_router.dart';
+import 'package:gn_design_system/gn_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The root widget. Theme, router and providers arrive in F2 to F4.
-class GameNightApp extends StatelessWidget {
+/// The root widget: theme, language and router.
+class GameNightApp extends ConsumerStatefulWidget {
   const GameNightApp({super.key, this.locale});
 
   /// Forces a language (tests, the in-app language switch); null follows
@@ -10,23 +17,36 @@ class GameNightApp extends StatelessWidget {
   final Locale? locale;
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      debugShowCheckedModeBanner: false,
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: const _Placeholder(),
-    );
-  }
+  ConsumerState<GameNightApp> createState() => _GameNightAppState();
 }
 
-class _Placeholder extends StatelessWidget {
-  const _Placeholder();
+class _GameNightAppState extends ConsumerState<GameNightApp> {
+  /// Coming back to the app renews what is old.
+  late final _life = AppLifecycleListener(
+    onResume: () => unawaited(ref.read(servicesProvider).refresh()),
+  );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Center(child: Text(AppLocalizations.of(context).appTitle)),
+  void initState() {
+    super.initState();
+    _life;
+  }
+
+  @override
+  void dispose() {
+    _life.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MaterialApp.router(
+    onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+    debugShowCheckedModeBanner: false,
+    theme: GameTheme.build(Board.classic, Brightness.light),
+    locale: widget.locale,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    routerConfig: ref.watch(routerProvider),
+    builder: (context, screen) => MaintenanceGate(child: screen!),
   );
 }

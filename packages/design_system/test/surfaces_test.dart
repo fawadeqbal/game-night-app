@@ -1,9 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_testing/gn_testing.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'helpers/fonts.dart';
-import 'helpers/pixels.dart';
 import 'helpers/square.dart';
 
 void _tap() {}

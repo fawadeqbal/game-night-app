@@ -1,0 +1,60 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/app.dart';
+import 'package:game_night/app/services.dart';
+import 'package:game_night/router/app_router.dart';
+import 'package:game_night/router/navigation.dart';
+import 'package:gn_testing/gn_testing.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'fake_services.dart';
+
+/// The whole app over [fakes], and a hand on its router.
+Future<TestApp> pumpApp(
+  WidgetTester tester,
+  FakeServices fakes, {
+  Locale locale = const Locale('en'),
+}) async {
+  final container = ProviderContainer(
+    overrides: [servicesProvider.overrideWithValue(fakes.services)],
+  );
+  addTearDown(container.dispose);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: ScreenShot(child: GameNightApp(locale: locale)),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return TestApp(tester, container.read(routerProvider));
+}
+
+final class TestApp {
+  TestApp(this._tester, this.router);
+
+  final WidgetTester _tester;
+  final GoRouter router;
+
+  AppNavigation get navigation => AppNavigation(router);
+
+  /// From home to the screen on show.
+  List<String> get path => navigation.path;
+
+  Future<void> open(String location) async {
+    navigation.open(location);
+    await _tester.pumpAndSettle();
+  }
+
+  /// A link from outside the app.
+  Future<void> link(String location) async {
+    router.go(location);
+    await _tester.pumpAndSettle();
+  }
+
+  /// The phone's own Back.
+  Future<void> back() async {
+    await _tester.binding.handlePopRoute();
+    await _tester.pumpAndSettle();
+  }
+}
