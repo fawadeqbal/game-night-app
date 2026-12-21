@@ -1,1 +1,39 @@
-# game-night-app
+# Game Night app (Flutter)
+
+The iOS and Android app for Game Night. It sits next to the web app ([fawadeqbal/ludo-game](https://github.com/fawadeqbal/ludo-game)), which stays as it is. Both apps share one Supabase backend, so players on either app play together.
+
+- **Plan and tracker:** [ludo-game/docs/flutter/PLAN.md](https://github.com/fawadeqbal/ludo-game/blob/main/docs/flutter/PLAN.md)
+- **Design tokens (pixel-perfect source):** [ludo-game/docs/flutter/DESIGN_TOKENS.md](https://github.com/fawadeqbal/ludo-game/blob/main/docs/flutter/DESIGN_TOKENS.md)
+- **Database:** migrations live in `ludo-game/supabase/migrations`. This repo never changes the database.
+
+## Layout
+
+```
+apps/game                 the player app
+packages/core             Result, Failure, logging, clock, l10n helpers
+packages/domain           pure Dart entities and repository interfaces
+packages/game_engines     GameEngine interface + the rules of each game
+packages/data             Supabase repositories (the only Supabase import)
+packages/design_system    tokens, board themes, shared widgets
+packages/game_render      board renderers (widgets and Flame)
+```
+
+Dependencies point down only: `app → features → domain`; `data` implements `domain`; `domain` imports neither Flutter nor Supabase.
+
+## Run
+
+Flutter 3.50.3 (stable). This is a Dart pub workspace, so one `flutter pub get` at the root resolves everything.
+
+```
+flutter pub get
+flutter analyze
+cd apps/game && flutter run \
+  --dart-define=SUPABASE_URL=https://<project>.supabase.co \
+  --dart-define=SUPABASE_ANON_KEY=<publishable key>
+```
+
+Never commit keys.
+
+## Rules
+
+See section 4 of the plan. In short: no colours or sizes outside `design_system`, no Supabase outside `data`, no logic in widgets, files ≤ 400 lines, one task id per PR (`F2.3: Button component`).
