@@ -1,4 +1,5 @@
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_widgetbook/use_cases/buttons.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -19,6 +20,29 @@ class GameNightWidgetbook extends StatelessWidget {
         home: Scaffold(body: child),
       ),
       directories: [
+        WidgetbookFolder(
+          name: 'Buttons',
+          children: [
+            WidgetbookComponent(
+              name: 'GameButton',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'All kinds',
+                  builder: gameButtonsUseCase,
+                ),
+              ],
+            ),
+            WidgetbookComponent(
+              name: 'BigButton',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'All kinds',
+                  builder: bigButtonsUseCase,
+                ),
+              ],
+            ),
+          ],
+        ),
         WidgetbookFolder(
           name: 'Tokens',
           children: [

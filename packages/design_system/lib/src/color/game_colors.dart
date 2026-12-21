@@ -87,6 +87,31 @@ final class GameColors extends ThemeExtension<GameColors> {
     );
   }
 
+  /// The same tokens on a light surface (gold, teal and light cards and
+  /// buttons). These keep their light-mode text colours on every board and
+  /// in dark mode, so text stays readable on them (the web's long `:is(...)`
+  /// rule near the end of css/app.css).
+  GameColors get onLight => GameColors(
+    board: board,
+    felt: felt,
+    felt2: felt2,
+    rim: rim,
+    tint: tint,
+    card: const Color(0xFFFFFAF1),
+    soft: const Color(0x142A1418),
+    line: const Color(0x242A1418),
+    ink: const Color(0xFF2A1418),
+    muted: const Color(0xFF4A2A2E),
+    shade: shade,
+    trophy: trophy,
+    trophyHi: trophyHi,
+    accent: accent,
+    accentInk: accentInk,
+    accentText: accentText,
+    accentSoft: accentSoft,
+    bad: const Color(0xFF8F1D12),
+  );
+
   /// The tokens in force where [context] is. Every app theme carries them.
   static GameColors of(BuildContext context) =>
       Theme.of(context).extension<GameColors>()!;

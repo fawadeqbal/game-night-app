@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,4 +48,43 @@ abstract final class Shadows {
     width: 2,
     strokeAlign: BorderSide.strokeAlignInside,
   );
+}
+
+/// Paints CSS box shadows for a rounded box: only outside the box, as CSS
+/// does. Flutter's [BoxDecoration.boxShadow] also fills under the box, which
+/// shows through a see-through fill.
+class OutsideShadows extends CustomPainter {
+  const OutsideShadows({required this.shadows, required this.radius});
+
+  /// Bottom-most first.
+  final List<BoxShadow> shadows;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(radius),
+    );
+    canvas
+      ..save()
+      ..clipPath(
+        Path.combine(
+          PathOperation.difference,
+          Path()..addRect((Offset.zero & size).inflate(200)),
+          Path()..addRRect(box),
+        ),
+      );
+    for (final s in shadows) {
+      canvas.drawRRect(
+        box.shift(s.offset).inflate(s.spreadRadius),
+        s.toPaint(),
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(OutsideShadows old) =>
+      old.radius != radius || !listEquals(old.shadows, shadows);
 }
