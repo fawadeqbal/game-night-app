@@ -14,3 +14,5 @@ coverage/
 .env
 *.env
 __pycache__/
+env/*.json
+!env/*.example.json
