@@ -18,3 +18,7 @@ flutter build apk --release --dart-define-from-file=../../env/prod.json
 | `FIREBASE_ANDROID_APP_ID`, `FIREBASE_IOS_APP_ID` | The app ids of the Android and iOS apps registered in that Firebase project. |
 
 CI builds with the example files, so a build never needs a secret.
+
+## Local backend for the dev flavor
+
+`tool/local_supabase.sh` starts Supabase in Docker with every migration from `ludo-game` at the commit in `supabase/WEB_REF`, then prints the URL and anon key for `env/dev.json`. `tool/local_supabase.sh stop` removes it. To test against newer migrations, bump `supabase/WEB_REF` in a PR.

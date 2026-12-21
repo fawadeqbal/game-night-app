@@ -89,3 +89,19 @@ jobs:
         run: |
           flutter pub get
           flutter build ios --debug --no-codesign --dart-define-from-file=../../env/dev.example.json
+
+  backend:
+    # Production schema (ludo-game migrations at supabase/WEB_REF) on a local
+    # Supabase; data-layer integration tests join this job from F4.
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start local Supabase with all migrations
+        run: bash tool/local_supabase.sh
+      - name: Smoke test
+        run: bash tool/local_supabase_check.sh
