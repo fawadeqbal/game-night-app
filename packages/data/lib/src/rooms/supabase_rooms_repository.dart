@@ -37,33 +37,21 @@ final class SupabaseRoomsRepository implements RoomsRepository {
 
   @override
   Future<Result<RoomSnapshot?>> load(String code) => _backend.guard(() async {
-    final client = _backend.client;
-    final row = await client
+    final row = await _backend.client
         .from('game_rooms')
-        .select()
+        .select(
+          '*, players:room_players(*), last_move:room_events(*), '
+          'newest:room_events(id)',
+        )
         .eq('code', code.trim().toUpperCase())
+        .eq('last_move.kind', 'roll')
+        .order('seat', referencedTable: 'players', ascending: true)
+        .order('id', referencedTable: 'last_move', ascending: false)
+        .limit(1, referencedTable: 'last_move')
+        .order('id', referencedTable: 'newest', ascending: false)
+        .limit(30, referencedTable: 'newest')
         .maybeSingle();
-    if (row == null) return null;
-    final room = roomFromRow(row);
-    final (players, moves) = await (
-      client
-          .from('room_players')
-          .select()
-          .eq('room_id', room.id)
-          .order('seat', ascending: true),
-      client
-          .from('room_events')
-          .select()
-          .eq('room_id', room.id)
-          .eq('kind', 'roll')
-          .order('id', ascending: false)
-          .limit(1),
-    ).wait;
-    return RoomSnapshot(
-      room: room,
-      players: asList(players, playerFromRow),
-      lastMove: asList(moves, eventFromRow).firstOrNull,
-    );
+    return row == null ? null : snapshotFromRow(row);
   });
 
   @override
@@ -79,6 +67,23 @@ final class SupabaseRoomsRepository implements RoomsRepository {
           eventFromRow,
         ),
       );
+
+  @override
+  Future<Result<List<RoomMessage>>> messages(String roomId, {int after = 0}) =>
+      _backend.guard(() async {
+        final rows = await _backend.client
+            .from('room_messages')
+            .select()
+            .eq('room_id', roomId)
+            .gt('id', after)
+            .order('id', ascending: false)
+            .limit(60);
+        return asList(rows, messageFromRow).reversed.toList();
+      });
+
+  @override
+  Future<Result<void>> say(String roomId, RoomMessageKind kind, String body) =>
+      _run('room_say', roomId, {'p_kind': kind.name, 'p_body': body});
 
   @override
   Future<Result<List<RoomSummary>>> mine({

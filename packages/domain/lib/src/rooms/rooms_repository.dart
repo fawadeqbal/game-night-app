@@ -2,6 +2,7 @@ import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/src/game_kind.dart';
 import 'package:gn_domain/src/rooms/game_rules.dart';
 import 'package:gn_domain/src/rooms/room.dart';
+import 'package:gn_domain/src/rooms/room_channel.dart';
 
 /// What the server answers when a phone says its board is ready.
 enum BoardReady {
@@ -35,6 +36,11 @@ abstract interface class RoomsRepository {
 
   /// What happened after event [after], oldest first.
   Future<Result<List<RoomEvent>>> events(String roomId, {required int after});
+
+  /// The chat after message [after], oldest first, at most the newest 60.
+  Future<Result<List<RoomMessage>>> messages(String roomId, {int after = 0});
+
+  Future<Result<void>> say(String roomId, RoomMessageKind kind, String body);
 
   Future<Result<List<RoomSummary>>> mine({
     Set<RoomStatus> statuses = const {RoomStatus.lobby, RoomStatus.playing},

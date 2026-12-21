@@ -72,31 +72,36 @@ void main() {
 
   test('loads a room with its players and newest move', () async {
     final rooms = answering(
-      (table) => switch (table) {
-        'game_rooms' => [_room()],
-        'room_players' => [
-          {'user_id': 'u1', 'name': 'Ali', 'seat': 0, 'score': 3, 'missed': 0},
-          {
-            'user_id': 'u2',
-            'name': 'Sara',
-            'seat': 1,
-            'score': 5,
-            'missed': 1,
-            'forfeit': true,
-          },
-        ],
-        _ => [
-          {
-            'id': 41,
-            'kind': 'roll',
-            'round': 2,
-            'seat': 0,
-            'user_id': 'u1',
-            'created_at': _at,
-            'data': {'n': 6},
-          },
-        ],
-      },
+      (_) => [
+        _room({
+          'players': [
+            {'user_id': 'u1', 'name': 'Ali', 'seat': 0, 'score': 3},
+            {
+              'user_id': 'u2',
+              'name': 'Sara',
+              'seat': 1,
+              'score': 5,
+              'missed': 1,
+              'forfeit': true,
+            },
+          ],
+          'last_move': [
+            {
+              'id': 41,
+              'kind': 'roll',
+              'round': 2,
+              'seat': 0,
+              'user_id': 'u1',
+              'created_at': _at,
+              'data': {'n': 6},
+            },
+          ],
+          'newest': [
+            {'id': 43},
+            {'id': 41},
+          ],
+        }),
+      ],
     );
     final snapshot = (await rooms.load(' abc123 ')).value!;
 
@@ -107,12 +112,13 @@ void main() {
     expect(snapshot.turnPlayer?.name, 'Sara');
     expect(snapshot.player('u2')?.forfeited, isTrue);
     expect(snapshot.lastMove?.id, 41);
+    expect(snapshot.newestEvents, [43, 41]);
+    expect(sent, hasLength(1));
   });
 
-  test('a closed room loads as nothing and asks for nothing more', () async {
+  test('a closed room loads as nothing', () async {
     final rooms = answering((_) => <Object?>[]);
     expect((await rooms.load('ABC123')).value, isNull);
-    expect(sent, hasLength(1));
   });
 
   test('asks only for the events it missed', () async {

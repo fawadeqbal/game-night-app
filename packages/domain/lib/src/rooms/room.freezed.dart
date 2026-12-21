@@ -960,7 +960,9 @@ mixin _$RoomSnapshot {
 
  Room get room;/// In seat order.
  List<RoomPlayer> get players;/// The newest roll, move or shot, to put the board where it left it.
- RoomEvent? get lastMove;
+ RoomEvent? get lastMove;/// Ids of the newest events, newest first. A phone that hasn't had one of
+/// them has missed something.
+ List<int> get newestEvents;
 /// Create a copy of RoomSnapshot
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -972,20 +974,20 @@ $RoomSnapshotCopyWith<RoomSnapshot> get copyWith => _$RoomSnapshotCopyWithImpl<R
 @override
 bool operator ==(Object other) {
   final _this = this as RoomSnapshot;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RoomSnapshot&&(identical(other.room, _this.room) || other.room == _this.room)&&const DeepCollectionEquality().equals(other.players, _this.players)&&(identical(other.lastMove, _this.lastMove) || other.lastMove == _this.lastMove));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RoomSnapshot&&(identical(other.room, _this.room) || other.room == _this.room)&&const DeepCollectionEquality().equals(other.players, _this.players)&&(identical(other.lastMove, _this.lastMove) || other.lastMove == _this.lastMove)&&const DeepCollectionEquality().equals(other.newestEvents, _this.newestEvents));
 }
 
 
 @override
 int get hashCode {
   final _this = this as RoomSnapshot;
-  return Object.hash(runtimeType,_this.room,const DeepCollectionEquality().hash(_this.players),_this.lastMove);
+  return Object.hash(runtimeType,_this.room,const DeepCollectionEquality().hash(_this.players),_this.lastMove,const DeepCollectionEquality().hash(_this.newestEvents));
 }
 
 @override
 String toString() {
   final _this = this as RoomSnapshot;
-  return 'RoomSnapshot(room: ${_this.room}, players: ${_this.players}, lastMove: ${_this.lastMove})';
+  return 'RoomSnapshot(room: ${_this.room}, players: ${_this.players}, lastMove: ${_this.lastMove}, newestEvents: ${_this.newestEvents})';
 }
 
 
@@ -996,7 +998,7 @@ abstract mixin class $RoomSnapshotCopyWith<$Res>  {
   factory $RoomSnapshotCopyWith(RoomSnapshot value, $Res Function(RoomSnapshot) _then) = _$RoomSnapshotCopyWithImpl;
 @useResult
 $Res call({
- Room room, List<RoomPlayer> players, RoomEvent? lastMove
+ Room room, List<RoomPlayer> players, RoomEvent? lastMove, List<int> newestEvents
 });
 
 
@@ -1013,12 +1015,13 @@ class _$RoomSnapshotCopyWithImpl<$Res>
 
 /// Create a copy of RoomSnapshot
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? room = null,Object? players = null,Object? lastMove = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? room = null,Object? players = null,Object? lastMove = freezed,Object? newestEvents = null,}) {
   return _then(RoomSnapshot(
 room: null == room ? _self.room : room // ignore: cast_nullable_to_non_nullable
 as Room,players: null == players ? _self.players : players // ignore: cast_nullable_to_non_nullable
 as List<RoomPlayer>,lastMove: freezed == lastMove ? _self.lastMove : lastMove // ignore: cast_nullable_to_non_nullable
-as RoomEvent?,
+as RoomEvent?,newestEvents: null == newestEvents ? _self.newestEvents : newestEvents // ignore: cast_nullable_to_non_nullable
+as List<int>,
   ));
 }
 /// Create a copy of RoomSnapshot
@@ -1124,10 +1127,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Room room,  List<RoomPlayer> players,  RoomEvent? lastMove)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Room room,  List<RoomPlayer> players,  RoomEvent? lastMove,  List<int> newestEvents)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RoomSnapshot() when $default != null:
-return $default(_that.room,_that.players,_that.lastMove);case _:
+return $default(_that.room,_that.players,_that.lastMove,_that.newestEvents);case _:
   return orElse();
 
 }
@@ -1145,10 +1148,10 @@ return $default(_that.room,_that.players,_that.lastMove);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Room room,  List<RoomPlayer> players,  RoomEvent? lastMove)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Room room,  List<RoomPlayer> players,  RoomEvent? lastMove,  List<int> newestEvents)  $default,) {final _that = this;
 switch (_that) {
 case _RoomSnapshot():
-return $default(_that.room,_that.players,_that.lastMove);case _:
+return $default(_that.room,_that.players,_that.lastMove,_that.newestEvents);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1165,10 +1168,10 @@ return $default(_that.room,_that.players,_that.lastMove);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Room room,  List<RoomPlayer> players,  RoomEvent? lastMove)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Room room,  List<RoomPlayer> players,  RoomEvent? lastMove,  List<int> newestEvents)?  $default,) {final _that = this;
 switch (_that) {
 case _RoomSnapshot() when $default != null:
-return $default(_that.room,_that.players,_that.lastMove);case _:
+return $default(_that.room,_that.players,_that.lastMove,_that.newestEvents);case _:
   return null;
 
 }
@@ -1180,7 +1183,7 @@ return $default(_that.room,_that.players,_that.lastMove);case _:
 
 
 class _RoomSnapshot extends RoomSnapshot {
-  const _RoomSnapshot({required this.room, required  List<RoomPlayer> players, this.lastMove}): _players = players,super._();
+  const _RoomSnapshot({required this.room, required  List<RoomPlayer> players, this.lastMove,  List<int> newestEvents = const <int>[]}): _players = players,_newestEvents = newestEvents,super._();
   
 
 @override final  Room room;
@@ -1195,6 +1198,17 @@ class _RoomSnapshot extends RoomSnapshot {
 
 /// The newest roll, move or shot, to put the board where it left it.
 @override final  RoomEvent? lastMove;
+/// Ids of the newest events, newest first. A phone that hasn't had one of
+/// them has missed something.
+ final  List<int> _newestEvents;
+/// Ids of the newest events, newest first. A phone that hasn't had one of
+/// them has missed something.
+@override@JsonKey() List<int> get newestEvents {
+  if (_newestEvents is EqualUnmodifiableListView) return _newestEvents;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_newestEvents);
+}
+
 
 /// Create a copy of RoomSnapshot
 /// with the given fields replaced by the non-null parameter values.
@@ -1206,18 +1220,18 @@ _$RoomSnapshotCopyWith<_RoomSnapshot> get copyWith => __$RoomSnapshotCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RoomSnapshot&&(identical(other.room, room) || other.room == room)&&const DeepCollectionEquality().equals(other.players, _players)&&(identical(other.lastMove, lastMove) || other.lastMove == lastMove));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RoomSnapshot&&(identical(other.room, room) || other.room == room)&&const DeepCollectionEquality().equals(other.players, _players)&&(identical(other.lastMove, lastMove) || other.lastMove == lastMove)&&const DeepCollectionEquality().equals(other.newestEvents, _newestEvents));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,room,const DeepCollectionEquality().hash(_players),lastMove);
+    return Object.hash(runtimeType,room,const DeepCollectionEquality().hash(_players),lastMove,const DeepCollectionEquality().hash(_newestEvents));
 }
 
 @override
 String toString() {
-    return 'RoomSnapshot(room: $room, players: $players, lastMove: $lastMove)';
+    return 'RoomSnapshot(room: $room, players: $players, lastMove: $lastMove, newestEvents: $newestEvents)';
 }
 
 
@@ -1228,7 +1242,7 @@ abstract mixin class _$RoomSnapshotCopyWith<$Res> implements $RoomSnapshotCopyWi
   factory _$RoomSnapshotCopyWith(_RoomSnapshot value, $Res Function(_RoomSnapshot) _then) = __$RoomSnapshotCopyWithImpl;
 @override @useResult
 $Res call({
- Room room, List<RoomPlayer> players, RoomEvent? lastMove
+ Room room, List<RoomPlayer> players, RoomEvent? lastMove, List<int> newestEvents
 });
 
 
@@ -1245,12 +1259,13 @@ class __$RoomSnapshotCopyWithImpl<$Res>
 
 /// Create a copy of RoomSnapshot
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? room = null,Object? players = null,Object? lastMove = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? room = null,Object? players = null,Object? lastMove = freezed,Object? newestEvents = null,}) {
   return _then(_RoomSnapshot(
 room: null == room ? _self.room : room // ignore: cast_nullable_to_non_nullable
 as Room,players: null == players ? _self._players : players // ignore: cast_nullable_to_non_nullable
 as List<RoomPlayer>,lastMove: freezed == lastMove ? _self.lastMove : lastMove // ignore: cast_nullable_to_non_nullable
-as RoomEvent?,
+as RoomEvent?,newestEvents: null == newestEvents ? _self._newestEvents : newestEvents // ignore: cast_nullable_to_non_nullable
+as List<int>,
   ));
 }
 
