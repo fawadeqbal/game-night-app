@@ -1,3 +1,4 @@
+import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -21,6 +22,15 @@ class GameNightWidgetbook extends StatelessWidget {
         WidgetbookFolder(
           name: 'Tokens',
           children: [
+            WidgetbookComponent(
+              name: 'Felt',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'Table background',
+                  builder: (context) => const SizedBox.expand(child: Felt()),
+                ),
+              ],
+            ),
             WidgetbookComponent(
               name: 'Radii',
               useCases: [
@@ -59,8 +69,12 @@ class GameNightWidgetbook extends StatelessWidget {
           themeBuilder: (context, theme, child) =>
               Theme(data: theme, child: child),
           themes: [
-            WidgetbookTheme(name: 'Light', data: ThemeData.light()),
-            WidgetbookTheme(name: 'Dark', data: ThemeData.dark()),
+            for (final mode in [Brightness.light, Brightness.dark])
+              for (final board in Board.values)
+                WidgetbookTheme(
+                  name: '${board.name} ${mode.name}',
+                  data: GameTheme.build(board, mode),
+                ),
           ],
         ),
         TextScaleAddon(min: 1, max: 2),

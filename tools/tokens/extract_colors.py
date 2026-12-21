@@ -20,7 +20,8 @@ BOARDS = ['classic', 'emerald', 'ocean', 'midnight', 'royal', 'wood', 'sunset',
           'sakura', 'desert', 'arctic', 'galaxy', 'arcade']
 TOKENS = ['felt', 'felt2', 'rim', 'tint', 'card', 'soft', 'line', 'ink', 'muted',
           'shade', 'trophy', 'trophy-hi', 'accent', 'accent-ink', 'accent-text',
-          'accent-soft', 'gold', 'gold-ink', 'gold-edge', 'bad', 'on-felt', 'die', 'pip']
+          'accent-soft', 'gold', 'gold-ink', 'gold-edge', 'bad', 'on-felt', 'die', 'pip',
+          'sk0', 'sk1', 'sk2', 'sk3', 'sk4']
 
 JS = """([boards, tokens]) => {
   const c = document.createElement('canvas'); c.width = c.height = 1;

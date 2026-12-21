@@ -44,6 +44,18 @@ enum Board {
       felt2Dark: Color(0xFF7D1426),
       rimDark: Color(0xFF2C1A10),
     ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFFB98A5E),
+        Color(0xFF7F9772),
+        Color(0xFFC8A466),
+        Color(0xFF6F8B98),
+        Color(0xFFAE7259),
+      ],
+      number: Color(0xB82A180A),
+      numberHighlight: Color(0x6BFFF0D7),
+      grain: 0.55,
+    ),
   ),
   emerald(
     BoardPalette(
@@ -51,12 +63,36 @@ enum Board {
       felt2: Color(0xFF1D8A50),
       rim: Color(0xFF4A2E18),
     ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFF3F8F5C),
+        Color(0xFF78B06C),
+        Color(0xFF2E7350),
+        Color(0xFF9CC77D),
+        Color(0xFF4F9A6A),
+      ],
+      number: Color(0xBF082212),
+      numberHighlight: Color(0x59E1FFE6),
+      grain: 0.25,
+    ),
   ),
   ocean(
     BoardPalette(
       felt: Color(0xFF0D3F6B),
       felt2: Color(0xFF1A6AA8),
       rim: Color(0xFF2C2A3A),
+    ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFF3D7FB0),
+        Color(0xFF68A8D0),
+        Color(0xFF2F6A99),
+        Color(0xFF8CC0DE),
+        Color(0xFF4A8CBD),
+      ],
+      number: Color(0xBF061A30),
+      numberHighlight: Color(0x59E1F5FF),
+      grain: 0.2,
     ),
   ),
   midnight(
@@ -68,6 +104,18 @@ enum Board {
       feltDark: Color(0xFF0C0C16),
       felt2Dark: Color(0xFF1E1E36),
     ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFF2A2A4A),
+        Color(0xFF3A3A66),
+        Color(0xFF22223C),
+        Color(0xFF4A4A80),
+        Color(0xFF30305A),
+      ],
+      number: Color(0xD9F6E7A8),
+      numberHighlight: Color(0x66000000),
+      grain: 0.15,
+    ),
   ),
   royal(
     BoardPalette(
@@ -76,12 +124,36 @@ enum Board {
       rim: Color(0xFFC8A13A),
       rimDark: Color(0xFF9C7A24),
     ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFF6A3A9A),
+        Color(0xFF8C5CBC),
+        Color(0xFF552C80),
+        Color(0xFFA780CC),
+        Color(0xFF7647A8),
+      ],
+      number: Color(0xE6FFECB4),
+      numberHighlight: Color(0x731E0028),
+      grain: 0.15,
+    ),
   ),
   wood(
     BoardPalette(
       felt: Color(0xFF6B4220),
       felt2: Color(0xFFA5703A),
       rim: Color(0xFF3A2210),
+    ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFFB98A5E),
+        Color(0xFF7F9772),
+        Color(0xFFC8A466),
+        Color(0xFF6F8B98),
+        Color(0xFFAE7259),
+      ],
+      number: Color(0xB82A180A),
+      numberHighlight: Color(0x6BFFF0D7),
+      grain: 0.55,
     ),
   ),
   sunset(
@@ -90,12 +162,36 @@ enum Board {
       felt2: Color(0xFFB5483E),
       rim: Color(0xFF3A1220),
     ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFFE8915A),
+        Color(0xFFCF6464),
+        Color(0xFFF3B26A),
+        Color(0xFFB8507A),
+        Color(0xFFDF7A52),
+      ],
+      number: Color(0xC73A0E18),
+      numberHighlight: Color(0x66FFECD7),
+      grain: 0.2,
+    ),
   ),
   sakura(
     BoardPalette(
       felt: Color(0xFF6A1F45),
       felt2: Color(0xFFA8406E),
       rim: Color(0xFF3A1226),
+    ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFFF3B6C9),
+        Color(0xFFE895B0),
+        Color(0xFFF8CFDB),
+        Color(0xFFD97C9C),
+        Color(0xFFEFAAC0),
+      ],
+      number: Color(0xC7500E2C),
+      numberHighlight: Color(0x73FFFFFF),
+      grain: 0.12,
     ),
   ),
   desert(
@@ -104,6 +200,18 @@ enum Board {
       felt2: Color(0xFF95581F),
       rim: Color(0xFF3A200A),
     ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFFD9A86A),
+        Color(0xFFC48A4E),
+        Color(0xFFE8C38C),
+        Color(0xFFB8783E),
+        Color(0xFFCF9C5C),
+      ],
+      number: Color(0xC73C1E06),
+      numberHighlight: Color(0x66FFF5E1),
+      grain: 0.35,
+    ),
   ),
   arctic(
     BoardPalette(
@@ -111,6 +219,18 @@ enum Board {
       felt2: Color(0xFF22789A),
       rim: Color(0xFFCFE8F0),
       rimDark: Color(0xFF7FA9B8),
+    ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFFCFE8F0),
+        Color(0xFFA9D4E4),
+        Color(0xFFE6F4F9),
+        Color(0xFF8FC3D8),
+        Color(0xFFBFE0EC),
+      ],
+      number: Color(0xCC0A3246),
+      numberHighlight: Color(0x99FFFFFF),
+      grain: 0.08,
     ),
   ),
   galaxy(
@@ -121,6 +241,18 @@ enum Board {
       tint: Color(0xFF5A40B0),
       feltDark: Color(0xFF0E0822),
       felt2Dark: Color(0xFF2A1C60),
+    ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFF2B1F5C),
+        Color(0xFF3D2A86),
+        Color(0xFF1F1648),
+        Color(0xFF5038A0),
+        Color(0xFF30236A),
+      ],
+      number: Color(0xE6DCD2FF),
+      numberHighlight: Color(0x73000000),
+      grain: 0.1,
     ),
   ),
   arcade(
@@ -134,13 +266,48 @@ enum Board {
       feltDark: Color(0xFF05050F),
       felt2Dark: Color(0xFF141436),
     ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFF1C1C48),
+        Color(0xFF2A1660),
+        Color(0xFF14143A),
+        Color(0xFF38207A),
+        Color(0xFF20204F),
+      ],
+      number: Color(0xFF3FF6FF),
+      numberHighlight: Color(0x8CFF2BD6),
+      grain: 0.0,
+    ),
   );
 
-  const Board(this.palette);
+  const Board(this.palette, this.snakes);
 
   final BoardPalette palette;
+
+  /// Snakes and ladders tile colours on this board.
+  final SnakesPalette snakes;
 
   /// The board with this id, or [classic] (the web's default) when unknown.
   static Board fromId(String? id) =>
       values.firstWhere((b) => b.name == id, orElse: () => classic);
+}
+
+/// Snakes and ladders board colours (`--sk*` in css/theme.css).
+final class SnakesPalette {
+  const SnakesPalette({
+    required this.tiles,
+    required this.number,
+    required this.numberHighlight,
+    required this.grain,
+  });
+
+  /// The five tile colours, `sk0` to `sk4`.
+  final List<Color> tiles;
+
+  /// Tile numbers, and the light edge under them.
+  final Color number;
+  final Color numberHighlight;
+
+  /// How strong the wood grain is, 0 to 1.
+  final double grain;
 }
