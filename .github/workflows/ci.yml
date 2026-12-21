@@ -102,6 +102,10 @@ jobs:
         with:
           # Pinned: looking up the latest is rate limited and fails at random.
           version: 3.7.0
+      # The runner hands these out to its own connections, and then Supabase
+      # can't have them.
+      - name: Keep Supabase's ports free
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - name: Start local Supabase with all migrations
         run: bash tool/local_supabase.sh
       - name: Smoke test
