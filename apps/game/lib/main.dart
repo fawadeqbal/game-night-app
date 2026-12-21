@@ -1,6 +1,4 @@
 import 'package:game_night/app.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:game_night/bootstrap/bootstrap.dart';
 
-void main() {
-  runApp(const GameNightApp());
-}
+void main() => bootstrap(GameNightApp.new);
