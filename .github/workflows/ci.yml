@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -40,3 +41,51 @@ jobs:
           for d in packages/design_system packages/game_render apps/game; do
             (cd "$d" && flutter test)
           done
+      - name: Keep golden diffs when a golden test fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: '**/test/**/failures/'
+          if-no-files-found: ignore
+
+  android:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - name: Build Android debug APK (dev flavor)
+        working-directory: apps/game
+        run: |
+          flutter pub get
+          flutter build apk --debug --dart-define-from-file=../../env/dev.example.json
+
+  ios:
+    # macOS minutes cost ten times more, so iOS builds run on main
+    # (and on a manual run), not on every pull request.
+    if: github.event_name != 'pull_request'
+    needs: check
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - name: Build iOS debug (no signing, dev flavor)
+        working-directory: apps/game
+        run: |
+          flutter pub get
+          flutter build ios --debug --no-codesign --dart-define-from-file=../../env/dev.example.json
