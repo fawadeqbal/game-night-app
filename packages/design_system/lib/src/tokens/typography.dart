@@ -34,6 +34,7 @@ abstract final class GameFonts {
 }
 
 /// Text styles. Colour comes from the surrounding theme, never from here.
+/// Leading is split evenly above and below, as CSS `line-height` does.
 abstract final class GameType {
   /// Lilita One: titles, buttons and numbers. Headings on the web use line
   /// height 1.05 and letter spacing 0.01em.
@@ -44,6 +45,7 @@ abstract final class GameType {
         fontSize: size,
         fontWeight: FontWeight.w400,
         height: 1.05,
+        leadingDistribution: TextLeadingDistribution.even,
         letterSpacing: size * letterSpacing,
       );
 
@@ -59,6 +61,7 @@ abstract final class GameType {
     fontSize: size,
     fontWeight: weight,
     height: height,
+    leadingDistribution: TextLeadingDistribution.even,
   );
 
   /// `.btn`: Lilita One 20 px, letter spacing 0.02em.

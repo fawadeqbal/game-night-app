@@ -3,18 +3,22 @@ import 'dart:ui';
 
 /// CSS `color-mix(in oklab, a amountOfA%, b)`: [amountOfA] of [a] and the
 /// rest of [b], mixed in OKLab like the web app, not as an sRGB blend
-/// (which would make every tint visibly off). Both colours are opaque in
-/// every token this is used for; alpha is mixed straight.
+/// (which would make every tint visibly off). See-through colours are
+/// mixed premultiplied, as CSS Color 4 specifies.
 Color mixOklab(Color a, Color b, double amountOfA) {
   assert(amountOfA >= 0 && amountOfA <= 1, 'amountOfA is a fraction');
   final la = _Lab.from(a);
   final lb = _Lab.from(b);
   final t = amountOfA;
+  final wa = a.a * t;
+  final wb = b.a * (1 - t);
+  final alpha = wa + wb;
+  if (alpha == 0) return const Color(0x00000000);
   return _Lab(
-    la.l * t + lb.l * (1 - t),
-    la.a * t + lb.a * (1 - t),
-    la.b * t + lb.b * (1 - t),
-  ).toColor(a.a * t + b.a * (1 - t));
+    (la.l * wa + lb.l * wb) / alpha,
+    (la.a * wa + lb.a * wb) / alpha,
+    (la.b * wa + lb.b * wb) / alpha,
+  ).toColor(alpha);
 }
 
 /// A colour in OKLab (Björn Ottosson, as used by CSS Color 4).

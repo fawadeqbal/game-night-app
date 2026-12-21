@@ -1,0 +1,118 @@
+import 'package:gn_design_system/src/tokens/motion.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Tap handling shared by every button: tracks the pressed state, ignores
+/// taps when disabled, and gives the semantics a screen reader needs.
+/// Each button draws its own pressed look from [builder].
+class Pressable extends StatefulWidget {
+  const Pressable({
+    required this.onTap,
+    required this.builder,
+    required this.label,
+    super.key,
+  });
+
+  /// Null disables the button.
+  final VoidCallback? onTap;
+  final Widget Function(BuildContext context, {required bool pressed}) builder;
+
+  /// What a screen reader says.
+  final String label;
+
+  @override
+  State<Pressable> createState() => _PressableState();
+}
+
+class _PressableState extends State<Pressable> {
+  bool _pressed = false;
+
+  void _set(bool v) {
+    if (widget.onTap != null && v != _pressed) setState(() => _pressed = v);
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    enabled: widget.onTap != null,
+    label: widget.label,
+    excludeSemantics: true,
+    onTap: widget.onTap,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: (_) => _set(true),
+      onTapUp: (_) => _set(false),
+      onTapCancel: () => _set(false),
+      onTap: widget.onTap,
+      child: widget.builder(context, pressed: _pressed),
+    ),
+  );
+}
+
+/// Slides [child] down by [depth] while pressed, like the web's
+/// `:active{transform:translateY(..)}`. No movement with reduced motion.
+class PressShift extends StatelessWidget {
+  const PressShift({
+    required this.pressed,
+    required this.depth,
+    required this.child,
+    this.duration,
+    super.key,
+  });
+
+  final bool pressed;
+  final double depth;
+  final Duration? duration;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final motion = Motion.of(context);
+    return AnimatedContainer(
+      duration: duration ?? motion.press,
+      transform: Matrix4.translationValues(
+        0,
+        pressed && !motion.isReduced ? depth : 0,
+        0,
+      ),
+      child: child,
+    );
+  }
+}
+
+/// The web's disabled look: `opacity:.62; filter:saturate(.55)`.
+class DisabledLook extends StatelessWidget {
+  const DisabledLook({required this.disabled, required this.child, super.key});
+
+  final bool disabled;
+  final Widget child;
+
+  static const double opacity = .62;
+  static const double saturation = .55;
+
+  /// A colour matrix for CSS `saturate(s)`.
+  static List<double> saturate(double s) => [
+    .213 + .787 * s, .715 - .715 * s, .072 - .072 * s, 0, 0, //
+    .213 - .213 * s, .715 + .285 * s, .072 - .072 * s, 0, 0, //
+    .213 - .213 * s, .715 - .715 * s, .072 + .928 * s, 0, 0, //
+    0, 0, 0, 1, 0,
+  ];
+
+  /// The web's pressed look for plain buttons: `filter:brightness(.94)`.
+  static const pressedDim = ColorFilter.matrix([
+    .94, 0, 0, 0, 0, //
+    0, .94, 0, 0, 0, //
+    0, 0, .94, 0, 0, //
+    0, 0, 0, 1, 0,
+  ]);
+
+  @override
+  Widget build(BuildContext context) => disabled
+      ? Opacity(
+          opacity: opacity,
+          child: ColorFiltered(
+            colorFilter: ColorFilter.matrix(saturate(saturation)),
+            child: child,
+          ),
+        )
+      : child;
+}
