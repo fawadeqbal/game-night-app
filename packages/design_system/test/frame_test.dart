@@ -72,9 +72,6 @@ Widget _game({SeatInfo second = _done}) => GameFrame(
   ),
 );
 
-/// The whole pages in tools/tokens/extract_components.py.
-final _pages = <String, Widget>{'page': const PageBackdrop(), 'game': _game()};
-
 /// The frame samples in tools/tokens/extract_components.py, with their box.
 final _samples = <String, (Widget, Size)>{
   'strip_duel': (
@@ -131,11 +128,20 @@ const _sets = [
   (Board.ocean, Brightness.dark),
 ];
 
+/// Every board in light and dark, for the whole game page.
+final _everySet = [
+  for (final board in Board.values)
+    for (final mode in [Brightness.light, Brightness.dark]) (board, mode),
+];
+
 void main() {
   setUpAll(loadGameFonts);
 
-  for (final MapEntry(key: name, value: widget) in _pages.entries) {
-    for (final (board, mode) in _sets) {
+  for (final (name, widget, sets) in [
+    ('page', const PageBackdrop(), _sets),
+    ('game', _game(), _everySet),
+  ]) {
+    for (final (board, mode) in sets) {
       testWidgets('$name page on ${board.name} ${mode.name} matches the web', (
         tester,
       ) async {

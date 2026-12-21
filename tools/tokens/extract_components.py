@@ -8,6 +8,7 @@ component at the top inside 20 px of padding. Writes
 packages/design_system/test/fixtures/components/<sample>__<board>_<mode>.png
 """
 import base64
+import json
 import os
 import pathlib
 import sys
@@ -25,6 +26,10 @@ VIEWPORT = 390
 # Boards and modes every sample is taken on: the default, a dark board with
 # its own accent, and a light one in dark mode.
 SETS = [('classic', 'light'), ('arcade', 'dark'), ('ocean', 'dark')]
+# The whole game page is taken on every board, light and dark.
+COLORS = ROOT / 'packages/design_system/test/fixtures/web_colors.json'
+EVERY_SET = [tuple(k.split('/')) for k in json.loads(COLORS.read_text())['colors']]
+EVERY_BOARD = {'game'}
 
 COIN = '<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc94d" stroke="#b8862a" stroke-width="2"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#e0a92c" stroke-width="1.6"/><path d="M12 8.2v7.6M9.8 10.2h4.4" stroke="#8a5a12" stroke-width="1.8" stroke-linecap="round"/></svg>'
 GEM = '<svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z" fill="#6fe3ff" stroke="#155f7d" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 9h18M9 3l3 6 3-6M12 9v12" stroke="#155f7d" stroke-width="1.1" fill="none" opacity=".75"/><path d="M8 5l-2 3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/></svg>'
@@ -187,7 +192,7 @@ def main(web_root, only=None):
     css += ''.join(face('Nunito', w, f'Nunito-{w}.ttf') for w in (500, 700, 800, 900))
     css += (root / 'css/theme.css').read_text() + (root / 'css/app.css').read_text() + (root / 'css/frame.css').read_text() + (root / 'css/economy.css').read_text()
     css += ".ref{box-sizing:border-box;padding:20px;background:var(--felt);overflow:hidden}"
-    css += 'body{margin:0}body:not(.page){background:none!important}*{animation:none!important;transition:none!important}'
+    css += 'body{margin:0}body:not(.page){background:none!important}*,*::before,*::after{animation:none!important;transition:none!important}'
     out = ROOT / 'packages/design_system/test/fixtures/components'
     out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
@@ -195,7 +200,7 @@ def main(web_root, only=None):
         page = browser.new_page(viewport={'width': VIEWPORT, 'height': H}, device_scale_factor=1)
         def each_set(name, shoot):
             page.evaluate('document.fonts.ready')
-            for board, mode in SETS:
+            for board, mode in EVERY_SET if name in EVERY_BOARD else SETS:
                 page.evaluate('([b, m]) => { const h = document.documentElement; h.dataset.board = b; h.dataset.mode = m; }', [board, mode])
                 shoot(str(out / f'{name}__{board}_{mode}.png'))
 

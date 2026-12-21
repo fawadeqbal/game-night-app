@@ -1,4 +1,5 @@
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_widgetbook/use_cases/on_felt.dart';
 import 'package:material_ui/material_ui.dart';
 
 void _tap() {}
@@ -31,3 +32,18 @@ Widget bigButtonsUseCase(BuildContext context) => _column([
       onPressed: _tap,
     ),
 ]);
+
+/// The round icon button on a card, as it is used, and the buttons that sit on the felt.
+Widget iconButtonsUseCase(BuildContext context) => const OnFelt(
+  children: [
+    GameCard(
+      child: GameIconButton(
+        label: 'Close',
+        icon: Icon(Icons.close),
+        onPressed: _tap,
+      ),
+    ),
+    FeltButton(label: 'Settings', onPressed: _tap),
+    FeltButton(label: 'Share', icon: Icon(Icons.share), onPressed: _tap),
+  ],
+);
