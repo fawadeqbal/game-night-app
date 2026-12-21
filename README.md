@@ -34,6 +34,8 @@ cd apps/game && flutter run \
 
 Never commit keys.
 
+Signed Android APKs are built by GitHub Actions: see [docs/android-release.md](docs/android-release.md).
+
 ## Rules
 
 See section 4 of the plan. In short: no colours or sizes outside `design_system`, no Supabase outside `data`, no logic in widgets, files ≤ 400 lines, one task id per PR (`F2.3: Button component`).
