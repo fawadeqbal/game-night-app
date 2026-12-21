@@ -32,10 +32,12 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
+          # Release builds run Android lint, which calls List.removeLast() and
+          # so crashes on anything older than Java 21.
+          java-version: 21
 
       - name: Create a throwaway key (pull requests only)
         if: github.event_name == 'pull_request'
