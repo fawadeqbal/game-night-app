@@ -116,6 +116,10 @@ abstract class RoomSnapshot with _$RoomSnapshot {
 
     /// The newest roll, move or shot, to put the board where it left it.
     RoomEvent? lastMove,
+
+    /// Ids of the newest events, newest first. A phone that hasn't had one of
+    /// them has missed something.
+    @Default(<int>[]) List<int> newestEvents,
   }) = _RoomSnapshot;
 
   const RoomSnapshot._();

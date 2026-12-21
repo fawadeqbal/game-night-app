@@ -49,6 +49,24 @@ RoomEvent eventFromRow(Json row) => RoomEvent(
   data: asJsonOrNull(row['data']) ?? const {},
 );
 
+/// A room read together with its players and newest events, in one query, so
+/// all of it is from the same moment.
+RoomSnapshot snapshotFromRow(Json row) => RoomSnapshot(
+  room: roomFromRow(row),
+  players: asList(row['players'], playerFromRow),
+  lastMove: asList(row['last_move'], eventFromRow).firstOrNull,
+  newestEvents: asList(row['newest'], (event) => event.integer('id')),
+);
+
+RoomMessage messageFromRow(Json row) => RoomMessage(
+  id: row.integer('id'),
+  userId: row['user_id']! as String,
+  name: row['name']! as String,
+  kind: RoomMessageKind.values.byName(row['kind']! as String),
+  body: row['body']! as String,
+  at: row.time('created_at'),
+);
+
 RoomSummary summaryFromRow(Json row) => RoomSummary(
   id: row['id']! as String,
   code: row['code']! as String,

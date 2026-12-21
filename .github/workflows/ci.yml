@@ -100,7 +100,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Pinned: looking up the latest is rate limited and fails at random.
+          version: 3.7.0
       - name: Start local Supabase with all migrations
         run: bash tool/local_supabase.sh
       - name: Smoke test

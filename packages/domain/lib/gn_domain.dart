@@ -9,4 +9,5 @@ export 'src/rooms/game_moves.dart';
 export 'src/rooms/game_rules.dart';
 export 'src/rooms/matchmaking_repository.dart';
 export 'src/rooms/room.dart';
+export 'src/rooms/room_channel.dart';
 export 'src/rooms/rooms_repository.dart';
