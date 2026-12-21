@@ -61,6 +61,8 @@ abstract final class GameType {
     fontSize: size,
     fontWeight: weight,
     height: height,
+    // Set, so Material's default letter spacing never leaks in.
+    letterSpacing: 0,
     leadingDistribution: TextLeadingDistribution.even,
   );
 
