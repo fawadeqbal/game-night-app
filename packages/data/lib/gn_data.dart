@@ -9,6 +9,8 @@ export 'src/config/supabase_config_repository.dart';
 export 'src/economy/supabase_rewards_repository.dart';
 export 'src/economy/supabase_store_repository.dart';
 export 'src/history/supabase_history_repository.dart';
+export 'src/local/local_database.dart' show LocalDatabase;
+export 'src/local/settings_store.dart';
 export 'src/profile/supabase_profile_repository.dart';
 export 'src/progress/supabase_progress_repository.dart';
 export 'src/remote/backend.dart';

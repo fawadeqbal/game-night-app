@@ -1,0 +1,97 @@
+import 'package:drift/drift.dart';
+import 'package:gn_data/src/local/local_database.dart';
+import 'package:gn_data/src/remote/json.dart';
+
+/// Notifications and wallet lines: lists that only grow at the top.
+final class InboxStore {
+  const InboxStore(this._database);
+
+  /// How many lines of each are kept.
+  static const kept = 200;
+
+  final LocalDatabase _database;
+
+  Stream<List<SavedNotification>> watchNotifications({String? category}) {
+    final query = _database.select(_database.notifications)
+      ..orderBy([(n) => OrderingTerm.desc(n.id)]);
+    if (category != null) query.where((n) => n.category.equals(category));
+    return query.watch();
+  }
+
+  /// Unread notifications by category.
+  Stream<Map<String, int>> watchUnread() {
+    final table = _database.notifications;
+    final count = table.id.count();
+    final query = _database.selectOnly(table)
+      ..addColumns([table.category, count])
+      ..where(table.read.equals(false))
+      ..groupBy([table.category]);
+    return query.watch().map(
+      (rows) => {
+        for (final row in rows) row.read(table.category)!: row.read(count)!,
+      },
+    );
+  }
+
+  /// Replaces the newest page. What the server no longer has in that stretch
+  /// was hidden or cleared somewhere else, so it goes here too.
+  Future<void> saveNewest(
+    List<Json> rows, {
+    required bool isAll,
+  }) => _database.transaction(() async {
+    final table = _database.notifications;
+    final oldest = rows.isEmpty ? 0 : rows.last.integer('id');
+    await (_database.delete(table)..where(
+          (n) =>
+              isAll ? const Constant(true) : n.id.isBiggerOrEqualValue(oldest),
+        ))
+        .go();
+    await saveNotifications(rows);
+    final kept = _database.selectOnly(table)
+      ..addColumns([table.id])
+      ..orderBy([OrderingTerm.desc(table.id)])
+      ..limit(InboxStore.kept);
+    await (_database.delete(table)..where((n) => n.id.isNotInQuery(kept))).go();
+  });
+
+  Future<void> saveNotifications(Iterable<Json> rows) => _database.batch(
+    (batch) => batch.insertAllOnConflictUpdate(_database.notifications, [
+      for (final row in rows)
+        NotificationsCompanion.insert(
+          id: Value(row.integer('id')),
+          category: row.text('cat'),
+          read: row.flag('read'),
+          body: row,
+        ),
+    ]),
+  );
+
+  /// Null [ids] is all of them, or all in [category].
+  Future<void> markRead({List<int>? ids, String? category, bool read = true}) =>
+      (_database.update(_database.notifications)..where(
+            (n) =>
+                (ids == null ? const Constant(true) : n.id.isIn(ids)) &
+                (category == null
+                    ? const Constant(true)
+                    : n.category.equals(category)),
+          ))
+          .write(NotificationsCompanion(read: Value(read)));
+
+  Future<void> removeNotifications(List<int> ids) => (_database.delete(
+    _database.notifications,
+  )..where((n) => n.id.isIn(ids))).go();
+
+  /// Newest first.
+  Stream<List<SavedWalletEntry>> watchWallet() =>
+      (_database.select(_database.walletEntries)
+            ..orderBy([(w) => OrderingTerm.desc(w.id)])
+            ..limit(kept))
+          .watch();
+
+  Future<void> saveWallet(Iterable<Json> rows) => _database.batch(
+    (batch) => batch.insertAllOnConflictUpdate(_database.walletEntries, [
+      for (final row in rows)
+        WalletEntriesCompanion.insert(id: Value(row.integer('id')), body: row),
+    ]),
+  );
+}
