@@ -1,6 +1,7 @@
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_widgetbook/use_cases/buttons.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
+import 'package:gn_widgetbook/use_cases/surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -41,6 +42,23 @@ class GameNightWidgetbook extends StatelessWidget {
                 ),
               ],
             ),
+          ],
+        ),
+        WidgetbookFolder(
+          name: 'Surfaces',
+          children: [
+            for (final (name, builder) in [
+              ('GameCard', cardUseCase),
+              ('GameSheet', sheetUseCase),
+              ('ToastCard', toastsUseCase),
+              ('MenuTile and TopBar', tilesUseCase),
+            ])
+              WidgetbookComponent(
+                name: name,
+                useCases: [
+                  WidgetbookUseCase(name: 'Default', builder: builder),
+                ],
+              ),
           ],
         ),
         WidgetbookFolder(
