@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appTitle": "Game Night",
+  "@appTitle": {"description": "The app's name, on the splash and the home header."},
+  "play": "Play",
+  "@play": {"description": "Main button that starts a game."},
+  "settings": "Settings",
+  "@settings": {"description": "Title of the settings screen."},
+  "offline": "Offline",
+  "@offline": {"description": "Badge shown when there is no connection."},
+  "somethingWentWrong": "Something went wrong",
+  "@somethingWentWrong": {"description": "Generic error message."},
+  "tryAgain": "Try again",
+  "@tryAgain": {"description": "Button that repeats a failed action."}
+}
