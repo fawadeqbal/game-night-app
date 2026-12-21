@@ -1,5 +1,6 @@
-# One lint set for the whole workspace. Stricter custom rules
-# (no colour literals outside design_system, no Supabase outside data) come in F1.2.
+# One lint set for the whole workspace. Rules the analyzer can't express (layers,
+# no colours or font sizes outside design_system, no Supabase outside data, file size)
+# are checked by tool/check_rules.dart in CI.
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
@@ -14,6 +15,17 @@ analyzer:
 linter:
   rules:
     - always_declare_return_types
+    - always_use_package_imports
+    - avoid_slow_async_io
+    - cancel_subscriptions
+    - close_sinks
+    - discarded_futures
+    - only_throw_errors
+    - prefer_final_in_for_each
+    - test_types_in_equals
+    - throw_in_finally
+    - unnecessary_lambdas
+    - use_super_parameters
     - avoid_dynamic_calls
     - avoid_print
     - directives_ordering
