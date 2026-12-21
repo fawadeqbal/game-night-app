@@ -14,6 +14,8 @@ export 'src/tokens/shadows.dart';
 export 'src/tokens/spacing.dart';
 export 'src/tokens/typography.dart';
 export 'src/widgets/big_button.dart';
+export 'src/widgets/chips.dart';
+export 'src/widgets/currency_icons.dart';
 export 'src/widgets/game_button.dart';
 export 'src/widgets/icon_buttons.dart';
 export 'src/widgets/inset_highlight.dart';

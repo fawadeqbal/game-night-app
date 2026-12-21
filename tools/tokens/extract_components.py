@@ -26,6 +26,9 @@ VIEWPORT = 390
 # its own accent, and a light one in dark mode.
 SETS = [('classic', 'light'), ('arcade', 'dark'), ('ocean', 'dark')]
 
+COIN = '<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc94d" stroke="#b8862a" stroke-width="2"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#e0a92c" stroke-width="1.6"/><path d="M12 8.2v7.6M9.8 10.2h4.4" stroke="#8a5a12" stroke-width="1.8" stroke-linecap="round"/></svg>'
+GEM = '<svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z" fill="#6fe3ff" stroke="#155f7d" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 9h18M9 3l3 6 3-6M12 9v12" stroke="#155f7d" stroke-width="1.1" fill="none" opacity=".75"/><path d="M8 5l-2 3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/></svg>'
+
 SAMPLES = {
     'btn': '<button class="btn">Play now</button>',
     'btn_gold': '<button class="btn gold">Collect</button>',
@@ -39,6 +42,14 @@ SAMPLES = {
     'mbtn_cpu': '<button class="mbtn cpu"><span><b>vs CPU</b></span></button>',
     'mbtn_join': '<button class="mbtn join"><span><b>Join</b><small>Enter a code</small></span></button>',
     'mbtn_off': '<button class="mbtn off"><span><b>Rooms</b></span></button>',
+    'coins': f'<span class="coins">{COIN}<b>12,345</b></span>',
+    'coins_big': f'<span class="coins">{COIN}<b>12.3K</b></span>',
+    'gems': f'<span class="coins gems">{GEM}<b>48</b></span>',
+    'coins_light': f'<div class="coinsl"><span class="coins">{COIN}<b>1,250</b></span></div>',
+    'gems_light': f'<div class="coinsl"><span class="coins gems">{GEM}<b>48</b></span></div>',
+    'xp': '<span class="xp"><i style="width:60%"></i></span>',
+    'avatar': '<div class="av" style="background:#2ec4b6;margin:5px">F</div>',
+    'avatar_ring': '<div class="av" style="background:#ff8fa3;margin:5px;width:56px;height:56px;font-size:28px;box-shadow:0 0 0 5px var(--gold)">S</div>',
 }
 
 

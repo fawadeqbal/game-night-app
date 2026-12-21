@@ -5,4 +5,5 @@ export 'src/clock.dart';
 export 'src/crash_reporter.dart';
 export 'src/failure.dart';
 export 'src/flavor.dart';
+export 'src/format.dart';
 export 'src/result.dart';
