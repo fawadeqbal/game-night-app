@@ -35,5 +35,24 @@ final class Motion {
   Duration get sheet => _d(250);
   Curve get sheetCurve => Curves.easeOut;
 
+  /// Seats and turn changes: .3 s.
+  Duration get turn => _d(300);
+
+  /// A swiped card settling in the middle: .3 s, ease-out.
+  Duration get swipe => _d(300);
+
+  /// Breathing glows (the active seat's halo, the roll button): one
+  /// breath in and out.
+  Duration get seatHalo => _d(1600);
+  Duration get rollHalo => _d(1800);
+
+  /// The die turning to its result (and the hop with it): 1.05 s.
+  Duration get dieSettle => _d(1050);
+  Curve get dieSettleCurve => const Cubic(.2, .75, .25, 1);
+  Curve get dieHopCurve => const Cubic(.3, .6, .4, 1);
+
+  /// One turn of the tumble while waiting for a roll: .5 s, linear.
+  Duration get dieTumble => _d(500);
+
   bool get isReduced => _reduced;
 }

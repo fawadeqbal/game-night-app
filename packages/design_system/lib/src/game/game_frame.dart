@@ -1,0 +1,140 @@
+import 'dart:math' as math;
+
+import 'package:gn_design_system/src/board/page_backdrop.dart';
+import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/game/frame_metrics.dart';
+import 'package:gn_design_system/src/tokens/shadows.dart';
+import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/inset_highlight.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// One frame for every game screen (`.gs.gf` in css/frame.css). From the
+/// top: the [bar], a row of [chips], the [players], the [room] strip, the
+/// [board] with everything left, and the [hud]. Every row but the board
+/// has a fixed height, so the board keeps its size for the whole match.
+class GameFrame extends StatelessWidget {
+  const GameFrame({
+    required this.bar,
+    required this.board,
+    required this.hud,
+    this.chips,
+    this.players,
+    this.room,
+    this.background = const PageBackdrop(),
+    super.key,
+  });
+
+  final Widget bar;
+  final Widget? chips;
+  final Widget? players;
+  final Widget? room;
+  final Widget board;
+  final Widget hud;
+
+  /// Behind everything; some games bring their own.
+  final Widget background;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final m = FrameMetrics.of(media.size);
+    final pad = media.padding;
+    Widget row(double height, Widget child, {double top = 0}) => Padding(
+      padding: EdgeInsets.fromLTRB(m.pad, top, m.pad, m.rowGap),
+      child: SizedBox(height: height, child: child),
+    );
+    return Stack(
+      children: [
+        Positioned.fill(child: background),
+        Positioned.fill(
+          child: DefaultTextStyle.merge(
+            style: GameType.body(16).copyWith(color: GameColors.onFelt),
+            child: Padding(
+              padding: EdgeInsets.only(
+                top: pad.top,
+                left: pad.left,
+                right: pad.right,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  bar,
+                  if (chips != null) row(m.chips, chips!, top: 2),
+                  if (players != null) row(m.players, players!),
+                  if (room != null) row(m.room, room!),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(m.pad, 0, m.pad, 8),
+                      child: board,
+                    ),
+                  ),
+                  hud,
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The bottom bar (`.gs.gf .hud`): what you have on the [left], the one
+/// thing to do in the [center], scores and game buttons on the [right].
+class GameHud extends StatelessWidget {
+  const GameHud({this.left, this.center, this.right, super.key});
+
+  final Widget? left;
+  final Widget? center;
+  final Widget? right;
+
+  static const double radius = 22;
+  static const shine = Color(0x1AFFFFFF);
+  static final lift = cssShadow(0, -8, 22, const Color(0x40000000));
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final m = FrameMetrics.of(media.size);
+    final bottom = math.max(10.0, media.padding.bottom);
+    final c = GameColors.of(context);
+    return Container(
+      height: m.hud + bottom,
+      padding: EdgeInsets.fromLTRB(
+        math.max(m.pad, media.padding.left),
+        8,
+        math.max(m.pad, media.padding.right),
+        bottom,
+      ),
+      decoration: BoxDecoration(
+        // color-mix(in srgb, shade 70%, transparent)
+        color: c.shade.withValues(alpha: c.shade.a * .7),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(radius)),
+        boxShadow: [lift],
+      ),
+      foregroundDecoration: const InsetShine(
+        radius: radius,
+        color: shine,
+        topOnly: true,
+      ),
+      child: Row(
+        spacing: 8,
+        children: [
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: left,
+            ),
+          ),
+          ?center,
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: right,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

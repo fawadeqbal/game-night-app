@@ -9,4 +9,9 @@ abstract final class Breakpoints {
 
   static const double shortLandscape = 560;
   static const double short = 700;
+
+  /// The game frame's height steps (css/frame.css).
+  static const double frameTiny = 640;
+  static const double frameShort = 760;
+  static const double frameTall = 800;
 }

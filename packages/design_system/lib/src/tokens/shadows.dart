@@ -20,6 +20,36 @@ BoxShadow cssShadow(
   color: color,
 );
 
+/// The Gaussian sigma of a CSS blur radius, for painters that blur by hand
+/// (inset shadows, glows).
+double cssBlurSigma(double blur) => blur / 2;
+
+/// Paints a CSS inset shadow (`inset x y blur color`) inside [shape]:
+/// everything outside the shifted shape, blurred, clipped to the shape.
+void paintInsetShadow(
+  Canvas canvas,
+  RRect shape,
+  Offset offset,
+  double blur,
+  Color color,
+) {
+  final outer = shape.outerRect.inflate(blur * 2 + offset.distance);
+  canvas
+    ..save()
+    ..clipRRect(shape)
+    ..drawPath(
+      Path.combine(
+        PathOperation.difference,
+        Path()..addRect(outer),
+        Path()..addRRect(shape.shift(offset)),
+      ),
+      Paint()
+        ..color = color
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, cssBlurSigma(blur)),
+    )
+    ..restore();
+}
+
 /// The shadows in use on the web (DESIGN_TOKENS.md §4).
 abstract final class Shadows {
   /// `0 18px 36px rgba(0,0,0,.28)`.

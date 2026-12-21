@@ -32,3 +32,46 @@ class InsetHighlight extends CustomPainter {
   bool shouldRepaint(InsetHighlight old) =>
       old.radius != radius || old.color != color || old.depth != depth;
 }
+
+/// [InsetHighlight] as a decoration, for [Container.foregroundDecoration].
+/// With [topOnly] just the top corners are rounded.
+class InsetShine extends Decoration {
+  const InsetShine({
+    required this.radius,
+    required this.color,
+    this.depth = 1,
+    this.topOnly = false,
+  });
+
+  final double radius;
+  final Color color;
+  final double depth;
+  final bool topOnly;
+
+  @override
+  BoxPainter createBoxPainter([VoidCallback? onChanged]) => _ShinePainter(this);
+}
+
+class _ShinePainter extends BoxPainter {
+  _ShinePainter(this.shine);
+
+  final InsetShine shine;
+
+  @override
+  void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
+    final size = configuration.size!;
+    // Square bottom corners: painted on a taller box, so the round ones
+    // fall outside the clip.
+    final extra = shine.topOnly ? shine.radius * 2 : 0.0;
+    canvas
+      ..save()
+      ..translate(offset.dx, offset.dy)
+      ..clipRect(Offset.zero & size);
+    InsetHighlight(
+      radius: shine.radius,
+      color: shine.color,
+      depth: shine.depth,
+    ).paint(canvas, Size(size.width, size.height + extra));
+    canvas.restore();
+  }
+}
