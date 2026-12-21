@@ -1,0 +1,57 @@
+import 'package:gn_domain/gn_domain.dart';
+import 'package:test/test.dart';
+
+void main() {
+  test('every game keeps its rules through the stored form', () {
+    const changed = [
+      GameRules.doubleSix(dice: 1, results: 20, timer: 0, rerolls: 3),
+      GameRules.snakes(
+        exact: false,
+        sixRollsAgain: false,
+        level: SnakesLevel.easy,
+        timer: 30,
+      ),
+      GameRules.kat(
+        pieces: 3,
+        fly: false,
+        take: KatTake.strict,
+        doubleTake: true,
+        quietLimit: 0,
+        timer: 60,
+      ),
+      GameRules.carrom(players: 4, target: 29, timer: 10),
+    ];
+    for (final rules in [...GameKind.values.map(GameRules.of), ...changed]) {
+      expect(GameRules.fromMap(rules.game, rules.toMap()), rules);
+    }
+  });
+
+  test('missing and unknown values take the defaults', () {
+    for (final game in GameKind.values) {
+      expect(GameRules.fromMap(game, const {}), GameRules.of(game));
+    }
+    expect(
+      GameRules.fromMap(GameKind.snakes, const {'level': 'impossible'}),
+      const GameRules.snakes(),
+    );
+  });
+
+  test('only 4-player Carrom has teams', () {
+    Room room(GameRules rules) => Room(
+      id: 'r',
+      code: 'ABC123',
+      game: rules.game,
+      name: 'Room',
+      hostId: 'h',
+      rules: rules,
+      status: RoomStatus.lobby,
+      kind: RoomKind.casual,
+      round: 1,
+      maxPlayers: 4,
+      updatedAt: DateTime.utc(2026),
+    );
+    expect(room(const GameRules.carrom(players: 4)).hasTeams, isTrue);
+    expect(room(const GameRules.carrom()).hasTeams, isFalse);
+    expect(room(const GameRules.doubleSix()).hasTeams, isFalse);
+  });
+}
