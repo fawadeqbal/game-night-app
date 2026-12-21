@@ -1,0 +1,31 @@
+/* Where Flutter is deliberately better than the web (plan section 1d). Every
+   extractor loads this after the web's own CSS, so the pixel tests check
+   "the web plus these changes" and still catch everything else. Each rule has
+   a row in the Design changes log of ludo-game/docs/flutter/PLAN.md. */
+
+/* White text on the bright middle of these felts was under 4.5:1. */
+[data-board=emerald]{--b-felt2:#1a7946}
+[data-board=wood]{--b-felt2:#916333}
+[data-board=arctic]{--b-felt2:#1e6c8b}
+
+/* Second lines on the felt: strong enough to read on every board. */
+.gt span,.shnm span,.scpod .pd .l,.screst .rk,.gs.gf .sp>span{opacity:.92}
+.gs.gf .strip:has(>.sp:nth-child(2):last-child)::before{opacity:1}
+
+/* One look for buttons on the felt: the game bar's dark glass everywhere. */
+.tbtn{background:rgba(0,0,0,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* Buttons are at least 48 px, on every screen size. */
+.sec,.tbtn,.state .btn,.sheetm .x{min-width:48px;min-height:48px}
+.sheetm .x{top:10px;right:10px}
+
+/* The results banner: a deeper top, so the gold title and the text on the
+   glow stand out. */
+.schero{--hero-top:color-mix(in oklab,var(--felt2) 62%,#000)}
+.schero:not(.sc-win,.sc-tie,.sc-lose){background:linear-gradient(180deg,var(--hero-top),var(--felt))}
+.schero.sc-win{background:radial-gradient(80% 60% at 50% 18%,color-mix(in oklab,var(--gold) 26%,transparent),transparent 70%),linear-gradient(180deg,var(--hero-top),var(--felt))}
+.schero.sc-tie{background:radial-gradient(80% 60% at 50% 18%,color-mix(in oklab,var(--accent) 26%,transparent),transparent 70%),linear-gradient(180deg,var(--hero-top),var(--felt))}
+
+/* Game bar buttons look the same but have a 48 px tap box, so the title is
+   a little narrower. */
+.gs.gf .gbar .gt{margin:0 3px}

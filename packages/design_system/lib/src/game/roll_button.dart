@@ -63,7 +63,7 @@ class _RollButtonState extends State<RollButton>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    final m = FrameMetrics.of(size);
+    final m = FrameMetrics.of(context);
     final narrow = size.width <= Breakpoints.small;
     final enabled = widget.onPressed != null;
     return Pressable(
@@ -114,12 +114,19 @@ class _RollButtonState extends State<RollButton>
               spacing: 10,
               children: [
                 DiceIcon(size: m.rollIcon, color: GameColors.goldInk),
-                Text(
-                  widget.label,
-                  style: GameType.display(
-                    m.rollFont,
-                    letterSpacing: .03,
-                  ).copyWith(color: GameColors.goldInk),
+                // Already the biggest text on the screen, so with larger
+                // text it grows only as far as the button goes.
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      widget.label,
+                      style: GameType.display(
+                        m.rollFont,
+                        letterSpacing: .03,
+                      ).copyWith(color: GameColors.goldInk),
+                    ),
+                  ),
                 ),
               ],
             ),

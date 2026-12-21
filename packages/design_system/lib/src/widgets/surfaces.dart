@@ -113,8 +113,8 @@ class GameSheet extends StatelessWidget {
               ),
               if (onClose != null)
                 PositionedDirectional(
-                  top: Space.x12,
-                  end: Space.x12,
+                  top: Space.x10,
+                  end: Space.x10,
                   child: _CloseButton(onTap: onClose!),
                 ),
             ],

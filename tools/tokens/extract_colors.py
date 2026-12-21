@@ -15,6 +15,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
+from web import web_css
+
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 BOARDS = ['classic', 'emerald', 'ocean', 'midnight', 'royal', 'wood', 'sunset',
           'sakura', 'desert', 'arctic', 'galaxy', 'arcade']
@@ -49,7 +51,7 @@ JS = """([boards, tokens]) => {
 
 
 def main(web_root: str) -> None:
-    css = (pathlib.Path(web_root) / 'css' / 'theme.css').read_text()
+    css = web_css(web_root, 'theme.css')
     html = f'<!doctype html><html><head><style>{css}</style></head><body></body></html>'
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])

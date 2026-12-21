@@ -26,13 +26,40 @@ final class FrameMetrics {
     required this.hudButton,
   });
 
-  /// The metrics for a screen of [size].
-  factory FrameMetrics.of(Size size) {
+  /// The metrics for the screen [context] is on. The rows that hold text
+  /// grow with the player's text size, and the board gives up the room.
+  factory FrameMetrics.of(BuildContext context) {
+    final m = FrameMetrics._forSize(MediaQuery.sizeOf(context));
+    final scale = MediaQuery.textScalerOf(context).scale(100) / 100;
+    if (scale <= 1) return m;
+    return FrameMetrics._(
+      bar: m.bar * (1 + (scale - 1) * .8),
+      chips: m.chips * scale,
+      players: m.players * (1 + (scale - 1) * .7),
+      room: m.room * scale,
+      hud: m.hud,
+      barButton: m.barButton,
+      ring: m.ring,
+      nameSize: m.nameSize,
+      lineSize: m.lineSize,
+      rowGap: m.rowGap,
+      pad: m.pad,
+      titleSize: m.titleSize,
+      subtitleSize: m.subtitleSize,
+      roll: m.roll,
+      rollFont: m.rollFont,
+      rollIcon: m.rollIcon,
+      hudButton: m.hudButton,
+    );
+  }
+
+  factory FrameMetrics._forSize(Size size) {
     final pad = size.width <= Breakpoints.small ? 10.0 : 12.0;
     final h = size.height;
     if (h <= Breakpoints.frameTiny) {
       return FrameMetrics._(
-        bar: 44,
+        // 44 on the web, too low for a 48 px tap box.
+        bar: 48,
         chips: 24,
         players: 44,
         room: 34,

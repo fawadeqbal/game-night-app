@@ -158,6 +158,10 @@ final class GameColors extends ThemeExtension<GameColors> {
   static const goldInk = Color(0xFF2A1418);
   static const goldEdge = Color(0xFFB8862A);
   static const onFelt = Color(0xFFFFFFFF);
+
+  /// How strong second lines on the felt are. Any less is hard to read on
+  /// the lighter boards.
+  static const double onFeltSoft = .92;
   static const die = Color(0xFFFFFAF0);
   static const pip = Color(0xFF1D1416);
   static const redDot = Color(0xFFFF4D5E);

@@ -11,6 +11,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
+from web import web_css
+
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 BOARDS = ['classic', 'emerald', 'ocean', 'midnight', 'royal', 'wood', 'sunset',
           'sakura', 'desert', 'arctic', 'galaxy', 'arcade']
@@ -19,7 +21,7 @@ W, H = 180, 240
 
 def main(web_root: str) -> None:
     root = pathlib.Path(web_root)
-    css = (root / 'css' / 'theme.css').read_text()
+    css = web_css(root, 'theme.css')
     # Only the felt rules: the default table background and the two special boards.
     app = (root / 'css' / 'app.css').read_text().splitlines()
     special = [l for l in app if l.startswith(('html[data-board=galaxy] body', 'html[data-board=arcade] .table'))]

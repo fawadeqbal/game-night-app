@@ -4,6 +4,8 @@
 
 `packages/design_system/test/game_colors_test.dart` checks that `GameColors.resolve` lands on exactly the same values, with no tolerance.
 
+`design_changes.css` holds the places where Flutter is deliberately better than the web. Every extractor adds it after the web's CSS (through `web.py`), so the fixtures are "the web plus our logged changes".
+
 Re-run it whenever `css/theme.css` changes:
 
 ```sh

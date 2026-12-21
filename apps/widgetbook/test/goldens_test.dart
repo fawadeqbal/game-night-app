@@ -1,32 +1,15 @@
-import 'dart:convert';
-
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_widgetbook/entries.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'helpers/fonts.dart';
 
 const _width = 390.0;
 
 /// Half size keeps 24 phones on one sheet small enough to commit. How close
 /// each piece is to the web is checked at full size, in design_system.
 const _scale = .5;
-
-/// Loads every font the app bundles (the game's and the icons), so goldens
-/// show real text instead of the test font's boxes.
-Future<void> _loadFonts() async {
-  final manifest = jsonDecode(
-    await rootBundle.loadString('FontManifest.json'),
-  ) as List<Object?>;
-  for (final family in manifest.cast<Map<String, Object?>>()) {
-    final loader = FontLoader(family['family']! as String);
-    for (final font
-        in (family['fonts']! as List<Object?>).cast<Map<String, Object?>>()) {
-      loader.addFont(rootBundle.load(font['asset']! as String));
-    }
-    await loader.load();
-  }
-}
 
 /// [entry] on one phone wide tile, themed for [board] in [mode] and with
 /// its animations at rest.
@@ -52,7 +35,7 @@ Widget _tile(CatalogEntry entry, Board board, Brightness mode) => SizedBox(
 /// `flutter test --update-goldens test/goldens_test.dart`.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(_loadFonts);
+  setUpAll(loadFonts);
 
   test('every golden has its own name', () {
     final slugs = [for (final entry in catalogEntries) entry.slug];

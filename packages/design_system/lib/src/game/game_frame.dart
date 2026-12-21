@@ -4,6 +4,7 @@ import 'package:gn_design_system/src/board/page_backdrop.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/frame_metrics.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
+import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/inset_highlight.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,7 +38,7 @@ class GameFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final m = FrameMetrics.of(media.size);
+    final m = FrameMetrics.of(context);
     final pad = media.padding;
     Widget row(double height, Widget child, {double top = 0}) => Padding(
       padding: EdgeInsets.fromLTRB(m.pad, top, m.pad, m.rowGap),
@@ -95,7 +96,7 @@ class GameHud extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final m = FrameMetrics.of(media.size);
+    final m = FrameMetrics.of(context);
     final bottom = math.max(10.0, media.padding.bottom);
     final c = GameColors.of(context);
     return Container(
@@ -103,7 +104,9 @@ class GameHud extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(
         math.max(m.pad, media.padding.left),
         8,
-        math.max(m.pad, media.padding.right),
+        // The button's tap box reaches past what is drawn.
+        math.max(m.pad, media.padding.right) -
+            (HitTarget.button - m.hudButton) / 2,
         bottom,
       ),
       decoration: BoxDecoration(

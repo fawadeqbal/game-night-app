@@ -17,9 +17,17 @@ Widget _column(List<Widget> children) => Center(
 
 /// Every `.btn` kind, plus a disabled one.
 Widget gameButtonsUseCase(BuildContext context) => _column([
-  for (final kind in GameButtonKind.values)
-    GameButton(label: kind.name, kind: kind, onPressed: _tap),
-  const GameButton(label: 'disabled', onPressed: null),
+  GameCard(
+    child: Column(
+      spacing: Space.x16,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final kind in GameButtonKind.values)
+          GameButton(label: kind.name, kind: kind, onPressed: _tap),
+        const GameButton(label: 'disabled', onPressed: null),
+      ],
+    ),
+  ),
 ]);
 
 /// Every big home button on the current board.

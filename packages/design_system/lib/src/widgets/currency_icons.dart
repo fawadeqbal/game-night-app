@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// The coin from the web (`COIN` in js/app.js), drawn on a 24 unit grid.
+/// The web's coin (`COIN` in js/app.js) with a star for its mark, drawn on a 24 unit grid.
 class CoinIcon extends StatelessWidget {
   const CoinIcon({this.size = 20, super.key});
 
@@ -40,11 +40,18 @@ class _CoinPainter extends CustomPainter {
       ..drawCircle(c, 6.2, _stroke(const Color(0xFFE0A92C), 1.6))
       ..drawPath(
         Path()
-          ..moveTo(12, 8.2)
-          ..lineTo(12, 15.8)
-          ..moveTo(9.8, 10.2)
-          ..lineTo(14.2, 10.2),
-        _stroke(const Color(0xFF8A5A12), 1.8)..strokeCap = StrokeCap.round,
+          ..moveTo(12, 7.4)
+          ..lineTo(13.35, 10.14)
+          ..lineTo(16.38, 10.58)
+          ..lineTo(14.19, 12.71)
+          ..lineTo(14.71, 15.72)
+          ..lineTo(12, 14.3)
+          ..lineTo(9.29, 15.72)
+          ..lineTo(9.81, 12.71)
+          ..lineTo(7.62, 10.58)
+          ..lineTo(10.65, 10.14)
+          ..close(),
+        Paint()..color = const Color(0xFF8A5A12),
       );
   }
 

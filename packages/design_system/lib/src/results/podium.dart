@@ -210,7 +210,7 @@ class _Stand extends StatelessWidget {
             ),
             const SizedBox(height: 1.2),
             Opacity(
-              opacity: .75,
+              opacity: GameColors.onFeltSoft,
               child: Text(
                 p.unit.toUpperCase(),
                 maxLines: 1,
@@ -306,7 +306,7 @@ class _Rest extends StatelessWidget {
                     SizedBox(
                       width: 24,
                       child: Opacity(
-                        opacity: .75,
+                        opacity: GameColors.onFeltSoft,
                         child: Text(
                           p.forfeit ? '–' : '${p.place}',
                           style: style,

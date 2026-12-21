@@ -31,6 +31,28 @@ Widget sheetUseCase(BuildContext context) => OnFelt(
   ],
 );
 
+/// What a card shows while it loads, when it is empty and when it failed.
+Widget statesUseCase(BuildContext context) => const OnFelt(
+  children: [
+    GameCard(child: Skeleton(height: 84)),
+    GameCard(
+      child: StatePanel(
+        icon: Icon(Icons.group),
+        message: 'No friends yet. Share your code to add one.',
+      ),
+    ),
+    GameCard(
+      child: StatePanel(
+        icon: Icon(Icons.cloud_off),
+        message: "You're offline. You can still play the computer.",
+        isError: true,
+        actionLabel: 'Try again',
+        onAction: _tap,
+      ),
+    ),
+  ],
+);
+
 /// Every toast kind.
 Widget toastsUseCase(BuildContext context) => const OnFelt(
   children: [

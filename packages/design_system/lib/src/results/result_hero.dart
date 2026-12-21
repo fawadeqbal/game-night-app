@@ -129,14 +129,16 @@ class _ResultHeroState extends State<ResultHero>
                   Padding(
                     padding: const EdgeInsets.only(top: 2, bottom: 3.5),
                     child: Opacity(
-                      opacity: .92,
-                      child: Text(
-                        widget.subline!,
-                        textAlign: TextAlign.center,
-                        style: GameType.body(
-                          15,
-                          weight: GameFonts.extraBold,
-                        ).copyWith(color: GameColors.onFelt),
+                      opacity: GameColors.onFeltSoft,
+                      child: Center(
+                        child: Text(
+                          widget.subline!,
+                          textAlign: TextAlign.center,
+                          style: GameType.body(
+                            15,
+                            weight: GameFonts.extraBold,
+                          ).copyWith(color: GameColors.onFelt),
+                        ),
                       ),
                     ),
                   ),
@@ -201,7 +203,7 @@ class _Top extends StatelessWidget {
               ),
               if (hero.place != null)
                 Opacity(
-                  opacity: .8,
+                  opacity: GameColors.onFeltSoft,
                   child: Text(
                     hero.place!,
                     maxLines: 1,
@@ -301,24 +303,24 @@ class _HeroPainter extends CustomPainter {
           end: Alignment.bottomCenter,
           colors: lose
               ? [mixOklab(felt2, black, .85), mixOklab(felt, black, .85)]
-              : [felt2, felt],
+              : [mixOklab(felt2, black, .62), felt],
         ).createShader(box),
     );
-    // The light from the top. The web's percentages add up to less than 100,
-    // which CSS scales up and makes that much see-through.
-    paintGlow(
-      canvas,
-      size,
-      center: const Offset(.5, 0),
-      radius: const Size(.9, .7),
-      color: lose
-          ? _partial(felt2, .7, black, .1)
-          : _partial(felt2, .8, GameColors.onFelt, .12),
-      reach: .7,
-    );
+    if (lose) {
+      // The light from the top. The web's percentages add up to less than 100,
+      // which CSS scales up and makes that much see-through.
+      paintGlow(
+        canvas,
+        size,
+        center: const Offset(.5, 0),
+        radius: const Size(.9, .7),
+        color: _partial(felt2, .7, black, .1),
+        reach: .7,
+      );
+    }
     final glow = switch (tone) {
-      ResultTone.win => (GameColors.gold, .38),
-      ResultTone.tie => (accent, .3),
+      ResultTone.win => (GameColors.gold, .26),
+      ResultTone.tie => (accent, .26),
       _ => null,
     };
     if (glow != null) {

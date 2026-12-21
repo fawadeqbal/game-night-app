@@ -81,15 +81,12 @@ class PlayerStrip extends StatelessWidget {
           SizedBox(
             width: 30,
             child: Center(
-              child: Opacity(
-                opacity: .85,
-                child: Text(
-                  'VS',
-                  style: GameType.display(17, letterSpacing: .04).copyWith(
-                    color: GameColors.onFelt,
-                    shadows: const [vsShadow],
-                  ),
-                ),
+              child: Text(
+                'VS',
+                style: GameType.display(
+                  17,
+                  letterSpacing: .04,
+                ).copyWith(color: GameColors.onFelt, shadows: const [vsShadow]),
               ),
             ),
           ),
@@ -141,7 +138,7 @@ class PlayerSeat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    final m = FrameMetrics.of(size);
+    final m = FrameMetrics.of(context);
     final narrow = size.width <= Breakpoints.small;
     final active = info.state == SeatState.active;
     final ring = compact ? (narrow ? 30.0 : 36.0) : m.ring;
@@ -182,7 +179,7 @@ class PlayerSeat extends StatelessWidget {
               child: info.line == null
                   ? null
                   : Opacity(
-                      opacity: active ? 1 : .8,
+                      opacity: active ? 1 : GameColors.onFeltSoft,
                       child: Text(
                         info.line!,
                         maxLines: 1,
