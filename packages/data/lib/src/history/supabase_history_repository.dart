@@ -1,0 +1,98 @@
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_data/src/remote/backend.dart';
+import 'package:gn_data/src/remote/json.dart';
+import 'package:gn_domain/gn_domain.dart';
+
+final class SupabaseHistoryRepository implements HistoryRepository {
+  const SupabaseHistoryRepository(this._backend);
+
+  /// Everything but the moves, which are large and only a replay needs.
+  static const _listed =
+      'id, game, room_name, round, rules, players, started_at, finished_at, '
+      'stake';
+
+  final Backend _backend;
+
+  @override
+  Future<Result<List<GameRecord>>> mine({DateTime? before, int limit = 50}) =>
+      _backend.guard(() async {
+        var query = _backend.client.from('game_results').select(_listed);
+        if (before != null) {
+          query = query.lt('finished_at', before.toUtc().toIso8601String());
+        }
+        final rows = await query
+            .order('finished_at', ascending: false)
+            .limit(limit);
+        return asList(rows, gameRecordFromJson, where: knowsGame);
+      });
+
+  @override
+  Future<Result<GameRecord?>> game(String id) => _backend.rpc(
+    'game_card',
+    params: {'p_id': id},
+    decode: (json) => json == null ? null : gameRecordFromJson(asJson(json)),
+  );
+
+  @override
+  Future<Result<GameRecord?>> ofRoom(String roomId, {required int round}) =>
+      _backend.guard(() async {
+        final row = await _backend.client
+            .from('game_results')
+            .select()
+            .eq('room_id', roomId)
+            .eq('round', round)
+            .maybeSingle();
+        return row == null ? null : gameRecordFromJson(row);
+      });
+
+  @override
+  Future<Result<DiceFairness>> diceFairness({GameKind? game, int days = 30}) =>
+      _backend.rpc(
+        'dice_stats',
+        params: {'p_game': game?.id, 'p_days': days},
+        decode: (answer) {
+          final json = asJson(answer);
+          return DiceFairness(
+            everyone: asValues(json['all']),
+            mine: asValues(json['mine']),
+            days: json.integer('days'),
+          );
+        },
+      );
+}
+
+/// Reads a `game_results` row or a `game_card`, which has the same names.
+GameRecord gameRecordFromJson(Json json) {
+  final game = gameOf(json);
+  final match = asJsonOrNull(json['match']);
+  return GameRecord(
+    id: json.text('id'),
+    game: game,
+    roomName: json.text('room_name'),
+    round: json.integer('round'),
+    rules: GameRules.fromMap(game, asJson(json['rules'])),
+    players: asList(json['players'], _player)
+      ..sort((a, b) => a.rank == b.rank ? a.seat - b.seat : a.rank - b.rank),
+    startedAt: json.timeOrNull('started_at'),
+    finishedAt: json.time('finished_at'),
+    moves: json['moves'] as List?,
+    stake: json.integer('stake'),
+    match: match == null
+        ? null
+        : GameRecordMatch(
+            tournamentId: match.text('tournament_id'),
+            tournament: match.text('tournament'),
+            round: match.integer('round'),
+            rounds: match.integer('rounds'),
+          ),
+  );
+}
+
+GameRecordPlayer _player(Json json) => GameRecordPlayer(
+  userId: json.text('user_id'),
+  name: json.text('name'),
+  seat: json.integer('seat'),
+  score: json.integer('score'),
+  rank: json.integer('rank'),
+  results: asValues(json['results']),
+);

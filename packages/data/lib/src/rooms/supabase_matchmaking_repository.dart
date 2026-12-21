@@ -1,7 +1,6 @@
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/src/remote/backend.dart';
 import 'package:gn_data/src/remote/json.dart';
-import 'package:gn_data/src/rooms/room_mappers.dart';
 import 'package:gn_domain/gn_domain.dart';
 
 final class SupabaseMatchmakingRepository implements MatchmakingRepository {
