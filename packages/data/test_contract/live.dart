@@ -23,21 +23,36 @@ void liveContracts() {
       mine.add(update);
       news.add(update);
     });
-    Future<void> until(bool Function(RoomUpdate update) seen) async {
-      if (!mine.any(seen)) await news.stream.firstWhere(seen);
+    Future<void> until(
+      String what,
+      bool Function(RoomUpdate update) seen,
+    ) async {
+      if (mine.any(seen)) return;
+      await news.stream
+          .firstWhere(seen)
+          .timeout(
+            const Duration(seconds: 30),
+            onTimeout: () => fail('Never saw $what. Saw:\n${mine.join('\n')}'),
+          );
     }
 
-    await until((u) => u is RoomChanged);
+    await until('the room', (u) => u is RoomChanged);
     (await sara.rooms.join(code)).value;
-    await until((u) => u is RoomChanged && u.snapshot.players.length == 2);
-    await until((u) => u is RoomHappened && u.event.kind == 'join');
+    await until(
+      'two players',
+      (u) => u is RoomChanged && u.snapshot.players.length == 2,
+    );
+    await until(
+      'Sara joining',
+      (u) => u is RoomHappened && u.event.kind == 'join',
+    );
 
     final hers = sara.channels.open(code, userId: sara.id, name: sara.name);
     final herUpdates = StreamIterator(hers.updates);
     await herUpdates.moveNext();
     final id = (herUpdates.current as RoomChanged).snapshot.room.id;
     (await sara.rooms.say(id, RoomMessageKind.emote, '👏')).value;
-    await until((u) => u is RoomSaid && u.message.body == '👏');
+    await until('the emote', (u) => u is RoomSaid && u.message.body == '👏');
 
     // A signal is lost when a phone isn't connected yet, so it's repeated, as
     // aiming is in a game.
@@ -46,11 +61,11 @@ void liveContracts() {
       const Duration(milliseconds: 300),
       (_) => hers.send(signal),
     );
-    await until((u) => u is RoomSignalled && u.signal == signal);
+    await until('the signal', (u) => u is RoomSignalled && u.signal == signal);
     repeat.cancel();
 
     (await ali.rooms.close(id)).value;
-    await until((u) => u is RoomGone);
+    await until('the room closing', (u) => u is RoomGone);
     await herUpdates.cancel();
     await listening.cancel();
     await news.close();
