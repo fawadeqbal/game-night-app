@@ -148,14 +148,13 @@ final class SupabaseProfileRepository implements ProfileRepository {
   );
 
   @override
-  Future<Result<bool>> friendsCanWatch() =>
-      _backend.rpc('watch_setting', decode: (json) => json! as bool);
+  Kept<bool> friendsCanWatch() =>
+      _backend.kept('watch_setting', decode: (json) => json! as bool);
 
   @override
-  Future<Result<bool>> setFriendsCanWatch({required bool allowed}) =>
-      _backend.rpc(
-        'watch_setting',
-        params: {'p_on': allowed},
-        decode: (json) => json! as bool,
-      );
+  Future<void> setFriendsCanWatch({required bool allowed}) => _backend.act(
+    'watch_setting',
+    {'p_on': allowed},
+    show: (copies) => copies.edit('watch_setting', (_) => allowed),
+  );
 }

@@ -8,6 +8,7 @@ import 'package:gn_data/src/local/inbox_store.dart';
 import 'package:gn_data/src/local/local_database.dart';
 import 'package:gn_data/src/remote/json.dart';
 import 'package:gn_data/src/sync/answer_rules.dart';
+import 'package:uuid/uuid.dart';
 
 /// The name a copy is kept under: the question, with what was asked.
 String copyName(String name, [Map<String, Object?> params = const {}]) =>
@@ -24,11 +25,15 @@ typedef Asked = ({
 /// Puts what the server answers into the database, whoever asked for it. The
 /// screens watch the database, so an answer to one shows up in all.
 final class LocalCopies {
-  LocalCopies(this.database, {Clock clock = const SystemClock()})
-    : documents = DocumentStore(database, clock: clock),
-      games = GameStore(database, clock: clock),
+  LocalCopies(this.database, {this._clock = const SystemClock()})
+    : documents = DocumentStore(database, clock: _clock),
+      games = GameStore(database, clock: _clock),
       inbox = InboxStore(database);
 
+  /// The name of the job that sends the outbox.
+  static const outboxJob = 'outbox';
+
+  final Clock _clock;
   final LocalDatabase database;
   final DocumentStore documents;
   final GameStore games;
@@ -94,6 +99,52 @@ final class LocalCopies {
       // A full disk, or an answer in a form this version doesn't know. The
       // player still has the answer itself; only the copy is missing.
     }
+  }
+
+  /// Changes the copy [name] on this phone, ahead of the server. An answer
+  /// that is on its way from before this is not taken for newer. Does nothing
+  /// when there is no copy yet.
+  Future<void> edit(String name, Object? Function(Object? body) change) async {
+    _newest[name] = ++_order;
+    final saved = await documents.read(name);
+    if (saved != null) {
+      await documents.save(name, change(saved.body), at: saved.savedAt);
+    }
+  }
+
+  /// [edit] for a copy that is a list.
+  Future<void> editRows(String name, List<Json> Function(List<Json>) change) =>
+      edit(name, (body) => change(asList(body, (row) => row)));
+
+  Future<void> removeRow(String name, String key, Object value) => editRows(
+    name,
+    (rows) => [
+      for (final row in rows)
+        if (row[key] != value) row,
+    ],
+  );
+
+  /// Shows an action now with [show], and puts it in the outbox. Both happen
+  /// or neither does.
+  Future<void> queue(
+    String action,
+    Json params, {
+    required Future<void> Function() show,
+  }) async {
+    await database.transaction(() async {
+      await show();
+      await database
+          .into(database.outbox)
+          .insert(
+            OutboxCompanion.insert(
+              requestId: const Uuid().v4(),
+              action: action,
+              params: params,
+              createdAt: _clock.now().toUtc(),
+            ),
+          );
+    });
+    changed(const {outboxJob});
   }
 
   Future<void> _keep(String name, Asked asked, Object? answer) async {

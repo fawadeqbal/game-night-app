@@ -1,4 +1,5 @@
 import 'package:gn_core/gn_core.dart';
+import 'package:gn_data/src/local/local_database.dart';
 import 'package:gn_data/src/remote/backend.dart';
 import 'package:gn_data/src/remote/json.dart';
 import 'package:gn_data/src/remote/table_changes.dart';
@@ -76,24 +77,52 @@ final class SupabaseNotificationsRepository implements NotificationsRepository {
   );
 
   @override
-  Future<Result<void>> markRead(List<int> ids, {bool read = true}) =>
-      _backend.run('notif_read', {'p_ids': ids, 'p_read': read});
+  Future<void> markRead(List<int> ids, {bool read = true}) async {
+    if (ids.isEmpty) return;
+    await _backend.act('notif_read', {
+      'p_ids': ids,
+      'p_read': read,
+    }, show: (copies) => copies.inbox.markRead(ids, read: read));
+  }
+
+  /// By id, not "all": one that arrives before this is sent stays unread.
+  @override
+  Future<void> markAllRead({NotificationCategory? category}) async =>
+      markRead(await _ids((n) => !n.read, category: category));
+
+  // The web app's addresses start with '#'.
+  @override
+  Future<void> markPathRead(String path) async =>
+      markRead(await _ids((n) => !n.read && n.body['href'] == '#$path'));
 
   @override
-  Future<Result<void>> markAllRead({NotificationCategory? category}) =>
-      _backend.run('notif_read_all', {'p_cat': category?.name});
+  Future<void> hide(List<int> ids, {bool hidden = true}) async {
+    if (ids.isEmpty) return;
+    await _backend.act('notif_hide', {
+      'p_ids': ids,
+      'p_hide': hidden,
+    }, show: (copies) => copies.inbox.hide(ids, hidden: hidden));
+  }
 
   @override
-  Future<Result<void>> markPathRead(String path) =>
-      _backend.run('notif_seen_href', {'p_href': '#$path'});
+  Future<List<int>> clearRead() async {
+    final ids = await _ids((n) => n.read);
+    await hide(ids);
+    return ids;
+  }
 
-  @override
-  Future<Result<void>> hide(List<int> ids, {bool hidden = true}) =>
-      _backend.run('notif_hide', {'p_ids': ids, 'p_hide': hidden});
-
-  @override
-  Future<Result<int>> clearRead() =>
-      _backend.rpc('notif_clear_read', decode: (json) => json! as int);
+  Future<List<int>> _ids(
+    bool Function(SavedNotification notification) test, {
+    NotificationCategory? category,
+  }) async {
+    final all = await _backend.copies!.inbox.notifications(
+      category: category?.name,
+    );
+    return [
+      for (final notification in all)
+        if (test(notification)) notification.id,
+    ];
+  }
 
   @override
   Stream<void> changes() =>

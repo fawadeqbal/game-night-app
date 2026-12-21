@@ -12,6 +12,7 @@ import 'package:gn_data/src/social/supabase_clubs_repository.dart';
 import 'package:gn_data/src/social/supabase_friends_repository.dart';
 import 'package:gn_data/src/social/supabase_notifications_repository.dart';
 import 'package:gn_data/src/sync/local_copies.dart';
+import 'package:gn_data/src/sync/local_outbox.dart';
 import 'package:gn_data/src/sync/sync_engine.dart';
 import 'package:gn_data/src/sync/sync_marks.dart';
 import 'package:gn_data/src/tournaments/supabase_tournaments_repository.dart';
@@ -30,6 +31,8 @@ final class PlayerSync {
   final Backend _backend;
   final Clock _clock;
   final SyncMarks _marks;
+
+  late final outbox = LocalOutbox(_backend);
 
   LocalCopies get _copies => _backend.copies!;
 
@@ -51,11 +54,13 @@ final class PlayerSync {
 
     final store = SupabaseStoreRepository(_backend);
     final rewards = SupabaseRewardsRepository(_backend);
+    final profiles = SupabaseProfileRepository(_backend);
     final friends = SupabaseFriendsRepository(_backend);
     return [
+      (name: LocalCopies.outboxJob, freshFor: Duration.zero, run: outbox.flush),
       job('my_progress', SupabaseProgressRepository(_backend).mine()),
       job('app_config', SupabaseConfigRepository(_backend).current(), seldom),
-      job('my_profile', SupabaseProfileRepository(_backend).mine()),
+      job('my_profile', profiles.mine()),
       (name: 'notif_list', freshFor: often, run: _inbox),
       job('game_invites', friends.invites()),
       job('friends_list', friends.all()),
@@ -67,6 +72,7 @@ final class PlayerSync {
       job('my_calendar', rewards.calendar()),
       job('my_ranked', SupabaseSeasonsRepository(_backend).current()),
       job('club_card', SupabaseClubsRepository(_backend).club()),
+      job('watch_setting', profiles.friendsCanWatch(), seldom),
       job('store', store.store(), seldom),
       job('game_prices', store.prices(), seldom),
       (name: 'wallet', freshFor: often, run: _wallet),

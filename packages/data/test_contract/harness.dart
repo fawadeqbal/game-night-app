@@ -4,7 +4,9 @@ import 'dart:math';
 
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
+import 'package:gn_domain/gn_domain.dart' show RefusedAction;
 import 'package:http/http.dart' as http;
+import 'package:test/test.dart';
 
 /// The local Supabase from `tool/local_supabase.sh`, whose addresses come from
 /// `supabase status -o env`.
@@ -74,6 +76,7 @@ final class Player {
   final String name;
   final Backend backend;
 
+  late final outbox = LocalOutbox(backend);
   late final rooms = SupabaseRoomsRepository(backend);
   late final channels = SupabaseRoomChannels(backend, rooms);
   late final moves = SupabaseGameMoves(backend);
@@ -131,16 +134,29 @@ final class Player {
     {'coins': coins, 'gems': gems},
   );
 
+  /// Sends what waits in the outbox, all of which the server must accept.
+  Future<void> sendActions() async {
+    final refused = <RefusedAction>[];
+    final listening = outbox.refused.listen(refused.add);
+    (await outbox.flush()).value;
+    await pumpEventQueue();
+    await listening.cancel();
+    expect(refused.map((r) => '${r.action}: ${r.failure}'), isEmpty);
+  }
+
   /// Friends with [other], from asking to accepting.
   Future<void> befriend(Player other) async {
-    (await friends.request(other.id)).value;
+    await friends.request(other.id, name: other.name);
+    await sendActions();
     final asked = (await other.friends.all().load()).value.firstWhere(
       (person) => person.userId == id,
     );
-    (await other.friends.respond(asked.friendshipId!, accept: true)).value;
+    await other.friends.respond(asked.friendshipId!, accept: true);
+    await other.sendActions();
   }
 
   Future<void> dispose() async {
+    await outbox.dispose();
     await backend.dispose();
     await backend.copies!.dispose();
     await backend.copies!.database.close();

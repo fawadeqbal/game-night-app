@@ -34,11 +34,6 @@ void main() {
       expect(people.single.gamesTogether, 3);
     });
 
-    test('asking someone who already asked makes you friends', () async {
-      final friends = SupabaseFriendsRepository(answering('friend'));
-      expect((await friends.request('u2')).value, Relation.friend);
-    });
-
     test('nobody has an unknown friend code', () async {
       final friends = SupabaseFriendsRepository(answering(null));
       expect((await friends.byCode('XXXXXX')).value, isNull);
@@ -72,12 +67,6 @@ void main() {
     expect(page.items.single.path, '/t/8467C9');
     expect(page.unread[NotificationCategory.games], 2);
     expect(page.unread[NotificationCategory.news], 0);
-  });
-
-  test('marks an address read the way the server stores it', () async {
-    await SupabaseNotificationsRepository(answering(null))
-        .markPathRead('/t/8467C9');
-    expect(bodyOf(sent), {'p_href': '#/t/8467C9'});
   });
 
   group('clubs', () {

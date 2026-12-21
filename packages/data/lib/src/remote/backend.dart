@@ -98,6 +98,18 @@ final class Backend {
     Map<String, Object?> params = const {},
   ]) => rpc<void>(name, params: params, decode: (_) {});
 
+  /// Does something that is safe to do later: [show] changes the copies now,
+  /// and the call to the function [action] waits in the outbox until there is
+  /// a connection. Never for coins or a move in a game.
+  Future<void> act(
+    String action,
+    Map<String, Object?> params, {
+    required Future<void> Function(LocalCopies copies) show,
+  }) => switch (copies) {
+    null => throw StateError('This backend keeps no copies'),
+    final copies => copies.queue(action, params, show: () => show(copies)),
+  };
+
   /// Runs any other Supabase call (tables, auth, storage) under the same time
   /// limit and with the same failures.
   Future<Result<T>> guard<T>(Future<T> Function() call) async {

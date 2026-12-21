@@ -45,11 +45,9 @@ void playerContracts() {
       (await ali.profiles.removePhoto('${ali.id}/1.jpg')).value;
     }
     expect((await ali.profiles.mine().load()).value.photo, isNull);
-    expect(
-      (await ali.profiles.setFriendsCanWatch(allowed: false)).value,
-      isFalse,
-    );
-    expect((await ali.profiles.friendsCanWatch()).value, isFalse);
+    await ali.profiles.setFriendsCanWatch(allowed: false);
+    await ali.sendActions();
+    expect((await ali.profiles.friendsCanWatch().load()).value, isFalse);
     expect(
       (await ali.profiles.report(sara.id, ReportReason.other)).value,
       isTrue,
@@ -106,7 +104,9 @@ void playerContracts() {
       (await ali.store.buyLook(look, withGems: true)).failure;
     }
     if (look.kind != 'stickers') {
-      final worn = (await ali.store.wear(look)).value;
+      await ali.store.wear(look);
+      await ali.sendActions();
+      final worn = (await ali.progress.mine().load()).value;
       expect(worn.equipped[look.kind], look.id);
     }
 

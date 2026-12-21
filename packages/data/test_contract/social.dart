@@ -1,4 +1,5 @@
 import 'package:gn_core/gn_core.dart';
+import 'package:gn_data/gn_data.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:test/test.dart';
 
@@ -32,28 +33,42 @@ void socialContracts() {
     final invite = (await sara.friends.invites().load()).value.single;
     expect(invite.code, room);
     expect(invite.isTournament, isFalse);
-    (await sara.friends.dismissInvite(invite.id)).value;
+    await sara.friends.dismissInvite(invite.id);
+    await sara.sendActions();
     expect(
       (await sara.friends.invites().load()).value.single.dismissed,
       isTrue,
     );
-    (await sara.friends.declineInvite(invite.id)).value;
+    await sara.friends.declineInvite(invite.id);
+    await sara.sendActions();
+    expect((await sara.friends.invites().load()).value, isEmpty);
     (await sara.friends.gamesToWatch().load()).value;
 
-    final inbox = (await sara.inbox.page()).value;
-    expect(inbox.items, isNotEmpty);
+    final page = (await sara.inbox.page()).value;
+    expect(page.items, isNotEmpty);
     expect((await sara.inbox.unread()).value, isPositive);
-    final id = inbox.items.first.id;
-    (await sara.inbox.markRead([id])).value;
-    (await sara.inbox.hide([id])).value;
-    (await sara.inbox.hide([id], hidden: false)).value;
-    (await sara.inbox.markPathRead('/friends')).value;
-    (await sara.inbox.markAllRead()).value;
+    Future<void> syncInbox() async {
+      final jobs = PlayerSync(sara.backend).jobs;
+      (await jobs.singleWhere((job) => job.name == 'notif_list').run()).value;
+    }
+
+    await syncInbox();
+    final id = page.items.first.id;
+    await sara.inbox.markRead([id]);
+    await sara.inbox.hide([id]);
+    await sara.inbox.hide([id], hidden: false);
+    await sara.inbox.markPathRead('/friends');
+    await sara.inbox.markAllRead();
+    await sara.sendActions();
     expect((await sara.inbox.unread()).value, 0);
-    expect((await sara.inbox.clearRead()).value, isPositive);
+    expect(await sara.inbox.clearRead(), isNotEmpty);
+    await sara.sendActions();
+    await syncInbox();
+    expect(await sara.inbox.watch().first, isEmpty);
     (await sara.inbox.waiting().load()).value;
 
-    (await ali.friends.remove(sara.id)).value;
+    await ali.friends.remove(sara.id);
+    await ali.sendActions();
     expect((await ali.friends.all().load()).value, isEmpty);
   });
 

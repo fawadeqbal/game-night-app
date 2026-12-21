@@ -143,6 +143,9 @@ abstract interface class StoreRepository {
 
   /// Starts an item that needs starting, such as a boost.
   Future<Result<Progress>> useItem(String itemId);
-  Future<Result<Progress>> wear(LookId look);
+
+  /// Puts [look] on. Goes through the `Outbox`.
+  Future<void> wear(LookId look);
+
   Future<Result<OpenedBox>> openBox(BoxKind box);
 }
