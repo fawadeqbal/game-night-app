@@ -32,6 +32,7 @@ const allowed = <String, Set<String>>{
     'gn_design_system',
     'gn_game_render', //
   },
+  'apps/widgetbook': {'gn_core', 'gn_design_system', 'gn_game_render'},
 };
 
 const pureDart = {'packages/core', 'packages/domain', 'packages/game_engines'};

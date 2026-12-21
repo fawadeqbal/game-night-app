@@ -10,6 +10,7 @@ The iOS and Android app for Game Night. It sits next to the web app ([fawadeqbal
 
 ```
 apps/game                 the player app
+apps/widgetbook           component catalog (cd apps/widgetbook && flutter run -d chrome)
 packages/core             Result, Failure, logging, clock, l10n helpers
 packages/domain           pure Dart entities and repository interfaces
 packages/game_engines     GameEngine interface + the rules of each game
@@ -27,12 +28,12 @@ Flutter 3.50.3 (stable). This is a Dart pub workspace, so one `flutter pub get` 
 ```
 flutter pub get
 flutter analyze
-cd apps/game && flutter run \
-  --dart-define=SUPABASE_URL=https://<project>.supabase.co \
-  --dart-define=SUPABASE_ANON_KEY=<publishable key>
+cp env/dev.example.json env/dev.json   # fill in, see env/README.md
+tool/local_supabase.sh                 # local backend for the dev flavor
+cd apps/game && flutter run --dart-define-from-file=../../env/dev.json
 ```
 
-Never commit keys.
+Never commit keys: `env/*.json` is git-ignored.
 
 Signed Android APKs are built by GitHub Actions: see [docs/android-release.md](docs/android-release.md).
 

@@ -1,0 +1,23 @@
+name: gn_widgetbook
+description: "Widgetbook: every design_system and game_render component, with its states."
+publish_to: none
+version: 0.0.1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  gn_design_system: any
+  gn_game_render: any
+  material_ui: ^1.1.0
+  widgetbook: ^3.25.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
