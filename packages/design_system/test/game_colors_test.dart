@@ -21,7 +21,7 @@ Map<String, Map<String, int>> _web() {
   };
 }
 
-Map<String, int> _flutter(GameColors c) => {
+Map<String, int> _flutter(Board board, GameColors c) => {
   'felt': c.felt.toARGB32(),
   'felt2': c.felt2.toARGB32(),
   'rim': c.rim.toARGB32(),
@@ -45,6 +45,7 @@ Map<String, int> _flutter(GameColors c) => {
   'on-felt': GameColors.onFelt.toARGB32(),
   'die': GameColors.die.toARGB32(),
   'pip': GameColors.pip.toARGB32(),
+  for (final (i, tile) in board.snakes.tiles.indexed) 'sk$i': tile.toARGB32(),
 };
 
 int _gap(int a, int b) => [
@@ -65,7 +66,7 @@ void main() {
     for (final mode in Brightness.values) {
       final key = '${board.name}/${mode.name}';
       test('$key matches the web, token by token', () {
-        final mine = _flutter(GameColors.resolve(board.palette, mode));
+        final mine = _flutter(board, GameColors.resolve(board, mode));
         final off = <String>[
           for (final MapEntry(key: token, value: want) in web[key]!.entries)
             if (_gap(mine[token]!, want) > 0)
@@ -88,8 +89,8 @@ void main() {
   });
 
   test('lerp lands on each end', () {
-    final a = GameColors.resolve(Board.classic.palette, Brightness.light);
-    final b = GameColors.resolve(Board.ocean.palette, Brightness.dark);
+    final a = GameColors.resolve(Board.classic, Brightness.light);
+    final b = GameColors.resolve(Board.ocean, Brightness.dark);
     expect(a.lerp(b, 1).card, b.card);
     expect(a.lerp(b, 0).card, a.card);
   });

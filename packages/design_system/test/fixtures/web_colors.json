@@ -24,7 +24,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ffb98a5e",
+   "sk1": "#ff7f9772",
+   "sk2": "#ffc8a466",
+   "sk3": "#ff6f8b98",
+   "sk4": "#ffae7259"
   },
   "emerald/light": {
    "felt": "#ff0f5a33",
@@ -49,7 +54,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff3f8f5c",
+   "sk1": "#ff78b06c",
+   "sk2": "#ff2e7350",
+   "sk3": "#ff9cc77d",
+   "sk4": "#ff4f9a6a"
   },
   "ocean/light": {
    "felt": "#ff0d3f6b",
@@ -74,7 +84,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff3d7fb0",
+   "sk1": "#ff68a8d0",
+   "sk2": "#ff2f6a99",
+   "sk3": "#ff8cc0de",
+   "sk4": "#ff4a8cbd"
   },
   "midnight/light": {
    "felt": "#ff12121f",
@@ -99,7 +114,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff2a2a4a",
+   "sk1": "#ff3a3a66",
+   "sk2": "#ff22223c",
+   "sk3": "#ff4a4a80",
+   "sk4": "#ff30305a"
   },
   "royal/light": {
    "felt": "#ff3d145e",
@@ -124,7 +144,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff6a3a9a",
+   "sk1": "#ff8c5cbc",
+   "sk2": "#ff552c80",
+   "sk3": "#ffa780cc",
+   "sk4": "#ff7647a8"
   },
   "wood/light": {
    "felt": "#ff6b4220",
@@ -149,7 +174,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ffb98a5e",
+   "sk1": "#ff7f9772",
+   "sk2": "#ffc8a466",
+   "sk3": "#ff6f8b98",
+   "sk4": "#ffae7259"
   },
   "sunset/light": {
    "felt": "#ff6e1f3a",
@@ -174,7 +204,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ffe8915a",
+   "sk1": "#ffcf6464",
+   "sk2": "#fff3b26a",
+   "sk3": "#ffb8507a",
+   "sk4": "#ffdf7a52"
   },
   "sakura/light": {
    "felt": "#ff6a1f45",
@@ -199,7 +234,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#fff3b6c9",
+   "sk1": "#ffe895b0",
+   "sk2": "#fff8cfdb",
+   "sk3": "#ffd97c9c",
+   "sk4": "#ffefaac0"
   },
   "desert/light": {
    "felt": "#ff6e3c14",
@@ -224,7 +264,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ffd9a86a",
+   "sk1": "#ffc48a4e",
+   "sk2": "#ffe8c38c",
+   "sk3": "#ffb8783e",
+   "sk4": "#ffcf9c5c"
   },
   "arctic/light": {
    "felt": "#ff0f4458",
@@ -249,7 +294,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ffcfe8f0",
+   "sk1": "#ffa9d4e4",
+   "sk2": "#ffe6f4f9",
+   "sk3": "#ff8fc3d8",
+   "sk4": "#ffbfe0ec"
   },
   "galaxy/light": {
    "felt": "#ff140c30",
@@ -274,7 +324,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff2b1f5c",
+   "sk1": "#ff3d2a86",
+   "sk2": "#ff1f1648",
+   "sk3": "#ff5038a0",
+   "sk4": "#ff30236a"
   },
   "arcade/light": {
    "felt": "#ff080818",
@@ -299,7 +354,12 @@
    "bad": "#ffc0392b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff1c1c48",
+   "sk1": "#ff2a1660",
+   "sk2": "#ff14143a",
+   "sk3": "#ff38207a",
+   "sk4": "#ff20204f"
   },
   "classic/dark": {
    "felt": "#ff5c0d1a",
@@ -324,7 +384,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ffb98a5e",
+   "sk1": "#ff7f9772",
+   "sk2": "#ffc8a466",
+   "sk3": "#ff6f8b98",
+   "sk4": "#ffae7259"
   },
   "emerald/dark": {
    "felt": "#ff06391f",
@@ -349,7 +414,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff3f8f5c",
+   "sk1": "#ff78b06c",
+   "sk2": "#ff2e7350",
+   "sk3": "#ff9cc77d",
+   "sk4": "#ff4f9a6a"
   },
   "ocean/dark": {
    "felt": "#ff052745",
@@ -374,7 +444,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff3d7fb0",
+   "sk1": "#ff68a8d0",
+   "sk2": "#ff2f6a99",
+   "sk3": "#ff8cc0de",
+   "sk4": "#ff4a8cbd"
   },
   "midnight/dark": {
    "felt": "#ff0c0c16",
@@ -399,7 +474,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff2a2a4a",
+   "sk1": "#ff3a3a66",
+   "sk2": "#ff22223c",
+   "sk3": "#ff4a4a80",
+   "sk4": "#ff30305a"
   },
   "royal/dark": {
    "felt": "#ff25093c",
@@ -424,7 +504,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff6a3a9a",
+   "sk1": "#ff8c5cbc",
+   "sk2": "#ff552c80",
+   "sk3": "#ffa780cc",
+   "sk4": "#ff7647a8"
   },
   "wood/dark": {
    "felt": "#ff452912",
@@ -449,7 +534,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ffb98a5e",
+   "sk1": "#ff7f9772",
+   "sk2": "#ffc8a466",
+   "sk3": "#ff6f8b98",
+   "sk4": "#ffae7259"
   },
   "sunset/dark": {
    "felt": "#ff471123",
@@ -474,7 +564,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ffe8915a",
+   "sk1": "#ffcf6464",
+   "sk2": "#fff3b26a",
+   "sk3": "#ffb8507a",
+   "sk4": "#ffdf7a52"
   },
   "sakura/dark": {
    "felt": "#ff44112b",
@@ -499,7 +594,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#fff3b6c9",
+   "sk1": "#ffe895b0",
+   "sk2": "#fff8cfdb",
+   "sk3": "#ffd97c9c",
+   "sk4": "#ffefaac0"
   },
   "desert/dark": {
    "felt": "#ff472509",
@@ -524,7 +624,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ffd9a86a",
+   "sk1": "#ffc48a4e",
+   "sk2": "#ffe8c38c",
+   "sk3": "#ffb8783e",
+   "sk4": "#ffcf9c5c"
   },
   "arctic/dark": {
    "felt": "#ff062a38",
@@ -549,7 +654,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ffcfe8f0",
+   "sk1": "#ffa9d4e4",
+   "sk2": "#ffe6f4f9",
+   "sk3": "#ff8fc3d8",
+   "sk4": "#ffbfe0ec"
   },
   "galaxy/dark": {
    "felt": "#ff0e0822",
@@ -574,7 +684,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff2b1f5c",
+   "sk1": "#ff3d2a86",
+   "sk2": "#ff1f1648",
+   "sk3": "#ff5038a0",
+   "sk4": "#ff30236a"
   },
   "arcade/dark": {
    "felt": "#ff05050f",
@@ -599,7 +714,12 @@
    "bad": "#ffff7a6b",
    "on-felt": "#ffffffff",
    "die": "#fffffaf0",
-   "pip": "#ff1d1416"
+   "pip": "#ff1d1416",
+   "sk0": "#ff1c1c48",
+   "sk1": "#ff2a1660",
+   "sk2": "#ff14143a",
+   "sk3": "#ff38207a",
+   "sk4": "#ff20204f"
   }
  }
 }

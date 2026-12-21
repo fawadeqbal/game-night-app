@@ -13,6 +13,7 @@ const _defaultAccentInk = Color(0xFF06302C);
 @immutable
 final class GameColors extends ThemeExtension<GameColors> {
   const GameColors({
+    required this.board,
     required this.felt,
     required this.felt2,
     required this.rim,
@@ -32,8 +33,9 @@ final class GameColors extends ThemeExtension<GameColors> {
     required this.bad,
   });
 
-  /// The tokens for [board] in light or dark mode.
-  factory GameColors.resolve(BoardPalette board, Brightness mode) {
+  /// The tokens for [of] in light or dark [mode].
+  factory GameColors.resolve(Board of, Brightness mode) {
+    final board = of.palette;
     final dark = mode == Brightness.dark;
     Color pick(Color light, Color darkColor) => dark ? darkColor : light;
     final tint = board.tint ?? board.felt2;
@@ -43,6 +45,7 @@ final class GameColors extends ThemeExtension<GameColors> {
       mixOklab(tint, const Color(0xFF121016), .24),
     );
     return GameColors(
+      board: of,
       felt: pick(
         board.felt,
         board.feltDark ?? mixOklab(board.felt, _black, .74),
@@ -87,6 +90,10 @@ final class GameColors extends ThemeExtension<GameColors> {
   /// The tokens in force where [context] is. Every app theme carries them.
   static GameColors of(BuildContext context) =>
       Theme.of(context).extension<GameColors>()!;
+
+  /// The board these colours come from (Galaxy and Arcade also change
+  /// what the felt draws).
+  final Board board;
 
   /// The table and the page behind everything.
   final Color felt;
@@ -135,7 +142,8 @@ final class GameColors extends ThemeExtension<GameColors> {
     trophyHi, accent, accentInk, accentText, accentSoft, bad,
   ];
 
-  static GameColors _fromList(List<Color> c) => GameColors(
+  static GameColors _fromList(Board board, List<Color> c) => GameColors(
+    board: board,
     felt: c[0],
     felt2: c[1],
     rim: c[2],
@@ -165,7 +173,7 @@ final class GameColors extends ThemeExtension<GameColors> {
     if (other == null) return this;
     final a = _all;
     final b = other._all;
-    return _fromList([
+    return _fromList(t < .5 ? board : other.board, [
       for (var i = 0; i < a.length; i++) Color.lerp(a[i], b[i], t)!,
     ]);
   }
