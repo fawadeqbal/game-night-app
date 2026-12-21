@@ -1,0 +1,80 @@
+import 'package:gn_data/gn_data.dart';
+import 'package:gn_domain/gn_domain.dart';
+import 'package:http/http.dart' as http;
+import 'package:test/test.dart';
+
+import '../helpers.dart';
+
+Map<String, Object?> _player(String id, int seat, int rank) => {
+  'user_id': id,
+  'name': id,
+  'seat': seat,
+  'score': 12,
+  'rank': rank,
+  'results': [
+    {'b': 1, 'c': 'w'},
+  ],
+};
+
+final Map<String, Object?> _game = {
+  'id': 'g1',
+  'game': 'carrom',
+  'room_name': 'Friday',
+  'round': 1,
+  'rules': {'to': 25, 'timer': 20, 'players': 4},
+  'players': [
+    _player('b', 1, 2),
+    _player('c', 2, 1),
+    _player('d', 3, 2),
+    _player('a', 0, 1),
+  ],
+  'started_at': null,
+  'finished_at': '2026-12-21T23:00:46.889806+00:00',
+  'stake': 0,
+};
+
+void main() {
+  late http.Request sent;
+
+  SupabaseHistoryRepository answering(Object? answer) =>
+      SupabaseHistoryRepository(
+        fakeBackend((request) async {
+          sent = request;
+          return json(request, answer);
+        }),
+      );
+
+  test('lists games best player first, without their moves', () async {
+    final history = answering([
+      _game,
+      {..._game, 'game': 'chess'},
+    ]);
+    final games = await history.mine(before: DateTime.utc(2026, 12, 22));
+    expect(games.value.single.players.map((p) => p.userId), 'acbd'.split(''));
+    expect(games.value.single.rules, isA<CarromRules>());
+    final asked = sent.url.queryParameters;
+    expect(asked['select'], isNot(contains('moves')));
+    expect(asked['finished_at'], 'lt.2026-12-22T00:00:00.000Z');
+  });
+
+  test('opens one game with its moves and its tournament', () async {
+    final card = await answering({
+      ..._game,
+      'moves': [
+        [1, 2],
+      ],
+      'match': {
+        'tournament_id': 't1',
+        'tournament': 'Cup',
+        'round': 2,
+        'rounds': 3,
+      },
+    }).game('g1');
+    expect(card.value?.moves, hasLength(1));
+    expect(card.value?.match?.tournament, 'Cup');
+  });
+
+  test("a game that can't be seen is nothing, not an error", () async {
+    expect((await answering(null).game('g1')).value, isNull);
+  });
+}
