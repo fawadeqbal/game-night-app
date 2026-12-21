@@ -1,0 +1,89 @@
+import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_widgetbook/use_cases/buttons.dart';
+import 'package:gn_widgetbook/use_cases/chips.dart';
+import 'package:gn_widgetbook/use_cases/game.dart';
+import 'package:gn_widgetbook/use_cases/radii.dart';
+import 'package:gn_widgetbook/use_cases/results.dart';
+import 'package:gn_widgetbook/use_cases/surfaces.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// One state of one component. The Widgetbook shows it, and the golden test
+/// shoots it on every board in light and dark, so a component added here
+/// gets both.
+@immutable
+final class CatalogEntry {
+  const CatalogEntry(
+    this.folder,
+    this.component,
+    this.builder, {
+    required this.height,
+    this.state = 'Default',
+  });
+
+  final String folder;
+  final String component;
+  final String state;
+  final WidgetBuilder builder;
+
+  /// How tall its golden is, on a 390 wide phone.
+  final double height;
+
+  /// The golden's file name, such as `results_screen_win`.
+  String get slug => '$component $state'
+      .replaceAll(' Default', '')
+      .replaceAllMapped(RegExp('([a-z])([A-Z])'), (m) => '${m[1]}_${m[2]}')
+      .toLowerCase()
+      .replaceAll(RegExp('[^a-z0-9]+'), '_');
+}
+
+/// Every component and state, in the order the catalog lists them.
+final List<CatalogEntry> catalogEntries = [
+  const CatalogEntry('Buttons', 'GameButton', gameButtonsUseCase, height: 560),
+  const CatalogEntry('Buttons', 'BigButton', bigButtonsUseCase, height: 640),
+  const CatalogEntry(
+    'Buttons',
+    'Icon and felt buttons',
+    iconButtonsUseCase,
+    height: 260,
+  ),
+  const CatalogEntry('Chips', 'AmountChip', amountChipsUseCase, height: 300),
+  const CatalogEntry('Chips', 'XpBar', xpBarsUseCase, height: 200),
+  const CatalogEntry(
+    'Chips',
+    'GameAvatar and badges',
+    avatarsUseCase,
+    height: 200,
+  ),
+  const CatalogEntry('Game', 'GameFrame', gameFrameUseCase, height: 780),
+  const CatalogEntry('Game', 'Die', diceUseCase, height: 260),
+  const CatalogEntry(
+    'Game',
+    'TableCard and SwipePager',
+    tablesUseCase,
+    height: 420,
+  ),
+  for (final tone in ResultTone.values)
+    CatalogEntry(
+      'Results',
+      'Results screen',
+      (context) => resultsUseCase(context, tone),
+      state: tone.name,
+      height: 1180,
+    ),
+  const CatalogEntry('Surfaces', 'GameCard', cardUseCase, height: 160),
+  const CatalogEntry('Surfaces', 'GameSheet', sheetUseCase, height: 320),
+  const CatalogEntry('Surfaces', 'ToastCard', toastsUseCase, height: 260),
+  const CatalogEntry(
+    'Surfaces',
+    'MenuTile and TopBar',
+    tilesUseCase,
+    height: 260,
+  ),
+  CatalogEntry(
+    'Tokens',
+    'Felt',
+    (context) => const SizedBox.expand(child: Felt()),
+    height: 240,
+  ),
+  const CatalogEntry('Tokens', 'Radii', radiiUseCase, height: 340),
+];

@@ -1,14 +1,10 @@
 import 'package:gn_design_system/gn_design_system.dart';
-import 'package:gn_widgetbook/use_cases/buttons.dart';
-import 'package:gn_widgetbook/use_cases/game.dart';
-import 'package:gn_widgetbook/use_cases/radii.dart';
-import 'package:gn_widgetbook/use_cases/results.dart';
-import 'package:gn_widgetbook/use_cases/surfaces.dart';
+import 'package:gn_widgetbook/entries.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-/// The component catalog. Each design_system or game_render component adds a
-/// folder here with one use case per state (F2 onwards).
+/// The component catalog: every entry of [catalogEntries], by folder and
+/// component.
 ///
 /// The app shell and themes come from `material_ui`, like the game app, so a
 /// component looks here exactly as it does in the game.
@@ -22,98 +18,7 @@ class GameNightWidgetbook extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         home: Scaffold(body: child),
       ),
-      directories: [
-        WidgetbookFolder(
-          name: 'Buttons',
-          children: [
-            WidgetbookComponent(
-              name: 'GameButton',
-              useCases: [
-                WidgetbookUseCase(
-                  name: 'All kinds',
-                  builder: gameButtonsUseCase,
-                ),
-              ],
-            ),
-            WidgetbookComponent(
-              name: 'BigButton',
-              useCases: [
-                WidgetbookUseCase(
-                  name: 'All kinds',
-                  builder: bigButtonsUseCase,
-                ),
-              ],
-            ),
-          ],
-        ),
-        WidgetbookFolder(
-          name: 'Game',
-          children: [
-            for (final (name, builder) in [
-              ('GameFrame', gameFrameUseCase),
-              ('TableCard and SwipePager', tablesUseCase),
-            ])
-              WidgetbookComponent(
-                name: name,
-                useCases: [
-                  WidgetbookUseCase(name: 'Default', builder: builder),
-                ],
-              ),
-          ],
-        ),
-        WidgetbookFolder(
-          name: 'Results',
-          children: [
-            WidgetbookComponent(
-              name: 'Results screen',
-              useCases: [
-                for (final tone in ResultTone.values)
-                  WidgetbookUseCase(
-                    name: tone.name,
-                    builder: (context) => resultsUseCase(context, tone),
-                  ),
-              ],
-            ),
-          ],
-        ),
-        WidgetbookFolder(
-          name: 'Surfaces',
-          children: [
-            for (final (name, builder) in [
-              ('GameCard', cardUseCase),
-              ('GameSheet', sheetUseCase),
-              ('ToastCard', toastsUseCase),
-              ('MenuTile and TopBar', tilesUseCase),
-            ])
-              WidgetbookComponent(
-                name: name,
-                useCases: [
-                  WidgetbookUseCase(name: 'Default', builder: builder),
-                ],
-              ),
-          ],
-        ),
-        WidgetbookFolder(
-          name: 'Tokens',
-          children: [
-            WidgetbookComponent(
-              name: 'Felt',
-              useCases: [
-                WidgetbookUseCase(
-                  name: 'Table background',
-                  builder: (context) => const SizedBox.expand(child: Felt()),
-                ),
-              ],
-            ),
-            WidgetbookComponent(
-              name: 'Radii',
-              useCases: [
-                WidgetbookUseCase(name: 'All radii', builder: radiiUseCase),
-              ],
-            ),
-          ],
-        ),
-      ],
+      directories: _directories(),
       addons: [
         ViewportAddon([
           // Reference shot sizes (test/reference): base, small, large.
@@ -159,4 +64,30 @@ class GameNightWidgetbook extends StatelessWidget {
       ],
     );
   }
+}
+
+List<WidgetbookFolder> _directories() {
+  final tree = <String, Map<String, List<CatalogEntry>>>{};
+  for (final entry in catalogEntries) {
+    tree
+        .putIfAbsent(entry.folder, () => {})
+        .putIfAbsent(entry.component, () => [])
+        .add(entry);
+  }
+  return [
+    for (final MapEntry(key: folder, value: components) in tree.entries)
+      WidgetbookFolder(
+        name: folder,
+        children: [
+          for (final MapEntry(key: name, value: entries) in components.entries)
+            WidgetbookComponent(
+              name: name,
+              useCases: [
+                for (final entry in entries)
+                  WidgetbookUseCase(name: entry.state, builder: entry.builder),
+              ],
+            ),
+        ],
+      ),
+  ];
 }

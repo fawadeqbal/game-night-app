@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_widgetbook/use_cases/on_felt.dart';
 import 'package:material_ui/material_ui.dart';
 
 void _tap() {}
@@ -81,6 +82,21 @@ class _DemoGameState extends State<_DemoGame> {
     hud: GameHud(center: RollButton(onPressed: _rolling ? null : _roll)),
   );
 }
+
+/// Every face of the die.
+Widget diceUseCase(BuildContext context) => OnFelt(
+  children: [
+    for (final faces in [
+      [1, 2, 3],
+      [4, 5, 6],
+    ])
+      Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: Space.x16,
+        children: [for (final face in faces) Die(value: face)],
+      ),
+  ],
+);
 
 /// The tables you swipe through; the last one is locked.
 Widget tablesUseCase(BuildContext context) => PageBackdrop(
