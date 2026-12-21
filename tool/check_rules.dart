@@ -5,7 +5,8 @@
 // 2. Pure packages: domain, game_engines and core never import Flutter.
 // 3. Only packages/data imports Supabase; in the app only lib/bootstrap may import gn_data.
 // 4. Design: colours, font sizes and font families are written only in packages/design_system.
-// 5. Size: a source file is at most 400 lines (generated files excluded).
+// 5. Time: only the Clock in gn_core calls DateTime.now(), so tests can fix the time.
+// 6. Size: a source file is at most 400 lines (generated files excluded).
 import 'dart:io';
 
 const maxLines = 400;
@@ -48,6 +49,9 @@ final _design = <RegExp, String>{
   RegExp(r'''\bfontFamily\s*:\s*['"]'''): 'a font family name',
 };
 
+final _now = RegExp(r'\bDateTime\.now\s*\(');
+const _clockFile = 'packages/core/lib/src/clock.dart';
+
 void main(List<String> args) {
   final root = Directory(args.isEmpty ? '.' : args.first);
   final problems = check(root);
@@ -73,7 +77,11 @@ List<String> check(Directory root) {
     for (final f in lib.listSync(recursive: true).whereType<File>()) {
       if (!f.path.endsWith('.dart')) continue;
       final rel = f.path.substring(root.path.length + 1);
-      if (rel.endsWith('.g.dart') || rel.endsWith('.freezed.dart')) continue;
+      if (rel.endsWith('.g.dart') ||
+          rel.endsWith('.freezed.dart') ||
+          rel.contains('/l10n/gen/')) {
+        continue;
+      }
       final src = f.readAsStringSync();
       final lines = src.split('\n');
       if (lines.isNotEmpty && lines.last.isEmpty) lines.removeLast();
@@ -104,6 +112,13 @@ List<String> check(Directory root) {
             !rel.startsWith('apps/game/lib/bootstrap/')) {
           problems.add(
             '$at: screens and features reach the backend through use cases; only lib/bootstrap may import gn_data.',
+          );
+        }
+      }
+      if (rel != _clockFile) {
+        for (final m in _now.allMatches(src)) {
+          problems.add(
+            '$rel:${lineOf(m.start)}: DateTime.now(); ask a Clock from gn_core instead.',
           );
         }
       }
