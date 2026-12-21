@@ -2,5 +2,8 @@
 /// `ludo-game/docs/flutter/DESIGN_TOKENS.md` and must match the web app.
 library;
 
+export 'src/color/board_palette.dart';
+export 'src/color/game_colors.dart';
+export 'src/color/oklab.dart';
 export 'src/tokens/breakpoints.dart';
 export 'src/tokens/radii.dart';
