@@ -1,0 +1,50 @@
+import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// A CSS `box-shadow` as a Flutter [BoxShadow] that draws the same blur.
+///
+/// CSS blurs with a Gaussian of sigma = blur / 2, while Flutter turns
+/// `blurRadius` r into sigma = 0.57735 r + 0.5. Passing CSS numbers straight
+/// through makes every shadow visibly too soft, so convert here.
+BoxShadow cssShadow(
+  double x,
+  double y,
+  double blur,
+  Color color, {
+  double spread = 0,
+}) => BoxShadow(
+  offset: Offset(x, y),
+  blurRadius: blur <= 1 ? 0 : (blur / 2 - .5) / .57735,
+  spreadRadius: spread,
+  color: color,
+);
+
+/// The shadows in use on the web (DESIGN_TOKENS.md §4).
+abstract final class Shadows {
+  /// `0 18px 36px rgba(0,0,0,.28)`.
+  static final card = [cssShadow(0, 18, 36, const Color(0x47000000))];
+
+  /// `0 20px 50px rgba(0,0,0,.4)`.
+  static final sheet = [cssShadow(0, 20, 50, const Color(0x66000000))];
+
+  /// `0 6px 14px rgba(0,0,0,.2)`.
+  static final soft = [cssShadow(0, 6, 14, const Color(0x33000000))];
+
+  /// `0 10px 24px rgba(0,0,0,.22)`.
+  static final raised = [cssShadow(0, 10, 24, const Color(0x38000000))];
+
+  /// Gold button at rest: `0 5px 0 gold-edge`.
+  static final gold = [cssShadow(0, 5, 0, GameColors.goldEdge)];
+
+  /// Gold button pressed: it moves down 3 px and the edge shrinks to 2 px.
+  static final goldPressed = [cssShadow(0, 2, 0, GameColors.goldEdge)];
+  static const double goldPressDepth = 3;
+
+  /// `inset 0 0 0 2px accent`, the selected ring. Flutter has no inset
+  /// shadow, so it is a 2 px border drawn inside the box.
+  static Border selected(Color accent) => Border.all(
+    color: accent,
+    width: 2,
+    strokeAlign: BorderSide.strokeAlignInside,
+  );
+}
