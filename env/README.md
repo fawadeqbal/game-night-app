@@ -14,5 +14,7 @@ flutter build apk --release --dart-define-from-file=../../env/prod.json
 | `FLAVOR` | `dev` (local Supabase) or `prod` (the live project). Missing or unknown means `dev`. |
 | `SUPABASE_URL` | The project's API URL. |
 | `SUPABASE_ANON_KEY` | The public anon (publishable) key. Never a service key. |
+| `FIREBASE_API_KEY`, `FIREBASE_PROJECT_ID`, `FIREBASE_SENDER_ID` | From the Firebase console, Project settings. Leave empty to run without Crashlytics. |
+| `FIREBASE_ANDROID_APP_ID`, `FIREBASE_IOS_APP_ID` | The app ids of the Android and iOS apps registered in that Firebase project. |
 
 CI builds with the example files, so a build never needs a secret.
