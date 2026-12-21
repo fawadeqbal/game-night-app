@@ -2,7 +2,7 @@
 ///
 /// Raw exceptions never leave the data layer: repositories catch them and
 /// return a [Failure] inside a `Result`.
-sealed class Failure {
+sealed class Failure implements Exception {
   const Failure(this.message);
 
   /// A short description. Only a [RuleFailure]'s is written for players.
