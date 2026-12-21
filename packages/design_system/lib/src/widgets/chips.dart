@@ -201,12 +201,16 @@ class GameAvatar extends StatelessWidget {
     this.size = 36,
     this.ring,
     this.image,
+    this.fontSize,
     super.key,
   });
 
   final String name;
   final Color color;
   final double size;
+
+  /// The initial's size; half of [size] unless set.
+  final double? fontSize;
   final AvatarRing? ring;
   final ImageProvider? image;
 
@@ -245,7 +249,7 @@ class GameAvatar extends StatelessWidget {
             : Text(
                 initial,
                 style: GameType.display(
-                  size / 2,
+                  fontSize ?? size / 2,
                   letterSpacing: 0,
                 ).copyWith(color: GameColors.pip, height: 1.5),
               ),

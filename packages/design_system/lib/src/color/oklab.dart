@@ -1,6 +1,21 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+/// CSS `color-mix(in srgb, a amountOfA%, b)`, premultiplied like CSS.
+Color mixSrgb(Color a, Color b, double amountOfA) {
+  assert(amountOfA >= 0 && amountOfA <= 1, 'amountOfA is a fraction');
+  final wa = a.a * amountOfA;
+  final wb = b.a * (1 - amountOfA);
+  final alpha = wa + wb;
+  if (alpha == 0) return const Color(0x00000000);
+  return Color.from(
+    alpha: alpha,
+    red: (a.r * wa + b.r * wb) / alpha,
+    green: (a.g * wa + b.g * wb) / alpha,
+    blue: (a.b * wa + b.b * wb) / alpha,
+  );
+}
+
 /// CSS `color-mix(in oklab, a amountOfA%, b)`: [amountOfA] of [a] and the
 /// rest of [b], mixed in OKLab like the web app, not as an sRGB blend
 /// (which would make every tint visibly off). See-through colours are

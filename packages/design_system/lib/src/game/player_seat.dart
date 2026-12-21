@@ -1,0 +1,248 @@
+import 'dart:math' as math;
+
+import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/color/oklab.dart';
+import 'package:gn_design_system/src/game/frame_metrics.dart';
+import 'package:gn_design_system/src/game/seat_ring.dart';
+import 'package:gn_design_system/src/tokens/breakpoints.dart';
+import 'package:gn_design_system/src/tokens/motion.dart';
+import 'package:gn_design_system/src/tokens/shadows.dart';
+import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Where a player is in the game.
+enum SeatState {
+  waiting,
+
+  /// Their turn: a gold card with a breathing halo round the avatar.
+  active,
+
+  /// Finished: dimmed, with a tick on the avatar.
+  done,
+
+  /// Knocked out: dimmed.
+  out,
+}
+
+/// What a [PlayerSeat] shows.
+@immutable
+final class SeatInfo {
+  const SeatInfo({
+    required this.name,
+    required this.color,
+    this.line,
+    this.progress = 0,
+    this.state = SeatState.waiting,
+    this.me = false,
+    this.ringColor = GameColors.gold,
+    this.marker,
+  });
+
+  final String name;
+  final Color color;
+
+  /// The second line, such as their score or "3 left".
+  final String? line;
+
+  /// How far round the ring goes, 0 to 1.
+  final double progress;
+  final SeatState state;
+
+  /// The local player: their name is gold.
+  final bool me;
+
+  /// The ring's fill (a team colour in Carrom).
+  final Color ringColor;
+
+  /// A game's piece badge on the ring's lower left.
+  final Widget? marker;
+}
+
+/// The players' row (`.gs.gf .strip`): two cards with VS between them, or
+/// a row of smaller cards for three or more that scrolls if it must.
+class PlayerStrip extends StatelessWidget {
+  const PlayerStrip({required this.seats, super.key});
+
+  final List<SeatInfo> seats;
+
+  static const vsShadow = Shadow(
+    offset: Offset(0, 2),
+    color: Color(0x4D000000),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    if (seats.length == 2) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 6,
+        children: [
+          Expanded(child: PlayerSeat(seats[0])),
+          SizedBox(
+            width: 30,
+            child: Center(
+              child: Opacity(
+                opacity: .85,
+                child: Text(
+                  'VS',
+                  style: GameType.display(17, letterSpacing: .04).copyWith(
+                    color: GameColors.onFelt,
+                    shadows: const [vsShadow],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Expanded(child: PlayerSeat(seats[1], mirrored: true)),
+        ],
+      );
+    }
+    return LayoutBuilder(
+      builder: (context, box) {
+        const gap = 6.0;
+        final fit = (box.maxWidth - gap * (seats.length - 1)) / seats.length;
+        final width = math.max(76.0, fit);
+        return ListView.separated(
+          scrollDirection: Axis.horizontal,
+          itemCount: seats.length,
+          separatorBuilder: (_, _) => const SizedBox(width: gap),
+          itemBuilder: (context, i) => SizedBox(
+            width: width,
+            child: PlayerSeat(seats[i], compact: true),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// A player's card (`.gs.gf .sp`): avatar in a progress ring, name over a
+/// second line.
+class PlayerSeat extends StatelessWidget {
+  const PlayerSeat(
+    this.info, {
+    this.compact = false,
+    this.mirrored = false,
+    super.key,
+  });
+
+  final SeatInfo info;
+
+  /// Three or more players: a smaller ring and type.
+  final bool compact;
+
+  /// The right-hand card of two: ring on the right, text right-aligned.
+  final bool mirrored;
+
+  static const fill = Color(0x47000000);
+  static const edge = Color(0x17FFFFFF);
+  static const activeGlow = Color(0x40FFC94D);
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final m = FrameMetrics.of(size);
+    final narrow = size.width <= Breakpoints.small;
+    final active = info.state == SeatState.active;
+    final ring = compact ? (narrow ? 30.0 : 36.0) : m.ring;
+    final gap = compact ? (narrow ? 5.0 : 6.0) : 8.0;
+    final padding = compact
+        ? EdgeInsets.fromLTRB(4, 4, narrow ? 6 : 8, 4)
+        : mirrored
+        ? const EdgeInsets.fromLTRB(10, 5, 5, 5)
+        : const EdgeInsets.fromLTRB(5, 5, 10, 5);
+    final align = mirrored ? CrossAxisAlignment.end : CrossAxisAlignment.start;
+    final text = Expanded(
+      child: Column(
+        crossAxisAlignment: align,
+        children: [
+          Expanded(
+            child: Align(
+              alignment: mirrored
+                  ? Alignment.bottomRight
+                  : Alignment.bottomLeft,
+              child: Text(
+                info.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style:
+                    GameType.body(
+                      compact ? 13 : m.nameSize,
+                      weight: GameFonts.bold,
+                      height: 1.2,
+                    ).copyWith(
+                      color: info.me ? GameColors.gold : GameColors.onFelt,
+                    ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Align(
+              alignment: mirrored ? Alignment.topRight : Alignment.topLeft,
+              child: info.line == null
+                  ? null
+                  : Opacity(
+                      opacity: active ? 1 : .8,
+                      child: Text(
+                        info.line!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GameType.body(
+                          compact ? 11 : m.lineSize,
+                          weight: GameFonts.extraBold,
+                          height: 1.3,
+                        ).copyWith(color: GameColors.onFelt),
+                      ),
+                    ),
+            ),
+          ),
+        ],
+      ),
+    );
+    final avatar = SeatRing(info: info, size: ring);
+    return Semantics(
+      label: [info.name, ?info.line].join(', '),
+      selected: active,
+      excludeSemantics: true,
+      child: Opacity(
+        opacity: switch (info.state) {
+          SeatState.done || SeatState.out => .72,
+          _ => 1,
+        },
+        // The glow only outside the card, as CSS draws it; the edge is
+        // CSS's inset ring, so it is painted over and takes no room.
+        child: CustomPaint(
+          painter: active
+              ? OutsideShadows(
+                  radius: 16,
+                  shadows: [cssShadow(0, 0, 18, activeGlow)],
+                )
+              : null,
+          child: AnimatedContainer(
+            duration: Motion.of(context).glow,
+            padding: padding,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              // color-mix(in srgb, gold 16%, rgba(0,0,0,.3))
+              color: active
+                  ? mixSrgb(GameColors.gold, const Color(0x4D000000), .16)
+                  : fill,
+            ),
+            foregroundDecoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: active ? GameColors.gold : edge,
+                width: active ? 2 : 1.5,
+                strokeAlign: BorderSide.strokeAlignInside,
+              ),
+            ),
+            child: Row(
+              spacing: gap,
+              children: mirrored ? [text, avatar] : [avatar, text],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

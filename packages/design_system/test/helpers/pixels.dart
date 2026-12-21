@@ -49,7 +49,8 @@ PixelDiff _compare(Uint8List a, Uint8List b) {
 
 /// Renders [child] the way tools/tokens/extract_components.py shoots the
 /// web: a [size] box of the board's felt colour, 20 px padding, child at the
-/// top, 1x. Returns how far it is from [reference] (a PNG path).
+/// top, 1x. With [page], [child] is a whole page instead, with no box or
+/// padding round it. Returns how far it is from [reference] (a PNG path).
 Future<PixelDiff> diffAgainstWeb(
   WidgetTester tester, {
   required Widget child,
@@ -57,28 +58,33 @@ Future<PixelDiff> diffAgainstWeb(
   required Brightness mode,
   required String reference,
   Size size = const Size(340, 150),
+  double? viewHeight,
+  bool page = false,
 }) async {
   // flutter_test draws shadows without blur unless told otherwise.
   debugDisableShadows = false;
   addTearDown(() => debugDisableShadows = true);
-  // As wide as the page the web shots were taken on (390 px).
+  // As wide as the page the web shots were taken on (390 px), and as tall
+  // as the box unless the sample's page was taller.
   tester.view
-    ..physicalSize = Size(390, size.height)
+    ..physicalSize = Size(390, viewHeight ?? size.height)
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final key = GlobalKey();
-  final frame = Builder(
-    builder: (context) => ColoredBox(
-      color: GameColors.of(context).felt,
-      child: Material(
-        type: MaterialType.transparency,
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Align(alignment: Alignment.topLeft, child: child),
-        ),
-      ),
-    ),
-  );
+  final frame = page
+      ? Material(type: MaterialType.transparency, child: child)
+      : Builder(
+          builder: (context) => ColoredBox(
+            color: GameColors.of(context).felt,
+            child: Material(
+              type: MaterialType.transparency,
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Align(alignment: Alignment.topLeft, child: child),
+              ),
+            ),
+          ),
+        );
   await tester.pumpWidget(
     MaterialApp(
       debugShowCheckedModeBanner: false,

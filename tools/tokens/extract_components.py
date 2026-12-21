@@ -34,8 +34,52 @@ TOAST = '<div class="toast t-{k} on" style="position:static;transform:none;trans
 # A plain icon for tiles: a rounded square in the icon colour.
 SQUARE = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/></svg>'
 
-# A sample is its HTML, or (HTML, width, height) when it needs a bigger box
-# than 340x150.
+PIPS = {1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]}
+
+
+def die(x, y, cls=''):
+    """A 92 px die on its own stage (so the perspective is centred on it),
+    turned rotateX(x) rotateY(y)."""
+    faces = ''.join(
+        f'<div class="face f{f}">' + ''.join('<b></b>' if k in PIPS[f] else '<span></span>' for k in range(9)) + '</div>'
+        for f in range(1, 7))
+    return (f'<div class="stage" style="display:block;margin:0;min-height:0;width:92px;height:92px">'
+            f'<div class="dwrap {cls}" style="--s:92px"><div class="cube" style="transform:rotateX({x}deg) rotateY({y}deg)">{faces}</div></div></div>')
+
+
+def seat(cls, p, color, name, line, extra=''):
+    return (f'<div class="sp {cls}" style="--p:{p}"><div class="ring"><span class="av" style="background:{color}">{name[0]}</span>{extra}</div>'
+            f'<b>{name}</b><span>{line}</span></div>')
+
+
+def frame(inner):
+    """Inside the game frame (`.gs.gf`), without its full-screen grid."""
+    return f'<div class="gs gf" style="height:auto;display:block;padding:0;overflow:visible">{inner}</div>'
+
+
+SEAT_ME = seat('on me', 40, '#2ec4b6', 'You', '12 pts')
+SEAT_DONE = seat('done', 100, '#ff8fa3', 'Sara', '9 pts', '<i class="ck">✓</i>')
+SEAT_3 = seat('', 25, '#8ecae6', 'Omar', '3 left')
+SQ22 = SQUARE.replace('<svg', '<svg width="22" height="22"')
+DICE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>'
+
+
+def table(cls='', extra='', lock=''):
+    """A table slide (`.tsl`) with a plain 90 px block for its art. The deck
+    sets the scale and opacity from js, so they are off here."""
+    return (f'<button type="button" class="tsl {cls}" style="--t1:#56a57c;--t2:#1f5239;width:260px;transform:none;opacity:1">'
+            '<span class="tshd"><span class="tsnm"><b>Garden table</b><small>A calm start</small></span></span>'
+            f'<span class="tstb"><span style="display:block;height:90px;background:#3c7a5a"></span>{lock}</span>'
+            f'<span class="tsnums"><span><small>Entry</small><b>{COIN}100</b></span><i></i><span><small>Prize</small><b>{COIN}200</b></span></span>'
+            f'<span class="tsst"><span class="tsneed">12 playing</span></span>{extra}</button>')
+
+
+LOCK = '<span class="tslock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>'
+# A tall phone page, for the frame's default row sizes.
+TALL = 780
+
+# A sample is its HTML, or (HTML, width, height[, page height]) when it
+# needs a bigger box than 340x150 or a page taller than the box.
 SAMPLES = {
     'btn': '<button class="btn">Play now</button>',
     'btn_gold': '<button class="btn gold">Collect</button>',
@@ -62,7 +106,37 @@ SAMPLES = {
     'toast_ok': (TOAST.format(k='ok', i='✓', t='Link copied'), 340, 100),
     'toast_err': (TOAST.format(k='err', i='!', t="You're offline"), 340, 100),
     'toast_info': (TOAST.format(k='info', i='i', t='New season starts'), 340, 100),
+    'die_1': (die(0, 0), 340, 160),
+    'die_6': (die(0, 180, 'six'), 340, 160),
+    'die_turned': (die(-22, 30), 340, 160),
+    'die_corner': (die(-35, 45), 340, 160),
+    'strip_duel': (frame(f'<div class="strip" style="margin:0">{SEAT_ME}{SEAT_DONE}</div>'), 340, 120, TALL),
+    'strip_three': (frame(f'<div class="strip" style="margin:0">{SEAT_ME}{SEAT_DONE}{SEAT_3}</div>'), 340, 120, TALL),
+    'gbar': (frame(f'<div class="gbar"><button class="gb">{SQ22}</button><div class="gt"><b>Double Six</b><span>Table 4 · 100 coins</span></div><button class="gb">{SQ22}</button></div>'), 340, 120, TALL),
+    'shell': (frame('<div class="darea" style="padding:0"><div class="felt" style="flex:none;height:120px"></div></div>'), 340, 200, TALL),
+    'shell_myturn': (frame('<div class="darea" style="padding:0"><div class="felt myturn" style="flex:none;height:120px"></div></div>'), 340, 200, TALL),
+    'roll': (frame(f'<div class="dctl" style="place-items:start"><div class="rring"><button class="rollb" type="button">{DICE}<span>Roll</span></button></div></div>'), 340, 130, TALL),
+    'roll_off': (frame(f'<div class="dctl" style="place-items:start"><div class="rring"><button class="rollb" type="button" disabled>{DICE}<span>Roll</span></button></div></div>'), 340, 130, TALL),
+    'table': (table(), 340, 300, TALL),
+    'table_on': (table('on', '<span class="tspop">Popular</span>'), 340, 300, TALL),
+    'table_grand': (table('ttx'), 340, 300, TALL),
+    'table_locked': (table('tlk', lock=LOCK), 340, 300, TALL),
     'tiles': f'<div class="tiles" style="margin:0"><a>{SQUARE}<span>Shop</span></a><a>{SQUARE}<span>Friends</span></a><a>{SQUARE}<span>Clubs</span></a></div>',
+}
+
+BLOCK = 'background:rgba(0,0,0,.2)'
+# Whole pages, 390x780 with the web's own page background: the empty page,
+# and the game frame with plain blocks for the chips row and room strip.
+PAGES = {
+    'page': '',
+    'game': f'''<div class="gs gf">
+      <div class="gbar"><button class="gb">{SQ22}</button><div class="gt"><b>Double Six</b><span>Table 4 · 100 coins</span></div><button class="gb">{SQ22}</button></div>
+      <div class="gchips"><div style="flex:1;height:100%;{BLOCK}"></div></div>
+      <div class="strip">{SEAT_ME}{SEAT_DONE}</div>
+      <div class="rstrip" style="display:block;border:0;border-radius:0;box-shadow:none;{BLOCK}"></div>
+      <div class="darea"><div class="felt myturn"></div></div>
+      <div class="hud"><div class="hl"></div><div class="hc"><div class="dctl"><div class="rring"><button class="rollb" type="button">{DICE}<span>Roll</span></button></div></div></div><div class="hr"><button class="gb">{SQUARE}</button></div></div>
+    </div>''',
 }
 
 
@@ -75,28 +149,37 @@ def main(web_root, only=None):
     root = pathlib.Path(web_root)
     css = face('Lilita One', 400, 'LilitaOne-Regular.ttf')
     css += ''.join(face('Nunito', w, f'Nunito-{w}.ttf') for w in (500, 700, 800, 900))
-    css += (root / 'css/theme.css').read_text() + (root / 'css/app.css').read_text()
+    css += (root / 'css/theme.css').read_text() + (root / 'css/app.css').read_text() + (root / 'css/frame.css').read_text() + (root / 'css/economy.css').read_text()
     css += ".ref{box-sizing:border-box;padding:20px;background:var(--felt);overflow:hidden}"
-    css += 'body{margin:0;background:none!important}*{animation:none!important;transition:none!important}'
+    css += 'body{margin:0}body:not(.page){background:none!important}*{animation:none!important;transition:none!important}'
     out = ROOT / 'packages/design_system/test/fixtures/components'
     out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--font-render-hinting=none'])
         page = browser.new_page(viewport={'width': VIEWPORT, 'height': H}, device_scale_factor=1)
-        for name, sample in SAMPLES.items():
-            if only and name not in only:
-                continue
-            html, w, h = sample if isinstance(sample, tuple) else (sample, W, H)
-            # The page is as tall as the box, so vh-based limits match the
-            # Flutter test's view.
-            page.set_viewport_size({'width': VIEWPORT, 'height': h})
-            page.set_content(f'<!doctype html><html><head><style>{css}</style></head><body><div class="ref" style="width:{w}px;height:{h}px">{html}</div></body></html>')
+        def each_set(name, shoot):
             page.evaluate('document.fonts.ready')
             for board, mode in SETS:
                 page.evaluate('([b, m]) => { const h = document.documentElement; h.dataset.board = b; h.dataset.mode = m; }', [board, mode])
-                page.locator('.ref').screenshot(path=str(out / f'{name}__{board}_{mode}.png'))
+                shoot(str(out / f'{name}__{board}_{mode}.png'))
+
+        page.set_viewport_size({'width': VIEWPORT, 'height': TALL})
+        for name, html in PAGES.items():
+            if only and name not in only:
+                continue
+            page.set_content(f'<!doctype html><html><head><style>{css}</style></head><body class="page">{html}</body></html>')
+            each_set(name, lambda path: page.screenshot(path=path))
+        for name, sample in SAMPLES.items():
+            if only and name not in only:
+                continue
+            html, w, h, *vh = sample if isinstance(sample, tuple) else (sample, W, H)
+            # The page is as tall as the box unless the sample says, so
+            # vh-based limits match the Flutter test's view.
+            page.set_viewport_size({'width': VIEWPORT, 'height': vh[0] if vh else h})
+            page.set_content(f'<!doctype html><html><head><style>{css}</style></head><body><div class="ref" style="width:{w}px;height:{h}px">{html}</div></body></html>')
+            each_set(name, lambda path: page.locator('.ref').screenshot(path=path))
         browser.close()
-    print(f'{len(SAMPLES)} samples x {len(SETS)} → {out}')
+    print(f'{len(SAMPLES) + len(PAGES)} samples x {len(SETS)} → {out}')
 
 
 if __name__ == '__main__':
