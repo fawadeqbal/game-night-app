@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:gn_core/gn_core.dart';
+import 'package:gn_data/src/backend_config.dart';
 import 'package:gn_data/src/remote/failures.dart';
+import 'package:http/http.dart' as http;
 import 'package:supabase/supabase.dart';
 
 /// Reads a server answer. Throwing (a missing key, a wrong type) is fine: the
@@ -12,6 +14,23 @@ typedef Decode<T> = T Function(Object? json);
 /// so time limits and errors are handled in one way.
 final class Backend {
   Backend(this.client, {this.timeout = const Duration(seconds: 12)});
+
+  /// Connects to the backend in [config].
+  factory Backend.connect(
+    BackendConfig config, {
+    http.Client? httpClient,
+    Duration timeout = const Duration(seconds: 12),
+  }) => Backend(
+    SupabaseClient(
+      config.url,
+      config.anonKey,
+      httpClient: httpClient,
+      // Sign-in uses typed codes, never a link back into the app, so there is
+      // no redirect for PKCE to protect.
+      authOptions: const AuthClientOptions(authFlowType: AuthFlowType.implicit),
+    ),
+    timeout: timeout,
+  );
 
   final SupabaseClient client;
 

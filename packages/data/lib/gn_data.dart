@@ -2,5 +2,7 @@
 /// Supabase.
 library;
 
+export 'src/auth/session_store.dart';
+export 'src/auth/supabase_auth_repository.dart' show SupabaseAuthRepository;
 export 'src/backend_config.dart';
 export 'src/remote/backend.dart';
