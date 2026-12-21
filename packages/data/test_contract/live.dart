@@ -72,16 +72,20 @@ void liveContracts() {
   });
 
   test('friends and the inbox say when something changed', () async {
-    final changes = StreamIterator(sara.friends.changes());
-    final inbox = StreamIterator(sara.inbox.changes());
-    // Connected.
-    await Future.wait([changes.moveNext(), inbox.moveNext()]);
-    // The server may still be setting up the feed right after it says it's
-    // ready, so give it a moment.
-    await Future<void>.delayed(const Duration(seconds: 2));
+    final heard = <String>[];
+    final listening = [
+      sara.friends.changes().listen((_) => heard.add('friends')),
+      sara.inbox.changes().listen((_) => heard.add('inbox')),
+    ];
+    // Both speak up when they connect. Wait for that to be over.
+    await Future<void>.delayed(const Duration(seconds: 4));
+    expect(heard, containsAll(['friends', 'inbox']));
+    heard.clear();
     (await ali.friends.request(sara.id)).value;
-    expect(await changes.moveNext(), isTrue);
-    expect(await inbox.moveNext(), isTrue);
-    await Future.wait([changes.cancel(), inbox.cancel()]);
+    for (var n = 0; n < 100 && heard.toSet().length < 2; n++) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+    expect(heard, containsAll(['friends', 'inbox']));
+    await Future.wait([for (final l in listening) l.cancel()]);
   });
 }
