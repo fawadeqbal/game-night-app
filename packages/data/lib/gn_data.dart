@@ -17,3 +17,8 @@ export 'src/rooms/live/supabase_room_channels.dart';
 export 'src/rooms/supabase_game_moves.dart';
 export 'src/rooms/supabase_matchmaking_repository.dart';
 export 'src/rooms/supabase_rooms_repository.dart';
+export 'src/seasons/supabase_seasons_repository.dart';
+export 'src/social/supabase_clubs_repository.dart';
+export 'src/social/supabase_friends_repository.dart';
+export 'src/social/supabase_notifications_repository.dart';
+export 'src/tournaments/supabase_tournaments_repository.dart';
