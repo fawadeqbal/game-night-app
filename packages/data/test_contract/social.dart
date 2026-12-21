@@ -1,0 +1,150 @@
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_domain/gn_domain.dart';
+import 'package:test/test.dart';
+
+import 'harness.dart';
+
+void socialContracts() {
+  late Player ali;
+  late Player sara;
+
+  setUpAll(() async {
+    [ali, sara] = await Future.wait([Player.join('Ali'), Player.join('Sara')]);
+  });
+  tearDownAll(() => Future.wait([ali.dispose(), sara.dispose()]));
+
+  test('from strangers to friends who invite and watch', () async {
+    final code = (await sara.profiles.mine()).value.friendCode;
+    expect((await ali.friends.byCode(code)).value?.userId, sara.id);
+    expect((await ali.friends.byCode('ZZZZZZ')).value, isNull);
+    final found = (await ali.friends.search(sara.name)).value;
+    expect(found.map((p) => p.userId), contains(sara.id));
+    (await ali.friends.suggestions()).value;
+
+    await ali.befriend(sara);
+    expect((await ali.friends.all()).value.single.relation, Relation.friend);
+
+    final room = (await ali.rooms.create(const GameRules.kat())).value;
+    (await ali.friends.invite(sara.id, code: room)).value;
+    final invite = (await sara.friends.invites()).value.single;
+    expect(invite.code, room);
+    expect(invite.isTournament, isFalse);
+    (await sara.friends.dismissInvite(invite.id)).value;
+    expect((await sara.friends.invites()).value.single.dismissed, isTrue);
+    (await sara.friends.declineInvite(invite.id)).value;
+    (await sara.friends.gamesToWatch()).value;
+
+    final inbox = (await sara.inbox.page()).value;
+    expect(inbox.items, isNotEmpty);
+    expect((await sara.inbox.unread()).value, isPositive);
+    final id = inbox.items.first.id;
+    (await sara.inbox.markRead([id])).value;
+    (await sara.inbox.hide([id])).value;
+    (await sara.inbox.hide([id], hidden: false)).value;
+    (await sara.inbox.markPathRead('/friends')).value;
+    (await sara.inbox.markAllRead()).value;
+    expect((await sara.inbox.unread()).value, 0);
+    expect((await sara.inbox.clearRead()).value, isPositive);
+    (await sara.inbox.waiting()).value;
+
+    (await ali.friends.remove(sara.id)).value;
+    expect((await ali.friends.all()).value, isEmpty);
+  });
+
+  test('a club from start to handing it over', () async {
+    final name = 'Club ${Player.unique(5)}';
+    final code = (await ali.clubs.create(
+      name: name,
+      tag: Player.unique(4),
+      emblem: ClubEmblem.lion,
+    )).value;
+    final preview = (await sara.clubs.preview(code)).value!;
+    expect(preview.inAClub, isFalse);
+    expect(preview.badge.emblem, ClubEmblem.lion);
+    (await sara.clubs.join(code)).value;
+    final club = (await ali.clubs.club()).value!;
+    expect(club.members, hasLength(2));
+    expect((await ali.clubs.search(name)).value.single.id, club.badge.id);
+    (await ali.clubs.standings()).value;
+    (await ali.clubs.makeOwner(sara.id)).value;
+    (await sara.clubs.remove(ali.id)).value;
+
+    (await ali.clubs.create(
+      name: 'Club ${Player.unique(5)}',
+      tag: Player.unique(4),
+      emblem: ClubEmblem.star,
+    )).value;
+    final derby = (await ali.clubs.challenge(
+      club.badge.id,
+      const GameRules.kat(),
+    )).value;
+    final detail = (await ali.tournaments.byCode(derby)).value!;
+    expect(detail.tournament.format, TournamentFormat.clubs);
+    expect(detail.tournament.clubs?.clubBId, club.badge.id);
+    (await sara.clubs.leave()).value;
+    (await ali.clubs.leave()).value;
+  });
+
+  test('a tournament from sign-up to its champion', () async {
+    final cups = ali.tournaments;
+    final code = (await cups.create(
+      name: 'Cup',
+      rules: const GameRules.kat(),
+      maxPlayers: 4,
+    )).value;
+    final id = (await cups.byCode(code)).value!.tournament.id;
+    (await cups.update(
+      id,
+      name: 'Friday Cup',
+      rules: const GameRules.kat(pieces: 6),
+      maxPlayers: 8,
+    )).value;
+    (await cups.setFee(id, 0)).value;
+    (await cups.setPublic(id, public: true)).value;
+    final at = const SystemClock().now().add(const Duration(hours: 2));
+    (await cups.schedule(id, at)).value;
+    expect((await cups.byCode(code)).value!.tournament.startsAt, isNotNull);
+    (await cups.schedule(id, null)).value;
+
+    final preview = (await sara.tournaments.preview(code)).value!;
+    expect(preview.name, 'Friday Cup');
+    expect(preview.canJoin, isTrue);
+    expect(
+      (await sara.tournaments.open()).value.map((t) => t.tournament.code),
+      contains(code),
+    );
+    (await sara.tournaments.join(code)).value;
+    (await sara.tournaments.leave(id)).value;
+    (await sara.tournaments.join(code)).value;
+    (await cups.remove(id, sara.id)).value;
+    (await sara.tournaments.join(code)).value;
+    (await cups.start(id)).value;
+
+    final mine = (await cups.mine()).value.first;
+    expect(mine.isMyTurn, isTrue);
+    expect(mine.players, 2);
+    final match = (await cups.byCode(code)).value!.nextFor(ali.id)!;
+    final room = (await cups.matchRoom(match.id!)).value;
+    expect((await sara.tournaments.matchRoom(match.id!)).value, room);
+    (await cups.award(match.id!, winnerId: ali.id)).value;
+
+    final card = (await cups.card(id)).value!;
+    expect(card.tournament.status, TournamentStatus.finished);
+    expect(card.tournament.championId, ali.id);
+    expect(card.matches.single.winnerId, ali.id);
+  });
+
+  test('seasons and leaderboards', () async {
+    final season = (await ali.seasons.current()).value;
+    expect(season.place, isNull);
+    (await ali.seasons.standings()).value;
+    (await ali.seasons.standings(friendsOnly: true)).value;
+    (await ali.seasons.history()).value;
+    expect((await ali.seasons.news()).value, isEmpty);
+    expect((await ali.seasons.rules()).value.rewards, hasLength(4));
+    for (final scope in LeaderboardScope.values) {
+      (await ali.seasons.leaderboard(GameKind.kat, scope: scope)).value;
+    }
+    (await ali.seasons.doubleSixLengths()).value;
+  });
+}

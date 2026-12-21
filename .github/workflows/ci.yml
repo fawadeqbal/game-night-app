@@ -92,7 +92,7 @@ jobs:
 
   backend:
     # Production schema (ludo-game migrations at supabase/WEB_REF) on a local
-    # Supabase; data-layer integration tests join this job from F4.
+    # Supabase, with the data layer's contract tests against it.
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -106,3 +106,11 @@ jobs:
         run: bash tool/local_supabase.sh
       - name: Smoke test
         run: bash tool/local_supabase_check.sh
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Contract tests, every repository against the real schema
+        run: bash tool/contract_tests.sh
