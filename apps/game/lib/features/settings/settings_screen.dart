@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/graphics.dart';
 import 'package:game_night/app/looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/safety/silenced_sheet.dart';
@@ -128,6 +129,7 @@ class _SoundAndFeel extends ConsumerWidget {
       ),
       onOff(words.vibration, vibrationProvider, tryIt: BuzzKind.heavy),
       onOff(words.tapSound, tapSoundProvider),
+      const _Graphics(),
       ChoiceField(
         label: words.language,
         value: Localizations.localeOf(context).languageCode,
@@ -143,6 +145,29 @@ class _SoundAndFeel extends ConsumerWidget {
             AppNavigation.of(context).open(AppScreen.shop.location('sound')),
       ),
     ]);
+  }
+}
+
+class _Graphics extends ConsumerWidget {
+  const _Graphics();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    final choice = ref.watch(graphicsChoiceProvider);
+    final isLowered =
+        choice == GraphicsChoice.auto && ref.watch(isLightProvider);
+    return ChoiceField(
+      label: words.graphics,
+      value: choice,
+      options: {
+        GraphicsChoice.auto: words.graphicsAuto,
+        GraphicsChoice.smooth: words.graphicsSmooth,
+        GraphicsChoice.full: words.graphicsFull,
+      },
+      note: isLowered ? words.graphicsLowered : words.graphicsNote,
+      onChanged: ref.read(graphicsChoiceProvider.notifier).choose,
+    );
   }
 }
 

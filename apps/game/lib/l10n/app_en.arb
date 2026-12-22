@@ -6714,5 +6714,11 @@
   "safetyNone": "Nobody. You can mute, block or report a player on their profile, or by tapping what they say in the chat.",
   "unmute": "Unmute",
   "unblock": "Unblock",
-  "players": "Players"
+  "players": "Players",
+  "graphics": "Graphics",
+  "graphicsAuto": "Automatic",
+  "graphicsSmooth": "Smooth",
+  "graphicsFull": "Full detail",
+  "graphicsNote": "Smooth leaves out glows and glass, so the app runs well on older phones. Automatic chooses it when this phone needs it.",
+  "graphicsLowered": "Smooth is on now, because it suits this phone best."
 }

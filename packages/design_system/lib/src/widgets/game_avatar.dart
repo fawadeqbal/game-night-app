@@ -92,7 +92,11 @@ class GameAvatar extends StatelessWidget {
             if (image case final image?)
               ClipOval(
                 child: Image(
-                  image: image,
+                  image: ResizeImage.resizeIfNeeded(
+                    (size * MediaQuery.devicePixelRatioOf(context)).ceil(),
+                    null,
+                    image,
+                  ),
                   fit: BoxFit.cover,
                   gaplessPlayback: true,
                   errorBuilder: (_, _, _) => const SizedBox.shrink(),

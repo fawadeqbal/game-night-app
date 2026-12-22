@@ -6,6 +6,7 @@ import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
 import 'package:game_night/bootstrap/phone_local_network.dart';
+import 'package:game_night/bootstrap/phone_memory.dart';
 import 'package:game_night/bootstrap/phone_nearby_radio.dart';
 import 'package:game_night/bootstrap/phone_photo_picker.dart';
 import 'package:game_night/bootstrap/phone_sharing.dart';
@@ -31,6 +32,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     connectivity: connectivity,
     sharing: const PhoneSharing(),
     photos: PhonePhotoPicker(),
+    isSmallPhone: isSmallPhone(),
     nearby: EveryWay([
       WifiTransport(PhoneLocalNetwork()),
       if (Platform.isAndroid) RadioTransport(const PhoneNearbyRadio()),
@@ -49,6 +51,7 @@ Future<Services> servicesOver(
   required Connectivity connectivity,
   required Sharing sharing,
   required PhotoPicker photos,
+  bool isSmallPhone = false,
   required NearbyTransport nearby,
   required Future<void> Function({required bool on}) keepAwake,
 }) async {
@@ -87,6 +90,7 @@ Future<Services> servicesOver(
     clock: clock,
     sharing: sharing,
     photos: photos,
+    isSmallPhone: isSmallPhone,
     keepAwake: keepAwake,
     refresh: ({all = false}) async {
       final copies = all ? engine.syncAll() : engine.syncStale();

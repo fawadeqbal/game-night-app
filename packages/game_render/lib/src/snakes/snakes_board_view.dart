@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
-import 'package:gn_game_render/src/base/baked_paint.dart';
 import 'package:gn_game_render/src/base/board_grain.dart';
 import 'package:gn_game_render/src/snakes/art_painter.dart';
 import 'package:gn_game_render/src/snakes/board_geometry.dart';
@@ -74,7 +73,7 @@ class _SnakesBoardViewState extends State<SnakesBoardView>
   void didChangeDependencies() {
     super.didChangeDependencies();
     _flicks?.cancel();
-    if (Motion.of(context).isReduced) return;
+    if (!Motion.of(context).hasExtras) return;
     _flicks = Timer.periodic(_flickEvery, (_) {
       _which = _chance.nextInt(_snakes.length);
       unawaited(_flick.forward(from: 0));

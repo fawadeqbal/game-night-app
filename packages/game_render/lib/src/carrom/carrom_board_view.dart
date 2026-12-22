@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
-import 'package:gn_game_render/src/base/baked_paint.dart';
 import 'package:gn_game_render/src/base/board_grain.dart';
 import 'package:gn_game_render/src/carrom/carrom_board_painter.dart';
 import 'package:gn_game_render/src/carrom/carrom_discs.dart';

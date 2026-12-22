@@ -72,38 +72,46 @@ class DieButton extends StatelessWidget {
         ),
       ),
     );
+    // The glow is apart from the die, which keeps rolling as it comes and goes.
     return Pressable(
       label: label,
       onTap: onPressed,
-      builder: (context, {required pressed}) => !isLive
-          ? well
-          : Looping(
-              period: _breath,
-              builder: (context, turn) => AnimatedBuilder(
-                animation: turn,
-                child: well,
-                builder: (context, child) {
-                  final t = turn.value < .5
-                      ? turn.value * 2
-                      : 2 - turn.value * 2;
-                  return CustomPaint(
-                    painter: OutsideShadows(
-                      radius: size * .28,
-                      shadows: [
-                        cssShadow(
-                          0,
-                          0,
-                          18 + 10 * t,
-                          GameColors.gold.withValues(alpha: .35 + .3 * t),
-                          spread: 4 * t,
-                        ),
-                      ],
+      builder: (context, {required pressed}) => Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: !isLive
+                ? const SizedBox.shrink()
+                : Looping(
+                    isExtra: true,
+                    period: _breath,
+                    builder: (context, turn) => AnimatedBuilder(
+                      animation: turn,
+                      builder: (context, _) {
+                        final t = turn.value < .5
+                            ? turn.value * 2
+                            : 2 - turn.value * 2;
+                        return CustomPaint(
+                          painter: OutsideShadows(
+                            radius: size * .28,
+                            shadows: [
+                              cssShadow(
+                                0,
+                                0,
+                                18 + 10 * t,
+                                GameColors.gold.withValues(alpha: .35 + .3 * t),
+                                spread: 4 * t,
+                              ),
+                            ],
+                          ),
+                        );
+                      },
                     ),
-                    child: child,
-                  );
-                },
-              ),
-            ),
+                  ),
+          ),
+          well,
+        ],
+      ),
     );
   }
 }

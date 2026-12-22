@@ -99,7 +99,7 @@ class _IdleDieState extends State<IdleDie> with TickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (Motion.of(context).isReduced) {
+    if (!Motion.of(context).hasExtras) {
       _turn
         ..stop()
         ..value = .12;
@@ -135,6 +135,7 @@ class _IdleDieState extends State<IdleDie> with TickerProviderStateMixin {
           offset: Offset(0, _height),
           child: CustomPaint(
             painter: DiePainter(
+              sharpness: MediaQuery.devicePixelRatioOf(context),
               turn: dieTurn(
                 -22,
                 360 * (widget.isSecond ? -1 : 1) * _turn.value,

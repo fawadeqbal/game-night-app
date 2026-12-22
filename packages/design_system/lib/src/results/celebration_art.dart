@@ -118,6 +118,7 @@ class MomentGlow extends StatelessWidget {
     children: [
       Positioned.fill(
         child: Looping(
+          isExtra: true,
           period: Motion.of(context).momentGlow,
           builder: (context, turn) => AnimatedBuilder(
             animation: turn,
@@ -154,6 +155,7 @@ class MomentRays extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IgnorePointer(
     child: Looping(
+      isExtra: true,
       period: Motion.of(context).momentRays,
       builder: (context, turn) => CustomPaint(painter: _RaysPainter(turn)),
     ),

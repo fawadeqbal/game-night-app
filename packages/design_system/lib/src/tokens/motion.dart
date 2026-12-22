@@ -1,3 +1,4 @@
+import 'package:gn_design_system/src/tokens/graphics.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Animation timings from the web (DESIGN_TOKENS.md §4). Read them through
@@ -5,12 +6,15 @@ import 'package:material_ui/material_ui.dart';
 /// setting, as all 24 of the web's reduced-motion rules do.
 @immutable
 final class Motion {
-  const Motion._(this._reduced, [this._pace = 1]);
+  const Motion._(this._reduced, [this._pace = 1, this._light = false]);
 
   /// The timings where [context] is: all zero when the player asked the
   /// system for less motion, and longer or shorter under a [MotionPace].
-  factory Motion.of(BuildContext context) =>
-      Motion._(MediaQuery.disableAnimationsOf(context), MotionPace.of(context));
+  factory Motion.of(BuildContext context) => Motion._(
+    MediaQuery.disableAnimationsOf(context),
+    MotionPace.of(context),
+    Graphics.isLightOf(context),
+  );
 
   /// Full timings, for tests and previews.
   static const full = Motion._(false);
@@ -20,6 +24,7 @@ final class Motion {
 
   final bool _reduced;
   final double _pace;
+  final bool _light;
 
   Duration _d(int ms) =>
       _reduced ? Duration.zero : paced(Duration(milliseconds: ms));
@@ -48,8 +53,8 @@ final class Motion {
 
   /// Breathing glows (the active seat's halo, the roll button): one
   /// breath in and out.
-  Duration get seatHalo => _d(1600);
-  Duration get rollHalo => _d(1800);
+  Duration get seatHalo => hasExtras ? _d(1600) : Duration.zero;
+  Duration get rollHalo => hasExtras ? _d(1800) : Duration.zero;
 
   /// The die turning to its result (and the hop with it): 1.05 s.
   Duration get dieSettle => _d(1050);
@@ -96,6 +101,9 @@ final class Motion {
   Duration get stepIn => _d(450);
 
   bool get isReduced => _reduced;
+
+  /// Whether what is only pretty may keep moving, such as a glow that breathes.
+  bool get hasExtras => !_reduced && !_light;
 }
 
 /// Everything that moves below it takes [pace] times as long: more than 1 is

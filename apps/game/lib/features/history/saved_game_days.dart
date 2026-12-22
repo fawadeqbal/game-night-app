@@ -31,8 +31,15 @@ class SavedGameDays extends ConsumerWidget {
                 spacing: Space.x8,
                 children: [
                   if (isOnCard) ListHeading(day) else SectionTitle(day),
-                  for (final (record, outcome) in games)
-                    SavedGameRow(record, outcome, key: ValueKey(record.id)),
+                  LongColumn(
+                    count: games.length,
+                    spacing: Space.x8,
+                    builder: (_, at) => SavedGameRow(
+                      games[at].$1,
+                      games[at].$2,
+                      key: ValueKey(games[at].$1.id),
+                    ),
+                  ),
                 ],
               )
               case final games)

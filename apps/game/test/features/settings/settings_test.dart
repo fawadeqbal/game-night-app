@@ -215,4 +215,26 @@ void main() {
       });
     }
   }
+
+  testWidgets('graphics follow the phone until the player chooses', (
+    tester,
+  ) async {
+    fakes.settings.values['graphics_slow'] = 'yes';
+    await open(tester);
+    bool isLight() =>
+        Graphics.isLightOf(tester.element(find.byType(GamePage).last));
+    expect(isLight(), isTrue);
+    expect(find.textContaining('Smooth is on now'), findsOneWidget);
+
+    await tap(tester, choice('Graphics', 'Full detail'));
+    expect(isLight(), isFalse);
+    expect(fakes.settings.values['graphics'], 'full');
+
+    await tap(tester, choice('Graphics', 'Smooth'));
+    expect(isLight(), isTrue);
+
+    // Automatic starts over.
+    await tap(tester, choice('Graphics', 'Automatic'));
+    expect(isLight(), isFalse);
+  });
 }

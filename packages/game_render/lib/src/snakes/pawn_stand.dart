@@ -117,11 +117,7 @@ class _Pawn extends StatelessWidget {
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  Positioned.fill(
-                    child: RepaintBoundary(
-                      child: CustomPaint(painter: PawnPainter(pawn.color)),
-                    ),
-                  ),
+                  Positioned.fill(child: BakedPaint(PawnPainter(pawn.color))),
                   if (pawn.tag case final tag?)
                     Positioned(
                       left: -height,
@@ -240,12 +236,17 @@ class _GroundPainter extends CustomPainter {
       ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = width;
-    canvas
-      ..drawOval(
+    // Its light, as rings over each other: a blur would be worked out anew in
+    // every frame.
+    final near = 4 + 5 * beat;
+    final soft = 3 + 3 * beat;
+    for (final reach in const [-.5, .5, 1.5, 2.5]) {
+      canvas.drawOval(
         ring,
-        pen(color, 4 + 5 * beat)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, 3 + 3 * beat),
-      )
+        pen(color.withValues(alpha: .22), near + soft * reach),
+      );
+    }
+    canvas
       ..drawOval(ring, pen(color, 2.5))
       ..drawOval(
         ring.deflate(1.75),

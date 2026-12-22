@@ -88,6 +88,7 @@ class FramedAvatar extends StatelessWidget {
     );
     return frame.isAlive && size >= _big
         ? Looping(
+            isExtra: true,
             period: _turn,
             builder: (context, turn) => AnimatedBuilder(
               animation: turn,

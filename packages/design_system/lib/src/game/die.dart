@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:gn_design_system/src/game/die_face.dart';
+import 'package:gn_design_system/src/game/die_sheet.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,6 +28,9 @@ const _faceTurns = <int, (double, double)>{
   5: (-90, 0),
 };
 
+/// About X, Y and Z, in degrees.
+typedef _Angles = (double, double, double);
+
 double _rad(double deg) => deg * math.pi / 180;
 
 /// The cube's own turn, `rotateX(x) rotateY(y) rotateZ(z)`.
@@ -41,8 +45,9 @@ Matrix4 dieTurn(double x, double y, [double z = 0]) => Matrix4.identity()
 /// never reaches the cube, because `.dwrap` between them flattens it.
 ///
 /// Set [value] to show a result: the die turns to it with two extra spins
-/// and hops, as the web does. While [rolling] it tumbles. Reduced motion
-/// shows the result at once.
+/// and hops, as the web does. While [rolling] it tumbles. Each goes on from
+/// how the die lies at that moment, where the web jumps to the start of the
+/// next. Reduced motion shows the result at once.
 class Die extends StatefulWidget {
   const Die({
     required this.value,
@@ -81,49 +86,75 @@ class Die extends StatefulWidget {
 class _DieState extends State<Die> with TickerProviderStateMixin {
   late final _settle = AnimationController(vsync: this);
   late final _tumble = AnimationController(vsync: this);
-  (double, double) _from = (0, 0);
-  late (double, double) _to = dieTurns[widget.value]!;
-  (double, double) _spin = (0, 0);
+  _Angles _from = (0, 0, 0);
+  late _Angles _to = _restOf(widget.value);
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final m = Motion.of(context);
     _settle.duration = m.dieSettle;
-    _tumble.duration = m.dieTumble;
+    _tumble.duration = m.dieTumble * _tumbles;
     _syncTumble();
   }
 
   @override
   void didUpdateWidget(Die old) {
     super.didUpdateWidget(old);
+    final now = _current(isTumbling: old.rolling);
+    if (widget.rolling && !old.rolling) {
+      _settle.stop();
+      _from = _to = now;
+    }
     if (old.rolling != widget.rolling) _syncTumble();
+    if (widget.rolling) return;
     if (old.value != widget.value ||
         old.throwId != widget.throwId ||
-        (old.rolling && !widget.rolling)) {
-      _from = _current;
-      _spin = (_spin.$1 + widget.spins.$1, _spin.$2 + widget.spins.$2);
-      final o = dieTurns[widget.value]!;
-      _to = (o.$1 + _spin.$1, o.$2 + _spin.$2);
+        old.rolling) {
+      _from = now;
+      final (x, y, _) = _restOf(widget.value);
+      _to = (
+        _onward(now.$1, widget.spins.$1, x),
+        _onward(now.$2, widget.spins.$2, y),
+        _onward(now.$3, 0, 0),
+      );
       _settle.forward(from: 0);
     }
   }
 
+  static _Angles _restOf(int value) {
+    final (x, y) = dieTurns[value]!;
+    return (x, y, 0);
+  }
+
+  /// The turn like [rest] that is nearest to [spin] further than [from].
+  static double _onward(double from, double spin, double rest) =>
+      rest + ((from + spin - rest) / 360).round() * 360;
+
   void _syncTumble() {
     if (widget.rolling && _tumble.duration != Duration.zero) {
-      _tumble.repeat();
+      _tumble.repeat(min: 0, max: 1);
     } else {
       _tumble.stop();
     }
   }
 
-  (double, double) get _current {
+  /// Two tumbles bring the die back to where it was.
+  static const _tumbles = 2;
+
+  _Angles _current({required bool isTumbling}) {
+    if (isTumbling) {
+      final t = _tumble.value * _tumbles;
+      final (x, y, z) = _to;
+      return (x + 360 * t, y + 720 * t, z + 180 * t);
+    }
     final t = Motion.full.dieSettleCurve.transform(
       _settle.isAnimating ? _settle.value : 1,
     );
     return (
       _from.$1 + (_to.$1 - _from.$1) * t,
       _from.$2 + (_to.$2 - _from.$2) * t,
+      _from.$3 + (_to.$3 - _from.$3) * t,
     );
   }
 
@@ -162,30 +193,26 @@ class _DieState extends State<Die> with TickerProviderStateMixin {
       image: true,
       child: SizedBox.square(
         dimension: widget.size,
-        child: AnimatedBuilder(
-          animation: Listenable.merge([_settle, _tumble]),
-          builder: (context, _) {
-            final Matrix4 turn;
-            if (widget.rolling && !motion.isReduced) {
-              final t = _tumble.value;
-              turn = dieTurn(360 * t, 720 * t, 180 * t);
-            } else {
-              final (x, y) = _current;
-              turn = dieTurn(x, y);
-            }
-            final hop = _settle.isAnimating
-                ? _hop(_settle.value, motion.dieHopCurve)
-                : 0.0;
-            return CustomPaint(
-              painter: DiePainter(
-                turn: turn,
-                hop: hop,
-                below: widget.shadow,
-                skin: widget.skin,
-                lucky: widget.isLit ?? (!widget.rolling && widget.value == 6),
-              ),
-            );
-          },
+        child: RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: Listenable.merge([_settle, _tumble]),
+            builder: (context, _) {
+              final (x, y, z) = _current(isTumbling: widget.rolling);
+              final hop = _settle.isAnimating
+                  ? _hop(_settle.value, motion.dieHopCurve)
+                  : 0.0;
+              return CustomPaint(
+                painter: DiePainter(
+                  turn: dieTurn(x, y, z),
+                  sharpness: MediaQuery.devicePixelRatioOf(context),
+                  hop: hop,
+                  below: widget.shadow,
+                  skin: widget.skin,
+                  lucky: widget.isLit ?? (!widget.rolling && widget.value == 6),
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
@@ -200,6 +227,7 @@ class DiePainter extends CustomPainter {
     this.lucky = false,
     this.below = onFelt,
     this.skin = DiceSkin.classic,
+    this.sharpness,
   });
 
   static const onFelt = (26.0, 18.0);
@@ -212,6 +240,10 @@ class DiePainter extends CustomPainter {
   final (double, double) below;
   final DiceSkin skin;
 
+  /// Pixels to the point. With it the faces come from a [DieSheet], which a die
+  /// that moves needs. Without it they are painted here.
+  final double? sharpness;
+
   static const shadow = Color(0x59000000);
 
   @override
@@ -221,6 +253,15 @@ class DiePainter extends CustomPainter {
     final view = Matrix4.identity()
       ..translateByDouble(h, h + hop, 0, 1)
       ..multiply(turn);
+    final sheet = switch (sharpness) {
+      final sharpness? => DieSheet.of(
+        skin,
+        lucky: lucky,
+        size: s,
+        sharpness: sharpness,
+      ),
+      null => null,
+    };
     for (final MapEntry(key: value, value: (fx, fy)) in _faceTurns.entries) {
       final m = view.clone()
         ..multiply(dieTurn(fx, fy))
@@ -229,11 +270,15 @@ class DiePainter extends CustomPainter {
       canvas
         ..save()
         ..transform(m.storage);
-      DieFacePainter(
-        value: value,
-        lucky: lucky,
-        skin: skin,
-      ).paint(canvas, Size.square(s));
+      if (sheet != null) {
+        sheet.draw(canvas, value, s);
+      } else {
+        DieFacePainter(
+          value: value,
+          lucky: lucky,
+          skin: skin,
+        ).paint(canvas, Size.square(s));
+      }
       canvas.restore();
     }
     // `.dwrap::after`: an 18 px ellipse 26 px under the die, 8% in. The
@@ -271,5 +316,6 @@ class DiePainter extends CustomPainter {
       old.hop != hop ||
       old.lucky != lucky ||
       old.skin != skin ||
+      old.sharpness != sharpness ||
       old.below != below;
 }

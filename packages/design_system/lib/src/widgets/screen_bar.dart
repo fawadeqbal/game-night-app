@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:gn_design_system/src/board/page_backdrop.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
+import 'package:gn_design_system/src/tokens/graphics.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
@@ -47,62 +48,65 @@ class ScreenBar extends StatelessWidget {
         : b > c
         ? b
         : c;
+    final isLight = Graphics.isLightOf(context);
+    final bar = Container(
+      constraints: BoxConstraints(minHeight: height + insets.top),
+      padding: EdgeInsetsDirectional.fromSTEB(
+        most(2, width * .04 - 14, startInset),
+        insets.top + 4,
+        most(12, width * .04, endInset),
+        4,
+      ),
+      decoration: BoxDecoration(
+        color: isLight ? c.felt : c.felt.withValues(alpha: .86),
+        border: const Border(bottom: BorderSide(color: _line)),
+      ),
+      child: Row(
+        spacing: 2,
+        children: [
+          Pressable(
+            label: MaterialLocalizations.of(context).backButtonTooltip,
+            onTap: onBack,
+            builder: (context, {required pressed}) => Container(
+              width: 44,
+              height: 44,
+              // 44 px as on the web, in a 48 px target.
+              margin: const EdgeInsets.all(2),
+              decoration: BoxDecoration(
+                color: pressed ? _pressed : null,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: const Center(child: BackArrow()),
+            ),
+          ),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style:
+                    GameType.display(
+                      (width * .06).clamp(22, 28),
+                      letterSpacing: 0,
+                    ).copyWith(
+                      color: GameColors.onFelt,
+                      height: 1.1,
+                      shadows: const [_titleShadow],
+                    ),
+              ),
+            ),
+          ),
+          ...actions,
+        ],
+      ),
+    );
+    if (isLight) return bar;
     return ClipRect(
       child: BackdropFilter(
         filter: ui.ImageFilter.blur(sigmaX: _frost, sigmaY: _frost),
-        child: Container(
-          constraints: BoxConstraints(minHeight: height + insets.top),
-          padding: EdgeInsetsDirectional.fromSTEB(
-            most(2, width * .04 - 14, startInset),
-            insets.top + 4,
-            most(12, width * .04, endInset),
-            4,
-          ),
-          decoration: BoxDecoration(
-            color: c.felt.withValues(alpha: .86),
-            border: const Border(bottom: BorderSide(color: _line)),
-          ),
-          child: Row(
-            spacing: 2,
-            children: [
-              Pressable(
-                label: MaterialLocalizations.of(context).backButtonTooltip,
-                onTap: onBack,
-                builder: (context, {required pressed}) => Container(
-                  width: 44,
-                  height: 44,
-                  // 44 px as on the web, in a 48 px target.
-                  margin: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    color: pressed ? _pressed : null,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: const Center(child: BackArrow()),
-                ),
-              ),
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style:
-                        GameType.display(
-                          (width * .06).clamp(22, 28),
-                          letterSpacing: 0,
-                        ).copyWith(
-                          color: GameColors.onFelt,
-                          height: 1.1,
-                          shadows: const [_titleShadow],
-                        ),
-                  ),
-                ),
-              ),
-              ...actions,
-            ],
-          ),
-        ),
+        child: bar,
       ),
     );
   }

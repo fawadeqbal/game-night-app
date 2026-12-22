@@ -130,8 +130,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             spacing: Space.x8,
             children: [
               SectionTitle(day),
-              for (final line in lines)
-                _Line(line, now: now, key: ValueKey(line.id)),
+              LongColumn(
+                count: lines.length,
+                spacing: Space.x8,
+                builder: (_, at) =>
+                    _Line(lines[at], now: now, key: ValueKey(lines[at].id)),
+              ),
               if (at == days.length - 1)
                 SmallNote(words.swipeNotices, textAlign: TextAlign.center),
             ],

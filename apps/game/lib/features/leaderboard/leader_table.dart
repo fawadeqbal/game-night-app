@@ -68,12 +68,25 @@ class LeaderTable extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: Space.x8),
-        for (final (at, line) in rest.indexed) ...[
-          // The player's own place can be far below the others.
-          if (at > 0 && line.place - rest[at - 1].place > 1 && line.isMe)
-            const StandingGap(),
-          _row(context, line),
-        ],
+        LongColumn(
+          count: rest.length,
+          spacing: Space.x6,
+          builder: (context, at) {
+            final row = _row(context, rest[at]);
+            // The player's own place can be far below the others.
+            final isApart =
+                at > 0 &&
+                rest[at].isMe &&
+                rest[at].place - rest[at - 1].place > 1;
+            return !isApart
+                ? row
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: Space.x6,
+                    children: [const StandingGap(), row],
+                  );
+          },
+        ),
       ],
     );
   }

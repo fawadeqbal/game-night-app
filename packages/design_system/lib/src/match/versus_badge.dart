@@ -50,6 +50,7 @@ class VersusBadge extends StatelessWidget {
     return ExcludeSemantics(
       child: beats
           ? Looping(
+              isExtra: true,
               period: Motion.of(context).momentBeat,
               builder: (context, turn) => AnimatedBuilder(
                 animation: turn,
