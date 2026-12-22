@@ -85,10 +85,11 @@ class _SeatRingState extends State<SeatRing>
         ),
       ),
       child: GameAvatar(
-        name: info.name,
+        name: info.initialOf ?? info.name,
         color: info.color,
         size: s - 6,
         fontSize: s * 18 / 44,
+        image: info.image,
         ring: AvatarRing(c.felt2, 2),
       ),
     );

@@ -578,8 +578,8 @@ return $default(_that.userId,_that.name,_that.seat,_that.score,_that.forfeited,_
 /// @nodoc
 
 
-class _RoomPlayer implements RoomPlayer {
-  const _RoomPlayer({required this.userId, required this.name, required this.seat, this.score = 0, this.forfeited = false, this.missedTurns = 0, this.seenAt,  Map<String, Object?> state = const <String, Object?>{}}): _state = state;
+class _RoomPlayer extends RoomPlayer {
+  const _RoomPlayer({required this.userId, required this.name, required this.seat, this.score = 0, this.forfeited = false, this.missedTurns = 0, this.seenAt,  Map<String, Object?> state = const <String, Object?>{}}): _state = state,super._();
   
 
 @override final  String userId;

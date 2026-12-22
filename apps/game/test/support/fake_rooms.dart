@@ -101,6 +101,23 @@ final class FakeRooms extends Fake implements RoomsRepository {
       _changeRoom('start', (r) => r.copyWith(status: RoomStatus.playing));
 
   @override
+  Future<Result<BoardReady>> boardReady(String roomId) {
+    asked.add('ready');
+    return _answer(BoardReady.wait);
+  }
+
+  @override
+  Future<Result<void>> forfeit(String roomId) =>
+      _changeRoom('forfeit', (r) => r);
+
+  @override
+  Future<Result<void>> imBack(String roomId) => _changeRoom('back', (r) => r);
+
+  @override
+  Future<Result<List<RoomEvent>>> events(String roomId, {required int after}) =>
+      _answer(const []);
+
+  @override
   Future<Result<void>> addBot(String roomId) => _change(
     'add bot',
     (now) => now.copyWith(players: [...now.players, botInRoom]),

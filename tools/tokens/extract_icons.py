@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'packages/design_system/lib/src/icons/game_icons.g.dart'
 # Prefixes keep names from different groups apart. ICONS are the common ones.
 GROUPS = {'ICONS': '', 'MENU_IC': 'menu', 'SWI': 'swipe', 'SC_IC': 'score', 'RP_IC': 'replay', 'RS_IC': 'result',
-          'TL_IC': 'cup', 'KICON': 'kind', 'WHY_ICON': 'why', 'TOAST_ICON': 'toast', 'CH': 'badge'}
+          'TL_IC': 'cup', 'KICON': 'kind', 'WHY_ICON': 'why', 'TOAST_ICON': 'toast', 'CH': 'badge', 'SVG': 'play'}
 RESERVED = {'new', 'in', 'is', 'if', 'for', 'do', 'default', 'switch', 'case', 'with', 'this', 'super', 'class'}
 
 

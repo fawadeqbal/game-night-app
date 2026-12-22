@@ -36,6 +36,8 @@ final class SeatInfo {
     this.me = false,
     this.ringColor = GameColors.gold,
     this.marker,
+    this.image,
+    this.initialOf,
   });
 
   final String name;
@@ -56,6 +58,12 @@ final class SeatInfo {
 
   /// A game's piece badge on the ring's lower left.
   final Widget? marker;
+
+  /// Their photo, when they have one.
+  final ImageProvider? image;
+
+  /// Whose initial stands in for a photo, when [name] says "You".
+  final String? initialOf;
 }
 
 /// The players' row (`.gs.gf .strip`): two cards with VS between them, or
@@ -144,10 +152,10 @@ class PlayerSeat extends StatelessWidget {
     final ring = compact ? (narrow ? 30.0 : 36.0) : m.ring;
     final gap = compact ? (narrow ? 5.0 : 6.0) : 8.0;
     final padding = compact
-        ? EdgeInsets.fromLTRB(4, 4, narrow ? 6 : 8, 4)
+        ? EdgeInsetsDirectional.fromSTEB(4, 4, narrow ? 6 : 8, 4)
         : mirrored
-        ? const EdgeInsets.fromLTRB(10, 5, 5, 5)
-        : const EdgeInsets.fromLTRB(5, 5, 10, 5);
+        ? const EdgeInsetsDirectional.fromSTEB(10, 5, 5, 5)
+        : const EdgeInsetsDirectional.fromSTEB(5, 5, 10, 5);
     final align = mirrored ? CrossAxisAlignment.end : CrossAxisAlignment.start;
     final text = Expanded(
       child: Column(
@@ -156,8 +164,8 @@ class PlayerSeat extends StatelessWidget {
           Expanded(
             child: Align(
               alignment: mirrored
-                  ? Alignment.bottomRight
-                  : Alignment.bottomLeft,
+                  ? AlignmentDirectional.bottomEnd
+                  : AlignmentDirectional.bottomStart,
               child: Text(
                 info.name,
                 maxLines: 1,
@@ -175,7 +183,9 @@ class PlayerSeat extends StatelessWidget {
           ),
           Expanded(
             child: Align(
-              alignment: mirrored ? Alignment.topRight : Alignment.topLeft,
+              alignment: mirrored
+                  ? AlignmentDirectional.topEnd
+                  : AlignmentDirectional.topStart,
               child: info.line == null
                   ? null
                   : Opacity(

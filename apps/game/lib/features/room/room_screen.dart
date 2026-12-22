@@ -4,6 +4,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/play/play_game.dart';
+import 'package:game_night/features/play/play_screen.dart';
+import 'package:game_night/features/play/play_session.dart';
 import 'package:game_night/features/room/lobby_screen.dart';
 import 'package:game_night/features/room/room_news.dart';
 import 'package:game_night/features/room/room_session.dart';
@@ -75,7 +78,10 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
     return switch (room) {
       RoomView(end: RoomEnd.notJoined || RoomEnd.left) => _opening(words),
       RoomView(:final end?) => _RoomEnded(widget.code, end),
-      RoomView(:final snapshot?) => _open(snapshot.room),
+      // The end waits for the last move to cross the board.
+      RoomView(:final snapshot?) => _open(
+        ref.watch(playProvider(widget.code))?.room ?? snapshot.room,
+      ),
       RoomView(:final failure?) => ClosedScreen(
         bar: words.titleRoom,
         title: words.roomNotOpened,
@@ -95,6 +101,9 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
   /// Each part of a room takes its line here when it is built.
   Widget _open(Room room) => switch (room.status) {
     RoomStatus.lobby when room.kind == RoomKind.casual => LobbyScreen(
+      widget.code,
+    ),
+    RoomStatus.playing when playGames.containsKey(room.game) => PlayScreen(
       widget.code,
     ),
     _ => const NotReadyScreen(AppScreen.room),

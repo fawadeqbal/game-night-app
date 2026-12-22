@@ -88,6 +88,13 @@ abstract class RoomPlayer with _$RoomPlayer {
     /// The game's own notes about this player, such as their rolls.
     @Default(<String, Object?>{}) Map<String, Object?> state,
   }) = _RoomPlayer;
+
+  const RoomPlayer._();
+
+  /// From this many [missedTurns] on, the server plays for them.
+  static const awayFrom = 3;
+
+  bool get isAway => missedTurns >= awayFrom;
 }
 
 /// Something that happened in a room. [id] only goes up, so it is also how a

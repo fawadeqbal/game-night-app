@@ -5,6 +5,7 @@ import 'package:game_night/app/services.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
 
+import 'fake_moves.dart';
 import 'fake_rooms.dart';
 
 export 'fake_rooms.dart';
@@ -158,15 +159,6 @@ final class FakeConnectivity implements Connectivity {
 
   @override
   Stream<bool> watch() => online.watch();
-}
-
-final class FixedClock implements Clock {
-  FixedClock(this.time);
-
-  DateTime time;
-
-  @override
-  DateTime now() => time;
 }
 
 final class FakeProfile extends Fake implements ProfileRepository {
@@ -350,6 +342,7 @@ final class FakeServices {
   final history = FakeHistory();
   final rooms = FakeRooms();
   late final room = FakeRoomChannel(rooms);
+  late final moves = FakeMoves(rooms, room);
   final sharing = FakeSharing();
   final ongoing = FakeOngoing();
   final tournaments = FakeTournaments();
@@ -376,6 +369,7 @@ final class FakeServices {
     matchmaking: matchmaking,
     rooms: rooms,
     roomChannels: room,
+    moves: moves,
     sharing: sharing,
     ongoing: ongoing,
     tournaments: tournaments,

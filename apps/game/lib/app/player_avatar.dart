@@ -41,9 +41,26 @@ final class Photos extends Notifier<Map<String, String?>> {
   }
 }
 
+/// The photo of the player with an id, asked for the first time it is needed.
+final playerPhotoProvider = Provider.autoDispose.family<ImageProvider?, String>(
+  (ref, userId) {
+    unawaited(
+      Future.microtask(() {
+        if (ref.mounted) ref.read(photosProvider.notifier).want(userId);
+      }),
+    );
+    final photo = ref.watch(photosProvider.select((all) => all[userId]));
+    return photo == null
+        ? null
+        : NetworkImage(
+            '${ref.watch(servicesProvider).profile.photoUrl(photo)}',
+          );
+  },
+);
+
 /// A player's photo, or their initial in their colour. The one way to show
 /// another player.
-class PlayerAvatar extends ConsumerStatefulWidget {
+class PlayerAvatar extends ConsumerWidget {
   const PlayerAvatar({
     required this.userId,
     required this.name,
@@ -69,44 +86,19 @@ class PlayerAvatar extends ConsumerStatefulWidget {
     return _colors[hash % _colors.length];
   }
 
+  /// A player's colour in a room.
+  static Color seatColor(int seat) => _colors[seat % _colors.length];
+
   static const _colors = GameAvatar.colors;
 
   @override
-  ConsumerState<PlayerAvatar> createState() => _PlayerAvatarState();
-}
-
-class _PlayerAvatarState extends ConsumerState<PlayerAvatar> {
-  @override
-  void initState() {
-    super.initState();
-    ref.read(photosProvider.notifier).want(widget.userId);
-  }
-
-  @override
-  void didUpdateWidget(PlayerAvatar old) {
-    super.didUpdateWidget(old);
-    if (old.userId != widget.userId) {
-      ref.read(photosProvider.notifier).want(widget.userId);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final photo = ref.watch(
-      photosProvider.select((photos) => photos[widget.userId]),
-    );
-    final seat = widget.seat;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final seat = this.seat;
     return GameAvatar(
-      name: widget.name,
-      size: widget.size,
-      color: seat == null
-          ? PlayerAvatar.colorOf(widget.userId)
-          : GameAvatar.colors[seat % GameAvatar.colors.length],
-      image: photo == null
-          ? null
-          : NetworkImage(
-              '${ref.read(servicesProvider).profile.photoUrl(photo)}',
-            ),
+      name: name,
+      size: size,
+      color: seat == null ? colorOf(userId) : seatColor(seat),
+      image: ref.watch(playerPhotoProvider(userId)),
     );
   }
 }

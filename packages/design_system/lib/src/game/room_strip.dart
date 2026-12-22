@@ -1,0 +1,148 @@
+import 'package:flutter/widgets.dart';
+import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/icons/game_icon.dart';
+import 'package:gn_design_system/src/tokens/spacing.dart';
+import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/pressable.dart';
+
+/// `.rstrip`: the slim row between the players and the board. What has to do
+/// with the others is at the start, the phone's own switches at the end, and
+/// what people send shows up in the [middle] for a moment.
+class RoomStrip extends StatelessWidget {
+  const RoomStrip({
+    this.start = const [],
+    this.middle,
+    this.end = const [],
+    super.key,
+  });
+
+  final List<Widget> start;
+  final Widget? middle;
+  final List<Widget> end;
+
+  static const _fill = Color(0x38000000);
+  static const double _reach = 5;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    clipBehavior: Clip.none,
+    children: [
+      const Positioned.fill(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: _fill,
+            borderRadius: BorderRadius.all(Radius.circular(14)),
+          ),
+        ),
+      ),
+      // The buttons' tap boxes reach past the strip.
+      Positioned.fill(
+        left: -_reach,
+        right: -_reach,
+        child: OverflowBox(
+          maxHeight: HitTarget.button,
+          child: Row(
+            children: [
+              ...start,
+              Expanded(child: Center(child: middle)),
+              ...end,
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+/// `.rb`: a button in the [RoomStrip].
+class RoomStripButton extends StatelessWidget {
+  const RoomStripButton({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.showLabel = false,
+    this.isOff = false,
+    super.key,
+  });
+
+  final GameIconData icon;
+
+  /// Shown when [showLabel], and always read out.
+  final String label;
+  final VoidCallback onPressed;
+  final bool showLabel;
+
+  /// A switch that is off: dimmed, with a line through it.
+  final bool isOff;
+
+  static const double _side = 32;
+  static const _fill = Color(0x1FFFFFFF);
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    label: label,
+    onTap: onPressed,
+    builder: (context, {required pressed}) => Container(
+      height: HitTarget.button,
+      constraints: const BoxConstraints(minWidth: HitTarget.button),
+      alignment: Alignment.center,
+      child: Opacity(
+        opacity: isOff ? .75 : 1,
+        child: Container(
+          height: _side,
+          constraints: const BoxConstraints(minWidth: _side),
+          padding: showLabel
+              ? const EdgeInsetsDirectional.only(start: 9, end: 11)
+              : null,
+          decoration: BoxDecoration(
+            color: _fill,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: 6,
+            children: [
+              CustomPaint(
+                foregroundPainter: isOff ? const _OffPainter() : null,
+                child: GameIcon(icon, size: 18, color: GameColors.onFelt),
+              ),
+              if (showLabel)
+                Text(
+                  label,
+                  style: GameType.body(
+                    FontSizes.label,
+                    weight: GameFonts.extraBold,
+                  ).copyWith(color: GameColors.onFelt),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _OffPainter extends CustomPainter {
+  const _OffPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..strokeCap = StrokeCap.round;
+    for (final (width, color) in [
+      (5.0, const Color(0x59000000)),
+      (2.0, GameColors.onFelt),
+    ]) {
+      canvas.drawLine(
+        size.bottomLeft(const Offset(2, -2)),
+        size.topRight(const Offset(-2, 2)),
+        paint
+          ..strokeWidth = width
+          ..color = color,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_OffPainter old) => false;
+}

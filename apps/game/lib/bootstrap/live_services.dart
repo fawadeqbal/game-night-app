@@ -43,6 +43,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     matchmaking: SupabaseMatchmakingRepository(backend),
     rooms: rooms,
     roomChannels: SupabaseRoomChannels(backend, rooms),
+    moves: SupabaseGameMoves(backend),
     ongoing: SupabaseOngoingRepository(backend),
     tournaments: SupabaseTournamentsRepository(backend),
     clubs: SupabaseClubsRepository(backend),

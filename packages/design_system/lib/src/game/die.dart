@@ -48,6 +48,8 @@ class Die extends StatefulWidget {
     this.size = 92,
     this.rolling = false,
     this.spins = (720, 1080),
+    this.throwId,
+    this.isLit,
     super.key,
   });
 
@@ -57,6 +59,13 @@ class Die extends StatefulWidget {
 
   /// Extra degrees about X and Y on the way to each new value.
   final (double, double) spins;
+
+  /// Which throw [value] is from. A new one lands again, also on the same
+  /// face.
+  final Object? throwId;
+
+  /// Whether the die shines. Without it, a 6 does.
+  final bool? isLit;
 
   @override
   State<Die> createState() => _DieState();
@@ -82,7 +91,9 @@ class _DieState extends State<Die> with TickerProviderStateMixin {
   void didUpdateWidget(Die old) {
     super.didUpdateWidget(old);
     if (old.rolling != widget.rolling) _syncTumble();
-    if (old.value != widget.value || (old.rolling && !widget.rolling)) {
+    if (old.value != widget.value ||
+        old.throwId != widget.throwId ||
+        (old.rolling && !widget.rolling)) {
       _from = _current;
       _spin = (_spin.$1 + widget.spins.$1, _spin.$2 + widget.spins.$2);
       final o = dieTurns[widget.value]!;
@@ -162,7 +173,7 @@ class _DieState extends State<Die> with TickerProviderStateMixin {
               painter: DiePainter(
                 turn: turn,
                 hop: hop,
-                lucky: !widget.rolling && widget.value == 6,
+                lucky: widget.isLit ?? (!widget.rolling && widget.value == 6),
               ),
             );
           },

@@ -8,19 +8,27 @@ final class RoomReporter {
   /// Who was in the lobby the last time it was read.
   Set<String>? _inLobby;
 
+  /// Who the computer was playing for then.
+  Set<String> _areAway = const {};
+
+  /// By seat.
+  Map<int, String> _names = const {};
+
   /// Null when there is nothing to say.
   String? about(
     RoomUpdate update, {
     required AppLocalizations words,
     required String userId,
   }) => switch (update) {
-    RoomChanged(:final snapshot) => _joined(snapshot, words, userId),
+    RoomChanged(:final snapshot) =>
+      _joined(snapshot, words, userId) ?? _away(snapshot, words, userId),
     RoomHappened(:final event) => _event(event, words, userId),
     _ => null,
   };
 
   /// The event of someone joining doesn't have their name; the room does.
   String? _joined(RoomSnapshot room, AppLocalizations words, String userId) {
+    _names = {for (final player in room.players) player.seat: player.name};
     final before = _inLobby;
     _inLobby = room.room.status == RoomStatus.lobby
         ? {for (final player in room.players) player.userId}
@@ -32,12 +40,44 @@ final class RoomReporter {
     return joined == null ? null : words.playerJoined(joined.name);
   }
 
+  /// Someone let so many turns go by that the computer plays for them, or this
+  /// player came back from that.
+  String? _away(RoomSnapshot room, AppLocalizations words, String userId) {
+    final before = _areAway;
+    final isPlaying = room.room.status == RoomStatus.playing;
+    _areAway = {
+      for (final player in room.players)
+        if (isPlaying && player.isAway) player.userId,
+    };
+    if (!isPlaying) return null;
+    if (before.contains(userId) && !_areAway.contains(userId)) {
+      return words.welcomeBack;
+    }
+    final gone = room.players
+        .where(
+          (p) =>
+              p.userId != userId &&
+              _areAway.contains(p.userId) &&
+              !before.contains(p.userId),
+        )
+        .firstOrNull;
+    return gone == null ? null : words.playerAway(gone.name);
+  }
+
   String? _event(RoomEvent event, AppLocalizations words, String userId) {
     final isMe = event.userId == userId;
     final name = event.data['name'] as String? ?? words.someone;
     return switch (event.kind) {
       'host' => isMe ? words.youAreHost : words.newHost(name),
+      'skip' => words.turnSkipped(_names[event.seat] ?? words.someone),
+      'superover' => words.superOverNews('${event.data['score']}'),
       _ when isMe => null,
+      'reroll' => words.playerRerolled(name),
+      'forfeit' => switch (event.data['why']) {
+        'away' => words.playerAwayTooLong(name),
+        'removed' => words.playerRemovedByHost(name),
+        _ => words.playerLeftGame(name),
+      },
       'leave' => words.playerLeft(name),
       'kick' => words.playerRemoved(name),
       'stake' => switch (event.data['stake']) {
