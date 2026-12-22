@@ -290,8 +290,14 @@ void main() {
     await roll(tester);
     expect(lineOf(tester, 'You'), '9');
     await app.back();
-    expect(find.textContaining('Not finished · Ali and'), findsOne);
+    await tap(tester, 'Keep playing');
+    expect(app.path.last, '/cpu/play');
+    await app.back();
+    await tap(tester, 'Save and leave');
+    expect(app.path, ['/']);
     expect(find.textContaining('Your game is saved'), findsOne);
+    await app.open('/cpu');
+    expect(find.textContaining('Not finished · Ali and'), findsOne);
 
     // Another day.
     await tester.pumpWidget(const SizedBox());
@@ -307,6 +313,37 @@ void main() {
     expect(lineOf(tester, 'You'), '20');
   });
 
+  for (final (game, die) in [
+    ('double_six', RollButton),
+    ('snakes', DieButton),
+  ]) {
+    testWidgets('$game can be ended for good, whoever is on turn', (
+      tester,
+    ) async {
+      final app = await open(tester, '/cpu/$game', dice: [5, 4]);
+      await tap(tester, 'START PRACTICE');
+      await tester.tap(find.byType(die));
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.tap(find.bySemanticsLabel('Settings').first);
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(find.text('Leave game'));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(find.text('End the game'));
+      await tester.pump();
+      await tester.tap(find.text('Tap again to end it'));
+      await watch(tester);
+      await watch(tester);
+
+      expect(app.path, ['/']);
+      expect(
+        fakes.settings.values.keys.where((name) => name.startsWith('local_')),
+        isEmpty,
+      );
+      await app.open('/cpu');
+      expect(find.text('Carry on'), findsNothing);
+    });
+  }
+
   testWidgets('a computer whose turn it was goes on by itself', (tester) async {
     final app = await open(tester, '/cpu/double_six', dice: [5, 4]);
     await shorten(tester);
@@ -315,6 +352,8 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     // While the dice still lie there.
     await app.back();
+    await tap(tester, 'Save and leave');
+    await app.open('/cpu');
     await tap(tester, 'Carry on');
     await watch(tester);
     await watch(tester);
