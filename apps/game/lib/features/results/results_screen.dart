@@ -19,6 +19,8 @@ import 'package:game_night/features/room/leave_room.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/features/talk/talk_strip.dart';
 import 'package:game_night/features/talk/watchers.dart';
+import 'package:game_night/features/tournaments/champion_moment.dart';
+import 'package:game_night/features/tournaments/champion_news.dart';
 import 'package:game_night/features/tournaments/match_cup.dart';
 import 'package:game_night/features/tournaments/match_dock.dart';
 import 'package:game_night/features/tournaments/match_words.dart';
@@ -62,10 +64,34 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
     // The pot's own news may come a moment after the game's end.
     ref.listenManual(resultProvider(widget.code), (_, _) => _payOut());
     final result = ref.read(resultProvider(widget.code));
+    if (result?.room.matchId case final matchId?) {
+      ref.listenManual(
+        cupOfMatchProvider(matchId),
+        (_, of) => unawaited(_onFinal(of)),
+        fireImmediately: true,
+      );
+    }
     if (result == null || !result.isNew) return;
     ref.read(buzzProvider)(
       result.outcome.iWon ? BuzzKind.heavy : BuzzKind.medium,
     );
+  }
+
+  bool _askedPrize = false;
+
+  /// The final just ended: the champion's moment, or the runner-up's.
+  Future<void> _onFinal(CupOfMatch? of) async {
+    final result = ref.read(resultProvider(widget.code));
+    final end = of?.endFor(ref.read(accountProvider)?.id);
+    final isLast = end == MatchEnd.champion || end == MatchEnd.runnerUp;
+    if (_askedPrize || !isLast || !(result?.isNew ?? false)) return;
+    if (result!.outcome.mine == null) return;
+    _askedPrize = true;
+    final news = ref.read(championNewsProvider);
+    final prize = await news.find(of!.tournament.code);
+    if (prize == null || !mounted) return;
+    _moments.addLast((_) => ChampionMoment(prize));
+    _celebrate();
   }
 
   /// The pot, once the player's new balance is known too.

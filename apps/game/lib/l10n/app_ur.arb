@@ -1463,5 +1463,16 @@
   "cheerTitle": "حوصلہ بڑھائیں",
   "watchingNow": "ابھی دیکھ رہے ہیں",
   "watchersCount": "{n, plural, =0{کوئی نہیں دیکھ رہا} =1{1 شخص دیکھ رہا ہے} other{{n} لوگ دیکھ رہے ہیں}}",
-  "watcherCame": "{name} دیکھ رہے ہیں"
+  "watcherCame": "{name} دیکھ رہے ہیں",
+  "championHeadline": "چیمپئن!",
+  "runnerUpHeadline": "رنر اپ!",
+  "rewardTitle": "خطاب",
+  "collecting": "وصول ہو رہا ہے…",
+  "shareYourWin": "اپنی جیت شیئر کریں",
+  "championShare": "میں نے گیم نائٹ پر {name} جیت لیا! {link}",
+  "championTable": "ٹیبل میں سب سے اوپر",
+  "championBeat": "آپ نے فائنل میں {name} کو ہرایا",
+  "championBeatScore": "آپ نے فائنل میں {name} کو {score} سے ہرایا",
+  "runnerUpLost": "فائنل {name} نے جیتا",
+  "runnerUpLostScore": "فائنل {name} نے {score} سے جیتا"
 }

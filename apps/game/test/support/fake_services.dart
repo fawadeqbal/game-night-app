@@ -223,6 +223,20 @@ final class FakeRewards extends Fake implements RewardsRepository {
 
   @override
   Kept<RewardCalendar> calendar() => month;
+
+  final waiting = FakeKept<Stash>();
+  final collected = <int>[];
+  Failure? failure;
+
+  @override
+  Kept<Stash> stash() => waiting;
+
+  @override
+  Future<Result<Reward>> collect(int stashId) async {
+    if (failure case final failure?) return Err(failure);
+    collected.add(stashId);
+    return const Ok(Reward());
+  }
 }
 
 final class FakeOnline implements OnlineRepository {

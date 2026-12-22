@@ -17,3 +17,4 @@ __pycache__/
 env/*.json
 !env/*.example.json
 **/lib/l10n/gen/
+**/test/failures/

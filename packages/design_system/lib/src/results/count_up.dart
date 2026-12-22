@@ -32,6 +32,8 @@ class CountUp extends StatelessWidget {
         format(now.round()),
         semanticsLabel: format(value),
         textAlign: TextAlign.center,
+        // The sign stays in front in every language.
+        textDirection: TextDirection.ltr,
         style: style,
       ),
     );
