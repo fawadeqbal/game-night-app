@@ -5,6 +5,7 @@ abstract final class Breakpoints {
   static const double small = 380;
   static const double compact = 400;
   static const double medium = 420;
+  static const double tablet = 600;
   static const double wide = 900;
 
   static const double shortLandscape = 560;

@@ -8,4 +8,20 @@ extension GameNames on AppLocalizations {
     GameKind.carrom => gameCarrom,
     GameKind.kat => gameKat,
   };
+
+  /// The game in a few words.
+  String gameTag(GameKind game) => switch (game) {
+    GameKind.doubleSix => tagDoubleSix,
+    GameKind.snakes => tagSnakes,
+    GameKind.carrom => tagCarrom,
+    GameKind.kat => tagKat,
+  };
+
+  /// The game in a sentence or two.
+  String gameAbout(GameKind game) => switch (game) {
+    GameKind.doubleSix => aboutDoubleSix,
+    GameKind.snakes => aboutSnakes,
+    GameKind.carrom => aboutCarrom,
+    GameKind.kat => aboutKat,
+  };
 }

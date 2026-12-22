@@ -5,6 +5,8 @@ import 'package:game_night/app/services.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
 
+import 'samples.dart';
+
 const guest = Account(id: 'guest', isGuest: true);
 const ali = Account(
   id: 'ali',
@@ -270,12 +272,51 @@ final class FakeMatchmaking extends Fake implements MatchmakingRepository {
 
 final class FakeRooms extends Fake implements RoomsRepository {
   Failure? failure;
+
+  /// Only for the choices made after a room is there.
+  Failure? choiceFailure;
   final left = <String>[];
+
+  /// What was asked, in order.
+  final asked = <String>[];
+  GameRules? made;
+
+  Result<T> _answer<T>(T value, [Failure? why]) => switch (why ?? failure) {
+    final failure? => Err(failure),
+    null => Ok(value),
+  };
 
   @override
   Future<Result<void>> leave(String roomId) async {
     left.add(roomId);
-    return failure == null ? const Ok(null) : Err(failure!);
+    return _answer(null);
+  }
+
+  @override
+  Future<Result<String>> create(GameRules rules, {String name = ''}) async {
+    asked.add('create $name');
+    made = rules;
+    return _answer('ABC234');
+  }
+
+  @override
+  Future<Result<RoomSnapshot?>> load(String code) async => _answer(
+    RoomSnapshot(
+      room: sampleRoom(code: code),
+      players: const [],
+    ),
+  );
+
+  @override
+  Future<Result<void>> setStake(String roomId, int stake) async {
+    asked.add('stake $stake');
+    return _answer(null, choiceFailure);
+  }
+
+  @override
+  Future<Result<void>> setPublic(String roomId, {required bool public}) async {
+    asked.add('public $public');
+    return _answer(null, choiceFailure);
   }
 }
 

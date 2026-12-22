@@ -87,6 +87,22 @@ class Lead extends StatelessWidget {
   }
 }
 
+/// `.rshg`: what a sheet is about, under its title.
+class SheetSubject extends StatelessWidget {
+  const SheetSubject(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: GameType.body(
+      FontSizes.base,
+      weight: GameFonts.black,
+    ).copyWith(color: GameColors.of(context).muted),
+  );
+}
+
 /// `.upcols h4`: a small heading over a list.
 class ListHeading extends StatelessWidget {
   const ListHeading(this.text, {super.key});

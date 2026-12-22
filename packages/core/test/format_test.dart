@@ -2,6 +2,13 @@ import 'package:gn_core/gn_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('stakes are as short as they can be', () {
+    expect(formatStake(500), '500');
+    expect(formatStake(5000), '5K');
+    expect(formatStake(2500), '2.5K');
+    expect(formatStake(10000000), '10M');
+  });
+
   test('formatShort matches the web', () {
     final cases = {
       0: '0',

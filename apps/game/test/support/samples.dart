@@ -28,3 +28,28 @@ Progress sampleProgress({
   equipped: const {},
   today: DateTime(2026, 12, 22),
 );
+
+/// A room with only what a test is about.
+Room sampleRoom({
+  String code = 'ABC234',
+  GameRules rules = const GameRules.doubleSix(),
+  String name = "Ali's room",
+  String hostId = 'ali',
+  RoomStatus status = RoomStatus.lobby,
+  int stake = 0,
+  bool isPublic = true,
+}) => Room(
+  id: 'room-$code',
+  code: code,
+  game: rules.game,
+  name: name,
+  hostId: hostId,
+  rules: rules,
+  status: status,
+  kind: RoomKind.casual,
+  maxPlayers: 8,
+  round: 0,
+  updatedAt: DateTime(2026, 12, 22),
+  stake: stake,
+  isPublic: isPublic,
+);

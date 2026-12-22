@@ -6,6 +6,8 @@ import 'package:game_night/features/auth/name_screen.dart';
 import 'package:game_night/features/auth/save_screen.dart';
 import 'package:game_night/features/auth/sign_in_screen.dart';
 import 'package:game_night/features/home/home_screen.dart';
+import 'package:game_night/features/new_room/choose_game_screen.dart';
+import 'package:game_night/features/new_room/new_room_gate.dart';
 import 'package:game_night/features/settings/fair_dice_screen.dart';
 import 'package:game_night/features/settings/settings_screen.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
@@ -56,6 +58,8 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.save => const SaveScreen(),
     AppScreen.settings => const SettingsScreen(),
     AppScreen.fair => const FairDiceScreen(),
+    AppScreen.play => const ChooseGameScreen(),
+    AppScreen.newRoom => NewRoomGate(widget.argument),
     _ => NotReadyScreen(screen),
   };
 }
