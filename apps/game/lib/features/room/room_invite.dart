@@ -13,11 +13,26 @@ import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
 /// What a friend gets to read, with the link into the room.
+/// What a friend gets. [partnerAt] asks them to be a partner.
+String inviteTextFor(
+  AppLocalizations words, {
+  required GameKind game,
+  required String code,
+  required String name,
+  int? partnerAt,
+}) => (partnerAt == null ? words.inviteText : words.invitePartnerText)(
+  words.gameName(game),
+  InviteLink.room(code, place: partnerAt),
+  name,
+);
+
 String _textFor(AppLocalizations words, Room room, [int? partnerAt]) =>
-    (partnerAt == null ? words.inviteText : words.invitePartnerText)(
-      words.gameName(room.game),
-      InviteLink.room(room.code, place: partnerAt),
-      room.name,
+    inviteTextFor(
+      words,
+      game: room.game,
+      code: room.code,
+      name: room.name,
+      partnerAt: partnerAt,
     );
 
 /// Opens WhatsApp with an invite to [room], to pick who gets it. It asks for

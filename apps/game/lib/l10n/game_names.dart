@@ -9,6 +9,14 @@ extension GameNames on AppLocalizations {
     GameKind.kat => gameKat,
   };
 
+  /// For a tab.
+  String gameShort(GameKind game) => switch (game) {
+    GameKind.doubleSix => shortDoubleSix,
+    GameKind.snakes => shortSnakes,
+    GameKind.carrom => gameCarrom,
+    GameKind.kat => gameKat,
+  };
+
   /// The game in a few words.
   String gameTag(GameKind game) => switch (game) {
     GameKind.doubleSix => tagDoubleSix,

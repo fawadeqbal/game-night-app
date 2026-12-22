@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/life.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/l10n/failure_words.dart';
@@ -20,6 +21,41 @@ final class CopyView<T> {
 
   /// Why the last ask didn't work. A [value] is still worth showing.
   final Failure? failure;
+}
+
+/// Something a screen keeps asking for while it is open. What was there stays
+/// until the next answer. The one way for a screen to follow what the phone
+/// keeps no copy of.
+abstract class LiveNotifier<T> extends Notifier<CopyView<T>> {
+  Timer? _next;
+
+  /// How often. Null asks once, and again when told to.
+  Duration? get every => null;
+
+  Future<Result<T>> ask();
+
+  @override
+  CopyView<T> build() {
+    ref.watch(accountProvider.select((account) => account?.id));
+    ref.onDispose(() => _next?.cancel());
+    if (ref.watch(isOnlineProvider) && ref.watch(isVisibleProvider)) {
+      _next = Timer(Duration.zero, refresh);
+      return stateOrNull ?? CopyView<T>();
+    }
+    return stateOrNull ?? CopyView<T>(failure: const NetworkFailure('offline'));
+  }
+
+  Future<void> refresh() async {
+    _next?.cancel();
+    final result = await ask();
+    if (!ref.mounted) return;
+    state = switch (result) {
+      Ok(:final value) => CopyView(value: value),
+      Err(:final failure) => CopyView(value: state.value, failure: failure),
+    };
+    _next?.cancel();
+    if (every case final every?) _next = Timer(every, refresh);
+  }
 }
 
 /// Shows the copy on this phone at once, and asks the server when a screen
@@ -83,7 +119,8 @@ class CopyArea<T> extends ConsumerWidget {
     super.key,
   });
 
-  final CopyProvider<T> copy;
+  /// A [CopyNotifier]'s or a [LiveNotifier]'s.
+  final NotifierProvider<Notifier<CopyView<T>>, CopyView<T>> copy;
 
   /// Of what it is about, when it can't be shown.
   final GameIconData icon;
