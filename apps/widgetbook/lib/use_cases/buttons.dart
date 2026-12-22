@@ -19,11 +19,11 @@ Widget _column(List<Widget> children) => Center(
 Widget gameButtonsUseCase(BuildContext context) => _column([
   GameCard(
     child: Column(
-      spacing: Space.x16,
+      spacing: Space.x12,
       mainAxisSize: MainAxisSize.min,
       children: [
         // The rest are in the lobby's use cases.
-        for (final kind in GameButtonKind.values.take(6))
+        for (final kind in GameButtonKind.values.take(7))
           GameButton(label: kind.name, kind: kind, onPressed: _tap),
         const GameButton(label: 'disabled', onPressed: null),
       ],

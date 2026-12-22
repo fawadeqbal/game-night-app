@@ -37,6 +37,7 @@ import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/settings/fair_dice_screen.dart';
 import 'package:game_night/features/settings/settings_screen.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
+import 'package:game_night/features/stash/stash_screen.dart';
 import 'package:game_night/features/store/store_screen.dart';
 import 'package:game_night/features/tournaments/cup_session.dart';
 import 'package:game_night/features/tournaments/new_tournament_screen.dart';
@@ -151,6 +152,7 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     },
     AppScreen.inventory => const InventoryScreen(),
     AppScreen.wallet => const WalletScreen(),
+    AppScreen.stash => const StashScreen(),
     AppScreen.store => StoreScreen(widget.argument),
     AppScreen.shop => LockerScreen(widget.argument),
     AppScreen.game => switch (widget.argument) {

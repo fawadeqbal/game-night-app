@@ -75,6 +75,10 @@ extension TimeWords on AppLocalizations {
     return days;
   }
 
+  /// On its own: "5 min ago" today, then the [dayName].
+  String whenItWas(DateTime time, DateTime now) =>
+      daysAgo(time, now) <= 0 ? since(time, now) : dayName(time, now);
+
   /// Under a [dayTitle]: "5 min ago", then the time, then the date.
   String since(DateTime time, DateTime now) {
     final minutes = now.difference(time).inMinutes;

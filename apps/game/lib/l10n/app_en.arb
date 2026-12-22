@@ -6036,5 +6036,173 @@
         "type": "String"
       }
     }
+  },
+  "stashWaiting": "{n, plural, one{1 reward waiting} other{{n} rewards waiting}}",
+  "@stashWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stashNone": "Nothing waiting",
+  "stashNoneNote": "Rewards from seasons, tournaments, levels, challenges and activities land here.",
+  "stashClaimAll": "Claim all",
+  "stashClaimed": "{n, plural, one{1 reward claimed} other{{n} rewards claimed}}",
+  "@stashClaimed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stashRecent": "Claimed lately",
+  "stashActivities": "See activities",
+  "stashShop": "Open the shop",
+  "claimThing": "Claim: {name}",
+  "@claimThing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityDaily": "Daily mission",
+  "activityWeekly": "Weekly mission",
+  "activityMilestone": "Milestone, tier {tier}",
+  "@activityMilestone": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "actPlayWithFriends": "Play {n} games with friends",
+  "@actPlayWithFriends": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actWinGame": "Win a game",
+  "actRollSix": "Roll a double six",
+  "actPlayTable": "Play a coin table",
+  "actClaimDaily": "Claim your daily reward",
+  "actPlayGames": "Play {n} games",
+  "@actPlayGames": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actWinGames": "Win {n} games",
+  "@actWinGames": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actRollSixes": "Roll {n} double sixes",
+  "@actRollSixes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actPlaySnakes": "Play {n} games of Snakes and ladders",
+  "@actPlaySnakes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actPlayCarrom": "Play {n} games of Carrom",
+  "@actPlayCarrom": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actPlayTables": "Play {n} coin tables",
+  "@actPlayTables": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actClaimDailies": "Claim the daily reward {n} times",
+  "@actClaimDailies": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actPlayLucky": "Play Lucky dice {n} times",
+  "@actPlayLucky": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actReachLevel": "Reach level {n}",
+  "@actReachLevel": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actMakeFriend": "Make a friend",
+  "actMakeFriends": "Make {n} friends",
+  "@actMakeFriends": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actWinTable": "Win a coin table",
+  "actWinTables": "Win {n} coin tables",
+  "@actWinTables": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actWinCup": "Win a tournament",
+  "actWinCups": "Win {n} tournaments",
+  "@actWinCups": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actKeepStreak": "Keep a {n}-day daily streak",
+  "@actKeepStreak": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actBringFriend": "Bring in a friend",
+  "actBringFriends": "Bring in {n} friends",
+  "@actBringFriends": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
   }
 }

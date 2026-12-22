@@ -29,6 +29,7 @@ class OfferRow extends StatelessWidget {
     this.detail,
     this.child,
     this.look = OfferLook.card,
+    this.isReady = false,
     super.key,
   });
 
@@ -45,6 +46,9 @@ class OfferRow extends StatelessWidget {
   /// Null when there is nothing to do.
   final Widget? action;
   final OfferLook look;
+
+  /// `.act.can`: a gold ring, when there is something to collect.
+  final bool isReady;
 
   static const double _radius = 20;
   static const double _picture = 48;
@@ -124,6 +128,13 @@ class OfferRow extends StatelessWidget {
           OfferLook.hero => null,
         },
         borderRadius: radius,
+        border: isReady
+            ? Border.all(
+                color: GameColors.gold,
+                width: 3,
+                strokeAlign: BorderSide.strokeAlignOutside,
+              )
+            : null,
         boxShadow: Shadows.soft,
       ),
       child: look == OfferLook.hero
