@@ -1,0 +1,102 @@
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_game_engines/gn_game_engines.dart';
+import 'package:test/test.dart';
+
+import 'harness.dart';
+
+/// The engines referee every game without a server, so they have to decide
+/// what the server decides. Here the server plays whole games, and the engine
+/// plays the same throws after it.
+void refereeContracts() {
+  late List<Player> players;
+
+  setUpAll(() async {
+    players = await Future.wait([
+      for (final name in ['Ali', 'Sara', 'Omar']) Player.join(name),
+    ]);
+  });
+  tearDownAll(() => Future.wait([for (final one in players) one.dispose()]));
+
+  Future<void> check(
+    GameEngine<GameState, Object?> engine,
+    GameRules rules,
+    int count,
+    Future<Result<Object?>> Function(GameMoves moves, String roomId) roll,
+  ) async {
+    final host = players.first;
+    final code = (await host.rooms.create(rules)).value;
+    for (final one in players.take(count).skip(1)) {
+      (await one.rooms.join(code)).value;
+    }
+    var room = (await host.rooms.load(code)).value!;
+    final id = room.room.id;
+    (await host.rooms.start(id)).value;
+    for (final one in players.take(count)) {
+      (await one.rooms.boardReady(id)).value;
+    }
+    room = (await host.rooms.load(code)).value!;
+    var state = engine.start(room.room.rules, count);
+    var seen = room.newestEvents.first;
+    for (var rolls = 0; state.turn != null; rolls++) {
+      expect(rolls, lessThan(3000));
+      final onTurn = room.players.firstWhere((p) => p.seat == state.turn);
+      final player = players.firstWhere((p) => p.id == onTurn.userId);
+      (await roll(player.moves, id)).value;
+      final event = (await host.rooms.events(
+        id,
+        after: seen,
+      )).value.firstWhere((event) => event.kind == 'roll');
+      seen = event.id;
+      final played = engine.play(state, engine.readMove(event.data));
+      for (final MapEntry(:key, :value) in played.event.entries) {
+        expect(
+          event.data[key] ?? _nothing(value),
+          value,
+          reason: '$key of $event',
+        );
+      }
+      state = played.state;
+    }
+    room = (await host.rooms.load(code)).value!;
+    expect(room.room.status, RoomStatus.finished);
+    final mine = engine.write(state, room);
+    for (final (at, player) in room.players.indexed) {
+      expect(mine.players[at].score, player.score);
+      for (final MapEntry(:key, :value) in mine.players[at].state.entries) {
+        if (key != 'results') expect(player.state[key], value, reason: key);
+      }
+    }
+    expect(
+      GameOutcome.ofRoom(room).sides.map((side) => side.place),
+      state.places!.values.toList()..sort(),
+    );
+    (await host.rooms.close(id)).value;
+  }
+
+  for (final level in SnakesLevel.values) {
+    final count = level == SnakesLevel.easy ? 3 : 2;
+    test('Snakes on the ${level.name} board, $count players', () {
+      return check(
+        const SnakesEngine(),
+        GameRules.snakes(level: level, timer: 0, exact: count == 2),
+        count,
+        (moves, id) => moves.rollSnakes(id),
+      );
+    });
+  }
+
+  for (final dice in [1, 2]) {
+    test('Double Six with $dice dice', () {
+      return check(
+        const DoubleSixEngine(),
+        GameRules.doubleSix(dice: dice, timer: 0),
+        3,
+        (moves, id) => moves.rollDoubleSix(id),
+      );
+    });
+  }
+}
+
+/// The server leaves out some of what is nothing.
+Object? _nothing(Object? value) => value == 0 ? 0 : null;
