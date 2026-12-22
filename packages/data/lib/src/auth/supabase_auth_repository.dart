@@ -126,6 +126,22 @@ final class SupabaseAuthRepository implements AuthRepository {
     await _saving;
   }
 
+  @override
+  Future<Result<void>> deleteAccount({String? photo}) async {
+    final deleted = await _backend.run('account_delete', {
+      'p_confirm': 'DELETE',
+    });
+    if (!deleted.isOk) return deleted;
+    // This phone's pass still opens the player's own folder for a while.
+    if (photo != null) {
+      await _backend.guard(
+        () => _backend.client.storage.from('avatars').remove([photo]),
+      );
+    }
+    await signOut();
+    return deleted;
+  }
+
   Future<void> dispose() async {
     await _events.cancel();
     await _saving;

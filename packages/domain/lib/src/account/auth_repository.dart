@@ -39,4 +39,8 @@ abstract interface class AuthRepository {
 
   /// Signs out on this phone. Always works, even offline.
   Future<void> signOut();
+
+  /// Deletes the account on the server for good, with the [photo] in it, and
+  /// signs out. Needs a connection; if it fails, nothing is gone.
+  Future<Result<void>> deleteAccount({String? photo});
 }

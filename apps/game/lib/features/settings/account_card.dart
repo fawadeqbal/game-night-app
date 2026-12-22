@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/settings/delete_account_sheet.dart';
 import 'package:game_night/features/settings/name_sheet.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
@@ -54,6 +55,13 @@ class AccountCard extends ConsumerWidget {
             kind: GameButtonKind.dangerSmall,
             onPressed: () => unawaited(
               isGuest ? _showGuestSignOut(context) : auth.signOut(),
+            ),
+          ),
+          Center(
+            child: LinkButton(
+              words.accountDelete,
+              isSmall: true,
+              onPressed: () => unawaited(showDeleteAccountSheet(context)),
             ),
           ),
         ],

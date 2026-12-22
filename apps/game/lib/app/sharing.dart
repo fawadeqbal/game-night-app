@@ -17,6 +17,9 @@ abstract interface class Sharing {
 
   /// Opens WhatsApp with [text], to pick who gets it. False when it can't.
   Future<bool> whatsApp(String text);
+
+  /// Opens a web page in the browser. False when it can't.
+  Future<bool> page(Uri address);
 }
 
 /// Where the button with [context] is, for [Sharing.share].

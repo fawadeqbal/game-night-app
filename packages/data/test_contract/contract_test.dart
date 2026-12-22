@@ -8,6 +8,7 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
+import 'account.dart';
 import 'harness.dart';
 import 'live.dart';
 import 'player.dart';
@@ -20,6 +21,7 @@ void main() {
   group('the same referee', refereeContracts);
   group('player', playerContracts);
   group('social', socialContracts);
+  group('account', accountContracts);
   group(
     'live',
     liveContracts,

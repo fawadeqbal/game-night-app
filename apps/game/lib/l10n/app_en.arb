@@ -6860,5 +6860,24 @@
       }
     }
   },
-  "qrNote": "Your friend points their phone's camera at it, and the link opens."
+  "qrNote": "Your friend points their phone's camera at it, and the link opens.",
+  "legalTitle": "Help and privacy",
+  "legalPrivacy": "Privacy policy",
+  "legalTerms": "Terms",
+  "legalNoBrowser": "Could not open the page. It is at {address}",
+  "@legalNoBrowser": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDelete": "Delete account",
+  "accountDeleteTitle": "Delete your account?",
+  "accountDeleteGoes": "Your sign-in, profile, photo, friends, coins, gems, items and messages are deleted for good. Nobody can bring them back.",
+  "accountDeleteStays": "Results of games with others stay on their scorecards, without your name.",
+  "accountDeleteForever": "Delete my account",
+  "accountDeleteTap": "Tap again to delete for good",
+  "accountDeleteAsk": "More about this, or ask us to do it",
+  "accountDeleteDone": "Your account is deleted."
 }

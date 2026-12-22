@@ -303,6 +303,7 @@ final class FakeSharing implements Sharing {
   /// What was handed over, such as `copy ABC234`.
   final done = <String>[];
   bool hasWhatsApp = true;
+  bool hasBrowser = true;
 
   /// The picture that was last shared.
   Uint8List? picture;
@@ -319,6 +320,12 @@ final class FakeSharing implements Sharing {
   }) async {
     done.add('share $text');
     this.picture = picture;
+  }
+
+  @override
+  Future<bool> page(Uri address) async {
+    done.add('page $address');
+    return hasBrowser;
   }
 
   @override

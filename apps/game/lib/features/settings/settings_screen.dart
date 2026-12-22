@@ -8,10 +8,12 @@ import 'package:game_night/app/looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/safety/silenced_sheet.dart';
 import 'package:game_night/features/settings/account_card.dart';
+import 'package:game_night/features/settings/help_pages.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Everything the player can set. Each choice shows and is kept at once.
@@ -37,6 +39,7 @@ class SettingsScreen extends ConsumerWidget {
           const _FairPlay(),
           const _Players(),
           if (!isGuest) const _Watching(),
+          const _Legal(),
         ],
       ),
     );
@@ -207,6 +210,26 @@ class _Players extends StatelessWidget {
         kind: GameButtonKind.soft,
         onPressed: () => unawaited(showSilencedSheet(context)),
       ),
+    ]);
+  }
+}
+
+class _Legal extends ConsumerWidget {
+  const _Legal();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    return _Section(words.legalTitle, [
+      for (final (label, page) in [
+        (words.legalPrivacy, HelpPage.privacy),
+        (words.legalTerms, HelpPage.terms),
+      ])
+        GameButton(
+          label: label,
+          kind: GameButtonKind.soft,
+          onPressed: () => unawaited(openHelpPage(ref, page)),
+        ),
     ]);
   }
 }
