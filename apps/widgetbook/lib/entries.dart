@@ -124,6 +124,7 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Play', 'Roll button', rollControlUseCase, height: 300),
   const CatalogEntry('Play', 'Roll story', rollStoryUseCase, height: 380),
   const CatalogEntry('Play', 'RoomStrip', roomStripUseCase, height: 180),
+  const CatalogEntry('Play', 'Voice', voiceStripUseCase, height: 240),
   const CatalogEntry('Play', 'ScoreCard', scoresUseCase, height: 460),
   const CatalogEntry('Talk', 'TalkPop', talkPopsUseCase, height: 260),
   const CatalogEntry('Talk', 'Stickers', stickersUseCase, height: 380),

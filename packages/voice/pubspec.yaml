@@ -1,0 +1,19 @@
+name: gn_voice
+description: "Voice chat between phones, set up over a room's own messages. Pure Dart."
+publish_to: none
+version: 0.0.1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  collection: any
+  gn_core: any
+  gn_domain: any
+  meta: any
+
+dev_dependencies:
+  clock: any
+  fake_async: any
+  test: any

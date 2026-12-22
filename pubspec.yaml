@@ -11,6 +11,7 @@ workspace:
   - packages/domain
   - packages/game_engines
   - packages/nearby
+  - packages/voice
   - packages/data
   - packages/design_system
   - packages/game_render

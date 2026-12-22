@@ -90,6 +90,7 @@ class _SeatRingState extends State<SeatRing>
         size: s - 6,
         fontSize: s * 18 / 44,
         image: info.image,
+        isTalking: info.isTalking,
         ring: AvatarRing(info.gap ?? c.felt2, 2),
       ),
     );

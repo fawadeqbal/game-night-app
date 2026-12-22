@@ -11,6 +11,7 @@ import 'package:http/http.dart' as http;
 
 import '../test/support/fake_profile.dart';
 import '../test/support/fake_rooms.dart';
+import '../test/support/fake_voice.dart';
 
 /// The local Supabase from `tool/local_supabase.sh`.
 abstract final class LocalStack {
@@ -78,6 +79,7 @@ abstract final class LocalStack {
     connectivity: const _AlwaysOnline(),
     sharing: FakeSharing(),
     photos: FakePhotos(),
+    voicePhone: FakeVoicePhone(),
     timeZone: () async => 'Asia/Karachi',
     nearby: PretendAir(),
     keepAwake: ({required on}) async {},

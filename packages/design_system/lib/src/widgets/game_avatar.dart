@@ -27,6 +27,7 @@ class GameAvatar extends StatelessWidget {
     this.image,
     this.fontSize,
     this.isOnline = false,
+    this.isTalking = false,
     super.key,
   });
 
@@ -44,6 +45,9 @@ class GameAvatar extends StatelessWidget {
 
   /// `.on::after`: a green dot in the corner.
   final bool isOnline;
+
+  /// `.vp.talking::after`: a green ring over the edge, so nothing moves.
+  final bool isTalking;
 
   static const _online = Color(0xFF2FBF62);
 
@@ -102,6 +106,7 @@ class GameAvatar extends StatelessWidget {
                   errorBuilder: (_, _, _) => const SizedBox.shrink(),
                 ),
               ),
+            _TalkingRing(isOn: isTalking),
           ],
         ),
       ),
@@ -130,4 +135,30 @@ class GameAvatar extends StatelessWidget {
       ],
     );
   }
+}
+
+class _TalkingRing extends StatelessWidget {
+  const _TalkingRing({required this.isOn});
+
+  final bool isOn;
+
+  static const _color = Color(0xFF39E07A);
+  static const _fade = Duration(milliseconds: 150);
+  static const double _width = 3;
+
+  @override
+  Widget build(BuildContext context) => AnimatedOpacity(
+    opacity: isOn ? 1 : 0,
+    duration: _fade,
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: _color, width: _width),
+        gradient: RadialGradient(
+          colors: [_color.withValues(alpha: 0), _color.withValues(alpha: .6)],
+          stops: const [.72, 1],
+        ),
+      ),
+    ),
+  );
 }

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/talking.dart';
 import 'package:game_night/app/waiting.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 
@@ -64,6 +65,9 @@ class PlayerAvatar extends ConsumerWidget {
       size: size,
       ring: ring,
       isOnline: isOnline,
+      isTalking: ref.watch(
+        talkingProvider.select((talking) => talking.contains(userId)),
+      ),
       frame: ref.watch(playerFrameProvider(userId)),
       color: seat == null ? colorOf(userId) : seatColor(seat),
       image: ref.watch(playerPhotoProvider(userId)),

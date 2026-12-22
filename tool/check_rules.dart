@@ -17,6 +17,7 @@ const allowed = <String, Set<String>>{
   'packages/domain': {'gn_core'},
   'packages/game_engines': {'gn_core', 'gn_domain'},
   'packages/nearby': {'gn_core', 'gn_domain', 'gn_game_engines'},
+  'packages/voice': {'gn_core', 'gn_domain'},
   'packages/data': {'gn_core', 'gn_domain'},
   'packages/design_system': {'gn_core'},
   'packages/game_render': {
@@ -30,6 +31,7 @@ const allowed = <String, Set<String>>{
     'gn_domain',
     'gn_game_engines',
     'gn_nearby',
+    'gn_voice',
     'gn_data',
     'gn_design_system',
     'gn_game_render', //
@@ -44,6 +46,7 @@ const pureDart = {
   'packages/domain',
   'packages/game_engines',
   'packages/nearby',
+  'packages/voice',
 };
 
 final _import = RegExp(

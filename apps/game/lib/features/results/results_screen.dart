@@ -24,6 +24,7 @@ import 'package:game_night/features/tournaments/champion_news.dart';
 import 'package:game_night/features/tournaments/match_cup.dart';
 import 'package:game_night/features/tournaments/match_dock.dart';
 import 'package:game_night/features/tournaments/match_words.dart';
+import 'package:game_night/features/voice/voice_strip.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/navigation.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -190,6 +191,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
         start: [
           if (isPlayer || matchId != null) ChatButton(code),
           WatchersButton(code),
+          VoiceStrip(code),
         ],
         middle: TalkPops(code),
         end: [EmoteButton(code)],

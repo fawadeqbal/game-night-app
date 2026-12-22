@@ -128,6 +128,58 @@ Widget roomStripUseCase(BuildContext context) => OnFelt(
   ],
 );
 
+/// Voice in the strip: with a few, with many, muted, and on its way.
+Widget voiceStripUseCase(BuildContext context) => OnFelt(
+  children: [
+    for (final (count, isMuted) in [(2, false), (5, true)])
+      RoomStrip.page(
+        start: [
+          VoiceFaces(
+            [
+              for (var i = 0; i < count; i++)
+                VoiceFace(
+                  avatar: GameAvatar(
+                    name: 'SAOZH'[i],
+                    color: GameAvatar.colors[i],
+                    size: VoiceFaces.avatarSize,
+                    isTalking: i == 0 && !isMuted,
+                  ),
+                  isMuted: i == 0 && isMuted,
+                  isWaiting: i == 1 && isMuted,
+                ),
+            ],
+            label: 'In voice',
+            onPressed: () {},
+          ),
+          RoomStripButton(
+            icon: isMuted ? GameIcons.micoff : GameIcons.mic,
+            label: isMuted ? 'Unmute' : 'Mute',
+            tone: isMuted ? StripTone.off : StripTone.live,
+            onPressed: () {},
+          ),
+          RoomStripButton(
+            icon: GameIcons.hang,
+            label: 'Leave voice',
+            tone: StripTone.hang,
+            onPressed: () {},
+          ),
+        ],
+      ),
+    RoomStrip.page(
+      start: [
+        RoomStripButton(
+          icon: GameIcons.mic,
+          label: 'Joining…',
+          spokenLabel: 'Joining voice. Tap to cancel',
+          showLabel: true,
+          isWaiting: true,
+          onPressed: () {},
+        ),
+      ],
+    ),
+  ],
+);
+
 /// How everyone stands.
 Widget scoresUseCase(BuildContext context) => OnFelt(
   children: [

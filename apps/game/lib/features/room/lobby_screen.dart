@@ -13,6 +13,7 @@ import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/talk/talk_strip.dart';
+import 'package:game_night/features/voice/voice_strip.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/navigation.dart';
@@ -59,7 +60,7 @@ class LobbyScreen extends ConsumerWidget {
                   maxWidth: Surfaces.sheetMaxWidth,
                 ),
                 child: RoomStrip.page(
-                  start: [ChatButton(code)],
+                  start: [ChatButton(code), VoiceStrip(code)],
                   middle: TalkPops(code),
                 ),
               ),

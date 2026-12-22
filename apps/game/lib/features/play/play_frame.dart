@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/talking.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_settings_sheet.dart';
 import 'package:game_night/features/play/settle_sheet.dart';
@@ -152,6 +153,9 @@ class PlayFrame extends ConsumerWidget {
       initialOf: player.name,
       color: PlayerAvatar.seatColor(player.seat),
       image: ref.watch(playerPhotoProvider(player.userId)),
+      isTalking: ref.watch(
+        talkingProvider.select((talking) => talking.contains(player.userId)),
+      ),
       line: note.line,
       progress: note.progress,
       marker: note.marker,

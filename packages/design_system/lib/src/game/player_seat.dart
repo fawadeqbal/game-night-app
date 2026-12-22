@@ -39,6 +39,7 @@ final class SeatInfo {
     this.gap,
     this.image,
     this.initialOf,
+    this.isTalking = false,
   });
 
   final String name;
@@ -69,6 +70,9 @@ final class SeatInfo {
 
   /// Whose initial stands in for a photo, when [name] says "You".
   final String? initialOf;
+
+  /// In voice, now.
+  final bool isTalking;
 }
 
 /// The players' row (`.gs.gf .strip`): two cards with VS between them, or

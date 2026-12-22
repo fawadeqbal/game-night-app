@@ -14,6 +14,8 @@ import 'package:game_night/features/play/scores_sheet.dart';
 import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/talk/talk_strip.dart';
 import 'package:game_night/features/talk/watchers.dart';
+import 'package:game_night/features/voice/voice_session.dart';
+import 'package:game_night/features/voice/voice_strip.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/navigation.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -32,6 +34,9 @@ class PlayScreen extends ConsumerWidget {
     if (view == null || userId == null) return const SizedBox.shrink();
     final session = ref.read(playProvider(code).notifier);
     final isPlayer = view.snapshot.player(userId) != null;
+    final isInVoice = ref.watch(
+      voiceProvider(code).select((voice) => voice.call != null),
+    );
     return KeepAwake(
       child: PlayClock(
         view: view,
@@ -59,9 +64,14 @@ class PlayScreen extends ConsumerWidget {
               start: [
                 if (isPlayer || view.room.matchId != null) ChatButton(code),
                 WatchersButton(code),
+                VoiceStrip(code, showLabel: false),
               ],
               middle: TalkPops(code),
-              end: [const SoundSwitch(), EmoteButton(code)],
+              end: [
+                // Voice needs the room. The menu has it too.
+                if (!isInVoice) const SoundSwitch(),
+                EmoteButton(code),
+              ],
             ),
             onLeave: isPlayer
                 ? () => unawaited(showLeaveGameSheet(context, code))

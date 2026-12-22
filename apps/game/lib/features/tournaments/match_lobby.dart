@@ -12,6 +12,7 @@ import 'package:game_night/features/tournaments/match_cup.dart';
 import 'package:game_night/features/tournaments/match_dock.dart';
 import 'package:game_night/features/tournaments/match_start.dart';
 import 'package:game_night/features/tournaments/match_words.dart';
+import 'package:game_night/features/voice/voice_strip.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/rules_words.dart';
 import 'package:game_night/router/navigation.dart';
@@ -48,7 +49,11 @@ class MatchLobby extends ConsumerWidget {
           spacing: Space.x16,
           children: [
             RoomStrip.page(
-              start: [ChatButton(room.code), WatchersButton(room.code)],
+              start: [
+                ChatButton(room.code),
+                WatchersButton(room.code),
+                VoiceStrip(room.code),
+              ],
               middle: TalkPops(room.code),
               end: [EmoteButton(room.code)],
             ),

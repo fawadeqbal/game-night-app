@@ -21,6 +21,8 @@ import 'package:game_night/features/room/start_steps.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
 import 'package:game_night/features/talk/room_talk.dart';
 import 'package:game_night/features/tournaments/match_lobby.dart';
+import 'package:game_night/features/voice/voice_session.dart';
+import 'package:game_night/features/voice/voice_words.dart';
 import 'package:game_night/l10n/failure_words.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
@@ -54,6 +56,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
     ref
       ..listenManual(botsProvider, (_, _) {})
       ..listenManual(talkProvider(widget.code), (_, _) {})
+      ..listenManual(voiceProvider(widget.code), _onVoice)
       // They remember the game, to tell what it came to.
       ..listenManual(resultProvider(widget.code), (_, _) {})
       ..listenManual(rewardsProvider(widget.code), (_, _) {})
@@ -72,6 +75,11 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
       words: AppLocalizations.of(context),
       userId: me,
     );
+    if (text != null) ref.read(toastsProvider.notifier).show(text);
+  }
+
+  void _onVoice(RoomVoice? before, RoomVoice now) {
+    final text = AppLocalizations.of(context).voiceNews(before, now);
     if (text != null) ref.read(toastsProvider.notifier).show(text);
   }
 
