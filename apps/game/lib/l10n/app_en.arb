@@ -6850,5 +6850,15 @@
   },
   "voiceElsewhere": "You joined voice on another phone or tab, so it ended here.",
   "voiceNeedsWifi": "To talk nearby, join the same Wi-Fi or one phone's hotspot. Bluetooth alone is enough to play, not to talk.",
-  "hearSounds": "Hear them"
+  "hearSounds": "Hear them",
+  "qrShow": "Show a QR code",
+  "qrOf": "QR code: {title}",
+  "@qrOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "qrNote": "Your friend points their phone's camera at it, and the link opens."
 }

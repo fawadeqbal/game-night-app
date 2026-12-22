@@ -55,6 +55,20 @@ void main() {
   }
 
   for (final look in Look.values) {
+    testWidgets('the friend link as a QR code, for who sits right here', (
+      tester,
+    ) async {
+      final app = await pumpApp(tester, fakes);
+      await app.open('/friends');
+      final button = find.bySemanticsLabel('Show a QR code');
+      await Scrollable.ensureVisible(tester.element(button), alignment: .5);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final square = tester.widget<QrSquare>(find.byType(QrSquare));
+      expect(square.link, contains('/add/'));
+    });
+
     testWidgets('a request and a friend, ${look.name}', (tester) async {
       know(const [zara, sara]);
       await start(tester, look: look);

@@ -52,6 +52,26 @@ class InviteLinks extends ConsumerWidget {
   /// inside the game, such as to a club.
   final Set<String>? here;
 
+  /// For a friend who sits right here.
+  Future<void> _showQr(BuildContext context) => showGameSheet(
+    context,
+    builder: (context) {
+      final words = AppLocalizations.of(context);
+      return GameSheet(
+        title: title,
+        onClose: Navigator.of(context).pop,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: Space.x12,
+          children: [
+            QrSquare(link, label: words.qrOf(title)),
+            Lead(words.qrNote),
+          ],
+        ),
+      );
+    },
+  );
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
@@ -89,11 +109,23 @@ class InviteLinks extends ConsumerWidget {
           ).copyWith(color: c.ink),
         ),
         const SizedBox(height: Space.x10),
-        LinkBox(
-          link,
-          label: words.copyLink,
-          actionLabel: words.copyWord,
-          onTap: () => unawaited(copyText(ref, link, words.linkCopied)),
+        Row(
+          spacing: Space.x4,
+          children: [
+            Expanded(
+              child: LinkBox(
+                link,
+                label: words.copyLink,
+                actionLabel: words.copyWord,
+                onTap: () => unawaited(copyText(ref, link, words.linkCopied)),
+              ),
+            ),
+            GameIconButton(
+              label: words.qrShow,
+              icon: const GameIcon(QrSquare.icon),
+              onPressed: () => unawaited(_showQr(context)),
+            ),
+          ],
         ),
         const SizedBox(height: Space.x8),
         if (isLargeText(context))

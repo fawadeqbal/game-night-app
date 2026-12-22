@@ -114,7 +114,7 @@ final List<CatalogEntry> catalogEntries = [
     height: 300,
   ),
   const CatalogEntry('Setup', 'Rule choices', ruleChoicesUseCase, height: 460),
-  const CatalogEntry('Lobby', 'Invite', inviteUseCase, height: 380),
+  const CatalogEntry('Lobby', 'Invite', inviteUseCase, height: 640),
   const CatalogEntry('Lobby', 'PlayerRow', playerRowsUseCase, height: 400),
   const CatalogEntry('Lobby', 'Friend rows', friendRowsUseCase, height: 250),
   const CatalogEntry('Lobby', 'TeamTable', teamTableUseCase, height: 360),
