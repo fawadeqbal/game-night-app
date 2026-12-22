@@ -125,23 +125,12 @@ class GameHud extends StatelessWidget {
         color: shine,
         topOnly: true,
       ),
-      child: Row(
-        spacing: 8,
-        children: [
-          Expanded(
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: left,
-            ),
-          ),
-          ?center,
-          Expanded(
-            child: Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: right,
-            ),
-          ),
-        ],
+      // The middle stays in the middle, unless the sides need the room.
+      child: NavigationToolbar(
+        leading: left == null ? null : Center(widthFactor: 1, child: left),
+        middle: center,
+        trailing: right,
+        middleSpacing: 8,
       ),
     );
   }

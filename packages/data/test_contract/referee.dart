@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
@@ -22,7 +24,12 @@ void refereeContracts() {
     GameEngine<GameState, Object?> engine,
     GameRules rules,
     int count,
-    Future<Result<Object?>> Function(GameMoves moves, String roomId) roll,
+    Future<Result<Object?>> Function(
+      GameMoves moves,
+      String roomId,
+      GameState state,
+    )
+    roll,
   ) async {
     final host = players.first;
     final code = (await host.rooms.create(rules)).value;
@@ -42,7 +49,7 @@ void refereeContracts() {
       expect(rolls, lessThan(3000));
       final onTurn = room.players.firstWhere((p) => p.seat == state.turn);
       final player = players.firstWhere((p) => p.id == onTurn.userId);
-      (await roll(player.moves, id)).value;
+      (await roll(player.moves, id, state)).value;
       final event = (await host.rooms.events(
         id,
         after: seen,
@@ -81,7 +88,25 @@ void refereeContracts() {
         const SnakesEngine(),
         GameRules.snakes(level: level, timer: 0, exact: count == 2),
         count,
-        (moves, id) => moves.rollSnakes(id),
+        (moves, id, _) => moves.rollSnakes(id),
+      );
+    });
+  }
+
+  for (final pieces in [3, 6, 9]) {
+    test('Kat with $pieces pieces', () {
+      const engine = KatEngine();
+      final random = Random(pieces);
+      return check(
+        engine,
+        GameRules.kat(pieces: pieces, fly: pieces == 9, timer: 0),
+        2,
+        (moves, id, state) => moves.moveKat(
+          id,
+          engine
+              .choose(state as KatState, random, level: BotLevel.easy)
+              .toMap(),
+        ),
       );
     });
   }
@@ -92,7 +117,7 @@ void refereeContracts() {
         const DoubleSixEngine(),
         GameRules.doubleSix(dice: dice, timer: 0),
         3,
-        (moves, id) => moves.rollDoubleSix(id),
+        (moves, id, _) => moves.rollDoubleSix(id),
       );
     });
   }

@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_game_render/gn_game_render.dart';
 import 'package:gn_testing/gn_testing.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -135,6 +136,34 @@ void main() {
     await watch(tester);
     await watch(tester);
     expect(find.text('Top score of 9.'), findsOneWidget);
+  });
+
+  testWidgets('gives up while the computer thinks', (tester) async {
+    await open(tester, '/cpu/kat');
+    await tester.tap(find.byType(DockButton).last);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(seconds: 3));
+    final board = find.byType(KatBoardView);
+    await tester.tapAt(tester.getRect(board).center.translate(0, -100));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.tapAt(tester.getTopLeft(board) + const Offset(36, 36));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.tap(
+      find.byWidgetPredicate(
+        (widget) => widget is GameBarButton && widget.label == 'End the game',
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
+    // The computer never agrees to a draw.
+    expect(find.text('Offer a draw'), findsNothing);
+    await tester.tap(find.text('Resign'));
+    await tester.pump();
+    await tester.tap(find.text('Tap again to resign'));
+    await watch(tester);
+    expect(find.textContaining('You resigned.'), findsOneWidget);
+    expect(find.text('Victory!'), findsNothing);
+    await tester.pumpAndSettle();
   });
 
   testWidgets('three friends pass the phone round', (tester) async {

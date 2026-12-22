@@ -4,6 +4,7 @@ import 'package:gn_widgetbook/use_cases/celebrations.dart';
 import 'package:gn_widgetbook/use_cases/chips.dart';
 import 'package:gn_widgetbook/use_cases/game.dart';
 import 'package:gn_widgetbook/use_cases/home.dart';
+import 'package:gn_widgetbook/use_cases/kat.dart';
 import 'package:gn_widgetbook/use_cases/lobby.dart';
 import 'package:gn_widgetbook/use_cases/menu.dart';
 import 'package:gn_widgetbook/use_cases/play.dart';
@@ -74,6 +75,9 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Game', 'DieButton', dieButtonUseCase, height: 300),
   const CatalogEntry('Game', 'StatusPill', statusPillUseCase, height: 300),
   const CatalogEntry('Game', 'Snakes board', snakesBoardUseCase, height: 420),
+  const CatalogEntry('Game', 'Kat board', katBoardUseCase, height: 420),
+  const CatalogEntry('Game', 'HintPill', hintPillUseCase, height: 180),
+  const CatalogEntry('Game', 'QuestionBar', questionBarUseCase, height: 120),
   const CatalogEntry('Game', 'Game scenes', gameScenesUseCase, height: 560),
   const CatalogEntry('Setup', 'New room steps', setupUseCase, height: 460),
   const CatalogEntry('Setup', 'Rules of a game', ruleStepsUseCase, height: 420),

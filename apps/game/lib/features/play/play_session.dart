@@ -243,6 +243,19 @@ final class PlaySession extends Notifier<PlayView?> {
     (roomId) => _game!.send(_services.moves, roomId, seen: _newest, move: move),
   );
 
+  /// Gives up, or asks for a draw or answers that. Nobody has to be on turn.
+  Future<void> settle(Settling what) async {
+    final shown = _shown;
+    final game = _game;
+    if (shown == null || game is! SettledGame) return;
+    final result = await game.settle(_services.moves, shown.room.id, what);
+    if (!ref.mounted) return;
+    if (result.failureOrNull case final failure?) {
+      ref.read(toastsProvider.notifier).showFailure(failure);
+    }
+    await _room.refresh();
+  }
+
   /// Double six: throws the last roll away for a price and rolls again.
   /// Answers with the roll that is gone.
   Future<int?> reroll() async {

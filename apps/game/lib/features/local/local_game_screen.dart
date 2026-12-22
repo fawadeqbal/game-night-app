@@ -29,6 +29,7 @@ class LocalGameScreen extends ConsumerWidget {
     final holder = isShared
         ? view.snapshot.turnPlayer
         : view.snapshot.players.first;
+    final session = ref.read(localPlayProvider.notifier);
     return KeepAwake(
       child: PlayFrame(
         table: PlayTable(
@@ -36,7 +37,10 @@ class LocalGameScreen extends ConsumerWidget {
           userId: holder?.userId ?? '',
           isShared: isShared,
           clock: PlayTable.noClock,
-          onPlay: ref.read(localPlayProvider.notifier).play,
+          onPlay: session.play,
+          onSettle: playGames[view.room.game] is SettledGame
+              ? session.settle
+              : null,
         ),
         title: mode.title(words),
         place: isShared ? words.onePhone : words.practiceVsComputer,

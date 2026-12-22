@@ -7,6 +7,7 @@ import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_settings_sheet.dart';
+import 'package:game_night/features/play/settle_sheet.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -82,7 +83,7 @@ class PlayFrame extends ConsumerWidget {
           ],
         ),
         room: strip,
-        board: game.board(table),
+        board: _Board(table, game),
         hud: GameHud(
           left: game.left(table),
           center: game.center(table),
@@ -95,6 +96,13 @@ class PlayFrame extends ConsumerWidget {
                   showLabel: true,
                   inHud: true,
                   onPressed: onSkip,
+                ),
+              if (table.onSettle != null)
+                GameBarButton(
+                  label: words.endGame,
+                  icon: const GameIcon(GameIcons.playFlag),
+                  inHud: true,
+                  onPressed: () => unawaited(showSettleSheet(context, table)),
                 ),
               GameBarButton(
                 label: words.scores,
@@ -133,6 +141,31 @@ class PlayFrame extends ConsumerWidget {
         SeatLook.done => SeatState.done,
         SeatLook.out => SeatState.out,
       },
+    );
+  }
+}
+
+/// The board, with a question from the other player over its foot.
+class _Board extends StatelessWidget {
+  const _Board(this.table, this.game);
+
+  final PlayTable table;
+  final PlayGame game;
+
+  @override
+  Widget build(BuildContext context) {
+    final asks = table.drawOfferedBy;
+    final onSettle = table.onSettle;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        game.board(table),
+        if (asks != null && onSettle != null && !table.isMe(asks))
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: DrawQuestion(asks.name, onAnswer: onSettle),
+          ),
+      ],
     );
   }
 }
