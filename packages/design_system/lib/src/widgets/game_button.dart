@@ -68,10 +68,14 @@ class GameButton extends StatelessWidget {
     this.busyLabel,
     this.iconSize = 22,
     this.spokenLabel,
+    this.isTight = false,
     super.key,
   });
 
   final String label;
+
+  /// Three next to each other: on one line, as small as it takes.
+  final bool isTight;
 
   /// Read out instead of [label], such as "Buy for 150 coins" for "150".
   final String? spokenLabel;
@@ -126,6 +130,11 @@ class GameButton extends StatelessWidget {
         ? GameType.display(FontSizes.titleL, letterSpacing: .02)
         : GameType.button;
 
+    final words = Text(
+      busyLabel ?? label,
+      textAlign: TextAlign.center,
+      style: style.copyWith(color: ink),
+    );
     return Pressable(
       label: busyLabel ?? spokenLabel ?? label,
       onTap: busyLabel == null ? onPressed : null,
@@ -161,13 +170,17 @@ class GameButton extends StatelessWidget {
             ),
             child: Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: compact ? Space.x22 : Space.x18,
+                horizontal: isTight
+                    ? Space.x6
+                    : compact
+                    ? Space.x22
+                    : Space.x18,
                 vertical: compact ? Space.x8 : Space.x10,
               ),
               child: Row(
                 mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
-                spacing: Space.x8,
+                spacing: isTight ? Space.x4 : Space.x8,
                 children: [
                   if (busyLabel != null)
                     const RollingDice(size: RollingDice.small)
@@ -177,11 +190,9 @@ class GameButton extends StatelessWidget {
                       child: icon!,
                     ),
                   Flexible(
-                    child: Text(
-                      busyLabel ?? label,
-                      textAlign: TextAlign.center,
-                      style: style.copyWith(color: ink),
-                    ),
+                    child: isTight
+                        ? FittedBox(fit: BoxFit.scaleDown, child: words)
+                        : words,
                   ),
                 ],
               ),

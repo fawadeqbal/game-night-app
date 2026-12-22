@@ -23,6 +23,7 @@ import 'package:gn_widgetbook/use_cases/rooms.dart';
 import 'package:gn_widgetbook/use_cases/settings.dart';
 import 'package:gn_widgetbook/use_cases/setup.dart';
 import 'package:gn_widgetbook/use_cases/snakes.dart';
+import 'package:gn_widgetbook/use_cases/store.dart';
 import 'package:gn_widgetbook/use_cases/surfaces.dart';
 import 'package:gn_widgetbook/use_cases/talk.dart';
 import 'package:gn_widgetbook/use_cases/tournament_page.dart';
@@ -245,6 +246,13 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Looks', 'DiceSkins', diceSkinsUseCase, height: 490),
   const CatalogEntry('Looks', 'AvatarFrames', framesUseCase, height: 210),
   const CatalogEntry('Looks', 'BoardPicture', boardPictureUseCase, height: 180),
+  const CatalogEntry('Looks', 'BalanceCard', balanceCardUseCase, height: 180),
+  const CatalogEntry('Looks', 'WalletRow', walletRowUseCase, height: 170),
+  const CatalogEntry('Looks', 'FeltHeading', feltHeadingUseCase, height: 90),
+  const CatalogEntry('Shop', 'BoxTile', boxTileUseCase, height: 290),
+  const CatalogEntry('Shop', 'OfferRow', offerRowUseCase, height: 340),
+  const CatalogEntry('Shop', 'RewardChips', rewardChipsUseCase, height: 100),
+  const CatalogEntry('Shop', 'OddsRow', oddsRowUseCase, height: 170),
   const CatalogEntry('Profile', 'ProfileHead', profileHeadUseCase, height: 350),
   const CatalogEntry(
     'Profile',

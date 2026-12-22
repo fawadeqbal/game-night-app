@@ -5738,5 +5738,471 @@
         "type": "String"
       }
     }
+  },
+  "invNoItems": "No items yet",
+  "invNoItemsNote": "Coin boosts, challenge swaps and streak freezes are in the locker.",
+  "invItemsNote": "Challenge swaps and streak freezes are used for you when you need them.",
+  "invOwned": "{mine} of {all}",
+  "@invOwned": {
+    "placeholders": {
+      "all": {
+        "type": "String"
+      },
+      "mine": {
+        "type": "String"
+      }
+    }
+  },
+  "invMore": "More {kind}",
+  "@invMore": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "invMoreShort": "More",
+  "boostOn": "{n, plural, one{Your next game with friends pays double coins} other{Your next {n} games with friends pay double coins}}",
+  "@boostOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boostStarted": "Boost on",
+  "walletTopUp": "Free top-up to 200 coins",
+  "walletToppedUp": "Topped up to 200 coins",
+  "walletSwap": "Swap 10 gems for 300 coins",
+  "walletSwapSure": "Tap again to swap 10 gems",
+  "walletSwapped": "+300 coins",
+  "walletHistory": "History",
+  "walletHistoryNone": "Nothing yet. Play a game or claim the daily reward to get started.",
+  "walletOlder": "Show older",
+  "earnTitle": "How to earn coins and gems",
+  "earnGames": "{game} coins for each game with friends, {win} more for a win. A coin boost doubles it.",
+  "@earnGames": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "win": {
+        "type": "String"
+      }
+    }
+  },
+  "earnDaily": "The daily reward, today's challenges and Lucky dice.",
+  "earnPot": "Win the pot at a table with a stake, or the prize in a tournament with an entry fee.",
+  "earnLevels": "5 gems for each new level, {all} for finishing all 3 challenges, {seven} on day 7 of your streak.",
+  "@earnLevels": {
+    "placeholders": {
+      "all": {
+        "type": "String"
+      },
+      "seven": {
+        "type": "String"
+      }
+    }
+  },
+  "earnTournaments": "25 gems for winning a tournament, and 50, 30 or 20 for the season's top 3 in ranked.",
+  "earnLucky": "Triples and sixes in Lucky dice give gems.",
+  "earnTopUp": "Under 100 coins? Take a free top-up to 200, once a day.",
+  "earnActivities": "Activities, milestones and the stash.",
+  "earnPlayMoney": "Coins and gems are play money. Nobody can buy them or cash them out.",
+  "whyGame": "Game",
+  "whyGameBoost": "Game, boosted",
+  "whyChallenge": "Challenge done",
+  "whyChallengeOf": "Challenge: {name}",
+  "@whyChallengeOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whyAllChallenges": "All 3 challenges",
+  "whyDaily": "Daily reward",
+  "whyBought": "Bought {name}",
+  "@whyBought": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whySwap": "Swapped a challenge",
+  "whyStake": "Table stake",
+  "whyPot": "Won the pot",
+  "whyRefund": "Stake or fee back",
+  "whyFee": "Tournament entry",
+  "whyPrize": "Tournament prize",
+  "whyChampion": "Tournament champion",
+  "whySeason": "Season reward",
+  "whyLevel": "Reached level {level}",
+  "@whyLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "whyTopUp": "Free top-up",
+  "whyExchange": "Gems to coins",
+  "whyLucky": "Lucky dice",
+  "whyOther": "Adjustment",
+  "whyActivity": "Activity reward",
+  "whyShop": "Shop",
+  "whyShopOf": "Shop: {name}",
+  "@whyShopOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whyGift": "Free gift",
+  "whyReroll": "Dice re-roll",
+  "whyGiftBox": "Gift",
+  "whyReferral": "Invite reward",
+  "whyInvited": "Welcome gift from your invite",
+  "whyBox": "Opened a box",
+  "whyCalendar": "Monthly calendar",
+  "whyFromTeam": "From the Game Night team",
+  "storeDeals": "Deals",
+  "storeDailyDeals": "Daily deals",
+  "storeBoxes": "Boxes",
+  "storeLuckyBoxes": "Lucky boxes",
+  "storeBundles": "Bundles",
+  "storeLooks": "Looks",
+  "storeGift": "Free gift",
+  "storeGiftReady": "{coins} coins, free every few hours",
+  "@storeGiftReady": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "storeGiftNext": "Next gift in {time}",
+  "@storeGiftNext": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "storeClaim": "Claim",
+  "storeEndsIn": "Ends in {time}",
+  "@storeEndsIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "storeWithGems": "Paid with gems",
+  "storeWithCoins": "Paid with coins",
+  "storeLeftToday": "{left} left today",
+  "@storeLeftToday": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "storeTomorrow": "Tomorrow",
+  "storeBought": "Bought",
+  "storeWas": "Before {coins} coins",
+  "@storeWas": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "storeInside": "What's inside",
+  "storeInsideOf": "What's inside the {box}",
+  "@storeInsideOf": {
+    "placeholders": {
+      "box": {
+        "type": "String"
+      }
+    }
+  },
+  "storeInsideNote": "Every box gives one of these, picked by the server:",
+  "storeOpenYours": "Open yours",
+  "storeGemsNote": "Gems also come from activities, milestones, levels, Lucky dice and ranked seasons.",
+  "storePlayMoney": "Coins and gems are play money. Nothing in the shop costs real money, and nothing can be cashed out.",
+  "storeUseInLocker": "Bought. Put it on in the locker.",
+  "storePercentOff": "−{percent}%",
+  "@storePercentOff": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "timeDaysHours": "{days}d {hours}h",
+  "@timeDaysHours": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "timeHoursMinutes": "{hours}h {minutes}m",
+  "@timeHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timeMinutes": "{minutes}m",
+  "@timeMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "offerCoinsS": "Pile of coins",
+  "offerCoinsM": "Bag of coins",
+  "offerCoinsL": "Chest of coins",
+  "offerGemsS": "Handful of gems",
+  "offerGemsM": "Pouch of gems",
+  "offerGemsL": "Crate of gems",
+  "offerFiveBoxes": "5 Lucky boxes",
+  "offerFiveRerolls": "5 dice re-rolls",
+  "offerStarter": "Starter pack",
+  "offerPro": "Pro pack",
+  "tagPopular": "Popular",
+  "tagBestValue": "Best value",
+  "tagTwoADay": "2 a day",
+  "tagSaveFifth": "Save 20%",
+  "tagRareLooks": "Rare looks",
+  "tagOneTime": "One time only",
+  "tagOnceADay": "Once a day",
+  "boxLucky": "Lucky box",
+  "boxGolden": "Golden box",
+  "boxDiamond": "Diamond box",
+  "boxLuckyNote": "Coins, gems, an item or, now and then, a new look.",
+  "boxGoldenNote": "Bigger coin and gem prizes, 3 re-rolls or a new look.",
+  "boxDiamondNote": "The biggest prizes, with the best chance of a rare look.",
+  "boxOpen": "Open",
+  "boxOpenOf": "Open the {box}",
+  "@boxOpenOf": {
+    "placeholders": {
+      "box": {
+        "type": "String"
+      }
+    }
+  },
+  "boxOpening": "Opening your {box}…",
+  "@boxOpening": {
+    "placeholders": {
+      "box": {
+        "type": "String"
+      }
+    }
+  },
+  "boxAnother": "Open another ({count} left)",
+  "@boxAnother": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "boxNewLook": "A look you don't own yet",
+  "boxUseNow": "Use it now",
+  "boxOwnAll": "You own every look, so you get coins",
+  "boxBagFull": "Your bag of these is full, so you get coins",
+  "invNoBoxes": "No boxes yet",
+  "invNoBoxesNote": "Get them by inviting friends, finishing activities and milestones, or in the shop.",
+  "countOfThing": "{count} × {name}",
+  "@countOfThing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stashWaiting": "{n, plural, one{1 reward waiting} other{{n} rewards waiting}}",
+  "@stashWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stashNone": "Nothing waiting",
+  "stashNoneNote": "Rewards from seasons, tournaments, levels, challenges and activities land here.",
+  "stashClaimAll": "Claim all",
+  "stashClaimed": "{n, plural, one{1 reward claimed} other{{n} rewards claimed}}",
+  "@stashClaimed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stashRecent": "Claimed lately",
+  "stashActivities": "See activities",
+  "stashShop": "Open the shop",
+  "claimThing": "Claim: {name}",
+  "@claimThing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityDaily": "Daily mission",
+  "activityWeekly": "Weekly mission",
+  "activityMilestone": "Milestone, tier {tier}",
+  "@activityMilestone": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "actPlayWithFriends": "Play {n} games with friends",
+  "@actPlayWithFriends": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actWinGame": "Win a game",
+  "actRollSix": "Roll a double six",
+  "actPlayTable": "Play a coin table",
+  "actClaimDaily": "Claim your daily reward",
+  "actPlayGames": "Play {n} games",
+  "@actPlayGames": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actWinGames": "Win {n} games",
+  "@actWinGames": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actRollSixes": "Roll {n} double sixes",
+  "@actRollSixes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actPlaySnakes": "Play {n} games of Snakes and ladders",
+  "@actPlaySnakes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actPlayCarrom": "Play {n} games of Carrom",
+  "@actPlayCarrom": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actPlayTables": "Play {n} coin tables",
+  "@actPlayTables": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actClaimDailies": "Claim the daily reward {n} times",
+  "@actClaimDailies": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actPlayLucky": "Play Lucky dice {n} times",
+  "@actPlayLucky": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actReachLevel": "Reach level {n}",
+  "@actReachLevel": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actMakeFriend": "Make a friend",
+  "actMakeFriends": "Make {n} friends",
+  "@actMakeFriends": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actWinTable": "Win a coin table",
+  "actWinTables": "Win {n} coin tables",
+  "@actWinTables": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actWinCup": "Win a tournament",
+  "actWinCups": "Win {n} tournaments",
+  "@actWinCups": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actKeepStreak": "Keep a {n}-day daily streak",
+  "@actKeepStreak": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "actBringFriend": "Bring in a friend",
+  "actBringFriends": "Bring in {n} friends",
+  "@actBringFriends": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
   }
 }

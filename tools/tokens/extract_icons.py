@@ -79,6 +79,9 @@ def main():
     icons, seen = {}, {}
     for source in [web / 'js/app.js', *sorted((web / 'js/games').glob('*.js'))]:
         text = source.read_text()
+        # SV('...') draws its shapes in one common <svg>.
+        if common := re.search(r'const SV = d => `(<svg [^>]*>)', text):
+            text = re.sub(r"\bSV\('(.*?)'\)", lambda m: f"'{common[1]}{m[1]}</svg>'", text)
         for group in re.finditer(r'const ([A-Z][A-Z_0-9]*) = \{', text):
             if group[1] not in GROUPS and not (group[1].endswith('IC') or group[1].endswith('ICON')):
                 continue

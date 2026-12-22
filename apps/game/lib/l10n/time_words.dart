@@ -20,6 +20,19 @@ extension TimeWords on AppLocalizations {
       '${DateFormat.MMMEd(localeName).format(time.toLocal())}, '
       '${timeOfDay(time)}';
 
+  /// Such as "9h 59m", for something to wait for. Never less than a minute.
+  String waitFor(Duration left) => switch (left.inHours) {
+    >= Duration.hoursPerDay => timeDaysHours(
+      '${left.inDays}',
+      '${left.inHours % Duration.hoursPerDay}',
+    ),
+    > 0 => timeHoursMinutes(
+      '${left.inHours}',
+      '${left.inMinutes % Duration.minutesPerHour}',
+    ),
+    _ => timeMinutes('${left.inMinutes < 1 ? 1 : left.inMinutes}'),
+  };
+
   /// How many days ago [time] was, by the calendar: 0 is today.
   static int daysAgo(DateTime time, DateTime now) {
     DateTime day(DateTime at) => switch (at.toLocal()) {
@@ -48,6 +61,23 @@ extension TimeWords on AppLocalizations {
       _ => DateFormat.yMMMEd(localeName).format(local),
     };
   }
+
+  /// [all] by the [dayName] each was on, in the same order.
+  Map<String, List<T>> byDay<T>(
+    Iterable<T> all,
+    DateTime Function(T one) at,
+    DateTime now,
+  ) {
+    final days = <String, List<T>>{};
+    for (final one in all) {
+      (days[dayName(at(one), now)] ??= []).add(one);
+    }
+    return days;
+  }
+
+  /// On its own: "5 min ago" today, then the [dayName].
+  String whenItWas(DateTime time, DateTime now) =>
+      daysAgo(time, now) <= 0 ? since(time, now) : dayName(time, now);
 
   /// Under a [dayTitle]: "5 min ago", then the time, then the date.
   String since(DateTime time, DateTime now) {

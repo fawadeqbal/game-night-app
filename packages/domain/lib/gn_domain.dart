@@ -8,6 +8,7 @@ export 'src/config/app_config.dart';
 export 'src/config/coin_tables.dart';
 export 'src/economy/locker.dart';
 export 'src/economy/reward.dart';
+export 'src/economy/reward_total.dart';
 export 'src/economy/rewards.dart';
 export 'src/economy/store.dart';
 export 'src/game_kind.dart';

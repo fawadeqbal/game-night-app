@@ -16,6 +16,7 @@ class BuyButtons extends ConsumerStatefulWidget {
     required this.gems,
     required this.onBuy,
     required this.onBought,
+    this.isTight = false,
     super.key,
   });
 
@@ -24,6 +25,7 @@ class BuyButtons extends ConsumerStatefulWidget {
   final int? gems;
   final Future<Result<Progress>> Function({required bool withGems}) onBuy;
   final VoidCallback onBought;
+  final bool isTight;
 
   @override
   ConsumerState<BuyButtons> createState() => _BuyButtonsState();
@@ -55,6 +57,7 @@ class _BuyButtonsState extends ConsumerState<BuyButtons>
             label: formatShort(price),
             spokenLabel: words.buyForCoins('$price'),
             confirmLabel: words.buySure,
+            isTight: widget.isTight,
             kind: GameButtonKind.gold,
             icon: const CoinIcon(size: 18),
             isEnabled: !isBusy && coins >= price,
@@ -65,6 +68,7 @@ class _BuyButtonsState extends ConsumerState<BuyButtons>
             label: formatShort(price),
             spokenLabel: words.buyForGems('$price'),
             confirmLabel: words.buySure,
+            isTight: widget.isTight,
             kind: GameButtonKind.gem,
             icon: const GemIcon(size: 18),
             isEnabled: !isBusy && gems >= price,

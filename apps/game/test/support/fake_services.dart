@@ -136,8 +136,23 @@ final class FakeConnectivity implements Connectivity {
 final class FakeProgress extends Fake implements ProgressRepository {
   final kept = FakeKept<Progress>();
 
+  /// The wallet kept on this phone, newest first.
+  final walletKept = Watched<List<WalletEntry>>(const []);
+
+  /// Each call, such as `top up`.
+  final done = <String>[];
+
   @override
   Kept<Progress> mine() => kept;
+
+  @override
+  Stream<List<WalletEntry>> watchWallet() => walletKept.watch();
+
+  @override
+  Future<Result<Progress>> claimTopUp() async {
+    done.add('top up');
+    return Ok(kept.value!);
+  }
 }
 
 final class FakeHistory extends Fake implements HistoryRepository {
@@ -197,11 +212,35 @@ final class FakeRewards extends Fake implements RewardsRepository {
   @override
   Kept<Stash> stash() => waiting;
 
+  /// What collecting gives.
+  Reward gives = const Reward();
+
+  /// The activities collected, and `all`.
+  final taken = <String>[];
+
+  final kept = FakeKept<Activities>();
+
+  @override
+  Kept<Activities> activities() => kept;
+
+  Future<Result<Reward>> _take(String what) async {
+    if (failure case final failure?) return Err(failure);
+    taken.add(what);
+    return Ok(gives);
+  }
+
+  @override
+  Future<Result<Reward>> collectAll() => _take('all');
+
+  @override
+  Future<Result<Reward>> collectActivity(String activityId) =>
+      _take(activityId);
+
   @override
   Future<Result<Reward>> collect(int stashId) async {
     if (failure case final failure?) return Err(failure);
     collected.add(stashId);
-    return const Ok(Reward());
+    return Ok(gives);
   }
 }
 

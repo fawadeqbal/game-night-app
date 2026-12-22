@@ -179,6 +179,38 @@ abstract final class GameIcons {
     stroke: 'M4 10v4h3l7 4V6L7 10z M17.5 9a4 4 0 0 1 0 6',
     width: 2.2,
   );
+  static const kindDice = GameIconData(
+    stroke: 'M7.5 3.5h9a4 4 0 0 1 4 4v9a4 4 0 0 1 -4 4h-9a4 4 0 0 1 -4 -4v-9a4 4 0 0 1 4 -4z M7.3 8.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z M14.3 15.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z M10.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z',
+    fill: 'M7.3 8.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z M14.3 15.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z M10.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z',
+    width: 2.1,
+  );
+  static const kindTheme = GameIconData(
+    stroke: 'M6 3.5h12a2.5 2.5 0 0 1 2.5 2.5v12a2.5 2.5 0 0 1 -2.5 2.5h-12a2.5 2.5 0 0 1 -2.5 -2.5v-12a2.5 2.5 0 0 1 2.5 -2.5z M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17',
+    width: 2.1,
+  );
+  static const kindFrame = GameIconData(
+    stroke: 'M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0z M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z M6.6 18.2a6.5 6.5 0 0 1 10.8 0',
+    width: 2.1,
+  );
+  static const kindTitle = GameIconData(
+    stroke: 'M3.5 12.5V5a1.5 1.5 0 0 1 1.5-1.5h7.5l8 8a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0z M6.6 8a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z',
+    fill: 'M6.6 8a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z',
+    width: 2.1,
+  );
+  static const kindSound = GameIconData(
+    stroke: 'M4 9h4l5-4v14l-5-4H4z M17 9a4 4 0 0 1 0 6',
+    width: 2.1,
+  );
+  static const kindStickers = GameIconData(
+    stroke: 'M20.5 12A8.5 8.5 0 1 1 12 3.5h3.5l5 5z M15.5 3.5v5h5 M8.5 13.5a4 4 0 0 0 7 0 M8.1 10a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z',
+    fill: 'M8.1 10a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z',
+    width: 2.1,
+  );
+  static const kindItems = GameIconData(
+    stroke: 'M6 8h12l-1.2 11.5a1.5 1.5 0 0 1-1.5 1.5H8.7a1.5 1.5 0 0 1-1.5-1.5z M9 8V6.5a3 3 0 0 1 6 0V8',
+    width: 2.1,
+  );
+  static const kindPlus = GameIconData(stroke: 'M12 5v14M5 12h14', width: 2.1);
   static const menuCal = GameIconData(
     stroke: 'M6 5h12a2.5 2.5 0 0 1 2.5 2.5v10.5a2.5 2.5 0 0 1 -2.5 2.5h-12a2.5 2.5 0 0 1 -2.5 -2.5v-10.5a2.5 2.5 0 0 1 2.5 -2.5z M3.5 10h17M8 3v4M16 3v4 M8 14h2M14 14h2M8 17h2',
     width: 2.2,
@@ -385,6 +417,14 @@ abstract final class GameIcons {
     'noticeGames': noticeGames,
     'noticeRewards': noticeRewards,
     'noticeNews': noticeNews,
+    'kindDice': kindDice,
+    'kindTheme': kindTheme,
+    'kindFrame': kindFrame,
+    'kindTitle': kindTitle,
+    'kindSound': kindSound,
+    'kindStickers': kindStickers,
+    'kindItems': kindItems,
+    'kindPlus': kindPlus,
     'menuCal': menuCal,
     'menuWallet': menuWallet,
     'menuBag': menuBag,

@@ -1,5 +1,6 @@
 import 'package:gn_design_system/src/color/board_palette.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/economy/offer_row.dart';
 import 'package:gn_design_system/src/game/die_face.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
@@ -158,25 +159,7 @@ class EmojiPicture extends StatelessWidget {
           ),
         ),
         if (count case final count?)
-          PositionedDirectional(
-            end: -4,
-            bottom: 2,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
-              decoration: BoxDecoration(
-                color: GameColors.gold,
-                borderRadius: BorderRadius.circular(Radii.pill),
-              ),
-              child: Text(
-                count,
-                textScaler: TextScaler.noScaling,
-                style: GameType.body(
-                  FontSizes.label,
-                  weight: GameFonts.black,
-                ).copyWith(color: GameColors.goldInk),
-              ),
-            ),
-          ),
+          PositionedDirectional(end: -4, bottom: 2, child: CountTag(count)),
       ],
     );
   }

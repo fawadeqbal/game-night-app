@@ -13,6 +13,7 @@ import 'package:game_night/features/friends/friends_screen.dart';
 import 'package:game_night/features/history/history_screen.dart';
 import 'package:game_night/features/history/scorecard_screen.dart';
 import 'package:game_night/features/home/home_screen.dart';
+import 'package:game_night/features/inventory/inventory_screen.dart';
 import 'package:game_night/features/join/join_screen.dart';
 import 'package:game_night/features/leaderboard/leaderboard_screen.dart';
 import 'package:game_night/features/local/local_gate.dart';
@@ -36,11 +37,14 @@ import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/settings/fair_dice_screen.dart';
 import 'package:game_night/features/settings/settings_screen.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
+import 'package:game_night/features/stash/stash_screen.dart';
+import 'package:game_night/features/store/store_screen.dart';
 import 'package:game_night/features/tournaments/cup_session.dart';
 import 'package:game_night/features/tournaments/new_tournament_screen.dart';
 import 'package:game_night/features/tournaments/tournament_screen.dart';
 import 'package:game_night/features/tournaments/tournaments_screen.dart';
 import 'package:game_night/features/tournaments/watch_screen.dart';
+import 'package:game_night/features/wallet/wallet_screen.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -146,6 +150,10 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
       final id? => PlayerScreen(id, key: ValueKey(id)),
       null => const ProfileScreen(),
     },
+    AppScreen.inventory => const InventoryScreen(),
+    AppScreen.wallet => const WalletScreen(),
+    AppScreen.stash => const StashScreen(),
+    AppScreen.store => StoreScreen(widget.argument),
     AppScreen.shop => LockerScreen(widget.argument),
     AppScreen.game => switch (widget.argument) {
       final id? => ScorecardScreen(id, key: ValueKey(id)),

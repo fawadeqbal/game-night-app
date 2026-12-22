@@ -112,3 +112,63 @@ Widget framesUseCase(BuildContext context) => OnFelt(
 Widget boardPictureUseCase(BuildContext context) => const OnFelt(
   children: [BoardPicture(Board.royal, isBig: true, skin: DiceSkin.gold)],
 );
+
+Widget balanceCardUseCase(BuildContext context) => const OnFelt(
+  children: [
+    TileGrid(
+      columns: 2,
+      children: [
+        BalanceCard.coins(
+          amount: '12.4K',
+          label: 'Coins',
+          spokenLabel: '12400 coins',
+        ),
+        BalanceCard.gems(amount: '36', label: 'Gems', spokenLabel: '36 gems'),
+      ],
+    ),
+  ],
+);
+
+Widget walletRowUseCase(BuildContext context) => const OnFelt(
+  children: [
+    GameCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.x10,
+        children: [
+          WalletRow(
+            emoji: '💰',
+            title: 'Won the pot · ABC234',
+            when: '9:09 AM',
+            coins: 45,
+            spokenAmounts: '+45 coins',
+          ),
+          WalletRow(
+            emoji: '💎',
+            title: 'Gems to coins',
+            when: '9:05 AM',
+            coins: 300,
+            gems: -10,
+            spokenAmounts: '+300 coins, -10 gems',
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+
+Widget feltHeadingUseCase(BuildContext context) => OnFelt(
+  children: [
+    FeltHeading(
+      'Dice',
+      icon: GameIcons.kindDice,
+      detail: '2 of 12',
+      trailing: FeltPill(
+        label: 'More',
+        spokenLabel: 'More Dice',
+        icon: const GameIcon(GameIcons.kindPlus),
+        onPressed: () {},
+      ),
+    ),
+  ],
+);
