@@ -9,7 +9,12 @@ import 'package:material_ui/material_ui.dart';
 /// Builds the app theme for a board and mode. Every screen, Widgetbook and
 /// golden test goes through here, so they all carry the same tokens.
 abstract final class GameTheme {
-  static ThemeData build(Board board, Brightness mode) {
+  static final _built = <(Board, Brightness), ThemeData>{};
+
+  static ThemeData build(Board board, Brightness mode) =>
+      _built[(board, mode)] ??= _build(board, mode);
+
+  static ThemeData _build(Board board, Brightness mode) {
     final colors = GameColors.resolve(board, mode);
     return ThemeData(
       brightness: mode,

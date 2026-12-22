@@ -6,6 +6,7 @@ import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/kept_paint.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.mdie`: two dice of a [skin].
@@ -22,21 +23,43 @@ class DicePicture extends StatelessWidget {
     spacing: Space.x8,
     children: [
       for (final face in const [5, 6])
-        DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(_die * .18),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x4D000000),
-                offset: Offset(0, 3),
-                blurRadius: 8,
-              ),
-            ],
-          ),
-          child: DieFace(value: face, size: _die, skin: skin),
+        KeptPaint(
+          id: (DicePicture, face, skin),
+          painter: _RaisedDie(face, skin),
+          size: const Size.square(_die),
+          reach: 20,
         ),
     ],
   );
+}
+
+/// A die with its shadow on the card.
+class _RaisedDie extends CustomPainter {
+  const _RaisedDie(this.face, this.skin);
+
+  final int face;
+  final DiceSkin skin;
+
+  static const _shadow = BoxShadow(
+    color: Color(0x4D000000),
+    offset: Offset(0, 3),
+    blurRadius: 8,
+  );
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        _shadow.offset & size,
+        Radius.circular(size.width * .18),
+      ),
+      _shadow.toPaint(),
+    );
+    DieFacePainter(value: face, skin: skin).paint(canvas, size);
+  }
+
+  @override
+  bool shouldRepaint(_RaisedDie old) => old.face != face || old.skin != skin;
 }
 
 /// `.bprev`: the felt of a [board], with a few squares of its Snakes and

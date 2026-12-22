@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/widgets/kept_paint.dart';
 import 'package:gn_design_system/src/widgets/looping.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -82,48 +83,81 @@ class FramedAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     if (frame == AvatarFrame.none) return child;
     final gap = GameColors.of(context).card;
-    Widget drawn(double turn) => CustomPaint(
-      painter: _FramePainter(frame, gap: gap, turn: turn),
-      child: child,
-    );
-    return frame.isAlive && size >= _big
+    final isTurning = frame.isAlive && size >= _big;
+    final framed = isTurning
         ? Looping(
             isExtra: true,
             period: _turn,
-            builder: (context, turn) => AnimatedBuilder(
-              animation: turn,
-              builder: (_, _) => drawn(turn.value),
+            builder: (context, turn) => CustomPaint(
+              painter: _FramePainter(frame, gap: gap, turn: turn),
+              child: child,
             ),
           )
-        : drawn(0);
+        : child;
+    // The glow stands still, also where the ring turns.
+    return KeptPaint(
+      id: (AvatarFrame, frame, isTurning ? null : gap),
+      reach: _reach,
+      painter: isTurning
+          ? _GlowPainter(frame)
+          : _FramePainter(frame, gap: gap, hasGlow: true),
+      child: framed,
+    );
   }
+
+  /// With room for the glow.
+  static const double _reach = 24;
+}
+
+/// Of the gap and of each ring. A little thinner around the smallest ones.
+double _widthOf(double radius) => radius < 16 ? 2 : 3;
+
+class _GlowPainter extends CustomPainter {
+  const _GlowPainter(this.frame);
+
+  final AvatarFrame frame;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final glow = frame.glow;
+    if (glow == null) return;
+    final radius = size.shortestSide / 2;
+    final width = _widthOf(radius);
+    canvas.drawCircle(
+      size.center(Offset.zero),
+      radius + width * 2,
+      Paint()
+        ..color = glow
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, width * 1.8),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_GlowPainter old) => old.frame != frame;
 }
 
 class _FramePainter extends CustomPainter {
-  const _FramePainter(this.frame, {required this.gap, required this.turn});
+  _FramePainter(
+    this.frame, {
+    required this.gap,
+    this.turn,
+    this.hasGlow = false,
+  }) : super(repaint: turn);
 
   final AvatarFrame frame;
   final Color gap;
-  final double turn;
 
-  /// Of the gap and of each ring.
-  static const double _width = 3;
+  /// How far around it is, from 0 to 1.
+  final Animation<double>? turn;
+  final bool hasGlow;
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final radius = size.shortestSide / 2;
-    // A little thinner around the smallest ones.
-    final width = radius < 16 ? _width * 2 / 3 : _width;
+    final width = _widthOf(radius);
     final ring = Rect.fromCircle(center: center, radius: radius + width * 2);
-    if (frame.glow case final glow?) {
-      canvas.drawOval(
-        ring,
-        Paint()
-          ..color = glow
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, width * 1.8),
-      );
-    }
+    if (hasGlow) _GlowPainter(frame).paint(canvas, size);
     if (frame.outer case final outer?) {
       canvas.drawOval(ring.inflate(width), Paint()..color = outer);
     }
@@ -136,7 +170,7 @@ class _FramePainter extends CustomPainter {
             : (Paint()
                 ..shader = SweepGradient(
                   colors: colors,
-                  transform: GradientRotation(turn * 2 * math.pi),
+                  transform: GradientRotation((turn?.value ?? 0) * 2 * math.pi),
                 ).createShader(ring)),
       )
       ..drawOval(ring.deflate(width), Paint()..color = gap);
