@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_session.dart';
 import 'package:game_night/features/results/game_hero.dart';
+import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_render/gn_game_render.dart';
@@ -180,6 +181,43 @@ void main() {
     });
   }
 
+  testWidgets('sits down at the table whose QR code it reads', (tester) async {
+    final app = await start(tester);
+    final sara = await friends.open('Sara', rules: const KatRules());
+    app.navigation.open('/nearby');
+    await settle(tester);
+    Future<void> scan(Result<String?> sees) async {
+      fakes.scanner.sees = sees;
+      await tester.tap(find.text('Scan a QR code').last);
+      for (var i = 0; i < 4; i++) {
+        await settle(tester);
+      }
+    }
+
+    await scan(const Ok(null));
+    expect(find.byType(ToastCard), findsNothing);
+    await scan(const Ok('https://example.com/join/ABC123'));
+    expect(find.textContaining('not from Game Night'), findsOne);
+    await scan(const Err(UnexpectedFailure('no camera')));
+    expect(find.textContaining('The camera did not open'), findsOne);
+
+    await scan(Ok(InviteLink.nearby('table-sara', 'WRNG')));
+    expect(find.textContaining("That's not the code"), findsOne);
+    expect(find.text("Sara's table"), findsWidgets);
+    await scan(Ok(InviteLink.nearby('table-sara', 'K7QX')));
+    expect(app.navigation.path.last, '/room/K7QX');
+    expect(sara.snapshot!.players.last.name, 'Ali');
+
+    // And shows it to the next one.
+    await tester.tap(find.text('Show a QR code'));
+    await settle(tester);
+    expect(
+      tester.widget<QrSquare>(find.byType(QrSquare)).link,
+      InviteLink.nearby('table-sara', 'K7QX'),
+    );
+    await friends.goHome();
+  });
+
   testWidgets('sits down at the table of a friend with its code', (
     tester,
   ) async {
@@ -288,6 +326,8 @@ void main() {
     await settle(tester);
     expect(find.text('Works without Wi-Fi too'), findsOne);
     fakes.nearby.answer = NearbyAccess.refused;
+    await tester.ensureVisible(find.text('Allow'));
+    await tester.pump();
     await tester.tap(find.text('Allow'));
     await settle(tester);
     expect(find.textContaining('allow Nearby devices'), findsOne);

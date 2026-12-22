@@ -491,6 +491,7 @@ final class FakeServices {
   /// The phones around, and the lines between them.
   PretendAir nearby = PretendAir();
   final bump = PretendBump();
+  final scanner = FakeScanner();
   final sharing = FakeSharing();
   final photos = FakePhotos();
   final sounds = FakeSounds();
@@ -526,6 +527,7 @@ final class FakeServices {
     moves: moves,
     nearby: nearby,
     proximity: bump,
+    scanner: scanner,
     sharing: sharing,
     photos: photos,
     sounds: sounds,

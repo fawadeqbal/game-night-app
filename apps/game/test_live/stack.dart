@@ -85,6 +85,7 @@ abstract final class LocalStack {
     timeZone: () async => 'Asia/Karachi',
     nearby: PretendAir(),
     proximity: PretendBump(),
+    scanner: FakeScanner(),
     keepAwake: ({required on}) async {},
   );
 }

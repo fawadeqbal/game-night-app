@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/features/friends/invite_links.dart';
+import 'package:game_night/features/friends/qr.dart';
 import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -78,9 +79,24 @@ class RoomInvite extends ConsumerWidget {
               : words.roomCodeSpoken(letters),
           onTap: () => unawaited(copyText(ref, _room.code, words.codeCopied)),
         ),
-        if (isNearby)
-          SmallNote(words.nearbyInvite)
-        else
+        if (isNearby) ...[
+          SmallNote(words.nearbyInvite),
+          const SizedBox(height: Space.x10),
+          GameButton(
+            label: words.qrShow,
+            kind: GameButtonKind.secondary,
+            fullWidth: true,
+            icon: const GameIcon(QrSquare.icon),
+            onPressed: () => unawaited(
+              showQrSheet(
+                context,
+                link: InviteLink.nearby(_room.id, _room.code),
+                title: _room.name,
+                note: words.qrNearbyNote,
+              ),
+            ),
+          ),
+        ] else
           InviteLinks(
             code: _room.code,
             link: InviteLink.room(_room.code),

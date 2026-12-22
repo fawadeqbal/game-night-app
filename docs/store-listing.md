@@ -84,6 +84,7 @@ Shared with other companies: no. Supabase, Google (crash reports), GitHub and th
 | Microphone | Voice in a room. Asked on the first tap on Join voice |
 | Nearby devices, and Location up to Android 12 | Finding friends' phones for Play nearby. Asked when it is opened. The place itself is never read |
 | Bluetooth on iPhone, Nearby devices on Android | Bump to play: seeing the phone held next to this one. Off until the player turns it on. The name goes only to a phone that is close |
+| Camera, only on iPhone | Reading a friend's QR code. Asked on the first scan. No picture is kept. On Android, Google Play services show the camera, so the app needs no permission |
 
 ## Before submitting
 

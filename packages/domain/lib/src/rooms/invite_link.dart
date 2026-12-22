@@ -14,6 +14,26 @@ abstract final class InviteLink {
   static int? placeIn(Uri link) =>
       int.tryParse(link.queryParameters[_place] ?? '');
 
+  /// To a table on a phone nearby. It works without the internet: only the app
+  /// understands it, and looks for the table with this [id].
+  static String nearby(String id, String code) => '$site/nearby/$code.$id/';
+
+  /// The table and its code in the end of a link made by [nearby].
+  static ({String id, String code})? nearbyIn(String end) =>
+      switch (end.split('.')) {
+        [final code, final id] when code.isNotEmpty && id.isNotEmpty => (
+          id: id,
+          code: code,
+        ),
+        _ => null,
+      };
+
+  static final _hosts = {Uri.parse(site).host, 'gamenight.fawadiqbal.dev'};
+
+  /// Whether [link] leads into the game, and not to some other website.
+  static bool isOurs(Uri link) =>
+      link.isScheme('https') && _hosts.contains(link.host);
+
   /// To sign up for a tournament.
   static String tournament(String code) => '$site/t/$code/';
 

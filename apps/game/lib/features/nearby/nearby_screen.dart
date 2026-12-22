@@ -8,6 +8,7 @@ import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/bump/bump_card.dart';
+import 'package:game_night/features/friends/qr.dart';
 import 'package:game_night/features/games/pick_game_page.dart';
 import 'package:game_night/features/nearby/nearby_code_sheet.dart';
 import 'package:game_night/features/nearby/nearby_kept.dart';
@@ -57,18 +58,23 @@ final nearbyAccessProvider = FutureProvider.autoDispose<NearbyAccess>((
 class NearbyGate extends StatelessWidget {
   const NearbyGate(this.step, {super.key});
 
-  /// [open] for the choice of a game. Null for the tables around.
+  /// [open] for the choice of a game, or a table from a QR code. Null for the
+  /// tables around.
   final String? step;
 
   static const open = 'open';
 
   @override
-  Widget build(BuildContext context) =>
-      step == open ? const _OpenTable() : const _Tables();
+  Widget build(BuildContext context) => step == open
+      ? const _OpenTable()
+      : _Tables(InviteLink.nearbyIn(step ?? ''));
 }
 
 class _Tables extends ConsumerStatefulWidget {
-  const _Tables();
+  const _Tables(this.scanned);
+
+  /// The table to sit down at as soon as it is found.
+  final ({String id, String code})? scanned;
 
   @override
   ConsumerState<_Tables> createState() => _TablesState();
@@ -77,12 +83,23 @@ class _Tables extends ConsumerStatefulWidget {
 class _TablesState extends ConsumerState<_Tables> {
   late final OwnLine _ownLine;
   bool _isGoing = false;
+  late ({String id, String code})? _scanned = widget.scanned;
 
   /// Nobody needs to hear about the internet here.
   @override
   void initState() {
     super.initState();
     _ownLine = ref.read(ownLineProvider.notifier)..set(this, isUp: true);
+    if (_scanned == null) return;
+    // The table may be known already, and joining it needs a built screen.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.listenManual(
+        nearbyTablesProvider,
+        (_, around) => unawaited(_joinScanned(around.value ?? const [])),
+        fireImmediately: true,
+      );
+    });
   }
 
   @override
@@ -101,6 +118,26 @@ class _TablesState extends ConsumerState<_Tables> {
     if (await showNearbyCodeSheet(context, table) && mounted) {
       _sitDown(ref.read(nearbyVisitProvider)!.code);
     }
+  }
+
+  Future<void> _joinScanned(List<NearbyTable> around) async {
+    final scanned = _scanned;
+    final table = around.where((it) => it.id == scanned?.id).firstOrNull;
+    if (scanned == null || table == null) return;
+    // Once. After that it is one of the tables in the list.
+    _scanned = null;
+    final words = AppLocalizations.of(context);
+    final toasts = ref.read(toastsProvider.notifier);
+    final result = await ref
+        .read(nearbyVisitProvider.notifier)
+        .join(table, scanned.code);
+    if (!mounted) return;
+    if (result case Ok(value: null)) return _sitDown(scanned.code);
+    setState(() {});
+    toasts.show(switch (result) {
+      Ok(value: final why?) => words.nearbyRefusal(why, table.hostName),
+      _ => words.nearbyNotReached(table.hostName),
+    }, ToastKind.error);
   }
 
   Future<void> _carryOn(NearbyKept kept) async {
@@ -180,9 +217,14 @@ class _TablesState extends ConsumerState<_Tables> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: Space.x14),
               child: LoadingDie(
-                around == null ? words.nearbyLooking : words.nearbyNone,
+                _scanned != null
+                    ? words.nearbyFinding
+                    : around == null
+                    ? words.nearbyLooking
+                    : words.nearbyNone,
               ),
             ),
+          const ScanButton(),
           const BumpCard(),
           const _Access(),
           GameCard(

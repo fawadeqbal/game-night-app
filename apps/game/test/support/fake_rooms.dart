@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' show Rect;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -297,6 +298,14 @@ final class FakeRoomChannel implements RoomChannels, RoomChannel {
 
   @override
   Future<void> close() async => isOpen = false;
+}
+
+final class FakeScanner implements CodeScanner {
+  /// What the camera sees. Null when the player goes back.
+  Result<String?> sees = const Ok(null);
+
+  @override
+  Future<Result<String?>> scan({required String cancel}) async => sees;
 }
 
 final class FakeSharing implements Sharing {

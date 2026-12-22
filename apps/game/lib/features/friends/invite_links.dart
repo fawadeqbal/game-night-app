@@ -6,6 +6,7 @@ import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/friends/invite_friends_sheet.dart';
+import 'package:game_night/features/friends/qr.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 
@@ -51,26 +52,6 @@ class InviteLinks extends ConsumerWidget {
   /// The players who are in it already. Null when friends can't be invited
   /// inside the game, such as to a club.
   final Set<String>? here;
-
-  /// For a friend who sits right here.
-  Future<void> _showQr(BuildContext context) => showGameSheet(
-    context,
-    builder: (context) {
-      final words = AppLocalizations.of(context);
-      return GameSheet(
-        title: title,
-        onClose: Navigator.of(context).pop,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: Space.x12,
-          children: [
-            QrSquare(link, label: words.qrOf(title)),
-            Lead(words.qrNote),
-          ],
-        ),
-      );
-    },
-  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -123,7 +104,8 @@ class InviteLinks extends ConsumerWidget {
             GameIconButton(
               label: words.qrShow,
               icon: const GameIcon(QrSquare.icon),
-              onPressed: () => unawaited(_showQr(context)),
+              onPressed: () =>
+                  unawaited(showQrSheet(context, link: link, title: title)),
             ),
           ],
         ),

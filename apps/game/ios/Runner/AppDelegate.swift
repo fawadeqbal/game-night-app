@@ -13,6 +13,7 @@ import UIKit
 
   private var sounds: Sounds?
   private var close: CloseRadio?
+  private var scanner: CodeScanner?
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
@@ -21,6 +22,9 @@ import UIKit
     }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "CloseRadio") {
       close = CloseRadio(registrar.messenger())
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "CodeScanner") {
+      scanner = CodeScanner(registrar.messenger())
     }
   }
 }

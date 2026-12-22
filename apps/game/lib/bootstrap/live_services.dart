@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:game_night/bootstrap/phone_close_radio.dart';
+import 'package:game_night/bootstrap/phone_code_scanner.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
 import 'package:game_night/bootstrap/phone_local_network.dart';
 import 'package:game_night/bootstrap/phone_memory.dart';
@@ -47,6 +49,7 @@ Future<Services> liveServices(CrashReporter crash) async {
       if (Platform.isAndroid) RadioTransport(const PhoneNearbyRadio()),
     ]),
     proximity: BluetoothFinder(const PhoneCloseRadio()),
+    scanner: const PhoneCodeScanner(),
     keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
   );
 }
@@ -67,6 +70,7 @@ Future<Services> servicesOver(
   required Future<String> Function() timeZone,
   required NearbyTransport nearby,
   required ProximityFinder proximity,
+  required CodeScanner scanner,
   required Future<void> Function({required bool on}) keepAwake,
 }) async {
   final backend = Backend.connect(config, copies: LocalCopies(database));
@@ -96,6 +100,7 @@ Future<Services> servicesOver(
     voicePhone: voicePhone,
     nearby: nearby,
     proximity: proximity,
+    scanner: scanner,
     ongoing: SupabaseOngoingRepository(backend),
     seasons: SupabaseSeasonsRepository(backend),
     tournaments: SupabaseTournamentsRepository(backend),
