@@ -66,6 +66,7 @@ class PlayFrame extends ConsumerWidget {
             onPressed: () => unawaited(
               showPlaySettingsSheet(
                 context,
+                rules: room.rules,
                 onLeave: onLeave,
                 hasTalk: hasTalk,
               ),

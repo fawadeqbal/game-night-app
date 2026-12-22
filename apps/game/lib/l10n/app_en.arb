@@ -2063,5 +2063,73 @@
   "changeRules": "Change rules",
   "playFriends": "Play friends",
   "vibrationOn": "Vibration on",
-  "vibrationOff": "Vibration off"
+  "vibrationOff": "Vibration off",
+  "howRollTitle": "{dice, plural, =1{Roll your die} other{Roll both dice}}",
+  "@howRollTitle": {
+    "placeholders": {
+      "dice": {
+        "type": "int"
+      }
+    }
+  },
+  "howRoll": "{n, plural, one{Everyone gets 1 roll.} other{Everyone gets {n} rolls.}} What you roll is added to your score.",
+  "@howRoll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "howSixTitle": "{dice, plural, =1{A six rolls again} other{A double six rolls again}}",
+  "@howSixTitle": {
+    "placeholders": {
+      "dice": {
+        "type": "int"
+      }
+    }
+  },
+  "howSix": "{dice, plural, =1{It all adds up as one roll: 6, 6 and 4 make 16.} other{It all adds up as one roll: 6+6, 6+6 and 6+3 make 33.}}",
+  "@howSix": {
+    "placeholders": {
+      "dice": {
+        "type": "int"
+      }
+    }
+  },
+  "howThreeTitle": "Three in a row is too many",
+  "howThree": "{dice, plural, =1{Three sixes in a row cancel that roll. It scores 0 and is still used up.} other{Three double sixes in a row cancel that roll. It scores 0 and is still used up.}}",
+  "@howThree": {
+    "placeholders": {
+      "dice": {
+        "type": "int"
+      }
+    }
+  },
+  "howTargetTitle": "Set the target",
+  "howTarget": "The first player uses all their rolls. That score is the target.",
+  "howChaseTitle": "Then chase it",
+  "howChase": "Everyone after them tries to beat the highest score so far. The last player stops as soon as they pass it. The highest score wins.",
+  "howTieTitle": "A tie? Super over",
+  "howTie": "Everyone tied at the top gets one more roll, again and again, until someone is ahead.",
+  "howClockTitle": "{n} seconds for each roll",
+  "@howClockTitle": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "howClock": "When time runs out, the dice roll by themselves.",
+  "howRerollTitle": "Didn't like that roll?",
+  "howReroll": "{n, plural, one{Once a game, throw it away and roll again for {gems} gems or a re-roll token, while you still have rolls left.} other{Up to {n} times a game, throw it away and roll again for {gems} gems or a re-roll token, while you still have rolls left.}}",
+  "@howReroll": {
+    "placeholders": {
+      "gems": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -49,6 +49,9 @@ abstract interface class PlayGame {
     AppLocalizations words,
   );
 
+  /// How [rules] are played, in the order a player needs to know.
+  List<RuleStep> howTo(GameRules rules, AppLocalizations words);
+
   /// Fills what is left of the screen.
   Widget board(PlayTable table);
 

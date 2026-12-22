@@ -72,6 +72,7 @@ final List<CatalogEntry> catalogEntries = [
   ),
   const CatalogEntry('Game', 'Game scenes', gameScenesUseCase, height: 560),
   const CatalogEntry('Setup', 'New room steps', setupUseCase, height: 460),
+  const CatalogEntry('Setup', 'Rules of a game', ruleStepsUseCase, height: 420),
   const CatalogEntry(
     'Setup',
     'Players on one phone',

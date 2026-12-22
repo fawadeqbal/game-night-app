@@ -186,3 +186,38 @@ Widget actionDockUseCase(BuildContext context) => OnFelt(
     ),
   ],
 );
+
+/// How a game is played, step by step.
+Widget ruleStepsUseCase(BuildContext context) => const OnFelt(
+  children: [
+    GameCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.x16,
+        children: [
+          RuleStep(
+            picture: RuleDice([
+              [6, 6],
+            ]),
+            title: 'A double six rolls again',
+            text: 'It all adds up as one roll.',
+          ),
+          RuleStep(
+            picture: RuleDice([
+              [6, 6],
+              [6, 6],
+              [6, 6],
+            ], isCancelled: true),
+            title: 'Three in a row is too many',
+            text: 'They cancel that roll. It scores 0 and is still used up.',
+          ),
+          RuleStep(
+            picture: GameIcon(GameIcons.trophy),
+            title: 'Then chase it',
+            text: 'The highest score wins.',
+          ),
+        ],
+      ),
+    ),
+  ],
+);
