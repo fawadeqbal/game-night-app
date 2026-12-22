@@ -6,6 +6,7 @@ import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_game_engines/gn_game_engines.dart';
 
 /// What a game brings to the play screen. The rest of the screen is the same
 /// for all of them.
@@ -34,6 +35,16 @@ abstract interface class PlayGame {
 
   /// How everyone stands, best told from what they made it from.
   List<ScoreNote> scores(PlayTable table, AppLocalizations words);
+
+  /// How everyone played, once it is over.
+  List<ScoreNote> results(RoomSnapshot snapshot, AppLocalizations words);
+
+  /// How it was won, when there is more to it than the score.
+  String? why(
+    RoomSnapshot snapshot,
+    GameOutcome outcome,
+    AppLocalizations words,
+  );
 
   /// Fills what is left of the screen.
   Widget board(PlayTable table);

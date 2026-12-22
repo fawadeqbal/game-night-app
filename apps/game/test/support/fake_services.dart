@@ -199,6 +199,15 @@ final class FakeProgress extends Fake implements ProgressRepository {
 final class FakeHistory extends Fake implements HistoryRepository {
   Result<DiceFairness>? fairness;
 
+  /// The game a room just finished.
+  GameRecord? record;
+
+  @override
+  Future<Result<GameRecord?>> ofRoom(
+    String roomId, {
+    required int round,
+  }) async => Ok(record);
+
   /// What was asked, newest last.
   final asked = <(GameKind?, int)>[];
 

@@ -1637,5 +1637,365 @@
   "stickerCrown": "Crown me",
   "stickerBow": "Bow down",
   "stickerBoss": "Like a boss",
-  "stickerFlawless": "Flawless"
+  "stickerFlawless": "Flawless",
+  "resultVictory": "Victory!",
+  "resultTeamWins": "Your team wins!",
+  "resultTeamLost": "Your team lost",
+  "resultDraw": "Draw!",
+  "resultTie": "It's a tie!",
+  "resultDefeat": "Defeat",
+  "resultPlace": "{place} place",
+  "@resultPlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "resultYouLeft": "You left",
+  "resultWins": "{name} wins!",
+  "@resultWins": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resultWinMany": "{names} win!",
+  "@resultWinMany": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFirst": "1st",
+  "placeSecond": "2nd",
+  "placeThird": "3rd",
+  "placeOther": "{place}th",
+  "@placeOther": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "whyTop": "Top score of {points}.",
+  "@whyTop": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "whySquare": "{names} reached square 100 first.",
+  "@whySquare": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "whyTeam": "{n, plural, one{{names} won with 1 point.} other{{names} won with {n} points.}}",
+  "@whyTeam": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "whyTie": "{names} share the top score of {points}.",
+  "@whyTie": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "whyTieTeams": "Both teams share the top score of {points}.",
+  "@whyTieTeams": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "whySuperOver": "Won in a super over, {points} in all.",
+  "@whySuperOver": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "whyLeft": "{name} left the game.",
+  "@whyLeft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whyYouLeft": "You left the game.",
+  "listAnd": "{first} and {last}",
+  "@listAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "kindFriends": "Friends room",
+  "kindPublic": "Public room",
+  "gameOfRoom": "{room} · Game {number}",
+  "@gameOfRoom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "gameNumber": "Game {number}",
+  "@gameNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "unitPoints": "points",
+  "unitSquare": "square",
+  "unitLeft": "left",
+  "unitGone": "gone",
+  "rewards": "Rewards",
+  "rewardCoins": "coins",
+  "rewardCoinsBoosted": "coins · boosted",
+  "rewardGems": "gems",
+  "levelUp": "Level up!",
+  "levelUpTitle": "You're level {level}",
+  "@levelUpTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpNote": "Keep playing to earn more.",
+  "great": "Great!",
+  "levelToNext": "{percent}% to Lv {level}",
+  "@levelToNext": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "challengeDone": "Challenge done: {name} · +{xp} XP",
+  "@challengeDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "xp": {
+        "type": "String"
+      }
+    }
+  },
+  "stashNew": "{n, plural, one{1 new reward in your stash} other{{n} new rewards in your stash}}",
+  "@stashNew": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "activitiesReady": "{n, plural, one{1 activity ready to claim} other{{n} activities ready to claim}}",
+  "@activitiesReady": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "challengePlay3": "Play 3 games",
+  "challengeWin2": "Win 2 games",
+  "challengeDoubleSixes": "Hit 2 double sixes",
+  "challengeLastRoll": "Win a chase on your last roll",
+  "challengeChain": "Roll a double six and keep the chain",
+  "challengeScore20": "Score 20 or more in one roll",
+  "challengeLadders": "Climb 3 ladders in Snakes and ladders",
+  "challengeSnakes": "Win a game of Snakes and ladders",
+  "rematch": "Rematch",
+  "rematchNews": "Rematch!",
+  "rematchAsks": "{n, plural, one{Asks {names} to play again. It starts when they say yes.} other{Asks {names} to play again. It starts when they all say yes.}}",
+  "@rematchAsks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "rematchWanted": "{n, plural, one{{names} wants a rematch!} other{{names} want a rematch!}}",
+  "@rematchWanted": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "accept": "Accept",
+  "noThanks": "No thanks",
+  "rematchNeedsMore": "It starts when {names} say yes too. No thanks means no rematch.",
+  "@rematchNeedsMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "rematchReady": "It starts as soon as you accept. No thanks means no rematch.",
+  "rematchWaiting": "Waiting for {names} to say yes",
+  "@rematchWaiting": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "rematchDeclined": "No rematch. You left the room",
+  "rematchIsIn": "{name} is in",
+  "@rematchIsIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rematchUndecided": "{name} hasn't answered yet",
+  "@rematchUndecided": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leftTheRoom": "{names} left the room",
+  "@leftTheRoom": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "everyoneLeft": "Everyone else left",
+  "noRematchInvite": "No rematch this time. Open the lobby to invite friends back.",
+  "noRematchQuick": "No rematch this time. Find a new opponent in a few seconds.",
+  "noRematch": "No rematch this time.",
+  "lobby": "Lobby",
+  "home": "Home",
+  "newMatch": "New match",
+  "howEveryonePlayed": "How everyone played",
+  "rollsCount": "{n, plural, one{1 roll} other{{n} rolls}}",
+  "@rollsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cancelledCount": "{number} cancelled",
+  "@cancelledCount": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "leftDuringGame": "Left during the game",
+  "leftRoomNote": "left the room",
+  "roomClosesIn": "No rematch? This room closes in {minutes} min. Your game stays in My games.",
+  "@roomClosesIn": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "matchRoomClosesIn": "This match room closes in {minutes} min. The result stays in the bracket.",
+  "@matchRoomClosesIn": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "potIsMine": "You won the pot",
+  "potIsShared": "Your share of the pot",
+  "potWentTo": "{names} won the pot",
+  "@potWentTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "potWasSplit": "{names} split the pot",
+  "@potWasSplit": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "shareWin": "{names} won \"{room}\" on Game Night",
+  "@shareWin": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "shareTie": "{names} tied in \"{room}\" on Game Night",
+  "@shareTie": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  }
 }

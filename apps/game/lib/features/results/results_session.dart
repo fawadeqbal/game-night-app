@@ -1,0 +1,172 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/services.dart';
+import 'package:game_night/features/room/room_session.dart';
+import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_game_engines/gn_game_engines.dart';
+
+/// Who won the pot of a table, and how much each of them got.
+typedef PotResult = ({int pot, int each, List<String> names});
+
+/// A finished game in a room.
+@immutable
+final class GameResult {
+  const GameResult({
+    required this.snapshot,
+    required this.outcome,
+    required this.gone,
+    this.record,
+    this.pot,
+    this.isNew = false,
+  });
+
+  /// The room as it is now, with everyone who played in it, also those who
+  /// have left since.
+  final RoomSnapshot snapshot;
+  final GameOutcome outcome;
+
+  /// Who has left the room after the game.
+  final Set<String> gone;
+
+  /// The game as history keeps it. Null until it is known.
+  final GameRecord? record;
+  final PotResult? pot;
+
+  /// It ended while this phone was watching, so it is worth a cheer.
+  final bool isNew;
+
+  Room get room => snapshot.room;
+
+  /// How long it took, a minute at least.
+  int? get minutes => switch (record) {
+    GameRecord(:final startedAt?, :final finishedAt) =>
+      (finishedAt.difference(startedAt).inSeconds / 60).round().clamp(1, 9999),
+    _ => null,
+  };
+}
+
+/// The game a room just finished. Null while it isn't over. It follows the
+/// room from the start, so it knows who was there.
+final resultProvider = NotifierProvider.autoDispose
+    .family<ResultSession, GameResult?, String>(ResultSession.new);
+
+final class ResultSession extends Notifier<GameResult?> {
+  ResultSession(this.code);
+
+  final String code;
+
+  int? _round;
+
+  /// Everyone who was seen in this game, by id.
+  final _players = <String, RoomPlayer>{};
+  bool _sawIt = false;
+  bool _isAsking = false;
+  GameRecord? _record;
+  PotResult? _pot;
+
+  @override
+  GameResult? build() {
+    final updates = ref.watch(roomProvider(code).notifier).updates.listen((
+      update,
+    ) {
+      if (update case RoomHappened(:final event) when event.kind == 'pot') {
+        _onPot(event);
+      }
+    });
+    ref
+      ..onDispose(() => unawaited(updates.cancel()))
+      ..listen(roomProvider(code).select((room) => room.snapshot), (_, now) {
+        if (now != null) state = _follow(now);
+      });
+    final snapshot = ref.read(roomProvider(code)).snapshot;
+    return snapshot == null ? null : _follow(snapshot);
+  }
+
+  GameResult? _follow(RoomSnapshot snapshot) {
+    final room = snapshot.room;
+    if (_round != room.round) {
+      _round = room.round;
+      _players.clear();
+      _sawIt = false;
+      _record = null;
+      _pot = null;
+    }
+    if (room.status == RoomStatus.lobby) return null;
+    for (final player in snapshot.players) {
+      _players[player.userId] = player;
+    }
+    if (room.status == RoomStatus.playing) {
+      _sawIt = true;
+      return null;
+    }
+    if (_record == null) unawaited(_askRecord(room));
+    return _resultOf(snapshot);
+  }
+
+  GameResult _resultOf(RoomSnapshot snapshot) {
+    final here = {for (final player in snapshot.players) player.userId};
+    final everyone = [
+      ..._players.values,
+      // Left before this phone first saw the room.
+      for (final player in _record?.players ?? const <GameRecordPlayer>[])
+        if (!_players.containsKey(player.userId))
+          RoomPlayer(
+            userId: player.userId,
+            name: player.name,
+            seat: player.seat,
+            score: player.score,
+            forfeited: player.hasLeft,
+            state: {
+              'results': player.results,
+              if (snapshot.room.game == GameKind.snakes && !player.hasLeft)
+                'place': player.rank,
+            },
+          ),
+    ]..sort((a, b) => a.seat - b.seat);
+    final all = snapshot.copyWith(players: everyone);
+    return GameResult(
+      snapshot: all,
+      outcome: GameOutcome.ofRoom(all, userId: ref.read(accountProvider)?.id),
+      gone: {
+        for (final player in everyone)
+          if (!here.contains(player.userId)) player.userId,
+      },
+      record: _record,
+      pot: _pot,
+      isNew: _sawIt,
+    );
+  }
+
+  /// Asked again with the next reading of the room when it doesn't come.
+  Future<void> _askRecord(Room room) async {
+    if (_isAsking) return;
+    _isAsking = true;
+    final history = ref.read(servicesProvider).history;
+    final result = await history.ofRoom(room.id, round: room.round);
+    _isAsking = false;
+    if (!ref.mounted || _round != room.round) return;
+    _record = result.valueOrNull;
+    if (_record != null) _tell();
+  }
+
+  void _onPot(RoomEvent event) {
+    if (event.round != _round) return;
+    final data = event.data;
+    final pot = (data['pot'] as num?)?.toInt() ?? 0;
+    _pot = (
+      pot: pot,
+      each: (data['each'] as num?)?.toInt() ?? pot,
+      names: [for (final name in data['names'] as List? ?? const []) '$name'],
+    );
+    _tell();
+  }
+
+  void _tell() {
+    final snapshot = ref.read(roomProvider(code)).snapshot;
+    if (snapshot?.room.status == RoomStatus.finished) {
+      state = _resultOf(snapshot!);
+    }
+  }
+}
