@@ -2,6 +2,7 @@ import 'package:gn_design_system/src/board/felt.dart';
 import 'package:gn_design_system/src/color/board_palette.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
+import 'package:gn_design_system/src/widgets/baked_paint.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The two table shapes on the web.
@@ -105,19 +106,28 @@ class BoardShell extends StatelessWidget {
           padding: EdgeInsets.all(kind.rim),
           child: ClipRRect(
             borderRadius: inner,
-            child: CustomPaint(
-              foregroundPainter: _ShellPainter(
-                kind: kind,
-                // Arcade's inner shadow is 60 px, 50% on both shapes.
-                inset: arcade ? 60 : kind.inset,
-                insetAlpha: arcade ? .5 : kind.insetAlpha,
-              ),
-              child: Felt(
-                child: Padding(
-                  padding: EdgeInsets.all(kind.padding),
-                  child: child,
+            child: Stack(
+              fit: StackFit.passthrough,
+              children: [
+                Felt(
+                  child: Padding(
+                    padding: EdgeInsets.all(kind.padding),
+                    child: child,
+                  ),
                 ),
-              ),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: BakedPaint(
+                      _ShellPainter(
+                        kind: kind,
+                        // Arcade's inner shadow is 60 px, 50% on both shapes.
+                        inset: arcade ? 60 : kind.inset,
+                        insetAlpha: arcade ? .5 : kind.insetAlpha,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

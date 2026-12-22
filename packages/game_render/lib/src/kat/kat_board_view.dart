@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
-import 'package:gn_game_render/src/base/baked_paint.dart';
 import 'package:gn_game_render/src/kat/kat_film.dart';
 import 'package:gn_game_render/src/kat/kat_painters.dart';
 

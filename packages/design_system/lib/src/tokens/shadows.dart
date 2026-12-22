@@ -32,6 +32,10 @@ double cssBlurSigma(double blur) => blur / 2;
 
 /// Paints a CSS inset shadow (`inset x y blur color`) inside [shape]:
 /// everything outside the shifted shape, blurred, clipped to the shape.
+///
+/// The colour goes over the whole shape and the blurred shape is taken out of
+/// it. That looks the same, and phones blur a rounded box at once where any
+/// other outline takes them several rounds.
 void paintInsetShadow(
   Canvas canvas,
   RRect shape,
@@ -39,20 +43,18 @@ void paintInsetShadow(
   double blur,
   Color color,
 ) {
-  final outer = shape.outerRect.inflate(blur * 2 + offset.distance);
   canvas
     ..save()
     ..clipRRect(shape)
-    ..drawPath(
-      Path.combine(
-        PathOperation.difference,
-        Path()..addRect(outer),
-        Path()..addRRect(shape.shift(offset)),
-      ),
+    ..saveLayer(shape.outerRect, Paint())
+    ..drawRect(shape.outerRect, Paint()..color = color)
+    ..drawRRect(
+      shape.shift(offset),
       Paint()
-        ..color = color
+        ..blendMode = BlendMode.dstOut
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, cssBlurSigma(blur)),
     )
+    ..restore()
     ..restore();
 }
 

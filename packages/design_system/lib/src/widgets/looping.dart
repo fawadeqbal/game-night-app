@@ -6,9 +6,17 @@ import 'package:gn_design_system/src/tokens/motion.dart';
 /// Gives [builder] an animation that goes round and round while it is on the
 /// screen. It stands still at 0 with reduced motion.
 class Looping extends StatefulWidget {
-  const Looping({required this.period, required this.builder, super.key});
+  const Looping({
+    required this.period,
+    required this.builder,
+    this.isExtra = false,
+    super.key,
+  });
 
   final Duration period;
+
+  /// Only pretty: it also stands still on a phone that draws less.
+  final bool isExtra;
   final Widget Function(BuildContext context, Animation<double> turn) builder;
 
   @override
@@ -21,7 +29,8 @@ class _LoopingState extends State<Looping> with SingleTickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (Motion.of(context).isReduced) {
+    final motion = Motion.of(context);
+    if (motion.isReduced || (widget.isExtra && !motion.hasExtras)) {
       _turn
         ..stop()
         ..value = 0;

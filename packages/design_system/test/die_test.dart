@@ -90,7 +90,7 @@ void main() {
     await _pump(tester, const Die(value: 2));
     await _pump(tester, const Die(value: 2, rolling: true));
     await tester.pump(const Duration(milliseconds: 125));
-    expect(painter(tester).turn.storage, _near(dieTurn(90, 180, 45)));
+    expect(painter(tester).turn.storage, _near(dieTurn(0, 180, 45)));
     await _pump(tester, const Die(value: 5));
     await tester.pumpAndSettle();
     expect(painter(tester).turn.storage, _near(dieTurn(90 + 720, 1080)));

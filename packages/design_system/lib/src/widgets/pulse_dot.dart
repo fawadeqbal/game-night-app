@@ -32,7 +32,7 @@ class _PulseDotState extends State<PulseDot>
   );
 
   void _sync() {
-    if (widget.isStill || Motion.of(context).isReduced) {
+    if (widget.isStill || !Motion.of(context).hasExtras) {
       _ring
         ..stop()
         ..value = 0;

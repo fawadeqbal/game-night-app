@@ -1,11 +1,29 @@
 package dev.fawadiqbal.game_night
 
+import android.os.Build
+import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 
 class MainActivity : FlutterActivity() {
     private var radio: NearbyRadio? = null
     private var wifi: WifiRoute? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        useSmoothestScreen()
+    }
+
+    /** Some phones keep apps at 60 pictures a second on a screen that can show 90 or 120, unless asked. */
+    private fun useSmoothestScreen() {
+        @Suppress("DEPRECATION")
+        val screen = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) display else windowManager.defaultDisplay
+        val now = screen?.mode ?: return
+        val best = screen.supportedModes
+            .filter { it.physicalWidth == now.physicalWidth && it.physicalHeight == now.physicalHeight }
+            .maxByOrNull { it.refreshRate } ?: return
+        window.attributes = window.attributes.apply { preferredDisplayModeId = best.modeId }
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

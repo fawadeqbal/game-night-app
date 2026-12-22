@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:gn_design_system/src/tokens/graphics.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/widgets/game_avatar.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,7 +29,9 @@ class Confetti extends StatefulWidget {
 class _ConfettiState extends State<Confetti>
     with SingleTickerProviderStateMixin {
   late final _fall = AnimationController(vsync: this);
-  late final _pieces = _Piece.some(widget.pieces);
+  late final _pieces = _Piece.some(
+    Graphics.isLightOf(context) ? widget.pieces ~/ 2 : widget.pieces,
+  );
   bool _started = false;
 
   @override

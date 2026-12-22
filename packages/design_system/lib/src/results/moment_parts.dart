@@ -60,6 +60,7 @@ class MomentBeat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Looping(
+    isExtra: true,
     period: Motion.of(context).momentBeat,
     builder: (context, turn) => AnimatedBuilder(
       animation: turn,

@@ -38,6 +38,7 @@ final class Services {
     required this.sharing,
     required this.photos,
     this.saved = const {},
+    this.isSmallPhone = false,
     this.clock = const SystemClock(),
   });
 
@@ -77,6 +78,9 @@ final class Services {
   /// Whether the phone's screen stays on by itself.
   final Future<void> Function({required bool on}) keepAwake;
   final Sharing sharing;
+
+  /// With little memory: it starts with less to draw.
+  final bool isSmallPhone;
   final PhotoPicker photos;
 }
 

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -28,6 +29,19 @@ Paint _pen(Color color, double width) => Paint()
   ..strokeWidth = width
   ..strokeCap = StrokeCap.round;
 
+/// A piece's shadow fades out round its edge. This is how much of it is left,
+/// by shares of the piece's radius. As a gradient, because a blur would be
+/// worked out anew for every piece in every frame.
+const _shadowEdge = [
+  (.72, 1.0),
+  (.86, .84),
+  (1.0, .5),
+  (1.14, .16),
+  (_shadowReach, .0),
+];
+const _shadowReach = 1.28;
+final _shadowStops = [for (final (at, _) in _shadowEdge) at / _shadowReach];
+
 /// A turned piece at [at]. [lift] is how far it is off the board.
 void paintKatPiece(
   Canvas canvas,
@@ -40,14 +54,18 @@ void paintKatPiece(
   final colors = _colorsOf(side);
   final r = radius * (1 + lift / 900);
   final body = at.translate(0, -lift);
+  final ground = at.translate(0, radius * .16 + lift * .25);
+  final soft = KatColors.pieceShadow.a;
   Color fade(Color color) => color.withValues(alpha: color.a * alpha);
   canvas
     ..drawCircle(
-      at.translate(0, radius * .16 + lift * .25),
-      radius,
+      ground,
+      radius * _shadowReach,
       Paint()
-        ..color = fade(KatColors.pieceShadow)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * .14),
+        ..shader = ui.Gradient.radial(ground, radius * _shadowReach, [
+          for (final (_, part) in _shadowEdge)
+            fade(KatColors.pieceShadow.withValues(alpha: soft * part)),
+        ], _shadowStops),
     )
     ..drawCircle(
       body.translate(0, r * .1),
