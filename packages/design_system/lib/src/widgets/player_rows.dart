@@ -2,6 +2,7 @@ import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,6 +17,7 @@ class PlayerRow extends StatelessWidget {
     this.isGood = false,
     this.trailing,
     this.actions = const [],
+    this.onOpen,
     super.key,
   });
 
@@ -36,13 +38,18 @@ class PlayerRow extends StatelessWidget {
   /// to it.
   final List<Widget> actions;
 
+  /// Shows who they are, on a tap on their picture or name.
+  final VoidCallback? onOpen;
+
   static const double _height = 56;
+  static const double _target = 48;
+  static const double _pressed = .7;
 
   @override
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final row = Row(
+    final person = Row(
       spacing: Space.x10,
       children: [
         ExcludeSemantics(child: avatar),
@@ -85,6 +92,26 @@ class PlayerRow extends StatelessWidget {
                 ),
             ],
           ),
+        ),
+      ],
+    );
+    final row = Row(
+      spacing: Space.x10,
+      children: [
+        Expanded(
+          child: onOpen == null
+              ? person
+              : Pressable(
+                  onTap: onOpen,
+                  label: [name, ?tag, ?detail].join('. '),
+                  builder: (context, {required pressed}) => Opacity(
+                    opacity: pressed ? _pressed : 1,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: _target),
+                      child: person,
+                    ),
+                  ),
+                ),
         ),
         ?trailing,
       ],

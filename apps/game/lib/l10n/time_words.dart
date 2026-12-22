@@ -11,6 +11,10 @@ extension TimeWords on AppLocalizations {
       '${DateFormat.MMMd(localeName).format(time.toLocal())}, '
       '${timeOfDay(time)}';
 
+  /// Such as "Jan 2, 2026".
+  String dateOf(DateTime time) =>
+      DateFormat.yMMMd(localeName).format(time.toLocal());
+
   /// [dayAndTime] with the day of the week, for something to come to.
   String weekdayAndTime(DateTime time) =>
       '${DateFormat.MMMEd(localeName).format(time.toLocal())}, '

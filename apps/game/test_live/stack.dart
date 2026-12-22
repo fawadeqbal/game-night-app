@@ -9,6 +9,7 @@ import 'package:gn_data/gn_data.dart';
 import 'package:gn_nearby/testing.dart';
 import 'package:http/http.dart' as http;
 
+import '../test/support/fake_profile.dart';
 import '../test/support/fake_rooms.dart';
 
 /// The local Supabase from `tool/local_supabase.sh`.
@@ -76,6 +77,7 @@ abstract final class LocalStack {
     sessions: MemorySessionStore(session),
     connectivity: const _AlwaysOnline(),
     sharing: FakeSharing(),
+    photos: FakePhotos(),
     nearby: PretendAir(),
     keepAwake: ({required on}) async {},
   );

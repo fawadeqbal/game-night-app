@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:game_night/app/copies.dart';
 import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/features/profile/open_player.dart';
 import 'package:game_night/features/ranked/ranked_copies.dart';
 import 'package:game_night/features/ranked/season_words.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -100,6 +101,7 @@ class _Rows extends StatelessWidget {
             },
             isMe: row.isMe,
             isFinal: isOver,
+            onOpen: () => openPlayer(context, row.userId),
           ),
         ],
       ],

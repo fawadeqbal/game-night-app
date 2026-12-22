@@ -2,6 +2,7 @@ import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/match/versus_badge.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,6 +33,7 @@ class LeagueLine {
     this.tag,
     this.isMe = false,
     this.isChampion = false,
+    this.onOpen,
   });
 
   /// [LeagueTable.avatar] wide.
@@ -52,6 +54,9 @@ class LeagueLine {
   final bool isMe;
   final bool isChampion;
 
+  /// Shows who they are.
+  final VoidCallback? onOpen;
+
   String get _difference => difference > 0 ? '+$difference' : '$difference';
 }
 
@@ -67,7 +72,7 @@ class LeagueTable extends StatelessWidget {
   static const double _place = 22;
   static const double _number = 24;
   static const double _wide = 38;
-  static const double _height = 44;
+  static const double _height = 48;
 
   @override
   Widget build(BuildContext context) {
@@ -114,64 +119,72 @@ class LeagueTable extends StatelessWidget {
       weight: GameFonts.bold,
     ).copyWith(color: ink);
     final strong = number.copyWith(fontWeight: GameFonts.black);
-    return Semantics(
-      container: true,
-      label: '$place. ${line.name}. ${line.spoken}',
-      excludeSemantics: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: line.isChampion
-              ? GameColors.gold
-              : line.isMe
-              ? c.accent.withValues(alpha: .16)
-              : null,
-          border: Border(top: BorderSide(color: c.line)),
-        ),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: _height),
-          child: _row(
-            context,
-            place: Text('$place', style: strong),
-            player: Row(
-              spacing: Space.x8,
-              children: [
-                if (!isLargeText(context)) line.avatar,
-                Expanded(
-                  child: Text.rich(
-                    TextSpan(
-                      text: line.name,
-                      children: [
-                        if (line.tag case final tag?)
-                          TextSpan(
-                            text: '  $tag',
-                            style: TextStyle(
-                              color: line.isChampion ? ink : c.muted,
-                              fontSize: FontSizes.small,
-                            ),
+    final spoken = '$place. ${line.name}. ${line.spoken}';
+    final row = DecoratedBox(
+      decoration: BoxDecoration(
+        color: line.isChampion
+            ? GameColors.gold
+            : line.isMe
+            ? c.accent.withValues(alpha: .16)
+            : null,
+        border: Border(top: BorderSide(color: c.line)),
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: _height),
+        child: _row(
+          context,
+          place: Text('$place', style: strong),
+          player: Row(
+            spacing: Space.x8,
+            children: [
+              if (!isLargeText(context)) line.avatar,
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    text: line.name,
+                    children: [
+                      if (line.tag case final tag?)
+                        TextSpan(
+                          text: '  $tag',
+                          style: TextStyle(
+                            color: line.isChampion ? ink : c.muted,
+                            fontSize: FontSizes.small,
                           ),
-                      ],
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: strong,
+                        ),
+                    ],
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: strong,
                 ),
-              ],
-            ),
-            numbers: [
-              '${line.played}',
-              '${line.won}',
-              '${line.drawn}',
-              '${line.lost}',
-              line._difference,
-              '${line.points}',
+              ),
             ],
-            style: number,
-            last: strong.copyWith(fontSize: FontSizes.base),
           ),
+          numbers: [
+            '${line.played}',
+            '${line.won}',
+            '${line.drawn}',
+            '${line.lost}',
+            line._difference,
+            '${line.points}',
+          ],
+          style: number,
+          last: strong.copyWith(fontSize: FontSizes.base),
         ),
       ),
     );
+    return line.onOpen == null
+        ? Semantics(
+            container: true,
+            label: spoken,
+            excludeSemantics: true,
+            child: row,
+          )
+        : Pressable(
+            onTap: line.onOpen,
+            label: spoken,
+            builder: (context, {required pressed}) => row,
+          );
   }
 
   Widget _row(

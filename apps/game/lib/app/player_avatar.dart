@@ -32,6 +32,9 @@ final class Photos extends Notifier<Map<String, String?>> {
     if (_wanted.length == 1) unawaited(Future.microtask(_ask));
   }
 
+  /// Asks again the next time they are on a screen: the photo is another one.
+  void forget(String userId) => state = {...state}..remove(userId);
+
   Future<void> _ask() async {
     if (!ref.mounted) return;
     final ids = {..._wanted};

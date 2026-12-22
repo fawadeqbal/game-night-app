@@ -2,6 +2,7 @@ import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/rank/rank_cards.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -25,6 +26,7 @@ class StandingRow extends StatelessWidget {
     this.tag,
     this.isMe = false,
     this.isFinal = false,
+    this.onOpen,
     super.key,
   });
 
@@ -41,6 +43,9 @@ class StandingRow extends StatelessWidget {
   /// The table is closed, so the first three get their medals.
   final bool isFinal;
 
+  /// Shows who they are.
+  final VoidCallback? onOpen;
+
   static const double _placeWidth = 34;
   static const double _pointsWidth = 44;
 
@@ -48,7 +53,7 @@ class StandingRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
     final number = GameType.display(FontSizes.h3).copyWith(color: c.ink);
-    return MergeSemantics(
+    final row = MergeSemantics(
       child: PickedBox(
         isPicked: isMe,
         color: c.card,
@@ -100,6 +105,13 @@ class StandingRow extends StatelessWidget {
         ),
       ),
     );
+    return onOpen == null
+        ? row
+        : Pressable(
+            onTap: onOpen,
+            label: ['$place', name, note, points].join('. '),
+            builder: (context, {required pressed}) => row,
+          );
   }
 }
 

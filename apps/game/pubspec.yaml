@@ -26,6 +26,8 @@ dependencies:
   gn_game_render: any
   gn_nearby: any
   go_router: ^18.2.1
+  image: ^4.13.1
+  image_picker: ^1.2.4
   intl: ^0.20.3
   material_ui: ^1.1.0
   network_info_plus: ^8.2.2

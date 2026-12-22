@@ -63,6 +63,8 @@ class TournamentScreen extends ConsumerWidget {
         title: end == CupEnd.deleted ? words.cupGoneTitle : words.cupNotFound,
         body: end == CupEnd.deleted
             ? words.cupWasDeleted
+            : CupSession.isId(code)
+            ? words.cupNotShown
             : words.cupNotFoundBody(code),
         buttons: [
           GameButton(

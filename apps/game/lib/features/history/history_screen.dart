@@ -2,10 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/history/saved_game_days.dart';
 import 'package:game_night/features/history/saved_game_row.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
-import 'package:game_night/l10n/time_words.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -136,32 +136,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             ),
           )
         else
-          ..._days(words, shown),
+          SavedGameDays(shown),
       ],
     );
-  }
-
-  /// A card for each day.
-  List<Widget> _days(AppLocalizations words, GameHistory shown) {
-    final now = ref.watch(servicesProvider).clock.now();
-    final days = <String, List<(GameRecord, GameOutcome)>>{};
-    for (final game in shown.games) {
-      (days[words.dayName(game.$1.finishedAt, now)] ??= []).add(game);
-    }
-    return [
-      for (final MapEntry(key: day, value: games) in days.entries)
-        GameCard(
-          key: ValueKey(day),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: Space.x8,
-            children: [
-              SectionTitle(day),
-              for (final (record, outcome) in games)
-                SavedGameRow(record, outcome, key: ValueKey(record.id)),
-            ],
-          ),
-        ),
-    ];
   }
 }
