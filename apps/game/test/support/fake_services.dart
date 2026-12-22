@@ -494,6 +494,7 @@ final class FakeServices {
   final scanner = FakeScanner();
   final sharing = FakeSharing();
   final photos = FakePhotos();
+  final pictures = FakePictures();
   final sounds = FakeSounds();
   final voice = FakeVoicePhone();
   final weekly = FakeWeeklyCups();
@@ -530,6 +531,7 @@ final class FakeServices {
     scanner: scanner,
     sharing: sharing,
     photos: photos,
+    pictures: pictures,
     sounds: sounds,
     voicePhone: voice,
     voiceServers: voice,

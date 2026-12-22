@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/cues.dart';
+import 'package:game_night/app/kept_photo.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:gn_core/gn_core.dart';
@@ -46,6 +47,7 @@ final class Services {
     required this.sharing,
     required this.sounds,
     required this.photos,
+    required this.pictures,
     required this.timeZone,
     this.saved = const {},
     this.isSmallPhone = false,
@@ -102,6 +104,7 @@ final class Services {
   final bool isSmallPhone;
   final SoundPlayer sounds;
   final PhotoPicker photos;
+  final PictureFiles pictures;
 
   /// Where the phone is by its clock, such as "Asia/Karachi".
   final Future<String> Function() timeZone;

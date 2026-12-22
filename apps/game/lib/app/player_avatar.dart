@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/kept_photo.dart';
 import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/talking.dart';
@@ -10,11 +11,7 @@ import 'package:gn_design_system/gn_design_system.dart';
 final playerPhotoProvider = Provider.autoDispose.family<ImageProvider?, String>(
   (ref, userId) {
     final photo = photosProvider.of(ref, userId);
-    return photo == null
-        ? null
-        : NetworkImage(
-            '${ref.watch(servicesProvider).profile.photoUrl(photo)}',
-          );
+    return photo == null ? null : keptPhoto(ref, photo);
   },
 );
 

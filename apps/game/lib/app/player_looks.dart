@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
@@ -16,8 +17,49 @@ typedef AboutPlayers<T extends Object> =
 
 /// Photos.
 final AboutPlayers<String> photosProvider = NotifierProvider(
-  () => PlayersNotifier((services, ids) => services.profile.photos(ids)),
+  PhotosNotifier.new,
 );
+
+/// Remembers where photos are, so faces are there as soon as the app opens,
+/// also without the internet. Each is still asked for once, in case it changed.
+final class PhotosNotifier extends PlayersNotifier<String> {
+  PhotosNotifier() : super((services, ids) => services.profile.photos(ids));
+
+  static const _setting = 'photos';
+
+  /// The ones seen last.
+  static const _most = 200;
+
+  @override
+  Map<String, String?> build() {
+    super.build();
+    return _read(ref.read(settingsProvider)[_setting]);
+  }
+
+  static Map<String, String?> _read(String? text) {
+    if (text == null) return const {};
+    try {
+      return (jsonDecode(text) as Map<String, Object?>).cast();
+    } on Object {
+      return const {};
+    }
+  }
+
+  @override
+  void learned(Set<String> ids) {
+    final seen = [
+      for (final MapEntry(:key, :value) in state.entries)
+        if (value != null && !ids.contains(key)) (key, value),
+      for (final id in ids)
+        if (state[id] case final photo?) (id, photo),
+    ];
+    final kept = seen.skip(seen.length > _most ? seen.length - _most : 0);
+    final text = jsonEncode({for (final (id, photo) in kept) id: photo});
+    final settings = ref.read(settingsProvider);
+    if (settings[_setting] == text) return;
+    ref.read(settingsProvider.notifier).set(_setting, text);
+  }
+}
 
 /// What they wear, their level and their club.
 final AboutPlayers<PlayerLook> looksProvider = NotifierProvider(
@@ -34,10 +76,12 @@ final class PlayersNotifier<T extends Object>
   )
   _load;
   final _wanted = <String>{};
+  final _asked = <String>{};
 
   @override
   Map<String, T?> build() {
     ref.watch(accountProvider.select((account) => account?.id));
+    _asked.clear();
     return const {};
   }
 
@@ -45,12 +89,18 @@ final class PlayersNotifier<T extends Object>
   /// on this phone have none to ask for.
   void want(String userId) {
     if (isLocalId(userId)) return;
-    if (state.containsKey(userId) || !_wanted.add(userId)) return;
+    if (_asked.contains(userId) || !_wanted.add(userId)) return;
     if (_wanted.length == 1) unawaited(Future.microtask(_ask));
   }
 
   /// Asks again the next time they are on a screen: it is another one.
-  void forget(String userId) => state = {...state}..remove(userId);
+  void forget(String userId) {
+    _asked.remove(userId);
+    state = {...state}..remove(userId);
+  }
+
+  /// The server told about [ids].
+  void learned(Set<String> ids) {}
 
   Future<void> _ask() async {
     if (!ref.mounted) return;
@@ -60,7 +110,9 @@ final class PlayersNotifier<T extends Object>
     _wanted.removeAll(ids);
     // A failure is asked again the next time they are on a screen.
     if (result case Ok(value: final found)) {
+      _asked.addAll(ids);
       state = {...state, for (final id in ids) id: found[id]};
+      learned(ids);
     }
     if (_wanted.isNotEmpty) unawaited(_ask());
   }
