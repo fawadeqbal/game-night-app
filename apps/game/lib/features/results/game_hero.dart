@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/game_looks.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/results/result_words.dart';
 import 'package:game_night/features/results/results_session.dart';
 import 'package:game_night/l10n/game_names.dart';
@@ -35,7 +36,7 @@ class _GameHeroState extends ConsumerState<GameHero> {
     final words = AppLocalizations.of(context);
     final result = widget.result;
     final GameResult(:room, :outcome, :pot) = result;
-    final (tone, headline) = words.headline(outcome);
+    final (tone, headline) = words.headlineOf(result);
     final why = words.whyOf(result);
     return ResultHero(
       enter: result.isNew,
@@ -44,10 +45,8 @@ class _GameHeroState extends ConsumerState<GameHero> {
       subline: why.isEmpty ? null : why,
       gameName: words.gameName(room.game),
       gameArt: GameArt(room.game.look),
-      place: room.round > 1
-          ? words.gameOfRoom('${room.round}', room.name)
-          : room.name,
-      tag: _tagOf(room, words),
+      place: _placeOf(result, words),
+      tag: _tagOf(result, words),
       players: [
         for (final side in outcome.sides) _stand(ref, words, result, side),
       ],
@@ -57,7 +56,7 @@ class _GameHeroState extends ConsumerState<GameHero> {
             label: words.minutesShort('$minutes'),
             icon: const GameIcon(GameIcons.scoreClock),
           ),
-        if (room.kind == RoomKind.casual)
+        if (room.kind == RoomKind.casual && result.local == null)
           ResultChip(
             label: room.code,
             icon: const GameIcon(GameIcons.scoreHash),
@@ -83,8 +82,27 @@ class _GameHeroState extends ConsumerState<GameHero> {
   }
 }
 
-ResultTag _tagOf(Room room, AppLocalizations words) {
-  final (label, icon, isGold) = switch (room) {
+String _placeOf(GameResult result, AppLocalizations words) {
+  final GameResult(:room, :local, :snapshot) = result;
+  final count = snapshot.players.length;
+  final place = switch (local) {
+    LocalMode.computer => words.computerCount(count - 1),
+    LocalMode.onePhone => words.playersOnOnePhone('$count'),
+    null => room.name,
+  };
+  return room.round > 1 ? words.gameOfRoom('${room.round}', place) : place;
+}
+
+ResultTag _tagOf(GameResult result, AppLocalizations words) {
+  if (result.local case final local?) {
+    return local == LocalMode.computer
+        ? ResultTag(label: words.practice, icon: const GameIcon(GameIcons.bot))
+        : ResultTag(
+            label: words.onePhone,
+            icon: const GameIcon(GameIcons.table),
+          );
+  }
+  final (label, icon, isGold) = switch (result.room) {
     Room(matchId: _?) => (words.titleTournament, GameIcons.trophy, true),
     Room(kind: RoomKind.ranked) => (words.titleRanked, GameIcons.medal, true),
     Room(kind: RoomKind.quick) => (words.titleQuick, GameIcons.bolt, false),

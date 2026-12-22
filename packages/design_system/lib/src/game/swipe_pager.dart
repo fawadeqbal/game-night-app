@@ -136,7 +136,11 @@ class _SwipePagerState extends State<SwipePager> {
           ),
         ),
         const SizedBox(height: 10),
-        _Dots(count: widget.count, current: _current),
+        // The room for them stays, so one card sits where one of many would.
+        Visibility.maintain(
+          visible: widget.count > 1,
+          child: _Dots(count: widget.count, current: _current),
+        ),
       ],
     );
   }

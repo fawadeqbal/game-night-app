@@ -1,0 +1,172 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/services.dart';
+import 'package:game_night/features/local/local_table.dart';
+import 'package:game_night/features/play/play_game.dart';
+import 'package:game_night/features/play/play_view.dart';
+import 'package:game_night/features/results/results_session.dart';
+import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_game_engines/gn_game_engines.dart';
+
+/// What dice and computer players go by. Tests put in their own.
+final chanceProvider = Provider<Random>((_) => Random.secure());
+
+/// The game on this phone at the table that was set.
+final localPlayProvider = NotifierProvider.autoDispose<LocalSession, PlayView>(
+  LocalSession.new,
+);
+
+/// How it ended. Null while it goes on.
+final localResultProvider = Provider.autoDispose<GameResult?>((ref) {
+  final view = ref.watch(localPlayProvider);
+  if (view.room.status != RoomStatus.finished) return null;
+  final mode = ref.watch(localTableProvider)!.mode;
+  return GameResult(
+    snapshot: view.snapshot,
+    outcome: GameOutcome.ofRoom(
+      view.snapshot,
+      userId: mode == LocalMode.computer
+          ? view.snapshot.players.first.userId
+          : null,
+    ),
+    gone: const {},
+    local: mode,
+    took: ref.read(localPlayProvider.notifier).took,
+    isNew: true,
+  );
+});
+
+/// Plays a game with this phone as the referee. It goes by the same rules and
+/// shows the same moves as a room on the server, so every screen can't tell
+/// the difference.
+final class LocalSession extends Notifier<PlayView> {
+  /// The dice are in the air this long before it is known what they land on.
+  static const _spin = Duration(milliseconds: 450);
+  static const _computerSpin = Duration(milliseconds: 650);
+
+  /// A computer player thinks a moment, so it feels like a person.
+  static const _shortestThought = 700;
+  static const _thoughtSpread = 700;
+
+  late LocalTable _table;
+  Timer? _coming;
+  int _moves = 0;
+  late DateTime _startedAt;
+
+  Random get _chance => ref.read(chanceProvider);
+  PlayGame get _game => playGames[_table.rules.game]!;
+  DateTime get _now => ref.read(servicesProvider).clock.now();
+
+  /// How long this game has lasted.
+  Duration get took => _now.difference(_startedAt);
+
+  @override
+  PlayView build() {
+    _table = ref.watch(localTableProvider)!;
+    ref.onDispose(() => _coming?.cancel());
+    return _start(round: 1);
+  }
+
+  /// The same players and rules once more.
+  void playAgain() {
+    _coming?.cancel();
+    state = _start(round: state.room.round + 1);
+  }
+
+  PlayView _start({required int round}) {
+    _startedAt = _now;
+    final LocalTable(:rules, :players) = _table;
+    final engine = _game.engine;
+    final empty = RoomSnapshot(
+      room: Room(
+        id: 'local',
+        code: '',
+        game: rules.game,
+        name: '',
+        hostId: players.first.userId,
+        rules: rules,
+        status: RoomStatus.playing,
+        kind: RoomKind.casual,
+        round: round,
+        maxPlayers: players.length,
+        updatedAt: _startedAt,
+      ),
+      players: players,
+    );
+    return PlayView(
+      snapshot: engine.write(engine.start(rules, players.length), empty),
+    );
+  }
+
+  /// Plays a move for whoever's turn it is. A tap at any other time, or while
+  /// the computer plays, does nothing at all.
+  void play([Object? move]) {
+    final player = state.snapshot.turnPlayer;
+    if (player == null || !state.canPlay(player.userId)) return;
+    if (LocalTable.isBot(player.userId)) return;
+    ref.read(buzzProvider)(BuzzKind.light);
+    move == null ? _throw(_spin) : _play(move);
+  }
+
+  void _throw(Duration spin) {
+    state = PlayView(
+      snapshot: state.snapshot,
+      last: state.last,
+      isThrowing: true,
+      isLocked: true,
+    );
+    _coming = Timer(spin, () => _play(_choose()));
+  }
+
+  Object? _choose() => _game.engine.choose(
+    _game.engine.read(state.snapshot),
+    _chance,
+    level: _table.level,
+  );
+
+  void _play(Object? move) {
+    final before = state.snapshot;
+    final player = before.turnPlayer!;
+    final engine = _game.engine;
+    final now = engine.read(before);
+    if (!engine.allows(now, move)) return;
+    final played = engine.play(now, move);
+    final event = RoomEvent(
+      id: ++_moves,
+      kind: _game.moveKind,
+      round: before.room.round,
+      at: _now,
+      userId: player.userId,
+      seat: player.seat,
+      data: {'name': player.name, ...played.event},
+    );
+    state = PlayView(
+      snapshot: before,
+      last: event,
+      isShowing: true,
+      isLocked: true,
+    );
+    final after = engine.write(played.state, before);
+    _coming = Timer(_game.timeFor(event), () => _settle(after, event));
+  }
+
+  /// The move has crossed the board: the game as it is after it.
+  void _settle(RoomSnapshot after, RoomEvent event) {
+    final before = state.room.turnSeat;
+    state = PlayView(snapshot: after, last: event);
+    final player = after.turnPlayer;
+    if (player == null) return;
+    if (LocalTable.isBot(player.userId)) {
+      final thought = _shortestThought + _chance.nextInt(_thoughtSpread);
+      _coming = Timer(Duration(milliseconds: thought), _playForComputer);
+    } else if (player.seat != before) {
+      ref.read(buzzProvider)(BuzzKind.medium);
+    }
+  }
+
+  void _playForComputer() =>
+      _game.isThrown ? _throw(_computerSpin) : _play(_choose());
+}

@@ -7,10 +7,18 @@ import 'package:gn_domain/gn_domain.dart';
 /// Every choice a host has for a game. What can be chosen comes from
 /// [RuleChoices], so this is only how it is asked.
 class RulesEditor extends StatelessWidget {
-  const RulesEditor({required this.rules, required this.onChanged, super.key});
+  const RulesEditor({
+    required this.rules,
+    required this.onChanged,
+    this.isOffline = false,
+    super.key,
+  });
 
   final GameRules rules;
   final ValueChanged<GameRules> onChanged;
+
+  /// Leaves out what only a server can do: the timer and re-rolls.
+  final bool isOffline;
 
   @override
   Widget build(BuildContext context) {
@@ -89,24 +97,28 @@ class RulesEditor extends StatelessWidget {
         ],
       ),
     ),
-    _timer(
-      words,
-      words.ruleRollTime,
-      rules.timer == 0 ? words.noCountdown : words.rollTimeOn('${rules.timer}'),
-    ),
-    ChoiceField(
-      isLarge: true,
-      label: words.ruleRerolls,
-      options: {
-        for (final n in RuleChoices.rerolls)
-          n: n == 0 ? words.off : words.eachCount('$n'),
-      },
-      value: rules.rerolls,
-      note: rules.rerolls == 0
-          ? words.rerollsOff
-          : words.rerollsOn('${RuleChoices.rerollGems}'),
-      onChanged: (n) => onChanged(rules.copyWith(rerolls: n)),
-    ),
+    if (!isOffline)
+      _timer(
+        words,
+        words.ruleRollTime,
+        rules.timer == 0
+            ? words.noCountdown
+            : words.rollTimeOn('${rules.timer}'),
+      ),
+    if (!isOffline)
+      ChoiceField(
+        isLarge: true,
+        label: words.ruleRerolls,
+        options: {
+          for (final n in RuleChoices.rerolls)
+            n: n == 0 ? words.off : words.eachCount('$n'),
+        },
+        value: rules.rerolls,
+        note: rules.rerolls == 0
+            ? words.rerollsOff
+            : words.rerollsOn('${RuleChoices.rerollGems}'),
+        onChanged: (n) => onChanged(rules.copyWith(rerolls: n)),
+      ),
   ];
 
   List<Widget> _snakes(AppLocalizations words, SnakesRules rules) => [
@@ -139,7 +151,7 @@ class RulesEditor extends StatelessWidget {
       value: rules.sixRollsAgain,
       onChanged: (again) => onChanged(rules.copyWith(sixRollsAgain: again)),
     ),
-    _timer(words, words.ruleTurnTimer),
+    if (!isOffline) _timer(words, words.ruleTurnTimer),
   ];
 
   List<Widget> _carrom(AppLocalizations words, CarromRules rules) => [
@@ -170,11 +182,12 @@ class RulesEditor extends StatelessWidget {
             ),
       onChanged: (n) => onChanged(rules.copyWith(target: n)),
     ),
-    _timer(
-      words,
-      words.ruleShotTime,
-      rules.timer == 0 ? words.noCountdown : words.shotTimeOn,
-    ),
+    if (!isOffline)
+      _timer(
+        words,
+        words.ruleShotTime,
+        rules.timer == 0 ? words.noCountdown : words.shotTimeOn,
+      ),
   ];
 
   List<Widget> _kat(AppLocalizations words, KatRules rules) => [
@@ -232,6 +245,6 @@ class RulesEditor extends StatelessWidget {
       value: rules.quietLimit,
       onChanged: (n) => onChanged(rules.copyWith(quietLimit: n)),
     ),
-    _timer(words, words.ruleMoveTimer),
+    if (!isOffline) _timer(words, words.ruleMoveTimer),
   ];
 }

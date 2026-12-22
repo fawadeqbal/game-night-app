@@ -1,0 +1,198 @@
+import 'dart:math';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_testing/gn_testing.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../support/fake_services.dart';
+import '../../support/looks.dart';
+import '../../support/pump_app.dart';
+import '../../support/samples.dart';
+
+/// Dice that land on what the test says, in turn, and then on ones.
+class _Dice implements Random {
+  _Dice([List<int> faces = const []]) : _faces = [...faces];
+
+  final List<int> _faces;
+
+  @override
+  int nextInt(int max) =>
+      max == 6 ? (_faces.isEmpty ? 0 : _faces.removeAt(0) - 1) : 0;
+
+  @override
+  bool nextBool() => false;
+
+  @override
+  double nextDouble() => 0;
+}
+
+void main() {
+  setUpAll(loadFonts);
+
+  late FakeServices fakes;
+  setUp(() {
+    fakes = FakeServices(account: ali);
+    fakes.progress.kept.value = sampleProgress(coins: 12480, gems: 36);
+  });
+
+  Future<TestApp> open(
+    WidgetTester tester,
+    String location, {
+    Look look = Look.base,
+    List<int> dice = const [],
+  }) async {
+    look.wear(tester, fakes);
+    final app = await pumpApp(tester, fakes, chance: _Dice(dice));
+    await app.open(location);
+    return app;
+  }
+
+  Future<void> tap(WidgetTester tester, String text) async {
+    final finder = find.text(text).last;
+    await tester.ensureVisible(finder);
+    await tester.pump();
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  /// A throw, and what it takes to see it land. The computer's too.
+  Future<void> watch(WidgetTester tester) async {
+    for (var at = 0; at < 8; at++) {
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+  }
+
+  Future<void> roll(WidgetTester tester) async {
+    await tester.tap(find.byType(RollButton));
+    await watch(tester);
+  }
+
+  /// One roll each.
+  Future<void> shorten(WidgetTester tester) async {
+    await tap(tester, 'Customize');
+    await tap(tester, '1');
+    await tap(tester, 'Save rules');
+  }
+
+  group('looks like the web', () {
+    for (final look in Look.values) {
+      testWidgets('choosing a game (${look.name})', (tester) async {
+        await open(tester, '/cpu', look: look);
+        await look.check(tester, 'modes/cpu-pick', within: .3);
+      });
+
+      testWidgets('setting it up (${look.name})', (tester) async {
+        await open(tester, '/cpu/double_six', look: look);
+        await look.check(tester, 'modes/cpu-setup-double_six', within: .4);
+      });
+
+      testWidgets('the game (${look.name})', (tester) async {
+        await open(tester, '/cpu/double_six', look: look);
+        await tap(tester, 'START PRACTICE');
+        await tester.pump(const Duration(seconds: 3));
+        await look.check(tester, 'modes/cpu-game-double_six', within: .3);
+      });
+
+      testWidgets('one phone (${look.name})', (tester) async {
+        await open(tester, '/offline', look: look);
+        await look.check(tester, 'modes/offline-setup', within: .3);
+      });
+    }
+  });
+
+  testWidgets('a whole game against the computer', (tester) async {
+    final app = await open(tester, '/cpu', dice: [5, 4, 2, 1]);
+    await tap(tester, 'NEXT');
+    expect(app.path.last, '/cpu/double_six');
+    await shorten(tester);
+    await tap(tester, 'START PRACTICE');
+    expect(find.textContaining('Practice vs computer'), findsOneWidget);
+    expect(find.text('Your turn'), findsOneWidget);
+
+    await roll(tester);
+    // Then the computer rolls by itself, and it is over.
+    await watch(tester);
+    expect(find.text('Victory!'), findsOneWidget);
+    expect(find.text('Top score of 9.'), findsOneWidget);
+    expect(find.text('1 computer player'), findsOneWidget);
+
+    await tap(tester, 'REMATCH');
+    expect(find.text('Your turn'), findsOneWidget);
+    expect(app.path.last, '/cpu/play');
+  });
+
+  testWidgets('a tap while the computer plays does nothing', (tester) async {
+    await open(tester, '/cpu/double_six', dice: [5, 4, 2, 1]);
+    await shorten(tester);
+    await tap(tester, 'START PRACTICE');
+    await tester.tap(find.byType(RollButton));
+    await tester.pump();
+    await tester.tap(find.byType(RollButton), warnIfMissed: false);
+    await tester.pump(const Duration(milliseconds: 2600));
+    expect(find.byType(RollButton), findsNothing);
+    await tester.tap(find.byType(DiceStage), warnIfMissed: false);
+    await watch(tester);
+    await watch(tester);
+    expect(find.text('Top score of 9.'), findsOneWidget);
+  });
+
+  testWidgets('three friends pass the phone round', (tester) async {
+    await open(tester, '/offline/double_six', dice: [1, 2, 5, 5, 3, 3]);
+    await tap(tester, '3');
+    expect(find.byType(GameField), findsNWidgets(3));
+    await tester.enterText(find.byType(TextField).at(1), 'Sara');
+    await tester.enterText(find.byType(TextField).at(2), '  ');
+    await shorten(tester);
+    await tap(tester, 'START GAME');
+    // Everyone by name, so it is clear who gets the phone.
+    expect(find.text('You'), findsNothing);
+    expect(find.text("Ali's turn"), findsOneWidget);
+    await roll(tester);
+    expect(find.text("Sara's turn"), findsWidgets);
+    await roll(tester);
+    expect(find.text("Player 3's turn"), findsWidgets);
+    await roll(tester);
+    expect(find.text('Sara wins!'), findsOneWidget);
+    expect(find.text('3 players, one phone'), findsOneWidget);
+    expect(find.byType(Confetti), findsOneWidget);
+  });
+
+  testWidgets('needs no account and no connection', (tester) async {
+    fakes = FakeServices();
+    fakes.connectivity.online.value = false;
+    final app = await open(tester, '/offline');
+    await tap(tester, 'NEXT');
+    expect(find.text('Player 1'), findsOneWidget);
+    await tap(tester, 'START GAME');
+    expect(app.path.last, '/offline/play');
+    expect(find.text("Player 1's turn"), findsWidgets);
+    await roll(tester);
+  });
+
+  testWidgets('the rules leave out what needs a server', (tester) async {
+    await open(tester, '/cpu/double_six');
+    expect(find.textContaining('timer'), findsNothing);
+    await tap(tester, 'Customize');
+    expect(find.text('Results each'), findsNothing);
+    expect(find.text('Re-rolls'), findsNothing);
+    expect(find.text('Off'), findsNothing);
+  });
+
+  testWidgets('asks before a game is lost', (tester) async {
+    final app = await open(tester, '/cpu/double_six');
+    await tap(tester, 'START PRACTICE');
+    await app.back();
+    expect(find.text('Leave the game?'), findsOneWidget);
+    await tap(tester, 'Keep playing');
+    expect(app.path.last, '/cpu/play');
+    await app.back();
+    await tap(tester, 'Leave game');
+    expect(app.path.last, '/cpu/double_six');
+  });
+
+  testWidgets('without a table the address asks for a game', (tester) async {
+    await open(tester, '/cpu/play');
+    expect(find.text('Pick a game to practise'), findsOneWidget);
+  });
+}

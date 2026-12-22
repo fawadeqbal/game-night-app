@@ -6,6 +6,9 @@ import 'package:game_night/app/services.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 
+/// Someone only this phone knows: `bot:1`, or `friend:2`.
+bool isLocalId(String userId) => userId.contains(':');
+
 /// Photos of the players that were on a screen, by user id. Null for someone
 /// without one.
 final photosProvider = NotifierProvider<Photos, Map<String, String?>>(
@@ -21,8 +24,10 @@ final class Photos extends Notifier<Map<String, String?>> {
     return const {};
   }
 
-  /// Asks for everyone on a new screen in one go.
+  /// Asks for everyone on a new screen in one go. Computer players and friends
+  /// on this phone have none to ask for.
   void want(String userId) {
+    if (isLocalId(userId)) return;
     if (state.containsKey(userId) || !_wanted.add(userId)) return;
     if (_wanted.length == 1) unawaited(Future.microtask(_ask));
   }

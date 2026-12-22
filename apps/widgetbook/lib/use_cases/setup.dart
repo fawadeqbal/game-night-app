@@ -40,6 +40,47 @@ Widget setupUseCase(BuildContext context) => OnFelt(
   ],
 );
 
+/// The players on one phone.
+Widget numberedUseCase(BuildContext context) => OnFelt(
+  children: [
+    StepCard(
+      number: 2,
+      title: 'Players',
+      children: [
+        for (final (at, name) in const ['Ali', 'Sara'].indexed)
+          NumberedRow(
+            number: at + 1,
+            child: _NameField(name, label: 'Player ${at + 1}'),
+          ),
+      ],
+    ),
+  ],
+);
+
+class _NameField extends StatefulWidget {
+  const _NameField(this.name, {required this.label});
+
+  final String name;
+  final String label;
+
+  @override
+  State<_NameField> createState() => _NameFieldState();
+}
+
+class _NameFieldState extends State<_NameField> {
+  late final _controller = TextEditingController(text: widget.name);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      GameField(isBare: true, label: widget.label, controller: _controller);
+}
+
 /// How a rule is asked.
 Widget ruleChoicesUseCase(BuildContext context) => OnFelt(
   children: [

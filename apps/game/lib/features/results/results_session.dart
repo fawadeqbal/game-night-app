@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
@@ -20,6 +21,8 @@ final class GameResult {
     this.record,
     this.pot,
     this.isNew = false,
+    this.local,
+    this.took,
   });
 
   /// The room as it is now, with everyone who played in it, also those who
@@ -37,14 +40,24 @@ final class GameResult {
   /// It ended while this phone was watching, so it is worth a cheer.
   final bool isNew;
 
+  /// It was played on this phone alone, and how. Null for a game in a room.
+  final LocalMode? local;
+
+  /// How long it took, when history doesn't say.
+  final Duration? took;
+
   Room get room => snapshot.room;
 
   /// How long it took, a minute at least.
-  int? get minutes => switch (record) {
-    GameRecord(:final startedAt?, :final finishedAt) =>
-      (finishedAt.difference(startedAt).inSeconds / 60).round().clamp(1, 9999),
-    _ => null,
-  };
+  int? get minutes {
+    final time = switch (record) {
+      GameRecord(:final startedAt?, :final finishedAt) => finishedAt.difference(
+        startedAt,
+      ),
+      _ => took,
+    };
+    return time == null ? null : (time.inSeconds / 60).round().clamp(1, 9999);
+  }
 }
 
 /// The game a room just finished. Null while it isn't over. It follows the
