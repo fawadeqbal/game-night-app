@@ -1,7 +1,7 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
+import 'package:gn_design_system/src/match/versus_badge.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
-import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/player_rows.dart';
@@ -68,7 +68,7 @@ class TeamTable extends StatelessWidget {
     spacing: Space.x8,
     children: [
       Expanded(child: _team(0, titles.$1)),
-      const ExcludeSemantics(child: _Versus()),
+      const VersusBadge(),
       Expanded(child: _team(1, titles.$2)),
     ],
   );
@@ -214,40 +214,4 @@ class _Place extends StatelessWidget {
       ],
     );
   }
-}
-
-/// `.vsx`: the gold disc between two sides.
-class _Versus extends StatelessWidget {
-  const _Versus();
-
-  static const double _size = 40;
-  static const _light = Color(0xFFFFD977);
-  static const _dark = Color(0xFFE0A92C);
-
-  @override
-  Widget build(BuildContext context) => Transform.rotate(
-    angle: -.14,
-    child: Container(
-      width: _size,
-      height: _size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [_light, _dark],
-        ),
-        boxShadow: [cssShadow(0, 4, 0, GameColors.goldEdge)],
-      ),
-      child: Text(
-        'VS',
-        textScaler: TextScaler.noScaling,
-        style: GameType.display(
-          FontSizes.title,
-          letterSpacing: 0,
-        ).copyWith(color: GameColors.goldInk),
-      ),
-    ),
-  );
 }

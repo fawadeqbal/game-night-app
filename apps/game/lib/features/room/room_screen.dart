@@ -8,13 +8,16 @@ import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_screen.dart';
 import 'package:game_night/features/play/play_session.dart';
+import 'package:game_night/features/quick/search_screen.dart';
 import 'package:game_night/features/results/results_screen.dart';
 import 'package:game_night/features/results/results_session.dart';
 import 'package:game_night/features/results/rewards_session.dart';
+import 'package:game_night/features/room/game_start.dart';
 import 'package:game_night/features/room/lobby_screen.dart';
 import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_news.dart';
 import 'package:game_night/features/room/room_session.dart';
+import 'package:game_night/features/room/start_steps.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
 import 'package:game_night/features/talk/room_talk.dart';
 import 'package:game_night/l10n/failure_words.dart';
@@ -57,10 +60,6 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
         roomProvider(widget.code),
         (_, view) => _onLine(view),
         fireImmediately: true,
-      )
-      ..listenManual<Room?>(
-        roomProvider(widget.code).select((room) => room.snapshot?.room),
-        _onRoom,
       );
   }
 
@@ -82,22 +81,12 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
     super.dispose();
   }
 
-  /// The number of the game that a rematch just started.
-  int? _rematch;
-
   /// Over [ConnectionHost]'s head: at a table nearby the internet doesn't
   /// matter, but the line to its phone does.
   void _onLine(RoomView view) {
     if (!ref.read(roomLineProvider(widget.code)).isNearby) return;
     final isUp = view.failure == null || view.end != null;
     _ownLine.set(this, isUp: isUp);
-  }
-
-  void _onRoom(Room? before, Room? now) {
-    final isRematch =
-        before?.status == RoomStatus.finished &&
-        now?.status == RoomStatus.playing;
-    if (isRematch) setState(() => _rematch = now!.round);
   }
 
   void _onEnd(RoomEnd? end) {
@@ -121,22 +110,9 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
       RoomView(end: RoomEnd.notJoined || RoomEnd.left) => _opening(words),
       RoomView(:final end?) => _RoomEnded(widget.code, end),
       // The end waits for the last move to cross the board.
-      RoomView(:final snapshot?) => Stack(
-        fit: StackFit.expand,
-        children: [
-          _open(ref.watch(playProvider(widget.code))?.room ?? snapshot.room),
-          BoardPop(
-            id: _rematch,
-            pop: switch (_rematch) {
-              final number? => PopText(
-                words.rematchNews,
-                PopKind.big,
-                detail: words.gameNumber('$number'),
-              ),
-              null => null,
-            },
-          ),
-        ],
+      RoomView(:final snapshot?) => _open(
+        ref.watch(playProvider(widget.code))?.room ?? snapshot.room,
+        ref.watch(gameStartProvider(widget.code)),
       ),
       RoomView(:final failure?) => ClosedScreen(
         bar: words.titleRoom,
@@ -155,10 +131,16 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
   }
 
   /// Each part of a room takes its line here when it is built.
-  Widget _open(Room room) => switch (room.status) {
+  Widget _open(Room room, GameStart? start) => switch (room.status) {
+    _ when start != null => StartSteps(
+      widget.code,
+      start,
+      key: ValueKey(start.room.round),
+    ),
     RoomStatus.lobby when room.kind == RoomKind.casual => LobbyScreen(
       widget.code,
     ),
+    RoomStatus.lobby => RoomSearch(room, key: ValueKey(room.code)),
     RoomStatus.playing when playGames.containsKey(room.game) => PlayScreen(
       widget.code,
     ),

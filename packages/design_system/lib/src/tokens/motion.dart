@@ -88,6 +88,13 @@ final class Motion {
   /// Loading blocks fading out and back: 1.2 s each way.
   Duration get skeleton => _d(1200);
 
+  /// Looking for a player: faces rolling by, and a word fading in and out.
+  Duration get searchReel => _d(1600);
+  Duration get searchPulse => _d(1200);
+
+  /// The two sides of a match stepping in: .45 s.
+  Duration get stepIn => _d(450);
+
   bool get isReduced => _reduced;
 }
 

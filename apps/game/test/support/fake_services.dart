@@ -293,10 +293,49 @@ final class FakeMatchmaking extends Fake implements MatchmakingRepository {
   List<GameTraffic> games = [];
   int asked = 0;
 
+  /// How busy the tables of every game are.
+  List<TableTraffic> busy = [];
+
+  /// The searches, as `kat 100` or `snakes 100 hard`.
+  final finds = <String>[];
+  String code = 'ABC234';
+  Failure? failure;
+
+  /// Holds the answer to a search until it is done.
+  Completer<void>? wait;
+
+  /// The server still has the search.
+  bool isKept = true;
+  int kept = 0;
+
   @override
   Future<Result<List<GameTraffic>>> traffic() async {
     asked++;
     return Ok(games);
+  }
+
+  @override
+  Future<Result<List<TableTraffic>>> tables(GameKind game) async => Ok(busy);
+
+  @override
+  Future<Result<String>> find(
+    GameKind game, {
+    bool ranked = false,
+    int stake = 0,
+    SnakesLevel? level,
+  }) async {
+    finds.add([game.id, if (ranked) 'ranked', stake, ?level?.name].join(' '));
+    await wait?.future;
+    return switch (failure) {
+      final failure? => Err(failure),
+      null => Ok(code),
+    };
+  }
+
+  @override
+  Future<Result<bool>> keepWaiting(String roomId) async {
+    kept++;
+    return Ok(isKept);
   }
 }
 

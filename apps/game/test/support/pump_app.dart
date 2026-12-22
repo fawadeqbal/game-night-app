@@ -7,6 +7,7 @@ import 'package:game_night/app/services.dart';
 import 'package:game_night/features/local/local_session.dart';
 import 'package:game_night/router/app_router.dart';
 import 'package:game_night/router/navigation.dart';
+import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_testing/gn_testing.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -47,6 +48,15 @@ Future<TestApp> pumpApp(
   );
   await tester.pumpAndSettle();
   return TestApp(tester, container.read(routerProvider));
+}
+
+/// Taps through the steps before a game, to the board.
+Future<void> skipSteps(WidgetTester tester) async {
+  while (find.byType(StepPage).evaluate().isNotEmpty) {
+    await tester.tap(find.byType(StepPage), warnIfMissed: false);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+  }
 }
 
 final class TestApp {

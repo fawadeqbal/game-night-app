@@ -27,7 +27,7 @@ enum AppScreen {
   watch('/watch', argument: true, online: true),
   quick(
     '/quick',
-    tabs: true,
+    argument: true,
     gate: GuestGate.quickMatch,
     feature: 'quick',
     online: true,

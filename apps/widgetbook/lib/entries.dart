@@ -7,6 +7,7 @@ import 'package:gn_widgetbook/use_cases/game.dart';
 import 'package:gn_widgetbook/use_cases/home.dart';
 import 'package:gn_widgetbook/use_cases/kat.dart';
 import 'package:gn_widgetbook/use_cases/lobby.dart';
+import 'package:gn_widgetbook/use_cases/match.dart';
 import 'package:gn_widgetbook/use_cases/menu.dart';
 import 'package:gn_widgetbook/use_cases/play.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
@@ -136,6 +137,8 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Home', 'HomeScene', homeSceneUseCase, height: 420),
   const CatalogEntry('Home', 'Cards', homeCardsUseCase, height: 320),
   const CatalogEntry('Home', 'ContinueCard', continueCardsUseCase, height: 360),
+  const CatalogEntry('Match', 'MatchCard', matchCardUseCase, height: 1180),
+  const CatalogEntry('Match', 'ReadyCard', readyCardUseCase, height: 1000),
   const CatalogEntry('Menu', 'Menu', menuUseCase, height: 960),
   const CatalogEntry('Settings', 'ChoiceField', choicesUseCase, height: 460),
   const CatalogEntry('Settings', 'GameTabs', tabsUseCase, height: 460),

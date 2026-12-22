@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/game_looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/local/carry_on_row.dart';
-import 'package:game_night/features/local/local_session.dart';
 import 'package:game_night/features/local/local_setup.dart';
+import 'package:game_night/features/local/local_start.dart';
 import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/local/local_words.dart';
 import 'package:game_night/features/new_room/new_room_screen.dart';
@@ -29,44 +29,8 @@ class LocalSetupScreen extends ConsumerWidget {
   final GameKind game;
 
   void _start(BuildContext context, WidgetRef ref) {
-    final words = AppLocalizations.of(context);
     final setup = ref.read(localSetupProvider);
-    final account = ref.read(accountProvider);
-    final rules = setup.rulesOf(game);
-    final (:least, :most) = LocalTable.seatsOf(rules);
-    String nameOf(int seat) {
-      final typed = setup.names[seat]?.trim() ?? '';
-      return typed.isEmpty ? _defaultName(words, account, seat) : typed;
-    }
-
-    final me = RoomPlayer(
-      userId: account?.id ?? 'friend:1',
-      name: mode == LocalMode.onePhone
-          ? nameOf(0)
-          : _defaultName(words, account, 0),
-      seat: 0,
-    );
-    final others = switch (mode) {
-      LocalMode.computer => LocalTable.bots(
-        (setup.computers + 1).clamp(least, most) - 1,
-        ref.read(chanceProvider),
-      ),
-      LocalMode.onePhone => [
-        for (var seat = 1; seat < setup.friends.clamp(least, most); seat++)
-          LocalTable.friend(seat, nameOf(seat)),
-      ],
-    };
-    ref
-        .read(localTableProvider.notifier)
-        .sitDown(
-          LocalTable(
-            mode: mode,
-            rules: rules,
-            players: [me, ...others],
-            level: setup.level,
-          ),
-        );
-    AppNavigation.of(context).open(mode.screen.location(LocalModeLook.game));
+    startLocalGame(context, ref, mode, setup.rulesOf(game));
   }
 
   @override
@@ -140,9 +104,6 @@ class LocalSetupScreen extends ConsumerWidget {
   }
 }
 
-String _defaultName(AppLocalizations words, Account? account, int seat) =>
-    (seat == 0 ? account?.name : null) ?? words.playerNumber('${seat + 1}');
-
 /// How many computer players and how good they are, for a game that leaves it
 /// open.
 class _Computers extends ConsumerWidget {
@@ -203,7 +164,7 @@ class _FriendsState extends ConsumerState<_Friends> {
       _typed[seat] ??= TextEditingController(
         text:
             ref.read(localSetupProvider).names[seat] ??
-            _defaultName(
+            localPlayerName(
               AppLocalizations.of(context),
               ref.read(accountProvider),
               seat,
