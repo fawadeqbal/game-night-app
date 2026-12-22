@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +10,7 @@ import 'package:game_night/features/results/after_actions.dart';
 import 'package:game_night/features/results/everyone_played.dart';
 import 'package:game_night/features/results/game_hero.dart';
 import 'package:game_night/features/results/rematch_dock.dart';
+import 'package:game_night/features/results/result_words.dart';
 import 'package:game_night/features/results/results_session.dart';
 import 'package:game_night/features/results/rewards_session.dart';
 import 'package:game_night/features/results/rewards_view.dart';
@@ -36,17 +38,25 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
   /// The results are read before anything covers them.
   static const _reading = Duration(milliseconds: 1600);
 
-  Timer? _levelUp;
+  Timer? _read;
+
+  /// What there is to celebrate, one after the other: the pot first.
+  final _moments = Queue<WidgetBuilder>();
+  bool _isShowing = false;
 
   @override
   void initState() {
     super.initState();
     ref.listenManual(rewardsProvider(widget.code), (_, rewards) {
+      _payOut();
       final paid = rewards?.value;
       final session = ref.read(rewardsProvider(widget.code).notifier);
       if (paid == null || !session.takeLevelUp()) return;
-      _levelUp = Timer(_reading, () => unawaited(_celebrate(paid)));
+      _moments.addLast(_levelUp(paid));
+      _celebrate();
     }, fireImmediately: true);
+    // The pot's own news may come a moment after the game's end.
+    ref.listenManual(resultProvider(widget.code), (_, _) => _payOut());
     final result = ref.read(resultProvider(widget.code));
     if (result == null || !result.isNew) return;
     ref.read(buzzProvider)(
@@ -54,28 +64,70 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
     );
   }
 
-  Future<void> _celebrate(GameRewards paid) async {
-    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
-    ref.read(buzzProvider)(BuzzKind.heavy);
-    await showCelebration(
-      context,
-      builder: (context) {
-        final words = AppLocalizations.of(context);
-        return CelebrationMoment(
-          headline: words.levelUp,
-          art: LevelArt('${paid.level}'),
-          title: words.levelUpTitle('${paid.level}'),
-          subline: words.levelUpNote,
-          action: words.great,
-          onAction: () => Navigator.of(context).pop(),
-        );
-      },
-    );
+  /// The pot, once the player's new balance is known too.
+  void _payOut() {
+    final code = widget.code;
+    if (ref.read(rewardsProvider(code))?.isLoading ?? false) return;
+    if (!ref.read(resultProvider(code).notifier).takeWinnings()) return;
+    _moments.addFirst(_potWon(ref.read(resultProvider(code))!));
+    _celebrate();
   }
+
+  void _celebrate() {
+    if (!_isShowing) _read ??= Timer(_reading, () => unawaited(_showAll()));
+  }
+
+  Future<void> _showAll() async {
+    _read = null;
+    _isShowing = true;
+    while (_moments.isNotEmpty &&
+        mounted &&
+        (ModalRoute.of(context)?.isCurrent ?? false)) {
+      ref.read(buzzProvider)(BuzzKind.heavy);
+      await showCelebration(context, builder: _moments.removeFirst());
+    }
+    _isShowing = false;
+  }
+
+  WidgetBuilder _potWon(GameResult result) {
+    final won = result.winnings;
+    final coins = ref.read(progressProvider).value?.value.balance.coins;
+    final tier = ref.read(configProvider).tierOf(result.room.stake);
+    final me = ref.read(accountProvider)?.name;
+    final others = [...result.pot!.names]..remove(me);
+    return (context) {
+      final words = AppLocalizations.of(context);
+      return CelebrationMoment(
+        headline: others.isEmpty
+            ? words.potWonHeadline
+            : words.potSplitHeadline,
+        art: MomentGlow(child: CoinPile(tier: tier, width: 150)),
+        winnings: won,
+        title: others.isEmpty
+            ? words.potAllYours
+            : words.potSharedWith(words.listed(others)),
+        balance: coins == null || coins < won ? null : coins - won,
+        action: words.collectCoins,
+        onAction: () => Navigator.of(context).pop(),
+      );
+    };
+  }
+
+  WidgetBuilder _levelUp(GameRewards paid) => (context) {
+    final words = AppLocalizations.of(context);
+    return CelebrationMoment(
+      headline: words.levelUp,
+      art: LevelArt('${paid.level}'),
+      title: words.levelUpTitle('${paid.level}'),
+      subline: words.levelUpNote,
+      action: words.great,
+      onAction: () => Navigator.of(context).pop(),
+    );
+  };
 
   @override
   void dispose() {
-    _levelUp?.cancel();
+    _read?.cancel();
     super.dispose();
   }
 

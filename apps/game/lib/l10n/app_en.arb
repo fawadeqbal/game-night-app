@@ -3301,5 +3301,35 @@
       }
     }
   },
-  "loading": "Loading…"
+  "loading": "Loading…",
+  "inThePot": "in the pot",
+  "winnerTakes": "Winner takes",
+  "potRules": "Entry {entry} each. The winner takes the pot, and a tie splits it. If you leave during the game, your entry stays in the pot.",
+  "@potRules": {
+    "placeholders": {
+      "entry": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveLosesEntry": "Your entry of {coins} coins stays in the pot.",
+  "@leaveLosesEntry": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "potWonHeadline": "You won the pot!",
+  "potSplitHeadline": "Pot split!",
+  "potAllYours": "Every coin is yours",
+  "potSharedWith": "Shared with {names}",
+  "@potSharedWith": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "collectCoins": "Collect"
 }

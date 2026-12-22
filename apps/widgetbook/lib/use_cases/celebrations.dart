@@ -2,7 +2,7 @@ import 'package:gn_design_system/gn_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What there is to celebrate.
-enum MomentCase { champion, team, runnerUp, levelUp }
+enum MomentCase { champion, team, runnerUp, levelUp, pot }
 
 PlayerFace _winner(String name, int seat) =>
     PlayerFace(name: name, color: GameAvatar.colors[seat]);
@@ -67,6 +67,16 @@ Widget celebrationUseCase(BuildContext context, MomentCase moment) =>
         action: 'Collect',
         onAction: () {},
         hasConfetti: false,
+      ),
+      MomentCase.pot => CelebrationMoment(
+        key: ValueKey(moment),
+        headline: 'You won the pot!',
+        art: const MomentGlow(child: CoinPile(tier: 3, width: 150)),
+        winnings: 10000,
+        title: 'Every coin is yours',
+        balance: 12480,
+        action: 'Collect',
+        onAction: () {},
       ),
       MomentCase.levelUp => CelebrationMoment(
         key: ValueKey(moment),

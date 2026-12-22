@@ -173,12 +173,17 @@ void main() {
 
       await tester.pump(const Duration(milliseconds: 1500));
       await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('in the pot'), findsOne);
+
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('Get ready!'), findsOne);
       expect(fakes.rooms.asked, isNot(contains('ready')));
 
       await tester.pump(const Duration(seconds: 2));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(GameFrame), findsOne);
+      expect(find.byType(PotPill), findsOne);
       expect(fakes.rooms.asked, contains('ready'));
       expect(fakes.rooms.left, isEmpty);
     });

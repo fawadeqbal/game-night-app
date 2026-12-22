@@ -89,7 +89,10 @@ class PlayFrame extends ConsumerWidget {
         ),
         chips: isBare
             ? Row(children: [?game.chip(table)])
-            : _Chips(game.chip(table)),
+            : _Chips(
+                game.chip(table),
+                pot: room.matchId == null && !table.isReplay ? room.pot : 0,
+              ),
         players: PlayerStrip(
           seats: [
             for (final player in table.view.snapshot.players)
@@ -191,9 +194,12 @@ class _Board extends StatelessWidget {
 
 /// What the player has, and what the game wants to be seen.
 class _Chips extends ConsumerWidget {
-  const _Chips(this.game);
+  const _Chips(this.game, {required this.pot});
 
   final Widget? game;
+
+  /// Zero when nobody put coins in.
+  final int pot;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -209,6 +215,8 @@ class _Chips extends ConsumerWidget {
             isSmall: true,
           ),
         ],
+        if (pot > 0)
+          PotPill(coins: pot, label: AppLocalizations.of(context).pot),
         if (game case final game?) Flexible(child: game),
       ],
     );

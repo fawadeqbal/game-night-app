@@ -24,14 +24,15 @@ class PotNote extends StatelessWidget {
   final String label;
   final bool isMine;
 
-  static const _gold = [Color(0xFFFFE08A), GameColors.gold, Color(0xFFF0A92A)];
-  static const _goldInk = Color(0xFF3A2206);
+  /// A pot's own gold, wherever it is shown.
+  static const gold = [Color(0xFFFFE08A), GameColors.gold, Color(0xFFF0A92A)];
+  static const goldInk = Color(0xFF3A2206);
   static const _glow = Color(0x73FFC94D);
 
   @override
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
-    final ink = isMine ? _goldInk : c.ink;
+    final ink = isMine ? goldInk : c.ink;
     final style = GameType.display(
       24,
       letterSpacing: 0,
@@ -46,7 +47,7 @@ class PotNote extends StatelessWidget {
               ? const LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: _gold,
+                  colors: gold,
                   stops: [0, .55, 1],
                 )
               : null,

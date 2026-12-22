@@ -283,23 +283,63 @@ void main() {
       expect(find.byType(Confetti), findsNothing);
     });
 
+    void tellPot(List<String> names, {required int each}) => fakes.room.tell(
+      RoomUpdate.happened(
+        RoomEvent(
+          id: 9,
+          kind: 'pot',
+          round: 1,
+          at: now(),
+          data: {'pot': 2000, 'each': each, 'names': names},
+        ),
+      ),
+    );
+
+    testWidgets('the winner collects the pot, then the new level', (
+      tester,
+    ) async {
+      await finish(tester, after: sampleProgress(coins: 2150, level: 2));
+      tellPot(['Ali'], each: 2000);
+      await tester.pump();
+      expect(find.byType(CelebrationMoment), findsNothing);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('You won the pot!'), findsOneWidget);
+      expect(find.text('+2,000'), findsWidgets);
+      expect(find.text('150'), findsOneWidget);
+      await tester.tap(find.text('Collect'));
+      await tester.pumpAndSettle();
+      expect(find.text('You won the pot!'), findsNothing);
+      expect(find.text("You're level 2"), findsOneWidget);
+      await tester.tap(find.text('Great!'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CelebrationMoment), findsNothing);
+    });
+
+    testWidgets('a shared pot says with whom', (tester) async {
+      await finish(
+        tester,
+        players: [for (final p in _players) p.copyWith(score: 20)],
+      );
+      tellPot(['Ali', _players.last.name], each: 1000);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('Pot split!'), findsOneWidget);
+      expect(find.text('Shared with ${_players.last.name}'), findsOneWidget);
+    });
+
+    testWidgets('a pot that went to someone else has no moment', (
+      tester,
+    ) async {
+      await finish(tester);
+      tellPot(['Sara'], each: 2000);
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.byType(CelebrationMoment), findsNothing);
+    });
+
     testWidgets('the pot goes to who won it', (tester) async {
       await finish(tester);
-      fakes.room.tell(
-        RoomUpdate.happened(
-          RoomEvent(
-            id: 9,
-            kind: 'pot',
-            round: 1,
-            at: now(),
-            data: const {
-              'pot': 2000,
-              'each': 2000,
-              'names': ['Ali'],
-            },
-          ),
-        ),
-      );
+      tellPot(['Ali'], each: 2000);
       await tester.pump();
       expect(find.text('+2,000'), findsOneWidget);
       expect(find.text('You won the pot'), findsOneWidget);
