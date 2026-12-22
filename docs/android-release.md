@@ -1,10 +1,10 @@
-# Signed Android APK
+# Release: signed Android APK
 
-The `Android release APK` workflow builds a release APK signed with the app's own key.
+The `Release APK and iPhone file` workflow builds a release APK signed with the app's own key, and an unsigned iPhone file (see [iphone-file.md](iphone-file.md)).
 
 ## Get an APK
 
-- **As a release:** [Actions → Android release APK](https://github.com/fawadeqbal/game-night-app/actions/workflows/android-release.yml) → **Run workflow**, with the next version, such as `1.0.1`. About 10 minutes later the workflow has built and signed the APK, tagged the commit and published a GitHub Release with the APK on it, which is a direct download on a phone. The same from a terminal:
+- **As a release:** [Actions → Release APK and iPhone file](https://github.com/fawadeqbal/game-night-app/actions/workflows/android-release.yml) → **Run workflow**, with the next version, such as `1.0.1`. About 10 minutes later the workflow has built and signed the APK, tagged the commit and published a GitHub Release with the APK on it, which is a direct download on a phone. The same from a terminal:
 
   ```sh
   gh workflow run android-release.yml -f version=1.0.1 -f notes="What is new"
