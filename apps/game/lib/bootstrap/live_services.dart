@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -12,6 +11,7 @@ import 'package:game_night/app/sharing.dart';
 import 'package:game_night/bootstrap/phone_close_radio.dart';
 import 'package:game_night/bootstrap/phone_code_scanner.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
+import 'package:game_night/bootstrap/phone_database.dart';
 import 'package:game_night/bootstrap/phone_home_widgets.dart';
 import 'package:game_night/bootstrap/phone_local_network.dart';
 import 'package:game_night/bootstrap/phone_memory.dart';
@@ -27,20 +27,20 @@ import 'package:gn_data/gn_data.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_nearby/gn_nearby.dart';
 import 'package:gn_voice/gn_voice.dart';
-import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 /// Everything this phone brings to the app.
 Future<Services> liveServices(CrashReporter crash) async {
+  const sessions = SecureSessionStore();
   final (database, connectivity) = await (
-    _openDatabase(crash),
+    openPhoneDatabase(getApplicationSupportDirectory, sessions, crash),
     PhoneConnectivity.create(),
   ).wait;
   return servicesOver(
     BackendConfig.fromEnvironment(),
     database: database,
-    sessions: const SecureSessionStore(),
+    sessions: sessions,
     connectivity: connectivity,
     sharing: const PhoneSharing(),
     sounds: PhoneSounds(),
@@ -132,16 +132,4 @@ Future<Services> servicesOver(
       await (clock.sync(), copies).wait;
     },
   );
-}
-
-/// A phone that is full or refuses the file still gets to play; it only
-/// forgets when the app closes.
-Future<LocalDatabase> _openDatabase(CrashReporter crash) async {
-  try {
-    final folder = await getApplicationSupportDirectory();
-    return await LocalDatabase.open(File(p.join(folder.path, 'game.db')));
-  } on Object catch (error, stack) {
-    unawaited(crash.record(error, stack));
-    return LocalDatabase.inMemory();
-  }
 }

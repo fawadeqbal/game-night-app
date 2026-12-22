@@ -77,8 +77,12 @@ class LinkButton extends StatelessWidget {
     this.label, {
     required this.onPressed,
     this.isSmall = false,
+    this.leading,
     super.key,
   });
+
+  /// Before the label, such as a ring that empties.
+  final Widget? leading;
 
   /// A plain link in a line of small text (`.small a`).
   final bool isSmall;
@@ -106,19 +110,30 @@ class LinkButton extends StatelessWidget {
             child: Center(
               widthFactor: 1,
               heightFactor: 1,
-              child: Text(
-                label,
-                style:
-                    GameType.body(
-                      isSmall ? FontSizes.body : FontSizes.base,
-                      weight: isSmall ? GameFonts.medium : GameFonts.extraBold,
-                    ).copyWith(
-                      color: isSmall ? c.ink : c.muted,
-                      decoration: onPressed == null
-                          ? null
-                          : TextDecoration.underline,
-                      decorationColor: isSmall ? c.ink : c.muted,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: Space.x8,
+                children: [
+                  ?leading,
+                  Flexible(
+                    child: Text(
+                      label,
+                      style:
+                          GameType.body(
+                            isSmall ? FontSizes.body : FontSizes.base,
+                            weight: isSmall
+                                ? GameFonts.medium
+                                : GameFonts.extraBold,
+                          ).copyWith(
+                            color: isSmall ? c.ink : c.muted,
+                            decoration: onPressed == null
+                                ? null
+                                : TextDecoration.underline,
+                            decorationColor: isSmall ? c.ink : c.muted,
+                          ),
                     ),
+                  ),
+                ],
               ),
             ),
           ),
