@@ -6,10 +6,14 @@ import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_nearby/testing.dart';
 
+import 'fake_kept.dart';
 import 'fake_moves.dart';
 import 'fake_rooms.dart';
+import 'fake_tournaments.dart';
 
+export 'fake_kept.dart';
 export 'fake_rooms.dart';
+export 'fake_tournaments.dart';
 
 const guest = Account(id: 'guest', isGuest: true);
 const ali = Account(
@@ -18,26 +22,6 @@ const ali = Account(
   email: 'ali@example.com',
   chosenName: 'Ali',
 );
-
-/// A value with everyone who watches it, now and after each change.
-final class Watched<T> {
-  Watched(this._value);
-
-  T _value;
-  final _changes = StreamController<T>.broadcast(sync: true);
-
-  T get value => _value;
-  set value(T next) {
-    _value = next;
-    _changes.add(next);
-  }
-
-  Stream<T> watch() => Stream.multi((listener) {
-    listener.add(_value);
-    final changes = _changes.stream.listen(listener.add);
-    listener.onCancel = changes.cancel;
-  });
-}
 
 final class FakeAuth extends Fake implements AuthRepository {
   FakeAuth([Account? account]) : account = Watched(account);
@@ -115,33 +99,6 @@ final class FakeAuth extends Fake implements AuthRepository {
   Future<void> signOut() async {
     calls.add('sign out');
     account.value = null;
-  }
-}
-
-/// What a test puts in [value], as the copy on the phone. [load] brings
-/// [answer].
-final class FakeKept<T> implements Kept<T> {
-  FakeKept([T? value]) : _copy = Watched(_at(value));
-
-  final Watched<Copy<T>?> _copy;
-  Result<T>? answer;
-  int loads = 0;
-
-  static Copy<T>? _at<T>(T? value) =>
-      value == null ? null : Copy(value, at: DateTime(2026, 12, 22));
-
-  T? get value => _copy.value?.value;
-  set value(T? value) => _copy.value = _at(value);
-
-  @override
-  Stream<Copy<T>?> watch() => _copy.watch();
-
-  @override
-  Future<Result<T>> load() async {
-    loads++;
-    final result = answer ?? const Err(NetworkFailure());
-    if (result case Ok(value: final answered)) value = answered;
-    return result;
   }
 }
 
@@ -348,13 +305,6 @@ final class FakeOngoing implements OngoingRepository {
     asked++;
     return Ok(going);
   }
-}
-
-final class FakeTournaments extends Fake implements TournamentsRepository {
-  TournamentPreview? found;
-
-  @override
-  Future<Result<TournamentPreview?>> preview(String code) async => Ok(found);
 }
 
 final class FakeSeasons extends Fake implements SeasonsRepository {

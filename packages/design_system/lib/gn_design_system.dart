@@ -104,6 +104,8 @@ export 'src/tokens/radii.dart';
 export 'src/tokens/shadows.dart';
 export 'src/tokens/spacing.dart';
 export 'src/tokens/typography.dart';
+export 'src/tournaments/match_banner.dart';
+export 'src/tournaments/tournament_card.dart';
 export 'src/widgets/action_dock.dart';
 export 'src/widgets/big_button.dart';
 export 'src/widgets/card_text.dart';

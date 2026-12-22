@@ -3685,5 +3685,232 @@
   "leaveTheGame": "Leave the game",
   "roomDeleted": "Room deleted",
   "shortDoubleSix": "Double six",
-  "shortSnakes": "Snakes"
+  "shortSnakes": "Snakes",
+  "cupsJoinShort": "Join with code",
+  "cupNew": "New tournament",
+  "cupIntroTitle": "Run a cup or a league",
+  "cupIntroBody": "Invite friends, draw the fixtures and play a knockout cup, a round robin or a home and away league until one champion is left.",
+  "cupStepCreate": "Create",
+  "cupStepCreateNote": "Pick the game, the format and how many players can enter.",
+  "cupStepInvite": "Invite",
+  "cupStepInviteNote": "Share the link. Friends sign in and join before you start.",
+  "cupStepPlay": "Play the bracket",
+  "cupStepPlayNote": "Each fixture gets its own room. Winners go through to the next stage.",
+  "cupCreateOne": "Create a tournament",
+  "cupTabOpen": "Open",
+  "cupTabActive": "Active",
+  "cupTabMine": "Mine",
+  "cupTabHistory": "History",
+  "cupsLive": "Live now",
+  "cupsSignUp": "Open for sign-up",
+  "cupsRunning": "Running",
+  "cupsFinished": "Finished",
+  "cupsWon": "Won by you",
+  "cupsNoneOpen": "No public tournaments are open right now. Make one and set it to Public.",
+  "cupsNoneActive": "No tournaments are running right now.",
+  "cupsNoneMine": "You haven't organised a tournament yet.",
+  "cupsNoneHistory": "Finished tournaments show here.",
+  "cupStartOne": "Start one",
+  "cupSignUpOpen": "Sign-up open",
+  "cupLive": "Live",
+  "cupFinished": "Finished",
+  "cupOrganiser": "Organiser",
+  "cupPlaying": "Playing",
+  "cupKnockedOut": "Knocked out",
+  "cupYourMatch": "Your match",
+  "cupMatchReady": "Your match is ready",
+  "cupJoined": "{joined} of {most} players joined",
+  "@cupJoined": {
+    "placeholders": {
+      "joined": {
+        "type": "String"
+      },
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "cupWaitsForDraw": "waiting for the draw",
+  "cupYouWon": "You won it!",
+  "cupNoChampion": "No champion",
+  "cupBy": "By {name}",
+  "@cupBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupEntry": "{coins} entry",
+  "@cupEntry": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "cupKnockout": "Knockout",
+  "cupRoundRobin": "Round robin",
+  "cupLeague": "League",
+  "cupClubs": "Club match",
+  "cupKnockoutNote": "A cup. Players are drawn in pairs, the higher total goes through, until one champion is left.",
+  "cupRoundRobinNote": "Everyone plays everyone once. A win is 3 points, a draw 1, and the top of the table is champion.",
+  "cupLeagueNote": "Everyone plays everyone twice, home and away. A win is 3 points, a draw 1, and the top of the table is champion.",
+  "cupClubsNote": "Every player of one club plays every player of the other. Each win is 3 points for the club, a draw 1.",
+  "cupSettings": "Tournament settings",
+  "cupFormat": "Format",
+  "cupNameLabel": "Tournament name",
+  "cupNameOf": "{name}'s Cup",
+  "@cupNameOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupUpTo": "Up to {most} players can join.",
+  "@cupUpTo": {
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "cupNeedsTwo": "Needs at least 2 players to start.",
+  "cupRounds": "{n, plural, one{1 round} other{{n} rounds}}",
+  "@cupRounds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cupByes": "{n, plural, one{1 bye into round 2} other{{n} byes into round 2}}",
+  "@cupByes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cupMatches": "{n, plural, one{1 match} other{{n} matches}}",
+  "@cupMatches": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cupMatchdays": "{n, plural, one{1 matchday} other{{n} matchdays}}",
+  "@cupMatchdays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cupPublicNote": "Anyone can find it under Open tournaments and join until the draw.",
+  "cupInviteOnlyNote": "Only people with the code or link can join.",
+  "cupFee": "Entry fee",
+  "cupFree": "Free to enter.",
+  "cupFeeEach": "Everyone pays {coins} coins to join.",
+  "@cupFeeEach": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "cupWholePot": "The champion takes the whole pot.",
+  "cupPotSplit": "The champion takes {first}% of the pot and the runner-up {second}%.",
+  "@cupPotSplit": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "cupTopTakesPot": "The winner takes the whole pot.",
+  "cupSaveForFee": "Save your progress to make a tournament with an entry fee.",
+  "cupNoFeeYet": "No tournaments can be made for this game right now.",
+  "cupCreate": "Create tournament",
+  "cupCreateFree": "Free · Invite players next",
+  "cupCreateFee": "{coins} entry · Invite players next",
+  "@cupCreateFee": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "cupCreating": "Creating…",
+  "cupFeeFailed": "The tournament is free: {why}",
+  "@cupFeeFailed": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "cupPublicFailed": "The tournament is invite only: {why}",
+  "@cupPublicFailed": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "cupClubHint": "Club against club? Start it from your club page.",
+  "cupChooseNext": "{game} · Set up your tournament",
+  "@cupChooseNext": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "cupUseFee": "Use this fee",
+  "cupMakeFree": "Make it free",
+  "swipeCups": "Swipe a tournament left or right for more",
+  "cupInviteText": "Join my {game} tournament \"{name}\" on Game Night: {link}",
+  "@cupInviteText": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupDeleteTitle": "Delete {name}?",
+  "@cupDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupDeleteSignUp": "It's removed for everyone who joined.",
+  "cupDeletePlaying": "It's removed for every player, with its fixtures and results. Matches being played now stop.",
+  "cupDeleteFinished": "It's removed for every player, with its fixtures, results and the champion's title.",
+  "cupDelete": "Delete tournament",
+  "cupLeaveTitle": "Leave {name}?",
+  "@cupLeaveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupLeaveNote": "You can join again before the draw if there's still room.",
+  "cupLeave": "Leave tournament",
+  "cupDeleted": "Tournament deleted",
+  "cupLeft": "You left the tournament"
 }

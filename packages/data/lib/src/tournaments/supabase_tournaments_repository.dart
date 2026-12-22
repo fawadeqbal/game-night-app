@@ -20,11 +20,13 @@ final class SupabaseTournamentsRepository implements TournamentsRepository {
           .select(
             '*, total:tournament_players(count), '
             'me:tournament_players!inner(out_round), '
-            'my_matches:tournament_matches(id)',
+            'my_matches:tournament_matches(id), '
+            'open_matches:tournament_matches(round)',
           )
           .eq('me.user_id', me)
           .or('p1_id.eq.$me,p2_id.eq.$me', referencedTable: 'my_matches')
           .inFilter('my_matches.status', ['ready', 'playing'])
+          .inFilter('open_matches.status', ['ready', 'playing'])
           .order('updated_at', ascending: false)
           .limit(limit);
     },

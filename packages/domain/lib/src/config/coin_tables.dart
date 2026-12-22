@@ -24,6 +24,15 @@ extension CoinTables on AppConfig {
   /// The stakes of a game's open tables, lowest first.
   List<int> stakesOf(GameKind game) => games[game]?.tables ?? _stakes;
 
+  /// What a tournament of [game] can cost to enter, lowest first. 0 is free.
+  List<int> feesOf(GameKind game) => [
+    if (games[game]?.freeTournaments ?? true) 0,
+    ...?games[game]?.tournamentFees,
+  ];
+
+  /// The champion's share of a tournament's pot, in percent.
+  int winnerPercentOf(GameKind game) => games[game]?.winnerPercent ?? 70;
+
   List<TableLook> get _looks => tables.isEmpty ? _starting : tables;
 
   int _indexFor(int stake) {

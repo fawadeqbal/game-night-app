@@ -14,6 +14,9 @@ abstract final class InviteLink {
   static int? placeIn(Uri link) =>
       int.tryParse(link.queryParameters[_place] ?? '');
 
+  /// To sign up for a tournament.
+  static String tournament(String code) => '$site/t/$code/';
+
   /// The scorecard of a finished game.
   static String game(String id) => '$site/game/$id/';
 }

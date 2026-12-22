@@ -186,3 +186,69 @@ class NumberedSteps extends StatelessWidget {
     );
   }
 }
+
+/// `.steps`: how something works, in order, each step with a big number.
+class GuideSteps extends StatelessWidget {
+  const GuideSteps(this.steps, {super.key});
+
+  /// A title and a note each.
+  final List<(String, String)> steps;
+
+  static const double _box = 40;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = GameColors.of(context);
+    return Column(
+      spacing: Space.x10,
+      children: [
+        for (final (at, (title, note)) in steps.indexed)
+          MergeSemantics(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Space.x12,
+              children: [
+                Container(
+                  width: _box,
+                  height: _box,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: GameColors.gold,
+                    borderRadius: BorderRadius.circular(Radii.chip),
+                  ),
+                  child: Text(
+                    '${at + 1}',
+                    textScaler: TextScaler.noScaling,
+                    style: GameType.display(
+                      FontSizes.h3,
+                      letterSpacing: 0,
+                    ).copyWith(color: GameColors.goldInk),
+                  ),
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: Space.x2,
+                    children: [
+                      Text(
+                        title,
+                        style: GameType.body(
+                          FontSizes.base,
+                          weight: GameFonts.bold,
+                        ).copyWith(color: c.ink),
+                      ),
+                      Text(
+                        note,
+                        style: GameType.body(FontSizes.bodyL)
+                            .copyWith(color: c.muted),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}

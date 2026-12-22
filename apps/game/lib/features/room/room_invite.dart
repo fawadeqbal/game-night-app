@@ -12,8 +12,7 @@ import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
-/// What a friend gets to read, with the link into the room.
-/// What a friend gets. [partnerAt] asks them to be a partner.
+/// What a friend gets to read, with the link into the room. [partnerAt] asks them to be a partner.
 String inviteTextFor(
   AppLocalizations words, {
   required GameKind game,

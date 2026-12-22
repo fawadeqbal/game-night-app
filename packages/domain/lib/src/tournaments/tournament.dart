@@ -141,6 +141,15 @@ abstract class TournamentMatch with _$TournamentMatch {
   bool get isOpen =>
       status == MatchStatus.ready || status == MatchStatus.playing;
 
+  bool get isDecided => status == MatchStatus.done || status == MatchStatus.bye;
+
+  /// Someone else's, in a room that can be watched.
+  bool canWatch(String userId) => isOpen && roomId != null && !has(userId);
+
+  /// The side [userId] plays on, and the other one.
+  (MatchSide mine, MatchSide theirs) sidesOf(String userId) =>
+      second.userId == userId ? (second, first) : (first, second);
+
   bool has(String userId) => first.userId == userId || second.userId == userId;
 }
 
@@ -163,6 +172,9 @@ abstract class TournamentSummary with _$TournamentSummary {
 
     /// This player has a match to play now.
     @Default(false) bool isMyTurn,
+
+    /// The round being played.
+    int? liveRound,
 
     /// The round this player went out in.
     int? outInRound,

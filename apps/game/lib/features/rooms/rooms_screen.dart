@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/copies.dart';
 import 'package:game_night/app/instant.dart';
+import 'package:game_night/app/leaving.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
@@ -70,7 +71,7 @@ class _Doors extends ConsumerWidget {
     final words = AppLocalizations.of(context);
     final navigation = AppNavigation.of(context);
     final open = ref.watch(liveNowProvider(null))?.openRooms ?? 0;
-    final buttons = [
+    return FeltButtonRow([
       if (ref.watch(configProvider).has(AppScreen.openRooms.feature!))
         FeltButton(
           label: words.titleOpenRooms,
@@ -86,21 +87,7 @@ class _Doors extends ConsumerWidget {
         label: words.newRoomShort,
         onPressed: () => navigation.open(AppScreen.play.path),
       ),
-    ];
-    if (isLargeText(context)) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Space.x8,
-        children: buttons,
-      );
-    }
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Space.x8,
-        children: [for (final button in buttons) Expanded(child: button)],
-      ),
-    );
+    ]);
   }
 }
 
@@ -116,7 +103,7 @@ class _Rooms extends ConsumerWidget {
     final leaving = ref.watch(instantProvider);
     final rooms = [
       for (final room in all)
-        if (!leaving.containsKey(leavingRoom(room))) room,
+        if (!leaving.containsKey(leavingKey(room.id))) room,
     ];
     if (rooms.isEmpty) {
       return GameCard(
