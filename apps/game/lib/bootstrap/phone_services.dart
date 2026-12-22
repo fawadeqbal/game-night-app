@@ -8,6 +8,7 @@ import 'package:game_night/bootstrap/phone_code_scanner.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
 import 'package:game_night/bootstrap/phone_database.dart';
 import 'package:game_night/bootstrap/phone_facts.dart';
+import 'package:game_night/bootstrap/phone_home_widgets.dart';
 import 'package:game_night/bootstrap/phone_local_network.dart';
 import 'package:game_night/bootstrap/phone_memory.dart';
 import 'package:game_night/bootstrap/phone_nearby_radio.dart';
@@ -50,6 +51,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     proximity: BluetoothFinder(const PhoneCloseRadio()),
     scanner: const PhoneCodeScanner(),
     keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
+    homeWidgets: const PhoneHomeWidgets(),
   );
 }
 

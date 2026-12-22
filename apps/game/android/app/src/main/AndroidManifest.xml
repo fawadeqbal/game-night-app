@@ -87,6 +87,73 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- What a player can put on the home screen, see HomeWidgets.kt. -->
+        <receiver android:name=".PlayWidget" android:exported="false" android:label="@string/widget_play">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_play"/>
+        </receiver>
+        <receiver android:name=".PlayWideWidget" android:exported="false" android:label="@string/widget_play">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_play_wide"/>
+        </receiver>
+        <receiver android:name=".DailyWidget" android:exported="false" android:label="@string/widget_daily">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_daily"/>
+        </receiver>
+        <receiver android:name=".DailyWideWidget" android:exported="false" android:label="@string/widget_daily">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_daily_wide"/>
+        </receiver>
+        <receiver android:name=".GoalsWidget" android:exported="false" android:label="@string/widget_goals">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_goals"/>
+        </receiver>
+        <receiver android:name=".RankWidget" android:exported="false" android:label="@string/widget_rank">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_rank"/>
+        </receiver>
+        <receiver android:name=".RankWideWidget" android:exported="false" android:label="@string/widget_rank">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_rank_wide"/>
+        </receiver>
+        <receiver android:name=".CupWidget" android:exported="false" android:label="@string/widget_cup">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_cup"/>
+        </receiver>
+        <receiver android:name=".CupWideWidget" android:exported="false" android:label="@string/widget_cup">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_cup_wide"/>
+        </receiver>
+        <receiver android:name=".FriendsWidget" android:exported="false" android:label="@string/widget_friends">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_friends"/>
+        </receiver>
+        <receiver android:name=".AllWidget" android:exported="false" android:label="@string/widget_all">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_all"/>
+        </receiver>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

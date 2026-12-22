@@ -1,6 +1,7 @@
 import 'package:game_night/app/alert_phone.dart';
 import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/cues.dart';
+import 'package:game_night/app/home_widgets.dart';
 import 'package:game_night/app/kept_photo.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/services.dart';
@@ -32,6 +33,7 @@ Future<Services> servicesOver(
   required ProximityFinder proximity,
   required CodeScanner scanner,
   required Future<void> Function({required bool on}) keepAwake,
+  HomeWidgets homeWidgets = const NoHomeWidgets(),
 }) async {
   final backend = Backend.connect(config, copies: LocalCopies(database));
   final alerts = SupabaseAlertsRepository(backend);
@@ -87,6 +89,7 @@ Future<Services> servicesOver(
     isInBrowser: isInBrowser,
     timeZone: timeZone,
     keepAwake: keepAwake,
+    homeWidgets: homeWidgets,
     refresh: ({all = false}) async {
       final copies = all ? engine.syncAll() : engine.syncStale();
       await (clock.sync(), copies).wait;

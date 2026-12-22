@@ -13,7 +13,7 @@ final class SeasonMonth {
 
   /// The one that runs at [time].
   factory SeasonMonth.at(DateTime time) {
-    final there = time.toUtc().add(_ahead);
+    final there = time.toUtc().add(ahead);
     return SeasonMonth(there.year, there.month);
   }
 
@@ -22,7 +22,7 @@ final class SeasonMonth {
   static bool isId(String text) => _id.hasMatch(text);
 
   /// Pakistan is this far ahead of UTC, the whole year.
-  static const _ahead = Duration(hours: 5);
+  static const ahead = Duration(hours: 5);
 
   final int year;
   final int month;
@@ -32,7 +32,7 @@ final class SeasonMonth {
   /// To write its name with.
   DateTime get firstDay => DateTime(year, month);
 
-  DateTime get end => DateTime.utc(year, month + 1).subtract(_ahead);
+  DateTime get end => DateTime.utc(year, month + 1).subtract(ahead);
 
   /// The season [count] months earlier.
   SeasonMonth before(int count) {
