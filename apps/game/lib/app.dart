@@ -12,6 +12,7 @@ import 'package:game_night/features/shell/maintenance_screen.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_router.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The root widget: theme, language and router.
@@ -26,9 +27,26 @@ class GameNightApp extends ConsumerStatefulWidget {
 }
 
 class _GameNightAppState extends ConsumerState<GameNightApp> {
+  StreamSubscription<RefusedAction>? _refused;
+
+  @override
+  void dispose() {
+    unawaited(_refused?.cancel());
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    // Something done offline that the server didn't want after all.
+    _refused = ref
+        .read(servicesProvider)
+        .outbox
+        .refused
+        .listen(
+          (action) =>
+              ref.read(toastsProvider.notifier).showFailure(action.failure),
+        );
     ref
       // Listening is what shows this player as online.
       ..listenManual(onlineProvider, (_, _) {})

@@ -1,12 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/instant.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
-import 'package:game_night/l10n/failure_words.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
-import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,20 +27,21 @@ final class OngoingNotifier extends AsyncNotifier<List<Ongoing>> {
   }
 
   /// Ends a search. It goes at once, and comes back if that failed.
-  Future<Failure?> cancel(OngoingRoom search) async {
-    final before = state.value ?? const [];
-    state = AsyncData([
-      for (final item in before)
-        if (item != search) item,
-    ]);
-    final result = await ref.read(servicesProvider).rooms.leave(search.id);
-    if (!ref.mounted) return null;
-    return result.fold((_) => null, (failure) {
-      state = AsyncData(before);
-      return failure;
-    });
-  }
+  Future<bool> cancel(OngoingRoom search) => ref
+      .read(instantProvider.notifier)
+      .change(_ending(search), true, () async {
+        final result = await ref.read(servicesProvider).rooms.leave(search.id);
+        if (result.isOk && ref.mounted) {
+          state = AsyncData([
+            for (final item in state.value ?? const <Ongoing>[])
+              if (item != search) item,
+          ]);
+        }
+        return result;
+      });
 }
+
+Object _ending(OngoingRoom search) => ('end search', search.id);
 
 /// The game to go on with, and matches to watch.
 class OngoingCards extends ConsumerStatefulWidget {
@@ -70,15 +70,19 @@ class _OngoingCardsState extends ConsumerState<OngoingCards> {
   Future<void> _cancel(OngoingRoom search) async {
     final words = AppLocalizations.of(context);
     final toasts = ref.read(toastsProvider.notifier);
-    final failure = await ref.read(ongoingProvider.notifier).cancel(search);
-    failure == null
-        ? toasts.show(words.searchCancelled)
-        : toasts.show(words.problem(failure), ToastKind.error);
+    if (await ref.read(ongoingProvider.notifier).cancel(search)) {
+      toasts.show(words.searchCancelled);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final going = ref.watch(ongoingProvider).value ?? const [];
+    final going = [
+      for (final item in ref.watch(ongoingProvider).value ?? <Ongoing>[])
+        if (item is! OngoingRoom ||
+            !ref.watch(instantProvider.of(_ending(item), false)))
+          item,
+    ];
     return going.isEmpty
         ? const SizedBox.shrink()
         : Column(
