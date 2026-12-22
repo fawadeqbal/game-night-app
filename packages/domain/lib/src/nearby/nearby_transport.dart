@@ -68,6 +68,9 @@ enum NearbyAccess {
   /// The player said no. Only the phone's settings can change that now.
   refused,
 
+  /// Allowed, but Bluetooth or location is switched off.
+  off,
+
   /// This phone can't do it.
   missing,
 }

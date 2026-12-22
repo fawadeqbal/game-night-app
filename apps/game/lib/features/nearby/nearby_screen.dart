@@ -39,9 +39,17 @@ final nearbyTablesProvider = StreamProvider.autoDispose<List<NearbyTable>>((
 
 /// Whether the phone lets the app look round. Asked again when the player
 /// comes back, perhaps from the phone's settings.
-final nearbyAccessProvider = FutureProvider.autoDispose<NearbyAccess>((ref) {
-  ref.watch(isVisibleProvider);
-  return ref.watch(servicesProvider).nearby.access();
+final nearbyAccessProvider = FutureProvider.autoDispose<NearbyAccess>((
+  ref,
+) async {
+  final isVisible = ref.watch(isVisibleProvider);
+  final access = await ref.watch(servicesProvider).nearby.access();
+  if (isVisible && ref.mounted && access == NearbyAccess.off) {
+    // Bluetooth is switched on without leaving the app.
+    final again = Timer(const Duration(seconds: 3), ref.invalidateSelf);
+    ref.onDispose(again.cancel);
+  }
+  return access;
 });
 
 /// Playing with friends in the same place: their tables, or a new one.
@@ -121,9 +129,9 @@ class _TablesState extends ConsumerState<_Tables> {
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     final kept = ref.watch(nearbyKeptProvider);
+    final around = ref.watch(nearbyTablesProvider).value;
     final tables = [
-      for (final table
-          in ref.watch(nearbyTablesProvider).value ?? const <NearbyTable>[])
+      for (final table in around ?? const <NearbyTable>[])
         if (table.id != kept?.tableId) table,
     ];
     return GamePage(
@@ -166,7 +174,9 @@ class _TablesState extends ConsumerState<_Tables> {
           if (tables.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: Space.x14),
-              child: LoadingDice(words.nearbyLooking),
+              child: LoadingDice(
+                around == null ? words.nearbyLooking : words.nearbyNone,
+              ),
             ),
           const _Access(),
           GameCard(
@@ -251,6 +261,7 @@ class _Access extends ConsumerWidget {
         ),
       ),
       NearbyAccess.refused => FeltNote(words.nearbyRefused),
+      NearbyAccess.off => FeltNote(words.nearbyOff),
       _ => const SizedBox.shrink(),
     };
   }

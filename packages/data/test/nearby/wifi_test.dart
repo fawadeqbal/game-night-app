@@ -44,6 +44,21 @@ final class _Network implements LocalNetwork {
 
   @override
   Future<String?> router() async => routerAddress;
+
+  /// Whether connections go over the Wi-Fi now, and how many did.
+  int onWifi = 0;
+  int overWifiCount = 0;
+
+  @override
+  Future<T> overWifi<T>(Future<T> Function() work) async {
+    onWifi++;
+    overWifiCount++;
+    try {
+      return await work();
+    } finally {
+      onWifi--;
+    }
+  }
 }
 
 void main() {
@@ -114,6 +129,14 @@ void main() {
     final stand = await open() as WifiStand;
     if (stand.port != WifiStand.usualPort) return;
     expect((await found((_) => true)).id, 'near-1');
+  });
+
+  test('every connection goes over the Wi-Fi', () async {
+    await open();
+    await found((_) => true);
+    expect(network.overWifiCount, greaterThan(0));
+    expect((await wifi.join(table)).isOk, isTrue);
+    expect(network.onWifi, 0);
   });
 
   test('says so when it may not look', () async {
