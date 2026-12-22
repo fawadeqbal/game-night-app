@@ -46,6 +46,14 @@ final onlineProvider = StreamProvider<Online?>((ref) {
       : ref.watch(servicesProvider).online.watch();
 });
 
+/// Tells the server which phone this is, once someone is signed in and there is
+/// a connection.
+final tellDeviceProvider = Provider<void>((ref) {
+  final id = ref.watch(accountProvider.select((account) => account?.id));
+  if (id == null || !ref.watch(isOnlineProvider)) return;
+  unawaited(ref.watch(servicesProvider).devices.tell());
+});
+
 /// Those of [people] who are [relation], the ones [online] first, then by
 /// name.
 List<Person> friendsInOrder(

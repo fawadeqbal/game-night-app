@@ -14,7 +14,7 @@ final class DieSheet {
 
   /// Kept: both players' dice, plain and shining, in two sizes.
   static const _most = 8;
-  static final _kept = <(DiceSkin, bool, double, int), DieSheet>{};
+  static final _kept = <(DiceSkin, bool, double, int, bool?), DieSheet>{};
 
   /// Clear space round a face, so that its edge stays smooth when it is turned.
   static const _margin = 2.0;
@@ -32,7 +32,7 @@ final class DieSheet {
     required double sharpness,
   }) {
     final side = (size * sharpness).ceil();
-    final key = (skin, lucky, size, side);
+    final key = (skin, lucky, size, side, skin.art?.isLoaded);
     // Taken out and put back: the one that wasn't used for longest is first.
     final sheet = _kept.remove(key) ?? _paint(skin, size, side, lucky: lucky);
     _kept[key] = sheet;

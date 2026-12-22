@@ -3,6 +3,9 @@ import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/economy/offer_row.dart';
 import 'package:gn_design_system/src/game/die_face.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
+import 'package:gn_design_system/src/looks/look_art.dart';
+import 'package:gn_design_system/src/looks/table_look.dart';
+import 'package:gn_design_system/src/looks/table_look_painter.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -28,6 +31,7 @@ class DicePicture extends StatelessWidget {
           painter: _RaisedDie(face, skin),
           size: const Size.square(_die),
           reach: 20,
+          art: skin.art,
         ),
     ],
   );
@@ -84,6 +88,7 @@ class BoardPicture extends StatelessWidget {
     final BoardPalette(:felt, :felt2, :rim, :feltDark, :felt2Dark, :rimDark) =
         board.palette;
     final die = isBig ? 64.0 : 30.0;
+    if (board.table case final look?) return _premium(look, die, isDark);
     return Container(
       height: isBig ? 132 : 64,
       padding: EdgeInsets.symmetric(horizontal: isBig ? Space.x18 : Space.x10),
@@ -113,6 +118,63 @@ class BoardPicture extends StatelessWidget {
       ),
     );
   }
+
+  /// The table of a premium board, with its carrom board.
+  Widget _premium(TableLook look, double die, bool isDark) => SizedBox(
+    height: isBig ? 132 : 64,
+    child: ListenableBuilder(
+      listenable: look.onTableArt,
+      builder: (context, child) => KeptPaint(
+        id: (
+          BoardPicture,
+          look,
+          isBig,
+          isDark,
+          look.tableArt.where((art) => art.isLoaded).length,
+        ),
+        painter: TableLookPainter(
+          look,
+          radius: isBig ? Radii.card : Radii.button,
+          scale: isBig ? .6 : .36,
+          isDark: isDark,
+          isPreview: true,
+        ),
+        child: child,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          DieFace(value: 6, size: die, skin: skin),
+          CustomPaint(
+            size: Size.square(isBig ? 88 : 40),
+            painter: _ArtPainter(look.carromArt),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The whole of one picture.
+class _ArtPainter extends CustomPainter {
+  _ArtPainter(this.art) : super(repaint: art);
+
+  final LookArt art;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (art.image case final image?) {
+      canvas.drawImageRect(
+        image,
+        wholeOf(image),
+        Offset.zero & size,
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ArtPainter old) => old.art != art;
 }
 
 /// `.sktiles`: two rows of four squares.

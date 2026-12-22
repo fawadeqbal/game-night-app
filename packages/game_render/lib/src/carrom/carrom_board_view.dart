@@ -91,6 +91,7 @@ class _CarromBoardViewState extends State<CarromBoardView> {
   @override
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
+    final look = c.board.table;
     final radius = (MediaQuery.sizeOf(context).shortestSide * .03).clamp(
       14.0,
       22.0,
@@ -126,9 +127,19 @@ class _CarromBoardViewState extends State<CarromBoardView> {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                BakedPaint(CarromBoardPainter(BoardGrain.carrom.image)),
+                ListenableBuilder(
+                  listenable: Listenable.merge([look?.carromArt]),
+                  builder: (context, _) => BakedPaint(
+                    CarromBoardPainter(
+                      BoardGrain.carrom.image,
+                      picture: look?.carromArt.image,
+                    ),
+                  ),
+                ),
                 RepaintBoundary(
-                  child: CustomPaint(painter: _PlayPainter(widget)),
+                  child: CustomPaint(
+                    painter: _PlayPainter(widget, look?.strikerArt),
+                  ),
                 ),
               ],
             ),
@@ -145,9 +156,13 @@ class _CarromBoardViewState extends State<CarromBoardView> {
 
 /// Everything that moves: pieces, striker and the line of the shot.
 class _PlayPainter extends CustomPainter {
-  _PlayPainter(this.view) : super(repaint: view.showing?.time);
+  _PlayPainter(this.view, this.striker)
+    : super(repaint: Listenable.merge([view.showing?.time, striker]));
 
   final CarromBoardView view;
+
+  /// The picture of a premium board's striker.
+  final LookArt? striker;
 
   Offset _seen(double x, double y) {
     final (across, down) = CarromBoard.seenFrom(x, y, view.side);
@@ -188,6 +203,7 @@ class _PlayPainter extends CustomPainter {
         at: _seen(striker.x, striker.y),
         band: CarromColors.teams[view.team],
         part: striker.part,
+        picture: this.striker?.image,
       );
     }
     if (pose == null) return;
@@ -216,6 +232,7 @@ class _PlayPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_PlayPainter old) =>
+      old.striker != striker ||
       old.view.pose != view.pose ||
       old.view.pieces != view.pieces ||
       old.view.showing != view.showing ||

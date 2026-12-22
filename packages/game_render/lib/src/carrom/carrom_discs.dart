@@ -129,6 +129,23 @@ abstract final class _StrikerLook {
     ..drawCircle(Offset.zero, _r * .72, _ring)
     ..drawPath(_star, Paint()..color = band.withValues(alpha: .9))
     ..drawPath(_light, _shine);
+
+  /// Where the disc is in a picture 1 wide, and its radius. The rest is its
+  /// shadow.
+  static const _pictureAt = Offset(248 / 520, 242 / 520);
+  static const double _pictureRadius = 210 / 520;
+
+  static void paintPicture(Canvas canvas, ui.Image picture, Color band) {
+    const side = _r / _pictureRadius;
+    canvas
+      ..drawImageRect(
+        picture,
+        wholeOf(picture),
+        -_pictureAt * side & const Size.square(side),
+        Paint()..filterQuality = FilterQuality.medium,
+      )
+      ..drawCircle(Offset.zero, _r - 2, _pen(band, 5));
+  }
 }
 
 /// Draws a piece [at] a point, in board units. [part] is how much of it there
@@ -140,13 +157,22 @@ void paintCarromPiece(
   double part = 1,
 }) => _place(canvas, at, part, _PieceLook._all[color]!.paint);
 
-/// The same for the striker, with the colour of who shoots on it.
+/// The same for the striker, with the colour of who shoots on it. A premium
+/// board brings its own [picture] of one.
 void paintCarromStriker(
   Canvas canvas, {
   required Offset at,
   required Color band,
   double part = 1,
-}) => _place(canvas, at, part, (canvas) => _StrikerLook.paint(canvas, band));
+  ui.Image? picture,
+}) => _place(
+  canvas,
+  at,
+  part,
+  (canvas) => picture == null
+      ? _StrikerLook.paint(canvas, band)
+      : _StrikerLook.paintPicture(canvas, picture, band),
+);
 
 void _place(
   Canvas canvas,
@@ -210,23 +236,34 @@ class CarromStrikerPicture extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(size: Size.square(size), painter: _StrikerPainter(team));
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.square(size),
+    painter: _StrikerPainter(
+      team,
+      GameColors.of(context).board.table?.strikerArt,
+    ),
+  );
 }
 
 class _StrikerPainter extends CustomPainter {
-  const _StrikerPainter(this.team);
+  _StrikerPainter(this.team, this.art) : super(repaint: art);
 
   final int team;
+  final LookArt? art;
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas
       ..translate(size.width / 2, size.height / 2)
       ..scale(size.width / (2 * CarromBoard.strikerRadius));
-    paintCarromStriker(canvas, at: Offset.zero, band: CarromColors.teams[team]);
+    paintCarromStriker(
+      canvas,
+      at: Offset.zero,
+      band: CarromColors.teams[team],
+      picture: art?.image,
+    );
   }
 
   @override
-  bool shouldRepaint(_StrikerPainter old) => old.team != team;
+  bool shouldRepaint(_StrikerPainter old) => old.team != team || old.art != art;
 }

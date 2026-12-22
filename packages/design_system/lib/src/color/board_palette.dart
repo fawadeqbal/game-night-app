@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:gn_design_system/src/looks/table_look.dart';
+
 /// One board's base colours (layer 1 in DESIGN_TOKENS.md, `--b-*` in the
 /// web's css/theme.css). Optional keys fall back exactly as the CSS does.
 final class BoardPalette {
@@ -32,7 +34,8 @@ final class BoardPalette {
   final Color? rimDark;
 }
 
-/// The 12 boards in the locker, in the web's order.
+/// The boards in the locker: the web's 12 in its order, then the premium ones,
+/// which only this app has.
 enum Board {
   classic(
     BoardPalette(
@@ -278,14 +281,81 @@ enum Board {
       numberHighlight: Color(0x8CFF2BD6),
       grain: 0.0,
     ),
+  ),
+  onyx(
+    BoardPalette(
+      felt: Color(0xFF0F0E13),
+      felt2: Color(0xFF2B2832),
+      rim: Color(0xFF8A6526),
+      tint: Color(0xFF6B5A3A),
+      feltDark: Color(0xFF0A090D),
+      felt2Dark: Color(0xFF1E1B24),
+    ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFF2B2832),
+        Color(0xFFCDBB9C),
+        Color(0xFF1B191F),
+        Color(0xFFB98A35),
+        Color(0xFF3C3745),
+      ],
+      number: Color(0xFFFFF2BF),
+      numberHighlight: Color(0xB3000000),
+      grain: 0.05,
+    ),
+    TableLook.onyx,
+  ),
+  mughal(
+    BoardPalette(
+      felt: Color(0xFF0B4232),
+      felt2: Color(0xFF16684B),
+      rim: Color(0xFFD8CDB4),
+      rimDark: Color(0xFFA69C86),
+    ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFFF3EFE6),
+        Color(0xFFECC6A8),
+        Color(0xFFA9CFB4),
+        Color(0xFFDCA888),
+        Color(0xFFC9D3EC),
+      ],
+      number: Color(0xCC5B1F16),
+      numberHighlight: Color(0x99FFFFFF),
+      grain: 0.05,
+    ),
+    TableLook.mughal,
+  ),
+  truck(
+    BoardPalette(
+      felt: Color(0xFF6F0B32),
+      felt2: Color(0xFFA81249),
+      rim: Color(0xFFC88A12),
+    ),
+    SnakesPalette(
+      tiles: [
+        Color(0xFFFFC81E),
+        Color(0xFF35B7A8),
+        Color(0xFFFF8A3A),
+        Color(0xFFF0709F),
+        Color(0xFF7DC25B),
+      ],
+      number: Color(0xD94D0726),
+      numberHighlight: Color(0x80FFF8E6),
+      grain: 0.1,
+    ),
+    TableLook.truck,
   );
 
-  const Board(this.palette, this.snakes);
+  const Board(this.palette, this.snakes, [this.table]);
 
   final BoardPalette palette;
 
   /// Snakes and ladders tile colours on this board.
   final SnakesPalette snakes;
+
+  /// How a premium board's tables are drawn. Null for the web's boards.
+  final TableLook? table;
 
   /// The board with this id, or [classic] (the web's default) when unknown.
   static Board fromId(String? id) =>

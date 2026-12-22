@@ -129,7 +129,8 @@ const _sets = [
 
 /// Every board in light and dark, for the whole game page.
 final _everySet = [
-  for (final board in Board.values)
+  // The premium boards are only in this app.
+  for (final board in Board.values.where((board) => board.table == null))
     for (final mode in [Brightness.light, Brightness.dark]) (board, mode),
 ];
 

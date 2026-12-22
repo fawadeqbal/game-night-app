@@ -26,6 +26,7 @@ final class Services {
     required this.rewards,
     required this.store,
     required this.online,
+    required this.devices,
     required this.matchmaking,
     required this.rooms,
     required this.roomChannels,
@@ -66,6 +67,7 @@ final class Services {
   final RewardsRepository rewards;
   final StoreRepository store;
   final OnlineRepository online;
+  final DevicesRepository devices;
   final MatchmakingRepository matchmaking;
   final RoomsRepository rooms;
   final RoomChannels roomChannels;

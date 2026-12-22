@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/router/app_screen.dart';
+import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_render/gn_game_render.dart';
 import 'package:gn_testing/gn_testing.dart';
@@ -23,6 +24,7 @@ void main() {
   setUpAll(() async {
     await loadFonts();
     await BoardGrain.carrom.load();
+    await loadAllLookArt();
   });
 
   late FakeServices fakes;
@@ -50,16 +52,40 @@ void main() {
     '/offline/kat',
   ];
 
+  Future<void> isLight(WidgetTester tester, String screen) async {
+    Look.base.wear(tester, fakes);
+    final app = await pumpApp(tester, fakes);
+    await app.open(screen);
+    // The first time, what is drawn once isn't there yet.
+    drawingWork(tester);
+    final work = drawingWork(tester);
+    expect(work.layers, lessThanOrEqualTo(_layers));
+    expect(work.blurs, lessThanOrEqualTo(_blurs));
+  }
+
   for (final screen in screens) {
-    testWidgets('$screen is light to draw', (tester) async {
-      Look.base.wear(tester, fakes);
-      final app = await pumpApp(tester, fakes);
-      await app.open(screen);
-      // The first time, what is drawn once isn't there yet.
-      drawingWork(tester);
-      final work = drawingWork(tester);
-      expect(work.layers, lessThanOrEqualTo(_layers));
-      expect(work.blurs, lessThanOrEqualTo(_blurs));
+    testWidgets(
+      '$screen is light to draw',
+      (tester) => isLight(tester, screen),
+    );
+  }
+
+  for (final id in ['onyx', 'mughal', 'truck']) {
+    group('wearing $id', () {
+      setUp(() {
+        final progress = fakes.progress.kept.value!;
+        fakes.progress.kept.value = progress.copyWith(
+          equipped: {'dice': id, 'theme': id, 'frame': id},
+          owned: {'dice:$id', 'theme:$id', 'frame:$id'},
+        );
+      });
+
+      for (final screen in screens) {
+        testWidgets(
+          '$screen is light to draw',
+          (tester) => isLight(tester, screen),
+        );
+      }
     });
   }
 }

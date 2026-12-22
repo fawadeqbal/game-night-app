@@ -6,6 +6,7 @@ import 'package:game_night/app/services.dart';
 import 'package:game_night/bootstrap/live_services.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
+import 'package:gn_domain/gn_domain.dart' show DeviceFacts, DevicePlatform;
 import 'package:gn_nearby/testing.dart';
 import 'package:http/http.dart' as http;
 
@@ -84,6 +85,7 @@ abstract final class LocalStack {
     sounds: FakeSounds(),
     voicePhone: FakeVoicePhone(),
     timeZone: () async => 'Asia/Karachi',
+    facts: () async => const DeviceFacts(platform: DevicePlatform.android),
     nearby: PretendAir(),
     proximity: PretendBump(),
     scanner: FakeScanner(),

@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
+import 'package:gn_design_system/src/looks/look_art.dart';
 
 /// Draws a small picture full of soft shadows once, and shows the same image
 /// wherever it is needed again. Phones draw a page anew for every frame it
@@ -13,6 +14,7 @@ class KeptPaint extends StatelessWidget {
     required this.painter,
     this.size = Size.zero,
     this.reach = 0,
+    this.art,
     this.child,
     super.key,
   });
@@ -26,6 +28,9 @@ class KeptPaint extends StatelessWidget {
   /// How far it draws outside of its box.
   final double reach;
 
+  /// What the picture is drawn from. It is drawn again once that is read.
+  final LookArt? art;
+
   /// On top of it. The picture is as big as this.
   final Widget? child;
 
@@ -36,6 +41,7 @@ class KeptPaint extends StatelessWidget {
       id,
       painter,
       reach: reach,
+      art: art,
       sharpness: MediaQuery.devicePixelRatioOf(context),
     ),
     child: child,
@@ -43,16 +49,18 @@ class KeptPaint extends StatelessWidget {
 }
 
 class _KeptPainter extends CustomPainter {
-  const _KeptPainter(
+  _KeptPainter(
     this.id,
     this.painter, {
     required this.reach,
     required this.sharpness,
-  });
+    this.art,
+  }) : super(repaint: art);
 
   final Object id;
   final CustomPainter painter;
   final double reach;
+  final LookArt? art;
 
   /// Pixels to the point.
   final double sharpness;
@@ -64,7 +72,7 @@ class _KeptPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
-    final key = (id, size, reach, sharpness);
+    final key = (id, size, reach, sharpness, art?.isLoaded);
     // Taken out and put back: the one that wasn't used for longest is first.
     final image = _kept.remove(key) ?? _draw(size);
     _kept[key] = image;

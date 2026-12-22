@@ -7,6 +7,7 @@ export 'src/account/help_page.dart';
 export 'src/account/player_name.dart';
 export 'src/config/app_config.dart';
 export 'src/config/coin_tables.dart';
+export 'src/devices/device_facts.dart';
 export 'src/economy/locker.dart';
 export 'src/economy/reward.dart';
 export 'src/economy/reward_total.dart';

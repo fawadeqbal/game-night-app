@@ -31,6 +31,7 @@ enum LookKind {
     'gold',
     'galaxy',
     'lava',
+    ..._premium,
   ]),
   theme([
     'classic',
@@ -45,6 +46,7 @@ enum LookKind {
     'wood',
     'galaxy',
     'arcade',
+    ..._premium,
   ]),
   frame(
     [
@@ -57,6 +59,7 @@ enum LookKind {
       'fire',
       'loyal',
       'champion',
+      ..._premium,
     ],
     quests: {
       'fire': LookQuest.winTen,
@@ -97,6 +100,10 @@ enum LookKind {
 
   const LookKind(this.ids, {this.quests = const {}});
 
+  /// Looks the server doesn't know until they go on sale, and which older apps
+  /// don't know.
+  static const _premium = ['onyx', 'mughal', 'truck'];
+
   final List<String> ids;
   final Map<String, LookQuest> quests;
 
@@ -105,7 +112,8 @@ enum LookKind {
   LookId look(String id) => LookId(name, id);
 
   /// This kind as it is for a player, without what can't be had any more.
-  /// Prices are missing until [prices] are known.
+  /// Prices are missing until [prices] are known, and with them the looks that
+  /// may not be on sale yet.
   List<LockerLook> forPlayer(Progress progress, PriceList? prices) => [
     for (final id in ids)
       if (LockerLook(
@@ -121,7 +129,7 @@ enum LookKind {
           case final mine
           when mine.isOwned ||
               mine.quest != null ||
-              !(prices?.looks[look(id)]?.retired ?? false))
+              !(prices?.looks[look(id)]?.retired ?? _premium.contains(id)))
         mine,
   ];
 }

@@ -1,6 +1,8 @@
 import 'package:gn_design_system/src/board/felt.dart';
 import 'package:gn_design_system/src/color/board_palette.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/looks/table_look.dart';
+import 'package:gn_design_system/src/looks/table_look_painter.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/widgets/baked_paint.dart';
 import 'package:material_ui/material_ui.dart';
@@ -100,40 +102,63 @@ class BoardShell extends StatelessWidget {
             cssShadow(0, 0, 0, c.accent.withValues(alpha: .6), spread: 3),
         ],
       ),
-      child: DecoratedBox(
-        decoration: BoxDecoration(color: c.rim, borderRadius: outer),
-        child: Padding(
-          padding: EdgeInsets.all(kind.rim),
-          child: ClipRRect(
-            borderRadius: inner,
-            child: Stack(
-              fit: StackFit.passthrough,
-              children: [
-                Felt(
-                  child: Padding(
-                    padding: EdgeInsets.all(kind.padding),
-                    child: child,
+      child: switch (c.board.table) {
+        final look? => _look(context, look),
+        null => DecoratedBox(
+          decoration: BoxDecoration(color: c.rim, borderRadius: outer),
+          child: Padding(
+            padding: EdgeInsets.all(kind.rim),
+            child: ClipRRect(
+              borderRadius: inner,
+              child: Stack(
+                fit: StackFit.passthrough,
+                children: [
+                  Felt(
+                    child: Padding(
+                      padding: EdgeInsets.all(kind.padding),
+                      child: child,
+                    ),
                   ),
-                ),
-                Positioned.fill(
-                  child: IgnorePointer(
-                    child: BakedPaint(
-                      _ShellPainter(
-                        kind: kind,
-                        // Arcade's inner shadow is 60 px, 50% on both shapes.
-                        inset: arcade ? 60 : kind.inset,
-                        insetAlpha: arcade ? .5 : kind.insetAlpha,
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: BakedPaint(
+                        _ShellPainter(
+                          kind: kind,
+                          // Arcade's inner shadow is 60 px, 50% on both shapes.
+                          inset: arcade ? 60 : kind.inset,
+                          insetAlpha: arcade ? .5 : kind.insetAlpha,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      },
+    );
+  }
+
+  /// A premium board's table, on which the child has as much room.
+  Widget _look(BuildContext context, TableLook look) => Stack(
+    fit: StackFit.passthrough,
+    children: [
+      Positioned.fill(
+        child: ListenableBuilder(
+          listenable: look.onTableArt,
+          builder: (context, _) => BakedPaint(
+            TableLookPainter(
+              look,
+              radius: kind.radius,
+              isDark: Theme.of(context).brightness == Brightness.dark,
             ),
           ),
         ),
       ),
-    );
-  }
+      Padding(padding: EdgeInsets.all(kind.rim + kind.padding), child: child),
+    ],
+  );
 }
 
 class _ShellPainter extends CustomPainter {
