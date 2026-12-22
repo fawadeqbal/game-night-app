@@ -69,6 +69,9 @@ jobs:
           # Release builds run Android lint, which calls List.removeLast() and
           # so crashes on anything older than Java 21.
           java-version: 21
+          # Maven turns runners away that download too much. CI on main keeps
+          # this same cache warm.
+          cache: gradle
 
       - name: Create a throwaway key (pull requests only)
         if: github.event_name == 'pull_request'
