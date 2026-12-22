@@ -605,7 +605,8 @@ $RewardCopyWith<$Res> get reward {
 /// @nodoc
 mixin _$Activity {
 
- String get id; ActivityKind get kind; String get title; String get icon; Reward get reward; int get tier; int get goal; int get progress; bool get claimed;
+ String get id; ActivityKind get kind; String get title; String get icon; Reward get reward; int get tier; int get goal; int get progress; bool get claimed;/// What it counts, such as `games`. The tiers of a milestone share it.
+ String get metric;
 /// Create a copy of Activity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -617,20 +618,20 @@ $ActivityCopyWith<Activity> get copyWith => _$ActivityCopyWithImpl<Activity>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as Activity;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Activity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.icon, _this.icon) || other.icon == _this.icon)&&(identical(other.reward, _this.reward) || other.reward == _this.reward)&&(identical(other.tier, _this.tier) || other.tier == _this.tier)&&(identical(other.goal, _this.goal) || other.goal == _this.goal)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.claimed, _this.claimed) || other.claimed == _this.claimed));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Activity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.icon, _this.icon) || other.icon == _this.icon)&&(identical(other.reward, _this.reward) || other.reward == _this.reward)&&(identical(other.tier, _this.tier) || other.tier == _this.tier)&&(identical(other.goal, _this.goal) || other.goal == _this.goal)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.claimed, _this.claimed) || other.claimed == _this.claimed)&&(identical(other.metric, _this.metric) || other.metric == _this.metric));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Activity;
-  return Object.hash(runtimeType,_this.id,_this.kind,_this.title,_this.icon,_this.reward,_this.tier,_this.goal,_this.progress,_this.claimed);
+  return Object.hash(runtimeType,_this.id,_this.kind,_this.title,_this.icon,_this.reward,_this.tier,_this.goal,_this.progress,_this.claimed,_this.metric);
 }
 
 @override
 String toString() {
   final _this = this as Activity;
-  return 'Activity(id: ${_this.id}, kind: ${_this.kind}, title: ${_this.title}, icon: ${_this.icon}, reward: ${_this.reward}, tier: ${_this.tier}, goal: ${_this.goal}, progress: ${_this.progress}, claimed: ${_this.claimed})';
+  return 'Activity(id: ${_this.id}, kind: ${_this.kind}, title: ${_this.title}, icon: ${_this.icon}, reward: ${_this.reward}, tier: ${_this.tier}, goal: ${_this.goal}, progress: ${_this.progress}, claimed: ${_this.claimed}, metric: ${_this.metric})';
 }
 
 
@@ -641,7 +642,7 @@ abstract mixin class $ActivityCopyWith<$Res>  {
   factory $ActivityCopyWith(Activity value, $Res Function(Activity) _then) = _$ActivityCopyWithImpl;
 @useResult
 $Res call({
- String id, ActivityKind kind, String title, String icon, Reward reward, int tier, int goal, int progress, bool claimed
+ String id, ActivityKind kind, String title, String icon, Reward reward, int tier, int goal, int progress, bool claimed, String metric
 });
 
 
@@ -658,7 +659,7 @@ class _$ActivityCopyWithImpl<$Res>
 
 /// Create a copy of Activity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? icon = null,Object? reward = null,Object? tier = null,Object? goal = null,Object? progress = null,Object? claimed = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? icon = null,Object? reward = null,Object? tier = null,Object? goal = null,Object? progress = null,Object? claimed = null,Object? metric = null,}) {
   return _then(Activity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -669,7 +670,8 @@ as Reward,tier: null == tier ? _self.tier : tier // ignore: cast_nullable_to_non
 as int,goal: null == goal ? _self.goal : goal // ignore: cast_nullable_to_non_nullable
 as int,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as int,claimed: null == claimed ? _self.claimed : claimed // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,metric: null == metric ? _self.metric : metric // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 /// Create a copy of Activity
@@ -763,10 +765,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  ActivityKind kind,  String title,  String icon,  Reward reward,  int tier,  int goal,  int progress,  bool claimed)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  ActivityKind kind,  String title,  String icon,  Reward reward,  int tier,  int goal,  int progress,  bool claimed,  String metric)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Activity() when $default != null:
-return $default(_that.id,_that.kind,_that.title,_that.icon,_that.reward,_that.tier,_that.goal,_that.progress,_that.claimed);case _:
+return $default(_that.id,_that.kind,_that.title,_that.icon,_that.reward,_that.tier,_that.goal,_that.progress,_that.claimed,_that.metric);case _:
   return orElse();
 
 }
@@ -784,10 +786,10 @@ return $default(_that.id,_that.kind,_that.title,_that.icon,_that.reward,_that.ti
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  ActivityKind kind,  String title,  String icon,  Reward reward,  int tier,  int goal,  int progress,  bool claimed)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  ActivityKind kind,  String title,  String icon,  Reward reward,  int tier,  int goal,  int progress,  bool claimed,  String metric)  $default,) {final _that = this;
 switch (_that) {
 case _Activity():
-return $default(_that.id,_that.kind,_that.title,_that.icon,_that.reward,_that.tier,_that.goal,_that.progress,_that.claimed);case _:
+return $default(_that.id,_that.kind,_that.title,_that.icon,_that.reward,_that.tier,_that.goal,_that.progress,_that.claimed,_that.metric);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -804,10 +806,10 @@ return $default(_that.id,_that.kind,_that.title,_that.icon,_that.reward,_that.ti
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  ActivityKind kind,  String title,  String icon,  Reward reward,  int tier,  int goal,  int progress,  bool claimed)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  ActivityKind kind,  String title,  String icon,  Reward reward,  int tier,  int goal,  int progress,  bool claimed,  String metric)?  $default,) {final _that = this;
 switch (_that) {
 case _Activity() when $default != null:
-return $default(_that.id,_that.kind,_that.title,_that.icon,_that.reward,_that.tier,_that.goal,_that.progress,_that.claimed);case _:
+return $default(_that.id,_that.kind,_that.title,_that.icon,_that.reward,_that.tier,_that.goal,_that.progress,_that.claimed,_that.metric);case _:
   return null;
 
 }
@@ -819,7 +821,7 @@ return $default(_that.id,_that.kind,_that.title,_that.icon,_that.reward,_that.ti
 
 
 class _Activity extends Activity {
-  const _Activity({required this.id, required this.kind, required this.title, required this.icon, required this.reward, this.tier = 1, this.goal = 1, this.progress = 1, this.claimed = false}): super._();
+  const _Activity({required this.id, required this.kind, required this.title, required this.icon, required this.reward, this.tier = 1, this.goal = 1, this.progress = 1, this.claimed = false, this.metric = ''}): super._();
   
 
 @override final  String id;
@@ -831,6 +833,8 @@ class _Activity extends Activity {
 @override@JsonKey() final  int goal;
 @override@JsonKey() final  int progress;
 @override@JsonKey() final  bool claimed;
+/// What it counts, such as `games`. The tiers of a milestone share it.
+@override@JsonKey() final  String metric;
 
 /// Create a copy of Activity
 /// with the given fields replaced by the non-null parameter values.
@@ -842,18 +846,18 @@ _$ActivityCopyWith<_Activity> get copyWith => __$ActivityCopyWithImpl<_Activity>
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Activity&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.title, title) || other.title == title)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.reward, reward) || other.reward == reward)&&(identical(other.tier, tier) || other.tier == tier)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.claimed, claimed) || other.claimed == claimed));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Activity&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.title, title) || other.title == title)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.reward, reward) || other.reward == reward)&&(identical(other.tier, tier) || other.tier == tier)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.claimed, claimed) || other.claimed == claimed)&&(identical(other.metric, metric) || other.metric == metric));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,kind,title,icon,reward,tier,goal,progress,claimed);
+    return Object.hash(runtimeType,id,kind,title,icon,reward,tier,goal,progress,claimed,metric);
 }
 
 @override
 String toString() {
-    return 'Activity(id: $id, kind: $kind, title: $title, icon: $icon, reward: $reward, tier: $tier, goal: $goal, progress: $progress, claimed: $claimed)';
+    return 'Activity(id: $id, kind: $kind, title: $title, icon: $icon, reward: $reward, tier: $tier, goal: $goal, progress: $progress, claimed: $claimed, metric: $metric)';
 }
 
 
@@ -864,7 +868,7 @@ abstract mixin class _$ActivityCopyWith<$Res> implements $ActivityCopyWith<$Res>
   factory _$ActivityCopyWith(_Activity value, $Res Function(_Activity) _then) = __$ActivityCopyWithImpl;
 @override @useResult
 $Res call({
- String id, ActivityKind kind, String title, String icon, Reward reward, int tier, int goal, int progress, bool claimed
+ String id, ActivityKind kind, String title, String icon, Reward reward, int tier, int goal, int progress, bool claimed, String metric
 });
 
 
@@ -881,7 +885,7 @@ class __$ActivityCopyWithImpl<$Res>
 
 /// Create a copy of Activity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? icon = null,Object? reward = null,Object? tier = null,Object? goal = null,Object? progress = null,Object? claimed = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? icon = null,Object? reward = null,Object? tier = null,Object? goal = null,Object? progress = null,Object? claimed = null,Object? metric = null,}) {
   return _then(_Activity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -892,7 +896,8 @@ as Reward,tier: null == tier ? _self.tier : tier // ignore: cast_nullable_to_non
 as int,goal: null == goal ? _self.goal : goal // ignore: cast_nullable_to_non_nullable
 as int,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as int,claimed: null == claimed ? _self.claimed : claimed // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,metric: null == metric ? _self.metric : metric // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 
@@ -1109,8 +1114,8 @@ return $default(_that.all,_that.dayEnds,_that.weekEnds);case _:
 /// @nodoc
 
 
-class _Activities implements Activities {
-  const _Activities({required  List<Activity> all, required this.dayEnds, required this.weekEnds}): _all = all;
+class _Activities extends Activities {
+  const _Activities({required  List<Activity> all, required this.dayEnds, required this.weekEnds}): _all = all,super._();
   
 
  final  List<Activity> _all;
@@ -1389,8 +1394,8 @@ return $default(_that.month,_that.today,_that.claims,_that.claimedToday,_that.da
 /// @nodoc
 
 
-class _RewardCalendar implements RewardCalendar {
-  const _RewardCalendar({required this.month, required this.today, required this.claims, required this.claimedToday, required  List<CalendarDay> days}): _days = days;
+class _RewardCalendar extends RewardCalendar {
+  const _RewardCalendar({required this.month, required this.today, required this.claims, required this.claimedToday, required  List<CalendarDay> days}): _days = days,super._();
   
 
 /// Such as `2026-12`.

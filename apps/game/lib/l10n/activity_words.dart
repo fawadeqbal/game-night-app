@@ -1,3 +1,4 @@
+import 'package:game_night/features/results/result_words.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -36,6 +37,21 @@ extension ActivityWords on AppLocalizations {
       _ => title,
     };
   }
+
+  /// A picture and what to do for one of today's challenges.
+  (String emoji, String words) challenge(String id) => (
+    switch (id) {
+      'win2' => '🏅',
+      'dsix2' => '🎯',
+      'lastroll' => '😮',
+      'chain1' => '⚡',
+      'score20' => '🎰',
+      'ladders3' => '🪜',
+      'snakewin' => '🐍',
+      _ => '🎲',
+    },
+    challengeName(id) ?? chalUnknown,
+  );
 
   String activityKind(Activity activity) => switch (activity.kind) {
     ActivityKind.daily => activityDaily,

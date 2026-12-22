@@ -80,6 +80,21 @@ void playerContracts() {
     (await sara.history.diceFairness()).value;
   });
 
+  test('Lucky dice: kept dice stay, and the play is there again', () async {
+    final play = (await sara.progress.startLucky()).value;
+    expect(play.dice, hasLength(3));
+    expect((play.rollsLeft, play.playsLeft, play.isDone), (2, 2, false));
+    final again = (await sara.progress.rollLucky(play.id, {0, 2})).value;
+    expect((again.dice[0], again.dice[2]), (play.dice[0], play.dice[2]));
+    final open = (await sara.progress.mine().load()).value.lucky;
+    expect(open?.dice, again.dice);
+    expect(open?.rollsLeft, 1);
+    final done = (await sara.progress.cashLucky(play.id)).value;
+    expect(done.isDone, isTrue);
+    expect((done.hand, done.reward.money), (again.hand, again.reward.money));
+    expect((await sara.progress.mine().load()).value.lucky, isNull);
+  });
+
   test('buying, wearing and opening', () async {
     await ali.give(coins: 100000, gems: 1000);
     final prices = (await ali.store.prices().load()).value;

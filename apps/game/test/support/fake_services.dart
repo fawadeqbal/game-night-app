@@ -145,6 +145,44 @@ final class FakeProgress extends Fake implements ProgressRepository {
   @override
   Kept<Progress> mine() => kept;
 
+  Failure? failure;
+
+  Future<Result<T>> _do<T>(String what, T answer) async {
+    if (failure case final failure?) return Err(failure);
+    done.add(what);
+    return Ok(answer);
+  }
+
+  /// What the daily reward gives.
+  DailyReward daily = const DailyReward(
+    day: 1,
+    money: Money(coins: 20),
+    xp: 0,
+    streak: 1,
+    freezesUsed: 0,
+  );
+
+  @override
+  Future<Result<DailyReward>> claimDaily() => _do('daily', daily);
+
+  /// The answers to rolling and cashing in, in order.
+  final plays = <LuckyPlay>[];
+
+  @override
+  Future<Result<LuckyPlay>> startLucky() => _do('start', plays.removeAt(0));
+
+  @override
+  Future<Result<LuckyPlay>> rollLucky(String playId, Set<int> kept) =>
+      _do('roll $playId keeping ${kept.join(' ')}', plays.removeAt(0));
+
+  @override
+  Future<Result<LuckyPlay>> cashLucky(String playId) =>
+      _do('cash $playId', plays.removeAt(0));
+
+  @override
+  Future<Result<Progress>> swapChallenge(String challengeId) =>
+      _do('swap $challengeId', kept.value!);
+
   @override
   Stream<List<WalletEntry>> watchWallet() => walletKept.watch();
 
@@ -200,6 +238,21 @@ final class FakeHistory extends Fake implements HistoryRepository {
 }
 
 final class FakeRewards extends Fake implements RewardsRepository {
+  final invited = FakeKept<Invites>();
+
+  /// The codes used.
+  final codes = <String>[];
+
+  @override
+  Kept<Invites> invites() => invited;
+
+  @override
+  Future<Result<Invites>> redeemInvite(String code) async {
+    if (failure case final failure?) return Err(failure);
+    codes.add(code);
+    return Ok(invited.value!);
+  }
+
   final month = FakeKept<RewardCalendar>();
 
   @override
@@ -228,6 +281,11 @@ final class FakeRewards extends Fake implements RewardsRepository {
     taken.add(what);
     return Ok(gives);
   }
+
+  @override
+  Future<Result<CalendarDay>> collectCalendar() async =>
+      (await _take('calendar'))
+          .map((reward) => CalendarDay(day: 9, reward: reward, rare: false));
 
   @override
   Future<Result<Reward>> collectAll() => _take('all');

@@ -52,6 +52,29 @@ void main() {
         }),
       );
 
+  test('reads a play of the Lucky dice, open and cashed in', () async {
+    const open = {
+      'id': 'p1',
+      'dice': [1, 2, 3],
+      'rerolls': 2,
+      'done': false,
+      'prize': null,
+      'preview': {'kind': 'straight', 'coins': 60, 'gems': 0, 'item': true},
+      'plays_left': 2,
+    };
+    final play = (await answering(open).rollLucky('p1', {0, 2})).value;
+    expect(play.hand, LuckyHand.straight);
+    expect(play.reward, const Reward(money: Money(coins: 60)));
+    expect(sent.body, contains('[true,false,true]'));
+
+    final done = await answering({
+      ...open,
+      'done': true,
+      'prize': {'kind': 'straight', 'coins': 60, 'gems': 0, 'item': 'boost'},
+    }).cashLucky('p1');
+    expect(done.value.reward.items, {'boost': 1});
+  });
+
   test('reads everything the player has earned', () async {
     final progress = (await answering(_progress).mine().load()).value;
     expect(progress.balance, const Money(coins: 25, gems: 5));

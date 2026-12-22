@@ -138,11 +138,13 @@ class XpBar extends StatelessWidget {
   }) : _isOnCard = false;
 
   /// On a light card, as wide as it can be (`.rkinfo .xp`).
-  const XpBar.onCard({required this.progress, super.key})
-    : gold = false,
-      height = 10,
-      maxWidth = double.infinity,
-      _isOnCard = true;
+  const XpBar.onCard({
+    required this.progress,
+    this.gold = false,
+    this.height = 10,
+    super.key,
+  }) : maxWidth = double.infinity,
+       _isOnCard = true;
 
   /// 0 to 1.
   final double progress;

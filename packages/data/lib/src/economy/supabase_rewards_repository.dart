@@ -125,6 +125,7 @@ Activity _activity(Json row) => Activity(
   goal: row.integer('goal'),
   progress: row.integer('progress'),
   claimed: row.flag('claimed'),
+  metric: row.textOrNull('metric') ?? '',
 );
 
 Invites _invites(Object? answer) {

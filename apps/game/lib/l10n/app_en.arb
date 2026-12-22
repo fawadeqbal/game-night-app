@@ -6204,5 +6204,424 @@
         "type": "String"
       }
     }
-  }
+  },
+  "actTabDaily": "Daily",
+  "actTabWeekly": "Weekly",
+  "actTabMilestones": "Milestones",
+  "actMissions": "Daily missions",
+  "actThisWeek": "This week",
+  "actForGood": "For good",
+  "actResets": "Resets in {time}",
+  "@actResets": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actClaimed": "Claimed",
+  "actTier": "Tier {tier} of {all}",
+  "@actTier": {
+    "placeholders": {
+      "all": {
+        "type": "String"
+      },
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "actTiersDone": "All tiers done",
+  "dailyTitle": "Daily reward, day {day}",
+  "@dailyTitle": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyStreak": "{n, plural, one{1-day streak 🔥} other{{n}-day streak 🔥}}",
+  "@dailyStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyCoins": "{coins} coins",
+  "@dailyCoins": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "dailySeven": "{coins} coins, {gems} gems and 100 XP",
+  "@dailySeven": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "gems": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyTomorrow": "Come back tomorrow for the next reward",
+  "dailyFreeze": "{n, plural, one{🧊 You missed a day. A streak freeze keeps your streak when you claim.} other{🧊 You missed {n} days. {n} streak freezes keep your streak when you claim.}}",
+  "@dailyFreeze": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGot": "Day {day} reward",
+  "@dailyGot": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dailySaved": "Day {day} reward. A freeze saved your streak!",
+  "@dailySaved": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "luckyPlaysLeft": "{n, plural, =0{New plays tomorrow} one{1 free play left today} other{{n} free plays left today}}",
+  "@luckyPlaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "luckyPlay": "Play",
+  "luckyOpen": "Open",
+  "calTitle": "{month} calendar",
+  "@calTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "calDayReady": "Day {day} is ready",
+  "@calDayReady": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calDayRare": "Day {day} is ready: a rare reward!",
+  "@calDayRare": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calAllDone": "You collected every reward this month",
+  "calNextRare": "Next rare reward on day {day}",
+  "@calNextRare": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calTomorrow": "Come back tomorrow",
+  "chalTitle": "Today's challenges",
+  "chalSwapsLeft": "{n, plural, =0{No swaps left today} one{1 swap left today} other{{n} swaps left today}}",
+  "@chalSwapsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chalFinish": "{n, plural, one{Finish all 3 for 1 gem.} other{Finish all 3 for {n} gems.}}",
+  "@chalFinish": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chalFree": "Free swap",
+  "chalItem": "Swap (uses 🔄)",
+  "chalGems": "Swap for {gems} gems",
+  "@chalGems": {
+    "placeholders": {
+      "gems": {
+        "type": "String"
+      }
+    }
+  },
+  "chalSure": "Tap to spend {gems} gems",
+  "@chalSure": {
+    "placeholders": {
+      "gems": {
+        "type": "String"
+      }
+    }
+  },
+  "chalSwapped": "New challenge",
+  "chalDone": "Done",
+  "chalXp": "+{xp} XP",
+  "@chalXp": {
+    "placeholders": {
+      "xp": {
+        "type": "String"
+      }
+    }
+  },
+  "chalUnknown": "A new kind of challenge. Update the app to see it.",
+  "calDay": "Day {day}",
+  "@calDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calAll": "All done!",
+  "calSeeYou": "See you tomorrow",
+  "calToday": "Your reward for today",
+  "calRareWaits": "A rare reward is waiting",
+  "calCollected": "{claims} of {all} collected",
+  "@calCollected": {
+    "placeholders": {
+      "all": {
+        "type": "String"
+      },
+      "claims": {
+        "type": "String"
+      }
+    }
+  },
+  "calNote": "Claim one reward each day you play. Missed days aren't lost: you always get the next one. A new calendar starts on the 1st.",
+  "calRare": "Rare",
+  "calOwned": "{n, plural, one{Owned: +1 gem} other{Owned: +{n} gems}}",
+  "@calOwned": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "calUnlocked": "{name} unlocked!",
+  "@calUnlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calDupe": "You have {name}, so gems instead",
+  "@calDupe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calGems": "{n, plural, one{1 gem} other{{n} gems}}",
+  "@calGems": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "calItems": "{count} × {name}",
+  "@calItems": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calTakenSpoken": "collected",
+  "calNowSpoken": "ready now",
+  "luckyHow": "Roll 3 dice. Tap any dice to keep them, roll the rest up to 2 more times, then cash in.",
+  "luckySixes": "Three sixes!",
+  "luckyTriple": "Triple!",
+  "luckyStraight": "Straight!",
+  "luckyPair": "Pair",
+  "luckyNone": "No match",
+  "luckySixesPays": "150 coins and 3 gems",
+  "luckyTriplePays": "80 coins and 2 gems",
+  "luckyStraightPays": "60 coins and a free item",
+  "luckyPairPays": "30 coins",
+  "luckyNonePays": "Coins equal to your dice total",
+  "luckyRoll": "{n, plural, one{Roll · 1 free play left} other{Roll · {n} free plays left}}",
+  "@luckyRoll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "luckyAgain": "{n, plural, one{Play again, 1 left} other{Play again, {n} left}}",
+  "@luckyAgain": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "luckyReroll": "{n, plural, one{Roll again, 1 left} other{Roll again, {n} left}}",
+  "@luckyReroll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "luckyCash": "Cash in",
+  "luckyKeep": "Keep",
+  "luckyKept": "Kept",
+  "luckyTapToKeep": "Tap dice to keep them, then roll the rest.",
+  "luckyAllKept": "Let go of at least one die to roll again.",
+  "luckyOver": "That's your 3 plays today. Come back tomorrow!",
+  "luckyDie": "Die {at}: {face}",
+  "@luckyDie": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      },
+      "face": {
+        "type": "String"
+      }
+    }
+  },
+  "refTitle": "Invite friends. You both win.",
+  "refYouGet": "For every friend who joins with your code and plays, you get up to",
+  "refTheyGet": "and your friend gets",
+  "refCode": "Your invite code",
+  "refCodeSpoken": "Your invite code: {code}. Tap to copy.",
+  "@refCodeSpoken": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "refLinkTitle": "Play with me on Game Night",
+  "refText": "Play dice games with me on Game Night! Use my invite code {code} and we both get coins, gems and lucky boxes: {link}",
+  "@refText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "refSave": "Save your progress to get your invite code",
+  "refBy": "You were invited by",
+  "refHow": "How it works",
+  "refToStash": "Rewards go to your stash",
+  "refYou": "You get",
+  "refThey": "They get",
+  "refStepJoin": "Your friend joins with your code",
+  "refStepPlay": "Your friend plays 3 games",
+  "refStepLevel": "Your friend reaches level 5",
+  "refFriends": "Your friends",
+  "refCounts": "{joined} joined, {played} played",
+  "@refCounts": {
+    "placeholders": {
+      "joined": {
+        "type": "String"
+      },
+      "played": {
+        "type": "String"
+      }
+    }
+  },
+  "refNobody": "Nobody yet. Send your link to a friend. When they join, you both get your first rewards straight away.",
+  "refJoined": "Joined",
+  "refGames": "{done}/3 games",
+  "@refGames": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "refLevel": "Level {level}/5",
+  "@refLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "refMilestones": "Invite milestones",
+  "refMilestonesNote": "A friend counts once they've played 3 games. Claim each tier to unlock the next.",
+  "refGot": "Got an invite code?",
+  "refGotNote": "New players can use a friend's code until {day}. You both get rewards.",
+  "@refGotNote": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refUse": "Use code",
+  "refWrong": "Invite codes have 6 letters and numbers.",
+  "refWelcome": "Your welcome gift is in the stash",
+  "refMost": "Up to {most} friends can use one code. Coins, gems and boxes are play money.",
+  "@refMost": {
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "refTheyInvited": "{name} invited you",
+  "@refTheyInvited": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "refNotFound": "Invite not found",
+  "refNotFoundBody": "No player has the invite code {code}. Check it with your friend.",
+  "@refNotFoundBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "refMine": "This is your invite link",
+  "refMineBody": "Send it to friends. When they join, you both get rewards.",
+  "refSee": "See your invites",
+  "refGuestBody": "Save your progress to get your welcome gift. You're playing as a guest right now.",
+  "refGuestSave": "Save progress and claim",
+  "refTakeBody": "You become friends, and your welcome gift goes to your stash.",
+  "refTake": "Accept and get the gift",
+  "refDone": "Welcome! You and {name} are friends now",
+  "@refDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "refDoneBody": "Your welcome gift is waiting in the stash.",
+  "refOpenStash": "Open the stash",
+  "refOwn": "Invite your own friends"
 }

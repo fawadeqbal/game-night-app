@@ -39,6 +39,28 @@ final class SupabaseProgressRepository implements ProgressRepository {
   );
 
   @override
+  Future<Result<LuckyPlay>> startLucky() =>
+      _backend.rpc('lucky_start', decode: luckyFromJson);
+
+  @override
+  Future<Result<LuckyPlay>> rollLucky(String playId, Set<int> kept) =>
+      _backend.rpc(
+        'lucky_reroll',
+        params: {
+          'p_id': playId,
+          'p_keep': [for (var i = 0; i < 3; i++) kept.contains(i)],
+        },
+        decode: luckyFromJson,
+      );
+
+  @override
+  Future<Result<LuckyPlay>> cashLucky(String playId) => _backend.rpc(
+    'lucky_cash',
+    params: {'p_id': playId},
+    decode: luckyFromJson,
+  );
+
+  @override
   Stream<List<WalletEntry>> watchWallet() => _backend.copies!.inbox
       .watchWallet()
       .map((rows) => [for (final row in rows) _walletEntry(row.body)]);
@@ -71,6 +93,28 @@ WalletEntry _walletEntry(Json row) => WalletEntry(
 Money moneyFromJson(Json json) =>
     Money(coins: json.integer('coins'), gems: json.integer('gems'));
 
+/// A play of the Lucky dice.
+LuckyPlay luckyFromJson(Object? answer) {
+  final json = asJson(answer);
+  final isDone = json.flag('done');
+  final prize = asJson(isDone ? json['prize'] : json['preview']);
+  return LuckyPlay(
+    id: json.text('id'),
+    dice: [for (final face in json['dice']! as List) (face as num).toInt()],
+    rollsLeft: json.integer('rerolls'),
+    hand: LuckyHand.values.asNameMap()[prize['kind']] ?? LuckyHand.none,
+    reward: Reward(
+      money: moneyFromJson(prize),
+      items: {
+        // Until it is cashed in, this only says that there will be one.
+        if (prize['item'] case final String item) item: 1,
+      },
+    ),
+    isDone: isDone,
+    playsLeft: json.integer('plays_left'),
+  );
+}
+
 /// Reads `my_progress`, which several other functions also answer with.
 Progress progressFromJson(Object? answer) {
   final json = asJson(answer);
@@ -84,6 +128,7 @@ Progress progressFromJson(Object? answer) {
     claimedToday: json.flag('claimed_today'),
     nextRewardDay: json['next_day'] as int?,
     luckyLeft: json['lucky_left'] as int? ?? 0,
+    lucky: json['lucky'] == null ? null : luckyFromJson(json['lucky']),
     freezesNeeded: json.integer('freeze_needed'),
     challenges: asList(
       json['challenges'],

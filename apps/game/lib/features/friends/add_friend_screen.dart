@@ -4,29 +4,15 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/copies.dart';
 import 'package:game_night/app/player_avatar.dart';
-import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
+import 'package:game_night/features/friends/code_owner.dart';
 import 'package:game_night/features/friends/friend_actions.dart';
 import 'package:game_night/features/friends/invite_friend_sheet.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
-import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
-
-final _ownerProvider = NotifierProvider.autoDispose
-    .family<_Owner, CopyView<Person?>, String>(_Owner.new);
-
-final class _Owner extends LiveNotifier<Person?> {
-  _Owner(this.code);
-
-  final String code;
-
-  @override
-  Future<Result<Person?>> ask() =>
-      ref.read(servicesProvider).friends.byCode(code);
-}
 
 /// Who a friend link belongs to.
 class AddFriendScreen extends StatelessWidget {
@@ -43,7 +29,7 @@ class AddFriendScreen extends StatelessWidget {
       onBack: navigation.back,
       maxWidth: GamePage.mid,
       child: CopyArea(
-        _ownerProvider(code),
+        codeOwnerProvider(code),
         icon: GameIcons.friends,
         builder: (person) => GameCard(
           child: Column(

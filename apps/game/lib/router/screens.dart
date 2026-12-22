@@ -2,9 +2,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/activities/activities_screen.dart';
 import 'package:game_night/features/auth/name_screen.dart';
 import 'package:game_night/features/auth/save_screen.dart';
 import 'package:game_night/features/auth/sign_in_screen.dart';
+import 'package:game_night/features/calendar/calendar_screen.dart';
 import 'package:game_night/features/clubs/club_screen.dart';
 import 'package:game_night/features/clubs/clubs_screen.dart';
 import 'package:game_night/features/clubs/join_club_screen.dart';
@@ -14,11 +16,14 @@ import 'package:game_night/features/history/history_screen.dart';
 import 'package:game_night/features/history/scorecard_screen.dart';
 import 'package:game_night/features/home/home_screen.dart';
 import 'package:game_night/features/inventory/inventory_screen.dart';
+import 'package:game_night/features/invites/invited_screen.dart';
+import 'package:game_night/features/invites/invites_screen.dart';
 import 'package:game_night/features/join/join_screen.dart';
 import 'package:game_night/features/leaderboard/leaderboard_screen.dart';
 import 'package:game_night/features/local/local_gate.dart';
 import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/locker/locker_screen.dart';
+import 'package:game_night/features/lucky/lucky_screen.dart';
 import 'package:game_night/features/nearby/nearby_screen.dart';
 import 'package:game_night/features/new_room/choose_game_screen.dart';
 import 'package:game_night/features/new_room/new_room_gate.dart';
@@ -152,6 +157,14 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     },
     AppScreen.inventory => const InventoryScreen(),
     AppScreen.wallet => const WalletScreen(),
+    AppScreen.activities => ActivitiesScreen(widget.argument),
+    AppScreen.calendar => const CalendarScreen(),
+    AppScreen.lucky => const LuckyScreen(),
+    AppScreen.invite => const InvitesScreen(),
+    AppScreen.invited => switch (widget.argument) {
+      final code? => InvitedScreen(code, key: ValueKey(code)),
+      null => const InvitesScreen(),
+    },
     AppScreen.stash => const StashScreen(),
     AppScreen.store => StoreScreen(widget.argument),
     AppScreen.shop => LockerScreen(widget.argument),
@@ -167,6 +180,5 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
       final id? => ClipScreen(id, key: ValueKey(id)),
       null => NotReadyScreen(screen),
     },
-    _ => NotReadyScreen(screen),
   };
 }

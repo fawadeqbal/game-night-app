@@ -18,6 +18,7 @@ class GameTabs<T> extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.columns = 2,
+    this.counts = const {},
     super.key,
   });
 
@@ -25,6 +26,9 @@ class GameTabs<T> extends StatelessWidget {
   final T value;
   final ValueChanged<T> onChanged;
   final int columns;
+
+  /// How much waits behind some of them. None is not shown.
+  final Map<T, int> counts;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
@@ -47,6 +51,8 @@ class GameTabs<T> extends StatelessWidget {
               height: 42,
               radius: 11,
               size: FontSizes.bodyL,
+              count: counts[key] ?? 0,
+              isAlert: true,
             ),
         ],
       ),
@@ -182,6 +188,7 @@ class _Tab extends StatelessWidget {
     required this.size,
     this.side = Space.x6,
     this.count = 0,
+    this.isAlert = false,
     this.fill,
   });
 
@@ -195,6 +202,9 @@ class _Tab extends StatelessWidget {
   /// Left and right of [name].
   final double side;
   final int count;
+
+  /// [count] is something to do, not something that goes on.
+  final bool isAlert;
   final Color? fill;
 
   @override
@@ -239,7 +249,10 @@ class _Tab extends StatelessWidget {
                             ),
                       ),
                     ),
-                    if (count > 0) CountBadge.live(count: count),
+                    if (count > 0)
+                      isAlert
+                          ? CountBadge(count: count, size: 18)
+                          : CountBadge.live(count: count),
                   ],
                 ),
               ),
