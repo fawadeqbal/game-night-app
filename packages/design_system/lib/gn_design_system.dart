@@ -53,6 +53,7 @@ export 'src/widgets/big_button.dart';
 export 'src/widgets/card_text.dart';
 export 'src/widgets/chips.dart';
 export 'src/widgets/choices.dart';
+export 'src/widgets/connection_bar.dart';
 export 'src/widgets/currency_icons.dart';
 export 'src/widgets/face_bars.dart';
 export 'src/widgets/form.dart';

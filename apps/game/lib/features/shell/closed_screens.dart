@@ -39,6 +39,38 @@ class GuestGateScreen extends StatelessWidget {
   }
 }
 
+/// Something that needs a connection, opened without one, and the games that
+/// don't. The screen opens by itself once the phone is back online.
+class NeedsOnlineScreen extends StatelessWidget {
+  const NeedsOnlineScreen(this.screen, {super.key});
+
+  final AppScreen screen;
+
+  @override
+  Widget build(BuildContext context) {
+    final words = AppLocalizations.of(context);
+    void open(AppScreen screen) => AppNavigation.of(context).open(screen.path);
+    return _ClosedScreen(
+      bar: words.screenName(screen),
+      title: words.needsOnline(words.screenName(screen)),
+      body: words.needsOnlineBody,
+      buttons: [
+        GameButton(
+          label: words.titleCpu,
+          kind: GameButtonKind.gold,
+          onPressed: () => open(AppScreen.cpu),
+        ),
+        GameButton(
+          label: words.passThePhone,
+          kind: GameButtonKind.secondary,
+          fullWidth: true,
+          onPressed: () => open(AppScreen.offline),
+        ),
+      ],
+    );
+  }
+}
+
 /// A feature the team switched off for a while.
 class FeatureOffScreen extends StatelessWidget {
   const FeatureOffScreen(this.screen, {super.key});

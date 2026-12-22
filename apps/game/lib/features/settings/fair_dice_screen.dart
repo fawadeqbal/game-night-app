@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/connection.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/l10n/failure_words.dart';
 import 'package:game_night/l10n/game_names.dart';
@@ -13,12 +14,14 @@ import 'package:material_ui/material_ui.dart';
 typedef _Asked = ({GameKind? game, int days});
 
 final _fairnessProvider = FutureProvider.autoDispose
-    .family<Result<DiceFairness>, _Asked>(
-      (ref, asked) => ref
+    .family<Result<DiceFairness>, _Asked>((ref, asked) async {
+      final result = await ref
           .watch(servicesProvider)
           .history
-          .diceFairness(game: asked.game, days: asked.days),
-    );
+          .diceFairness(game: asked.game, days: asked.days);
+      if (ref.mounted) ref.askAgainOnline(result);
+      return result;
+    });
 
 /// How online rolls are made, and how often each face came up.
 class FairDiceScreen extends ConsumerStatefulWidget {

@@ -401,7 +401,45 @@
   "fairEveryoneYear": "Everyone, last year",
   "period": "Period",
   "guestOutBody": "Your {coins} coins, level {level} and every game you played aren't saved to an account, so signing out loses them for good.",
-  "@guestOutBody": {"placeholders": {"coins": {"type": "String"}, "level": {"type": "int"}}},
+  "@guestOutBody": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "diceCounted": "{count, plural, =1{1 die} other{{n} dice}}",
-  "@diceCounted": {"placeholders": {"count": {"type": "int"}, "n": {"type": "String"}}}
+  "@diceCounted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "reconnecting": "You're offline. Reconnecting…",
+  "backOnline": "Back online",
+  "savedAt": "Saved on this phone: {time}",
+  "@savedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "needsOnline": "{name} needs the internet",
+  "@needsOnline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "needsOnlineBody": "It opens by itself once you're back online. Until then, these games work without it.",
+  "passThePhone": "Pass one phone around"
 }

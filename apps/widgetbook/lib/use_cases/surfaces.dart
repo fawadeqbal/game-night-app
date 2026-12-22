@@ -88,3 +88,11 @@ Widget tilesUseCase(BuildContext context) => const OnFelt(
     ),
   ],
 );
+
+/// Offline, and back.
+Widget connectionUseCase(BuildContext context) => const Column(
+  children: [
+    ConnectionBar(text: "You're offline. Reconnecting…"),
+    ConnectionBar(text: 'Back online', isBack: true),
+  ],
+);
