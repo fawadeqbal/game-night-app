@@ -1,0 +1,16 @@
+name: gn_testing
+description: "Test tools shared by the packages: real fonts, and pixel checks against the web app."
+publish_to: none
+version: 0.0.1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  gn_design_system: any
+  material_ui: ^1.1.0

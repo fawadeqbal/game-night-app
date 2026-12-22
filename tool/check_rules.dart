@@ -33,6 +33,8 @@ const allowed = <String, Set<String>>{
     'gn_game_render', //
   },
   'apps/widgetbook': {'gn_core', 'gn_design_system', 'gn_game_render'},
+  // Only for tests, which may import it from anywhere.
+  'packages/testing': {'gn_core', 'gn_design_system'},
 };
 
 const pureDart = {'packages/core', 'packages/domain', 'packages/game_engines'};

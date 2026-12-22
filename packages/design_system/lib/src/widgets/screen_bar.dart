@@ -1,0 +1,207 @@
+import 'dart:ui' as ui;
+
+import 'package:gn_design_system/src/board/page_backdrop.dart';
+import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/icons/game_icon.dart';
+import 'package:gn_design_system/src/tokens/spacing.dart';
+import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/pressable.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// `.sbar`: the slim bar on every screen but home. Back arrow, title, and
+/// what matters there, over a frosted strip of the felt.
+class ScreenBar extends StatelessWidget {
+  const ScreenBar({
+    required this.title,
+    required this.onBack,
+    this.actions = const [],
+    super.key,
+  });
+
+  final String title;
+  final VoidCallback onBack;
+  final List<Widget> actions;
+
+  static const double height = 56;
+  static const _frost = 14.0;
+  static const _line = Color(0x14FFFFFF);
+  static const _pressed = Color(0x24FFFFFF);
+  static const _titleShadow = Shadow(
+    offset: Offset(0, 2),
+    color: Color(0x2E000000),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final c = GameColors.of(context);
+    final width = MediaQuery.sizeOf(context).width;
+    final insets = MediaQuery.paddingOf(context);
+    final startInset = Directionality.of(context) == TextDirection.ltr
+        ? insets.left
+        : insets.right;
+    final endInset = insets.horizontal - startInset;
+    double most(double a, double b, double c) => a > b
+        ? (a > c ? a : c)
+        : b > c
+        ? b
+        : c;
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: _frost, sigmaY: _frost),
+        child: Container(
+          constraints: BoxConstraints(minHeight: height + insets.top),
+          padding: EdgeInsetsDirectional.fromSTEB(
+            most(4, width * .04 - 12, startInset),
+            insets.top + 6,
+            most(12, width * .04, endInset),
+            6,
+          ),
+          decoration: BoxDecoration(
+            color: c.felt.withValues(alpha: .86),
+            border: const Border(bottom: BorderSide(color: _line)),
+          ),
+          child: Row(
+            spacing: Space.x4,
+            children: [
+              Pressable(
+                label: MaterialLocalizations.of(context).backButtonTooltip,
+                onTap: onBack,
+                builder: (context, {required pressed}) => Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: pressed ? _pressed : null,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Center(child: BackArrow()),
+                ),
+              ),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style:
+                        GameType.display(
+                          (width * .06).clamp(22, 28),
+                          letterSpacing: 0,
+                        ).copyWith(
+                          color: GameColors.onFelt,
+                          height: 1.1,
+                          shadows: const [_titleShadow],
+                        ),
+                  ),
+                ),
+              ),
+              ...actions,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The web's back chevron. It points the other way in Urdu.
+class BackArrow extends StatelessWidget {
+  const BackArrow({this.size = 22, super.key});
+
+  final double size;
+
+  static const _chevron = GameIconData(stroke: 'M15 5l-7 7 7 7', width: 2.6);
+
+  @override
+  Widget build(BuildContext context) =>
+      GameIcon(_chevron, size: size, color: GameColors.onFelt, flips: true);
+}
+
+/// Every screen but home and the games: the felt, a [ScreenBar], and content
+/// that scrolls under it. Keeps clear of notches, gesture bars and the
+/// keyboard.
+class GamePage extends StatelessWidget {
+  const GamePage({
+    required this.title,
+    required this.onBack,
+    required this.child,
+    this.actions = const [],
+    this.centered = false,
+    this.maxWidth = _widest,
+    super.key,
+  });
+
+  final String title;
+  final VoidCallback onBack;
+  final List<Widget> actions;
+  final Widget child;
+
+  /// In the middle of the screen while there is room (`.center`).
+  final bool centered;
+
+  /// How wide the content gets on tablets.
+  final double maxWidth;
+
+  static const double _widest = 1240;
+
+  /// `.card.narrow` and `.card.mid`.
+  static const double narrow = 480;
+  static const double mid = 620;
+
+  @override
+  Widget build(BuildContext context) {
+    final insets = MediaQuery.paddingOf(context);
+    final side = (MediaQuery.sizeOf(context).width * .04).clamp(
+      Space.x16,
+      double.infinity,
+    );
+    return Scaffold(
+      body: PageBackdrop(
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final padding = EdgeInsets.fromLTRB(
+                    side > insets.left ? side : insets.left,
+                    insets.top + ScreenBar.height + Space.x12,
+                    side > insets.right ? side : insets.right,
+                    insets.bottom + 72,
+                  );
+                  return SingleChildScrollView(
+                    padding: padding,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: centered
+                            ? (box.maxHeight - padding.vertical).clamp(
+                                0,
+                                double.infinity,
+                              )
+                            : 0,
+                      ),
+                      child: Align(
+                        alignment: centered
+                            ? Alignment.center
+                            : Alignment.topCenter,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: maxWidth),
+                          child: child,
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            PositionedDirectional(
+              top: 0,
+              start: 0,
+              end: 0,
+              child: ScreenBar(title: title, onBack: onBack, actions: actions),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

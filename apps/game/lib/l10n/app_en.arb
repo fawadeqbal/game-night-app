@@ -1,15 +1,102 @@
 {
   "@@locale": "en",
   "appTitle": "Game Night",
-  "@appTitle": {"description": "The app's name, on the splash and the home header."},
+  "@appTitle": {
+    "description": "The app's name, on the splash and the home header."
+  },
   "play": "Play",
-  "@play": {"description": "Main button that starts a game."},
+  "@play": {
+    "description": "Main button that starts a game."
+  },
   "settings": "Settings",
-  "@settings": {"description": "Title of the settings screen."},
+  "@settings": {
+    "description": "Title of the settings screen."
+  },
   "offline": "Offline",
-  "@offline": {"description": "Badge shown when there is no connection."},
+  "@offline": {
+    "description": "Badge shown when there is no connection."
+  },
   "somethingWentWrong": "Something went wrong",
-  "@somethingWentWrong": {"description": "Generic error message."},
+  "@somethingWentWrong": {
+    "description": "Generic error message."
+  },
   "tryAgain": "Try again",
-  "@tryAgain": {"description": "Button that repeats a failed action."}
+  "@tryAgain": {
+    "description": "Button that repeats a failed action."
+  },
+  "titleSave": "Your account",
+  "titleFair": "Fair play",
+  "titleNotifications": "Notifications",
+  "titleNewRoom": "New room",
+  "titleJoin": "Join a room",
+  "titleRoom": "Room",
+  "titleRooms": "Your rooms",
+  "titleOpenRooms": "Open rooms",
+  "titleWatch": "Watch",
+  "titleQuick": "Quick match",
+  "titleRanked": "Ranked",
+  "titleCpu": "Vs computer",
+  "titleOffline": "Play offline",
+  "titleHistory": "History",
+  "titleGame": "Scorecard",
+  "titleReplay": "Replay",
+  "titleTournaments": "Tournaments",
+  "titleNewTournament": "New tournament",
+  "titleTournament": "Tournament",
+  "titleSeason": "Season",
+  "titleLeaderboard": "Leaderboard",
+  "titleClubs": "Clubs",
+  "titleClub": "Club",
+  "titleFriends": "Friends",
+  "titleAddFriend": "Add a friend",
+  "titleInvite": "Invite friends",
+  "titleProfile": "Your profile",
+  "titlePlayer": "Profile",
+  "titleLocker": "Locker",
+  "titleShop": "Shop",
+  "titleStash": "Stash",
+  "titleInventory": "Inventory",
+  "titleActivities": "Activities",
+  "titleCalendar": "Calendar",
+  "titleLucky": "Lucky dice",
+  "titleWallet": "Wallet",
+  "goHome": "Go home",
+  "notNow": "Not now",
+  "createAccount": "Create my account",
+  "gateQuickMatch": "Save your progress to play Quick match for coins",
+  "gateRanked": "Save your progress to play ranked",
+  "gateSeason": "Save your progress to join the ranked season",
+  "gateTournaments": "Save your progress to play tournaments",
+  "gateClubs": "Save your progress to join a club",
+  "gateFriends": "Save your progress to add friends",
+  "gateBody": "You're playing as a guest. Create your account to keep everything you've earned and unlock the rest of Game Night.",
+  "perkRanked": "Ranked tiers and seasons",
+  "perkTournaments": "Tournaments and clubs",
+  "perkFriends": "Friends and invites",
+  "perkCoins": "Coin tables and spending gems",
+  "perkPhoto": "A profile photo",
+  "perkAnyPhone": "Sign in on any phone",
+  "featureOff": "{name} is switched off for now",
+  "featureOffBody": "It'll be back soon. Everything else works as usual.",
+  "notReady": "This screen is on its way",
+  "notReadyBody": "It comes in a later version of the app.",
+  "@featureOff": {
+    "description": "A feature the team switched off.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backSoon": "Back soon",
+  "expectedBack": "Expected back {time}",
+  "stillWorking": "Still working on it. Try again soon.",
+  "@expectedBack": {
+    "description": "When maintenance ends.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

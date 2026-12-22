@@ -13,6 +13,7 @@ workspace:
   - packages/data
   - packages/design_system
   - packages/game_render
+  - packages/testing
 
 dev_dependencies:
   flutter_lints: ^6.0.0
