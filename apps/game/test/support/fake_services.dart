@@ -8,6 +8,7 @@ import 'package:gn_nearby/testing.dart';
 
 import 'fake_clubs.dart';
 import 'fake_friends.dart';
+import 'fake_home_widgets.dart';
 import 'fake_kept.dart';
 import 'fake_moves.dart';
 import 'fake_notifications.dart';
@@ -21,6 +22,7 @@ import 'fake_weekly_cups.dart';
 
 export 'fake_clubs.dart';
 export 'fake_friends.dart';
+export 'fake_home_widgets.dart';
 export 'fake_kept.dart';
 export 'fake_profile.dart';
 export 'fake_rooms.dart';
@@ -524,7 +526,10 @@ final class FakeServices {
   /// Whether the phone's screen was told to stay on.
   bool isAwake = false;
 
+  final homeWidgets = FakeHomeWidgets();
+
   late final services = Services(
+    homeWidgets: homeWidgets,
     auth: auth,
     config: config,
     profile: profile,

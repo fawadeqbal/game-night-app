@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_play">Play</string>
+    <string name="widget_play_note">Pick a game or jump into a quick match</string>
+    <string name="widget_daily">Daily reward</string>
+    <string name="widget_daily_note">Your streak and today\'s coins</string>
+    <string name="widget_goals">Today\'s challenges</string>
+    <string name="widget_goals_note">Today\'s three and how far you are</string>
+    <string name="widget_rank">Ranked</string>
+    <string name="widget_rank_note">Your tier, points and the days left in the season</string>
+    <string name="widget_cup">Weekly cup</string>
+    <string name="widget_cup_note">Counts down to the next start</string>
+    <string name="widget_friends">Friends</string>
+    <string name="widget_friends_note">Invites to join and games to watch</string>
+    <string name="widget_all">Game Night, big</string>
+    <string name="widget_all_note">Streak, challenges and Play in one</string>
+    <string name="widget_open_once">Open Game Night once to fill this in</string>
+</resources>

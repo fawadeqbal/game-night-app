@@ -6957,5 +6957,121 @@
   "qrNoCamera": "The camera did not open. Type the code instead.",
   "qrNearbyNote": "Your friend taps Scan a QR code in Play nearby and points at it. No internet needed.",
   "nearbyFinding": "Looking for that table…",
-  "earlierInRoom": "Earlier games in this room"
+  "earlierInRoom": "Earlier games in this room",
+  "widgetDayStreak": "{n, plural, one{day streak} other{day streak}}",
+  "@widgetDayStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetStreak": "{n, plural, one{1-day streak} other{{n}-day streak}}",
+  "@widgetStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetNewStreak": "Start a new streak",
+  "widgetCoinsToday": "{coins} coins today",
+  "@widgetCoinsToday": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetClaimDay": "Claim day {day}",
+  "@widgetClaimDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetDay": "Day {day}",
+  "@widgetDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetComeBack": "Come back tomorrow for {coins} coins",
+  "@widgetComeBack": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetFreeze": "{n, plural, one{A streak freeze keeps your streak} other{{n} streak freezes keep your streak}}",
+  "@widgetFreeze": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetOf": "{done} of {goal}",
+  "@widgetOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetNewGoals": "Three new challenges are ready",
+  "widgetPickGame": "Pick a game",
+  "widgetSignIn": "Sign in",
+  "widgetSignInNote": "Sign in to see your streak, your friends and your cups here",
+  "widgetGuestNote": "Save your progress to use this",
+  "widgetOpenOnce": "Open Game Night once to fill this in",
+  "widgetWaiting": "Your game is waiting",
+  "widgetEnds": "Ends {date}",
+  "@widgetEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetNewSeason": "A new season has started",
+  "widgetStartsIn": "Starts in",
+  "widgetNextCup": "Next one",
+  "widgetLastChampion": "Last champion: {name}",
+  "@widgetLastChampion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetJoinCup": "Join cup",
+  "widgetMatchReady": "Match ready",
+  "widgetOpenMatch": "Open match",
+  "widgetNoCup": "No cup is planned. Start one and invite your friends.",
+  "widgetIsPlaying": "{name} is playing",
+  "@widgetIsPlaying": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetNobody": "Nobody is playing",
+  "widgetNobodyNote": "Start a game and invite them",
+  "widgetDaysLeft": "{n, plural, =0{Last day} one{1 day left} other{{n} days left}}",
+  "@widgetDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

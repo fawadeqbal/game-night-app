@@ -11,6 +11,7 @@ class MainActivity : FlutterActivity() {
     private var wifi: WifiRoute? = null
     private var sounds: Sounds? = null
     private var scanner: CodeScanner? = null
+    private var widgets: HomeWidgets? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +36,7 @@ class MainActivity : FlutterActivity() {
         wifi = WifiRoute(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         scanner = CodeScanner(this, flutterEngine.dartExecutor.binaryMessenger)
         sounds = Sounds(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
+        widgets = HomeWidgets(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
@@ -48,6 +50,8 @@ class MainActivity : FlutterActivity() {
         sounds = null
         scanner?.stop()
         scanner = null
+        widgets?.stop()
+        widgets = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

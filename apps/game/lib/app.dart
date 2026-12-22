@@ -14,6 +14,7 @@ import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/bump/bump_host.dart';
 import 'package:game_night/features/friends/call_host.dart';
 import 'package:game_night/features/home/ongoing_cards.dart';
+import 'package:game_night/features/phone_widgets/home_widgets_host.dart';
 import 'package:game_night/features/shell/maintenance_screen.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_router.dart';
@@ -104,7 +105,9 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
               child: MaintenanceGate(
                 child: ToastHost(
                   child: RewardPopHost(
-                    child: CallHost(child: BumpHost(child: screen!)),
+                    child: CallHost(
+                      child: BumpHost(child: HomeWidgetsHost(child: screen!)),
+                    ),
                   ),
                 ),
               ),

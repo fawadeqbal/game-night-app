@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/cues.dart';
+import 'package:game_night/app/home_widgets.dart';
 import 'package:game_night/app/kept_photo.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/sharing.dart';
@@ -49,6 +50,7 @@ final class Services {
     required this.photos,
     required this.pictures,
     required this.timeZone,
+    this.homeWidgets = const NoHomeWidgets(),
     this.saved = const {},
     this.isSmallPhone = false,
     this.clock = const SystemClock(),
@@ -108,6 +110,9 @@ final class Services {
 
   /// Where the phone is by its clock, such as "Asia/Karachi".
   final Future<String> Function() timeZone;
+
+  /// What the player put on the phone's home screen.
+  final HomeWidgets homeWidgets;
 }
 
 final servicesProvider = Provider<Services>(

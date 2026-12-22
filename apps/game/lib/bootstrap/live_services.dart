@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/cues.dart';
+import 'package:game_night/app/home_widgets.dart';
 import 'package:game_night/app/kept_photo.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/services.dart';
@@ -11,6 +12,7 @@ import 'package:game_night/app/sharing.dart';
 import 'package:game_night/bootstrap/phone_close_radio.dart';
 import 'package:game_night/bootstrap/phone_code_scanner.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
+import 'package:game_night/bootstrap/phone_home_widgets.dart';
 import 'package:game_night/bootstrap/phone_local_network.dart';
 import 'package:game_night/bootstrap/phone_memory.dart';
 import 'package:game_night/bootstrap/phone_nearby_radio.dart';
@@ -54,6 +56,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     proximity: BluetoothFinder(const PhoneCloseRadio()),
     scanner: const PhoneCodeScanner(),
     keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
+    homeWidgets: const PhoneHomeWidgets(),
   );
 }
 
@@ -76,6 +79,7 @@ Future<Services> servicesOver(
   required ProximityFinder proximity,
   required CodeScanner scanner,
   required Future<void> Function({required bool on}) keepAwake,
+  HomeWidgets homeWidgets = const NoHomeWidgets(),
 }) async {
   final backend = Backend.connect(config, copies: LocalCopies(database));
   final auth = SupabaseAuthRepository(backend, sessions);
@@ -122,6 +126,7 @@ Future<Services> servicesOver(
     isSmallPhone: isSmallPhone,
     timeZone: timeZone,
     keepAwake: keepAwake,
+    homeWidgets: homeWidgets,
     refresh: ({all = false}) async {
       final copies = all ? engine.syncAll() : engine.syncStale();
       await (clock.sync(), copies).wait;
