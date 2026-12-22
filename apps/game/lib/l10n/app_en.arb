@@ -4949,5 +4949,241 @@
       }
     }
   },
-  "watchLive": "Watch live"
+  "watchLive": "Watch live",
+  "undo": "Undo",
+  "dismiss": "Dismiss",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "earlier": "Earlier",
+  "justNow": "Just now",
+  "minutesAgo": "{minutes} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursAgo": "{hours} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "unread": "Unread",
+  "noticeNews": "News",
+  "noticeRewards": "Rewards",
+  "noticeGames": "Games",
+  "noticesReadAll": "Mark all read",
+  "noticesClearRead": "Clear read",
+  "noticesAllRead": "All marked as read",
+  "noticesCleared": "Cleared",
+  "noticesNoneRead": "Nothing read to clear",
+  "noticeDeleted": "Notification deleted",
+  "noticeMarkRead": "Read",
+  "noticeMarkUnread": "Unread",
+  "noticesNone": "You're all caught up. Friend requests, invites, rewards and news show up here.",
+  "swipeNotices": "Swipe a line left or right for more",
+  "invitations": "Invitations",
+  "invitedYou": "{name} invited you",
+  "@invitedYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitedToPlay": "{name} invited you to play",
+  "@invitedToPlay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitedToCup": "{name} invited you to a tournament",
+  "@invitedToCup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteSee": "See and join",
+  "inviteJoinThe": "Join {title}",
+  "@inviteJoinThe": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteDeclineThe": "Decline {title}",
+  "@inviteDeclineThe": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "gameStillOn": "Your game is still on",
+  "goBackToGame": "Go back",
+  "noticeFriendRequest": "{name} sent you a friend request",
+  "@noticeFriendRequest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeFriendRequestBody": "Tap to accept or decline.",
+  "noticeFriendAccepted": "{name} accepted your friend request",
+  "@noticeFriendAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeFriendAcceptedBody": "You're friends now. Invite them to a game.",
+  "noticeInvite": "{name} invited you",
+  "@noticeInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeInviteCup": "Join the tournament {title}",
+  "@noticeInviteCup": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeInviteRoom": "Join the room {title}",
+  "@noticeInviteRoom": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeMatchReady": "Your match is ready",
+  "noticeMatchAgainst": "{title} against {name}",
+  "@noticeMatchAgainst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeCupSoon": "{title} starts in 10 minutes",
+  "@noticeCupSoon": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeCupSoonBody": "Get ready. The organiser makes the draw soon.",
+  "noticeCupDone": "{title} has finished",
+  "@noticeCupDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeCupChampion": "{name} is the champion.",
+  "@noticeCupChampion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeCupDoneBody": "See how it ended.",
+  "noticeRewardSeason": "Your season reward is waiting",
+  "noticeRewardLevel": "Level {level} reward is waiting",
+  "@noticeRewardLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeRewardPrize": "Your tournament prize is waiting",
+  "noticeRewardChampion": "Your champion's reward is waiting",
+  "noticeRewardChallenge": "Challenge rewards are waiting",
+  "noticeRewardChallenges": "Bonus for all challenges is waiting",
+  "noticeRewardGift": "A gift is waiting",
+  "noticeReward": "A reward is waiting",
+  "noticeClaimInStash": "Claim it in your stash.",
+  "noticeCoins": "{coins} coins",
+  "@noticeCoins": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeGems": "{gems} gems",
+  "@noticeGems": {
+    "placeholders": {
+      "gems": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeDaily": "Your daily reward is ready",
+  "noticeDailyBody": "Claim it before midnight to keep your streak.",
+  "noticeSeasonOver": "The season is over",
+  "noticeSeasonPlace": "You finished #{place} with {points} points.",
+  "@noticeSeasonPlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeClubRemoved": "You were removed from {title}",
+  "@noticeClubRemoved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeClubClosed": "Your club was closed",
+  "noticeClubRemovedBody": "You can join or start another club.",
+  "noticeClubOwner": "You now own {title}",
+  "@noticeClubOwner": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeClubOwnerBody": "You can invite players and run club games.",
+  "noticeReportDone": "Thanks for your report",
+  "noticeReportDoneBody": "Our team looked into it. Reports help keep Game Night friendly.",
+  "noticeMuted": "Chat is off for you for now",
+  "noticeMutedUntil": "You can chat again on {time}.",
+  "@noticeMutedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

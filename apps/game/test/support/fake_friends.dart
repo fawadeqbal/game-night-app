@@ -73,6 +73,23 @@ final class FakeFriends extends Fake implements FriendsRepository {
     _keep((person) => person.userId != userId);
   }
 
+  @override
+  Future<void> declineInvite(String inviteId) async {
+    asked.add('decline invite $inviteId');
+    invited.value = [
+      ...?invited.value?.where((invite) => invite.id != inviteId),
+    ];
+  }
+
+  @override
+  Future<void> dismissInvite(String inviteId) async {
+    asked.add('dismiss $inviteId');
+    invited.value = [
+      for (final invite in invited.value ?? const <GameInvite>[])
+        invite.id == inviteId ? invite.copyWith(dismissed: true) : invite,
+    ];
+  }
+
   void _keep(bool Function(Person person) isKept) =>
       people.value = [...?people.value?.where(isKept)];
 }

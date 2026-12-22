@@ -10,6 +10,7 @@ import 'package:gn_widgetbook/use_cases/kat.dart';
 import 'package:gn_widgetbook/use_cases/lobby.dart';
 import 'package:gn_widgetbook/use_cases/match.dart';
 import 'package:gn_widgetbook/use_cases/menu.dart';
+import 'package:gn_widgetbook/use_cases/notices.dart';
 import 'package:gn_widgetbook/use_cases/play.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
 import 'package:gn_widgetbook/use_cases/rank.dart';
@@ -215,7 +216,15 @@ final List<CatalogEntry> catalogEntries = [
     connectionUseCase,
     height: 120,
   ),
-  const CatalogEntry('Surfaces', 'ToastCard', toastsUseCase, height: 260),
+  const CatalogEntry('Surfaces', 'ToastCard', toastsUseCase, height: 330),
+  const CatalogEntry(
+    'Notices',
+    'NoticeRow, new',
+    newNoticeRowUseCase,
+    height: 270,
+  ),
+  const CatalogEntry('Notices', 'NoticeRow', noticeRowUseCase, height: 230),
+  const CatalogEntry('Notices', 'NoticeCard', noticeCardUseCase, height: 190),
   const CatalogEntry(
     'Surfaces',
     'MenuTile and TopBar',

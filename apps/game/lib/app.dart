@@ -7,10 +7,13 @@ import 'package:game_night/app/live.dart';
 import 'package:game_night/app/looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/friends/call_host.dart';
 import 'package:game_night/features/home/ongoing_cards.dart';
 import 'package:game_night/features/shell/maintenance_screen.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_router.dart';
+import 'package:game_night/router/app_screen.dart';
+import 'package:game_night/router/here.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,6 +53,17 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     ref
       // Listening is what shows this player as online.
       ..listenManual(onlineProvider, (_, _) {})
+      // Whoever is there has seen what leads there.
+      ..listenManual(hereProvider, (_, here) {
+        final screen = AppScreen.at(here);
+        if (screen == null ||
+            screen == AppScreen.home ||
+            screen == AppScreen.notifications ||
+            ref.read(accountProvider) == null) {
+          return;
+        }
+        unawaited(ref.read(servicesProvider).notifications.markPathRead(here));
+      })
       // Coming back to the app renews what is old.
       ..listenManual(isVisibleProvider, (_, isVisible) {
         if (!isVisible) return;
@@ -74,7 +88,9 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     builder: (context, screen) => Material(
       type: MaterialType.transparency,
       child: ConnectionHost(
-        child: MaintenanceGate(child: ToastHost(child: screen!)),
+        child: MaintenanceGate(
+          child: ToastHost(child: CallHost(child: screen!)),
+        ),
       ),
     ),
   );

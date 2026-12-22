@@ -15,4 +15,31 @@ extension TimeWords on AppLocalizations {
   String weekdayAndTime(DateTime time) =>
       '${DateFormat.MMMEd(localeName).format(time.toLocal())}, '
       '${timeOfDay(time)}';
+
+  /// How many days ago [time] was, by the calendar: 0 is today.
+  static int daysAgo(DateTime time, DateTime now) {
+    DateTime day(DateTime at) => switch (at.toLocal()) {
+      final at => DateTime.utc(at.year, at.month, at.day),
+    };
+    return day(now).difference(day(time)).inDays;
+  }
+
+  /// The heading of the day [time] was on.
+  String dayTitle(DateTime time, DateTime now) => switch (daysAgo(time, now)) {
+    <= 0 => today,
+    1 => yesterday,
+    _ => earlier,
+  };
+
+  /// Under a [dayTitle]: "5 min ago", then the time, then the date.
+  String since(DateTime time, DateTime now) {
+    final minutes = now.difference(time).inMinutes;
+    return switch (daysAgo(time, now)) {
+      _ when minutes < 1 => justNow,
+      _ when minutes < 60 => minutesAgo('$minutes'),
+      <= 0 => hoursAgo('${minutes ~/ 60}'),
+      1 => timeOfDay(time),
+      _ => DateFormat.MMMd(localeName).format(time.toLocal()),
+    };
+  }
 }

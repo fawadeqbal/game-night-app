@@ -136,6 +136,8 @@ export 'src/widgets/invite_parts.dart';
 export 'src/widgets/looping.dart';
 export 'src/widgets/menu_tiles.dart';
 export 'src/widgets/nav_card.dart';
+export 'src/widgets/notice_card.dart';
+export 'src/widgets/notice_row.dart';
 export 'src/widgets/number_stepper.dart';
 export 'src/widgets/player_rows.dart';
 export 'src/widgets/pressable.dart';

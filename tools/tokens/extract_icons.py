@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'packages/design_system/lib/src/icons/game_icons.g.dart'
 # Prefixes keep names from different groups apart. ICONS are the common ones.
 GROUPS = {'ICONS': '', 'MENU_IC': 'menu', 'SWI': 'swipe', 'SC_IC': 'score', 'RP_IC': 'replay', 'RS_IC': 'result',
-          'TL_IC': 'cup', 'KICON': 'kind', 'WHY_ICON': 'why', 'TOAST_ICON': 'toast', 'CH': 'badge', 'SVG': 'play'}
+          'TL_IC': 'cup', 'KICON': 'kind', 'WHY_ICON': 'why', 'TOAST_ICON': 'toast', 'CH': 'badge', 'SVG': 'play',
+          'NCAT': 'notice'}
 RESERVED = {'new', 'in', 'is', 'if', 'for', 'do', 'default', 'switch', 'case', 'with', 'this', 'super', 'class'}
 
 
@@ -84,11 +85,13 @@ def main():
             end = text.find('\n};', group.end())
             body = text[group.end():min(x for x in (end, text.find('};', group.end())) if x > 0)]
             prefix = GROUPS.get(group[1], group[1].lower().replace('_', ''))
-            for name, svg in re.findall(r"\b'?([A-Za-z]\w*)'?: ?'(<svg .*?</svg>)'", body):
+            for name, svg in re.findall(r"\b'?([A-Za-z]\w*)'?: ?(?:\['\w+', )?'(<svg .*?</svg>)'", body):
                 icon = parse(html.unescape(svg))
                 if icon is None or icon in seen:
                     continue
                 key = prefix + (name[0].upper() + name[1:] if prefix else name)
+                # The app uses this one for friends everywhere.
+                key = {'noticeFriends': 'friends'}.get(key, key)
                 if key in RESERVED or key in icons:
                     key += 'Icon'
                 seen[icon] = key
