@@ -67,3 +67,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Play nearby without any network, see NearbyRadio.kt.
+    implementation("com.google.android.gms:play-services-nearby:19.3.0")
+}

@@ -58,9 +58,28 @@ abstract interface class NearbyStand {
   Future<void> close();
 }
 
+/// Whether a phone may look for others.
+enum NearbyAccess {
+  ready,
+
+  /// The player has to allow it first.
+  mustAsk,
+
+  /// The player said no. Only the phone's settings can change that now.
+  refused,
+
+  /// This phone can't do it.
+  missing,
+}
+
 /// One way for phones to reach each other without a server. Games and screens
 /// don't know which one it is.
 abstract interface class NearbyTransport {
+  Future<NearbyAccess> access();
+
+  /// Asks the player. Nothing is asked when there is no need to.
+  Future<NearbyAccess> askAccess();
+
   /// Lets other phones find [table].
   Future<Result<NearbyStand>> host(NearbyTable table);
 
