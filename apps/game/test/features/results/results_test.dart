@@ -397,15 +397,34 @@ void main() {
     expect(find.textContaining('closes in 15 min'), findsOneWidget);
   });
 
-  testWidgets('shares the scorecard', (tester) async {
+  testWidgets('shares a picture with the link', (tester) async {
     await finish(tester);
     await scroll(tester);
     await tester.tap(find.text('Share'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Ali wins!'), findsOneWidget);
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Share picture'));
+      while (fakes.sharing.done.isEmpty) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+    });
     expect(
       fakes.sharing.done.single,
       'share Ali won "Friday night" on Game Night\n'
       'https://play.fawadiqbal.dev/game/game-1/',
     );
+    final picture = await tester.runAsync(
+      () => decodeImageFromList(fakes.sharing.picture!),
+    );
+    expect((picture!.width, picture.height), (1080, 1500));
+    await tester.pump();
+    await tester.tap(find.text('Copy link'));
+    expect(
+      fakes.sharing.done.last,
+      'copy https://play.fawadiqbal.dev/game/game-1/',
+    );
+    await tester.pump(const Duration(seconds: 5));
   });
 
   testWidgets('a kind word goes to everyone with one tap', (tester) async {

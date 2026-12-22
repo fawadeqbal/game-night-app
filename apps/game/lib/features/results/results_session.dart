@@ -48,6 +48,15 @@ final class GameResult {
 
   Room get room => snapshot.room;
 
+  /// The same, as someone who didn't play sees it.
+  GameResult get told => GameResult(
+    snapshot: snapshot,
+    outcome: outcome.told,
+    gone: gone,
+    record: record,
+    local: local,
+  );
+
   /// How long it took, a minute at least.
   int? get minutes {
     final time = switch (record) {

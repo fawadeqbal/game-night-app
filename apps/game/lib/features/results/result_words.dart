@@ -73,36 +73,45 @@ extension ResultWords on AppLocalizations {
 
   /// The line under the headline: who left, and how it was won.
   String whyOf(GameResult result) {
-    final outcome = result.outcome;
+    final GameResult(:outcome, :snapshot, :room) = result;
+    return whyOutcome(
+      outcome,
+      room.game,
+      how: playGames[room.game]?.why(snapshot, outcome, this),
+    );
+  }
+
+  /// [how] is what only the game itself knows about it.
+  String whyOutcome(GameOutcome outcome, GameKind game, {String? how}) {
     final left = outcome.players.where((p) => p.hasLeft).firstOrNull;
     return [
       if (outcome.result == OutcomeFor.left)
         whyYouLeft
       else if (left != null)
         whyLeft(left.name),
-      if (!outcome.isWalkover) _how(result),
+      if (!outcome.isWalkover) how ?? _how(outcome, game),
     ].join(' ');
   }
 
-  String _how(GameResult result) {
-    final GameResult(:outcome, :snapshot, :room) = result;
-    if (playGames[room.game]?.why(snapshot, outcome, this) case final why?) {
-      return why;
-    }
+  String _how(GameOutcome outcome, GameKind game) {
     final top = outcome.sides.firstOrNull?.score ?? 0;
     final names = listed(outcome.winners.map((p) => p.name));
     if (outcome.isTie) {
       return outcome.hasTeams ? whyTieTeams('$top') : whyTie(names, '$top');
     }
     if (outcome.hasTeams) return whyTeam(top, names);
-    return room.game == GameKind.snakes ? whySquare(names) : whyTop('$top');
+    return game == GameKind.snakes ? whySquare(names) : whyTop('$top');
   }
 
-  /// What a friend gets to read with the link to the scorecard.
-  String shareTextOf(GameResult result) {
-    final names = listed(result.outcome.winners.map((p) => p.name));
-    final room = result.room.name;
-    return result.outcome.isTie ? shareTie(names, room) : shareWin(names, room);
+  /// What a friend gets to read with the link. [place] is the room's name.
+  String shareTextOf(GameOutcome outcome, String? place) {
+    final names = listed(outcome.winners.map((p) => p.name));
+    return switch ((outcome.isTie, place)) {
+      (true, final place?) => shareTie(names, place),
+      (false, final place?) => shareWin(names, place),
+      (true, null) => shareTiePlain(names),
+      (false, null) => shareWinPlain(names),
+    };
   }
 
   /// Null for a challenge this version of the app doesn't know.

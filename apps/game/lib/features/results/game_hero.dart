@@ -48,7 +48,15 @@ class _GameHeroState extends ConsumerState<GameHero> {
       place: _placeOf(result, words),
       tag: _tagOf(result, words),
       players: [
-        for (final side in outcome.sides) _stand(ref, words, result, side),
+        for (final side in outcome.sides)
+          standOf(
+            ref,
+            words,
+            room.game,
+            side,
+            me: outcome.mine,
+            gone: result.gone,
+          ),
       ],
       chips: [
         if (result.minutes case final minutes?)
@@ -112,15 +120,18 @@ ResultTag _tagOf(GameResult result, AppLocalizations words) {
   return ResultTag(label: label, icon: GameIcon(icon), gold: isGold);
 }
 
-PodiumPlayer _stand(
+/// One side on the podium. [gone] have left the room since.
+PodiumPlayer standOf(
   WidgetRef ref,
   AppLocalizations words,
-  GameResult result,
-  OutcomeSide side,
-) {
+  GameKind game,
+  OutcomeSide side, {
+  OutcomeSide? me,
+  Set<String> gone = const {},
+}) {
   final first = side.players.first;
   final partner = side.players.length > 1 ? side.players[1] : null;
-  final hasGone = side.players.every((p) => result.gone.contains(p.userId));
+  final hasGone = side.players.every((p) => gone.contains(p.userId));
   return PodiumPlayer(
     name: first.name,
     color: seatColorOf(first),
@@ -140,8 +151,8 @@ PodiumPlayer _stand(
         ? words.unitLeft
         : hasGone
         ? words.unitGone
-        : words.unitOf(result.room.game),
-    me: side == result.outcome.mine,
+        : words.unitOf(game),
+    me: side == me,
     left: hasGone,
     forfeit: side.hasLeft,
   );

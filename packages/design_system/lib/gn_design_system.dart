@@ -62,6 +62,7 @@ export 'src/results/result_rows.dart';
 export 'src/results/result_scaffold.dart';
 export 'src/results/result_tag.dart';
 export 'src/results/rewards_card.dart';
+export 'src/results/share_card.dart';
 export 'src/talk/chat_line.dart';
 export 'src/talk/chat_panel.dart';
 export 'src/talk/sticker_art.dart';

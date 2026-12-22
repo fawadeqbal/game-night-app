@@ -103,6 +103,9 @@ final class GameOutcome {
   static bool teamsIn(GameKind game, int players) =>
       game == GameKind.carrom && players >= 3;
 
+  /// The same, as someone who didn't play sees it.
+  late final GameOutcome told = GameOutcome._(hasTeams: hasTeams, sides: sides);
+
   final bool hasTeams;
 
   /// Best first.

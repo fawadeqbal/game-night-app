@@ -4,6 +4,7 @@ import 'package:game_night/app/feel.dart';
 import 'package:game_night/features/local/local_session.dart';
 import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/local/local_words.dart';
+import 'package:game_night/features/results/after_actions.dart';
 import 'package:game_night/features/results/everyone_played.dart';
 import 'package:game_night/features/results/game_hero.dart';
 import 'package:game_night/features/results/results_session.dart';
@@ -73,6 +74,7 @@ class _LocalResultsState extends ConsumerState<LocalResults> {
               icon: const GameIcon(GameIcons.resultHome),
               onPressed: navigation.home,
             ),
+            ShareResultPill(_result),
           ],
         ),
         EveryonePlayed(
