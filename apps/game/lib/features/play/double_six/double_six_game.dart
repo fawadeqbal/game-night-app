@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:game_night/features/play/double_six/double_six_bar.dart';
 import 'package:game_night/features/play/double_six/double_six_board.dart';
+import 'package:game_night/features/play/double_six/double_six_card.dart';
 import 'package:game_night/features/play/double_six/double_six_how_to.dart';
 import 'package:game_night/features/play/double_six/double_six_words.dart';
 import 'package:game_night/features/play/play_game.dart';
@@ -98,6 +99,17 @@ final class DoubleSixGame implements PlayGame {
         return '${words.rollsCount(seat.results.length)} · '
             '${words.cancelledCount('$cancelled')}';
       });
+
+  @override
+  PlayerCard card(
+    GameRecord record,
+    GameRecordPlayer player,
+    AppLocalizations words,
+  ) => doubleSixCard(record, player, words);
+
+  @override
+  CardRounds? rounds(GameRecord record, AppLocalizations words) =>
+      doubleSixRounds(record, words);
 
   @override
   String? why(

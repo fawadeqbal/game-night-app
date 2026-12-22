@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:game_night/features/play/kat/kat_bar.dart';
 import 'package:game_night/features/play/kat/kat_board_area.dart';
+import 'package:game_night/features/play/kat/kat_card.dart';
 import 'package:game_night/features/play/kat/kat_how_to.dart';
 import 'package:game_night/features/play/kat/kat_words.dart';
 import 'package:game_night/features/play/play_game.dart';
@@ -127,6 +128,16 @@ final class KatGame implements SettledGame {
           ],
         ),
   ];
+
+  @override
+  PlayerCard card(
+    GameRecord record,
+    GameRecordPlayer player,
+    AppLocalizations words,
+  ) => katCard(record, player, words);
+
+  @override
+  CardRounds? rounds(GameRecord record, AppLocalizations words) => null;
 
   @override
   String? why(

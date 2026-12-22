@@ -162,6 +162,12 @@ final class FakeProgress extends Fake implements ProgressRepository {
 final class FakeHistory extends Fake implements HistoryRepository {
   Result<DiceFairness>? fairness;
 
+  /// The games kept on this phone, newest first.
+  final kept = Watched<List<GameRecord>>(const []);
+
+  @override
+  Stream<List<GameRecord>> watchMine() => kept.watch();
+
   /// The game a room just finished.
   GameRecord? record;
 

@@ -69,15 +69,7 @@ final class GameResult {
   }
 
   /// How long it took, a minute at least.
-  int? get minutes {
-    final time = switch (record) {
-      GameRecord(:final startedAt?, :final finishedAt) => finishedAt.difference(
-        startedAt,
-      ),
-      _ => took,
-    };
-    return time == null ? null : (time.inSeconds / 60).round().clamp(1, 9999);
-  }
+  int? get minutes => record?.minutes ?? minutesIn(took);
 }
 
 /// The game a room just finished. Null while it isn't over. It follows the

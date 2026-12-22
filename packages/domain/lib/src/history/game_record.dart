@@ -1,9 +1,26 @@
+import 'dart:math' as math;
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/src/game_kind.dart';
 import 'package:gn_domain/src/rooms/game_rules.dart';
+import 'package:gn_domain/src/rooms/ongoing.dart';
+import 'package:gn_domain/src/tournaments/tournament.dart';
 
 part 'game_record.freezed.dart';
+
+/// Whole minutes for people to read, at least one.
+int? minutesIn(Duration? time) =>
+    time == null ? null : math.max(1, (time.inSeconds / 60).round());
+
+/// How a finished game was set up.
+enum RecordMode {
+  /// At a coin table, for a stake.
+  coins,
+  friendly,
+  ranked,
+  tournament,
+}
 
 /// A finished game.
 @freezed
@@ -27,12 +44,19 @@ abstract class GameRecord with _$GameRecord {
     /// The tournament match it was.
     GameRecordMatch? match,
     @Default(0) int stake,
+
+    /// How it was set up. Null when nobody knows any more.
+    RecordMode? mode,
   }) = _GameRecord;
 
   const GameRecord._();
 
   GameRecordPlayer? player(String userId) =>
       players.where((p) => p.userId == userId).firstOrNull;
+
+  /// How long it took, at least one. Null when nobody knows.
+  int? get minutes =>
+      minutesIn(startedAt == null ? null : finishedAt.difference(startedAt!));
 }
 
 @freezed
@@ -59,7 +83,17 @@ abstract class GameRecordMatch with _$GameRecordMatch {
     required String tournament,
     required int round,
     required int rounds,
+    @Default(TournamentFormat.knockout) TournamentFormat format,
   }) = _GameRecordMatch;
+
+  const GameRecordMatch._();
+
+  MatchStage get stage => MatchStage(
+    tournament: tournament,
+    format: format,
+    round: round,
+    rounds: rounds,
+  );
 }
 
 /// How often each face of the dice came up, 1 to 6.

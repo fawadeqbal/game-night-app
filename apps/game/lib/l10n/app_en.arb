@@ -5185,5 +5185,160 @@
         "type": "String"
       }
     }
-  }
+  },
+  "yourGames": "Your games",
+  "historyNone": "No finished games yet. Play one, and it will be kept here.",
+  "historyNoWins": "No wins here yet. Next game!",
+  "historyNoLosses": "No losses here. Nice!",
+  "statPlayed": "Played",
+  "statWins": "Wins",
+  "statLosses": "Losses",
+  "statWinRate": "Win rate",
+  "statStreakNow": "Win streak now",
+  "statStreakBest": "Best win streak",
+  "lastGames": "Last {count}",
+  "@lastGames": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "markWin": "Win",
+  "markDraw": "Draw",
+  "markLoss": "Loss",
+  "placeOf": "{place} of {count}",
+  "@placeOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "againstThem": "against {names}",
+  "@againstThem": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreTo": "{mine} to {theirs}",
+  "@scoreTo": {
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "theirs": {
+        "type": "String"
+      }
+    }
+  },
+  "replayVerb": "Replay",
+  "shareVerb": "Share",
+  "shareScorecard": "See the scorecard on Game Night: {link}",
+  "@shareScorecard": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "cardLoading": "Getting the scorecard…",
+  "cardNone": "Scorecard not found",
+  "cardNoneBody": "This game doesn't exist any more, or you can't see it.",
+  "cardPlace": "Place",
+  "cardTotal": "Total",
+  "cardNoMoves": "Nothing was played",
+  "cardThrows": "Every throw",
+  "cardRollByRoll": "Roll by roll",
+  "cardBestRoll": "Best roll",
+  "cardAverage": "Average",
+  "cardChains": "Chains",
+  "cardSixes": "Sixes",
+  "cardDoubleSixes": "Double sixes",
+  "cardCancelled": "Cancelled",
+  "cardDiceThrows": "Dice throws",
+  "cardChainOf": "Chain of {count} throws",
+  "@cardChainOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cardRolls": "Every roll",
+  "cardRollCount": "Rolls",
+  "cardLadders": "Ladders",
+  "cardSnakes": "Snakes",
+  "cardBestClimb": "Best climb",
+  "cardWorstFall": "Worst fall",
+  "cardStays": "{square} stays",
+  "@cardStays": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "cardClimbed": "Climbed {squares}",
+  "@cardClimbed": {
+    "placeholders": {
+      "squares": {
+        "type": "String"
+      }
+    }
+  },
+  "cardFell": "Fell {squares}",
+  "@cardFell": {
+    "placeholders": {
+      "squares": {
+        "type": "String"
+      }
+    }
+  },
+  "cardMoves": "Every move",
+  "cardMoveCount": "Moves",
+  "cardKats": "Kats",
+  "cardTaken": "Taken",
+  "cardTook": "Took {points}",
+  "@cardTook": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "cardByClock": "Moved by the clock",
+  "cardShots": "Every shot",
+  "cardShotCount": "Shots",
+  "cardBoards": "Boards won",
+  "cardWhite": "White",
+  "cardBlack": "Black",
+  "cardQueen": "Queen",
+  "cardCovered": "Covered",
+  "cardFouls": "Fouls",
+  "cardWonBoard": "Won board {number}",
+  "@cardWonBoard": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "cardWithQueen": "With the queen",
+  "cardQueenCovered": "Queen covered",
+  "cardQueenIn": "Queen in",
+  "cardQueenBack": "Queen back",
+  "cardOutOfTime": "Out of time",
+  "cardBreakMissed": "Break missed",
+  "cardFoulStriker": "Foul: striker pocketed",
+  "cardFoulBack": "Foul: hit behind the baseline",
+  "cardFoulLast": "Foul: last piece",
+  "cardMissed": "Missed",
+  "watchReplay": "Watch the replay",
+  "cardChain": "Six chain"
 }

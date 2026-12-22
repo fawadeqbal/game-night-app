@@ -15,6 +15,7 @@ export 'src/double_six/double_six_engine.dart';
 export 'src/double_six/double_six_roll.dart';
 export 'src/double_six/double_six_state.dart';
 export 'src/game_engine.dart';
+export 'src/game_history.dart';
 export 'src/game_outcome.dart';
 export 'src/kat/kat_board.dart';
 export 'src/kat/kat_engine.dart';

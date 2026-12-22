@@ -98,7 +98,7 @@ extension ResultWords on AppLocalizations {
       else if (left != null)
         whyLeft(left.name),
       if (!outcome.isWalkover) how ?? _how(outcome, game),
-    ].join(' ');
+    ].where((line) => line.isNotEmpty).join(' ');
   }
 
   String _how(GameOutcome outcome, GameKind game) {

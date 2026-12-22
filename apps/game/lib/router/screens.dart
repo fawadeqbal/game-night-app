@@ -10,6 +10,8 @@ import 'package:game_night/features/clubs/clubs_screen.dart';
 import 'package:game_night/features/clubs/join_club_screen.dart';
 import 'package:game_night/features/friends/add_friend_screen.dart';
 import 'package:game_night/features/friends/friends_screen.dart';
+import 'package:game_night/features/history/history_screen.dart';
+import 'package:game_night/features/history/scorecard_screen.dart';
 import 'package:game_night/features/home/home_screen.dart';
 import 'package:game_night/features/join/join_screen.dart';
 import 'package:game_night/features/local/local_gate.dart';
@@ -90,6 +92,7 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.quick => QuickGate(widget.argument),
     AppScreen.ranked => const RankedScreen(),
     AppScreen.season => SeasonScreen(widget.argument),
+    AppScreen.history => const HistoryScreen(),
     AppScreen.notifications => NotificationsScreen(widget.argument),
     AppScreen.rooms => const RoomsScreen(),
     AppScreen.tournaments => const TournamentsScreen(),
@@ -128,6 +131,10 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.watch => switch (widget.argument) {
       final id? => WatchScreen(id, key: ValueKey(id)),
       null => NotReadyScreen(screen),
+    },
+    AppScreen.game => switch (widget.argument) {
+      final id? => ScorecardScreen(id, key: ValueKey(id)),
+      null => const HistoryScreen(),
     },
     AppScreen.replay => switch (widget.argument) {
       final id? => ReplayScreen(id, key: ValueKey(id)),
