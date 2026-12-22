@@ -83,6 +83,13 @@ abstract interface class FriendsRepository {
   Future<void> declineInvite(String inviteId);
   Future<void> dismissInvite(String inviteId);
 
+  /// Those this player blocked, the latest first.
+  Kept<List<Person>> blocked();
+
+  /// Ends the friendship and keeps the two apart, or lifts that again. The
+  /// other player isn't told.
+  Future<Result<void>> block(String userId, {required bool isOn});
+
   Kept<List<GameInvite>> invites();
   Future<Result<void>> invite(String userId, {required String code});
 

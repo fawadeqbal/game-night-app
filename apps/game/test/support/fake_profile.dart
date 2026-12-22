@@ -78,7 +78,14 @@ final class FakeProfile extends Fake implements ProfileRepository {
     ReportReason reason, {
     String? note,
     String? roomCode,
-  }) async => _answer('report $userId ${reason.name} $note', true);
+  }) async => _answer(
+    [
+      'report $userId ${reason.name}',
+      ?note,
+      if (roomCode != null) 'in $roomCode',
+    ].join(' '),
+    true,
+  );
 }
 
 /// A phone whose player picks [picture].

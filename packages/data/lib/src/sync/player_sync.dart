@@ -66,6 +66,7 @@ final class PlayerSync {
       (name: 'notif_list', freshFor: often, run: _inbox),
       job('game_invites', friends.invites()),
       job('friends_list', friends.all()),
+      job('players_blocked', friends.blocked(), seldom),
       job('tournaments', SupabaseTournamentsRepository(_backend).mine()),
       job('inbox_counts', SupabaseNotificationsRepository(_backend).waiting()),
       (name: 'games', freshFor: often, run: _games),

@@ -10,14 +10,23 @@ import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
-/// Telling the team about [player].
-Future<void> showReportSheet(BuildContext context, PlayerProfile player) =>
-    showGameSheet(context, builder: (_) => _ReportSheet(player));
+/// Telling the team about a player. The [roomCode] is where it happened.
+Future<void> showReportSheet(
+  BuildContext context, {
+  required String userId,
+  required String name,
+  String? roomCode,
+}) => showGameSheet(
+  context,
+  builder: (_) => _ReportSheet(userId, name, roomCode),
+);
 
 class _ReportSheet extends ConsumerStatefulWidget {
-  const _ReportSheet(this.player);
+  const _ReportSheet(this.userId, this.name, this.roomCode);
 
-  final PlayerProfile player;
+  final String userId;
+  final String name;
+  final String? roomCode;
 
   @override
   ConsumerState<_ReportSheet> createState() => _ReportSheetState();
@@ -45,9 +54,10 @@ class _ReportSheetState extends ConsumerState<_ReportSheet>
           .read(servicesProvider)
           .profile
           .report(
-            widget.player.userId,
+            widget.userId,
             reason,
             note: note.isEmpty ? null : note,
+            roomCode: widget.roomCode,
           ),
     );
     if (!isSent || !mounted) return;
@@ -58,7 +68,7 @@ class _ReportSheetState extends ConsumerState<_ReportSheet>
   @override
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
-    final name = widget.player.name;
+    final name = widget.name;
     final reason = _reason;
     return GameSheet(
       title: words.reportThem(name),

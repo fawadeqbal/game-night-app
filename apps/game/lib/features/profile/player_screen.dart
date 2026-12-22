@@ -7,6 +7,7 @@ import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/silenced.dart';
 import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/friends/friend_actions.dart';
 import 'package:game_night/features/friends/friend_sheet.dart';
@@ -15,8 +16,8 @@ import 'package:game_night/features/friends/live_games.dart';
 import 'package:game_night/features/profile/profile_copies.dart';
 import 'package:game_night/features/profile/profile_parts.dart';
 import 'package:game_night/features/profile/profile_screen.dart';
-import 'package:game_night/features/profile/report_sheet.dart';
 import 'package:game_night/features/results/result_words.dart';
+import 'package:game_night/features/safety/safety_sheet.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/time_words.dart';
@@ -74,14 +75,19 @@ class PlayerScreen extends ConsumerWidget {
             TrophyCabinet(player),
             BadgeShelf(player),
             ProfileRecords(player),
-            if (!(account?.isGuest ?? true))
-              Center(
-                child: FeltPill(
-                  label: words.reportThem(player.name),
-                  icon: const GameIcon(GameIcons.scoreInfo),
-                  onPressed: () => unawaited(showReportSheet(context, player)),
+            Center(
+              child: FeltPill(
+                label: words.safety,
+                icon: const GameIcon(GameIcons.scoreInfo),
+                onPressed: () => unawaited(
+                  showSafetySheet(
+                    context,
+                    userId: player.userId,
+                    name: player.name,
+                  ),
                 ),
               ),
+            ),
           ],
         ),
       ),
@@ -143,6 +149,9 @@ class _Relation extends ConsumerWidget {
     final words = AppLocalizations.of(context);
     if (ref.watch(accountProvider)?.isGuest ?? true) {
       return const SizedBox.shrink();
+    }
+    if (ref.watch(isBlockedProvider(player.userId))) {
+      return StandingPill(words.youBlocked);
     }
     final relation =
         ref.watch(relationProvider(player.userId)) ?? player.relation;

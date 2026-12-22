@@ -7,6 +7,7 @@ import 'package:game_night/app/live.dart';
 import 'package:game_night/app/live_search.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/silenced.dart';
 import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/friends/invite_links.dart';
 import 'package:game_night/features/friends/live_games.dart';
@@ -30,7 +31,11 @@ class FriendsScreen extends ConsumerWidget {
     final words = AppLocalizations.of(context);
     final friends = ref.watch(servicesProvider).friends;
     final live = ref.watch(liveGamesProvider).value ?? const [];
-    final playedWith = ref.watch(_playedWithProvider).value ?? const [];
+    final playedWith = [
+      for (final person
+          in ref.watch(_playedWithProvider).value ?? const <Person>[])
+        if (!ref.watch(isBlockedProvider(person.userId))) person,
+    ];
     return GamePage(
       title: words.titleFriends,
       onBack: AppNavigation.of(context).back,

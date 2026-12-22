@@ -21,6 +21,24 @@ final class FakeFriends extends Fake implements FriendsRepository {
   @override
   Kept<List<Person>> all() => people;
 
+  /// Unknown until a test says so, as with a server without blocking.
+  final kept = FakeKept<List<Person>>();
+
+  @override
+  Kept<List<Person>> blocked() => kept;
+
+  @override
+  Future<Result<void>> block(String userId, {required bool isOn}) async {
+    asked.add('${isOn ? 'block' : 'unblock'} $userId');
+    if (failure case final failure?) return Err(failure);
+    kept.value = [
+      for (final person in kept.value ?? const <Person>[])
+        if (person.userId != userId) person,
+      if (isOn) Person(userId: userId, name: 'Sara', relation: Relation.none),
+    ];
+    return const Ok(null);
+  }
+
   @override
   Kept<List<Person>> suggestions() => played;
 

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/player_looks.dart';
+import 'package:game_night/app/silenced.dart';
 import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/friends/friend_actions.dart';
 import 'package:game_night/features/friends/friend_sheet.dart';
@@ -42,7 +43,10 @@ class PersonRow extends ConsumerWidget {
     final isPlaying =
         relation == Relation.friend &&
         ref.watch(friendGameProvider(person.userId)) != null;
-    final (button, below) = _buttons(context, ref, relation);
+    final isBlocked = ref.watch(isBlockedProvider(person.userId));
+    final (button, below) = isBlocked
+        ? (null, const <Widget>[])
+        : _buttons(context, ref, relation);
     // Large text leaves no room for it next to the name.
     final isBelow = isLargeText(context);
     return PlayerRow(
@@ -54,7 +58,9 @@ class PersonRow extends ConsumerWidget {
       name: relation == Relation.me ? words.nameYou(person.name) : person.name,
       title: words.wornTitle(ref.watch(playerTitleProvider(person.userId))),
       isGood: isOnline || isPlaying,
-      detail: isPlaying
+      detail: isBlocked
+          ? words.blocked
+          : isPlaying
           ? words.playingNow
           : isOnline
           ? words.onlineNow

@@ -77,6 +77,23 @@ final class SupabaseFriendsRepository implements FriendsRepository {
   }, show: (copies) => copies.removeRow('friends_list', 'user_id', userId));
 
   @override
+  Kept<List<Person>> blocked() =>
+      _backend.kept('players_blocked', decode: _people);
+
+  @override
+  Future<Result<void>> block(String userId, {required bool isOn}) async {
+    final result = await _backend.run('player_block', {
+      'p_user': userId,
+      'p_on': isOn,
+    });
+    if (result.isOk) {
+      // It holds already, so a slow or lost answer here is no failure.
+      await Future.wait([blocked().load(), all().load(), invites().load()]);
+    }
+    return result;
+  }
+
+  @override
   Future<void> declineInvite(String inviteId) => _backend.act(
     'invite_decline',
     {'p_id': inviteId},
