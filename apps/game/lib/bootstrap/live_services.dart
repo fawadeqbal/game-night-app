@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/sharing.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
 import 'package:game_night/bootstrap/phone_sharing.dart';
 import 'package:game_night/bootstrap/secure_session_store.dart';
@@ -11,19 +12,35 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
-/// Opens what is kept on the phone, signs the player back in and starts the
-/// sync. Nothing here waits for the network, so the app opens as fast
-/// without it.
+/// Everything this phone brings to the app.
 Future<Services> liveServices(CrashReporter crash) async {
   final (database, connectivity) = await (
     _openDatabase(crash),
     PhoneConnectivity.create(),
   ).wait;
-  final backend = Backend.connect(
+  return servicesOver(
     BackendConfig.fromEnvironment(),
-    copies: LocalCopies(database),
+    database: database,
+    sessions: const SecureSessionStore(),
+    connectivity: connectivity,
+    sharing: const PhoneSharing(),
+    keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
   );
-  final auth = SupabaseAuthRepository(backend, const SecureSessionStore());
+}
+
+/// Opens what is kept on the phone, signs the player back in and starts the
+/// sync. Nothing here waits for the network, so the app opens as fast
+/// without it.
+Future<Services> servicesOver(
+  BackendConfig config, {
+  required LocalDatabase database,
+  required SessionStore sessions,
+  required Connectivity connectivity,
+  required Sharing sharing,
+  required Future<void> Function({required bool on}) keepAwake,
+}) async {
+  final backend = Backend.connect(config, copies: LocalCopies(database));
+  final auth = SupabaseAuthRepository(backend, sessions);
   await auth.restore();
   final settings = SettingsStore(database);
   final sync = PlayerSync(backend);
@@ -52,8 +69,8 @@ Future<Services> liveServices(CrashReporter crash) async {
     saved: await settings.all(),
     connectivity: connectivity,
     clock: clock,
-    sharing: const PhoneSharing(),
-    keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
+    sharing: sharing,
+    keepAwake: keepAwake,
     refresh: () async {
       await (clock.sync(), engine.syncStale()).wait;
     },

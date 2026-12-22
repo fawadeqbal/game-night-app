@@ -35,6 +35,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   gn_testing: any
+  http: ^1.7.0
 flutter:
   generate: true
   uses-material-design: true

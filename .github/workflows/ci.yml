@@ -120,3 +120,7 @@ jobs:
       - run: flutter pub get
       - name: Contract tests, every repository against the real schema
         run: bash tool/contract_tests.sh
+      # The runner brings Chrome and npm.
+      - run: pip install --quiet playwright==1.66.1
+      - name: Whole games between this app and the web app
+        run: CHROME=$(which google-chrome) SHOTS=$RUNNER_TEMP bash tool/both_apps_test.sh
