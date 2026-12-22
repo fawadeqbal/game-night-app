@@ -1,11 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:game_night/features/play/double_six/double_six_bar.dart';
 import 'package:game_night/features/play/double_six/double_six_board.dart';
+import 'package:game_night/features/play/double_six/double_six_how_to.dart';
 import 'package:game_night/features/play/double_six/double_six_words.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_core/gn_core.dart';
-import 'package:gn_design_system/gn_design_system.dart' show ScoreTone;
+import 'package:gn_design_system/gn_design_system.dart'
+    show RuleStep, ScoreTone;
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 
@@ -152,6 +154,10 @@ final class DoubleSixGame implements PlayGame {
         ? words.rollsDone('${seat.used}', '${state.rules.results}')
         : words.waitingTurn;
   }
+
+  @override
+  List<RuleStep> howTo(GameRules rules, AppLocalizations words) =>
+      doubleSixHowTo(rules as DoubleSixRules, words);
 
   @override
   Widget board(PlayTable table) => DoubleSixBoard(table);

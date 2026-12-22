@@ -274,6 +274,15 @@ void main() {
     expect(find.text('waiting'), findsOneWidget);
   });
 
+  testWidgets('the rules are there in the middle of a game', (tester) async {
+    await open(tester, _game());
+    await tester.tap(find.bySemanticsLabel('Settings'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('How to play'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('A double six rolls again'), findsOneWidget);
+  });
+
   testWidgets('leaving asks first', (tester) async {
     final app = await open(tester, _game());
     await tester.tap(find.bySemanticsLabel('Settings'));

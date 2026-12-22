@@ -1,22 +1,28 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
+import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
 
 /// What a player may want to change in the middle of a game, and the way out.
 Future<void> showPlaySettingsSheet(
   BuildContext context, {
+  required GameRules rules,
   required VoidCallback onLeave,
   bool hasTalk = true,
 }) => showGameSheet(
   context,
-  builder: (_) => _PlaySettings(onLeave, hasTalk: hasTalk),
+  builder: (_) => _PlaySettings(rules, onLeave, hasTalk: hasTalk),
 );
 
 class _PlaySettings extends ConsumerWidget {
-  const _PlaySettings(this.onLeave, {required this.hasTalk});
+  const _PlaySettings(this.rules, this.onLeave, {required this.hasTalk});
 
+  final GameRules rules;
   final VoidCallback onLeave;
 
   /// There are others to send emotes to.
@@ -71,6 +77,11 @@ class _PlaySettings extends ConsumerWidget {
             tryIt: BuzzKind.heavy,
           ),
           if (hasTalk) onOff(GameIcons.EMO_ICON, words.emotes, emotesProvider),
+          GameButton(
+            label: words.titleRules,
+            icon: const GameIcon(GameIcons.help),
+            onPressed: () => unawaited(showHowToSheet(context, rules)),
+          ),
           GameButton(
             label: words.keepPlaying,
             kind: GameButtonKind.gold,

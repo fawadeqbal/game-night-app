@@ -9,6 +9,7 @@ import 'package:game_night/features/room/lobby_players.dart';
 import 'package:game_night/features/room/lobby_settings.dart';
 import 'package:game_night/features/room/room_invite.dart';
 import 'package:game_night/features/room/room_session.dart';
+import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/talk/talk_strip.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -44,6 +45,7 @@ class LobbyScreen extends ConsumerWidget {
       child: GamePage(
         title: words.titleRoom,
         onBack: AppNavigation.of(context).back,
+        actions: [HowToButton(lobby.room.rules)],
         dock: ActionDock(child: _Start(lobby)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

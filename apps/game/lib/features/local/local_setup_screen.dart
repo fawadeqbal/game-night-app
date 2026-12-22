@@ -8,6 +8,7 @@ import 'package:game_night/features/local/local_setup.dart';
 import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/local/local_words.dart';
 import 'package:game_night/features/new_room/new_room_screen.dart';
+import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/rules/rules_sheet.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -71,6 +72,7 @@ class LocalSetupScreen extends ConsumerWidget {
     return GamePage(
       title: mode.title(words),
       onBack: navigation.back,
+      actions: [HowToButton(rules)],
       maxWidth: NewRoomScreen.maxWidth,
       dock: ActionDock(
         child: DockButton(
