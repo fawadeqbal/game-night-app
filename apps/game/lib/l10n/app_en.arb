@@ -4781,5 +4781,162 @@
         "type": "int"
       }
     }
-  }
+  },
+  "friendsNow": "You and {name} are friends now",
+  "@friendsNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendAsked": "Friend request sent to {name}",
+  "@friendAsked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendDeclined": "Request declined",
+  "friendTakenBack": "Request cancelled",
+  "friendRemoved": "Friend removed",
+  "noGamesTogether": "No games together yet",
+  "friendAccept": "Accept",
+  "friendAcceptThem": "Accept {name}",
+  "@friendAcceptThem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendAdd": "Add",
+  "friendAddThem": "Add {name}",
+  "@friendAddThem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendMore": "More for {name}",
+  "@friendMore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendRequested": "Requested",
+  "friendTakeBackFrom": "Cancel your request to {name}",
+  "@friendTakeBackFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendTakeBackTitle": "Cancel request?",
+  "friendTakeBackBody": "{name} no longer sees that you want to be friends.",
+  "@friendTakeBackBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendTakeBack": "Cancel request",
+  "friendKeepRequest": "Keep it",
+  "friendDecline": "Decline",
+  "friendDeclineThem": "Decline {name}",
+  "@friendDeclineThem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendInvite": "Invite to a game",
+  "friendRemove": "Remove friend",
+  "friendTapRemove": "Tap again to remove {name}",
+  "@friendTapRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteThemNote": "They get it in the app right away.",
+  "inviteNowhere": "You have no open rooms or tournaments. Create a room, then invite from its lobby.",
+  "inviteToTournament": "Tournament · sign-up open",
+  "inviteNewRoom": "Create a new room",
+  "friendSearch": "Search players",
+  "friendSearchHint": "Name or friend code",
+  "friendNoneFound": "No players called \"{text}\". Check the spelling, or ask them for their friend code.",
+  "@friendNoneFound": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "friendRequests": "Friend requests",
+  "friendWants": "Wants to be your friend",
+  "friendsYours": "Your friends",
+  "friendsNone": "No friends yet. Search for players above, or share your friend code.",
+  "friendsSent": "Requests you sent",
+  "friendWaits": "Waiting for an answer",
+  "friendsPlayedWith": "People you've played with",
+  "friendCode": "Your friend code",
+  "friendCodeNote": "Friends can type it in search, or open your link.",
+  "friendCodeSpoken": "Your friend code {code}. Copy it",
+  "@friendCodeSpoken": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "friendLinkTitle": "Add me on Game Night",
+  "friendLinkText": "Add me as a friend on Game Night: {link}",
+  "@friendLinkText": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "playerNotFound": "Player not found",
+  "friendNoCode": "No player has the friend code {code}.",
+  "@friendNoCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "friendSearchFor": "Search for friends",
+  "aPlayer": "Game Night player",
+  "friendCodeIsYours": "This is your own friend code. Share the link so friends can add you.",
+  "friendsGoTo": "Go to Friends",
+  "friendsAlready": "You're already friends",
+  "friendSentTo": "Request sent. Waiting for {name}.",
+  "@friendSentTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendAcceptRequest": "Accept friend request",
+  "inviteToPlace": "Invite them to {name}",
+  "@inviteToPlace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendAddOne": "Add friend"
 }

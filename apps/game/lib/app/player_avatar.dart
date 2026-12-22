@@ -72,6 +72,7 @@ class PlayerAvatar extends ConsumerWidget {
     this.seat,
     this.size = 36,
     this.ring,
+    this.isOnline = false,
     super.key,
   });
 
@@ -83,6 +84,9 @@ class PlayerAvatar extends ConsumerWidget {
   final int? seat;
   final double size;
   final AvatarRing? ring;
+
+  /// With a green dot.
+  final bool isOnline;
 
   /// The web's `colorIx`, so a player has one colour in both apps.
   static Color colorOf(String userId) {
@@ -105,6 +109,7 @@ class PlayerAvatar extends ConsumerWidget {
       name: name,
       size: size,
       ring: ring,
+      isOnline: isOnline,
       color: seat == null ? colorOf(userId) : seatColor(seat),
       image: ref.watch(playerPhotoProvider(userId)),
     );

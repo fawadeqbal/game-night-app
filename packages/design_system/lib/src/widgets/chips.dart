@@ -268,6 +268,7 @@ class GameAvatar extends StatelessWidget {
     this.ring,
     this.image,
     this.fontSize,
+    this.isOnline = false,
     super.key,
   });
 
@@ -279,6 +280,11 @@ class GameAvatar extends StatelessWidget {
   final double? fontSize;
   final AvatarRing? ring;
   final ImageProvider? image;
+
+  /// `.on::after`: a green dot in the corner.
+  final bool isOnline;
+
+  static const _online = Color(0xFF2FBF62);
 
   /// The web's avatar colours (`COLORS` in js/app.js), by seat.
   static const colors = [
@@ -293,7 +299,7 @@ class GameAvatar extends StatelessWidget {
     final initial = name.trim().isEmpty
         ? '?'
         : String.fromCharCode(name.trim().runes.first).toUpperCase();
-    return Semantics(
+    final face = Semantics(
       label: name,
       excludeSemantics: true,
       child: Container(
@@ -322,6 +328,26 @@ class GameAvatar extends StatelessWidget {
                 ).copyWith(color: GameColors.pip, height: 1.5),
               ),
       ),
+    );
+    if (!isOnline) return face;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        face,
+        PositionedDirectional(
+          end: -2,
+          bottom: -2,
+          child: Container(
+            width: size * .4,
+            height: size * .4,
+            decoration: BoxDecoration(
+              color: _online,
+              shape: BoxShape.circle,
+              border: Border.all(color: GameColors.of(context).card, width: 2),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

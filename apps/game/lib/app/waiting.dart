@@ -105,6 +105,21 @@ final waitingCountsProvider = _copyProvider((s) => s.notifications.waiting());
 
 /// Friends and requests, as this phone knows them.
 final peopleProvider = _copyProvider((s) => s.friends.all());
+
+/// What someone is to this player, as this phone knows it. Null until it does.
+final relationProvider = Provider.autoDispose.family<Relation?, String>((
+  ref,
+  userId,
+) {
+  if (ref.watch(accountProvider)?.id == userId) return Relation.me;
+  final people = ref.watch(peopleProvider).value;
+  if (people == null) return null;
+  return people
+          .where((person) => person.userId == userId)
+          .firstOrNull
+          ?.relation ??
+      Relation.none;
+});
 final _invitesProvider = _copyProvider((s) => s.friends.invites());
 final _calendarProvider = _copyProvider((s) => s.rewards.calendar());
 final profileProvider = _copyProvider((s) => s.profile.mine());

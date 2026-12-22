@@ -155,7 +155,7 @@ class _Member extends StatelessWidget {
         : null;
     // Large text leaves no room for it next to the name.
     final isBelow = isLargeText(context);
-    final row = PlayerRow(
+    return PlayerRow(
       avatar: PlayerAvatar(userId: member.userId, name: member.name, size: 36),
       name: isMe ? words.nameYou(member.name) : member.name,
       tag: isOwner ? words.clubOwner : null,
@@ -173,12 +173,7 @@ class _Member extends StatelessWidget {
           if (!isBelow) ?manage,
         ],
       ),
-    );
-    if (!isBelow || manage == null) return row;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Space.x4,
-      children: [row, manage],
+      actions: [if (isBelow) ?manage],
     );
   }
 }

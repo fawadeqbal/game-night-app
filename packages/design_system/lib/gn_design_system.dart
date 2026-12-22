@@ -142,6 +142,7 @@ export 'src/widgets/pressable.dart';
 export 'src/widgets/pull_to_refresh.dart';
 export 'src/widgets/pulse_dot.dart';
 export 'src/widgets/rolling_dice.dart';
+export 'src/widgets/row_buttons.dart';
 export 'src/widgets/rule_steps.dart';
 export 'src/widgets/screen_bar.dart';
 export 'src/widgets/setting_row.dart';

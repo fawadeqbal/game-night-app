@@ -46,6 +46,21 @@ final onlineProvider = StreamProvider<Online?>((ref) {
       : ref.watch(servicesProvider).online.watch();
 });
 
+/// Those of [people] who are [relation], the ones [online] first, then by
+/// name.
+List<Person> friendsInOrder(
+  Iterable<Person> people, {
+  required Set<String> online,
+  Relation relation = Relation.friend,
+}) => [...people.where((person) => person.relation == relation)]
+  ..sort((a, b) {
+    int away(Person person) => online.contains(person.userId) ? 0 : 1;
+    final byOnline = away(a) - away(b);
+    return byOnline != 0
+        ? byOnline
+        : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+  });
+
 /// Open rooms and searches for each game, asked again when people come, go or
 /// do something else, and now and then. Runs while a screen shows it.
 final trafficProvider =
