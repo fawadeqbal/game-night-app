@@ -2,6 +2,8 @@ import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_widgetbook/use_cases/on_felt.dart';
 import 'package:material_ui/material_ui.dart';
 
+const _turn = Duration(seconds: 15);
+
 GameAvatar _avatar(int seat, {double size = PlayerPill.avatarSize}) =>
     GameAvatar(name: 'Sara', color: GameAvatar.colors[seat], size: size);
 
@@ -14,7 +16,11 @@ Widget turnUseCase(BuildContext context) => OnFelt(
       children: [
         YourTurnPill('Your turn'),
         TurnClockPill(
-          TurnClock(seconds: 11, share: .73),
+          Countdown(
+            left: Duration(seconds: 11),
+            whole: _turn,
+            isRunning: false,
+          ),
           label: '11 seconds left',
         ),
       ],
@@ -25,7 +31,7 @@ Widget turnUseCase(BuildContext context) => OnFelt(
       children: [
         Flexible(child: PlayerPill('Sara is rolling', avatar: _avatar(1))),
         const TurnClockPill(
-          TurnClock(seconds: 4, share: .27),
+          Countdown(left: Duration(seconds: 4), whole: _turn, isRunning: false),
           label: '4 seconds left',
         ),
       ],
@@ -47,8 +53,14 @@ Widget turnUseCase(BuildContext context) => OnFelt(
 Widget rollControlUseCase(BuildContext context) => OnFelt(
   children: [
     for (final (clock, isTicket) in const [
-      (TurnClock(seconds: 11, share: .73), false),
-      (TurnClock(seconds: 4, share: .27), true),
+      (
+        Countdown(left: Duration(seconds: 11), whole: _turn, isRunning: false),
+        false,
+      ),
+      (
+        Countdown(left: Duration(seconds: 4), whole: _turn, isRunning: false),
+        true,
+      ),
     ])
       Padding(
         padding: const EdgeInsets.all(Space.x14),
