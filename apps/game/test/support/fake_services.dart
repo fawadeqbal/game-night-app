@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/app/alert_phone.dart';
 import 'package:game_night/app/services.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -148,6 +149,65 @@ final class FakeDevices implements DevicesRepository {
     told++;
     return const Ok(null);
   }
+}
+
+/// A browser that can show notifications while the game is closed.
+final class FakeAlertPhone implements AlertPhone {
+  /// None, as on a phone, unless a test says so.
+  @override
+  AlertAccess access = AlertAccess.missing;
+
+  /// What the player says when the browser asks.
+  AlertAccess answer = AlertAccess.allowed;
+
+  /// Why the browser can't, though it is allowed to.
+  Failure? failure;
+  AlertAddress? held;
+  int asked = 0;
+  final tapped = Watched<String?>(null);
+
+  static const place = AlertAddress(
+    endpoint: 'https://push.example/1',
+    publicKey: 'key',
+    secret: 'secret',
+  );
+
+  @override
+  Future<Result<AlertAddress?>> turnOn() async {
+    if (access == AlertAccess.askable) {
+      asked++;
+      access = answer;
+    }
+    if (failure case final failure?) return Err(failure);
+    return Ok(held = access == AlertAccess.allowed ? place : null);
+  }
+
+  @override
+  Future<AlertAddress?> address() async => held;
+
+  @override
+  Future<void> turnOff() async => held = null;
+
+  @override
+  Stream<String> get opened =>
+      tapped.watch().where((link) => link != null).cast();
+}
+
+final class FakeAlerts implements AlertsRepository {
+  /// What the server was told, such as `save`.
+  final told = <String>[];
+  Failure? failure;
+
+  Future<Result<void>> _tell(String what) async {
+    told.add(what);
+    return failure == null ? const Ok(null) : Err(failure!);
+  }
+
+  @override
+  Future<Result<void>> save(AlertAddress address) => _tell('save');
+
+  @override
+  Future<Result<void>> remove(AlertAddress address) => _tell('remove');
 }
 
 final class FakeProgress extends Fake implements ProgressRepository {
@@ -506,6 +566,8 @@ final class FakeServices {
   final store = FakeStore();
   final online = FakeOnline();
   final devices = FakeDevices();
+  final alerts = FakeAlerts();
+  final alertPhone = FakeAlertPhone();
   final matchmaking = FakeMatchmaking();
   final history = FakeHistory();
   final rooms = FakeRooms();
@@ -547,6 +609,8 @@ final class FakeServices {
     store: store,
     online: online,
     devices: devices,
+    alerts: alerts,
+    alertPhone: alertPhone,
     matchmaking: matchmaking,
     rooms: rooms,
     roomChannels: room,

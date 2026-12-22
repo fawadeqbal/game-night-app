@@ -25,6 +25,19 @@ void accountContracts() {
     return result;
   }
 
+  test('a browser goes on the notification list and comes off it', () async {
+    const address = AlertAddress(
+      endpoint: 'https://push.example/contract',
+      publicKey: 'key',
+      secret: 'secret',
+    );
+    final alerts = SupabaseAlertsRepository(sara.backend);
+    expect(await alerts.save(address), isA<Ok<void>>());
+    expect(await alerts.save(address), isA<Ok<void>>(), reason: 'once more');
+    expect(await alerts.remove(address), isA<Ok<void>>());
+    expect(await alerts.remove(address), isA<Ok<void>>(), reason: 'gone');
+  });
+
   test('a phone says what it is, but nobody reads it back', () async {
     final database = LocalDatabase.inMemory();
     addTearDown(database.close);

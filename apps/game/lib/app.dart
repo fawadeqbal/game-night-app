@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/alerts.dart';
 import 'package:game_night/app/connection.dart';
 import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/graphics.dart';
@@ -19,6 +20,8 @@ import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_router.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/here.dart';
+import 'package:game_night/router/links.dart';
+import 'package:game_night/router/navigation.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,10 +39,12 @@ class GameNightApp extends ConsumerStatefulWidget {
 
 class _GameNightAppState extends ConsumerState<GameNightApp> {
   StreamSubscription<RefusedAction>? _refused;
+  StreamSubscription<String>? _opened;
 
   @override
   void dispose() {
     unawaited(_refused?.cancel());
+    unawaited(_opened?.cancel());
     super.dispose();
   }
 
@@ -55,10 +60,17 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
           (action) =>
               ref.read(toastsProvider.notifier).showFailure(action.failure),
         );
+    // A notification that was tapped while the game is open.
+    _opened = ref.read(servicesProvider).alertPhone.opened.listen((link) {
+      final address = Uri.tryParse(link);
+      if (address == null || ref.read(accountProvider) == null) return;
+      AppNavigation(ref.read(routerProvider)).open(locationFromLink(address));
+    });
     ref
       // Listening is what shows this player as online.
       ..listenManual(onlineProvider, (_, _) {})
       ..listenManual(tellDeviceProvider, (_, _) {})
+      ..listenManual(keepAlertsProvider, (_, _) {})
       // Whoever is there has seen what leads there.
       ..listenManual(hereProvider, (_, here) {
         final screen = AppScreen.at(here);

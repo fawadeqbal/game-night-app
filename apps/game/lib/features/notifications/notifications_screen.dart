@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/alerts.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/app/waiting.dart';
+import 'package:game_night/features/alerts/alerts_card.dart';
 import 'package:game_night/features/notifications/notice_words.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/time_words.dart';
@@ -75,6 +77,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Space.x12,
         children: [
+          if (ref.watch(hasAlertsCardProvider)) const AlertsCard(),
           ScrollPills<NotificationCategory?>(
             options: {
               null: words.allFilter,

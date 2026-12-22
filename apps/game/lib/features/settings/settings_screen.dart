@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/alerts.dart';
 import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/graphics.dart';
 import 'package:game_night/app/looks.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/alerts/alerts_setting.dart';
 import 'package:game_night/features/bump/bump.dart';
 import 'package:game_night/features/safety/silenced_sheet.dart';
 import 'package:game_night/features/settings/account_card.dart';
@@ -26,8 +28,9 @@ class SettingsScreen extends ConsumerWidget {
     final isGuest =
         ref.watch(accountProvider.select((account) => account?.isGuest)) ??
         true;
+    final words = AppLocalizations.of(context);
     return GamePage(
-      title: AppLocalizations.of(context).settings,
+      title: words.settings,
       onBack: AppNavigation.of(context).back,
       maxWidth: GamePage.mid,
       child: Column(
@@ -37,6 +40,8 @@ class SettingsScreen extends ConsumerWidget {
           const AccountCard(),
           const _Appearance(),
           const _SoundAndFeel(),
+          if (ref.watch(alertsProvider) != AlertState.missing)
+            _Section(words.titleNotifications, const [AlertsSetting()]),
           const _FairPlay(),
           const _Players(),
           if (!isGuest) const _Watching(),

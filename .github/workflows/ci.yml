@@ -72,6 +72,21 @@ jobs:
           flutter pub get
           flutter build apk --debug --dart-define-from-file=../../env/dev.example.json
 
+  web:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build for the browser (dev flavor)
+        run: python3 tool/web_build.py --env env/dev.example.json
+
   ios:
     # macOS minutes cost ten times more, so iOS builds run on main
     # (and on a manual run), not on every pull request.

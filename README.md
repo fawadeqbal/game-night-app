@@ -33,6 +33,14 @@ tool/local_supabase.sh                 # local backend for the dev flavor
 cd apps/game && flutter run --dart-define-from-file=../../env/dev.json
 ```
 
+The app also builds for a browser, as a test on an address of its own:
+
+```
+python3 tool/web_build.py --env env/prod.json   # apps/game/build/web, ready to put online
+```
+
+A browser can't find phones nearby or scan codes, so those are left out there. Serve the folder with the headers in its `vercel.json`: they let Chrome draw on a thread of its own and keep files for good.
+
 Never commit keys: `env/*.json` is git-ignored.
 
 Signed Android APKs are built by GitHub Actions: see [docs/android-release.md](docs/android-release.md).

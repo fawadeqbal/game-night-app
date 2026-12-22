@@ -1,6 +1,4 @@
-import 'dart:isolate';
-import 'dart:typed_data';
-
+import 'package:flutter/foundation.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
@@ -24,7 +22,7 @@ final class PhonePhotoPicker implements PhotoPicker {
     );
     if (picked == null) return null;
     final bytes = await picked.readAsBytes();
-    return Isolate.run(() => squarePhoto(bytes));
+    return compute(squarePhoto, bytes);
   }
 }
 

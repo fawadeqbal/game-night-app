@@ -1,12 +1,13 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/local/local_save.dart';
 import 'package:game_night/features/local/local_table.dart';
+import 'package:game_night/features/local/thinking.dart'
+    if (dart.library.js_interop) 'package:game_night/features/local/thinking_web.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_view.dart';
 import 'package:game_night/features/results/results_session.dart';
@@ -18,26 +19,9 @@ final chanceProvider = Provider<Random>((_) => Random.secure());
 
 /// Works out a computer player's move away from the screen, which would stand
 /// still for a moment otherwise.
-final thinkerProvider = Provider<Thinker>(
-  (_) =>
-      (thought) => compute(_think, thought),
-);
+final thinkerProvider = Provider<Thinker>((_) => thinkApart);
 
 typedef Thinker = Future<Object?> Function(Thought thought);
-
-/// All it takes to work out a move.
-typedef Thought = ({
-  GameEngine<GameState, Object?> engine,
-  GameState state,
-  BotLevel level,
-  int seed,
-});
-
-Object? _think(Thought thought) => thought.engine.choose(
-  thought.state,
-  Random(thought.seed),
-  level: thought.level,
-);
 
 /// The game on this phone at the table that was set.
 final localPlayProvider = NotifierProvider.autoDispose<LocalSession, PlayView>(

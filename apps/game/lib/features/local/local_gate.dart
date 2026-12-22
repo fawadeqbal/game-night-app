@@ -47,7 +47,9 @@ class LocalGate extends ConsumerWidget {
       note: mode.pickNote(words),
       headers: [
         if (hasSave) CarryOnRow(mode),
-        if (mode == LocalMode.onePhone) const _OwnPhones(),
+        if (mode == LocalMode.onePhone &&
+            !ref.watch(servicesProvider).isInBrowser)
+          const _OwnPhones(),
       ],
       games: games,
       initial: ref.read(localSetupProvider).game,

@@ -57,7 +57,11 @@ class _MenuSheet extends ConsumerWidget {
           ),
           if (!ref.watch(isOnlineProvider))
             AsOfNote(ref.watch(progressProvider).value),
-          for (final group in menuGroups(words, waiting))
+          for (final group in menuGroups(
+            words,
+            waiting,
+            isInBrowser: ref.watch(servicesProvider).isInBrowser,
+          ))
             MenuGroup(
               title: group.title,
               hue: group.hue,

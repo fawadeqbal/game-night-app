@@ -17,7 +17,7 @@ Future<LocalDatabase> openPhoneDatabase(
   try {
     final file = File(p.join((await folder()).path, 'game.db'));
     final isNewInstall = !file.existsSync();
-    final database = await LocalDatabase.open(file);
+    final database = await LocalDatabase.open(file.path);
     if (isNewInstall) await _forgetEarlierInstall(sessions, crash);
     return database;
   } on Object catch (error, stack) {

@@ -1,10 +1,10 @@
-import 'dart:io';
-
 import 'package:drift/drift.dart';
 import 'package:drift/isolate.dart' show DriftRemoteException;
-import 'package:drift/native.dart';
+import 'package:gn_data/src/local/storage_native.dart'
+    if (dart.library.js_interop) 'package:gn_data/src/local/storage_web.dart';
 import 'package:gn_data/src/local/tables.dart';
 import 'package:gn_data/src/remote/json.dart';
+import 'package:sqlite3/common.dart' show SqliteException;
 
 part 'local_database.g.dart';
 
@@ -23,45 +23,30 @@ part 'local_database.g.dart';
 final class LocalDatabase extends _$LocalDatabase {
   LocalDatabase(super.e);
 
-  /// For tests.
+  /// For tests, and where nothing can be kept.
   LocalDatabase.inMemory()
     : super(
-        DatabaseConnection(
-          NativeDatabase.memory(),
-          closeStreamsSynchronously: true,
-        ),
+        DatabaseConnection(Storage.inMemory(), closeStreamsSynchronously: true),
       );
 
-  /// Opens the database in [file], on its own thread so reading never makes
-  /// the game stutter. A damaged file is replaced: nearly everything in it is
-  /// a copy, and an app that opens beats one that doesn't.
-  static Future<LocalDatabase> open(File file) async {
-    final database = LocalDatabase(_connect(file));
+  /// Opens the database at [path], which is only a name in a browser. A
+  /// damaged one is replaced: nearly everything in it is a copy, and an app
+  /// that opens beats one that doesn't.
+  static Future<LocalDatabase> open(String path) async {
+    final database = LocalDatabase(await Storage.open(path));
     try {
       await database.customSelect('SELECT count(*) FROM documents').get();
       return database;
     } on Object catch (error) {
       if (!_isDamaged(error)) rethrow;
       await database.close();
-      for (final suffix in const ['', '-wal', '-shm']) {
-        final part = File('${file.path}$suffix');
-        if (part.existsSync()) part.deleteSync();
-      }
-      return LocalDatabase(_connect(file));
+      await Storage.delete(path);
+      return LocalDatabase(await Storage.open(path));
     }
   }
 
-  static QueryExecutor _connect(File file) => NativeDatabase.createInBackground(
-    file,
-    setup: (database) => database
-      // Reading goes on while something is written.
-      ..execute('PRAGMA journal_mode = WAL')
-      ..execute('PRAGMA synchronous = NORMAL')
-      ..execute('PRAGMA busy_timeout = 5000'),
-  );
-
   static bool _isDamaged(Object error) {
-    // From another isolate the error arrives wrapped.
+    // From another thread the error arrives wrapped.
     final cause = error is DriftRemoteException ? error.remoteCause : error;
     // SQLITE_CORRUPT and SQLITE_NOTADB.
     return cause is SqliteException &&

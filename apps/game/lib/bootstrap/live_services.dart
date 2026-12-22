@@ -1,66 +1,14 @@
-import 'dart:io';
-
-import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:game_night/app/alert_phone.dart';
 import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/kept_photo.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
-import 'package:game_night/bootstrap/phone_close_radio.dart';
-import 'package:game_night/bootstrap/phone_code_scanner.dart';
-import 'package:game_night/bootstrap/phone_connectivity.dart';
-import 'package:game_night/bootstrap/phone_database.dart';
-import 'package:game_night/bootstrap/phone_facts.dart';
-import 'package:game_night/bootstrap/phone_local_network.dart';
-import 'package:game_night/bootstrap/phone_memory.dart';
-import 'package:game_night/bootstrap/phone_nearby_radio.dart';
-import 'package:game_night/bootstrap/phone_photo_picker.dart';
-import 'package:game_night/bootstrap/phone_picture_files.dart';
-import 'package:game_night/bootstrap/phone_sharing.dart';
-import 'package:game_night/bootstrap/phone_sounds.dart';
-import 'package:game_night/bootstrap/phone_voice.dart';
-import 'package:game_night/bootstrap/secure_session_store.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
 import 'package:gn_domain/gn_domain.dart';
-import 'package:gn_nearby/gn_nearby.dart';
 import 'package:gn_voice/gn_voice.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
-
-/// Everything this phone brings to the app.
-Future<Services> liveServices(CrashReporter crash) async {
-  const sessions = SecureSessionStore();
-  final (database, connectivity) = await (
-    openPhoneDatabase(getApplicationSupportDirectory, sessions, crash),
-    PhoneConnectivity.create(),
-  ).wait;
-  return servicesOver(
-    BackendConfig.fromEnvironment(),
-    database: database,
-    sessions: sessions,
-    connectivity: connectivity,
-    sharing: const PhoneSharing(),
-    sounds: PhoneSounds(),
-    photos: PhonePhotoPicker(),
-    pictures: PhonePictureFiles(),
-    isSmallPhone: isSmallPhone(),
-    voicePhone: const PhoneVoice(),
-    timeZone: _timeZone,
-    facts: () => phoneFacts(_timeZone),
-    nearby: EveryWay([
-      WifiTransport(PhoneLocalNetwork()),
-      if (Platform.isAndroid) RadioTransport(const PhoneNearbyRadio()),
-    ]),
-    proximity: BluetoothFinder(const PhoneCloseRadio()),
-    scanner: const PhoneCodeScanner(),
-    keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
-  );
-}
-
-Future<String> _timeZone() async =>
-    (await FlutterTimezone.getLocalTimezone()).identifier;
 
 /// Opens what is kept on the phone, signs the player back in and starts the
 /// sync. Nothing here waits for the network, so the app opens as fast
@@ -75,16 +23,23 @@ Future<Services> servicesOver(
   required PhotoPicker photos,
   required PictureFiles pictures,
   bool isSmallPhone = false,
+  bool isInBrowser = false,
+  AlertPhone alertPhone = const NoAlerts(),
   required VoicePhone voicePhone,
   required Future<String> Function() timeZone,
-  required Future<DeviceFacts> Function() facts,
+  required Future<DeviceFacts> Function()? facts,
   required NearbyTransport nearby,
   required ProximityFinder proximity,
   required CodeScanner scanner,
   required Future<void> Function({required bool on}) keepAwake,
 }) async {
   final backend = Backend.connect(config, copies: LocalCopies(database));
-  final auth = SupabaseAuthRepository(backend, sessions);
+  final alerts = SupabaseAlertsRepository(backend);
+  final auth = SupabaseAuthRepository(
+    backend,
+    sessions,
+    beforeSignOut: () => stopAlerts(alertPhone, alerts),
+  );
   await auth.restore();
   final settings = SettingsStore(database);
   final sync = PlayerSync(backend);
@@ -103,6 +58,8 @@ Future<Services> servicesOver(
     store: SupabaseStoreRepository(backend),
     online: SupabaseOnlineRepository(backend, clock),
     devices: SupabaseDevicesRepository(backend, settings, facts),
+    alerts: alerts,
+    alertPhone: alertPhone,
     matchmaking: SupabaseMatchmakingRepository(backend),
     rooms: rooms,
     roomChannels: SupabaseRoomChannels(backend, rooms),
@@ -127,6 +84,7 @@ Future<Services> servicesOver(
     photos: photos,
     pictures: pictures,
     isSmallPhone: isSmallPhone,
+    isInBrowser: isInBrowser,
     timeZone: timeZone,
     keepAwake: keepAwake,
     refresh: ({all = false}) async {
