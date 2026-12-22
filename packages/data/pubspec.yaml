@@ -22,5 +22,6 @@ dev_dependencies:
   drift_dev: ^2.36.0
   fake_async: ^1.3.3
   gn_game_engines: any
+  gn_nearby: any
   json_serializable: ^6.15.2
   test: any
