@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/activities/activities_screen.dart';
 import 'package:game_night/features/auth/name_screen.dart';
 import 'package:game_night/features/auth/save_screen.dart';
 import 'package:game_night/features/auth/sign_in_screen.dart';
@@ -152,6 +153,7 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     },
     AppScreen.inventory => const InventoryScreen(),
     AppScreen.wallet => const WalletScreen(),
+    AppScreen.activities => ActivitiesScreen(widget.argument),
     AppScreen.stash => const StashScreen(),
     AppScreen.store => StoreScreen(widget.argument),
     AppScreen.shop => LockerScreen(widget.argument),

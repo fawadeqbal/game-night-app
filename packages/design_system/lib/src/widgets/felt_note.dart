@@ -1,5 +1,6 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
+import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
@@ -99,4 +100,32 @@ class FeltHeading extends StatelessWidget {
             ),
     );
   }
+}
+
+/// `.acth .pill`: a short word on the felt that doesn't do anything.
+class FeltTag extends StatelessWidget {
+  const FeltTag(this.text, {super.key});
+
+  final String text;
+
+  static const _fill = Color(0x40000000);
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: Space.x12,
+      vertical: Space.x4,
+    ),
+    decoration: BoxDecoration(
+      color: _fill,
+      borderRadius: BorderRadius.circular(Radii.pill),
+    ),
+    child: Text(
+      text,
+      style: GameType.body(
+        FontSizes.label,
+        weight: GameFonts.black,
+      ).copyWith(color: GameColors.onFelt),
+    ),
+  );
 }

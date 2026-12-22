@@ -253,6 +253,15 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Shop', 'OfferRow', offerRowUseCase, height: 340),
   const CatalogEntry('Shop', 'RewardChips', rewardChipsUseCase, height: 100),
   const CatalogEntry('Shop', 'OddsRow', oddsRowUseCase, height: 170),
+  const CatalogEntry('Rewards', 'ActivityRow', activityRowUseCase, height: 380),
+  const CatalogEntry('Rewards', 'DailyCard', dailyCardUseCase, height: 310),
+  const CatalogEntry(
+    'Rewards',
+    'ChallengeLine',
+    challengeLineUseCase,
+    height: 230,
+  ),
+  const CatalogEntry('Rewards', 'PlayCard', playCardUseCase, height: 200),
   const CatalogEntry('Profile', 'ProfileHead', profileHeadUseCase, height: 350),
   const CatalogEntry(
     'Profile',

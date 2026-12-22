@@ -145,6 +145,30 @@ final class FakeProgress extends Fake implements ProgressRepository {
   @override
   Kept<Progress> mine() => kept;
 
+  Failure? failure;
+
+  Future<Result<T>> _do<T>(String what, T answer) async {
+    if (failure case final failure?) return Err(failure);
+    done.add(what);
+    return Ok(answer);
+  }
+
+  /// What the daily reward gives.
+  DailyReward daily = const DailyReward(
+    day: 1,
+    money: Money(coins: 20),
+    xp: 0,
+    streak: 1,
+    freezesUsed: 0,
+  );
+
+  @override
+  Future<Result<DailyReward>> claimDaily() => _do('daily', daily);
+
+  @override
+  Future<Result<Progress>> swapChallenge(String challengeId) =>
+      _do('swap $challengeId', kept.value!);
+
   @override
   Stream<List<WalletEntry>> watchWallet() => walletKept.watch();
 

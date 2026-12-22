@@ -51,11 +51,17 @@ abstract class Activity with _$Activity {
     @Default(1) int goal,
     @Default(1) int progress,
     @Default(false) bool claimed,
+
+    /// What it counts, such as `games`. The tiers of a milestone share it.
+    @Default('') String metric,
   }) = _Activity;
 
   const Activity._();
 
   bool get isReady => !claimed && progress >= goal;
+
+  /// How much of it is done, from 0 to 1.
+  double get share => goal == 0 ? 1 : (progress / goal).clamp(0, 1).toDouble();
 }
 
 @freezed
@@ -65,6 +71,46 @@ abstract class Activities with _$Activities {
     required DateTime dayEnds,
     required DateTime weekEnds,
   }) = _Activities;
+
+  const Activities._();
+
+  List<Activity> of(ActivityKind kind) => [
+    for (final activity in all)
+      if (activity.kind == kind) activity,
+  ];
+
+  /// The milestones, each with its tiers from the first to the last.
+  List<Milestone> get milestones {
+    final tiers = <String, List<Activity>>{};
+    for (final activity in of(ActivityKind.milestone)) {
+      (tiers[activity.metric] ??= []).add(activity);
+    }
+    return [
+      for (final steps in tiers.values)
+        Milestone(steps..sort((a, b) => a.tier.compareTo(b.tier))),
+    ];
+  }
+
+  /// How many rewards can be taken now. A tier waits for the one before it.
+  int readyIn(ActivityKind kind) => kind == ActivityKind.milestone
+      ? milestones.where((milestone) => milestone.current.isReady).length
+      : of(kind).where((activity) => activity.isReady).length;
+}
+
+/// Something that counts for good, in steps.
+final class Milestone {
+  const Milestone(this.tiers);
+
+  /// From the first to the last. Never empty.
+  final List<Activity> tiers;
+
+  /// The first that wasn't collected, or the last.
+  Activity get current => tiers.firstWhere(
+    (activity) => !activity.claimed,
+    orElse: () => tiers.last,
+  );
+
+  int get done => tiers.where((activity) => activity.claimed).length;
 }
 
 /// This month's reward calendar.
@@ -80,6 +126,17 @@ abstract class RewardCalendar with _$RewardCalendar {
     required bool claimedToday,
     required List<CalendarDay> days,
   }) = _RewardCalendar;
+
+  const RewardCalendar._();
+
+  /// The next reward, or null once all were taken.
+  CalendarDay? get next => days.elementAtOrNull(claims);
+
+  /// [next] can be taken today.
+  bool get isReady => !claimedToday && next != null;
+
+  CalendarDay? get nextRare =>
+      days.skip(claims).where((day) => day.rare).firstOrNull;
 }
 
 @freezed

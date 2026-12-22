@@ -30,6 +30,7 @@ class OfferRow extends StatelessWidget {
     this.child,
     this.look = OfferLook.card,
     this.isReady = false,
+    this.actionWidth,
     super.key,
   });
 
@@ -49,6 +50,9 @@ class OfferRow extends StatelessWidget {
 
   /// `.act.can`: a gold ring, when there is something to collect.
   final bool isReady;
+
+  /// Of [action], when it isn't a button.
+  final double? actionWidth;
 
   static const double _radius = 20;
   static const double _picture = 48;
@@ -101,7 +105,8 @@ class OfferRow extends StatelessWidget {
             ],
           ),
         ),
-        if (!isLarge && action != null) SizedBox(width: _button, child: action),
+        if (!isLarge && action != null)
+          SizedBox(width: actionWidth ?? _button, child: action),
       ],
     );
     final content = Padding(

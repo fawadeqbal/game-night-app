@@ -40,3 +40,135 @@ final sampleStash = Stash(
     ),
   ],
 );
+
+/// Missions of each kind: one ready, one under way, one taken.
+final sampleActivities = Activities(
+  dayEnds: DateTime(2026, 12, 23),
+  weekEnds: DateTime(2026, 12, 27, 14),
+  all: const [
+    Activity(
+      id: 'd_win1',
+      kind: ActivityKind.daily,
+      title: 'Win a game',
+      icon: '🏆',
+      reward: Reward(money: Money(coins: 50, gems: 1)),
+      metric: 'wins',
+    ),
+    Activity(
+      id: 'd_play2',
+      kind: ActivityKind.daily,
+      title: 'Play 2 games with friends',
+      icon: '🎲',
+      reward: Reward(money: Money(coins: 40)),
+      goal: 2,
+      metric: 'games',
+    ),
+    Activity(
+      id: 'd_dsix',
+      kind: ActivityKind.daily,
+      title: 'Roll a double six',
+      icon: '🎯',
+      reward: Reward(money: Money(coins: 30)),
+      claimed: true,
+      metric: 'dsix',
+    ),
+    Activity(
+      id: 'w_play15',
+      kind: ActivityKind.weekly,
+      title: 'Play 15 games',
+      icon: '🎲',
+      reward: Reward(
+        money: Money(coins: 150, gems: 3),
+        items: {'box_lucky': 1},
+      ),
+      goal: 15,
+      progress: 9,
+      metric: 'games',
+    ),
+    Activity(
+      id: 'm_games_2',
+      kind: ActivityKind.milestone,
+      title: 'Play 50 games',
+      icon: '🎲',
+      reward: Reward(money: Money(coins: 300, gems: 5)),
+      tier: 2,
+      goal: 50,
+      progress: 50,
+      metric: 'games',
+    ),
+    Activity(
+      id: 'm_games_1',
+      kind: ActivityKind.milestone,
+      title: 'Play 10 games',
+      icon: '🎲',
+      reward: Reward(money: Money(coins: 100, gems: 2)),
+      goal: 10,
+      progress: 50,
+      claimed: true,
+      metric: 'games',
+    ),
+    Activity(
+      id: 'm_friends_1',
+      kind: ActivityKind.milestone,
+      title: 'Make a friend',
+      icon: '🤝',
+      reward: Reward(money: Money(coins: 50, gems: 1)),
+      claimed: true,
+      metric: 'friends',
+    ),
+  ],
+);
+
+/// Twelve of this month's days, eight of them taken.
+final sampleCalendar = RewardCalendar(
+  month: '2026-12',
+  today: 22,
+  claims: 8,
+  claimedToday: false,
+  days: [
+    for (var day = 1; day <= 31; day++)
+      CalendarDay(
+        day: day,
+        reward: day == 14
+            ? const Reward(look: LookId('frame', 'silver'))
+            : day == 28
+            ? const Reward(items: {'box_gold': 1})
+            : Reward(
+                money: day.isEven
+                    ? Money(gems: 1 + day ~/ 7)
+                    : Money(coins: 20 + day * 5),
+              ),
+        rare: day == 14 || day == 28,
+        gemsIfOwned: day == 14 ? 15 : 0,
+        owned: day == 14,
+      ),
+  ],
+);
+
+/// Today's three challenges, one of them done.
+const sampleChallenges = [
+  DailyChallenge(
+    id: 'play3',
+    goal: 3,
+    progress: 1,
+    xp: 40,
+    coins: 20,
+    done: false,
+  ),
+  DailyChallenge(
+    id: 'dsix2',
+    goal: 2,
+    progress: 2,
+    xp: 50,
+    coins: 20,
+    done: true,
+  ),
+  DailyChallenge(
+    id: 'chain1',
+    goal: 1,
+    progress: 0,
+    xp: 60,
+    coins: 30,
+    done: false,
+  ),
+];

@@ -6204,5 +6204,182 @@
         "type": "String"
       }
     }
-  }
+  },
+  "actTabDaily": "Daily",
+  "actTabWeekly": "Weekly",
+  "actTabMilestones": "Milestones",
+  "actMissions": "Daily missions",
+  "actThisWeek": "This week",
+  "actForGood": "For good",
+  "actResets": "Resets in {time}",
+  "@actResets": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actClaimed": "Claimed",
+  "actTier": "Tier {tier} of {all}",
+  "@actTier": {
+    "placeholders": {
+      "all": {
+        "type": "String"
+      },
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "actTiersDone": "All tiers done",
+  "dailyTitle": "Daily reward, day {day}",
+  "@dailyTitle": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyStreak": "{n, plural, one{1-day streak 🔥} other{{n}-day streak 🔥}}",
+  "@dailyStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyCoins": "{coins} coins",
+  "@dailyCoins": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "dailySeven": "{coins} coins, {gems} gems and 100 XP",
+  "@dailySeven": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "gems": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyTomorrow": "Come back tomorrow for the next reward",
+  "dailyFreeze": "{n, plural, one{🧊 You missed a day. A streak freeze keeps your streak when you claim.} other{🧊 You missed {n} days. {n} streak freezes keep your streak when you claim.}}",
+  "@dailyFreeze": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGot": "Day {day} reward",
+  "@dailyGot": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dailySaved": "Day {day} reward. A freeze saved your streak!",
+  "@dailySaved": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "luckyPlaysLeft": "{n, plural, =0{New plays tomorrow} one{1 free play left today} other{{n} free plays left today}}",
+  "@luckyPlaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "luckyPlay": "Play",
+  "luckyOpen": "Open",
+  "calTitle": "{month} calendar",
+  "@calTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "calDayReady": "Day {day} is ready",
+  "@calDayReady": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calDayRare": "Day {day} is ready: a rare reward!",
+  "@calDayRare": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calAllDone": "You collected every reward this month",
+  "calNextRare": "Next rare reward on day {day}",
+  "@calNextRare": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calTomorrow": "Come back tomorrow",
+  "chalTitle": "Today's challenges",
+  "chalSwapsLeft": "{n, plural, =0{No swaps left today} one{1 swap left today} other{{n} swaps left today}}",
+  "@chalSwapsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chalFinish": "{n, plural, one{Finish all 3 for 1 gem.} other{Finish all 3 for {n} gems.}}",
+  "@chalFinish": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chalFree": "Free swap",
+  "chalItem": "Swap (uses 🔄)",
+  "chalGems": "Swap for {gems} gems",
+  "@chalGems": {
+    "placeholders": {
+      "gems": {
+        "type": "String"
+      }
+    }
+  },
+  "chalSure": "Tap to spend {gems} gems",
+  "@chalSure": {
+    "placeholders": {
+      "gems": {
+        "type": "String"
+      }
+    }
+  },
+  "chalSwapped": "New challenge",
+  "chalDone": "Done",
+  "chalXp": "+{xp} XP",
+  "@chalXp": {
+    "placeholders": {
+      "xp": {
+        "type": "String"
+      }
+    }
+  },
+  "chalUnknown": "A new kind of challenge. Update the app to see it."
 }

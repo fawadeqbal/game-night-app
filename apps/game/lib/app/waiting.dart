@@ -33,7 +33,7 @@ final waitingProvider = Provider<Waiting>((ref) {
       ref.watch(waitingCountsProvider).value ?? const WaitingCounts();
   final people = ref.watch(peopleProvider).value ?? const [];
   final progress = ref.watch(progressProvider).value?.value;
-  final calendar = ref.watch(_calendarProvider).value;
+  final calendar = ref.watch(calendarProvider).value;
   return (
     stash: counts.stash,
     activities: counts.activities,
@@ -45,10 +45,7 @@ final waitingProvider = Provider<Waiting>((ref) {
     unread: unreadIn(ref.watch(unreadProvider).value),
     luckyRolls: progress?.luckyLeft ?? 0,
     isRewardReady: progress != null && !progress.claimedToday,
-    isCalendarReady:
-        calendar != null &&
-        !calendar.claimedToday &&
-        calendar.claims < calendar.days.length,
+    isCalendarReady: calendar?.isReady ?? false,
     isShopNew:
         progress != null &&
         ref.watch(settingsProvider.select((all) => all[shopSeenSetting])) !=
@@ -135,7 +132,9 @@ final invitesProvider = Provider<List<GameInvite>>((ref) {
       if (invite.isTournament || now.difference(invite.at).inDays < 2) invite,
   ];
 });
-final _calendarProvider = _copyProvider((s) => s.rewards.calendar());
+
+/// This month's rewards, as this phone knows them.
+final calendarProvider = _copyProvider((s) => s.rewards.calendar());
 final profileProvider = _copyProvider((s) => s.profile.mine());
 
 /// The player's own photo, or null.

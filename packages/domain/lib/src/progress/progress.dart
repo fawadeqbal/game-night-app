@@ -58,6 +58,20 @@ abstract class Progress with _$Progress {
 
   const Progress._();
 
+  /// Swaps of a challenge in a day, and what one costs after the free one.
+  static const swapsPerDay = 3;
+  static const swapGems = 5;
+
+  int get swapsLeft => (swapsPerDay - swapsUsed).clamp(0, swapsPerDay);
+
+  /// Day 1 to 7 of the daily reward that is on, or was taken last.
+  int get rewardDay => nextRewardDay ?? _lastRewardDay;
+
+  int get _lastRewardDay => streak == 0 ? 0 : (streak - 1) % 7 + 1;
+
+  /// Days of this week's seven whose reward was taken.
+  int get rewardDaysDone => claimedToday ? _lastRewardDay : rewardDay - 1;
+
   bool owns(String kind, String id) => owned.contains('$kind:$id');
 }
 

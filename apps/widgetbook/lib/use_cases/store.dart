@@ -109,3 +109,118 @@ Widget oddsRowUseCase(BuildContext context) => const OnFelt(
     ),
   ],
 );
+
+Widget activityRowUseCase(BuildContext context) => OnFelt(
+  children: [
+    ActivityRow(
+      emoji: '🏆',
+      title: 'Win 25 games',
+      share: 1,
+      status: '25/25',
+      reward: const RewardChips(
+        spokenLabel: '300 coins, 5 gems',
+        coins: 300,
+        gems: 5,
+      ),
+      tiers: const TierDots(count: 5, done: 1, label: 'Tier 2 of 5'),
+      action: GameButton(
+        label: 'Claim',
+        kind: GameButtonKind.gold,
+        isTight: true,
+        fullWidth: true,
+        onPressed: () {},
+      ),
+    ),
+    const ActivityRow(
+      emoji: '🎲',
+      title: 'Play 15 games',
+      share: .6,
+      status: '9/15',
+      reward: RewardChips(spokenLabel: '150 coins', coins: 150),
+    ),
+    const ActivityRow(
+      emoji: '🎯',
+      title: 'Roll a double six',
+      share: 1,
+      status: 'Claimed',
+      reward: RewardChips(spokenLabel: '30 coins', coins: 30),
+    ),
+  ],
+);
+
+Widget dailyCardUseCase(BuildContext context) => OnFelt(
+  children: [
+    DailyCard(
+      title: 'Daily reward, day 3',
+      detail: '30 coins',
+      done: 2,
+      note: 'A streak freeze keeps your streak.',
+      action: GameButton(
+        label: 'Claim',
+        kind: GameButtonKind.gold,
+        isTight: true,
+        fullWidth: true,
+        onPressed: () {},
+      ),
+    ),
+    const DailyCard(
+      title: '3-day streak',
+      detail: 'Come back tomorrow for the next reward',
+      done: 3,
+      action: null,
+    ),
+  ],
+);
+
+Widget challengeLineUseCase(BuildContext context) => OnFelt(
+  children: [
+    GameCard(
+      child: Column(
+        spacing: Space.x12,
+        children: [
+          ChallengeLine(
+            emoji: '🎲',
+            title: 'Play 3 games',
+            share: 1 / 3,
+            status: '1/3',
+            reward: '+40 XP',
+            action: GameButton(
+              label: 'Free swap',
+              kind: GameButtonKind.secondary,
+              onPressed: () {},
+            ),
+          ),
+          const ChallengeLine(
+            emoji: '🎯',
+            title: 'Hit 2 double sixes',
+            share: 1,
+            status: 'Done',
+            reward: '+50 XP',
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+
+Widget playCardUseCase(BuildContext context) => OnFelt(
+  children: [
+    PlayCard(
+      kind: PlayCardKind.lucky,
+      emoji: '🎲',
+      title: 'Lucky dice',
+      detail: '3 free plays left today',
+      action: 'Play',
+      onPressed: () {},
+    ),
+    PlayCard(
+      kind: PlayCardKind.calendar,
+      emoji: '📅',
+      title: 'December calendar',
+      detail: 'Come back tomorrow',
+      action: '8/31',
+      isReady: false,
+      onPressed: () {},
+    ),
+  ],
+);

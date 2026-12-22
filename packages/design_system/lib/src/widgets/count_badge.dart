@@ -48,7 +48,6 @@ class CountBadge extends StatelessWidget {
     height: _isAlert ? size : null,
     constraints: BoxConstraints(minWidth: size, minHeight: size),
     padding: EdgeInsets.symmetric(horizontal: size > 18 ? 6 : 3),
-    alignment: Alignment.center,
     decoration: BoxDecoration(
       color: _isAlert
           ? alertFill
@@ -68,24 +67,29 @@ class CountBadge extends StatelessWidget {
             ]
           : null,
     ),
-    child: Text(
-      count > 99 ? '99+' : '$count',
-      style:
-          GameType.body(
-            _isAlert
-                ? FontSizes.chip
-                : size > 18
-                ? FontSizes.label
-                : FontSizes.caption,
-            weight: GameFonts.black,
-            height: 1,
-          ).copyWith(
-            color: _isAlert
-                ? GameColors.onFelt
-                : _isLive
-                ? _liveInk
-                : GameColors.goldInk,
-          ),
+    // As big as the number asks for, however much room there is.
+    child: Center(
+      widthFactor: 1,
+      heightFactor: 1,
+      child: Text(
+        count > 99 ? '99+' : '$count',
+        style:
+            GameType.body(
+              _isAlert
+                  ? FontSizes.chip
+                  : size > 18
+                  ? FontSizes.label
+                  : FontSizes.caption,
+              weight: GameFonts.black,
+              height: 1,
+            ).copyWith(
+              color: _isAlert
+                  ? GameColors.onFelt
+                  : _isLive
+                  ? _liveInk
+                  : GameColors.goldInk,
+            ),
+      ),
     ),
   );
 }
