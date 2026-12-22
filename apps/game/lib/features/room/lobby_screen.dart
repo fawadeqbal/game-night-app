@@ -42,7 +42,6 @@ class LobbyScreen extends ConsumerWidget {
       ),
     );
     final settings = LobbySettings(lobby);
-    final isWide = MediaQuery.sizeOf(context).width >= Breakpoints.wide;
     return KeepAwake(
       child: GamePage(
         title: words.titleRoom,
@@ -65,28 +64,12 @@ class LobbyScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            if (isWide)
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: _gap,
-                children: [
-                  Expanded(flex: 6, child: room),
-                  Expanded(flex: 5, child: settings),
-                ],
-              )
-            else
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: _gap,
-                children: [room, settings],
-              ),
+            SideBySide(room, settings),
           ],
         ),
       ),
     );
   }
-
-  static const double _gap = 20;
 }
 
 /// The host's button, or what everyone waits for.

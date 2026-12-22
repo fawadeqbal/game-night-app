@@ -50,22 +50,47 @@ class CardTitle extends StatelessWidget {
 
 /// `.card h3`: one part of a page of cards.
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key});
+  const SectionTitle(this.text, {this.count, super.key});
 
   final String text;
 
+  /// `.cnt`: how many there are, after it.
+  final String? count;
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: Space.x10),
-    child: Semantics(
-      header: true,
-      child: Text(
-        text,
-        style: GameType.display(FontSizes.h2)
-            .copyWith(color: GameColors.of(context).ink),
+  Widget build(BuildContext context) {
+    final c = GameColors.of(context);
+    final title = Padding(
+      padding: const EdgeInsets.only(bottom: Space.x10),
+      child: Semantics(
+        header: true,
+        child: Text(
+          text,
+          style: GameType.display(FontSizes.h2).copyWith(color: c.ink),
+        ),
       ),
-    ),
-  );
+    );
+    return switch (count) {
+      null => title,
+      final count => Wrap(
+        crossAxisAlignment: WrapCrossAlignment.end,
+        spacing: Space.x6,
+        children: [
+          title,
+          Padding(
+            padding: const EdgeInsets.only(bottom: Space.x10),
+            child: Text(
+              count,
+              style: GameType.body(
+                FontSizes.base,
+                weight: GameFonts.extraBold,
+              ).copyWith(color: c.muted),
+            ),
+          ),
+        ],
+      ),
+    };
+  }
 }
 
 /// `.lead`: the sentence under a title.

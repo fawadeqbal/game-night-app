@@ -86,9 +86,9 @@ class _LobbyPlayersState extends ConsumerState<LobbyPlayers> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Heading(
+        SectionTitle(
           words.rulePlayers,
-          words.playersOf('${lobby.players.length}', '${lobby.places}'),
+          count: words.playersOf('${lobby.players.length}', '${lobby.places}'),
         ),
         if (lobby.room.hasTeams)
           ..._teams(words)
@@ -249,31 +249,6 @@ class _LobbyPlayersState extends ConsumerState<LobbyPlayers> {
       corner: canMove && !isMe ? _removeButton(words, player) : null,
     );
   }
-}
-
-/// `h3` with a number after it.
-class _Heading extends StatelessWidget {
-  const _Heading(this.text, this.count);
-
-  final String text;
-  final String count;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.baseline,
-    textBaseline: TextBaseline.alphabetic,
-    spacing: Space.x6,
-    children: [
-      Flexible(child: SectionTitle(text)),
-      Text(
-        count,
-        style: GameType.body(
-          FontSizes.base,
-          weight: GameFonts.extraBold,
-        ).copyWith(color: GameColors.of(context).muted),
-      ),
-    ],
-  );
 }
 
 Future<bool> _askRemove(BuildContext context, String name) async =>

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -12,6 +14,16 @@ final class FakeTournaments extends Fake implements TournamentsRepository {
   /// The one there is, by its code.
   TournamentDetail? current;
   Failure? failure;
+
+  /// Only what a player asks for fails, not reading.
+  bool asksOnly = false;
+  final _changes = StreamController<void>.broadcast();
+
+  /// The server says that something is different.
+  void change(TournamentDetail? detail) {
+    current = detail;
+    _changes.add(null);
+  }
 
   /// What was asked, in order.
   final asked = <String>[];
@@ -34,7 +46,11 @@ final class FakeTournaments extends Fake implements TournamentsRepository {
   Future<Result<TournamentPreview?>> preview(String code) async => Ok(found);
 
   @override
-  Future<Result<TournamentDetail?>> byCode(String code) async => Ok(current);
+  Future<Result<TournamentDetail?>> byCode(String code) async =>
+      switch (failure) {
+        final failure? when !asksOnly => Err(failure),
+        _ => Ok(current),
+      };
 
   @override
   Future<Result<String>> create({
@@ -56,4 +72,34 @@ final class FakeTournaments extends Fake implements TournamentsRepository {
 
   @override
   Future<Result<void>> setFee(String id, int fee) => _answer('fee $fee', null);
+
+  @override
+  Stream<void> changes(String id) => _changes.stream;
+
+  @override
+  Future<Result<String>> matchRoom(String matchId) =>
+      _answer('play $matchId', 'ROOM23');
+
+  @override
+  Future<Result<void>> update(
+    String id, {
+    required String name,
+    required GameRules rules,
+    required int maxPlayers,
+  }) => _answer('update $name $maxPlayers', null);
+
+  @override
+  Future<Result<void>> schedule(String id, DateTime? at) =>
+      _answer('schedule $at', null);
+
+  @override
+  Future<Result<void>> start(String id) => _answer('start', null);
+
+  @override
+  Future<Result<void>> remove(String id, String userId) =>
+      _answer('remove $userId', null);
+
+  @override
+  Future<Result<void>> award(String matchId, {required String winnerId}) =>
+      _answer('award $matchId $winnerId', null);
 }

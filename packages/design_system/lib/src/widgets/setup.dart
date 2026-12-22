@@ -101,6 +101,11 @@ class ChosenRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
     final side = isSetting ? 36.0 : 52.0;
+    final action = switch (actionLabel) {
+      null => null,
+      final label => _Change(label, onPressed: onAction),
+    };
+    final isLarge = isLargeText(context);
     return Container(
       padding: const EdgeInsetsDirectional.fromSTEB(
         Space.x10,
@@ -115,7 +120,7 @@ class ChosenRow extends StatelessWidget {
       child: Row(
         spacing: isSetting ? Space.x10 : Space.x12,
         children: [
-          if (isSetting || !isLargeText(context))
+          if (isSetting || !isLarge)
             Container(
               width: side,
               height: side,
@@ -164,11 +169,11 @@ class ChosenRow extends StatelessWidget {
                           height: 1.3,
                         ).copyWith(color: c.muted),
                 ),
+                if (isLarge) ?action,
               ],
             ),
           ),
-          if (actionLabel case final label?)
-            _Change(label, onPressed: onAction),
+          if (!isLarge) ?action,
         ],
       ),
     );

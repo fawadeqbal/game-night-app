@@ -20,6 +20,7 @@ import 'package:gn_widgetbook/use_cases/setup.dart';
 import 'package:gn_widgetbook/use_cases/snakes.dart';
 import 'package:gn_widgetbook/use_cases/surfaces.dart';
 import 'package:gn_widgetbook/use_cases/talk.dart';
+import 'package:gn_widgetbook/use_cases/tournament_page.dart';
 import 'package:gn_widgetbook/use_cases/tournaments.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -160,6 +161,32 @@ final List<CatalogEntry> catalogEntries = [
     'MatchBanner',
     matchBannerUseCase,
     height: 180,
+  ),
+  const CatalogEntry(
+    'Tournaments',
+    'TournamentHero',
+    tournamentHeroUseCase,
+    height: 260,
+  ),
+  const CatalogEntry(
+    'Tournaments',
+    'ChampionBanner',
+    championBannerUseCase,
+    height: 260,
+  ),
+  const CatalogEntry('Tournaments', 'Bracket', bracketUseCase, height: 360),
+  const CatalogEntry(
+    'Tournaments',
+    'LeagueTable',
+    leagueTableUseCase,
+    height: 260,
+  ),
+  const CatalogEntry('Tournaments', 'ClubScore', clubScoreUseCase, height: 170),
+  const CatalogEntry(
+    'Tournaments',
+    'LiveMatchRow',
+    liveMatchUseCase,
+    height: 190,
   ),
   const CatalogEntry(
     'Tournaments',

@@ -10,6 +10,7 @@ import 'package:game_night/features/new_room/new_room.dart';
 import 'package:game_night/features/rules/rules_sheet.dart';
 import 'package:game_night/features/tables/choose_table.dart';
 import 'package:game_night/features/tables/table_row.dart';
+import 'package:game_night/features/tables/who_can_join.dart';
 import 'package:game_night/features/wallet/wallet_action.dart';
 import 'package:game_night/l10n/failure_words.dart';
 import 'package:game_night/l10n/game_names.dart';
@@ -139,18 +140,9 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> with Submitting {
             number: 2,
             title: words.stepSettings,
             children: [
-              LabeledField(
-                label: words.whoCanJoin,
-                isLarge: true,
-                gap: Space.x6,
-                child: SplitChoice(
-                  options: {
-                    true: (GameIcons.resultGlobe, words.publicRoom),
-                    false: (GameIcons.lock, words.inviteOnly),
-                  },
-                  value: setup.isPublic,
-                  onChanged: (isPublic) => _setup.setPublic(isPublic: isPublic),
-                ),
+              WhoCanJoin(
+                isPublic: setup.isPublic,
+                onChanged: (isPublic) => _setup.setPublic(isPublic: isPublic),
               ),
               LabeledField(
                 label: words.playFor,
