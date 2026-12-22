@@ -44,6 +44,9 @@ abstract class GameRecordPlayer with _$GameRecordPlayer {
     required int score,
     required int rank,
 
+    /// Left or was removed before the end.
+    @Default(false) bool hasLeft,
+
     /// The game's own score lines, for the scorecard.
     @Default(<Object?>[]) List<Object?> results,
   }) = _GameRecordPlayer;
