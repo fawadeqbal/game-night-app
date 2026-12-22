@@ -2630,5 +2630,381 @@
       }
     }
   },
-  "howMoveClock": "When time runs out, a move is made for you."
+  "howMoveClock": "When time runs out, a move is made for you.",
+  "crmSingles": "Singles",
+  "crmDoubles": "Doubles",
+  "crmWhite": "White",
+  "crmBlack": "Black",
+  "crmQueen": "Queen",
+  "crmLeft": "{n, plural, one{1 left} other{{n} left}}",
+  "@crmLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "crmOwes": "{left} · owes {due}",
+  "@crmOwes": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "crmColorLeft": "{color} left",
+  "@crmColorLeft": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "crmOfPoints": "{n, plural, one{of 1 point} other{of {n} points}}",
+  "@crmOfPoints": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "crmQueenOn": "Queen on board",
+  "crmQueenCover": "Queen: cover her",
+  "crmQueenYou": "Queen: you",
+  "crmQueenOf": "Queen: {name}",
+  "@crmQueenOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmBoardNumber": "Board {n}",
+  "@crmBoardNumber": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crmBreakTitle": "Your break",
+  "crmBreakLine": "*Your break* · you play {color}. Hit the pieces in the middle",
+  "@crmBreakLine": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "crmBreakAgain": "*Try {n} of 3* · the break has to hit a piece",
+  "@crmBreakAgain": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crmCoverLine": "*Cover the queen* · pocket one of yours on this shot",
+  "crmOweLine": "{n, plural, one{*You owe 1* · your next piece pays it} other{*You owe {n}* · your next pieces pay it}}",
+  "@crmOweLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "crmAgainLine": "*Shoot again* · you play {color}",
+  "@crmAgainLine": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "crmTurnLine": "*Your turn* · you play {color}, {left}",
+  "@crmTurnLine": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "crmBackWarn": "Foul if you hit that piece directly. Bank off a cushion",
+  "crmBlockedWarn": "Move the striker off the piece first",
+  "crmPullMore": "Pull the power bar further down to shoot",
+  "crmRailHint": "Slide to place · drag on the board to aim",
+  "crmRail": "Place of the striker",
+  "crmPower": "Power",
+  "crmShoot": "Shoot",
+  "crmFine": "Fine aim",
+  "crmBoardLabel": "Carrom board. White {white}, black {black}, {queen}",
+  "@crmBoardLabel": {
+    "placeholders": {
+      "black": {
+        "type": "String"
+      },
+      "queen": {
+        "type": "String"
+      },
+      "white": {
+        "type": "String"
+      }
+    }
+  },
+  "crmQueenGone": "queen pocketed",
+  "crmQueenHere": "queen on the board",
+  "crmPartnerTurn": "Your partner, {name}",
+  "@crmPartnerTurn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmYouBreak": "You break · {color}",
+  "@crmYouBreak": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "crmBreaks": "{name} breaks · {color}",
+  "@crmBreaks": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmTimeYou": "Time ran out. The turn passes",
+  "crmTime": "{name} ran out of time",
+  "@crmTime": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmTimeQueen": "Time ran out. The queen goes back",
+  "crmBreakMissYou": "The break has to hit a piece. Try again",
+  "crmBreakMiss": "{name} missed the break and tries again",
+  "@crmBreakMiss": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmBreakLost": "The break passes to the next player",
+  "crmFoulStriker": "Foul: the striker went in",
+  "crmFoulBack": "Foul: a direct hit on a piece at the baseline",
+  "crmFoulLast": "Foul: the queen has to be covered before the last piece",
+  "crmFoulOther": "Foul: that was the other side's last piece",
+  "crmFoulPop": "Foul!",
+  "crmPenaltyBack": "{n, plural, one{1 piece comes back} other{{n} pieces come back}}",
+  "@crmPenaltyBack": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "crmPenaltyOwed": "One piece owed",
+  "crmQueenEarlyYou": "The queen goes back: pocket one of yours first",
+  "crmQueenEarly": "The queen goes back: {name} needs a piece of their own first",
+  "@crmQueenEarly": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmQueenInYou": "Queen! Now cover her: pocket one of yours",
+  "crmQueenIn": "{name} pocketed the queen and has to cover her",
+  "@crmQueenIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmCoveredYou": "Queen covered! 3 points if you win the board",
+  "crmCovered": "{name} covered the queen",
+  "@crmCovered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmQueenBack": "No cover: the queen goes back to the middle",
+  "crmQueenPop": "Queen!",
+  "crmQueenPopDetail": "Now cover her",
+  "crmCoveredPop": "Covered!",
+  "crmInYou": "Pocketed! Shoot again",
+  "crmIn": "{name} pocketed one and shoots again",
+  "@crmIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmPaid": "Paid back. {next}",
+  "@crmPaid": {
+    "placeholders": {
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "crmTheirsYou": "That was their piece. The turn passes",
+  "crmTheirs": "{name} pocketed the other side's piece",
+  "@crmTheirs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmMissYou": "Missed. The turn passes",
+  "crmMiss": "{name} missed",
+  "@crmMiss": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmWonYou": "You win the board!",
+  "crmWonTeam": "Your team wins the board!",
+  "crmWon": "{name} wins the board",
+  "@crmWon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmWonTeams": "{names} win the board",
+  "@crmWonTeams": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "crmWonWhy": "{n, plural, =0{Nothing left on the board} one{1 piece left on the board} other{{n} pieces left on the board}}",
+  "@crmWonWhy": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "crmWonQueen": "{pieces} + 3 for the queen",
+  "@crmWonQueen": {
+    "placeholders": {
+      "pieces": {
+        "type": "String"
+      }
+    }
+  },
+  "crmNextBoard": "Board {n} next",
+  "@crmNextBoard": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crmStatWhite": "White {n}",
+  "@crmStatWhite": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crmStatBlack": "Black {n}",
+  "@crmStatBlack": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crmStatFouls": "{n, plural, one{1 foul} other{{n} fouls}}",
+  "@crmStatFouls": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "crmStatBoards": "{n, plural, one{1 board} other{{n} boards}}",
+  "@crmStatBoards": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "crmStatShots": "{n, plural, one{1 shot} other{{n} shots}}",
+  "@crmStatShots": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "crmResultWin": "Won the board by {n}",
+  "@crmResultWin": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "howCrmGoalTitle": "Clear your colour",
+  "howCrmGoal": "Whoever breaks plays white, the others black. Pocket all nine of yours to win the board.",
+  "howCrmAimTitle": "Place, aim, pull",
+  "howCrmAim": "Slide the striker along your line, drag on the board to aim, then pull the power bar down and let go. The wheel turns the line a little.",
+  "howCrmAgainTitle": "Shoot again",
+  "howCrmAgain": "Pocket one of yours and you shoot again. If only theirs goes in, it stays in and the turn passes.",
+  "howCrmQueenTitle": "The queen",
+  "howCrmQueen": "After your first piece you may take her. Cover her with one of yours on the same shot or the next, or she goes back.",
+  "howCrmFoulTitle": "Fouls",
+  "howCrmFoul": "The striker in a pocket, or a direct hit on a piece at your own baseline. Your turn ends and one of your pieces comes back.",
+  "howCrmLastTitle": "The last piece",
+  "howCrmLast": "The queen has to be covered before your last piece goes in. Their last piece is never yours to pocket.",
+  "howCrmPointsTitle": "Points",
+  "howCrmPoints": "A board gives 1 point for each of their pieces left, and 3 for the queen. First to {n} wins the game.",
+  "@howCrmPoints": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "howCrmTeamTitle": "Partners",
+  "howCrmTeam": "You sit opposite your partner, play the same colour and share the points.",
+  "howCrmClockTitle": "{n} seconds for each shot",
+  "@howCrmClockTitle": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  }
 }

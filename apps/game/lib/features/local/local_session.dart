@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/services.dart';
@@ -13,6 +14,29 @@ import 'package:gn_game_engines/gn_game_engines.dart';
 
 /// What dice and computer players go by. Tests put in their own.
 final chanceProvider = Provider<Random>((_) => Random.secure());
+
+/// Works out a computer player's move away from the screen, which would stand
+/// still for a moment otherwise.
+final thinkerProvider = Provider<Thinker>(
+  (_) =>
+      (thought) => compute(_think, thought),
+);
+
+typedef Thinker = Future<Object?> Function(Thought thought);
+
+/// All it takes to work out a move.
+typedef Thought = ({
+  GameEngine<GameState, Object?> engine,
+  GameState state,
+  BotLevel level,
+  int seed,
+});
+
+Object? _think(Thought thought) => thought.engine.choose(
+  thought.state,
+  Random(thought.seed),
+  level: thought.level,
+);
 
 /// The game on this phone at the table that was set.
 final localPlayProvider = NotifierProvider.autoDispose<LocalSession, PlayView>(
@@ -122,14 +146,17 @@ final class LocalSession extends Notifier<PlayView> {
       isThrowing: true,
       isLocked: true,
     );
-    _coming = Timer(spin, () => _play(_choose()));
+    _coming = Timer(
+      spin,
+      () => _play(
+        _game.engine.choose(
+          _game.engine.read(state.snapshot),
+          _chance,
+          level: _table.level,
+        ),
+      ),
+    );
   }
-
-  Object? _choose() => _game.engine.choose(
-    _game.engine.read(state.snapshot),
-    _chance,
-    level: _table.level,
-  );
 
   void _play(Object? move) {
     final before = state.snapshot;
@@ -200,12 +227,27 @@ final class LocalSession extends Notifier<PlayView> {
     if (ending != null) return _conclude(ending);
     if (LocalTable.isBot(player.userId)) {
       final thought = _shortestThought + _chance.nextInt(_thoughtSpread);
-      _coming = Timer(Duration(milliseconds: thought), _playForComputer);
+      _coming = Timer(
+        Duration(milliseconds: thought),
+        _game.isThrown
+            ? () => _throw(_computerSpin)
+            : () => unawaited(_playForComputer()),
+      );
     } else if (player.seat != before) {
       ref.read(buzzProvider)(BuzzKind.medium);
     }
   }
 
-  void _playForComputer() =>
-      _game.isThrown ? _throw(_computerSpin) : _play(_choose());
+  Future<void> _playForComputer() async {
+    final snapshot = state.snapshot;
+    final move = await ref.read(thinkerProvider)((
+      engine: _game.engine,
+      state: _game.engine.read(snapshot),
+      level: _table.level,
+      seed: _chance.nextInt(1 << 31),
+    ));
+    // The player may have ended the game or left it meanwhile.
+    if (!ref.mounted || !identical(state.snapshot, snapshot)) return;
+    if (!state.isShowing) _play(move);
+  }
 }

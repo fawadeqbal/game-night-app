@@ -118,6 +118,7 @@ final class CarromEngine implements GameEngine<CarromState, CarromStroke> {
         pieces: state.pieces,
         seat: state.turn!,
         seats: state.order,
+        from: state.from,
         run: run,
       );
 

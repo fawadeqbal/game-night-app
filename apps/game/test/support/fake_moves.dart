@@ -15,6 +15,7 @@ final class FakeMoves extends Fake implements GameMoves {
   final FakeRoomChannel _channel;
   final dice = <Dice>[];
   final katMoves = <KatMove>[];
+  final strokes = <CarromStroke>[];
 
   /// What was asked besides moves.
   final asked = <String>[];
@@ -44,6 +45,7 @@ final class FakeMoves extends Fake implements GameMoves {
     final player = now.turnPlayer!;
     final (event, after) = switch (now.room.game) {
       GameKind.kat => _play(const KatEngine(), now, katMoves.removeAt(0)),
+      GameKind.carrom => _play(const CarromEngine(), now, strokes.removeAt(0)),
       GameKind.snakes => _play(
         const SnakesEngine(),
         now,
@@ -79,6 +81,11 @@ final class FakeMoves extends Fake implements GameMoves {
     return _theirTurn(isAuto: isAuto);
   }
 
+  Future<void> theirStroke(CarromStroke stroke) {
+    strokes.add(stroke);
+    return _theirTurn(isAuto: false);
+  }
+
   Future<void> _theirTurn({required bool isAuto}) async {
     _roll(isAuto: isAuto);
     _channel.tell(RoomUpdate.happened(_rooms.current!.lastMove!));
@@ -92,6 +99,22 @@ final class FakeMoves extends Fake implements GameMoves {
   ) {
     katMoves.add(KatMove.fromMap(move));
     return rollDoubleSix(roomId, seen: move['from'] as int?);
+  }
+
+  @override
+  Future<Result<Map<String, Object?>>> shootCarrom(
+    String roomId,
+    Map<String, Object?> shot,
+  ) {
+    strokes.add(
+      CarromStroke.tryParse({
+        ...shot,
+        'shot': shot,
+        'potted': shot['p'],
+        'nobreak': shot['t'] == false,
+      })!,
+    );
+    return rollDoubleSix(roomId, seen: shot['from'] as int?);
   }
 
   Future<Result<void>> _ask(String what) async {

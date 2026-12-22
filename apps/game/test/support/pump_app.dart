@@ -27,6 +27,14 @@ Future<TestApp> pumpApp(
   final container = ProviderContainer(
     overrides: [
       servicesProvider.overrideWithValue(fakes.services),
+      // Without another isolate, which a test's clock knows nothing of.
+      thinkerProvider.overrideWithValue(
+        (thought) async => thought.engine.choose(
+          thought.state,
+          Random(thought.seed),
+          level: thought.level,
+        ),
+      ),
       if (chance != null) chanceProvider.overrideWithValue(chance),
     ],
   );

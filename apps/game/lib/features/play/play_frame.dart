@@ -75,7 +75,7 @@ class PlayFrame extends ConsumerWidget {
             ),
           ),
         ),
-        chips: const _Wallet(),
+        chips: _Chips(game.chip(table)),
         players: PlayerStrip(
           seats: [
             for (final player in table.view.snapshot.players)
@@ -84,6 +84,7 @@ class PlayFrame extends ConsumerWidget {
         ),
         room: strip,
         board: _Board(table, game),
+        boardToEdges: game.boardToEdges,
         hud: GameHud(
           left: game.left(table),
           center: game.center(table),
@@ -170,22 +171,27 @@ class _Board extends StatelessWidget {
   }
 }
 
-class _Wallet extends ConsumerWidget {
-  const _Wallet();
+/// What the player has, and what the game wants to be seen.
+class _Chips extends ConsumerWidget {
+  const _Chips(this.game);
+
+  final Widget? game;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final balance = ref.watch(progressProvider).value?.value.balance;
-    if (balance == null) return const SizedBox.shrink();
     return Row(
       spacing: Space.x6,
       children: [
-        AmountChip(amount: balance.coins, isSmall: true),
-        AmountChip(
-          amount: balance.gems,
-          kind: AmountChipKind.gems,
-          isSmall: true,
-        ),
+        if (balance != null) ...[
+          AmountChip(amount: balance.coins, isSmall: true),
+          AmountChip(
+            amount: balance.gems,
+            kind: AmountChipKind.gems,
+            isSmall: true,
+          ),
+        ],
+        if (game case final game?) Flexible(child: game),
       ],
     );
   }

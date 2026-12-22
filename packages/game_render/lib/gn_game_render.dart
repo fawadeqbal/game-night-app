@@ -3,8 +3,19 @@
 library;
 
 export 'package:gn_domain/gn_domain.dart' show SnakesLevel;
-export 'package:gn_game_engines/gn_game_engines.dart' show KatBoard, KatSide;
+export 'package:gn_game_engines/gn_game_engines.dart'
+    show CarromBoard, CarromColor, KatBoard, KatSide;
 
+export 'src/base/board_grain.dart';
+export 'src/carrom/carrom_board_view.dart';
+export 'src/carrom/carrom_controls.dart' show carromControl, carromTouch;
+export 'src/carrom/carrom_discs.dart' show CarromDisc, CarromStrikerPicture;
+export 'src/carrom/carrom_film.dart';
+export 'src/carrom/carrom_fine_wheel.dart';
+export 'src/carrom/carrom_power_bar.dart';
+export 'src/carrom/carrom_rail.dart';
+export 'src/carrom/carrom_sight.dart';
+export 'src/carrom/carrom_table.dart';
 export 'src/kat/kat_board_view.dart';
 export 'src/kat/kat_film.dart';
 export 'src/kat/kat_painters.dart' show KatMarks;
@@ -16,4 +27,3 @@ export 'src/snakes/pictures.dart';
 export 'src/snakes/snakes_board_view.dart';
 export 'src/snakes/snakes_frame.dart' show SnakesTable;
 export 'src/snakes/snakes_walk.dart' show SnakesStage, SnakesWalk;
-export 'src/snakes/wood_grain.dart';

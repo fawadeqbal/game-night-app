@@ -176,6 +176,12 @@ final class DoubleSixGame implements PlayGame {
   Color backdropColor(GameColors colors) => colors.felt2;
 
   @override
+  Widget? chip(PlayTable table) => null;
+
+  @override
+  bool get boardToEdges => false;
+
+  @override
   Widget board(PlayTable table) => DoubleSixBoard(table);
 
   @override

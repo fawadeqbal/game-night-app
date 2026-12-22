@@ -63,6 +63,17 @@ final class CarromShot {
       (value * 100 + .5).floorToDouble() / 100;
 
   Map<String, Object?> toMap() => {'x': x, 'y': y, 'vx': vx, 'vy': vy};
+
+  @override
+  bool operator ==(Object other) =>
+      other is CarromShot &&
+      other.x == x &&
+      other.y == y &&
+      other.vx == vx &&
+      other.vy == vy;
+
+  @override
+  int get hashCode => Object.hash(x, y, vx, vy);
 }
 
 /// Something to hear and feel while a shot runs, at a [step] of it.
@@ -141,6 +152,25 @@ abstract final class CarromPhysics {
   static const _strikerMass = 1.6;
   static const _mostSteps = stepsPerSecond * 14;
   static const _stepsPerFrame = stepsPerSecond ~/ CarromRun.framesPerSecond;
+
+  /// Where a hit sends things: the way the piece goes, one long, and the way
+  /// the striker goes on, shorter when it goes slower. The striker came along
+  /// [way], one long, and the piece lies [toward] there.
+  static ({(double, double) piece, (double, double) striker}) after({
+    required (double, double) way,
+    required (double, double) toward,
+  }) {
+    final (dx, dy) = way;
+    final (nx, ny) = toward;
+    final length = math.sqrt(nx * nx + ny * ny);
+    final (ux, uy) = length == 0 ? way : (nx / length, ny / length);
+    final push =
+        (1 + _pieceBounce) * (dx * ux + dy * uy) / (1 / _strikerMass + 1);
+    return (
+      piece: (ux, uy),
+      striker: (dx - push / _strikerMass * ux, dy - push / _strikerMass * uy),
+    );
+  }
 
   static CarromRun run(
     List<CarromPiece> pieces,
