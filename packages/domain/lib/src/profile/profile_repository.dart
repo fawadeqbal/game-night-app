@@ -9,10 +9,10 @@ abstract interface class ProfileRepository {
   Kept<Profile> mine();
 
   /// Null when there is no such player.
-  Future<Result<PlayerProfile?>> player(String userId);
+  Kept<PlayerProfile?> player(String userId);
 
-  Future<Result<PlayerStanding>> standing(String userId);
-  Future<Result<HeadToHead>> headToHead(String userId);
+  Kept<PlayerStanding> standing(String userId);
+  Kept<HeadToHead> headToHead(String userId);
 
   /// Looks for up to 300 players. Those who have none yet are left out.
   Future<Result<Map<String, PlayerLook>>> looks(Iterable<String> userIds);

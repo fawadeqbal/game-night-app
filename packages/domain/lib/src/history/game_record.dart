@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/src/game_kind.dart';
+import 'package:gn_domain/src/profile/profile.dart';
 import 'package:gn_domain/src/rooms/game_rules.dart';
 import 'package:gn_domain/src/rooms/ongoing.dart';
 import 'package:gn_domain/src/tournaments/tournament.dart';
@@ -96,6 +97,9 @@ abstract class GameRecordMatch with _$GameRecordMatch {
   );
 }
 
+/// A game in a player's past, and what their dice did in it.
+typedef PastGame = ({GameRecord record, DiceRecords dice});
+
 /// How often each face of the dice came up, 1 to 6.
 @freezed
 abstract class DiceFairness with _$DiceFairness {
@@ -139,6 +143,9 @@ abstract interface class HistoryRepository {
   /// One game with its moves. Null when it isn't there or can't be seen.
   /// Without a connection, the one kept on this phone.
   Future<Result<GameRecord?>> game(String id);
+
+  /// The latest games of any player with others, newest first.
+  Future<Result<List<PastGame>>> ofPlayer(String userId);
 
   /// The game a room just finished.
   Future<Result<GameRecord?>> ofRoom(String roomId, {required int round});

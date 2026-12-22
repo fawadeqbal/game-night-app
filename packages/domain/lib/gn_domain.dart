@@ -15,6 +15,7 @@ export 'src/kept.dart';
 export 'src/local_settings.dart';
 export 'src/nearby/nearby_transport.dart';
 export 'src/outbox.dart';
+export 'src/profile/badge.dart';
 export 'src/profile/profile.dart';
 export 'src/profile/profile_repository.dart';
 export 'src/progress/game_rewards.dart';
