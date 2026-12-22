@@ -17,12 +17,17 @@ class MeetingCard extends ConsumerWidget {
     this.table, {
     required this.status,
     this.opponent,
+    this.waited,
     super.key,
   });
 
   final QuickTable table;
   final Widget status;
   final RoomPlayer? opponent;
+
+  /// How long the chair is empty. It shows there and not further down, where
+  /// a small phone has its buttons.
+  final Duration? waited;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -73,6 +78,10 @@ class MeetingCard extends ConsumerWidget {
         null => MatchFace(
           avatar: SearchingFace(size: size),
           name: words.searchingNow,
+          note: switch (waited) {
+            final waited? => _Waited(waited),
+            null => null,
+          },
           isWaiting: true,
         ),
       },
@@ -93,6 +102,21 @@ class MeetingCard extends ConsumerWidget {
         words.gameName(game),
         if (level != null) words.snakesLevel(level),
       ].join(' · '),
+    );
+  }
+}
+
+/// "0:12". Hearing every second would be too much.
+class _Waited extends StatelessWidget {
+  const _Waited(this.time);
+
+  final Duration time;
+
+  @override
+  Widget build(BuildContext context) {
+    final seconds = '${time.inSeconds % 60}'.padLeft(2, '0');
+    return ExcludeSemantics(
+      child: LevelChip('${time.inMinutes}:$seconds', icon: GameIcons.clock),
     );
   }
 }
