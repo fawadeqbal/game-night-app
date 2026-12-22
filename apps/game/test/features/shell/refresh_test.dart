@@ -30,16 +30,16 @@ void main() {
       final app = await pumpApp(tester, fakes);
       if (path != '/') await app.open(path);
       await tester.pump(const Duration(seconds: 1));
-      expect(find.byType(RollingDice), findsNothing);
+      expect(find.byType(RollingDie), findsNothing);
 
       await pull(tester, 300);
-      expect(find.byType(RollingDice), findsOne);
+      expect(find.byType(RollingDie), findsOne);
       expect(fakes.refreshes, 1);
 
       await tester.pump(const Duration(seconds: 1));
       await tester.pump(const Duration(seconds: 1));
       await tester.pump(const Duration(seconds: 1));
-      expect(find.byType(RollingDice), findsNothing);
+      expect(find.byType(RollingDie), findsNothing);
     });
   }
 
@@ -54,7 +54,7 @@ void main() {
     await tester.pumpWidget(const StartScreen());
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(BrandMark), findsOne);
-    expect(find.byType(RollingDice), findsOne);
+    expect(find.byType(RollingDie), findsOne);
     expect(find.text('Loading…'), findsOne);
   });
 }

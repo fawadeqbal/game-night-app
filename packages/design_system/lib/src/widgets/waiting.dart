@@ -4,7 +4,7 @@ import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/looping.dart';
-import 'package:gn_design_system/src/widgets/rolling_dice.dart';
+import 'package:gn_design_system/src/widgets/rolling_die.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.waiting`: what the game waits for, with dots that come and go. Read out
@@ -88,9 +88,9 @@ class _DotsPainter extends CustomPainter {
   bool shouldRepaint(_DotsPainter old) => old.color != color;
 }
 
-/// `.loading`: the dice roll while a screen opens, with a line about it.
-class LoadingDice extends StatelessWidget {
-  const LoadingDice(this.text, {super.key});
+/// `.loading`: a die rolls while a screen opens, with a line about it.
+class LoadingDie extends StatelessWidget {
+  const LoadingDie(this.text, {super.key});
 
   final String text;
 
@@ -103,7 +103,7 @@ class LoadingDice extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: Space.x14,
       children: [
-        const RollingDice(),
+        const RollingDie(size: RollingDie.page),
         Text(
           text,
           textAlign: TextAlign.center,
@@ -117,7 +117,7 @@ class LoadingDice extends StatelessWidget {
   );
 }
 
-/// The dice where part of a card is still loading, as high as what comes.
+/// The die where part of a card is still loading, as high as what comes.
 class LoadingArea extends StatelessWidget {
   const LoadingArea({required this.height, this.label, super.key});
 
@@ -132,13 +132,13 @@ class LoadingArea extends StatelessWidget {
     liveRegion: label != null,
     child: SizedBox(
       height: height,
-      // What is on this phone is here within a moment, without the dice.
+      // What is on this phone is here within a moment, without the die.
       child: TweenAnimationBuilder(
         tween: Tween<double>(begin: 0, end: 1),
         duration: Motion.of(context).turn,
         curve: const Interval(.5, 1),
         builder: (_, shown, child) => Opacity(opacity: shown, child: child),
-        child: const Center(child: RollingDice()),
+        child: const Center(child: RollingDie()),
       ),
     ),
   );

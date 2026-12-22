@@ -101,7 +101,7 @@ class TournamentScreen extends ConsumerWidget {
     title: words.titleTournament,
     onBack: AppNavigation.of(context).back,
     centered: true,
-    child: LoadingDice(words.cupOpening),
+    child: LoadingDie(words.cupOpening),
   );
 }
 

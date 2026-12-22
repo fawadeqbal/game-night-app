@@ -7,7 +7,7 @@ import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/waiting.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// `#splash`: the mark, the name and the dice until the app is ready. It goes
+/// `#splash`: the mark, the name and the die until the app is ready. It goes
 /// on from the phone's own launch screen, which has the same mark.
 class StartPage extends StatelessWidget {
   const StartPage({required this.loading, required this.credit, super.key});
@@ -39,7 +39,7 @@ class StartPage extends StatelessWidget {
                         shadows: [cssTextShadow(3, 0, const Color(0x33000000))],
                       ),
                     ),
-                    LoadingDice(loading),
+                    LoadingDie(loading),
                   ],
                 ),
               ),

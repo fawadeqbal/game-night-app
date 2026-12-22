@@ -161,7 +161,7 @@ Widget startPageUseCase(BuildContext context) =>
 /// Waiting, and leaving for good.
 Widget waitingUseCase(BuildContext context) => OnFelt(
   children: [
-    const LoadingDice('Opening room MKEM2K…'),
+    const LoadingDie('Opening room MKEM2K…'),
     GameCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
