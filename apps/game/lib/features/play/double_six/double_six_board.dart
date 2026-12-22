@@ -119,34 +119,38 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
                   },
                   child: BoardShell(
                     myTurn: _table.isMyTurn,
-                    child: Column(
-                      children: [
-                        _TurnRow(_table),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: Space.x10,
-                            ),
-                            child: DiceStage(
-                              faces: [
-                                for (var at = 0; at < state.rules.dice; at++)
-                                  faces?.elementAtOrNull(at) ?? _atRest[at],
-                              ],
-                              throwId: view.last?.id,
-                              isRolling: view.isThrowing,
-                              isLit:
-                                  !view.isThrowing &&
-                                  landed?.id == view.last?.id &&
-                                  roll?.outcome == DiceOutcome.again,
-                              onTap: _table.canPlay ? _table.onPlay : null,
+                    // Larger text would leave no room for the dice.
+                    child: MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: 1.6,
+                      child: Column(
+                        children: [
+                          _TurnRow(_table),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: Space.x10,
+                              ),
+                              child: DiceStage(
+                                faces: [
+                                  for (var at = 0; at < state.rules.dice; at++)
+                                    faces?.elementAtOrNull(at) ?? _atRest[at],
+                                ],
+                                throwId: view.last?.id,
+                                isRolling: view.isThrowing,
+                                isLit:
+                                    !view.isThrowing &&
+                                    landed?.id == view.last?.id &&
+                                    roll?.outcome == DiceOutcome.again,
+                                onTap: _table.canPlay ? _table.onPlay : null,
+                              ),
                             ),
                           ),
-                        ),
-                        _Chain(landed, roll, turn: state.turn),
-                        const SizedBox(height: Space.x18),
-                        _message(words, landed, roll),
-                        const SizedBox(height: Space.x12),
-                      ],
+                          _Chain(landed, roll, turn: state.turn),
+                          const SizedBox(height: Space.x18),
+                          _message(words, landed, roll),
+                          const SizedBox(height: Space.x12),
+                        ],
+                      ),
                     ),
                   ),
                 ),

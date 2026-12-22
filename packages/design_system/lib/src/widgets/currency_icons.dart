@@ -6,6 +6,10 @@ class CoinIcon extends StatelessWidget {
 
   final double size;
 
+  /// Draws one [size] wide, where many of them move at once.
+  static void paint(Canvas canvas, double size) =>
+      const _CoinPainter().paint(canvas, Size.square(size));
+
   @override
   Widget build(BuildContext context) =>
       CustomPaint(size: Size.square(size), painter: const _CoinPainter());

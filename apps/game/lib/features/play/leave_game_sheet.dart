@@ -8,6 +8,7 @@ import 'package:game_night/features/play/play_session.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/navigation.dart';
+import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -84,6 +85,8 @@ class _LeaveGameState extends ConsumerState<_LeaveGame> {
                 ? words.leaveIsForfeit(others.single.name)
                 : words.leaveOthersPlay,
           ),
+          if (others.isNotEmpty && room.pot > 0 && room.matchId == null)
+            Lead(words.leaveLosesEntry(formatFull(room.stake))),
           if (canRemove)
             for (final player in others)
               if (player.isAway)

@@ -1,7 +1,7 @@
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
-Widget _face(
+MatchFace _face(
   String name,
   int seat, {
   Widget? note,
@@ -85,4 +85,28 @@ Widget readyCardUseCase(BuildContext context) => _steps([
       starts: 'Sara goes first',
       progress: const AlwaysStoppedAnimation(.4),
     ),
+]);
+
+/// Everyone's entry on its way into the pot, for two and for four.
+Widget potCardUseCase(BuildContext context) => _steps([
+  for (final names in const [
+    ['You', 'Sara'],
+    ['You', 'Sara', 'Omar', 'Zara'],
+  ])
+    PotCard(
+      colors: LitCard.ranked,
+      title: 'Skyline Terrace',
+      tier: 3,
+      pot: 5000 * names.length,
+      entry: 5000,
+      players: [
+        for (final (seat, name) in names.indexed)
+          _face(name, seat, size: names.length == 2 ? 72 : 54),
+      ],
+      potLabel: 'in the pot',
+      winnerLabel: 'Winner takes',
+      progress: const AlwaysStoppedAnimation(.36),
+      time: const Duration(milliseconds: 3000),
+    ),
+  const Center(child: PotPill(coins: 10000, label: 'Pot')),
 ]);
