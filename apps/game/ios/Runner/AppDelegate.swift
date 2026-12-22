@@ -12,11 +12,15 @@ import UIKit
   }
 
   private var sounds: Sounds?
+  private var close: CloseRadio?
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "Sounds") {
       sounds = Sounds(registrar)
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "CloseRadio") {
+      close = CloseRadio(registrar.messenger())
     }
   }
 }

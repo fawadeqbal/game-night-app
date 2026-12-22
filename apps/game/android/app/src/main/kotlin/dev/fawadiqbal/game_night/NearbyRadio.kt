@@ -3,8 +3,6 @@ package dev.fawadiqbal.game_night
 import android.Manifest
 import android.app.Activity
 import android.bluetooth.BluetoothManager
-import android.content.Context
-import android.content.pm.PackageManager
 import android.location.LocationManager
 import android.os.Build
 import com.google.android.gms.common.ConnectionResult
@@ -44,9 +42,7 @@ class NearbyRadio(
     private val client: ConnectionsClient by lazy {
         Nearby.getConnectionsClient(activity.applicationContext)
     }
-    private val asked = activity.getSharedPreferences("nearby_radio", Context.MODE_PRIVATE)
     private var sink: EventChannel.EventSink? = null
-    private var waiting: MethodChannel.Result? = null
 
     /** The connections this phone asked for. The others came to it. */
     private val ours = mutableSetOf<String>()
@@ -75,8 +71,8 @@ class NearbyRadio(
         val phone = call.argument<String>("phone").orEmpty()
         val name = call.argument<String>("name").orEmpty()
         when (call.method) {
-            "access" -> result.success(access())
-            "askAccess" -> askAccess(result)
+            "access" -> result.success(access.now())
+            "askAccess" -> access.ask(result)
             "show" -> {
                 client.stopAdvertising()
                 val options = AdvertisingOptions.Builder().setStrategy(STRATEGY).build()
@@ -139,24 +135,11 @@ class NearbyRadio(
             else -> arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION)
         }
 
+    val access = PhoneAccess(activity, "nearby_radio", 4781, needed, ::hasServices, ::isSwitchedOn)
+
     private fun hasServices() =
         GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(activity) ==
             ConnectionResult.SUCCESS
-
-    private fun access(): String {
-        if (!hasServices()) return "missing"
-        val missing =
-            needed.filter {
-                activity.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
-            }
-        return when {
-            missing.isEmpty() -> if (isSwitchedOn()) "ready" else "off"
-            // Android doesn't ask again after the second no.
-            asked.getBoolean(ASKED, false) &&
-                missing.none(activity::shouldShowRequestPermissionRationale) -> "refused"
-            else -> "mustAsk"
-        }
-    }
 
     /** Bluetooth, and before Android 13 location too, or nobody is found. */
     private fun isSwitchedOn(): Boolean {
@@ -166,23 +149,6 @@ class NearbyRadio(
                 Build.VERSION.SDK_INT < Build.VERSION_CODES.P ||
                 activity.getSystemService(LocationManager::class.java)?.isLocationEnabled == true
         return bluetooth?.isEnabled == true && hasLocation
-    }
-
-    private fun askAccess(result: MethodChannel.Result) {
-        val now = access()
-        if (now != "mustAsk" || waiting != null) {
-            result.success(now)
-            return
-        }
-        waiting = result
-        activity.requestPermissions(needed, REQUEST)
-    }
-
-    fun onAnswer(request: Int) {
-        if (request != REQUEST) return
-        asked.edit().putBoolean(ASKED, true).apply()
-        waiting?.success(access())
-        waiting = null
     }
 
     // What happens in the air.
@@ -236,7 +202,5 @@ class NearbyRadio(
         /** One table, many guests. */
         val STRATEGY: Strategy = Strategy.P2P_STAR
         const val SERVICE = "dev.fawadiqbal.game_night"
-        const val REQUEST = 4781
-        const val ASKED = "asked"
     }
 }
