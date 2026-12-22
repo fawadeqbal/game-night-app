@@ -76,11 +76,7 @@ abstract class Room with _$Room {
           ),
         );
 
-  /// Partners sit opposite in 4-player Carrom.
-  bool get hasTeams => switch (rules) {
-    CarromRules(:final players) => players == 4,
-    _ => false,
-  };
+  bool get hasTeams => rules.hasTeams;
 }
 
 /// Someone sitting in a room.

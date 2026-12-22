@@ -110,6 +110,23 @@ void main() {
       expect(fakes.sharing.done, ['whatsapp $text']);
     });
 
+    testWidgets('a partner, or someone for the other team', (tester) async {
+      await open(
+        tester,
+        sampleLobby(
+          rules: const GameRules.carrom(players: 4),
+          players: const [..._two],
+        ),
+      );
+      await tap(tester, find.byType(InviteDot).first);
+      await tap(tester, find.byType(InviteDot).last);
+      expect(fakes.sharing.done, [
+        'whatsapp Be my partner in Carrom! Join my room "Friday night" on '
+            'Game Night: $link?place=2',
+        'whatsapp Join my Carrom room "Friday night" on Game Night: $link',
+      ]);
+    });
+
     testWidgets('says when WhatsApp is not there', (tester) async {
       fakes.sharing.hasWhatsApp = false;
       await open(tester, sampleLobby());

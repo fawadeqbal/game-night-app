@@ -1072,5 +1072,7 @@
   "nearbyOwnPhonesNote": "انٹرنیٹ کے بغیر مل کر کھیلیں",
   "nearbyStepNetworkTitle": "جڑ جائیں۔",
   "nearbyStepOpenTitle": "کھولیں۔",
-  "nearbyStepJoinTitle": "شامل ہوں۔"
+  "nearbyStepJoinTitle": "شامل ہوں۔",
+  "invitePartner": "واٹس ایپ پر کسی دوست کو ساتھی بنائیں",
+  "invitePartnerText": "{game} میں میرے ساتھی بنیں! گیم نائٹ پر میرے کمرے \"{room}\" میں آئیں: {link}"
 }
