@@ -14,6 +14,11 @@ final class PretendAir implements NearbyTransport {
   final _changes = StreamController<void>.broadcast(sync: true);
   final _lines = <_PretendLine>[];
 
+  NearbyAccess allowed = NearbyAccess.ready;
+
+  /// What the player says when asked.
+  NearbyAccess answer = NearbyAccess.ready;
+
   /// Nobody reaches anybody.
   bool isDead = false;
 
@@ -30,6 +35,11 @@ final class PretendAir implements NearbyTransport {
   ];
 
   @override
+  Future<NearbyAccess> access() async => allowed;
+  @override
+  Future<NearbyAccess> askAccess() async => allowed = answer;
+
+  @override
   Future<Result<NearbyStand>> host(NearbyTable table) async {
     final stand = _PretendStand(this, table.id);
     _tables[table.id] = (table, stand);
@@ -38,12 +48,11 @@ final class PretendAir implements NearbyTransport {
   }
 
   @override
-  Stream<Result<List<NearbyTable>>> find() async* {
-    yield Ok(tables);
-    await for (final _ in _changes.stream) {
-      yield Ok(tables);
-    }
-  }
+  Stream<Result<List<NearbyTable>>> find() => Stream.multi((listener) {
+    listener.add(Ok(tables));
+    final changes = _changes.stream.listen((_) => listener.add(Ok(tables)));
+    listener.onCancel = changes.cancel;
+  });
 
   @override
   Future<Result<NearbyLine>> join(NearbyTable table) async {

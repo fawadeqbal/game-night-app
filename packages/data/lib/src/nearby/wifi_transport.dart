@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/src/nearby/local_network.dart';
 import 'package:gn_data/src/nearby/socket_line.dart';
+import 'package:gn_data/src/nearby/table_card.dart';
 import 'package:gn_data/src/nearby/wifi_stand.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -23,6 +24,12 @@ final class WifiTransport implements NearbyTransport {
 
   /// Where each table was last seen.
   final _seen = <String, NetworkSpot>{};
+
+  /// iPhones ask by themselves, the first time it is used.
+  @override
+  Future<NearbyAccess> access() async => NearbyAccess.ready;
+  @override
+  Future<NearbyAccess> askAccess() => access();
 
   @override
   Future<Result<NearbyStand>> host(NearbyTable table) async {
@@ -86,7 +93,7 @@ final class WifiTransport implements NearbyTransport {
     final socket = await _reach(spot);
     if (socket == null) return null;
     final line = SocketLine(socket, keepsFirst: false);
-    final table = WifiStand.tableOf(
+    final table = TableCard.read(
       await line.first.timeout(_patience, onTimeout: () => null),
     );
     if (table == null || (id != null && table.id != id)) {
