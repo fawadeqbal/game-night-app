@@ -239,7 +239,7 @@ final List<CatalogEntry> catalogEntries = [
     'Profile',
     'HeadToHeadBar',
     headToHeadBarUseCase,
-    height: 130,
+    height: 160,
   ),
   const CatalogEntry(
     'Profile',
