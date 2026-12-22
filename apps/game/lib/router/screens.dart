@@ -17,6 +17,7 @@ import 'package:game_night/features/join/join_screen.dart';
 import 'package:game_night/features/leaderboard/leaderboard_screen.dart';
 import 'package:game_night/features/local/local_gate.dart';
 import 'package:game_night/features/local/local_table.dart';
+import 'package:game_night/features/locker/locker_screen.dart';
 import 'package:game_night/features/nearby/nearby_screen.dart';
 import 'package:game_night/features/new_room/choose_game_screen.dart';
 import 'package:game_night/features/new_room/new_room_gate.dart';
@@ -145,6 +146,7 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
       final id? => PlayerScreen(id, key: ValueKey(id)),
       null => const ProfileScreen(),
     },
+    AppScreen.shop => LockerScreen(widget.argument),
     AppScreen.game => switch (widget.argument) {
       final id? => ScorecardScreen(id, key: ValueKey(id)),
       null => const HistoryScreen(),

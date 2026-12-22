@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/copies.dart';
+import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
-import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/profile/photo_sheet.dart';
 import 'package:game_night/features/profile/profile_copies.dart';
 import 'package:game_night/features/profile/profile_parts.dart';
@@ -94,13 +94,7 @@ class _Head extends ConsumerWidget {
     final progress = ref.watch(progressProvider).value?.value;
     final into = progress?.intoLevel ?? 0;
     return ProfileHead(
-      avatar: GameAvatar(
-        name: name,
-        color: GameAvatar.colors.first,
-        size: ProfileHead.avatarSize,
-        ring: ProfileHead.ring,
-        image: ref.watch(myPhotoProvider),
-      ),
+      avatar: const MyAvatar(size: ProfileHead.avatarSize, isHead: true),
       name: name,
       tags: profileTags(context, ref, id, level: progress?.level ?? 1),
       onPhoto: (
@@ -180,7 +174,7 @@ class _Shortcuts extends ConsumerWidget {
         ),
         ShortcutTile(
           icon: const GameIcon(GameIcons.menuBag),
-          title: words.titleShop,
+          title: words.titleLocker,
           detail: words.shortShopNote,
           onPressed: () => open(AppScreen.shop),
         ),

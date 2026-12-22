@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/board_shell.dart';
 import 'package:gn_design_system/src/game/die.dart';
+import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
@@ -126,6 +127,7 @@ class DiceStage extends StatelessWidget {
     required this.throwId,
     this.isRolling = false,
     this.isLit = false,
+    this.skin = DiceSkin.classic,
     this.onTap,
     super.key,
   });
@@ -138,6 +140,9 @@ class DiceStage extends StatelessWidget {
   /// In the air, until the faces are known.
   final bool isRolling;
   final bool isLit;
+
+  /// Of the player who throws.
+  final DiceSkin skin;
   final VoidCallback? onTap;
 
   static const double _smallest = 44;
@@ -172,6 +177,7 @@ class DiceStage extends StatelessWidget {
                     rolling: isRolling,
                     throwId: throwId,
                     isLit: isLit,
+                    skin: skin,
                     spins: at.isEven ? (720, 1080) : (1080, 720),
                   ),
               ],

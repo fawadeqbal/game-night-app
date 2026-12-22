@@ -1,0 +1,147 @@
+import 'dart:math' as math;
+
+import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/widgets/looping.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// A ring to wear around an avatar (`.av.fr-*`). The names are the ids in the
+/// locker, where `none` is the way to take one off.
+enum AvatarFrame {
+  none([]),
+  silver([Color(0xFFC9D1D9)]),
+  ice([Color(0xFF9FE3FF)], glow: Color(0xFFBFF0FF)),
+  neon([Color(0xFF39FF88)], glow: Color(0xFF39FF88)),
+  gold([Color(0xFFFFC94D)]),
+  rainbow(
+    [
+      Color(0xFFFF5E5E),
+      Color(0xFFFFC94D),
+      Color(0xFF5CE06A),
+      Color(0xFF4FC3FF),
+      Color(0xFFB36BFF),
+      Color(0xFFFF5E5E),
+    ],
+    glow: Color(0xFFFFC94D),
+    isAlive: true,
+  ),
+  fire(
+    [
+      Color(0xFFFF6A00),
+      Color(0xFFFFB000),
+      Color(0xFFFF6A00),
+      Color(0xFFFFB000),
+      Color(0xFFFF6A00),
+    ],
+    glow: Color(0xFFFF3D00),
+    isAlive: true,
+  ),
+  loyal([Color(0xFF2EC4B6)]),
+  champion([Color(0xFFFFC94D)], outer: Color(0xFFC42A40));
+
+  const AvatarFrame(
+    this._colors, {
+    this.glow,
+    this.outer,
+    this.isAlive = false,
+  });
+
+  /// The one with [id]. None for one this version doesn't know.
+  factory AvatarFrame.of(String? id) => values.asNameMap()[id] ?? none;
+
+  /// More than one go around the ring.
+  final List<Color> _colors;
+  final Color? glow;
+
+  /// A second ring around the first.
+  final Color? outer;
+
+  /// Turns on a big avatar.
+  final bool isAlive;
+}
+
+/// Draws a [frame] around [child], outside of its box as the web does, so
+/// putting one on moves nothing.
+class FramedAvatar extends StatelessWidget {
+  const FramedAvatar({
+    required this.frame,
+    required this.size,
+    required this.child,
+    super.key,
+  });
+
+  final AvatarFrame frame;
+  final double size;
+  final Widget child;
+
+  /// From here on a frame moves. In a list that would only distract, and cost
+  /// battery.
+  static const double _big = 50;
+  static const _turn = Duration(seconds: 3);
+
+  @override
+  Widget build(BuildContext context) {
+    if (frame == AvatarFrame.none) return child;
+    final gap = GameColors.of(context).card;
+    Widget drawn(double turn) => CustomPaint(
+      painter: _FramePainter(frame, gap: gap, turn: turn),
+      child: child,
+    );
+    return frame.isAlive && size >= _big
+        ? Looping(
+            period: _turn,
+            builder: (context, turn) => AnimatedBuilder(
+              animation: turn,
+              builder: (_, _) => drawn(turn.value),
+            ),
+          )
+        : drawn(0);
+  }
+}
+
+class _FramePainter extends CustomPainter {
+  const _FramePainter(this.frame, {required this.gap, required this.turn});
+
+  final AvatarFrame frame;
+  final Color gap;
+  final double turn;
+
+  /// Of the gap and of each ring.
+  static const double _width = 3;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final radius = size.shortestSide / 2;
+    // A little thinner around the smallest ones.
+    final width = radius < 16 ? _width * 2 / 3 : _width;
+    final ring = Rect.fromCircle(center: center, radius: radius + width * 2);
+    if (frame.glow case final glow?) {
+      canvas.drawOval(
+        ring,
+        Paint()
+          ..color = glow
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, width * 1.8),
+      );
+    }
+    if (frame.outer case final outer?) {
+      canvas.drawOval(ring.inflate(width), Paint()..color = outer);
+    }
+    final colors = frame._colors;
+    canvas
+      ..drawOval(
+        ring,
+        colors.length == 1
+            ? (Paint()..color = colors.first)
+            : (Paint()
+                ..shader = SweepGradient(
+                  colors: colors,
+                  transform: GradientRotation(turn * 2 * math.pi),
+                ).createShader(ring)),
+      )
+      ..drawOval(ring.deflate(width), Paint()..color = gap);
+  }
+
+  @override
+  bool shouldRepaint(_FramePainter old) =>
+      old.frame != frame || old.gap != gap || old.turn != turn;
+}

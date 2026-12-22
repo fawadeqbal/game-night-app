@@ -156,6 +156,12 @@ final class GameColors extends ThemeExtension<GameColors> {
   // Colours that mean the same thing on every board.
   static const gold = Color(0xFFFFC94D);
   static const goldInk = Color(0xFF2A1418);
+
+  /// A button that is paid with gems (`.gemb`).
+  static const gem = Color(0xFF93E1F7);
+  static const gemInk = Color(0xFF0B3C50);
+  static const gemEdge = Color(0xFF2F8FAE);
+
   static const goldEdge = Color(0xFFB8862A);
 
   /// WhatsApp's own green, and text on it.

@@ -5592,5 +5592,151 @@
   },
   "boardOnlyYou": "Only you so far. Add friends, finish a game with them, and you'll see how you compare.",
   "boardRankedEmpty": "No ranked games yet this season. They earn points for this month's standings. Win for +25.",
-  "boardRankedFriends": "None of your friends play ranked yet."
+  "boardRankedFriends": "None of your friends play ranked yet.",
+  "kindDice": "Dice",
+  "kindBoards": "Boards",
+  "kindFrames": "Frames",
+  "kindTitles": "Titles",
+  "kindSounds": "Sounds",
+  "kindStickers": "Stickers",
+  "kindItems": "Items",
+  "lookClassic": "Classic",
+  "lookRuby": "Ruby",
+  "lookOcean": "Ocean",
+  "lookEmerald": "Emerald",
+  "lookMarble": "Marble",
+  "lookIce": "Ice",
+  "lookMidnight": "Midnight",
+  "lookCandy": "Candy",
+  "lookNeon": "Neon",
+  "lookOak": "Oak",
+  "lookGold": "Gold",
+  "lookGalaxy": "Galaxy",
+  "lookLava": "Lava",
+  "lookRedFelt": "Red felt",
+  "lookGreenFelt": "Green felt",
+  "lookBlueFelt": "Blue felt",
+  "lookSunset": "Sunset",
+  "lookRoyal": "Royal purple",
+  "lookSakura": "Sakura",
+  "lookDesert": "Desert",
+  "lookArctic": "Arctic",
+  "lookWooden": "Wooden table",
+  "lookArcade": "Arcade",
+  "lookNoFrame": "No frame",
+  "lookSilver": "Silver",
+  "lookRainbow": "Rainbow",
+  "lookFire": "Fire",
+  "lookLoyal": "Loyal",
+  "lookChampion": "Champion",
+  "lookNoTitle": "No title",
+  "lookRookie": "Rookie",
+  "lookRegular": "Regular",
+  "lookVeteran": "Veteran",
+  "lookWinner": "Winner",
+  "lookRoyalty": "Dice royalty",
+  "lookFinalist": "Finalist",
+  "lookCollector": "Collector",
+  "lookRoller": "High roller",
+  "lookLegend": "Legend",
+  "titleChampions": "{count}x Champion",
+  "@titleChampions": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lookSettingsPack": "Settings pack",
+  "lookChimes": "Chimes",
+  "soundClassicNote": "The pack from Settings",
+  "soundArcadeNote": "8-bit beeps",
+  "soundChimesNote": "Soft bells",
+  "questWinTen": "Win 10 games",
+  "questWinFifty": "Win 50 games",
+  "questPlayTwentyFive": "Play 25 games",
+  "questPlayHundred": "Play 100 games",
+  "questSevenDays": "Claim the daily reward 7 days in a row",
+  "questFinal": "Reach a tournament final",
+  "questTournament": "Win a tournament",
+  "questOwnTwelve": "Own 12 looks you bought",
+  "priceFreeAt": "Free at level {level}",
+  "@priceFreeAt": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "lookYours": "Yours",
+  "lookInUse": "In use",
+  "lookUse": "Use",
+  "lookTry": "Try {name}",
+  "@lookTry": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buyForCoins": "Buy for {price} coins",
+  "@buyForCoins": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "buyForGems": "Buy for {price} gems",
+  "@buyForGems": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "buySure": "Tap to buy",
+  "lookLocked": "Locked: {how}",
+  "@lookLocked": {
+    "placeholders": {
+      "how": {
+        "type": "String"
+      }
+    }
+  },
+  "lookBought": "Bought and in use",
+  "stickersBought": "Sticker pack unlocked. Find it in the room chat.",
+  "itemBought": "{name} added to your inventory",
+  "@itemBought": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lockerInventory": "Your inventory",
+  "lockerDaily": "Free coins daily",
+  "lockerNote": "Tap a look to try it on. Coins and gems come from playing, daily rewards, challenges and Lucky dice. They're play money: nothing here costs real money.",
+  "tryDice": "Tap the dice to roll them.",
+  "tryBoard": "The felt for dice games and the board for Snakes and ladders. Only you see your board.",
+  "tryFrame": "Everyone sees your frame next to your name.",
+  "tryTitle": "Everyone sees your title next to your name.",
+  "trySound": "Only you hear your sounds.",
+  "tryStickers": "Send them in any room chat. Everyone sees them.",
+  "itemBoost": "Coin boost",
+  "itemBoostNote": "Your next 3 games with friends pay double coins.",
+  "itemSwap": "Challenge swap",
+  "itemSwapNote": "Swaps a daily challenge after your free swap. Used for you when you swap.",
+  "itemFreeze": "Streak freeze",
+  "itemFreezeNote": "Keeps your daily streak when you miss a day. Used for you, up to 3 days in a row.",
+  "itemReroll": "Dice re-roll",
+  "itemRerollNote": "Throw away your last roll in Double six and roll again. Used before gems.",
+  "itemHave": "You have {count}",
+  "@itemHave": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

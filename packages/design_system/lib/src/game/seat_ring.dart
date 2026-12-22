@@ -4,7 +4,7 @@ import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/player_seat.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
-import 'package:gn_design_system/src/widgets/chips.dart';
+import 'package:gn_design_system/src/widgets/game_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.ring`: the avatar in a conic progress ring (3 px padding), with the

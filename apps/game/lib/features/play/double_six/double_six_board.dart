@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/features/play/double_six/double_six_game.dart';
 import 'package:game_night/features/play/double_six/double_six_words.dart';
 import 'package:game_night/features/play/play_game.dart';
@@ -137,6 +138,15 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
                                 ],
                                 throwId: view.last?.id,
                                 isRolling: view.isThrowing,
+                                skin: ref.watch(
+                                  playerDiceProvider(
+                                    (view.isThrowing
+                                            ? null
+                                            : view.last?.userId) ??
+                                        _table.onTurn?.userId ??
+                                        '',
+                                  ),
+                                ),
                                 isLit:
                                     !view.isThrowing &&
                                     landed?.id == view.last?.id &&

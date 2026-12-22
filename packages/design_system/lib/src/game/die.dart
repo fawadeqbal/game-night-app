@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:gn_design_system/src/game/die_face.dart';
+import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -51,6 +52,7 @@ class Die extends StatefulWidget {
     this.throwId,
     this.isLit,
     this.shadow = DiePainter.onFelt,
+    this.skin = DiceSkin.classic,
     super.key,
   });
 
@@ -70,6 +72,7 @@ class Die extends StatefulWidget {
 
   /// How far under the die its shadow reaches, and how high it is.
   final (double, double) shadow;
+  final DiceSkin skin;
 
   @override
   State<Die> createState() => _DieState();
@@ -178,6 +181,7 @@ class _DieState extends State<Die> with TickerProviderStateMixin {
                 turn: turn,
                 hop: hop,
                 below: widget.shadow,
+                skin: widget.skin,
                 lucky: widget.isLit ?? (!widget.rolling && widget.value == 6),
               ),
             );
@@ -195,6 +199,7 @@ class DiePainter extends CustomPainter {
     this.hop = 0,
     this.lucky = false,
     this.below = onFelt,
+    this.skin = DiceSkin.classic,
   });
 
   static const onFelt = (26.0, 18.0);
@@ -205,6 +210,7 @@ class DiePainter extends CustomPainter {
 
   /// How far under the die its shadow reaches, and how high it is.
   final (double, double) below;
+  final DiceSkin skin;
 
   static const shadow = Color(0x59000000);
 
@@ -223,7 +229,11 @@ class DiePainter extends CustomPainter {
       canvas
         ..save()
         ..transform(m.storage);
-      DieFacePainter(value: value, lucky: lucky).paint(canvas, Size.square(s));
+      DieFacePainter(
+        value: value,
+        lucky: lucky,
+        skin: skin,
+      ).paint(canvas, Size.square(s));
       canvas.restore();
     }
     // `.dwrap::after`: an 18 px ellipse 26 px under the die, 8% in. The
@@ -260,5 +270,6 @@ class DiePainter extends CustomPainter {
       old.turn != turn ||
       old.hop != hop ||
       old.lucky != lucky ||
+      old.skin != skin ||
       old.below != below;
 }

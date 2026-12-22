@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/die.dart';
+import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/widgets/looping.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
@@ -15,6 +16,7 @@ class DieButton extends StatelessWidget {
     this.throwId,
     this.isRolling = false,
     this.isMine = false,
+    this.skin = DiceSkin.classic,
     this.onPressed,
     super.key,
   });
@@ -30,6 +32,9 @@ class DieButton extends StatelessWidget {
 
   /// It is this player's to roll, now or as soon as the last roll is done.
   final bool isMine;
+
+  /// Of the player who throws.
+  final DiceSkin skin;
   final VoidCallback? onPressed;
 
   static const _breath = Duration(milliseconds: 1800);
@@ -61,6 +66,7 @@ class DieButton extends StatelessWidget {
               rolling: isRolling,
               isLit: false,
               shadow: const (10, 8),
+              skin: skin,
             ),
           ),
         ),

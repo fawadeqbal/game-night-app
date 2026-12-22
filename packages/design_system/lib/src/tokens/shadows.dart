@@ -77,6 +77,10 @@ abstract final class Shadows {
   static final goldPressed = [cssShadow(0, 2, 0, GameColors.goldEdge)];
   static const double goldPressDepth = 3;
 
+  /// The same under a button that is paid with gems.
+  static final gem = [cssShadow(0, 5, 0, GameColors.gemEdge)];
+  static final gemPressed = [cssShadow(0, 2, 0, GameColors.gemEdge)];
+
   /// `inset 0 0 0 2px accent`, the selected ring. Flutter has no inset
   /// shadow, so it is a 2 px border drawn inside the box.
   static Border selected(Color accent) => Border.all(

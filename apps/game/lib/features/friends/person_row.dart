@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/friends/friend_actions.dart';
 import 'package:game_night/features/friends/friend_sheet.dart';
@@ -11,6 +12,7 @@ import 'package:game_night/features/friends/invite_friend_sheet.dart';
 import 'package:game_night/features/friends/live_games.dart';
 import 'package:game_night/features/profile/open_player.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/l10n/look_words.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -50,6 +52,7 @@ class PersonRow extends ConsumerWidget {
         isOnline: isOnline || isPlaying,
       ),
       name: relation == Relation.me ? words.nameYou(person.name) : person.name,
+      title: words.wornTitle(ref.watch(playerTitleProvider(person.userId))),
       isGood: isOnline || isPlaying,
       detail: isPlaying
           ? words.playingNow

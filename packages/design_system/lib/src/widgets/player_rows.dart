@@ -1,4 +1,5 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/looks/title_tag.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -13,6 +14,7 @@ class PlayerRow extends StatelessWidget {
     required this.avatar,
     required this.name,
     this.tag,
+    this.title,
     this.detail,
     this.isGood = false,
     this.trailing,
@@ -26,6 +28,9 @@ class PlayerRow extends StatelessWidget {
 
   /// Next to the name, such as "Bot".
   final String? tag;
+
+  /// From the locker, next to the name too.
+  final String? title;
 
   /// Under the name.
   final String? detail;
@@ -73,6 +78,7 @@ class PlayerRow extends StatelessWidget {
                     ),
                   ),
                   if (tag case final tag?) QuietTag(tag),
+                  if (title case final title?) Flexible(child: TitleTag(title)),
                 ],
               ),
               if (detail case final detail?)
@@ -103,7 +109,7 @@ class PlayerRow extends StatelessWidget {
               ? person
               : Pressable(
                   onTap: onOpen,
-                  label: [name, ?tag, ?detail].join('. '),
+                  label: [name, ?tag, ?title, ?detail].join('. '),
                   builder: (context, {required pressed}) => Opacity(
                     opacity: pressed ? _pressed : 1,
                     child: ConstrainedBox(

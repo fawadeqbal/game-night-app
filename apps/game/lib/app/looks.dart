@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Light, dark, or as the phone is set.
@@ -34,7 +35,9 @@ final class BoardNotifier extends Notifier<Board> {
   @override
   Board build() {
     final worn = ref.watch(
-      progressProvider.select((copy) => copy.value?.value.equipped['theme']),
+      progressProvider.select(
+        (copy) => copy.value?.value.equipped[LookKind.theme.name],
+      ),
     );
     if (worn != null && worn != ref.read(settingsProvider)[_setting]) {
       // Not while building.

@@ -13,6 +13,7 @@ import 'fake_moves.dart';
 import 'fake_notifications.dart';
 import 'fake_profile.dart';
 import 'fake_rooms.dart';
+import 'fake_store.dart';
 import 'fake_tournaments.dart';
 
 export 'fake_clubs.dart';
@@ -20,6 +21,7 @@ export 'fake_friends.dart';
 export 'fake_kept.dart';
 export 'fake_profile.dart';
 export 'fake_rooms.dart';
+export 'fake_store.dart';
 export 'fake_tournaments.dart';
 
 const guest = Account(id: 'guest', isGuest: true);
@@ -374,6 +376,7 @@ final class FakeServices {
   final friends = FakeFriends();
   final notifications = FakeNotifications();
   final rewards = FakeRewards();
+  final store = FakeStore();
   final online = FakeOnline();
   final matchmaking = FakeMatchmaking();
   final history = FakeHistory();
@@ -407,6 +410,7 @@ final class FakeServices {
     friends: friends,
     notifications: notifications,
     rewards: rewards,
+    store: store,
     online: online,
     matchmaking: matchmaking,
     rooms: rooms,
