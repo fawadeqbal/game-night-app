@@ -236,6 +236,25 @@ void main() {
     expect(find.byType(Confetti), findsOneWidget);
   });
 
+  testWidgets('four friends share the phone in two teams', (tester) async {
+    await open(tester, '/offline/carrom');
+    await tap(tester, 'Customize');
+    await tap(tester, 'Doubles · 4');
+    await tap(tester, 'Save rules');
+    expect(find.text('Team 1'), findsOneWidget);
+    expect(find.text('Team 2'), findsOneWidget);
+    // Read as they are laid out: partners together.
+    expect(
+      [
+        for (final row in tester.widgetList<NumberedRow>(
+          find.byType(NumberedRow),
+        ))
+          row.number,
+      ],
+      [1, 3, 2, 4],
+    );
+  });
+
   testWidgets('needs no account and no connection', (tester) async {
     fakes = FakeServices();
     fakes.connectivity.online.value = false;

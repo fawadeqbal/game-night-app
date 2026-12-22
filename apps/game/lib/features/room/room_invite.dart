@@ -13,22 +13,25 @@ import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
 /// What a friend gets to read, with the link into the room.
-String _textFor(AppLocalizations words, Room room) => words.inviteText(
-  words.gameName(room.game),
-  InviteLink.room(room.code),
-  room.name,
-);
+String _textFor(AppLocalizations words, Room room, [int? partnerAt]) =>
+    (partnerAt == null ? words.inviteText : words.invitePartnerText)(
+      words.gameName(room.game),
+      InviteLink.room(room.code, place: partnerAt),
+      room.name,
+    );
 
-/// Opens WhatsApp with an invite to [room], to pick who gets it.
+/// Opens WhatsApp with an invite to [room], to pick who gets it. It asks for
+/// a partner when there is a place for one, [partnerAt].
 Future<void> inviteOnWhatsApp(
   BuildContext context,
   WidgetRef ref,
-  Room room,
-) async {
+  Room room, {
+  int? partnerAt,
+}) async {
   final words = AppLocalizations.of(context);
   final toasts = ref.read(toastsProvider.notifier);
   final sharing = ref.read(servicesProvider).sharing;
-  if (await sharing.whatsApp(_textFor(words, room))) return;
+  if (await sharing.whatsApp(_textFor(words, room, partnerAt))) return;
   toasts.show(words.noWhatsApp, ToastKind.error);
 }
 

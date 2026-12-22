@@ -3177,5 +3177,20 @@
   "nearbyOwnPhonesNote": "Play together without internet",
   "nearbyStepNetworkTitle": "Connect.",
   "nearbyStepOpenTitle": "Open.",
-  "nearbyStepJoinTitle": "Join."
+  "nearbyStepJoinTitle": "Join.",
+  "invitePartner": "Ask a friend to be your partner on WhatsApp",
+  "invitePartnerText": "Be my partner in {game}! Join my room \"{room}\" on Game Night: {link}",
+  "@invitePartnerText": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -149,14 +149,17 @@ class _LobbyPlayersState extends ConsumerState<LobbyPlayers> {
         onPressed: () => unawaited(_remove(player)),
       );
 
-  /// On every empty seat.
-  Widget? _inviteDot(AppLocalizations words) =>
+  /// On every empty seat. [partnerAt] is a seat in this player's own team.
+  Widget? _inviteDot(AppLocalizations words, {int? partnerAt}) =>
       ref.watch(roomLineProvider(_lobby.room.code)).isNearby
       ? null
       : InviteDot(
-          label: words.inviteEmptySeat,
-          onPressed: () =>
-              unawaited(inviteOnWhatsApp(context, ref, _lobby.room)),
+          label: partnerAt == null
+              ? words.inviteEmptySeat
+              : words.invitePartner,
+          onPressed: () => unawaited(
+            inviteOnWhatsApp(context, ref, _lobby.room, partnerAt: partnerAt),
+          ),
         );
 
   List<Widget> _teams(AppLocalizations words) {
@@ -177,7 +180,12 @@ class _LobbyPlayersState extends ConsumerState<LobbyPlayers> {
                         ? words.freePlace
                         : words.sitHere,
                     onTap: () => _moveTo(place),
-                    corner: _picked == null ? _inviteDot(words) : null,
+                    corner: _picked == null
+                        ? _inviteDot(
+                            words,
+                            partnerAt: place % 2 == mine ? place : null,
+                          )
+                        : null,
                   )
                 : _place(words, place, player),
         ],
