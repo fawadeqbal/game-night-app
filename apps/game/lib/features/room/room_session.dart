@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/instant.dart';
 import 'package:game_night/app/life.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -61,13 +62,15 @@ final class RoomSession extends Notifier<RoomView> {
   Stream<RoomUpdate> get updates => _updates.stream;
 
   Services get _services => ref.read(servicesProvider);
+  RoomLine get _line => ref.read(roomLineProvider(code));
 
   @override
   RoomView build() {
     final services = ref.watch(servicesProvider);
+    final line = ref.watch(roomLineProvider(code));
     final id = ref.watch(accountProvider.select((account) => account?.id));
     if (id == null) return const RoomView();
-    final channel = _channel = services.roomChannels.open(
+    final channel = _channel = line.channels.open(
       code,
       userId: id,
       name: ref.read(accountProvider)?.name ?? '',
@@ -110,6 +113,7 @@ final class RoomSession extends Notifier<RoomView> {
       return unawaited(_onGone());
     }
     state = RoomView(snapshot: snapshot);
+    if (_line.isNearby) return;
     _services.online.tell(
       Doing(
         switch (status) {
@@ -136,7 +140,7 @@ final class RoomSession extends Notifier<RoomView> {
             : RoomEnd.closed,
       );
     }
-    final preview = await _services.rooms.preview(code);
+    final preview = await _line.rooms.preview(code);
     if (!ref.mounted) return;
     _end(switch (preview) {
       Ok(value: RoomPreview(joined: false)) => RoomEnd.notJoined,
@@ -158,7 +162,7 @@ final class RoomSession extends Notifier<RoomView> {
   ) async {
     final id = state.snapshot?.room.id;
     if (id == null) return const Err(NetworkFailure());
-    final result = await action(_services.rooms, id);
+    final result = await action(_line.rooms, id);
     if (result.isOk && ref.mounted) await refresh();
     return result;
   }
@@ -177,8 +181,8 @@ final class RoomSession extends Notifier<RoomView> {
     final id = state.snapshot?.room.id;
     if (id == null) return const Ok(null);
     final result = close
-        ? await _services.rooms.close(id)
-        : await _services.rooms.leave(id);
+        ? await _line.rooms.close(id)
+        : await _line.rooms.leave(id);
     if (result.isOk && ref.mounted) {
       if (close) send(const RoomSignal.closed());
       _end(RoomEnd.left);

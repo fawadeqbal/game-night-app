@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/local/local_table.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
@@ -123,7 +124,8 @@ final class ResultSession extends Notifier<GameResult?> {
       _sawIt = true;
       return null;
     }
-    if (_record == null) unawaited(_askRecord(room));
+    final isNearby = ref.read(roomLineProvider(code)).isNearby;
+    if (_record == null && !isNearby) unawaited(_askRecord(room));
     return _resultOf(snapshot);
   }
 

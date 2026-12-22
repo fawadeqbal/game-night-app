@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/play/play_game.dart';
@@ -11,6 +12,7 @@ import 'package:game_night/features/results/results_screen.dart';
 import 'package:game_night/features/results/results_session.dart';
 import 'package:game_night/features/results/rewards_session.dart';
 import 'package:game_night/features/room/lobby_screen.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_news.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
@@ -35,11 +37,13 @@ class RoomScreen extends ConsumerStatefulWidget {
 
 class _RoomScreenState extends ConsumerState<RoomScreen> {
   late final StreamSubscription<RoomUpdate> _news;
+  late final OwnLine _ownLine;
   final _reporter = RoomReporter();
 
   @override
   void initState() {
     super.initState();
+    _ownLine = ref.read(ownLineProvider.notifier);
     _news = ref.read(roomProvider(widget.code).notifier).updates.listen(_tell);
     // Known by the time someone wants to add one, and what was said stays
     // from the lobby to the results.
@@ -49,6 +53,11 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
       // They remember the game, to tell what it came to.
       ..listenManual(resultProvider(widget.code), (_, _) {})
       ..listenManual(rewardsProvider(widget.code), (_, _) {})
+      ..listenManual(
+        roomProvider(widget.code),
+        (_, view) => _onLine(view),
+        fireImmediately: true,
+      )
       ..listenManual<Room?>(
         roomProvider(widget.code).select((room) => room.snapshot?.room),
         _onRoom,
@@ -69,11 +78,20 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
   @override
   void dispose() {
     unawaited(_news.cancel());
+    _ownLine.set(this, isUp: null);
     super.dispose();
   }
 
   /// The number of the game that a rematch just started.
   int? _rematch;
+
+  /// Over [ConnectionHost]'s head: at a table nearby the internet doesn't
+  /// matter, but the line to its phone does.
+  void _onLine(RoomView view) {
+    if (!ref.read(roomLineProvider(widget.code)).isNearby) return;
+    final isUp = view.failure == null || view.end != null;
+    _ownLine.set(this, isUp: isUp);
+  }
 
   void _onRoom(Room? before, Room? now) {
     final isRematch =
@@ -156,16 +174,39 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
   );
 }
 
-class _RoomEnded extends StatelessWidget {
+class _RoomEnded extends ConsumerWidget {
   const _RoomEnded(this.code, this.end);
 
   final String code;
   final RoomEnd end;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
     final navigation = AppNavigation.of(context);
+    final isNearby = ref.watch(roomLineProvider(code)).isNearby;
+    if (isNearby) {
+      return ClosedScreen(
+        bar: words.titleNearby,
+        title: words.nearbyClosed,
+        body: end == RoomEnd.removed
+            ? words.nearbyRemoved
+            : words.nearbyClosedBody,
+        buttons: [
+          GameButton(
+            label: words.titleNearby,
+            kind: GameButtonKind.gold,
+            onPressed: () => navigation.replace(AppScreen.nearby.path),
+          ),
+          GameButton(
+            label: words.goHome,
+            kind: GameButtonKind.secondary,
+            fullWidth: true,
+            onPressed: navigation.home,
+          ),
+        ],
+      );
+    }
     return ClosedScreen(
       bar: words.titleRoom,
       title: words.roomClosed,

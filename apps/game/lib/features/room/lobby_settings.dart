@@ -6,6 +6,7 @@ import 'package:game_night/app/game_looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/room/leave_room.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/features/rules/rules_sheet.dart';
 import 'package:game_night/features/tables/choose_table.dart';
@@ -76,6 +77,7 @@ class _LobbySettingsState extends ConsumerState<LobbySettings> {
     final words = AppLocalizations.of(context);
     final isHost = _lobby.isHost;
     final isGuest = ref.watch(accountProvider)?.isGuest ?? true;
+    final isNearby = ref.watch(roomLineProvider(_room.code)).isNearby;
     return GameCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -101,59 +103,68 @@ class _LobbySettingsState extends ConsumerState<LobbySettings> {
               ),
             ),
           ),
-          LabeledField(
-            label: words.whoCanJoin,
-            isLarge: true,
-            gap: Space.x6,
-            child: isHost
-                ? SplitChoice(
-                    options: {
-                      true: (GameIcons.resultGlobe, words.publicRoom),
-                      false: (GameIcons.lock, words.inviteOnly),
-                    },
-                    value: _room.isPublic,
-                    onChanged: (isPublic) => unawaited(
-                      _choose(
-                        RoomChoice.isPublic,
-                        isPublic,
-                        (rooms, id) => rooms.setPublic(id, public: isPublic),
-                        isPublic ? words.nowPublic : words.nowInviteOnly,
-                      ),
-                    ),
-                  )
-                : IconNote(
-                    icon: GameIcon(
-                      _room.isPublic ? GameIcons.resultGlobe : GameIcons.lock,
-                    ),
-                    text: _room.isPublic ? words.publicRoom : words.inviteOnly,
-                  ),
-          ),
-          if (isHost && !isGuest && !_lobby.hasBots)
-            LabeledField(
-              label: words.tableLabel,
-              isLarge: true,
-              child: CoinTableRow(
-                game: _room.game,
-                stake: _room.stake,
-                room: _pot,
-                onPressed: () => unawaited(_pickTable()),
-              ),
-            ),
-          if (_room.stake == 0)
-            IconNote(text: words.freeTableNote)
-          else
-            IconNote(
-              icon: const CoinIcon(size: 20),
-              text: words.potNote(
-                _number(_room.stake),
-                _number(_lobby.potOf(_room.stake)),
-              ),
-            ),
+          if (!isNearby) ..._online(words, isHost: isHost, isGuest: isGuest),
           LeaveRoom(_room, others: _lobby.players.length - 1),
         ],
       ),
     );
   }
+
+  /// Who may come in from outside, and what is at stake.
+  List<Widget> _online(
+    AppLocalizations words, {
+    required bool isHost,
+    required bool isGuest,
+  }) => [
+    LabeledField(
+      label: words.whoCanJoin,
+      isLarge: true,
+      gap: Space.x6,
+      child: isHost
+          ? SplitChoice(
+              options: {
+                true: (GameIcons.resultGlobe, words.publicRoom),
+                false: (GameIcons.lock, words.inviteOnly),
+              },
+              value: _room.isPublic,
+              onChanged: (isPublic) => unawaited(
+                _choose(
+                  RoomChoice.isPublic,
+                  isPublic,
+                  (rooms, id) => rooms.setPublic(id, public: isPublic),
+                  isPublic ? words.nowPublic : words.nowInviteOnly,
+                ),
+              ),
+            )
+          : IconNote(
+              icon: GameIcon(
+                _room.isPublic ? GameIcons.resultGlobe : GameIcons.lock,
+              ),
+              text: _room.isPublic ? words.publicRoom : words.inviteOnly,
+            ),
+    ),
+    if (isHost && !isGuest && !_lobby.hasBots)
+      LabeledField(
+        label: words.tableLabel,
+        isLarge: true,
+        child: CoinTableRow(
+          game: _room.game,
+          stake: _room.stake,
+          room: _pot,
+          onPressed: () => unawaited(_pickTable()),
+        ),
+      ),
+    if (_room.stake == 0)
+      IconNote(text: words.freeTableNote)
+    else
+      IconNote(
+        icon: const CoinIcon(size: 20),
+        text: words.potNote(
+          _number(_room.stake),
+          _number(_lobby.potOf(_room.stake)),
+        ),
+      ),
+  ];
 
   static String _number(int coins) =>
       NumberFormat.decimalPattern().format(coins);
