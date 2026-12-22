@@ -7,3 +7,7 @@ export 'src/double_six/double_six_roll.dart';
 export 'src/double_six/double_six_state.dart';
 export 'src/game_engine.dart';
 export 'src/game_outcome.dart';
+export 'src/snakes/snakes_board.dart';
+export 'src/snakes/snakes_engine.dart';
+export 'src/snakes/snakes_roll.dart';
+export 'src/snakes/snakes_state.dart';
