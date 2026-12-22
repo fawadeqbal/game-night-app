@@ -141,7 +141,26 @@ abstract class PlayerLook with _$PlayerLook {
   }) = _PlayerLook;
 }
 
-enum RankTier { bronze, silver, gold, diamond }
+enum RankTier {
+  bronze(0),
+  silver(300),
+  gold(700),
+  diamond(1200);
+
+  const RankTier(this.from);
+
+  /// The points it starts at.
+  final int from;
+
+  /// Null at the top.
+  RankTier? get next => this == diamond ? null : values[index + 1];
+
+  /// How far [points] are into it, 0 to 1.
+  double progress(int points) => switch (next) {
+    final next? => ((points - from) / (next.from - from)).clamp(0, 1),
+    null => 1,
+  };
+}
 
 /// A place at the end of a season, such as `2026-11`.
 @freezed

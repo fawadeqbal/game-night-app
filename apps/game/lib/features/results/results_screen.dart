@@ -84,7 +84,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
         mounted &&
         (ModalRoute.of(context)?.isCurrent ?? false)) {
       ref.read(buzzProvider)(BuzzKind.heavy);
-      await showCelebration(context, builder: _moments.removeFirst());
+      await showCelebration<void>(context, builder: _moments.removeFirst());
     }
     _isShowing = false;
   }

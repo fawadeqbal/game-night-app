@@ -72,6 +72,7 @@ Future<Services> servicesOver(
     moves: SupabaseGameMoves(backend),
     nearby: nearby,
     ongoing: SupabaseOngoingRepository(backend),
+    seasons: SupabaseSeasonsRepository(backend),
     tournaments: SupabaseTournamentsRepository(backend),
     clubs: SupabaseClubsRepository(backend),
     outbox: sync.outbox,
