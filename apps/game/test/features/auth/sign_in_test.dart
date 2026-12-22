@@ -104,7 +104,7 @@ void main() {
     expect(find.text('Enter a valid email address.'), findsOneWidget);
     fakes.connectivity.online.value = false;
     await askForCode(tester);
-    expect(find.textContaining("You're offline."), findsOneWidget);
+    expect(find.textContaining('Connect to the internet'), findsOneWidget);
     expect(fakes.auth.calls, isEmpty);
     fakes.connectivity.online.value = true;
     fakes.auth.failure = const NetworkFailure();

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/auth/name_screen.dart';
 import 'package:game_night/features/auth/save_screen.dart';
@@ -11,7 +12,7 @@ import 'package:game_night/features/shell/closed_screens.dart';
 import 'package:game_night/router/app_screen.dart';
 
 /// The screen at an address, or why it is closed for this player now.
-class GuardedScreen extends ConsumerWidget {
+class GuardedScreen extends ConsumerStatefulWidget {
   const GuardedScreen(this.screen, {this.argument, super.key});
 
   final AppScreen screen;
@@ -20,16 +21,30 @@ class GuardedScreen extends ConsumerWidget {
   final String? argument;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<GuardedScreen> createState() => _GuardedScreenState();
+}
+
+class _GuardedScreenState extends ConsumerState<GuardedScreen> {
+  /// A screen that is open stays open when the connection drops, so nothing
+  /// typed or shown is lost.
+  bool _hasOpened = false;
+
+  AppScreen get screen => widget.screen;
+
+  @override
+  Widget build(BuildContext context) {
     final access = Access.of(
       screen,
       ref.watch(accountProvider),
       ref.watch(configProvider),
+      isOnline: ref.watch(isOnlineProvider) || _hasOpened,
     );
+    if (access is Allowed) _hasOpened = true;
     return switch (access) {
       Allowed() => _build(),
       GuestsOut(:final gate) => GuestGateScreen(screen, gate),
       FeatureOff() => FeatureOffScreen(screen),
+      NeedsOnline() => NeedsOnlineScreen(screen),
     };
   }
 

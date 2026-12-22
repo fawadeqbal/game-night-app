@@ -243,7 +243,31 @@
   "fairEveryoneYear": "سب، پچھلا سال",
   "period": "مدت",
   "guestOutBody": "آپ کے {coins} سکے، لیول {level} اور ہر کھیلی ہوئی گیم کسی اکاؤنٹ میں محفوظ نہیں، اس لیے سائن آؤٹ کرنے سے یہ ہمیشہ کے لیے ختم ہو جائیں گی۔",
-  "@guestOutBody": {"placeholders": {"coins": {"type": "String"}, "level": {"type": "int"}}},
+  "@guestOutBody": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "diceCounted": "{n} ڈائس",
-  "@diceCounted": {"placeholders": {"count": {"type": "int"}, "n": {"type": "String"}}}
+  "@diceCounted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "reconnecting": "آپ آف لائن ہیں۔ دوبارہ جڑ رہے ہیں…",
+  "backOnline": "دوبارہ آن لائن",
+  "savedAt": "اس فون پر محفوظ: {time}",
+  "needsOnline": "{name} کے لیے انٹرنیٹ چاہیے",
+  "needsOnlineBody": "آن لائن ہوتے ہی یہ خود کھل جائے گا۔ تب تک یہ گیمز انٹرنیٹ کے بغیر چلتی ہیں۔",
+  "passThePhone": "ایک ہی فون باری باری دیں"
 }

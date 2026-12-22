@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/connection.dart';
 import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/live.dart';
 import 'package:game_night/app/looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
@@ -53,6 +55,8 @@ class _MenuSheet extends ConsumerWidget {
             padding: EdgeInsets.only(bottom: Space.x6),
             child: _Player(),
           ),
+          if (!ref.watch(isOnlineProvider))
+            AsOfNote(ref.watch(progressProvider).value),
           for (final group in menuGroups(words, waiting))
             MenuGroup(
               title: group.title,

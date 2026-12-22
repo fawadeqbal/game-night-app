@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/connection.dart';
 import 'package:game_night/app/life.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/looks.dart';
@@ -50,7 +51,8 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     routerConfig: ref.watch(routerProvider),
-    builder: (context, screen) =>
-        MaintenanceGate(child: ToastHost(child: screen!)),
+    builder: (context, screen) => ConnectionHost(
+      child: MaintenanceGate(child: ToastHost(child: screen!)),
+    ),
   );
 }

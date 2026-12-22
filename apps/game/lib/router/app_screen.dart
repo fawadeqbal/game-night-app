@@ -19,14 +19,20 @@ enum AppScreen {
 
   // Play.
   play('/play'),
-  newRoom('/new', argument: true),
-  join('/join', argument: true),
+  newRoom('/new', argument: true, online: true),
+  join('/join', argument: true, online: true),
   room('/room', argument: true),
   rooms('/rooms'),
-  openRooms('/open', tabs: true, feature: 'open_rooms'),
-  watch('/watch', argument: true),
-  quick('/quick', tabs: true, gate: GuestGate.quickMatch, feature: 'quick'),
-  ranked('/ranked', gate: GuestGate.ranked, feature: 'ranked'),
+  openRooms('/open', tabs: true, feature: 'open_rooms', online: true),
+  watch('/watch', argument: true, online: true),
+  quick(
+    '/quick',
+    tabs: true,
+    gate: GuestGate.quickMatch,
+    feature: 'quick',
+    online: true,
+  ),
+  ranked('/ranked', gate: GuestGate.ranked, feature: 'ranked', online: true),
   cpu('/cpu', argument: true),
   offline('/offline', argument: true, signedOut: true),
 
@@ -44,6 +50,7 @@ enum AppScreen {
   newTournament(
     '/tnew',
     argument: true,
+    online: true,
     gate: GuestGate.tournaments,
     feature: 'tournaments',
   ),
@@ -57,13 +64,19 @@ enum AppScreen {
   leaderboard('/leaderboard'),
   clubs('/clubs', gate: GuestGate.clubs, feature: 'clubs'),
   club('/club', argument: true, gate: GuestGate.clubs, feature: 'clubs'),
-  joinClub('/cj', argument: true, gate: GuestGate.clubs, feature: 'clubs'),
+  joinClub(
+    '/cj',
+    argument: true,
+    online: true,
+    gate: GuestGate.clubs,
+    feature: 'clubs',
+  ),
 
   // People.
   friends('/friends', gate: GuestGate.friends),
-  addFriend('/add', argument: true, gate: GuestGate.friends),
+  addFriend('/add', argument: true, gate: GuestGate.friends, online: true),
   invite('/invite', feature: 'invite'),
-  invited('/r', argument: true, feature: 'invite'),
+  invited('/r', argument: true, feature: 'invite', online: true),
   player('/u', argument: true),
   profile('/profile'),
 
@@ -82,6 +95,7 @@ enum AppScreen {
     this.argument = false,
     this.tabs = false,
     this.signedOut = false,
+    this.online = false,
     this.gate,
     this.feature,
   });
@@ -97,6 +111,9 @@ enum AppScreen {
 
   /// Needs no account.
   final bool signedOut;
+
+  /// Nothing to see or do here without a connection.
+  final bool online;
 
   /// Closed to guests.
   final GuestGate? gate;
@@ -134,19 +151,29 @@ enum AppScreen {
 sealed class Access {
   const Access();
 
-  factory Access.of(AppScreen screen, Account? account, AppConfig config) {
+  factory Access.of(
+    AppScreen screen,
+    Account? account,
+    AppConfig config, {
+    bool isOnline = true,
+  }) {
     if (screen.feature case final feature? when !config.has(feature)) {
       return FeatureOff(feature);
     }
     if (screen.gate case final gate? when account?.isGuest ?? false) {
       return GuestsOut(gate);
     }
-    return const Allowed();
+    return screen.online && !isOnline ? const NeedsOnline() : const Allowed();
   }
 }
 
 final class Allowed extends Access {
   const Allowed();
+}
+
+/// Waits for a connection.
+final class NeedsOnline extends Access {
+  const NeedsOnline();
 }
 
 /// Only for saved players.
