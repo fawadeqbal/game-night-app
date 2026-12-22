@@ -28,6 +28,7 @@ class StartSteps extends ConsumerStatefulWidget {
 
 enum _Step {
   meet(Duration(milliseconds: 1600)),
+  pot(Duration(milliseconds: 3000)),
   ready(Duration(milliseconds: 2000));
 
   const _Step(this.time);
@@ -39,6 +40,7 @@ class _StartStepsState extends ConsumerState<StartSteps>
     with SingleTickerProviderStateMixin {
   late final List<_Step> _steps = [
     if (widget.start.isMeeting) _Step.meet,
+    if (widget.start.hasPot) _Step.pot,
     _Step.ready,
   ];
 
@@ -89,6 +91,7 @@ class _StartStepsState extends ConsumerState<StartSteps>
           liveRegion: true,
           child: switch (step) {
             _Step.meet => _Meet(widget.start),
+            _Step.pot => _Pot(widget.start, _time, time: step.time),
             _Step.ready => _Ready(widget.start, _time),
           },
         ),
@@ -116,6 +119,61 @@ class _Meet extends ConsumerWidget {
   }
 }
 
+class _Pot extends ConsumerWidget {
+  const _Pot(this.start, this.progress, {required this.time});
+
+  final GameStart start;
+  final Animation<double> progress;
+  final Duration time;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    final GameStart(:room, :snapshot) = start;
+    final look = MatchLook.of(ref, words, kind: room.kind, stake: room.stake);
+    return PotCard(
+      colors: look.colors,
+      isGrand: look.isGrand,
+      title: look.name,
+      tier: look.tier,
+      pot: room.pot,
+      entry: room.stake,
+      players: _faces(context, ref, snapshot),
+      potLabel: words.inThePot,
+      winnerLabel: words.winnerTakes,
+      progress: progress,
+      time: time,
+    );
+  }
+}
+
+/// Everyone who plays, in the size that fits so many.
+List<MatchFace> _faces(
+  BuildContext context,
+  WidgetRef ref,
+  RoomSnapshot snapshot, {
+  String? firstId,
+}) {
+  final words = AppLocalizations.of(context);
+  final me = ref.watch(accountProvider)?.id;
+  final players = snapshot.players;
+  final size = MatchFace.faceSize(context, players: players.length);
+  return [
+    for (final player in players)
+      MatchFace(
+        avatar: PlayerAvatar(
+          userId: player.userId,
+          name: player.name,
+          seat: player.seat,
+          size: size,
+          ring: MatchFace.ring,
+        ),
+        name: player.userId == me ? words.you : player.name,
+        isFirst: player.userId == firstId,
+      ),
+  ];
+}
+
 class _Ready extends ConsumerWidget {
   const _Ready(this.start, this.progress);
 
@@ -126,31 +184,16 @@ class _Ready extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
     final room = start.room;
-    final players = start.snapshot.players;
     final me = ref.watch(accountProvider)?.id;
     final look = MatchLook.of(ref, words, kind: room.kind, stake: room.stake);
     final first = start.snapshot.turnPlayer;
-    final size = MatchFace.faceSize(context, players: players.length);
     return ReadyCard(
       colors: room.matchId == null ? look.colors : LitCard.ranked,
       isGrand: look.isGrand,
       art: GameArt(room.game.look),
       game: words.gameName(room.game),
       kind: CoinText(_kind(words, look), coinSize: 14),
-      players: [
-        for (final player in players)
-          MatchFace(
-            avatar: PlayerAvatar(
-              userId: player.userId,
-              name: player.name,
-              seat: player.seat,
-              size: size,
-              ring: MatchFace.ring,
-            ),
-            name: player.userId == me ? words.you : player.name,
-            isFirst: player.userId == first?.userId,
-          ),
-      ],
+      players: _faces(context, ref, start.snapshot, firstId: first?.userId),
       headline: start.isRematch ? words.rematchNews : words.getReady,
       starts: first == null
           ? ''

@@ -3,7 +3,7 @@
 /// down so a balance never looks bigger than it is.
 String formatShort(int n) {
   final a = n.abs();
-  if (a < 10000) return _commas(n);
+  if (a < 10000) return formatFull(n);
   final (d, u) = a >= 1e12
       ? (1e12, 'T')
       : a >= 1e9
@@ -31,7 +31,8 @@ String formatStake(int n) {
   return '$n';
 }
 
-String _commas(int n) {
+/// Every digit, with commas: 12,480.
+String formatFull(int n) {
   final digits = n.abs().toString();
   final out = StringBuffer(n < 0 ? '-' : '');
   for (var i = 0; i < digits.length; i++) {

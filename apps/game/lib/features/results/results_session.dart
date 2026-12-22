@@ -58,6 +58,16 @@ final class GameResult {
     local: local,
   );
 
+  /// What this player got of the pot. Zero when it went to others.
+  int get winnings {
+    final (pot, mine) = (this.pot, outcome.mine);
+    if (pot == null || mine == null || mine.place != 1) return 0;
+    final isMine = mine.players.any(
+      (player) => pot.names.contains(player.name),
+    );
+    return isMine ? pot.each : 0;
+  }
+
   /// How long it took, a minute at least.
   int? get minutes {
     final time = switch (record) {
@@ -88,6 +98,16 @@ final class ResultSession extends Notifier<GameResult?> {
   bool _isAsking = false;
   GameRecord? _record;
   PotResult? _pot;
+  bool _isPaid = false;
+
+  /// True once for every game that paid this player from its pot.
+  bool takeWinnings() {
+    final result = state;
+    if (_isPaid || result == null || !result.isNew || result.winnings == 0) {
+      return false;
+    }
+    return _isPaid = true;
+  }
 
   @override
   GameResult? build() {
@@ -115,6 +135,7 @@ final class ResultSession extends Notifier<GameResult?> {
       _sawIt = false;
       _record = null;
       _pot = null;
+      _isPaid = false;
     }
     if (room.status == RoomStatus.lobby) return null;
     for (final player in snapshot.players) {

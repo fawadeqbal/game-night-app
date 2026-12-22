@@ -140,6 +140,7 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Home', 'ContinueCard', continueCardsUseCase, height: 360),
   const CatalogEntry('Match', 'MatchCard', matchCardUseCase, height: 1180),
   const CatalogEntry('Match', 'ReadyCard', readyCardUseCase, height: 1000),
+  const CatalogEntry('Match', 'PotCard', potCardUseCase, height: 1000),
   const CatalogEntry('Menu', 'Menu', menuUseCase, height: 960),
   const CatalogEntry('Settings', 'ChoiceField', choicesUseCase, height: 460),
   const CatalogEntry('Settings', 'GameTabs', tabsUseCase, height: 460),

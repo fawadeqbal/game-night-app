@@ -1,20 +1,18 @@
 import 'dart:async';
-import 'dart:math' as math;
 
+import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/match/coin_flights.dart';
 import 'package:gn_design_system/src/results/celebration_art.dart';
 import 'package:gn_design_system/src/results/confetti.dart';
 import 'package:gn_design_system/src/results/count_up.dart';
+import 'package:gn_design_system/src/results/moment_parts.dart';
 import 'package:gn_design_system/src/results/rewards_card.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
-import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
-import 'package:gn_design_system/src/widgets/currency_icons.dart';
 import 'package:gn_design_system/src/widgets/game_button.dart';
-import 'package:gn_design_system/src/widgets/looping.dart';
-import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Fades a [CelebrationMoment] in over everything.
@@ -46,6 +44,7 @@ class CelebrationMoment extends StatefulWidget {
     this.subline,
     this.rewards = const [],
     this.balance,
+    this.winnings,
     this.busyLabel,
     this.shareLabel,
     this.onShare,
@@ -69,6 +68,10 @@ class CelebrationMoment extends StatefulWidget {
   /// The player's coins, in the corner. A new number runs up from the old one.
   final int? balance;
 
+  /// Coins to collect: the button sends them flying to the [balance], and
+  /// only then is [onAction] called.
+  final int? winnings;
+
   /// The gold button, such as "Collect".
   final String action;
   final VoidCallback onAction;
@@ -86,8 +89,23 @@ class CelebrationMoment extends StatefulWidget {
 }
 
 class _CelebrationMomentState extends State<CelebrationMoment>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final _entrance = AnimationController(vsync: this);
+
+  final _art = GlobalKey();
+  final _corner = GlobalKey();
+  late final List<CoinFlight> _flights = CoinFlight.waves(
+    [_art],
+    _corner,
+    coins: 14,
+    gap: const Duration(milliseconds: 55),
+  );
+  late final Duration _toFly = CoinFlight.endOf(_flights) + _rest;
+  late final _flying = AnimationController(vsync: this, duration: _toFly)
+    ..addStatusListener((status) => status.isCompleted ? _done() : null);
+
+  /// To see the new balance.
+  static const _rest = Duration(milliseconds: 700);
   bool _started = false;
 
   static const _light = Color(0xE6522406);
@@ -110,7 +128,22 @@ class _CelebrationMomentState extends State<CelebrationMoment>
   @override
   void dispose() {
     _entrance.dispose();
+    _flying.dispose();
     super.dispose();
+  }
+
+  void _done() => widget.onAction();
+
+  void _act() {
+    if (widget.winnings == null || widget.balance == null) return _done();
+    if (_flying.isAnimating) return;
+    Motion.of(context).isReduced ? _done() : unawaited(_flying.forward());
+  }
+
+  /// The coins that are there already count.
+  int _balance(int before) {
+    final landed = CoinFlight.landed(_flights, _toFly * _flying.value);
+    return before + (widget.winnings ?? 0) * landed ~/ _flights.length;
   }
 
   @override
@@ -141,10 +174,10 @@ class _CelebrationMomentState extends State<CelebrationMoment>
                     minHeight: box.maxHeight - insets.vertical - 2 * Space.x18,
                   ),
                   child: Center(
-                    child: _Pop(
+                    child: MomentPop(
                       _entrance,
                       from: 0,
-                      child: _Words(widget, _entrance),
+                      child: _Words(widget, _entrance, art: _art, onAct: _act),
                     ),
                   ),
                 ),
@@ -154,21 +187,43 @@ class _CelebrationMomentState extends State<CelebrationMoment>
               PositionedDirectional(
                 top: insets.top + Space.x16,
                 end: Space.x16 + insets.right,
-                child: _Balance(balance),
+                child: AnimatedBuilder(
+                  key: _corner,
+                  animation: _flying,
+                  builder: (context, _) => MomentBalance(
+                    _balance(balance),
+                    runs: widget.winnings == null,
+                  ),
+                ),
               ),
           ],
         ),
       ),
     );
-    return widget.hasConfetti ? Confetti(child: page) : page;
+    final moment = widget.winnings == null
+        ? page
+        : CoinFlights(
+            animation: _flying,
+            time: _toFly,
+            flights: _flights,
+            child: page,
+          );
+    return widget.hasConfetti ? Confetti(child: moment) : moment;
   }
 }
 
 class _Words extends StatelessWidget {
-  const _Words(this.moment, this.entrance);
+  const _Words(
+    this.moment,
+    this.entrance, {
+    required this.art,
+    required this.onAct,
+  });
 
   final CelebrationMoment moment;
   final Animation<double> entrance;
+  final GlobalKey art;
+  final VoidCallback onAct;
 
   static const _gold = Color(0xFFFFD666);
   static const _goldDark = Color(0xFF8A5A12);
@@ -183,7 +238,7 @@ class _Words extends StatelessWidget {
       label: moment.action,
       kind: GameButtonKind.gold,
       busyLabel: moment.busyLabel,
-      onPressed: isBusy ? null : moment.onAction,
+      onPressed: isBusy ? null : onAct,
     );
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: _maxWidth),
@@ -191,7 +246,7 @@ class _Words extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: Space.x6,
         children: [
-          _Pop(
+          MomentPop(
             entrance,
             from: .14,
             child: Text(
@@ -213,8 +268,22 @@ class _Words extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(top: Space.x6, bottom: 2),
-            child: ExcludeSemantics(child: moment.art),
+            child: ExcludeSemantics(key: art, child: moment.art),
           ),
+          if (moment.winnings case final coins?)
+            CountUp(
+              coins,
+              format: (now) => '+${formatFull(now)}',
+              style:
+                  GameType.display(
+                    (width * .15).clamp(44.0, 64.0),
+                    letterSpacing: 0,
+                  ).copyWith(
+                    height: 1,
+                    color: GameColors.onFelt,
+                    shadows: [cssTextShadow(4, 0, GameColors.goldEdge)],
+                  ),
+            ),
           Text(
             moment.title,
             textAlign: TextAlign.center,
@@ -244,132 +313,13 @@ class _Words extends StatelessWidget {
             padding: const EdgeInsets.only(top: Space.x12),
             child: SizedBox(
               width: 220,
-              child: isBusy ? button : _Beat(child: button),
+              child: isBusy ? button : MomentBeat(child: button),
             ),
           ),
           if (moment.shareLabel case final label?)
-            _Link(label, onTap: moment.onShare),
+            MomentLink(label, onTap: moment.onShare),
         ],
       ),
     );
   }
-}
-
-/// `pwpop`: in from small and low, a little too far, and back.
-class _Pop extends StatelessWidget {
-  const _Pop(this.entrance, {required this.from, required this.child});
-
-  final Animation<double> entrance;
-
-  /// The part of the entrance to wait.
-  final double from;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final at = entrance.drive(
-      CurveTween(
-        curve: Interval(
-          from,
-          math.min(1, from + .86),
-          curve: Motion.of(context).momentCurve,
-        ),
-      ),
-    );
-    return AnimatedBuilder(
-      animation: at,
-      builder: (context, child) => Opacity(
-        opacity: at.value.clamp(0, 1),
-        child: Transform.translate(
-          offset: Offset(0, 30 * (1 - at.value)),
-          child: Transform.scale(scale: .4 + .6 * at.value, child: child),
-        ),
-      ),
-      child: child,
-    );
-  }
-}
-
-/// The button asks to be tapped (`pwpulse`).
-class _Beat extends StatelessWidget {
-  const _Beat({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Looping(
-    period: Motion.of(context).momentBeat,
-    builder: (context, turn) => AnimatedBuilder(
-      animation: turn,
-      builder: (context, child) => Transform.scale(
-        scale: 1 + .03 * (1 - math.cos(turn.value * 2 * math.pi)),
-        child: child,
-      ),
-      child: child,
-    ),
-  );
-}
-
-class _Link extends StatelessWidget {
-  const _Link(this.label, {this.onTap});
-
-  final String label;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => Pressable(
-    label: label,
-    onTap: onTap,
-    builder: (context, {required pressed}) => Container(
-      constraints: const BoxConstraints(minHeight: 48),
-      padding: const EdgeInsets.symmetric(horizontal: Space.x18),
-      alignment: Alignment.center,
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        style: GameType.body(FontSizes.base, weight: GameFonts.black).copyWith(
-          color: GameColors.onFelt,
-          decoration: TextDecoration.underline,
-          decorationColor: GameColors.onFelt,
-        ),
-      ),
-    ),
-  );
-}
-
-/// The player's coins in the corner (`.pwbal`).
-class _Balance extends StatelessWidget {
-  const _Balance(this.coins);
-
-  final int coins;
-
-  static const _fill = Color(0x73000000);
-  static const _ring = Color(0x80FFD666);
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: _fill,
-      borderRadius: BorderRadius.circular(Radii.pill),
-      border: Border.all(color: _ring, width: 2),
-    ),
-    child: Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 14, 6),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: Space.x6,
-        children: [
-          const CoinIcon(size: 28),
-          CountUp(
-            coins,
-            from: coins,
-            style: GameType.display(
-              20,
-              letterSpacing: 0,
-            ).copyWith(color: GameColors.onFelt),
-          ),
-        ],
-      ),
-    ),
-  );
 }

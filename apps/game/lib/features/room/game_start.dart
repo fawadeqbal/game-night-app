@@ -19,6 +19,9 @@ final class GameStart {
 
   /// The two were brought together, so they see each other first.
   bool get isMeeting => !isRematch && room.kind != RoomKind.casual;
+
+  /// Everyone's entry goes into the pot. A tournament has its own prizes.
+  bool get hasPot => room.pot > 0 && room.matchId == null;
 }
 
 /// The steps between the lobby and the board of a room, or null when none are

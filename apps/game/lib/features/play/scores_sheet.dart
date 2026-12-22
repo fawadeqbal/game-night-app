@@ -9,7 +9,9 @@ import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_view.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/rules_words.dart';
+import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
 
 /// How everyone stands. It follows the game while it is open.
 Future<void> showScoresSheet(
@@ -55,6 +57,11 @@ class _ScoresSheet extends ConsumerWidget {
         spacing: Space.x10,
         children: [
           Lead(words.rulesLine(view.room.rules)),
+          if (view.room case Room(:final pot, :final stake, matchId: null)
+              when pot > 0) ...[
+            PotNote(coins: pot, label: words.pot),
+            Lead(words.potRules(formatFull(stake))),
+          ],
           for (final (:player, :score, :detail, :parts) in notes)
             ScoreCard(
               avatar: PlayerAvatar(

@@ -37,6 +37,15 @@ class MatchFace extends StatelessWidget {
 
   static const ring = AvatarRing(GameColors.onFelt, 3);
 
+  /// The same player with something else under the name.
+  MatchFace withNote(Widget note) => MatchFace(
+    avatar: avatar,
+    name: name,
+    note: note,
+    isFirst: isFirst,
+    isWaiting: isWaiting,
+  );
+
   /// Smaller on the narrowest phones and with more than two players.
   static double faceSize(BuildContext context, {int players = 2}) =>
       players > 2 || MediaQuery.sizeOf(context).width <= 360 ? 54 : 72;
