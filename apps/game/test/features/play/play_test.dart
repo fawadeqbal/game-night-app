@@ -240,6 +240,10 @@ void main() {
         room: room.room.copyWith(loadUntil: DateTime(2026, 12, 23)),
       ),
     );
+    // Not before the steps are over.
+    expect(find.text('Get ready!'), findsOneWidget);
+    expect(fakes.rooms.asked, isEmpty);
+    await skipSteps(tester);
     expect(fakes.rooms.asked, contains('ready'));
     expect(find.text("Waiting for everyone's game to open"), findsOneWidget);
     expect(onRoll(tester), isNull);

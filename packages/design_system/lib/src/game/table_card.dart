@@ -311,7 +311,7 @@ class _Numbers extends StatelessWidget {
               size,
               letterSpacing: 0,
             ).copyWith(height: 1.05, color: GameColors.onFelt),
-            child: n.value,
+            child: FittedBox(fit: BoxFit.scaleDown, child: n.value),
           ),
         ],
       ),

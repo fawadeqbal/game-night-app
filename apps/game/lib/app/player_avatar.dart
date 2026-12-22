@@ -71,6 +71,7 @@ class PlayerAvatar extends ConsumerWidget {
     required this.name,
     this.seat,
     this.size = 36,
+    this.ring,
     super.key,
   });
 
@@ -81,6 +82,7 @@ class PlayerAvatar extends ConsumerWidget {
   /// same one for a player.
   final int? seat;
   final double size;
+  final AvatarRing? ring;
 
   /// The web's `colorIx`, so a player has one colour in both apps.
   static Color colorOf(String userId) {
@@ -102,6 +104,7 @@ class PlayerAvatar extends ConsumerWidget {
     return GameAvatar(
       name: name,
       size: size,
+      ring: ring,
       color: seat == null ? colorOf(userId) : seatColor(seat),
       image: ref.watch(playerPhotoProvider(userId)),
     );

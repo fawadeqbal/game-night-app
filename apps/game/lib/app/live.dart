@@ -70,7 +70,8 @@ final class TrafficNotifier extends Notifier<List<GameTraffic>?> {
     _isSoon = false;
     _next = null;
     if (ref.watch(isOnlineProvider) && ref.watch(isVisibleProvider)) {
-      unawaited(Future(_ask));
+      _isSoon = true;
+      _next = Timer(Duration.zero, _ask);
     }
     return stateOrNull;
   }
@@ -95,6 +96,19 @@ final class TrafficNotifier extends Notifier<List<GameTraffic>?> {
 
 /// How busy the game is, or one [GameKind] of it. Null while it isn't known.
 typedef LiveNow = ({int online, int playing, int searching, int openRooms});
+
+/// The game most people are in, or null when nobody is.
+GameKind? busiestOf(Map<GameKind, LiveNow?> busy) {
+  GameKind? best;
+  var most = 0;
+  for (final MapEntry(key: game, value: now) in busy.entries) {
+    if ((now?.online ?? 0) > most) {
+      most = now!.online;
+      best = game;
+    }
+  }
+  return best;
+}
 
 final liveNowProvider = Provider.autoDispose.family<LiveNow?, GameKind?>((
   ref,

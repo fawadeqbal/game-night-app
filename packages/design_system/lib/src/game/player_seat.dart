@@ -96,6 +96,8 @@ class PlayerStrip extends StatelessWidget {
             child: Center(
               child: Text(
                 'VS',
+                softWrap: false,
+                textScaler: TextScaler.noScaling,
                 style: GameType.display(
                   17,
                   letterSpacing: .04,

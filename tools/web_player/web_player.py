@@ -2,6 +2,7 @@
 
     python3 web_player.py --web <ludo-game> --supabase-js <supabase.js> join <code>
     python3 web_player.py --web <ludo-game> --supabase-js <supabase.js> host
+    python3 web_player.py --web <ludo-game> --supabase-js <supabase.js> quick
 
 API_URL and ANON_KEY say where the backend is, and SESSION is the player's signed-in session. It prints one JSON
 object a line: {"code": ...} once a room is open, {"result": ...} at the end, or {"error": ...}.
@@ -72,6 +73,11 @@ def join(page, code):
     page.wait_for_selector('.codebig')
 
 
+def quick(page):
+    page.goto(f'{page.site}/index.html#/quick/double_six')
+    page.click('#qgo:not([disabled]):has-text("Play")')
+
+
 def play(page):
     """Rolls whenever it can, until there is a result."""
     ends = time.time() + 120
@@ -93,7 +99,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--web', required=True)
     p.add_argument('--supabase-js', required=True)
-    p.add_argument('what', choices=['join', 'host'])
+    p.add_argument('what', choices=['join', 'host', 'quick'])
     p.add_argument('code', nargs='?')
     a = p.parse_args()
     shots = os.environ.get('SHOTS')
@@ -106,7 +112,7 @@ def main():
         page.on('pageerror', lambda e: errors.append(str(e)))
         name = 'web-' + a.what
         try:
-            host(page) if a.what == 'host' else join(page, a.code)
+            {'host': host, 'quick': quick, 'join': lambda p: join(p, a.code)}[a.what](page)
             end = {'result': play(page)}
             name += '-result'
         except Exception:

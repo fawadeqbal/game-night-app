@@ -106,7 +106,8 @@ final class RoomSession extends Notifier<RoomView> {
   String? get _userId => ref.read(accountProvider)?.id;
 
   void _onChanged(RoomSnapshot snapshot) {
-    final Room(:status, :game, :isPublic) = snapshot.room;
+    final room = snapshot.room;
+    final Room(:status, :game, :isPublic) = room;
     final isPlaying = snapshot.player(_userId ?? '') != null;
     // A lobby is only for those in it.
     if (!isPlaying && status == RoomStatus.lobby) {
@@ -118,6 +119,8 @@ final class RoomSession extends Notifier<RoomView> {
       Doing(
         switch (status) {
           _ when !isPlaying => DoingWhat.watch,
+          RoomStatus.lobby when room.kind != RoomKind.casual =>
+            DoingWhat.search,
           RoomStatus.lobby => DoingWhat.lobby,
           RoomStatus.playing => DoingWhat.play,
           RoomStatus.finished => DoingWhat.room,

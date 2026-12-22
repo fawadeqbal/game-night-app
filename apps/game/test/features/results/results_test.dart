@@ -355,7 +355,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.text('Rematch!'), findsOneWidget);
-      expect(find.text('Game 2'), findsOneWidget);
+      await skipSteps(tester);
       expect(find.byType(RollButton), findsOneWidget);
       await tester.pump(const Duration(seconds: 3));
     });
