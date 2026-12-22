@@ -1,11 +1,23 @@
 import 'dart:math' as math;
 
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/results/crown.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/chips.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A player on the [Podium], in finishing order.
+/// A player as one of a side, such as the second of a team on the [Podium].
+@immutable
+final class PlayerFace {
+  const PlayerFace({required this.name, required this.color, this.image});
+
+  final String name;
+  final Color color;
+  final ImageProvider? image;
+}
+
+/// A player on the [Podium], in finishing order. A team of two shares one
+/// block: it is one [PodiumPlayer] with a [partner].
 @immutable
 final class PodiumPlayer {
   const PodiumPlayer({
@@ -16,6 +28,8 @@ final class PodiumPlayer {
     required this.score,
     required this.unit,
     this.image,
+    this.partner,
+    this.teamName,
     this.me = false,
     this.left = false,
     this.forfeit = false,
@@ -24,6 +38,13 @@ final class PodiumPlayer {
   final String name;
   final Color color;
   final ImageProvider? image;
+  final PlayerFace? partner;
+
+  /// Both names, such as "Fawad & Sara". Set with [partner].
+  final String? teamName;
+
+  /// What stands on the block.
+  String get title => teamName ?? name;
 
   /// 1 for the winner; equal scores share a place.
   final int place;
@@ -92,7 +113,7 @@ class Podium extends StatelessWidget {
 }
 
 String _spoken(PodiumPlayer p) =>
-    '${p.placeLabel}, ${p.name}, ${p.score} ${p.unit}';
+    '${p.placeLabel}, ${p.title}, ${p.score} ${p.unit}';
 
 /// One player on a block (`.pd`).
 class _Stand extends StatelessWidget {
@@ -165,14 +186,7 @@ class _Stand extends StatelessWidget {
                     padding: EdgeInsets.only(
                       top: crowned ? _crown.height - 4 : 0,
                     ),
-                    child: GameAvatar(
-                      name: p.name,
-                      color: p.color,
-                      image: p.image,
-                      size: first ? 64 : 50,
-                      fontSize: first ? 28 : 22,
-                      ring: first ? AvatarRing.gold : const AvatarRing(ring, 4),
-                    ),
+                    child: _Faces(p, isFirst: first),
                   ),
                   if (crowned)
                     const CustomPaint(size: _crown, painter: CrownPainter()),
@@ -183,8 +197,9 @@ class _Stand extends StatelessWidget {
             // the fraction, so the gaps give back what the lines above took.
             const SizedBox(height: 6),
             Text(
-              p.name,
-              maxLines: 1,
+              p.title,
+              maxLines: p.partner == null ? 1 : 2,
+              textAlign: TextAlign.center,
               overflow: TextOverflow.ellipsis,
               style: GameType.body(
                 15,
@@ -267,6 +282,45 @@ class _Stand extends StatelessWidget {
   }
 }
 
+/// Who stands on a block: one player, or two partners side by side.
+class _Faces extends StatelessWidget {
+  const _Faces(this.player, {required this.isFirst});
+
+  final PodiumPlayer player;
+  final bool isFirst;
+
+  static const double _overlap = 12;
+
+  @override
+  Widget build(BuildContext context) {
+    final size = isFirst ? 64.0 : 50.0;
+    Widget face(String name, Color color, ImageProvider? image) => GameAvatar(
+      name: name,
+      color: color,
+      image: image,
+      size: size,
+      fontSize: isFirst ? 28 : 22,
+      ring: isFirst ? AvatarRing.gold : const AvatarRing(_Stand.ring, 4),
+    );
+    final first = face(player.name, player.color, player.image);
+    final partner = player.partner;
+    if (partner == null) return first;
+    return SizedBox(
+      width: size * 2 - _overlap,
+      height: size,
+      child: Stack(
+        children: [
+          PositionedDirectional(start: 0, child: first),
+          PositionedDirectional(
+            end: 0,
+            child: face(partner.name, partner.color, partner.image),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Fourth place and below, in a panel under the blocks.
 class _Rest extends StatelessWidget {
   const _Rest(this.players);
@@ -343,50 +397,4 @@ class _Rest extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The winner's crown (`crown` in js/app.js), drawn on an 84×60 grid.
-class CrownPainter extends CustomPainter {
-  const CrownPainter();
-
-  static const _band = Color(0xFFE0A92C);
-  static const _ruby = Color(0xFFC42A40);
-  static const _jade = Color(0xFF2EC4B6);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 84, size.height / 60);
-    final body = Path()
-      ..moveTo(8, 50)
-      ..lineTo(4, 14)
-      ..relativeLineTo(20, 16)
-      ..lineTo(42, 4)
-      ..relativeLineTo(18, 26)
-      ..relativeLineTo(20, -16)
-      ..relativeLineTo(-4, 36)
-      ..close();
-    canvas
-      ..drawPath(body, Paint()..color = GameColors.gold)
-      ..drawPath(
-        body,
-        Paint()
-          ..color = GameColors.goldEdge
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3
-          ..strokeJoin = StrokeJoin.round,
-      )
-      ..drawRRect(
-        RRect.fromRectAndRadius(
-          const Rect.fromLTWH(8, 48, 68, 9),
-          const Radius.circular(3),
-        ),
-        Paint()..color = _band,
-      )
-      ..drawCircle(const Offset(42, 34), 6, Paint()..color = _ruby)
-      ..drawCircle(const Offset(22, 40), 4, Paint()..color = _jade)
-      ..drawCircle(const Offset(62, 40), 4, Paint()..color = _jade);
-  }
-
-  @override
-  bool shouldRepaint(CrownPainter old) => false;
 }

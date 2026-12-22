@@ -1,5 +1,6 @@
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_widgetbook/use_cases/buttons.dart';
+import 'package:gn_widgetbook/use_cases/celebrations.dart';
 import 'package:gn_widgetbook/use_cases/chips.dart';
 import 'package:gn_widgetbook/use_cases/game.dart';
 import 'package:gn_widgetbook/use_cases/home.dart';
@@ -85,13 +86,21 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Talk', 'Stickers', stickersUseCase, height: 380),
   CatalogEntry('Talk', 'Chat', (_) => const ChatUseCase(), height: 560),
   const CatalogEntry('Setup', 'ActionDock', actionDockUseCase, height: 300),
-  for (final tone in ResultTone.values)
+  for (final result in ResultCase.values)
     CatalogEntry(
       'Results',
-      'Results screen',
-      (context) => resultsUseCase(context, tone),
-      state: tone.name,
-      height: 1180,
+      'ResultScaffold',
+      (context) => resultsUseCase(context, result),
+      state: result.name,
+      height: 1100,
+    ),
+  for (final moment in MomentCase.values)
+    CatalogEntry(
+      'Results',
+      'CelebrationMoment',
+      (context) => celebrationUseCase(context, moment),
+      state: moment.name,
+      height: 844,
     ),
   const CatalogEntry('Home', 'HomeScene', homeSceneUseCase, height: 420),
   const CatalogEntry('Home', 'Cards', homeCardsUseCase, height: 320),

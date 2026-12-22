@@ -18,7 +18,7 @@ void main() {
   });
 
   testWidgets('the catalog opens and lists the tokens', (tester) async {
-    tester.view.physicalSize = const Size(1400, 1600);
+    tester.view.physicalSize = const Size(1400, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(const GameNightWidgetbook());
