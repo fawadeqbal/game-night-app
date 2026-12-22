@@ -124,6 +124,7 @@ final class FakeKept<T> implements Kept<T> {
   static Copy<T>? _at<T>(T? value) =>
       value == null ? null : Copy(value, at: DateTime(2026, 12, 22));
 
+  T? get value => _copy.value?.value;
   set value(T? value) => _copy.value = _at(value);
 
   @override
@@ -167,8 +168,17 @@ final class FixedClock implements Clock {
 final class FakeProfile extends Fake implements ProfileRepository {
   final kept = FakeKept<Profile>();
 
+  final canWatch = FakeKept<bool>();
+
   @override
   Kept<Profile> mine() => kept;
+
+  @override
+  Kept<bool> friendsCanWatch() => canWatch;
+
+  @override
+  Future<void> setFriendsCanWatch({required bool allowed}) async =>
+      canWatch.value = allowed;
 
   @override
   Uri photoUrl(String photo) => Uri.parse('https://photos.test/$photo');
@@ -179,6 +189,22 @@ final class FakeProgress extends Fake implements ProgressRepository {
 
   @override
   Kept<Progress> mine() => kept;
+}
+
+final class FakeHistory extends Fake implements HistoryRepository {
+  Result<DiceFairness>? fairness;
+
+  /// What was asked, newest last.
+  final asked = <(GameKind?, int)>[];
+
+  @override
+  Future<Result<DiceFairness>> diceFairness({
+    GameKind? game,
+    int days = 30,
+  }) async {
+    asked.add((game, days));
+    return fairness ?? const Err(NetworkFailure(''));
+  }
 }
 
 final class FakeFriends extends Fake implements FriendsRepository {
@@ -278,6 +304,7 @@ final class FakeServices {
   final rewards = FakeRewards();
   final online = FakeOnline();
   final matchmaking = FakeMatchmaking();
+  final history = FakeHistory();
   final rooms = FakeRooms();
   final ongoing = FakeOngoing();
   final settings = FakeSettings();
@@ -290,6 +317,7 @@ final class FakeServices {
     config: config,
     profile: profile,
     progress: progress,
+    history: history,
     friends: friends,
     notifications: notifications,
     rewards: rewards,

@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/feel.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 
 final toastsProvider = NotifierProvider<Toasts, Toast?>(Toasts.new);
@@ -27,7 +27,7 @@ final class Toasts extends Notifier<Toast?> {
   }
 
   void show(String text, [ToastKind kind = ToastKind.info]) {
-    if (kind == ToastKind.error) unawaited(HapticFeedback.mediumImpact());
+    if (kind == ToastKind.error) ref.read(buzzProvider)(BuzzKind.medium);
     state = Toast(text, kind);
     _hiding?.cancel();
     _hiding = Timer(_timeToRead(text, kind), () => state = null);

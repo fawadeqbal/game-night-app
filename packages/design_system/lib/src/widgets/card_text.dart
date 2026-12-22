@@ -28,6 +28,26 @@ class CardTitle extends StatelessWidget {
   );
 }
 
+/// `.card h3`: one part of a page of cards.
+class SectionTitle extends StatelessWidget {
+  const SectionTitle(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: Space.x10),
+    child: Semantics(
+      header: true,
+      child: Text(
+        text,
+        style: GameType.display(FontSizes.h2)
+            .copyWith(color: GameColors.of(context).ink),
+      ),
+    ),
+  );
+}
+
 /// `.lead`: the sentence under a title.
 class Lead extends StatelessWidget {
   const Lead(this.text, {this.textAlign, super.key}) : strong = null;
@@ -151,6 +171,45 @@ class BigEmoji extends StatelessWidget {
       style: GameType.body(54, height: 1),
     ),
   );
+}
+
+/// `.fver`: one line that sums something up, on a soft strip.
+class NoteStrip extends StatelessWidget {
+  const NoteStrip({required this.icon, required this.text, super.key});
+
+  final GameIconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = GameColors.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.x12,
+        vertical: Space.x10,
+      ),
+      decoration: BoxDecoration(
+        color: c.soft,
+        borderRadius: BorderRadius.circular(Radii.button),
+      ),
+      child: Row(
+        spacing: Space.x10,
+        children: [
+          GameIcon(icon, size: 26, color: c.accentText),
+          Expanded(
+            child: Text(
+              text,
+              style: GameType.body(
+                FontSizes.base,
+                weight: GameFonts.bold,
+                height: 1.4,
+              ).copyWith(color: c.ink),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// `.exists`: something to decide inside a form, on a soft panel.

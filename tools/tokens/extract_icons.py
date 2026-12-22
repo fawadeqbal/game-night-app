@@ -92,7 +92,8 @@ def main():
                 seen[icon] = key
                 icons[key] = icon
         # Common icons a later part of the file adds.
-        for name, svg in re.findall(r"^ICONS\.(\w+) = '(<svg .*?</svg>)'", text, re.M):
+        for name, svg in re.findall(r"^(?:ICONS\.|const )(\w+) = '(<svg .*?</svg>)'", text, re.M):
+            name = {'PEN': 'pen'}.get(name, name)
             icon = parse(html.unescape(svg))
             if icon and icon not in seen and name not in icons:
                 seen[icon] = name

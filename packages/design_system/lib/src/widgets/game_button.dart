@@ -23,6 +23,9 @@ enum GameButtonKind {
 
   /// `.btn.danger`: outlined in the error colour.
   danger,
+
+  /// [danger] as big as [secondary], on a page.
+  dangerSmall,
 }
 
 /// A full-width action button: Lilita One 20, at least 54 px tall.
@@ -36,6 +39,7 @@ class GameButton extends StatelessWidget {
     this.compact = false,
     this.large = false,
     this.busyLabel,
+    this.iconSize = 22,
     super.key,
   });
 
@@ -45,6 +49,7 @@ class GameButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final GameButtonKind kind;
   final Widget? icon;
+  final double iconSize;
 
   /// Full width, like the web's `width:100%`. When null, secondary buttons
   /// size to their label, like `.sec`, and the rest fill the width.
@@ -71,7 +76,8 @@ class GameButton extends StatelessWidget {
       GameButtonKind.gold => (GameColors.gold, GameColors.goldInk),
       GameButtonKind.soft => (c.soft, c.ink),
       GameButtonKind.secondary => (c.line, c.ink),
-      GameButtonKind.danger => (const Color(0x00000000), c.bad),
+      GameButtonKind.danger ||
+      GameButtonKind.dangerSmall => (const Color(0x00000000), c.bad),
     };
     final style = compact
         ? GameType.display(FontSizes.title)
@@ -80,6 +86,8 @@ class GameButton extends StatelessWidget {
             large ? FontSizes.title : FontSizes.base,
             weight: GameFonts.extraBold,
           )
+        : kind == GameButtonKind.dangerSmall
+        ? GameType.body(FontSizes.base, weight: GameFonts.extraBold)
         : kind == GameButtonKind.danger
         ? GameType.display(FontSizes.titleL, letterSpacing: .02)
         : GameType.button;
@@ -95,7 +103,8 @@ class GameButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(Radii.button),
             border: switch (kind) {
               GameButtonKind.soft => Shadows.selected(c.line),
-              GameButtonKind.danger => Border.all(color: c.bad, width: 2),
+              GameButtonKind.danger ||
+              GameButtonKind.dangerSmall => Border.all(color: c.bad, width: 2),
               _ => null,
             },
             boxShadow: gold
@@ -106,7 +115,9 @@ class GameButton extends StatelessWidget {
             constraints: BoxConstraints(
               minHeight: large
                   ? HitTarget.input
-                  : compact || kind == GameButtonKind.secondary
+                  : compact ||
+                        kind == GameButtonKind.secondary ||
+                        kind == GameButtonKind.dangerSmall
                   ? HitTarget.button
                   : HitTarget.mainButton,
             ),
@@ -124,7 +135,7 @@ class GameButton extends StatelessWidget {
                     ButtonSpinner(color: ink)
                   else if (icon != null)
                     IconTheme.merge(
-                      data: IconThemeData(color: ink, size: 22),
+                      data: IconThemeData(color: ink, size: iconSize),
                       child: icon!,
                     ),
                   Flexible(

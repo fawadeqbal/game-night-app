@@ -19,7 +19,11 @@ Future<void> loadGameFonts() async {
   for (final w in [500, 700, 800, 900]) {
     body.addFont(bytes('Nunito-$w.ttf'));
   }
-  await Future.wait([display.load(), body.load()]);
+  final urdu = FontLoader('packages/gn_design_system/${GameFonts.urdu}');
+  for (final w in [400, 700]) {
+    urdu.addFont(bytes('NotoNastaliqUrdu-$w.ttf'));
+  }
+  await Future.wait([display.load(), body.load(), urdu.load()]);
 }
 
 /// Loads every font the app bundles (the game's and the icons), so goldens

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';

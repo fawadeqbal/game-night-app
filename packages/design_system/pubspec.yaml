@@ -34,3 +34,9 @@ flutter:
           weight: 800
         - asset: fonts/Nunito-900.ttf
           weight: 900
+    - family: NotoNastaliqUrdu
+      fonts:
+        - asset: fonts/NotoNastaliqUrdu-400.ttf
+          weight: 400
+        - asset: fonts/NotoNastaliqUrdu-700.ttf
+          weight: 700

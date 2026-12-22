@@ -227,6 +227,35 @@ abstract final class GameIcons {
     stroke: 'M7.2 10.5h9.6a2.2 2.2 0 0 1 2.2 2.2v5.6a2.2 2.2 0 0 1 -2.2 2.2h-9.6a2.2 2.2 0 0 1 -2.2 -2.2v-5.6a2.2 2.2 0 0 1 2.2 -2.2z M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5',
     width: 2.4,
   );
+  static const CAM = GameIconData(
+    stroke: 'M4 8h3l2-3h6l2 3h3v11H4z M8.5 13a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z',
+    width: 2.2,
+    round: false,
+  );
+  static const GEAR = GameIconData(
+    stroke: 'M8.8 12a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+    width: 2.2,
+  );
+  static const pen = GameIconData(
+    stroke: 'M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z M13.5 6.5l4 4',
+    width: 2.2,
+  );
+  static const FILTER_ICON = GameIconData(
+    stroke: 'M4 6h16M7 12h10M10 18h4',
+    width: 2.3,
+  );
+  static const VIB = GameIconData(
+    stroke: 'M10 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2z M4 8v8M20 8v8',
+    width: 2.2,
+  );
+  static const NOTE = GameIconData(
+    stroke: 'M9 18V5l11-2v13 M3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z M14 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z',
+    width: 2.2,
+  );
+  static const EMO_ICON = GameIconData(
+    stroke: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z M8.5 14.5a4.5 4.5 0 0 0 7 0 M9 9.5h.01M15 9.5h.01',
+    width: 2.4,
+  );
   static const cup = GameIconData(
     stroke: 'M7 4h10v5a5 5 0 0 1-10 0z M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3M12 14v3M8 21h8l-1-4H9z',
     width: 2.2,
@@ -258,6 +287,11 @@ abstract final class GameIcons {
   );
   static const search = GameIconData(
     stroke: 'M4.5 11a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z M16 16l4.5 4.5',
+    width: 2.4,
+  );
+  static const GBACK = GameIconData(stroke: 'M15 5l-7 7 7 7', width: 2.6);
+  static const clock = GameIconData(
+    stroke: 'M4 13a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z M12 9v4l2.5 2M9 2h6',
     width: 2.4,
   );
 
@@ -320,6 +354,13 @@ abstract final class GameIcons {
     'ecoicGoals': ecoicGoals,
     'ecoicMail': ecoicMail,
     'ecoicLock': ecoicLock,
+    'CAM': CAM,
+    'GEAR': GEAR,
+    'pen': pen,
+    'FILTER_ICON': FILTER_ICON,
+    'VIB': VIB,
+    'NOTE': NOTE,
+    'EMO_ICON': EMO_ICON,
     'cup': cup,
     'eye': eye,
     'bracket': bracket,
@@ -328,5 +369,7 @@ abstract final class GameIcons {
     'lock': lock,
     'doors': doors,
     'search': search,
+    'GBACK': GBACK,
+    'clock': clock,
   };
 }

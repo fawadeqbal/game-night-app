@@ -21,11 +21,12 @@ abstract final class FontSizes {
   static const double h1L = 30;
 }
 
-/// The two families, bundled with this package so the look is the same
+/// The families, bundled with this package so the look is the same
 /// offline and nothing flashes while a font loads.
 abstract final class GameFonts {
   static const display = 'LilitaOne';
   static const body = 'Nunito';
+  static const urdu = 'NotoNastaliqUrdu';
   static const package = 'gn_design_system';
 
   /// Nunito weights the app ships (the web loads the same four).
@@ -43,6 +44,7 @@ abstract final class GameType {
   static TextStyle display(double size, {double letterSpacing = .01}) =>
       TextStyle(
         fontFamily: GameFonts.display,
+        fontFamilyFallback: const [GameFonts.urdu],
         package: GameFonts.package,
         fontSize: size,
         fontWeight: FontWeight.w400,
@@ -59,6 +61,7 @@ abstract final class GameType {
     double height = 1.5,
   }) => TextStyle(
     fontFamily: GameFonts.body,
+    fontFamilyFallback: const [GameFonts.urdu],
     package: GameFonts.package,
     fontSize: size,
     fontWeight: weight,
