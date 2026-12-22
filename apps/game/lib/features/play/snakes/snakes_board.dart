@@ -65,7 +65,7 @@ class _SnakesBoardAreaState extends ConsumerState<SnakesBoardArea>
       _time.value = 1;
       return;
     }
-    _time.duration = walk.total;
+    _time.duration = Motion.of(context).paced(walk.total);
     unawaited(_time.forward(from: 0));
   }
 

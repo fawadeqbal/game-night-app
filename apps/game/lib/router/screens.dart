@@ -11,6 +11,8 @@ import 'package:game_night/features/local/local_gate.dart';
 import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/new_room/choose_game_screen.dart';
 import 'package:game_night/features/new_room/new_room_gate.dart';
+import 'package:game_night/features/replay/clip_screen.dart';
+import 'package:game_night/features/replay/replay_screen.dart';
 import 'package:game_night/features/room/room_screen.dart';
 import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/settings/fair_dice_screen.dart';
@@ -75,6 +77,14 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     },
     AppScreen.room => switch (widget.argument) {
       final code? => RoomScreen(code.toUpperCase(), key: ValueKey(code)),
+      null => NotReadyScreen(screen),
+    },
+    AppScreen.replay => switch (widget.argument) {
+      final id? => ReplayScreen(id, key: ValueKey(id)),
+      null => NotReadyScreen(screen),
+    },
+    AppScreen.clip => switch (widget.argument) {
+      final id? => ClipScreen(id, key: ValueKey(id)),
       null => NotReadyScreen(screen),
     },
     _ => NotReadyScreen(screen),

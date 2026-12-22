@@ -20,7 +20,9 @@ class PlayFrame extends ConsumerWidget {
     required this.place,
     required this.strip,
     required this.onLeave,
-    required this.onScores,
+    this.onScores,
+    this.foot,
+    this.isBare = false,
     this.hasTalk = true,
     this.onSkip,
     super.key,
@@ -35,7 +37,13 @@ class PlayFrame extends ConsumerWidget {
 
   /// Asks before the player goes.
   final VoidCallback onLeave;
-  final VoidCallback onScores;
+  final VoidCallback? onScores;
+
+  /// Takes the place of what the game has in the bottom bar.
+  final Widget? foot;
+
+  /// Nothing to press and nothing about this player, for a video of the game.
+  final bool isBare;
 
   /// There are others to chat with.
   final bool hasTalk;
@@ -57,63 +65,73 @@ class PlayFrame extends ConsumerWidget {
         bar: GameBar(
           title: title,
           subtitle: '${game.titleOf(room.rules, words)} · $place',
-          leading: GameBarButton(
-            label: words.backToMenu,
-            icon: const GameIcon(GameIcons.GBACK, flips: true),
-            onPressed: onLeave,
-          ),
-          trailing: GameBarButton(
-            label: words.settings,
-            icon: const GameIcon(GameIcons.GEAR),
-            onPressed: () => unawaited(
-              showPlaySettingsSheet(
-                context,
-                rules: room.rules,
-                onLeave: onLeave,
-                hasTalk: hasTalk,
-              ),
-            ),
-          ),
+          leading: isBare
+              ? null
+              : GameBarButton(
+                  label: words.backToMenu,
+                  icon: const GameIcon(GameIcons.GBACK, flips: true),
+                  onPressed: onLeave,
+                ),
+          trailing: isBare
+              ? null
+              : GameBarButton(
+                  label: words.settings,
+                  icon: const GameIcon(GameIcons.GEAR),
+                  onPressed: () => unawaited(
+                    showPlaySettingsSheet(
+                      context,
+                      rules: room.rules,
+                      onLeave: onLeave,
+                      hasTalk: hasTalk,
+                    ),
+                  ),
+                ),
         ),
-        chips: _Chips(game.chip(table)),
+        chips: isBare
+            ? Row(children: [?game.chip(table)])
+            : _Chips(game.chip(table)),
         players: PlayerStrip(
           seats: [
             for (final player in table.view.snapshot.players)
               _seat(ref, game, player, words, gap: gap),
           ],
         ),
-        room: strip,
+        room: isBare ? const SizedBox.shrink() : strip,
         board: _Board(table, game),
         boardToEdges: game.boardToEdges,
-        hud: GameHud(
-          left: game.left(table),
-          center: game.center(table),
-          right: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (onSkip case final onSkip?)
-                GameBarButton(
-                  label: words.skipTurn,
-                  showLabel: true,
-                  inHud: true,
-                  onPressed: onSkip,
+        hud: foot != null
+            ? GameHud.whole(foot!)
+            : GameHud(
+                left: game.left(table),
+                center: game.center(table),
+                right: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (onSkip case final onSkip?)
+                      GameBarButton(
+                        label: words.skipTurn,
+                        showLabel: true,
+                        inHud: true,
+                        onPressed: onSkip,
+                      ),
+                    if (table.onSettle != null)
+                      GameBarButton(
+                        label: words.endGame,
+                        icon: const GameIcon(GameIcons.playFlag),
+                        inHud: true,
+                        onPressed: () =>
+                            unawaited(showSettleSheet(context, table)),
+                      ),
+                    if (onScores != null)
+                      GameBarButton(
+                        label: words.scores,
+                        icon: const GameIcon(GameIcons.trophy),
+                        inHud: true,
+                        onPressed: onScores,
+                      ),
+                  ],
                 ),
-              if (table.onSettle != null)
-                GameBarButton(
-                  label: words.endGame,
-                  icon: const GameIcon(GameIcons.playFlag),
-                  inHud: true,
-                  onPressed: () => unawaited(showSettleSheet(context, table)),
-                ),
-              GameBarButton(
-                label: words.scores,
-                icon: const GameIcon(GameIcons.trophy),
-                inHud: true,
-                onPressed: onScores,
               ),
-            ],
-          ),
-        ),
       ),
     );
   }

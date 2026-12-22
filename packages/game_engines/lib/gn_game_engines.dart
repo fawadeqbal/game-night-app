@@ -22,6 +22,7 @@ export 'src/kat/kat_event.dart';
 export 'src/kat/kat_position.dart';
 export 'src/kat/kat_rulebook.dart';
 export 'src/kat/kat_state.dart';
+export 'src/replay/game_replay.dart';
 export 'src/snakes/snakes_board.dart';
 export 'src/snakes/snakes_engine.dart';
 export 'src/snakes/snakes_roll.dart';

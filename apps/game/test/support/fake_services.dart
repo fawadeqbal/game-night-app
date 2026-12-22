@@ -208,6 +208,13 @@ final class FakeHistory extends Fake implements HistoryRepository {
     required int round,
   }) async => Ok(record);
 
+  /// Why [game] can't be had now.
+  Failure? failure;
+
+  @override
+  Future<Result<GameRecord?>> game(String id) async =>
+      failure == null ? Ok(record) : Err(failure!);
+
   /// What was asked, newest last.
   final asked = <(GameKind?, int)>[];
 

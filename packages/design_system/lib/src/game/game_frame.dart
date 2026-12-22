@@ -93,11 +93,19 @@ class GameFrame extends StatelessWidget {
 /// The bottom bar (`.gs.gf .hud`): what you have on the [left], the one
 /// thing to do in the [center], scores and game buttons on the [right].
 class GameHud extends StatelessWidget {
-  const GameHud({this.left, this.center, this.right, super.key});
+  const GameHud({this.left, this.center, this.right, super.key})
+    : _whole = null;
+
+  /// With one thing from side to side.
+  const GameHud.whole(Widget this._whole, {super.key})
+    : left = null,
+      center = null,
+      right = null;
 
   final Widget? left;
   final Widget? center;
   final Widget? right;
+  final Widget? _whole;
 
   static const double radius = 22;
   static const shine = Color(0x1AFFFFFF);
@@ -116,7 +124,7 @@ class GameHud extends StatelessWidget {
         8,
         // The button's tap box reaches past what is drawn.
         math.max(m.pad, media.padding.right) -
-            (HitTarget.button - m.hudButton) / 2,
+            (_whole == null ? (HitTarget.button - m.hudButton) / 2 : 0),
         bottom,
       ),
       decoration: BoxDecoration(
@@ -131,12 +139,14 @@ class GameHud extends StatelessWidget {
         topOnly: true,
       ),
       // The middle stays in the middle, unless the sides need the room.
-      child: NavigationToolbar(
-        leading: left == null ? null : Center(widthFactor: 1, child: left),
-        middle: center,
-        trailing: right,
-        middleSpacing: 8,
-      ),
+      child:
+          _whole ??
+          NavigationToolbar(
+            leading: left == null ? null : Center(widthFactor: 1, child: left),
+            middle: center,
+            trailing: right,
+            middleSpacing: 8,
+          ),
     );
   }
 }

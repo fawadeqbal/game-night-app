@@ -25,15 +25,19 @@ final class CarromGameScreen implements PlayGame {
       _engine.read(table.view.snapshot);
 
   /// How [move] looks on the board of [game]. A computer player lines its shot
-  /// up first, as everyone sees a person do.
-  static CarromFilm? filmOf(RoomEvent move, CarromGame game) {
+  /// up first, as everyone sees a person do, and so does everyone in a replay.
+  static CarromFilm? filmOf(
+    RoomEvent move,
+    CarromGame game, {
+    bool isReplay = false,
+  }) {
     final event = CarromEvent.tryParse(move.data, game);
     return event == null
         ? null
         : CarromFilm(
             event,
             side: game.sideOf(move.seat ?? 0),
-            hasLead: LocalTable.isBot(move.userId ?? ''),
+            hasLead: isReplay || LocalTable.isBot(move.userId ?? ''),
           );
   }
 
@@ -47,8 +51,12 @@ final class CarromGameScreen implements PlayGame {
   bool get isThrown => false;
 
   @override
-  Duration timeFor(RoomEvent move) =>
-      filmOf(move, CarromGame.start(const [0, 1], target: 0))?.total ??
+  Duration timeFor(RoomEvent move, {bool isReplay = false}) =>
+      filmOf(
+        move,
+        CarromGame.start(const [0, 1], target: 0),
+        isReplay: isReplay,
+      )?.total ??
       Duration.zero;
 
   @override

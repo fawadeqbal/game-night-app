@@ -5,6 +5,26 @@ import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 
+/// `.kick`: a few small capitals over a title.
+class Kicker extends StatelessWidget {
+  const Kicker(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: Space.x2),
+    child: Text(
+      text.toUpperCase(),
+      semanticsLabel: text,
+      style: GameType.body(FontSizes.label, weight: GameFonts.black).copyWith(
+        color: GameColors.of(context).muted,
+        letterSpacing: FontSizes.label * .08,
+      ),
+    ),
+  );
+}
+
 /// `.card h2`: what a card is about.
 class CardTitle extends StatelessWidget {
   const CardTitle(this.text, {this.textAlign, super.key});

@@ -58,6 +58,7 @@ class RoomStrip extends StatelessWidget {
         left: _isOnPage ? 0 : -_reach,
         right: _isOnPage ? 0 : -_reach,
         child: OverflowBox(
+          minHeight: HitTarget.button,
           maxHeight: HitTarget.button,
           child: Row(
             children: [

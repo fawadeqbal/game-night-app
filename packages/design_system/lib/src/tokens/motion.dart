@@ -5,12 +5,12 @@ import 'package:material_ui/material_ui.dart';
 /// setting, as all 24 of the web's reduced-motion rules do.
 @immutable
 final class Motion {
-  const Motion._(this._reduced);
+  const Motion._(this._reduced, [this._pace = 1]);
 
   /// The timings where [context] is: all zero when the player asked the
-  /// system for less motion.
+  /// system for less motion, and longer or shorter under a [MotionPace].
   factory Motion.of(BuildContext context) =>
-      Motion._(MediaQuery.disableAnimationsOf(context));
+      Motion._(MediaQuery.disableAnimationsOf(context), MotionPace.of(context));
 
   /// Full timings, for tests and previews.
   static const full = Motion._(false);
@@ -19,8 +19,13 @@ final class Motion {
   static const reduced = Motion._(true);
 
   final bool _reduced;
+  final double _pace;
 
-  Duration _d(int ms) => _reduced ? Duration.zero : Duration(milliseconds: ms);
+  Duration _d(int ms) =>
+      _reduced ? Duration.zero : paced(Duration(milliseconds: ms));
+
+  /// How long something that takes [time] in a game takes here.
+  Duration paced(Duration time) => time * _pace;
 
   /// Button press: transform .12 s.
   Duration get press => _d(120);
@@ -68,6 +73,9 @@ final class Motion {
   Duration get momentEntrance => _d(700);
   Curve get momentCurve => const Cubic(.2, 1.5, .4, 1);
 
+  /// A number of a countdown popping in: .5 s.
+  Duration get countdownPop => _d(500);
+
   /// Behind a big moment: the glow's breath, one turn of the rays, and the
   /// beat of its button.
   Duration get momentGlow => _d(2000);
@@ -81,4 +89,18 @@ final class Motion {
   Duration get skeleton => _d(1200);
 
   bool get isReduced => _reduced;
+}
+
+/// Everything that moves below it takes [pace] times as long: more than 1 is
+/// slower. A replay has its speed from it.
+class MotionPace extends InheritedWidget {
+  const MotionPace({required this.pace, required super.child, super.key});
+
+  final double pace;
+
+  static double of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<MotionPace>()?.pace ?? 1;
+
+  @override
+  bool updateShouldNotify(MotionPace old) => old.pace != pace;
 }

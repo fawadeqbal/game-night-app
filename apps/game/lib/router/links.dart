@@ -20,7 +20,6 @@ String locationFromLink(Uri link) {
     'invite' when rest != null => AppScreen.invited,
     'club' when rest != null && !rest.contains('-') => AppScreen.joinClub,
     'daily' => AppScreen.activities,
-    'clip' => AppScreen.replay,
     'quick' when rest == 'ranked' => AppScreen.ranked,
     _ => AppScreen.at('/${segments.first}'),
   };

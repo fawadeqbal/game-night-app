@@ -24,6 +24,7 @@ extension ScreenNames on AppLocalizations {
     AppScreen.history => titleHistory,
     AppScreen.game => titleGame,
     AppScreen.replay => titleReplay,
+    AppScreen.clip => clipShare,
     AppScreen.tournaments => titleTournaments,
     AppScreen.newTournament => titleNewTournament,
     AppScreen.tournament => titleTournament,

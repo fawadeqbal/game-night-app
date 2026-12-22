@@ -25,8 +25,8 @@ abstract interface class PlayGame {
   /// The dice are in the air as soon as a move is asked for.
   bool get isThrown;
 
-  /// How long the board takes to show [move].
-  Duration timeFor(RoomEvent move);
+  /// How long the board takes to show [move]. A replay may show more of it.
+  Duration timeFor(RoomEvent move, {bool isReplay});
 
   /// Asks the server for a move. A dice game needs no [move]: the server
   /// throws.
@@ -131,6 +131,7 @@ final class PlayTable {
     required this.clock,
     required this.onPlay,
     this.isShared = false,
+    this.isReplay = false,
     this.onReroll,
     this.reroll,
     this.onSettle,
@@ -151,6 +152,9 @@ final class PlayTable {
 
   /// The phone goes round, so everyone is called by name.
   final bool isShared;
+
+  /// It was played before, so nobody plays now.
+  final bool isReplay;
 
   /// What is left of the turn. Null without a limit.
   final ValueListenable<TurnClock?> clock;
@@ -182,12 +186,12 @@ final class PlayTable {
       .where((player) => player.seat == view.room.state['draw'])
       .firstOrNull;
 
-  bool get isMyTurn => view.isTurnOf(userId);
-  bool get canPlay => view.canPlay(userId);
+  bool get isMyTurn => !isReplay && view.isTurnOf(userId);
+  bool get canPlay => !isReplay && view.canPlay(userId);
   RoomPlayer? get onTurn => view.snapshot.turnPlayer;
 
   /// The words can say "you".
-  bool get isYou => isMyTurn && !isShared;
+  bool get isYou => !isShared && view.isTurnOf(userId);
   bool isMe(RoomPlayer player) => !isShared && player.userId == userId;
 }
 

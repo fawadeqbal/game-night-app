@@ -57,7 +57,9 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
     _landing?.cancel();
     final roll = _table.view.last!;
     _landing = Timer(
-      Motion.of(context).isReduced ? Duration.zero : DoubleSixGame.landing,
+      Motion.of(context).isReduced
+          ? Duration.zero
+          : Motion.of(context).paced(DoubleSixGame.landing),
       () {
         setState(() {
           _landed = roll;
@@ -167,23 +169,28 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
                 : (chase.need ?? 0) > chase.left * state.rules.dice * 6
                 ? GoalTone.hard
                 : GoalTone.plain,
-          ),
+          )
+        else
+          // The table keeps its size when the game is over.
+          const Visibility.maintain(visible: false, child: GoalPill('')),
       ],
     );
   }
 
-  /// What the last roll meant while its player is still on, and then what to
-  /// do.
+  /// What the last roll meant while its player is still on or when it ended
+  /// the game, and otherwise what to do.
   Widget _message(
     AppLocalizations words,
     RoomEvent? landed,
     DoubleSixRoll? roll,
   ) {
-    if (landed != null && landed.seat == _table.onTurn?.seat) {
+    final onTurn = _table.onTurn;
+    if (landed != null && (onTurn == null || landed.seat == onTurn.seat)) {
+      final name = landed.data['name'] as String? ?? onTurn?.name ?? '';
       final story = words.story(
         roll!,
-        name: landed.data['name'] as String? ?? _table.onTurn!.name,
-        isMine: _table.isYou,
+        name: name,
+        isMine: onTurn == null ? landed.userId == _table.userId : _table.isYou,
         isAuto: landed.data['auto'] == true,
       );
       return BoardMessage(
