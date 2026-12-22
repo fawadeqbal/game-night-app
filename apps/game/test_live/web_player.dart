@@ -22,6 +22,9 @@ final class WebPlayer {
   final _code = Completer<String>();
   final _ending = Completer<Ending>();
 
+  /// What went wrong there, if anything did.
+  String? problem;
+
   /// The room they opened.
   Future<String> get code => _code.future;
   Future<Ending> get ending => _ending.future;
@@ -72,6 +75,7 @@ final class WebPlayer {
   }
 
   void _fail(String why) {
+    problem ??= why;
     for (final waiting in [_code, _ending]) {
       if (waiting.isCompleted) continue;
       waiting.future.ignore();

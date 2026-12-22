@@ -44,6 +44,9 @@ def serve(folder):
 def open_app(browser, a):
     api, session = os.environ['API_URL'], os.environ['SESSION']
     context = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+    # Fonts and other files from the internet: a slow one would hold the page back.
+    here = {'127.0.0.1', 'localhost', urlparse(api).hostname}
+    context.route(lambda url: urlparse(url).hostname not in here, lambda r: r.abort())
     config = json.dumps({'supabaseUrl': api, 'supabaseKey': os.environ['ANON_KEY']})
     script = 'application/javascript'
     context.route('**/js/config.js', lambda r: r.fulfill(body=f'window.GAME_NIGHT_CONFIG={config}', content_type=script))
