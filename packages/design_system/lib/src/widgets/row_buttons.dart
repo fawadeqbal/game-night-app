@@ -4,7 +4,7 @@ import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
-import 'package:gn_design_system/src/widgets/rolling_dice.dart';
+import 'package:gn_design_system/src/widgets/rolling_die.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.kickb`: a small cross that takes something out of a list.
@@ -156,7 +156,7 @@ class RowButton extends StatelessWidget {
   /// Only an outline, for the lesser of two.
   final bool isQuiet;
 
-  /// The dice instead of [label], and no taps.
+  /// The die instead of [label], and no taps.
   final bool isBusy;
 
   static const double _height = 40;
@@ -192,7 +192,7 @@ class RowButton extends StatelessWidget {
               widthFactor: 1,
               heightFactor: 1,
               child: isBusy
-                  ? const RollingDice(size: RollingDice.small)
+                  ? const RollingDie(size: RollingDie.small)
                   : Text(
                       label,
                       style: GameType.body(

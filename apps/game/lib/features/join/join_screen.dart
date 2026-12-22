@@ -127,7 +127,7 @@ class JoinScreen extends ConsumerWidget {
         title: words.titleJoin,
         onBack: AppNavigation.of(context).back,
         centered: true,
-        child: LoadingDice(words.lookingForCode(code)),
+        child: LoadingDie(words.lookingForCode(code)),
       ),
     };
   }

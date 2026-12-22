@@ -76,7 +76,7 @@ class _WatchScreenState extends ConsumerState<WatchScreen> {
       title: words.titleTournament,
       onBack: AppNavigation.of(context).back,
       centered: true,
-      child: LoadingDice(words.matchFinding),
+      child: LoadingDie(words.matchFinding),
     );
   }
 }

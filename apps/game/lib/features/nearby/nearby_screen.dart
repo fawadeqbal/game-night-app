@@ -178,7 +178,7 @@ class _TablesState extends ConsumerState<_Tables> {
           if (tables.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: Space.x14),
-              child: LoadingDice(
+              child: LoadingDie(
                 around == null ? words.nearbyLooking : words.nearbyNone,
               ),
             ),

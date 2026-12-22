@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -173,6 +175,7 @@ class TileGrid extends StatelessWidget {
     required this.children,
     this.columns = 3,
     this.gap = Space.x10,
+    this.isLong = false,
     super.key,
   });
 
@@ -180,13 +183,17 @@ class TileGrid extends StatelessWidget {
   final int columns;
   final double gap;
 
-  /// Made at a time.
-  static const _rows = 4;
+  /// Begins with a screenful, and makes the rest on the way down.
+  final bool isLong;
+
+  static const _screenful = 4;
+
+  int get _rows => (children.length / columns).ceil();
 
   @override
   Widget build(BuildContext context) => LongColumn(
-    count: (children.length / columns).ceil(),
-    step: _rows,
+    count: _rows,
+    step: isLong ? _screenful : math.max(1, _rows),
     spacing: gap,
     builder: (context, row) => IntrinsicHeight(
       child: Row(

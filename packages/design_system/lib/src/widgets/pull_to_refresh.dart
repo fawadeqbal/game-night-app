@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoSliverRefreshControl, RefreshIndicatorMode;
-import 'package:gn_design_system/src/widgets/rolling_dice.dart';
+import 'package:gn_design_system/src/widgets/rolling_die.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Content that asks again when it is pulled down: the dice come out above it,
+/// Content that asks again when it is pulled down: the die comes out above it,
 /// turn with the finger, and roll until [onRefresh] is done.
 class PullToRefresh extends StatelessWidget {
   const PullToRefresh({
@@ -45,15 +45,15 @@ class PullToRefresh extends StatelessWidget {
         refreshTriggerPullDistance: _far,
         refreshIndicatorExtent: _room,
         builder: (context, mode, pulled, _, _) =>
-            _Dice(mode: mode, pulled: pulled, top: top),
+            _Die(mode: mode, pulled: pulled, top: top),
       ),
       sliver,
     ],
   );
 }
 
-class _Dice extends StatelessWidget {
-  const _Dice({required this.mode, required this.pulled, required this.top});
+class _Die extends StatelessWidget {
+  const _Die({required this.mode, required this.pulled, required this.top});
 
   final RefreshIndicatorMode mode;
   final double pulled;
@@ -72,7 +72,7 @@ class _Dice extends StatelessWidget {
         child: Opacity(
           opacity: isRolling ? 1 : share.clamp(0, 1),
           child: Transform.scale(
-            // They never leave the room there is for them.
+            // It never leaves the room there is for it.
             scale: math.min(1, pulled / PullToRefresh._room),
             child: Semantics(
               label: isRolling
@@ -80,7 +80,7 @@ class _Dice extends StatelessWidget {
                         .refreshIndicatorSemanticLabel
                   : null,
               liveRegion: isRolling,
-              child: RollingDice(turn: isRolling ? null : share % 1),
+              child: RollingDie(turn: isRolling ? null : share % 1),
             ),
           ),
         ),
