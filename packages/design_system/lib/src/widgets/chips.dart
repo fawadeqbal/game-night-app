@@ -28,11 +28,15 @@ class AmountChip extends StatelessWidget {
   const AmountChip({
     required this.amount,
     this.kind = AmountChipKind.coins,
+    this.isSmall = false,
     super.key,
   });
 
   final int amount;
   final AmountChipKind kind;
+
+  /// In a game's row of chips, which sets its height.
+  final bool isSmall;
 
   static const _onFelt = Color(0x47000000);
   static const _gemFill = Color(0xFFBFF0FF);
@@ -52,7 +56,9 @@ class AmountChip extends StatelessWidget {
       label: '$amount ${gem ? 'gems' : 'coins'}',
       excludeSemantics: true,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(8, 6, 12, 6),
+        padding: isSmall
+            ? const EdgeInsets.fromLTRB(4, 0, 10, 0)
+            : const EdgeInsets.fromLTRB(8, 6, 12, 6),
         decoration: BoxDecoration(
           color: fill,
           borderRadius: BorderRadius.circular(Radii.pill),
@@ -65,7 +71,7 @@ class AmountChip extends StatelessWidget {
             Text(
               formatShort(amount),
               style: GameType.display(
-                FontSizes.titleL,
+                isSmall ? FontSizes.body : FontSizes.titleL,
                 letterSpacing: 0,
               ).copyWith(color: ink, height: 1.5),
             ),

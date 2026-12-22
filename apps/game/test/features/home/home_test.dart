@@ -170,7 +170,7 @@ void main() {
 
     final again = FakeServices(account: guest)
       ..settings.values.addAll(fakes.settings.values)
-      ..clock.time = fakes.clock.time.add(const Duration(days: 4));
+      ..clock.advance(const Duration(days: 4));
     await tester.pumpWidget(const SizedBox());
     await pumpApp(tester, again);
     expect(find.text('Save your progress'), findsOneWidget);

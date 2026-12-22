@@ -29,9 +29,7 @@ final _states = <String, (Account?, Future<void> Function(_Walk))>{
     (walk) async {
       await walk.askForCode();
       walk.fakes.auth.failure = const AuthFailure('', AuthProblem.codeRejected);
-      walk.fakes.clock.time = walk.fakes.clock.time.add(
-        const Duration(seconds: 1),
-      );
+      walk.fakes.clock.advance(const Duration(seconds: 1));
       await walk.type('000000');
     },
   ),

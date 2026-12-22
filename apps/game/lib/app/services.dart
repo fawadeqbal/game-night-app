@@ -22,6 +22,7 @@ final class Services {
     required this.matchmaking,
     required this.rooms,
     required this.roomChannels,
+    required this.moves,
     required this.ongoing,
     required this.tournaments,
     required this.clubs,
@@ -47,6 +48,7 @@ final class Services {
   final MatchmakingRepository matchmaking;
   final RoomsRepository rooms;
   final RoomChannels roomChannels;
+  final GameMoves moves;
   final OngoingRepository ongoing;
   final TournamentsRepository tournaments;
   final ClubsRepository clubs;

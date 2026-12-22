@@ -1144,5 +1144,449 @@
   "roomStarted": "This game has already started. You can join when the host opens the lobby again.",
   "checkAgain": "Check again",
   "startYourOwn": "Start your own room",
-  "inviteEmptySeat": "Invite a friend on WhatsApp"
+  "inviteEmptySeat": "Invite a friend on WhatsApp",
+  "yourTurn": "Your turn",
+  "isRolling": "{name} is rolling",
+  "@isRolling": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tapToRoll": "Tap the dice or press Roll",
+  "roll": "Roll",
+  "rollOf": "Roll {n} of {total}",
+  "@rollOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "superOver": "Super over",
+  "superOverNumber": "Super over {n}",
+  "@superOverNumber": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "goalSetting": "Setting the target · {n, plural, one{1 roll} other{{n} rolls}} left",
+  "@goalSetting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "goalChase": "Target {target} · Need *{need}* from {n, plural, one{1 roll} other{{n} rolls}}",
+  "@goalChase": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "need": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalPassed": "Passed {target} · *{ahead}* ahead · {n, plural, one{1 roll} other{{n} rolls}} left",
+  "@goalPassed": {
+    "placeholders": {
+      "ahead": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalExtraFirst": "{over} · one roll each",
+  "@goalExtraFirst": {
+    "placeholders": {
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "goalExtra": "{over} · Need *{need}* from 1 roll",
+  "@goalExtra": {
+    "placeholders": {
+      "need": {
+        "type": "String"
+      },
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "sixAgain": "{dice, plural, =1{Six! Roll again.} other{Double six! Roll again.}}",
+  "@sixAgain": {
+    "placeholders": {
+      "dice": {
+        "type": "int"
+      }
+    }
+  },
+  "sixAgainOf": "{dice, plural, =1{{name} rolled a six! Rolling again.} other{{name} rolled a double six! Rolling again.}}",
+  "@sixAgainOf": {
+    "placeholders": {
+      "dice": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sixNote": "Everything rolled now adds to this roll.",
+  "sixTwice": "{dice, plural, =1{Another six! Roll again, carefully.} other{Another double six! Roll again, carefully.}}",
+  "@sixTwice": {
+    "placeholders": {
+      "dice": {
+        "type": "int"
+      }
+    }
+  },
+  "sixTwiceOf": "{dice, plural, =1{Another six! Rolling again.} other{Another double six! Rolling again.}}",
+  "@sixTwiceOf": {
+    "placeholders": {
+      "dice": {
+        "type": "int"
+      }
+    }
+  },
+  "sixTwiceNote": "One more in a row cancels this whole roll.",
+  "rollCancelledNote": "It still counts as one of the {n} rolls.",
+  "@rollCancelledNote": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rollCancelledExtra": "It was the super over roll.",
+  "chainDone": "Chain finished: {n} points!",
+  "@chainDone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "youScored": "You scored {n}",
+  "@youScored": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "playerScored": "{name} scored {n}",
+  "@playerScored": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noteNewTarget": "{score} is the new score to beat",
+  "@noteNewTarget": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "noteAhead": "{ahead} ahead of {target} · {n, plural, one{1 roll} other{{n} rolls}} left",
+  "@noteAhead": {
+    "placeholders": {
+      "ahead": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notePassedOn": "Past {target}! Keep going for a bigger score",
+  "@notePassedOn": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notePassed": "Past {target}!",
+  "@notePassed": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "noteNeed": "Need {need} from {n, plural, one{1 roll} other{{n} rolls}}",
+  "@noteNeed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "noteLevel": "Level on {score}",
+  "@noteLevel": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "noteShort": "Short by {n}",
+  "@noteShort": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "timeUp": "Time was up, so the dice rolled by themselves",
+  "soFar": "so far {n}",
+  "@soFar": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "popCancelled": "Cancelled",
+  "popSix": "{dice, plural, =1{Six!} other{Double six!}}",
+  "@popSix": {
+    "placeholders": {
+      "dice": {
+        "type": "int"
+      }
+    }
+  },
+  "popRollAgain": "Roll again",
+  "popCareful": "Chain ×{n} · careful!",
+  "@popCareful": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "popPassed": "Target passed!",
+  "popPassedDetail": "+{n} · {score} in all",
+  "@popPassedDetail": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "letsRoll": "Let's roll!",
+  "youGoFirst": "You go first",
+  "goesFirst": "{name} goes first",
+  "@goesFirst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "turnOf": "{name}'s turn",
+  "@turnOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scores": "Scores",
+  "rollsDone": "done · {n} of {total}",
+  "@rollsDone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingTurn": "waiting",
+  "extraOut": "out of the super over",
+  "extraRolled": "super over · rolled",
+  "extraWaiting": "super over · waiting",
+  "secondsLeft": "{n, plural, one{1 second left} other{{n} seconds left}}",
+  "@secondsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rerollForGems": "Throw away your last roll and roll again for {n} gems",
+  "@rerollForGems": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rerollForTicket": "Throw away your last roll and roll again. You have {n} re-rolls",
+  "@rerollForTicket": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rerollConfirm": "Tap again to re-roll",
+  "rerollTooDear": "A re-roll costs {n} gems.",
+  "@rerollTooDear": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rerolled": "Your {n} is gone. Here's the new roll!",
+  "@rerolled": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "playerRerolled": "{name} used a re-roll",
+  "@playerRerolled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "skipTurn": "Skip",
+  "turnSkipped": "{name}'s turn was skipped",
+  "@turnSkipped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gameSoundOn": "Game sound on",
+  "gameSoundOff": "Game sound off",
+  "roomOf": "Room {code}",
+  "@roomOf": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "keepPlaying": "Keep playing",
+  "leaveGame": "Leave game",
+  "leaveGameTitle": "Leave the game?",
+  "leaveIsForfeit": "Leaving now is a forfeit: {name} wins.",
+  "@leaveIsForfeit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveOthersPlay": "You're out of this game, and the others play on.",
+  "leaveForGood": "Leaving now ends the game.",
+  "goHomeGameOn": "Go home, game goes on",
+  "goHomeNote": "The computer plays for you while you're away. Come back any time from home.",
+  "forfeit": "Forfeit",
+  "tapAgainForfeit": "Tap again to forfeit",
+  "removeAway": "Remove {name} (away)",
+  "@removeAway": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youForfeited": "You forfeited",
+  "youLeftGame": "You left the game",
+  "playerAway": "{name} is away. The computer plays for them.",
+  "@playerAway": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBack": "Welcome back. You're playing again.",
+  "playerLeftGame": "{name} left the game",
+  "@playerLeftGame": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playerAwayTooLong": "{name} was away too long",
+  "@playerAwayTooLong": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playerRemovedByHost": "The host removed {name}",
+  "@playerRemovedByHost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "superOverNews": "A tie on {score}! Super over: one more roll each.",
+  "@superOverNews": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingForBoards": "Waiting for everyone's game to open",
+  "you": "You",
+  "leavingGame": "Leaving…",
+  "rollCancelled": "{dice, plural, =1{Three sixes! This roll scores 0.} other{Three double sixes! This roll scores 0.}}",
+  "@rollCancelled": {
+    "placeholders": {
+      "dice": {
+        "type": "int"
+      }
+    }
+  }
 }

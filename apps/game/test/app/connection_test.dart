@@ -119,7 +119,7 @@ void main() {
     expect(find.textContaining('Saved on this phone'), findsNothing);
     await goOffline(tester);
     expect(find.textContaining('Saved on this phone: 12:00'), findsOneWidget);
-    fakes.clock.time = DateTime(2026, 12, 24);
+    fakes.clock.advance(const Duration(days: 2));
     await goOnline(tester);
     await goOffline(tester);
     expect(find.textContaining('Saved on this phone: Dec 22'), findsOneWidget);

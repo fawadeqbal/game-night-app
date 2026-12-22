@@ -76,12 +76,12 @@ void main() {
       fakes.config.kept.value = AppConfig(
         maintenance: Maintenance(
           title: 'New boards coming',
-          until: fakes.clock.time.add(const Duration(minutes: 5)),
+          until: fakes.clock.now().add(const Duration(minutes: 5)),
         ),
       );
       await tester.pumpAndSettle();
       expect(find.text('New boards coming'), findsOneWidget);
-      fakes.clock.time = fakes.clock.time.add(const Duration(minutes: 5));
+      fakes.clock.advance(const Duration(minutes: 5));
       await tester.pump(const Duration(minutes: 5));
       expect(find.text('New boards coming'), findsNothing);
       expect(app.path, ['/', '/shop']);

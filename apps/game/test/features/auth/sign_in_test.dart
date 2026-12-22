@@ -73,7 +73,7 @@ void main() {
     await open(tester);
     await askForCode(tester);
     expect(find.text('New code in 60s'), findsOneWidget);
-    fakes.clock.time = fakes.clock.time.add(const Duration(seconds: 61));
+    fakes.clock.advance(const Duration(seconds: 61));
     await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Send a new code'));
     await tester.pump(const Duration(milliseconds: 300));

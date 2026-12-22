@@ -293,9 +293,35 @@ abstract final class GameIcons {
     width: 2.4,
   );
   static const GBACK = GameIconData(stroke: 'M15 5l-7 7 7 7', width: 2.6);
+  static const playMenu = GameIconData(
+    stroke: 'M4 7h16M4 12h16M4 17h16',
+    width: 2.6,
+  );
+  static const playDice = GameIconData(
+    stroke: 'M8 3.5h8a4.5 4.5 0 0 1 4.5 4.5v8a4.5 4.5 0 0 1 -4.5 4.5h-8a4.5 4.5 0 0 1 -4.5 -4.5v-8a4.5 4.5 0 0 1 4.5 -4.5z M7.1 8.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z M14.1 15.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z M10.6 12a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z',
+    fill: 'M7.1 8.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z M14.1 15.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z M10.6 12a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z',
+    width: 2.2,
+    round: false,
+  );
+  static const playRedo = GameIconData(
+    stroke: 'M20 12a8 8 0 1 1-2.4-5.7 M20 4v5h-5',
+    width: 2.4,
+  );
+  static const playSnd = GameIconData(
+    stroke: 'M4 9h4l5-4v14l-5-4H4z M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11',
+    width: 2.2,
+  );
   static const clock = GameIconData(
     stroke: 'M4 13a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z M12 9v4l2.5 2M9 2h6',
     width: 2.4,
+  );
+  static const playFlag = GameIconData(
+    stroke: 'M5 21V4M5 4h11l-2 4 2 4H5',
+    width: 2.4,
+  );
+  static const playHand = GameIconData(
+    stroke: 'M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10.5V6a1.5 1.5 0 0 1 3 0v6.5 M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-5-2.7L4 14.5a1.6 1.6 0 0 1 2.6-1.9L8 14',
+    width: 2.2,
   );
 
   static const all = <String, GameIconData>{
@@ -374,6 +400,12 @@ abstract final class GameIcons {
     'doors': doors,
     'search': search,
     'GBACK': GBACK,
+    'playMenu': playMenu,
+    'playDice': playDice,
+    'playRedo': playRedo,
+    'playSnd': playSnd,
     'clock': clock,
+    'playFlag': playFlag,
+    'playHand': playHand,
   };
 }

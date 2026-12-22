@@ -1,0 +1,98 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:game_night/features/play/double_six/double_six_game.dart';
+import 'package:game_night/features/play/play_view.dart';
+import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
+
+/// What a game brings to the play screen. The rest of the screen is the same
+/// for all of them.
+///
+/// To add a game: implement this in its own folder and add it to [playGames].
+abstract interface class PlayGame {
+  /// The kind of room event a move is.
+  String get moveKind;
+
+  /// The dice are in the air as soon as a move is asked for.
+  bool get isThrown;
+
+  /// How long the board takes to show [move].
+  Duration timeFor(RoomEvent move);
+
+  /// Asks the server for a move. A dice game needs no [move]: the server
+  /// throws.
+  Future<Result<Map<String, Object?>>> send(
+    GameMoves moves,
+    String roomId, {
+    int? seen,
+    Object? move,
+  });
+
+  SeatNote seat(PlayTable table, RoomPlayer player, AppLocalizations words);
+
+  /// How everyone stands, best told from what they made it from.
+  List<ScoreNote> scores(PlayTable table, AppLocalizations words);
+
+  /// Fills what is left of the screen.
+  Widget board(PlayTable table);
+
+  /// The bottom bar: what the player has, and the one thing to do.
+  Widget? left(PlayTable table);
+  Widget? center(PlayTable table);
+}
+
+const playGames = <GameKind, PlayGame>{GameKind.doubleSix: DoubleSixGame()};
+
+/// What a player's card says.
+typedef SeatNote = ({String line, double progress, SeatLook look});
+
+enum SeatLook { waiting, active, done, out }
+
+/// A player in the list of scores.
+typedef ScoreNote = ({
+  RoomPlayer player,
+  String detail,
+  List<(String, ScoreTone)> parts,
+});
+
+/// A game with everything its board needs to show it and play on it, whoever
+/// the referee is.
+@immutable
+final class PlayTable {
+  const PlayTable({
+    required this.view,
+    required this.userId,
+    required this.clock,
+    required this.onPlay,
+    this.onReroll,
+    this.reroll,
+  });
+
+  final PlayView view;
+
+  /// Who holds this phone.
+  final String userId;
+
+  /// What is left of the turn. Null without a limit.
+  final ValueListenable<TurnClock?> clock;
+
+  /// Plays a move of the player on turn.
+  final void Function([Object? move]) onPlay;
+
+  /// Throws the last roll away and rolls again.
+  final VoidCallback? onReroll;
+
+  /// What that costs. Null when it can't be done now.
+  final RerollPrice? reroll;
+
+  bool get isMyTurn => view.isTurnOf(userId);
+  bool get canPlay => view.canPlay(userId);
+  RoomPlayer? get onTurn => view.snapshot.turnPlayer;
+
+  bool isMe(RoomPlayer player) => player.userId == userId;
+}
+
+/// A ticket the player has, or gems.
+typedef RerollPrice = ({int amount, bool isTicket});

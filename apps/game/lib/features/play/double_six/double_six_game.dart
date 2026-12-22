@@ -1,0 +1,132 @@
+import 'package:flutter/widgets.dart';
+import 'package:game_night/features/play/double_six/double_six_bar.dart';
+import 'package:game_night/features/play/double_six/double_six_board.dart';
+import 'package:game_night/features/play/double_six/double_six_words.dart';
+import 'package:game_night/features/play/play_game.dart';
+import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_design_system/gn_design_system.dart' show ScoreTone;
+import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_game_engines/gn_game_engines.dart';
+
+/// Double six on the play screen.
+final class DoubleSixGame implements PlayGame {
+  const DoubleSixGame();
+
+  static const _engine = DoubleSixEngine();
+
+  /// From the throw until the dice lie still.
+  static const landing = Duration(milliseconds: 1080);
+
+  /// Time to read what it means before the game goes on.
+  static const _reading = Duration(milliseconds: 1000);
+  static const _readingAgain = Duration(milliseconds: 700);
+
+  static DoubleSixState stateOf(PlayTable table) =>
+      _engine.read(table.view.snapshot);
+
+  @override
+  String get moveKind => 'roll';
+
+  @override
+  bool get isThrown => true;
+
+  @override
+  Duration timeFor(RoomEvent move) =>
+      landing +
+      (DoubleSixRoll.fromMap(move.data).outcome == DiceOutcome.again
+          ? _readingAgain
+          : _reading);
+
+  @override
+  Future<Result<Map<String, Object?>>> send(
+    GameMoves moves,
+    String roomId, {
+    int? seen,
+    Object? move,
+  }) => moves.rollDoubleSix(roomId, seen: seen);
+
+  @override
+  SeatNote seat(PlayTable table, RoomPlayer player, AppLocalizations words) {
+    final state = stateOf(table);
+    final used = state.at(player.seat)?.used ?? 0;
+    final isActive = player.seat == state.turn;
+    final isOut =
+        player.forfeited ||
+        (state.superOver > 0 && !state.tied.contains(player.seat));
+    final isDone =
+        !isActive &&
+        state.turn != null &&
+        (state.superOver > 0 || player.seat < state.turn!);
+    return (
+      line: '${player.score}',
+      progress: used / state.rules.results,
+      look: isActive
+          ? SeatLook.active
+          : isOut
+          ? SeatLook.out
+          : isDone
+          ? SeatLook.done
+          : SeatLook.waiting,
+    );
+  }
+
+  @override
+  List<ScoreNote> scores(PlayTable table, AppLocalizations words) {
+    final state = stateOf(table);
+    return [
+      for (final player in table.view.snapshot.players)
+        if (state.at(player.seat) case final seat?)
+          (
+            player: player,
+            detail: _standing(state, seat, words),
+            parts: [
+              for (final result in seat.results)
+                result.isCancelled
+                    ? (
+                        result.throws.map((dice) => dice.join('+')).join(' '),
+                        ScoreTone.lost,
+                      )
+                    : (
+                        '${result.value}',
+                        result.superOver > 0
+                            ? ScoreTone.extra
+                            : result.throws.length > 1
+                            ? ScoreTone.gold
+                            : ScoreTone.plain,
+                      ),
+            ],
+          ),
+    ];
+  }
+
+  String _standing(
+    DoubleSixState state,
+    DoubleSixSeat seat,
+    AppLocalizations words,
+  ) {
+    final turn = state.turn;
+    if (turn == seat.seat) {
+      return words
+          .goal(state.chase!, superOver: state.superOver)
+          .replaceAll('*', '');
+    }
+    final isBefore = turn == null || seat.seat < turn;
+    if (state.superOver > 0) {
+      if (!state.tied.contains(seat.seat)) return words.extraOut;
+      return isBefore ? words.extraRolled : words.extraWaiting;
+    }
+    return isBefore
+        ? words.rollsDone('${seat.used}', '${state.rules.results}')
+        : words.waitingTurn;
+  }
+
+  @override
+  Widget board(PlayTable table) => DoubleSixBoard(table);
+
+  @override
+  Widget left(PlayTable table) => DoubleSixRolls(stateOf(table));
+
+  @override
+  Widget center(PlayTable table) => DoubleSixControl(table);
+}
