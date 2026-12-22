@@ -6,14 +6,24 @@ import 'package:gn_data/src/remote/json.dart';
 /// Keeps what the server sent just as it was sent. The mappers that read an
 /// answer from the server then also read it from here, so there is one way to
 /// read each thing and no second model to keep in step.
-class JsonText extends TypeConverter<Object, String> {
+class JsonText extends TypeConverter<Object?, String> {
   const JsonText();
 
   @override
-  Object fromSql(String fromDb) => jsonDecode(fromDb) as Object;
+  Object? fromSql(String fromDb) => jsonDecode(fromDb);
 
   @override
-  String toSql(Object value) => jsonEncode(value);
+  String toSql(Object? value) => jsonEncode(value);
+}
+
+class JsonListText extends TypeConverter<List<Object?>, String> {
+  const JsonListText();
+
+  @override
+  List<Object?> fromSql(String fromDb) => asValues(jsonDecode(fromDb));
+
+  @override
+  String toSql(List<Object?> value) => jsonEncode(value);
 }
 
 class JsonObjectText extends TypeConverter<Json, String> {
@@ -48,7 +58,7 @@ class Games extends Table {
   TextColumn get body => text().map(const JsonObjectText())();
 
   /// The replay, once it has been opened, with when it last was.
-  TextColumn get moves => text().map(const JsonText()).nullable()();
+  TextColumn get moves => text().map(const JsonListText()).nullable()();
   DateTimeColumn get movesOpenedAt => dateTime().nullable()();
 
   @override

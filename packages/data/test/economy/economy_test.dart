@@ -69,7 +69,7 @@ void main() {
           'deals_end': _end,
           'reroll_gems': 5,
         }),
-      ).store();
+      ).store().load();
       final store = result.value;
       expect(store.offers.single.cost, const Money(gems: 20));
       expect(
@@ -141,7 +141,7 @@ void main() {
           'winCoins': 15,
           'allChallengesGems': 3,
         }),
-      ).prices()).value;
+      ).prices().load()).value;
       expect(prices.looks[const LookId('dice', 'ruby')]?.coins, 150);
       expect(prices.items['freeze'], (coins: null, gems: 10));
       expect(prices.dailyCoins.last, 150);
@@ -179,7 +179,7 @@ void main() {
           ],
           'recent': <Object?>[],
         }),
-      ).stash()).value;
+      ).stash().load()).value;
       expect(stash.count, 2);
       expect(stash.waiting.single.reward.money.coins, 700);
       expect(stash.activities.single.isReady, isTrue);
@@ -218,7 +218,7 @@ void main() {
             },
           ],
         }),
-      ).calendar()).value;
+      ).calendar().load()).value;
       final day = calendar.days.single;
       expect(day.reward.look, const LookId('dice', 'galaxy'));
       expect(day.owned, isTrue);
@@ -251,7 +251,7 @@ void main() {
           'invited_by': null,
           'redeem_until': _end,
         }),
-      ).invites()).value;
+      ).invites().load()).value;
       final step = invites.steps.single;
       expect(step.forInviter, const Reward(money: Money(coins: 200)));
       expect(
@@ -298,7 +298,7 @@ void main() {
           },
         ],
       }),
-    ).load()).value;
+    ).current().load()).value;
     expect(config.has('chat'), isTrue);
     expect(config.has('clubs'), isFalse);
     expect(config.has('something new'), isTrue);

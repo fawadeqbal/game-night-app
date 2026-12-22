@@ -14,7 +14,7 @@ final class DocumentStore {
 
   Future<SavedDocument?> read(String name) => _named(name).getSingleOrNull();
 
-  Future<void> save(String name, Object body) => _database
+  Future<void> save(String name, Object? body) => _database
       .into(_database.documents)
       .insertOnConflictUpdate(
         DocumentsCompanion.insert(
@@ -27,6 +27,12 @@ final class DocumentStore {
   Future<void> remove(String name) => (_database.delete(
     _database.documents,
   )..where((d) => d.name.equals(name))).go();
+
+  /// Removes what was last saved before [time], such as a leaderboard nobody
+  /// opened again.
+  Future<void> removeOlderThan(DateTime time) => (_database.delete(
+    _database.documents,
+  )..where((d) => d.savedAt.isSmallerThanValue(time.toUtc()))).go();
 
   SimpleSelectStatement<$DocumentsTable, SavedDocument> _named(String name) =>
       _database.select(_database.documents)..where((d) => d.name.equals(name));

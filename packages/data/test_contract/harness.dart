@@ -108,8 +108,10 @@ final class Player {
       'email_confirm': true,
       'user_metadata': {'name': name},
     });
+    final copies = LocalCopies(LocalDatabase.inMemory());
     final backend = Backend.connect(
       BackendConfig(url: Stack.url, anonKey: Stack.anonKey),
+      copies: copies,
       httpClient: _Recorder(),
     );
     final session = await backend.client.auth.signInWithPassword(
@@ -118,8 +120,8 @@ final class Player {
     );
     final player = Player._(session.user!.id, name, backend);
     // The first visit makes the profile and the wallet.
-    (await player.profiles.mine()).value;
-    (await player.progress.load()).value;
+    (await player.profiles.mine().load()).value;
+    (await player.progress.mine().load()).value;
     return player;
   }
 
@@ -132,13 +134,17 @@ final class Player {
   /// Friends with [other], from asking to accepting.
   Future<void> befriend(Player other) async {
     (await friends.request(other.id)).value;
-    final asked = (await other.friends.all()).value.firstWhere(
+    final asked = (await other.friends.all().load()).value.firstWhere(
       (person) => person.userId == id,
     );
     (await other.friends.respond(asked.friendshipId!, accept: true)).value;
   }
 
-  Future<void> dispose() => backend.dispose();
+  Future<void> dispose() async {
+    await backend.dispose();
+    await backend.copies!.dispose();
+    await backend.copies!.database.close();
+  }
 }
 
 extension ExpectOk<T> on Result<T> {

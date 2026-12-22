@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/src/economy/reward.dart';
+import 'package:gn_domain/src/kept.dart';
 
 part 'rewards.freezed.dart';
 
@@ -138,20 +139,20 @@ abstract class InvitedFriend with _$InvitedFriend {
 
 /// Earning: the stash, activities, calendar and invites.
 abstract interface class RewardsRepository {
-  Future<Result<Stash>> stash();
+  Kept<Stash> stash();
   Future<Result<Reward>> collect(int stashId);
 
   /// Collects everything waiting, and answers with the total.
   Future<Result<Reward>> collectAll();
 
-  Future<Result<Activities>> activities();
+  Kept<Activities> activities();
   Future<Result<Reward>> collectActivity(String activityId);
 
-  Future<Result<RewardCalendar>> calendar();
+  Kept<RewardCalendar> calendar();
 
   /// Takes the next calendar reward.
   Future<Result<CalendarDay>> collectCalendar();
 
-  Future<Result<Invites>> invites();
+  Kept<Invites> invites();
   Future<Result<Invites>> redeemInvite(String code);
 }

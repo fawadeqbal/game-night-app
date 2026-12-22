@@ -1,13 +1,14 @@
 import 'package:gn_core/gn_core.dart';
+import 'package:gn_domain/src/kept.dart';
 import 'package:gn_domain/src/rooms/game_rules.dart';
 import 'package:gn_domain/src/tournaments/tournament.dart';
 
 abstract interface class TournamentsRepository {
   /// The player's tournaments, the latest changed first.
-  Future<Result<List<TournamentSummary>>> mine({int limit = 60});
+  Kept<List<TournamentSummary>> mine({int limit = 60});
 
   /// Public ones taking players.
-  Future<Result<List<TournamentSummary>>> open({int limit = 40});
+  Kept<List<TournamentSummary>> open({int limit = 40});
 
   /// Null when there is none, or the player isn't in it.
   Future<Result<TournamentDetail?>> byCode(String code);

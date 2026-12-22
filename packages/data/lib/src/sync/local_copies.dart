@@ -1,0 +1,111 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_data/src/local/document_store.dart';
+import 'package:gn_data/src/local/game_store.dart';
+import 'package:gn_data/src/local/inbox_store.dart';
+import 'package:gn_data/src/local/local_database.dart';
+import 'package:gn_data/src/remote/json.dart';
+import 'package:gn_data/src/sync/answer_rules.dart';
+
+/// The name a copy is kept under: the question, with what was asked.
+String copyName(String name, [Map<String, Object?> params = const {}]) =>
+    params.isEmpty ? name : '$name ${jsonEncode(params)}';
+
+/// A question on its way to the server.
+typedef Asked = ({
+  int order,
+  String name,
+  Map<String, Object?> params,
+  String? player,
+});
+
+/// Puts what the server answers into the database, whoever asked for it. The
+/// screens watch the database, so an answer to one shows up in all.
+final class LocalCopies {
+  LocalCopies(this.database, {Clock clock = const SystemClock()})
+    : documents = DocumentStore(database, clock: clock),
+      games = GameStore(database, clock: clock),
+      inbox = InboxStore(database);
+
+  final LocalDatabase database;
+  final DocumentStore documents;
+  final GameStore games;
+  final InboxStore inbox;
+
+  final _outdated = StreamController<String>.broadcast();
+  final _newest = <String, int>{};
+  var _order = 0;
+
+  /// Names of copies that no longer match the server, for the sync to renew.
+  Stream<String> get outdated => _outdated.stream;
+
+  /// Notes that a question is being asked, by [player].
+  Asked asking(String name, Map<String, Object?> params, String? player) =>
+      (order: ++_order, name: name, params: params, player: player);
+
+  /// Keeps [answer] as the copy of what was asked.
+  Future<void> keep(Asked asked, Object? answer, String? player) => write(
+    asked.player,
+    player,
+    () => _keep(copyName(asked.name, asked.params), asked, answer),
+  );
+
+  /// Takes in the answer to any other question: some hold a new copy of
+  /// something, and some change what the server would say now.
+  Future<void> answered(Asked asked, Object? answer, String? player) =>
+      write(asked.player, player, () async {
+        if (progressIn(asked.name, answer) case final progress?) {
+          await _keep('my_progress', asked, progress);
+        }
+        switch (asked.name) {
+          case 'referral_redeem':
+            await _keep('referral_info', asked, answer);
+          case 'game_card' when answer != null:
+            await keepReplay(asJson(answer), asked.player);
+        }
+        outdates[asked.name]?.forEach(_outdated.add);
+      });
+
+  /// Keeps a game with its moves, when [player] played in it.
+  Future<void> keepReplay(Json game, String? player) async {
+    final played = asList(
+      game['players'],
+      (row) => row['user_id'],
+    ).contains(player);
+    if (played && game['moves'] != null) await games.saveReplay(game);
+  }
+
+  /// Says that [names] changed on the server.
+  void changed(Iterable<String> names) => names.forEach(_outdated.add);
+
+  /// Runs [save] unless someone else, or nobody, is signed in by now. What the
+  /// last player asked for must not land in the next one's database.
+  Future<void> write(
+    String? asker,
+    String? player,
+    Future<void> Function() save,
+  ) async {
+    if (asker == null || asker != player) return;
+    try {
+      await save();
+    } on Object {
+      // A full disk, or an answer in a form this version doesn't know. The
+      // player still has the answer itself; only the copy is missing.
+    }
+  }
+
+  Future<void> _keep(String name, Asked asked, Object? answer) async {
+    // Two answers that crossed on the way: there is no telling which one the
+    // server made last, so ask once more.
+    if ((_newest[name] ?? 0) > asked.order) {
+      _outdated.add(name);
+      return;
+    }
+    _newest[name] = asked.order;
+    await documents.save(name, answer);
+  }
+
+  Future<void> dispose() => _outdated.close();
+}

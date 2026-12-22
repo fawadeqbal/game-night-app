@@ -1,11 +1,12 @@
 import 'dart:typed_data';
 
 import 'package:gn_core/gn_core.dart';
+import 'package:gn_domain/src/kept.dart';
 import 'package:gn_domain/src/profile/profile.dart';
 
 /// The player's own profile and everyone else's.
 abstract interface class ProfileRepository {
-  Future<Result<Profile>> mine();
+  Kept<Profile> mine();
 
   /// Null when there is no such player.
   Future<Result<PlayerProfile?>> player(String userId);

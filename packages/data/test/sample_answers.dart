@@ -1,0 +1,22 @@
+/// What `my_progress` answers.
+Map<String, Object?> progressAnswer({int coins = 0}) => {
+  'xp': 150,
+  'gems': 5,
+  'into': 50,
+  'coins': coins,
+  'items': <String, Object?>{},
+  'level': 2,
+  'today': '2026-12-22',
+  'topup': false,
+  'streak': 3,
+  'equipped': {'dice': 'gold'},
+  'next_day': 4,
+  'unlocked': <Object?>[],
+  'swap_cost': 'gems',
+  'challenges': <Object?>[],
+  'swaps_used': 1,
+  'best_streak': 9,
+  'boost_games': 0,
+  'claimed_today': false,
+  'freeze_needed': 1,
+};

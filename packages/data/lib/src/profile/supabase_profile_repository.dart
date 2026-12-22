@@ -23,7 +23,7 @@ final class SupabaseProfileRepository implements ProfileRepository {
   StorageFileApi get _photos => _backend.client.storage.from('avatars');
 
   @override
-  Future<Result<Profile>> mine() => _backend.rpc(
+  Kept<Profile> mine() => _backend.kept(
     'my_profile',
     decode: (json) => profileFromJson(asJson(json)),
   );
@@ -107,13 +107,17 @@ final class SupabaseProfileRepository implements ProfileRepository {
     return saved;
   }
 
-  Future<Result<void>> _use(String? path) => _backend.guard(
-    // Not `run`: it leaves nulls out, and here null means no photo.
-    () => _backend.client.rpc<void>(
-      'profile_set_avatar',
-      params: {'p_path': path},
-    ),
-  );
+  Future<Result<void>> _use(String? path) async {
+    final result = await _backend.guard(
+      // Not `run`: it leaves nulls out, and here null means no photo.
+      () => _backend.client.rpc<void>(
+        'profile_set_avatar',
+        params: {'p_path': path},
+      ),
+    );
+    if (result.isOk) _backend.copies?.changed(const {'my_profile'});
+    return result;
+  }
 
   /// Clears up a file nothing points to. If that fails, it only takes space.
   void _forget(String? path) {

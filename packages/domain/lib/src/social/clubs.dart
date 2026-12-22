@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gn_core/gn_core.dart';
+import 'package:gn_domain/src/kept.dart';
 import 'package:gn_domain/src/rooms/game_rules.dart';
 import 'package:gn_domain/src/tournaments/tournament.dart';
 
@@ -101,12 +102,12 @@ abstract class ClubStanding with _$ClubStanding {
 
 abstract interface class ClubsRepository {
   /// The club with this id, or the player's own. Null when there is none.
-  Future<Result<Club?>> club({String? id});
+  Kept<Club?> club({String? id});
   Future<Result<ClubPreview?>> preview(String code);
   Future<Result<List<ClubBadge>>> search(String text);
 
   /// This month's table, or that of [month], such as `2026-11`.
-  Future<Result<List<ClubStanding>>> standings({String? month});
+  Kept<List<ClubStanding>> standings({String? month});
 
   /// Makes a club and returns its code.
   Future<Result<String>> create({

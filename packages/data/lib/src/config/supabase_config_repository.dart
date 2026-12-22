@@ -1,4 +1,3 @@
-import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/src/remote/backend.dart';
 import 'package:gn_data/src/remote/json.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -9,8 +8,8 @@ final class SupabaseConfigRepository implements ConfigRepository {
   final Backend _backend;
 
   @override
-  Future<Result<AppConfig>> load() =>
-      _backend.rpc('app_config', decode: (json) => _config(asJson(json)));
+  Kept<AppConfig> current() =>
+      _backend.kept('app_config', decode: (json) => _config(asJson(json)));
 }
 
 AppConfig _config(Json json) {

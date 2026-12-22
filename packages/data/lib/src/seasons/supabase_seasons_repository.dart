@@ -11,7 +11,7 @@ final class SupabaseSeasonsRepository implements SeasonsRepository {
   final Backend _backend;
 
   @override
-  Future<Result<RankedSeason>> current() => _backend.rpc(
+  Kept<RankedSeason> current() => _backend.kept(
     'my_ranked',
     decode: (answer) {
       final json = asJson(answer);
@@ -30,18 +30,18 @@ final class SupabaseSeasonsRepository implements SeasonsRepository {
   );
 
   @override
-  Future<Result<List<SeasonRow>>> standings({
+  Kept<List<SeasonRow>> standings({
     String? season,
     bool friendsOnly = false,
     int limit = 100,
-  }) => _backend.rpc(
+  }) => _backend.kept(
     'season_standings',
     params: {'p_season': season, 'p_friends': friendsOnly, 'p_limit': limit},
     decode: (json) => asList(json, _row),
   );
 
   @override
-  Future<Result<List<PastSeason>>> history({int limit = 12}) => _backend.rpc(
+  Kept<List<PastSeason>> history({int limit = 12}) => _backend.kept(
     'season_history',
     params: {'p_limit': limit},
     decode: (json) => asList(json, (row) {
@@ -58,35 +58,45 @@ final class SupabaseSeasonsRepository implements SeasonsRepository {
   );
 
   @override
-  Future<Result<SeasonRules>> rules() => _backend.guard(() async {
-    final (rewards, config) = await (
-      _backend.client.from('season_rewards').select(),
-      _backend.client
-          .from('season_config')
-          .select('min_games, carry_pct, carry_max')
-          .single(),
-    ).wait;
-    return SeasonRules(
-      rewards: Map.fromEntries(
-        asList(rewards, (row) => MapEntry(_tier(row), moneyFromJson(row))),
-      ),
-      minGames: config.integer('min_games'),
-      carryPercent: config.integer('carry_pct'),
-      carryMost: config.integer('carry_max'),
-    );
-  });
+  Kept<SeasonRules> rules() => _backend.kept(
+    'season_rules',
+    fetch: () async {
+      final (rewards, config) = await (
+        _backend.client.from('season_rewards').select(),
+        _backend.client
+            .from('season_config')
+            .select('min_games, carry_pct, carry_max')
+            .single(),
+      ).wait;
+      return {...config, 'rewards': rewards};
+    },
+    decode: (answer) {
+      final json = asJson(answer);
+      return SeasonRules(
+        rewards: Map.fromEntries(
+          asList(
+            json['rewards'],
+            (row) => MapEntry(_tier(row), moneyFromJson(row)),
+          ),
+        ),
+        minGames: json.integer('min_games'),
+        carryPercent: json.integer('carry_pct'),
+        carryMost: json.integer('carry_max'),
+      );
+    },
+  );
 
   @override
   Future<Result<List<SeasonResult>>> news() =>
       _backend.rpc('season_news', decode: (json) => asList(json, _result));
 
   @override
-  Future<Result<List<LeaderboardRow>>> leaderboard(
+  Kept<List<LeaderboardRow>> leaderboard(
     GameKind game, {
     DateTime? since,
     LeaderboardScope scope = LeaderboardScope.all,
     int? results,
-  }) => _backend.rpc(
+  }) => _backend.kept(
     'leaderboard',
     params: {
       'p_game': game.id,
@@ -110,7 +120,7 @@ final class SupabaseSeasonsRepository implements SeasonsRepository {
   );
 
   @override
-  Future<Result<Map<int, int>>> doubleSixLengths() => _backend.rpc(
+  Kept<Map<int, int>> doubleSixLengths() => _backend.kept(
     'leaderboard_results',
     params: {'p_game': GameKind.doubleSix.id},
     decode: (json) => Map.fromEntries(

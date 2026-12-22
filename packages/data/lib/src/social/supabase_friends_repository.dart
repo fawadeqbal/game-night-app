@@ -11,21 +11,15 @@ final class SupabaseFriendsRepository implements FriendsRepository {
   final Backend _backend;
 
   @override
-  Future<Result<List<Person>>> all() => _people('friends_list');
+  Kept<List<Person>> all() => _backend.kept('friends_list', decode: _people);
 
   @override
-  Future<Result<List<Person>>> suggestions() => _people('friend_suggestions');
+  Kept<List<Person>> suggestions() =>
+      _backend.kept('friend_suggestions', decode: _people);
 
   @override
   Future<Result<List<Person>>> search(String name) =>
-      _people('player_search', {'p_q': name});
-
-  Future<Result<List<Person>>> _people(String name, [Json params = const {}]) =>
-      _backend.rpc(
-        name,
-        params: params,
-        decode: (json) => asList(json, _person),
-      );
+      _backend.rpc('player_search', params: {'p_q': name}, decode: _people);
 
   @override
   Future<Result<Person?>> byCode(String code) => _backend.rpc(
@@ -53,15 +47,16 @@ final class SupabaseFriendsRepository implements FriendsRepository {
       _backend.run('friend_remove', {'p_user': userId});
 
   @override
-  Future<Result<List<GameInvite>>> invites() => _backend.guard(() async {
-    final rows = await _backend.client
+  Kept<List<GameInvite>> invites() => _backend.kept(
+    'game_invites',
+    fetch: () => _backend.client
         .from('game_invites')
         .select()
-        .eq('to_id', _backend.client.auth.currentUser!.id)
+        .eq('to_id', _backend.playerId!)
         .order('created_at', ascending: false)
-        .limit(20);
-    return asList(
-      rows,
+        .limit(20),
+    decode: (json) => asList(
+      json,
       (row) => GameInvite(
         id: row.text('id'),
         fromId: row.text('from_id'),
@@ -72,8 +67,8 @@ final class SupabaseFriendsRepository implements FriendsRepository {
         at: row.time('created_at'),
         dismissed: row['dismissed_at'] != null,
       ),
-    );
-  });
+    ),
+  );
 
   @override
   Future<Result<void>> invite(String userId, {required String code}) =>
@@ -88,7 +83,7 @@ final class SupabaseFriendsRepository implements FriendsRepository {
       _backend.run('invite_dismiss', {'p_id': inviteId});
 
   @override
-  Future<Result<List<LiveGame>>> gamesToWatch() => _backend.rpc(
+  Kept<List<LiveGame>> gamesToWatch() => _backend.kept(
     'room_watch_list',
     decode: (json) => asList(
       json,
@@ -120,6 +115,8 @@ final class SupabaseFriendsRepository implements FriendsRepository {
     (table: 'game_invites', column: 'to_id'),
   ]);
 }
+
+List<Person> _people(Object? json) => asList(json, _person);
 
 Person _person(Json row) => Person(
   userId: row.text('user_id'),

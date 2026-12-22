@@ -53,7 +53,7 @@ void main() {
       );
 
   test('reads everything the player has earned', () async {
-    final progress = (await answering(_progress).load()).value;
+    final progress = (await answering(_progress).mine().load()).value;
     expect(progress.balance, const Money(coins: 25, gems: 5));
     expect(progress.claimedToday, isFalse);
     expect(progress.nextRewardDay, 4);

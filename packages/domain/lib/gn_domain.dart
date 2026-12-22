@@ -10,6 +10,7 @@ export 'src/economy/rewards.dart';
 export 'src/economy/store.dart';
 export 'src/game_kind.dart';
 export 'src/history/game_record.dart';
+export 'src/kept.dart';
 export 'src/profile/profile.dart';
 export 'src/profile/profile_repository.dart';
 export 'src/progress/progress.dart';

@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/src/game_kind.dart';
+import 'package:gn_domain/src/kept.dart';
 import 'package:gn_domain/src/profile/profile.dart';
 import 'package:gn_domain/src/progress/progress.dart';
 
@@ -114,22 +115,22 @@ enum LeaderboardScope {
 
 /// Ranked seasons and leaderboards.
 abstract interface class SeasonsRepository {
-  Future<Result<RankedSeason>> current();
+  Kept<RankedSeason> current();
 
   /// This season's table, or an earlier one's.
-  Future<Result<List<SeasonRow>>> standings({
+  Kept<List<SeasonRow>> standings({
     String? season,
     bool friendsOnly = false,
     int limit = 100,
   });
-  Future<Result<List<PastSeason>>> history({int limit = 12});
-  Future<Result<SeasonRules>> rules();
+  Kept<List<PastSeason>> history({int limit = 12});
+  Kept<SeasonRules> rules();
 
   /// Seasons that ended since the player last asked. Each is told once.
   Future<Result<List<SeasonResult>>> news();
 
   /// [results] is for Double Six: only games to that many results.
-  Future<Result<List<LeaderboardRow>>> leaderboard(
+  Kept<List<LeaderboardRow>> leaderboard(
     GameKind game, {
     DateTime? since,
     LeaderboardScope scope = LeaderboardScope.all,
@@ -137,5 +138,5 @@ abstract interface class SeasonsRepository {
   });
 
   /// How many Double Six games were played to each number of results.
-  Future<Result<Map<int, int>>> doubleSixLengths();
+  Kept<Map<int, int>> doubleSixLengths();
 }

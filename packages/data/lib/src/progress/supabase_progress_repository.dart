@@ -9,8 +9,8 @@ final class SupabaseProgressRepository implements ProgressRepository {
   final Backend _backend;
 
   @override
-  Future<Result<Progress>> load() =>
-      _backend.rpc('my_progress', decode: progressFromJson);
+  Kept<Progress> mine() =>
+      _backend.kept('my_progress', decode: progressFromJson);
 
   @override
   Future<Result<DailyReward>> claimDaily() => _backend.rpc(
@@ -39,24 +39,33 @@ final class SupabaseProgressRepository implements ProgressRepository {
   );
 
   @override
-  Future<Result<List<WalletEntry>>> wallet({int? before}) => _backend.rpc(
+  Stream<List<WalletEntry>> watchWallet() => _backend.copies!.inbox
+      .watchWallet()
+      .map((rows) => [for (final row in rows) _walletEntry(row.body)]);
+
+  @override
+  Future<Result<List<WalletEntry>>> wallet({int? before}) async =>
+      (await walletPage(before: before))
+          .map((rows) => asList(rows, _walletEntry));
+
+  /// The same page as the server sent it, for the sync.
+  Future<Result<List<Json>>> walletPage({int? before}) => _backend.rpc(
     'wallet_history',
     params: {'p_before': before},
-    decode: (json) => asList(
-      json,
-      (row) => WalletEntry(
-        id: row.integer('id'),
-        at: row.time('at'),
-        change: moneyFromJson(row),
-        balance: Money(
-          coins: row.integer('coins_after'),
-          gems: row.integer('gems_after'),
-        ),
-        reason: row.textOrNull('why') ?? 'other',
-      ),
-    ),
+    decode: (json) => asList(json, (row) => row),
   );
 }
+
+WalletEntry _walletEntry(Json row) => WalletEntry(
+  id: row.integer('id'),
+  at: row.time('at'),
+  change: moneyFromJson(row),
+  balance: Money(
+    coins: row.integer('coins_after'),
+    gems: row.integer('gems_after'),
+  ),
+  reason: row.textOrNull('why') ?? 'other',
+);
 
 /// The `coins` and `gems` of [json].
 Money moneyFromJson(Json json) =>
