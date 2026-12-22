@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
+import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
+import 'package:gn_design_system/src/results/count_up.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -48,7 +50,7 @@ class RewardsCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          _TileGrid(tiles),
+          RewardGrid(tiles),
           if (lines.isNotEmpty) const SizedBox(height: 4),
           for (final line in lines)
             Container(
@@ -72,9 +74,10 @@ class RewardsCard extends StatelessWidget {
   }
 }
 
-/// `repeat(auto-fit, minmax(96px, 1fr))`, 8 px apart.
-class _TileGrid extends StatelessWidget {
-  const _TileGrid(this.tiles);
+/// Reward tiles in as many columns as fit
+/// (`repeat(auto-fit, minmax(96px, 1fr))`, 8 px apart).
+class RewardGrid extends StatelessWidget {
+  const RewardGrid(this.tiles, {super.key});
 
   final List<Widget> tiles;
 
@@ -112,34 +115,51 @@ class _TileGrid extends StatelessWidget {
 }
 
 /// What a [RewardTile] is for, which sets its colours.
-enum RewardKind { coins, gems, ranked, rankedLoss }
+enum RewardKind { coins, gems, ranked, rankedLoss, title }
 
 /// One reward (`.rw`): an icon, the amount and what it is.
 class RewardTile extends StatelessWidget {
   const RewardTile({
     required this.kind,
-    required this.value,
+    required String this.value,
     required this.label,
     this.icon,
     super.key,
-  });
+  }) : amount = null;
+
+  /// Runs up to [amount], with its sign.
+  const RewardTile.count({
+    required this.kind,
+    required int this.amount,
+    required this.label,
+    this.icon,
+    super.key,
+  }) : value = null;
 
   final RewardKind kind;
-  final String value;
+  final String? value;
+  final int? amount;
   final String label;
 
   /// 26 px; it takes the tile's ink.
   final Widget? icon;
+
+  static String _signed(int n) => '${n > 0 ? '+' : ''}${formatShort(n)}';
 
   @override
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
     final (fill, ink) = switch (kind) {
       RewardKind.coins => (c.soft, mixSrgb(GameColors.goldEdge, c.ink, .8)),
-      RewardKind.gems => (c.soft, c.ink),
+      RewardKind.gems || RewardKind.title => (c.soft, c.ink),
       RewardKind.ranked => (c.accentSoft, c.accentText),
       RewardKind.rankedLoss => (c.accentSoft, c.bad),
     };
+    final style = GameType.display(
+      // A word needs more room than a number.
+      kind == RewardKind.title ? 17 : 24,
+      letterSpacing: 0,
+    ).copyWith(height: 1, color: ink);
     return _Tile(
       fill: fill,
       label: label,
@@ -150,13 +170,10 @@ class RewardTile extends StatelessWidget {
             data: IconThemeData(color: c.ink, size: 26),
             child: icon!,
           ),
-        Text(
-          value,
-          style: GameType.display(
-            24,
-            letterSpacing: 0,
-          ).copyWith(height: 1, color: ink),
-        ),
+        if (amount case final amount?)
+          CountUp(amount, format: _signed, style: style)
+        else
+          Text(value ?? '', textAlign: TextAlign.center, style: style),
       ],
     );
   }

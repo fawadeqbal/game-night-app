@@ -52,17 +52,17 @@ class ScreenBar extends StatelessWidget {
         child: Container(
           constraints: BoxConstraints(minHeight: height + insets.top),
           padding: EdgeInsetsDirectional.fromSTEB(
-            most(4, width * .04 - 12, startInset),
-            insets.top + 6,
+            most(2, width * .04 - 14, startInset),
+            insets.top + 4,
             most(12, width * .04, endInset),
-            6,
+            4,
           ),
           decoration: BoxDecoration(
             color: c.felt.withValues(alpha: .86),
             border: const Border(bottom: BorderSide(color: _line)),
           ),
           child: Row(
-            spacing: Space.x4,
+            spacing: 2,
             children: [
               Pressable(
                 label: MaterialLocalizations.of(context).backButtonTooltip,
@@ -70,6 +70,8 @@ class ScreenBar extends StatelessWidget {
                 builder: (context, {required pressed}) => Container(
                   width: 44,
                   height: 44,
+                  // 44 px as on the web, in a 48 px target.
+                  margin: const EdgeInsets.all(2),
                   decoration: BoxDecoration(
                     color: pressed ? _pressed : null,
                     borderRadius: BorderRadius.circular(14),

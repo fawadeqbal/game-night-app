@@ -60,6 +60,23 @@ final class Motion {
   /// The level bar filling after a game: 1 s, starting .3 s in.
   Duration get levelFill => _d(1300);
 
+  /// Amounts running up to what was won: 1.3 s, quick at first.
+  Duration get countUp => _d(1300);
+  Curve get countUpCurve => Curves.easeOutCubic;
+
+  /// A big moment popping in, its headline just after: .7 s in all.
+  Duration get momentEntrance => _d(700);
+  Curve get momentCurve => const Cubic(.2, 1.5, .4, 1);
+
+  /// Behind a big moment: the glow's breath, one turn of the rays, and the
+  /// beat of its button.
+  Duration get momentGlow => _d(2000);
+  Duration get momentRays => _d(14000);
+  Duration get momentBeat => _d(1400);
+
+  /// The last piece of confetti has landed.
+  Duration get confetti => _d(4000);
+
   /// Loading blocks fading out and back: 1.2 s each way.
   Duration get skeleton => _d(1200);
 
