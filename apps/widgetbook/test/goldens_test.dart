@@ -11,6 +11,10 @@ const _width = 390.0;
 /// each piece is to the web is checked at full size, in design_system.
 const _scale = .5;
 
+/// The premium boards differ only where a table is drawn from pictures. The
+/// games show those, in the app's `premium_looks_test.dart`.
+final _boards = Board.values.where((board) => board.table == null).toList();
+
 /// [entry] on one phone wide tile, themed for [board] in [mode] and with
 /// its animations at rest.
 Widget _tile(CatalogEntry entry, Board board, Brightness mode) => SizedBox(
@@ -38,6 +42,7 @@ void main() {
   setUpAll(() async {
     await loadFonts();
     await BoardGrain.tiles.load();
+    await loadAllLookArt();
   });
 
   test('every golden has its own name', () {
@@ -51,7 +56,7 @@ void main() {
       debugDisableShadows = false;
       tester.view
         ..physicalSize =
-            Size(_width * Board.values.length, entry.height * 2) * _scale
+            Size(_width * _boards.length, entry.height * 2) * _scale
         ..devicePixelRatio = _scale;
       addTearDown(tester.view.reset);
       try {
@@ -63,8 +68,7 @@ void main() {
                 for (final mode in [Brightness.light, Brightness.dark])
                   Row(
                     children: [
-                      for (final board in Board.values)
-                        _tile(entry, board, mode),
+                      for (final board in _boards) _tile(entry, board, mode),
                     ],
                   ),
               ],

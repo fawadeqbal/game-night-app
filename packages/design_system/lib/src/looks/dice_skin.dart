@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/looks/look_art.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How a die is painted (`[data-dice]`). The names are the ids in the locker.
@@ -77,9 +78,17 @@ enum DiceSkin {
     _Round(Alignment(.4, .6), [Color(0xFF5A1200), Color(0xFF1A0806)], [0, .6]),
     Color(0xFFFF7A1A),
     glow: [(8, Color(0xFFFF7A1A)), (14, Color(0xFFFF3D00))],
-  );
+  ),
+  onyx(_Plain(Color(0xFF17151B)), Color(0xFFE7BB5C), isPicture: true),
+  mughal(_Plain(Color(0xFFF7F3EA)), Color(0xFF1A3591), isPicture: true),
+  truck(_Plain(Color(0xFFFFC415)), Color(0xFFC8142A), isPicture: true);
 
-  const DiceSkin(this._fill, this.pip, {this.glow = const []});
+  const DiceSkin(
+    this._fill,
+    this.pip, {
+    this.glow = const [],
+    this.isPicture = false,
+  });
 
   /// The one with [id]. Classic for one this version doesn't know.
   factory DiceSkin.of(String? id) => values.asNameMap()[id] ?? classic;
@@ -89,6 +98,16 @@ enum DiceSkin {
 
   /// Light around the pips: how far, for a die of 92, and in what colour.
   final List<(double, Color)> glow;
+
+  /// A premium one, whose faces are pictures. Its colours show until they are
+  /// read.
+  final bool isPicture;
+
+  /// The six faces in a row.
+  LookArt? get art => isPicture ? LookArt.of(name, 'dice') : null;
+
+  /// The light round a die that shines.
+  LookArt? get shine => isPicture ? LookArt.of(name, 'shine') : null;
 
   /// The paint of a face that fills [box].
   Paint paintFor(Rect box) => _fill.paintFor(box);

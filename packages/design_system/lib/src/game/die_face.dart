@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/widgets/kept_paint.dart';
@@ -36,6 +38,7 @@ class DieFace extends StatelessWidget {
     id: (DieFace, value, lucky, skin),
     size: Size.square(size),
     painter: DieFacePainter(value: value, lucky: lucky, skin: skin),
+    art: skin.art,
   );
 }
 
@@ -59,10 +62,23 @@ class DieFacePainter extends CustomPainter {
   /// Of a die that is no plain white one.
   static const _softGloss = Color(0x59FFFFFF);
   static const _luckyGloss = Color(0x2EFFFFFF);
+  static const _luckyArt = Color(0x14FFE9AE);
 
   /// What the glow of a skin is measured on.
   static const _whole = 92;
   static const _pipShade = Color(0x99000000);
+
+  /// The face with [value] pips from a premium die's [faces], into [box].
+  static void drawArt(Canvas canvas, ui.Image faces, int value, Rect box) {
+    final side = faces.height.toDouble();
+    canvas.drawImageRect(
+      faces,
+      // A hair inside, so nothing of the next face shows at the edge.
+      Rect.fromLTWH((value - 1) * side, 0, side, side).deflate(.5),
+      box,
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -71,6 +87,11 @@ class DieFacePainter extends CustomPainter {
       Offset.zero & size,
       Radius.circular(s * .18),
     );
+    if (skin.art?.image case final faces?) {
+      drawArt(canvas, faces, value, Offset.zero & size);
+      if (lucky) canvas.drawRRect(box, Paint()..color = _luckyArt);
+      return;
+    }
     final isClassic = skin == DiceSkin.classic;
     canvas.drawRRect(
       box,

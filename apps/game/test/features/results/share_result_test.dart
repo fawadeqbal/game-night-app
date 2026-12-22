@@ -107,7 +107,7 @@ void main() {
       tester,
       _game([1, 2], [44, 31]),
       language: 'ur',
-      board: Board.values.last,
+      board: Board.arcade,
     );
     await expectLater(
       find.byType(SharedGameCard),

@@ -16,10 +16,13 @@ const Offset _middle = Offset(CarromBoard.middle, CarromBoard.middle);
 /// The empty board. It looks the same from all four sides, and its light is
 /// always from the top left of the screen.
 class CarromBoardPainter extends CustomPainter {
-  const CarromBoardPainter(this.grain);
+  const CarromBoardPainter(this.grain, {this.picture});
 
   /// Null until it is read.
   final ui.Image? grain;
+
+  /// Of a premium board, frame and all. Drawn instead of the wooden one.
+  final ui.Image? picture;
 
   static const _bed = Rect.fromLTWH(0, 0, CarromBoard.size, CarromBoard.size);
   static final _whole = _bed.inflate(carromFrame);
@@ -38,6 +41,15 @@ class CarromBoardPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (picture case final picture?) {
+      canvas.drawImageRect(
+        picture,
+        wholeOf(picture),
+        Offset.zero & size,
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+      return;
+    }
     canvas
       ..save()
       ..scale(size.width / carromUnits)
@@ -207,5 +219,6 @@ class CarromBoardPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(CarromBoardPainter old) => old.grain != grain;
+  bool shouldRepaint(CarromBoardPainter old) =>
+      old.grain != grain || old.picture != picture;
 }
