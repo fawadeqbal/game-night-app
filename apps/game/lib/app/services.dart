@@ -15,6 +15,11 @@ final class Services {
     required this.progress,
     required this.friends,
     required this.notifications,
+    required this.rewards,
+    required this.online,
+    required this.matchmaking,
+    required this.rooms,
+    required this.ongoing,
     required this.outbox,
     required this.settings,
     required this.connectivity,
@@ -29,6 +34,11 @@ final class Services {
   final ProgressRepository progress;
   final FriendsRepository friends;
   final NotificationsRepository notifications;
+  final RewardsRepository rewards;
+  final OnlineRepository online;
+  final MatchmakingRepository matchmaking;
+  final RoomsRepository rooms;
+  final OngoingRepository ongoing;
   final Outbox outbox;
   final LocalSettings settings;
 

@@ -11,9 +11,12 @@ import 'package:material_ui/material_ui.dart';
 /// `.logo`: the game's name as its title. The name stays as it is in every
 /// language.
 class GameLogo extends StatelessWidget {
-  const GameLogo({required this.size, super.key});
+  const GameLogo({required this.size, this.isSmall = false, super.key});
 
   final double size;
+
+  /// With the thinner shadow of the home screen.
+  final bool isSmall;
 
   static const _black = Color(0xFF000000);
 
@@ -23,11 +26,17 @@ class GameLogo extends StatelessWidget {
     final style = GameType.display(size).copyWith(
       height: .88,
       color: GameColors.onFelt,
-      shadows: [
-        cssTextShadow(14, 30, const Color(0x4D000000)),
-        cssTextShadow(8, 0, const Color(0x40000000)),
-        cssTextShadow(4, 0, mixOklab(felt, _black, .6)),
-      ],
+      shadows: isSmall
+          ? [
+              cssTextShadow(10, 20, const Color(0x40000000)),
+              cssTextShadow(6, 0, const Color(0x38000000)),
+              cssTextShadow(3, 0, mixOklab(felt, _black, .6)),
+            ]
+          : [
+              cssTextShadow(14, 30, const Color(0x4D000000)),
+              cssTextShadow(8, 0, const Color(0x40000000)),
+              cssTextShadow(4, 0, mixOklab(felt, _black, .6)),
+            ],
     );
     return Semantics(
       header: true,

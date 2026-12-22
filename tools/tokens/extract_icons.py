@@ -91,6 +91,12 @@ def main():
                     key += 'Icon'
                 seen[icon] = key
                 icons[key] = icon
+        # Common icons a later part of the file adds.
+        for name, svg in re.findall(r"^ICONS\.(\w+) = '(<svg .*?</svg>)'", text, re.M):
+            icon = parse(html.unescape(svg))
+            if icon and icon not in seen and name not in icons:
+                seen[icon] = name
+                icons[name] = icon
     lines = ['// Written by tools/tokens/extract_icons.py from the web app. Do not edit.', '',
              "part of 'game_icon.dart';", '', '/// The web app\'s icons.', 'abstract final class GameIcons {']
     for name, (width, stroked, filled, rounded) in icons.items():

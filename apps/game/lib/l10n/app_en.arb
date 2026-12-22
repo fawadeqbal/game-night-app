@@ -229,5 +229,107 @@
   "problemMethodOff": "Signing in this way isn't available right now.",
   "problemBanned": "This account can't play right now.",
   "problemSignedOut": "Sign in again to continue.",
-  "problemOther": "Something went wrong. Please try again."
+  "problemOther": "Something went wrong. Please try again.",
+  "rollForFun": "Roll the dice for fun",
+  "levelShort": "Lv {level}",
+  "@levelShort": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "walletHas": "Wallet: {coins} coins, {gems} gems",
+  "@walletHas": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      },
+      "gems": {
+        "type": "int"
+      }
+    }
+  },
+  "menu": "Menu",
+  "liveOnline": "online",
+  "liveInGames": "in games",
+  "liveOpenRooms": "open rooms",
+  "rooms": "Rooms",
+  "join": "Join",
+  "inviteBoth": "Invite friends, you both win",
+  "inviteVerb": "Invite",
+  "saveProgress": "Save your progress",
+  "save": "Save",
+  "hideForNow": "Hide for now",
+  "hiddenForDays": "Hidden for 3 days. Save any time from your profile.",
+  "hideThis": "Hide this",
+  "joinTitle": "Join a game",
+  "joinBody": "Type the 6-letter code of a room or tournament, or paste the invite link a friend sent you.",
+  "joinCodeLabel": "Room or tournament code, or invite link",
+  "joinCodeWrong": "Codes have 6 letters and numbers.",
+  "browseOpenRooms": "Browse open rooms",
+  "gameInProgress": "Game in progress",
+  "waitingInLobby": "Waiting in the lobby",
+  "lookingForPlayer": "Looking for a player",
+  "open": "Open",
+  "cancelSearch": "Cancel the search",
+  "searchCancelled": "Search cancelled",
+  "stageFinal": "final",
+  "stageSemi": "semi-final",
+  "stageQuarter": "quarter-final",
+  "stageRound": "round {round}",
+  "@stageRound": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "stageMatchday": "matchday {round}",
+  "@stageMatchday": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "matchReady": "Your {stage} is ready",
+  "@matchReady": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "matchOn": "Your {stage} is on",
+  "@matchOn": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "liveNow": "Live now · {tournament} · {stage}",
+  "@liveNow": {
+    "placeholders": {
+      "tournament": {
+        "type": "String"
+      },
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "versus": "{first} vs {second}",
+  "@versus": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "watch": "Watch"
 }

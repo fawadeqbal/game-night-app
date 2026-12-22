@@ -1,0 +1,100 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/services.dart';
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_domain/gn_domain.dart';
+
+/// Whether the phone has a connection.
+final isOnlineProvider = NotifierProvider<IsOnlineNotifier, bool>(
+  IsOnlineNotifier.new,
+);
+
+final class IsOnlineNotifier extends Notifier<bool> {
+  @override
+  bool build() {
+    final connectivity = ref.watch(servicesProvider).connectivity;
+    final changes = connectivity.watch().listen((isOnline) => state = isOnline);
+    ref.onDispose(changes.cancel);
+    return connectivity.isOnline;
+  }
+}
+
+/// Everyone who has the game open. Null until it is known. The app listens as
+/// long as someone is signed in, which is what makes them online to others.
+final onlineProvider = StreamProvider<Online?>((ref) {
+  final id = ref.watch(accountProvider.select((account) => account?.id));
+  return id == null
+      ? Stream.value(null)
+      : ref.watch(servicesProvider).online.watch();
+});
+
+/// Open rooms and searches for each game, asked again when people come, go or
+/// do something else, and now and then. Runs while a screen shows it.
+final trafficProvider =
+    NotifierProvider.autoDispose<TrafficNotifier, List<GameTraffic>?>(
+      TrafficNotifier.new,
+    );
+
+final class TrafficNotifier extends Notifier<List<GameTraffic>?> {
+  static const _least = Duration(seconds: 4);
+  static const _most = Duration(seconds: 15);
+
+  Timer? _next;
+  bool _isSoon = false;
+
+  @override
+  List<GameTraffic>? build() {
+    ref
+      ..watch(accountProvider.select((account) => account?.id))
+      ..listen(onlineProvider, (_, _) => _soon())
+      ..onDispose(() => _next?.cancel());
+    // A new build starts over.
+    _isSoon = false;
+    if (ref.watch(isOnlineProvider)) unawaited(Future(_ask));
+    return null;
+  }
+
+  void _soon() {
+    if (_isSoon || _next == null) return;
+    _isSoon = true;
+    _next?.cancel();
+    _next = Timer(_least, _ask);
+  }
+
+  Future<void> _ask() async {
+    if (!ref.mounted) return;
+    _isSoon = false;
+    _next?.cancel();
+    _next = Timer(_most, _ask);
+    final result = await ref.read(servicesProvider).matchmaking.traffic();
+    if (!ref.mounted) return;
+    if (result case Ok(:final value)) state = value;
+  }
+}
+
+/// How busy the game is, or one [GameKind] of it. Null while it isn't known.
+typedef LiveNow = ({int online, int playing, int searching, int openRooms});
+
+final liveNowProvider = Provider.autoDispose.family<LiveNow?, GameKind?>((
+  ref,
+  game,
+) {
+  final online = ref.watch(isOnlineProvider)
+      ? ref.watch(onlineProvider).value
+      : null;
+  final traffic = ref.watch(trafficProvider) ?? const [];
+  if (online == null) return null;
+  int sum(int Function(GameTraffic traffic) of) => traffic
+      .where((t) => game == null || t.game == game)
+      .fold(0, (total, t) => total + of(t));
+  final searching = online.searching(game: game);
+  // Phones on an older version only show up in the database.
+  final waiting = sum((t) => t.searching);
+  return (
+    online: online.count(game: game),
+    playing: online.playing(game: game),
+    searching: searching > waiting ? searching : waiting,
+    openRooms: sum((t) => t.openRooms),
+  );
+});

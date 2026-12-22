@@ -117,3 +117,11 @@ RoomStatus _status(Json row) => RoomStatus.values.byName(row.text('status'));
 
 RoomKind _kind(Json row) =>
     RoomKind.values.asNameMap()[row['kind']] ?? RoomKind.casual;
+
+Ongoing ongoingRoomFromRow(Json row) => Ongoing.room(
+  id: row.text('id'),
+  code: row.text('code'),
+  name: row.text('name'),
+  status: _status(row),
+  kind: _kind(row),
+);

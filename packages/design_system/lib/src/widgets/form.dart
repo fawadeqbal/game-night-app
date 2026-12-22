@@ -24,6 +24,8 @@ class GameField extends StatelessWidget {
     this.autofill = const [],
     this.capitalization = TextCapitalization.none,
     this.onSubmitted,
+    this.formatters = const [],
+    this.isCode = false,
     super.key,
   });
 
@@ -31,6 +33,10 @@ class GameField extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode? focusNode;
   final String? hint;
+  final List<TextInputFormatter> formatters;
+
+  /// `.codein`: a code friends share, in big letters without a label above.
+  final bool isCode;
   final bool autofocus;
   final bool enabled;
   final int? maxLength;
@@ -43,23 +49,26 @@ class GameField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
-    final isEmail = keyboard == TextInputType.emailAddress;
-    final style = GameType.body(FontSizes.base, weight: GameFonts.bold);
+    final isPlain = isCode || keyboard == TextInputType.emailAddress;
+    final style = isCode
+        ? GameType.display(FontSizes.h1L, letterSpacing: .2)
+        : GameType.body(FontSizes.base, weight: GameFonts.bold);
     return Padding(
       padding: const EdgeInsets.only(bottom: Space.x14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Space.x6,
         children: [
-          ExcludeSemantics(
-            child: Text(
-              label,
-              style: GameType.body(
-                FontSizes.bodyL,
-                weight: GameFonts.extraBold,
-              ).copyWith(color: c.ink),
+          if (!isCode)
+            ExcludeSemantics(
+              child: Text(
+                label,
+                style: GameType.body(
+                  FontSizes.bodyL,
+                  weight: GameFonts.extraBold,
+                ).copyWith(color: c.ink),
+              ),
             ),
-          ),
           Semantics(
             label: label,
             child: TextField(
@@ -71,9 +80,11 @@ class GameField extends StatelessWidget {
               textInputAction: action,
               autofillHints: autofill,
               textCapitalization: capitalization,
-              autocorrect: !isEmail,
-              enableSuggestions: !isEmail,
+              autocorrect: !isPlain,
+              enableSuggestions: !isPlain,
+              textAlign: isCode ? TextAlign.center : TextAlign.start,
               inputFormatters: [
+                ...formatters,
                 if (maxLength != null)
                   LengthLimitingTextInputFormatter(maxLength),
               ],
@@ -83,7 +94,7 @@ class GameField extends StatelessWidget {
               decoration: _box(
                 c,
                 hint: hint,
-                hintStyle: style.copyWith(color: _hint),
+                hintStyle: style.copyWith(color: isCode ? c.line : _hint),
                 padding: (HitTarget.input - FontSizes.base * 1.5) / 2,
               ),
             ),

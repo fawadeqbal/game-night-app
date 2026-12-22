@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 /// Screens keep the web's size for each element; these are the only sizes.
 abstract final class FontSizes {
   static const double caption = 11;
+  static const double chip = 11.5;
   static const double small = 12;
+  static const double dock = 12.5;
   static const double label = 13;
   static const double body = 14;
   static const double bodyL = 15;

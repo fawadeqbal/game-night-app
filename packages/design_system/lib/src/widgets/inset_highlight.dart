@@ -8,18 +8,22 @@ class InsetHighlight extends CustomPainter {
     required this.radius,
     required this.color,
     this.depth = 2,
+    this.inset = 0,
   });
 
   final double radius;
   final Color color;
   final double depth;
 
+  /// How far in from the edge, such as inside a border.
+  final double inset;
+
   @override
   void paint(Canvas canvas, Size size) {
     final box = RRect.fromRectAndRadius(
       Offset.zero & size,
       Radius.circular(radius),
-    );
+    ).deflate(inset);
     final band = Path.combine(
       PathOperation.difference,
       Path()..addRRect(box),
@@ -30,7 +34,10 @@ class InsetHighlight extends CustomPainter {
 
   @override
   bool shouldRepaint(InsetHighlight old) =>
-      old.radius != radius || old.color != color || old.depth != depth;
+      old.radius != radius ||
+      old.color != color ||
+      old.depth != depth ||
+      old.inset != inset;
 }
 
 /// [InsetHighlight] as a decoration, for [Container.foregroundDecoration].

@@ -136,12 +136,20 @@ class XpBar extends StatelessWidget {
 
 /// A count bubble (`.tiles .badge`, `.ib .dot`): gold pill with a number.
 class CountBadge extends StatelessWidget {
-  const CountBadge({required this.count, this.size = 22, super.key});
+  const CountBadge({
+    required this.count,
+    this.size = 22,
+    this.hasRing = false,
+    super.key,
+  });
 
   final int count;
 
   /// 22 on menu tiles, 16 on icon buttons.
   final double size;
+
+  /// A ring of the felt, so it stands off what it sits on.
+  final bool hasRing;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -151,6 +159,9 @@ class CountBadge extends StatelessWidget {
     decoration: BoxDecoration(
       color: GameColors.gold,
       borderRadius: BorderRadius.circular(Radii.pill),
+      boxShadow: hasRing
+          ? [BoxShadow(color: GameColors.of(context).felt, spreadRadius: 3)]
+          : null,
     ),
     child: Text(
       count > 99 ? '99+' : '$count',
