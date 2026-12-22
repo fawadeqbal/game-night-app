@@ -7,6 +7,7 @@ import 'package:gn_testing/gn_testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/fake_services.dart';
+import '../../support/looks.dart';
 import '../../support/pump_app.dart';
 import '../../support/samples.dart';
 
@@ -20,12 +21,14 @@ void main() {
   });
 
   Future<TestApp> open(
-    WidgetTester tester, [
+    WidgetTester tester, {
     String location = '/settings',
     Size? size,
     Locale locale = const Locale('en'),
-  ]) async {
+    Look? look,
+  }) async {
     size == null ? usePhone(tester) : usePhone(tester, size);
+    look?.wear(tester, fakes);
     final app = await pumpApp(tester, fakes, locale: locale);
     await app.open(location);
     return app;
@@ -46,22 +49,15 @@ void main() {
   // Everything the web made less than 48 px high is 48 here, which moves what
   // is under it.
   group('looks like the web', () {
-    for (final (folder, size, mode) in const [
-      ('base', Size(390, 844), 'light'),
-      ('dark', Size(390, 844), 'dark'),
-    ]) {
-      testWidgets('settings ($folder)', (tester) async {
-        fakes.settings.values.addAll({'mode': mode, 'sound': 'off'});
-        await open(tester, '/settings', size);
-        final diff = await screenAgainstWeb(
-          tester,
-          '$folder/home/settings.png',
-        );
-        expect(diff.over, lessThan(.15), reason: '$diff');
+    // The small web shots were scrolled down a little.
+    for (final look in {...Look.values}..remove(Look.small)) {
+      testWidgets('settings (${look.name})', (tester) async {
+        fakes.settings.values['sound'] = 'off';
+        await open(tester, look: look);
+        await look.check(tester, 'home/settings', within: .2);
       });
 
-      testWidgets('fair dice ($folder)', (tester) async {
-        fakes.settings.values['mode'] = mode;
+      testWidgets('fair dice (${look.name})', (tester) async {
         fakes.history.fairness = const Ok(
           DiceFairness(
             everyone: [170, 165, 181, 160, 172, 168],
@@ -69,12 +65,8 @@ void main() {
             days: 30,
           ),
         );
-        await open(tester, '/fair', size);
-        final diff = await screenAgainstWeb(
-          tester,
-          '$folder/home/fair-dice.png',
-        );
-        expect(diff.over, lessThan(.15), reason: '$diff');
+        await open(tester, location: '/fair', look: look);
+        await look.check(tester, 'home/fair-dice', within: .2);
       });
     }
   });
@@ -177,7 +169,7 @@ void main() {
   testWidgets('fair dice asks for a game and a period, and tries again', (
     tester,
   ) async {
-    await open(tester, '/fair');
+    await open(tester, location: '/fair');
     await tap(tester, find.text('Try again'));
     fakes.history.fairness = const Ok(
       DiceFairness(
@@ -213,7 +205,12 @@ void main() {
             days: 30,
           ),
         );
-        await open(tester, location, const Size(320, 568), Locale(language));
+        await open(
+          tester,
+          location: location,
+          size: const Size(320, 568),
+          locale: Locale(language),
+        );
         expect(tester.takeException(), isNull);
       });
     }

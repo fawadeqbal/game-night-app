@@ -7,6 +7,7 @@ import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_testing/gn_testing.dart';
 
 import '../../support/fake_services.dart';
+import '../../support/looks.dart';
 import '../../support/pump_app.dart';
 import '../../support/samples.dart';
 
@@ -42,11 +43,7 @@ void main() {
   }
 
   group('looks like the web', () {
-    for (final (folder, size) in const [
-      ('base', Size(390, 844)),
-      ('small', Size(375, 667)),
-      ('large', Size(412, 915)),
-    ]) {
+    for (final look in Look.values) {
       for (final (name, progress, activities) in [
         ('new-player', sampleProgress(coins: 0, level: 1), 0),
         (
@@ -55,7 +52,7 @@ void main() {
           1,
         ),
       ]) {
-        testWidgets('$name ($folder)', (tester) async {
+        testWidgets('$name (${look.name})', (tester) async {
           fakes.progress.kept.value = progress;
           fakes.notifications.counts.value = WaitingCounts(
             activities: activities,
@@ -63,11 +60,11 @@ void main() {
           fakes.online.everyone.value = const Online({
             'ali': Doing(DoingWhat.menu),
           });
-          await open(tester, size);
-          final diff = await screenAgainstWeb(tester, '$folder/home/$name.png');
+          look.wear(tester, fakes);
+          await pumpApp(tester, fakes);
           // The dice lie another way each time they are shot, and the web leaves
           // two pixels more under the dock on some phones.
-          expect(diff.over, lessThan(.085), reason: '$diff');
+          await look.check(tester, 'home/$name', within: .085);
         });
       }
     }

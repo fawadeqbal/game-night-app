@@ -6,12 +6,15 @@ import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_testing/gn_testing.dart';
 
 import '../../support/fake_services.dart';
+import '../../support/looks.dart';
 import '../../support/pump_app.dart';
+import '../../support/samples.dart';
 
 const _newPlayer = Account(id: 'new', isGuest: false);
 
 /// Each shot of the web's sign-in, and how to get there.
 final _states = <String, (Account?, Future<void> Function(_Walk))>{
+  'email': (null, (_) async {}),
   'email-invalid': (
     null,
     (walk) async {
@@ -32,6 +35,15 @@ final _states = <String, (Account?, Future<void> Function(_Walk))>{
       await walk.type('000000');
     },
   ),
+  'guest-welcome': (
+    null,
+    (walk) async {
+      await walk.tester.ensureVisible(find.text('Play as guest'));
+      await walk.tester.pumpAndSettle();
+      await walk.tap('Play as guest');
+    },
+  ),
+  'guest-save': (guest, (walk) => walk.tap('Save')),
   'name': (_newPlayer, (_) async {}),
   'name-empty': (
     _newPlayer,
@@ -70,23 +82,34 @@ void main() {
   setUpAll(loadFonts);
 
   for (final MapEntry(key: name, value: (account, steps)) in _states.entries) {
-    for (final (folder, size) in const [
-      ('base', Size(390, 844)),
-      ('small', Size(375, 667)),
-      ('large', Size(412, 915)),
-    ]) {
-      testWidgets('$name looks like the web ($folder)', (tester) async {
-        usePhone(tester, size);
+    for (final look in Look.values) {
+      // The web leaves the logo out and the bottom empty here. The app doesn't.
+      if (name == 'guest-welcome' && look == Look.small) continue;
+      testWidgets('$name looks like the web (${look.name})', (tester) async {
         final fakes = FakeServices(account: account);
+        fakes.progress.kept.value = sampleProgress();
+        look.wear(tester, fakes);
+        fakes.online.everyone.value = const Online({
+          'guest': Doing(DoingWhat.menu),
+        });
+        // New players and guests have no other board yet.
+        if (account != null || name == 'guest-welcome') {
+          fakes.settings.values['board'] = 'classic';
+        }
         await pumpApp(tester, fakes);
         await steps(_Walk(tester, fakes));
         await tester.pumpAndSettle();
-        final diff = await screenAgainstWeb(tester, '$folder/auth/$name.png');
         // The dice lie another way each time they are shot.
-        expect(
-          diff.over,
-          lessThan(account == null ? .05 : .02),
-          reason: '$diff',
+        await look.check(
+          tester,
+          'auth/$name',
+          within: switch (name) {
+            // The guest has another number, and the web's first field is ready
+            // to type in.
+            'guest-welcome' => .1,
+            'guest-save' => .07,
+            _ => account == null ? .05 : .02,
+          },
         );
       });
     }
