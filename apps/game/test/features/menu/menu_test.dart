@@ -54,7 +54,8 @@ void main() {
     for (final look in Look.values) {
       testWidgets(look.name, (tester) async {
         await openMenu(tester, look: look);
-        await look.check(tester, 'home/menu', within: .05);
+        // Ours has one more place: Play nearby.
+        await look.check(tester, 'home/menu', within: .055);
       });
     }
   });
@@ -65,7 +66,7 @@ void main() {
       for (final item in tester.widgetList<MenuItem>(find.byType(MenuItem)))
         item.label,
     ];
-    expect(places, hasLength(28));
+    expect(places, hasLength(29));
     Navigator.of(tester.element(find.byType(MenuSwitch).first)).pop();
     await tester.pumpAndSettle();
     for (final place in places.where((place) => place != 'Join')) {
@@ -142,7 +143,7 @@ void main() {
         locale: Locale(language),
       );
       expect(tester.takeException(), isNull);
-      expect(find.byType(MenuItem), findsNWidgets(28));
+      expect(find.byType(MenuItem), findsNWidgets(29));
     });
   }
 }

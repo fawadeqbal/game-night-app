@@ -4,10 +4,14 @@ import 'dart:io';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
+import 'package:game_night/bootstrap/phone_local_network.dart';
+import 'package:game_night/bootstrap/phone_nearby_radio.dart';
 import 'package:game_night/bootstrap/phone_sharing.dart';
 import 'package:game_night/bootstrap/secure_session_store.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
+import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_nearby/gn_nearby.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -24,6 +28,10 @@ Future<Services> liveServices(CrashReporter crash) async {
     sessions: const SecureSessionStore(),
     connectivity: connectivity,
     sharing: const PhoneSharing(),
+    nearby: EveryWay([
+      WifiTransport(const PhoneLocalNetwork()),
+      if (Platform.isAndroid) RadioTransport(const PhoneNearbyRadio()),
+    ]),
     keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
   );
 }
@@ -37,6 +45,7 @@ Future<Services> servicesOver(
   required SessionStore sessions,
   required Connectivity connectivity,
   required Sharing sharing,
+  required NearbyTransport nearby,
   required Future<void> Function({required bool on}) keepAwake,
 }) async {
   final backend = Backend.connect(config, copies: LocalCopies(database));
@@ -61,6 +70,7 @@ Future<Services> servicesOver(
     rooms: rooms,
     roomChannels: SupabaseRoomChannels(backend, rooms),
     moves: SupabaseGameMoves(backend),
+    nearby: nearby,
     ongoing: SupabaseOngoingRepository(backend),
     tournaments: SupabaseTournamentsRepository(backend),
     clubs: SupabaseClubsRepository(backend),

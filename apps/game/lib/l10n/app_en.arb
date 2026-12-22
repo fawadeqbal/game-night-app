@@ -3064,5 +3064,118 @@
     }
   },
   "carryOn": "Carry on",
-  "computerLevel": "How good is the computer?"
+  "computerLevel": "How good is the computer?",
+  "titleNearby": "Play nearby",
+  "nearbyNote": "Friends in the same place, each on their own phone. No internet needed.",
+  "nearbyLooking": "Looking for tables near you…",
+  "nearbyHow": "How it works",
+  "nearbyStepNetwork": "Be on the same Wi-Fi. Or turn on the hotspot of one phone and connect the others to it.",
+  "nearbyStepOpen": "One of you opens a table. With a hotspot, the phone that shares it is best.",
+  "nearbyStepJoin": "The others tap the table here and type its code.",
+  "nearbyOpen": "Open a table",
+  "nearbyOpenNote": "Friends near you find it by your name",
+  "nearbyPick": "Which game is on your table?",
+  "nearbyPickNext": "Open a table for {game}",
+  "@nearbyPickNext": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyTableOf": "{name}'s table",
+  "@nearbyTableOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyPlaces": "{game} · {players} of {places}",
+  "@nearbyPlaces": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "places": {
+        "type": "String"
+      },
+      "players": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyPlaying": "{game} · already playing",
+  "@nearbyPlaying": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyFull": "{game} · full",
+  "@nearbyFull": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyOtherVersion": "Another version of the app. Update both phones to play.",
+  "nearbyYours": "Your table is waiting",
+  "nearbyYourPlace": "Your place is still yours",
+  "nearbyCodeBody": "The code is on {name}'s screen.",
+  "@nearbyCodeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyCode": "Table code",
+  "nearbyCodeSpoken": "Table code {letters}. Tap to copy.",
+  "@nearbyCodeSpoken": {
+    "placeholders": {
+      "letters": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbySitDown": "Sit down",
+  "nearbyWrongCode": "That's not the code. Have another look at {name}'s screen.",
+  "@nearbyWrongCode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyTooManyTries": "Too many wrong codes. Wait a minute and try again.",
+  "nearbyNoPlace": "The table is full.",
+  "nearbyStarted": "They are already playing. Come in before their next game.",
+  "nearbyRemoved": "The host took you off this table.",
+  "nearbyTaken": "You are already at this table on another phone.",
+  "nearbyNotReached": "{name}'s phone doesn't answer. Stay close and try again.",
+  "@nearbyNotReached": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyNotOpened": "This phone couldn't open a table. Turn on Wi-Fi or a hotspot and try again.",
+  "nearbyAllowTitle": "Works without Wi-Fi too",
+  "nearbyAllowBody": "Let the app see phones around you, and Android phones find each other with nothing to set up. It is only used on this screen.",
+  "nearbyAllow": "Allow",
+  "nearbyRefused": "Android phones can also find each other without Wi-Fi. For that, allow Nearby devices in the phone's settings.",
+  "nearbyInvite": "Friends next to you open Play nearby, tap your table and type this code.",
+  "nearbyLost": "Lost the table. Looking for it…",
+  "nearbyBack": "Back at the table",
+  "nearbyClosed": "The table is closed",
+  "nearbyClosedBody": "The host closed it, or left.",
+  "nearbyOwnPhones": "Everyone has a phone?",
+  "nearbyOwnPhonesNote": "Play together without internet",
+  "nearbyStepNetworkTitle": "Connect.",
+  "nearbyStepOpenTitle": "Open.",
+  "nearbyStepJoinTitle": "Join."
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -83,6 +84,8 @@ final class RewardsSession extends Notifier<AsyncValue<GameRewards?>?> {
 
   Future<void> _compare(int round) async {
     final before = _before;
+    // Friends nearby play for nothing.
+    if (ref.read(roomLineProvider(code)).isNearby) return;
     if (before == null || _round != round) return;
     state = const AsyncLoading();
     final (progress, waiting) = await (

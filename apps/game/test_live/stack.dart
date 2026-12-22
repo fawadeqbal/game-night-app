@@ -6,6 +6,7 @@ import 'package:game_night/app/services.dart';
 import 'package:game_night/bootstrap/live_services.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
+import 'package:gn_nearby/testing.dart';
 import 'package:http/http.dart' as http;
 
 import '../test/support/fake_rooms.dart';
@@ -68,6 +69,7 @@ abstract final class LocalStack {
     sessions: MemorySessionStore(session),
     connectivity: const _AlwaysOnline(),
     sharing: FakeSharing(),
+    nearby: PretendAir(),
     keepAwake: ({required on}) async {},
   );
 }

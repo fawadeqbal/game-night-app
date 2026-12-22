@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_core/gn_core.dart';
@@ -64,11 +65,13 @@ class _LeaveRoomState extends ConsumerState<LeaveRoom> {
     final isHost =
         widget.room.kind == RoomKind.casual &&
         widget.room.hostId == ref.watch(accountProvider)?.id;
+    final isNearby = ref.watch(roomLineProvider(widget.room.code)).isNearby;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Space.x14,
       children: [
-        if (isHost && widget.others > 0)
+        // A table nearby is on the host's phone, so it can't be handed over.
+        if (isHost && widget.others > 0 && !isNearby)
           ConfirmButton(
             label: words.leaveRoom,
             confirmLabel: words.tapAgainHand,
