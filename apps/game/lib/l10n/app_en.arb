@@ -4417,5 +4417,137 @@
   },
   "cupRemoveBody": "They leave the tournament and get any entry fee back.",
   "cupTheOrganiser": "the organiser",
-  "cupGoneTitle": "This tournament was deleted"
+  "cupGoneTitle": "This tournament was deleted",
+  "matchDay": "Match day",
+  "matchReplay": "Replay",
+  "matchStart": "Start match",
+  "matchReplayButton": "Replay match",
+  "matchIsReady": "Ready",
+  "matchNotReady": "Not ready",
+  "matchBothPress": "Both players press the button. The game begins when you're both ready.",
+  "matchOtherReady": "{name} is ready. Press the button and the game begins.",
+  "@matchOtherReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matchYouReady": "You're ready. Waiting for {name}",
+  "@matchYouReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matchWaitsBoth": "Waiting for {first} and {second} to start",
+  "@matchWaitsBoth": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "matchWaitsOne": "{first} is ready. Waiting for {second}",
+  "@matchWaitsOne": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "matchYouWatch": "You're watching. Every move shows here as it happens.",
+  "matchBackToCup": "Back to tournament",
+  "matchDeciding": "Deciding…",
+  "matchThrough": "You're through!",
+  "matchChampion": "Champion!",
+  "matchTheirCup": "{name} is champion!",
+  "@matchTheirCup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matchTheyThrough": "{name} goes through",
+  "@matchTheyThrough": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matchBothScored": "Both scored {score}.",
+  "@matchBothScored": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "matchReplayWhy": "Replay the match to decide who goes through.",
+  "matchReplayWatch": "They replay the match to decide who goes through.",
+  "matchPointEach": "A point each.",
+  "matchBeat": "{first} beat {second} {score}.",
+  "@matchBeat": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "matchThreePoints": "3 points.",
+  "matchAwarded": "The organiser awarded this match.",
+  "matchWonCup": "You won {name}.",
+  "@matchWonCup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matchOnTo": "On to the {stage}.",
+  "@matchOnTo": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "matchFinalLost": "What a final! Good game.",
+  "matchOutNow": "Out of the tournament. Good game!",
+  "matchFinding": "Finding the match…",
+  "matchNotStarted": "This match hasn't started yet",
+  "matchNotFound": "Match not found",
+  "cheerTitle": "Cheer them on",
+  "watchingNow": "Watching now",
+  "watchersCount": "{n, plural, =0{Nobody is watching} =1{1 person is watching} other{{n} people are watching}}",
+  "@watchersCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "watcherCame": "{name} is watching",
+  "@watcherCame": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -15,6 +15,9 @@ abstract interface class TournamentsRepository {
 
   /// One that has started, for anyone to look at.
   Future<Result<TournamentDetail?>> card(String id);
+
+  /// The tournament a match is in, for one who may see it.
+  Future<Result<TournamentDetail?>> ofMatch(String matchId);
   Future<Result<TournamentPreview?>> preview(String code);
 
   /// Makes a tournament and returns its code.
@@ -29,6 +32,10 @@ abstract interface class TournamentsRepository {
 
   /// The code of the match's room, made when it isn't there yet.
   Future<Result<String>> matchRoom(String matchId);
+
+  /// The code of the match's room, for anyone in the tournament. Null while
+  /// there is none.
+  Future<Result<String?>> openRoom(String matchId);
 
   // The organiser's choices.
   Future<Result<void>> update(

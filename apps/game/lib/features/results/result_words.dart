@@ -9,6 +9,9 @@ import 'package:gn_game_engines/gn_game_engines.dart';
 /// The first word of a name, for where there is little room.
 String firstNameOf(String name) => name.split(' ').first;
 
+/// What a result says: how it feels, the big words and the line under them.
+typedef ResultSaid = ({ResultTone tone, String headline, String why});
+
 extension ResultWords on AppLocalizations {
   /// "Ali, Sara and Omar".
   String listed(Iterable<String> names) {
@@ -60,6 +63,11 @@ extension ResultWords on AppLocalizations {
     final (tone, words) = headline(result.outcome);
     final isCheer = result.local == LocalMode.onePhone && !result.outcome.isTie;
     return (isCheer ? ResultTone.win : tone, words);
+  }
+
+  ResultSaid saidOf(GameResult result) {
+    final (tone, headline) = headlineOf(result);
+    return (tone: tone, headline: headline, why: whyOf(result));
   }
 
   String _watched(GameOutcome outcome) {

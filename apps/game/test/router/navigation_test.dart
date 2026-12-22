@@ -97,7 +97,7 @@ void main() {
   testWidgets('a step that turned out to be a new screen is swapped for it', (
     tester,
   ) async {
-    final app = await start(tester, ['/tournaments', '/watch/1']);
+    final app = await start(tester, ['/tournaments', '/u/abc']);
     app.navigation.replace('/room/BBB');
     await tester.pumpAndSettle();
     expect(app.path, ['/', '/tournaments', '/room/BBB']);

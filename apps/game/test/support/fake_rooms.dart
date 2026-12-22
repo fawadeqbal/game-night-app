@@ -117,8 +117,13 @@ final class FakeRooms extends Fake implements RoomsRepository {
       _changeRoom('rules', (r) => r.copyWith(rules: rules));
 
   @override
-  Future<Result<void>> start(String roomId) =>
-      _changeRoom('start', (r) => r.copyWith(status: RoomStatus.playing));
+  Future<Result<void>> start(String roomId) => _changeRoom('start', (r) {
+    // A tournament's match begins once both players said so.
+    final ready = {...r.ready, 'ali'};
+    return r.matchId == null || ready.length > 1
+        ? r.copyWith(status: RoomStatus.playing)
+        : r.copyWith(state: {'ready': ready.toList()});
+  });
 
   /// Everyone else says yes to a rematch at once.
   bool everyoneIsIn = false;
@@ -227,7 +232,6 @@ final class FakeRoomChannel implements RoomChannels, RoomChannel {
     String code, {
     required String userId,
     required String name,
-    bool watching = false,
   }) {
     _updates = StreamController(
       sync: true,

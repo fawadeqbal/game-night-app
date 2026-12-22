@@ -42,17 +42,32 @@ final class SupabaseTournamentsRepository implements TournamentsRepository {
 
   @override
   Future<Result<TournamentDetail?>> byCode(String code) =>
+      _backend.guard(() => _detail('code', code.trim().toUpperCase()));
+
+  @override
+  Future<Result<TournamentDetail?>> ofMatch(String matchId) =>
       _backend.guard(() async {
-        final row = await _backend.client
-            .from('tournaments')
-            .select(
-              '*, players:tournament_players(*), matches:tournament_matches(*)',
-            )
-            .eq('code', code.trim().toUpperCase())
-            .order('joined_at', referencedTable: 'players', ascending: true)
+        final match = await _backend.client
+            .from('tournament_matches')
+            .select('tournament_id')
+            .eq('id', matchId)
             .maybeSingle();
-        return row == null ? null : detailFromRow(row);
+        return match == null
+            ? null
+            : await _detail('id', match.text('tournament_id'));
       });
+
+  Future<TournamentDetail?> _detail(String column, String value) async {
+    final row = await _backend.client
+        .from('tournaments')
+        .select(
+          '*, players:tournament_players(*), matches:tournament_matches(*)',
+        )
+        .eq(column, value)
+        .order('joined_at', referencedTable: 'players', ascending: true)
+        .maybeSingle();
+    return row == null ? null : detailFromRow(row);
+  }
 
   @override
   Future<Result<TournamentDetail?>> card(String id) => _backend.rpc(
@@ -100,6 +115,18 @@ final class SupabaseTournamentsRepository implements TournamentsRepository {
     params: {'p_match': matchId},
     decode: (json) => json! as String,
   );
+
+  @override
+  Future<Result<String?>> openRoom(String matchId) => _backend.guard(() async {
+    final room = await _backend.client
+        .from('game_rooms')
+        .select('code')
+        .eq('match_id', matchId)
+        .order('updated_at')
+        .limit(1)
+        .maybeSingle();
+    return room?.text('code');
+  });
 
   @override
   Future<Result<void>> update(

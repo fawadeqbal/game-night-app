@@ -263,6 +263,7 @@ void main() {
     });
 
     testWidgets('who is out can watch the rest', (tester) async {
+      fakes.tournaments.room = 'ROOM23';
       final app = await start(
         tester,
         cupWith(
@@ -297,7 +298,7 @@ void main() {
       expect(find.text('Knocked out'), findsOne);
       expect(find.textContaining('Sara went through 25 to 20.'), findsOne);
       await tap(tester, find.text('Watch'));
-      expect(app.path.last, '/watch/match-1-1');
+      expect(app.path.last, '/room/ROOM23');
     });
 
     testWidgets('has its champion', (tester) async {

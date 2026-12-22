@@ -14,13 +14,11 @@ final class SupabaseRoomChannels implements RoomChannels {
     String code, {
     required String userId,
     required String name,
-    bool watching = false,
   }) => LiveRoom(
     _rooms,
     SupabaseRoomWire(_backend.client, userId: userId),
     code: code,
     userId: userId,
     name: name,
-    watching: watching,
   );
 }

@@ -195,7 +195,6 @@ final class NearbyChannels implements RoomChannels {
     String code, {
     required String userId,
     required String name,
-    bool watching = false,
   }) => _NearbyChannel(_seat);
 }
 

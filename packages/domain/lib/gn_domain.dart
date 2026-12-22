@@ -43,5 +43,6 @@ export 'src/social/friends.dart';
 export 'src/social/notifications.dart';
 export 'src/social/online.dart';
 export 'src/tournaments/bracket.dart';
+export 'src/tournaments/match_end.dart';
 export 'src/tournaments/tournament.dart';
 export 'src/tournaments/tournaments_repository.dart';

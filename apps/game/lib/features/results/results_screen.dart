@@ -18,6 +18,10 @@ import 'package:game_night/features/results/room_closes.dart';
 import 'package:game_night/features/room/leave_room.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/features/talk/talk_strip.dart';
+import 'package:game_night/features/talk/watchers.dart';
+import 'package:game_night/features/tournaments/match_cup.dart';
+import 'package:game_night/features/tournaments/match_dock.dart';
+import 'package:game_night/features/tournaments/match_words.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/navigation.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -142,20 +146,36 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
     final outcome = result.outcome;
     final isPlayer = outcome.mine != null;
     final others = result.snapshot.players.length - result.gone.length - 1;
+    final matchId = result.room.matchId;
+    final match = matchId == null
+        ? null
+        : ref.watch(cupOfMatchProvider(matchId));
+    final said = matchId == null
+        ? null
+        : words.matchSaid(result, match, me: userId);
+    final isCheer =
+        outcome.iWon || (match?.endFor(null) == MatchEnd.champion && !isPlayer);
     final page = ResultScaffold(
-      title: words.titleRoom,
+      title: result.room.matchId == null
+          ? words.titleRoom
+          : words.titleTournament,
       onBack: navigation.back,
       strip: RoomStrip.page(
-        start: [ChatButton(code)],
+        start: [
+          if (isPlayer || matchId != null) ChatButton(code),
+          WatchersButton(code),
+        ],
         middle: TalkPops(code),
         end: [EmoteButton(code)],
       ),
-      hero: GameHero(result),
+      hero: GameHero(result, said: said),
       onRefresh: () => refreshRoom(ref, code),
       rewards: ref.watch(rewardsProvider(code)) == null
           ? null
           : RewardsView(code),
-      dock: isPlayer
+      dock: matchId != null
+          ? MatchDock(result, match)
+          : isPlayer
           ? RematchDock(result, userId: userId)
           : ActionDock(
               child: DockButton(
@@ -165,6 +185,8 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
             ),
       children: [
         if (isPlayer && others > 0) CheerRow(code),
+        if (match?.endFor(userId, isTied: outcome.isTie) == MatchEnd.replay)
+          Center(child: BackToCup(match!)),
         AfterActions(result),
         if (outcome.players.length > 1)
           EveryonePlayed(
@@ -172,7 +194,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
             userId: userId,
             isBot: (ref.watch(botsProvider).value ?? const RoomBots()).isBot,
           ),
-        if (isPlayer) ...[
+        if (isPlayer && matchId == null) ...[
           RoomCloses(
             result.room,
             onOver: () =>
@@ -182,6 +204,6 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
         ],
       ],
     );
-    return result.isNew && outcome.iWon ? Confetti(child: page) : page;
+    return Confetti(isOn: result.isNew && isCheer, child: page);
   }
 }

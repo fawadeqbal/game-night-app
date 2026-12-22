@@ -11,6 +11,10 @@ final class RoomReporter {
   /// Who the computer was playing for then.
   Set<String> _areAway = const {};
 
+  /// Who was watching then. Null until it is known.
+  Set<String>? _watching;
+  bool _isOver = false;
+
   /// By seat.
   Map<int, String> _names = const {};
 
@@ -23,12 +27,14 @@ final class RoomReporter {
     RoomChanged(:final snapshot) =>
       _joined(snapshot, words, userId) ?? _away(snapshot, words, userId),
     RoomHappened(:final event) => _event(event, words, userId),
+    RoomWatchersChanged(:final watchers) => _watches(watchers, words, userId),
     _ => null,
   };
 
   /// The event of someone joining doesn't have their name; the room does.
   String? _joined(RoomSnapshot room, AppLocalizations words, String userId) {
     _names = {for (final player in room.players) player.seat: player.name};
+    _isOver = room.room.status == RoomStatus.finished;
     final before = _inLobby;
     _inLobby = room.room.status == RoomStatus.lobby
         ? {for (final player in room.players) player.userId}
@@ -38,6 +44,19 @@ final class RoomReporter {
         .where((p) => p.userId != userId && !before.contains(p.userId))
         .firstOrNull;
     return joined == null ? null : words.playerJoined(joined.name);
+  }
+
+  /// Players hear about each one who comes to watch.
+  String? _watches(
+    List<RoomWatcher> watchers,
+    AppLocalizations words,
+    String userId,
+  ) {
+    final before = _watching;
+    _watching = {for (final watcher in watchers) watcher.userId};
+    if (before == null || _isOver || _watching!.contains(userId)) return null;
+    final came = watchers.where((w) => !before.contains(w.userId)).firstOrNull;
+    return came == null ? null : words.watcherCame(came.name);
   }
 
   /// Someone let so many turns go by that the computer plays for them, or this

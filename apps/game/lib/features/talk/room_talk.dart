@@ -229,6 +229,20 @@ final class TalkSession extends Notifier<RoomTalk> {
     return true;
   }
 
+  /// Applause from someone watching, there and on the others' phones. Quicker
+  /// than anyone can follow is left out.
+  void cheer(String emoji) {
+    final me = _me;
+    if (me == null) return;
+    final now = _clock.now();
+    final last = _lastEmote[me.id];
+    if (last != null && now.difference(last) < ChatRules.cheerPause) return;
+    _lastEmote[me.id] = now;
+    ref.read(buzzProvider)(BuzzKind.light);
+    _pop(SaidKind.emoji, emoji, userId: me.id, name: me.name);
+    _room.send(RoomSignal.cheer(emoji: emoji, name: me.name));
+  }
+
   /// The message is there at once, and goes again with a word about why when
   /// the server didn't take it.
   Future<bool> say(RoomMessageKind kind, String body) async {

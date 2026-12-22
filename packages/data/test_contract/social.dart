@@ -147,7 +147,10 @@ void socialContracts() {
     expect(mine.isMyTurn, isTrue);
     expect(mine.players, 2);
     final match = (await cups.byCode(code)).value!.nextFor(ali.id)!;
+    expect((await cups.openRoom(match.id!)).value, isNull);
     final room = (await cups.matchRoom(match.id!)).value;
+    expect((await sara.tournaments.openRoom(match.id!)).value, room);
+    expect((await cups.ofMatch(match.id!)).value!.tournament.code, code);
     expect((await sara.tournaments.matchRoom(match.id!)).value, room);
     expect(
       (await ali.ongoing.now()).value,

@@ -20,7 +20,6 @@ final class LiveRoom implements RoomChannel {
     required this.code,
     required this.userId,
     required this.name,
-    required this.watching,
   });
 
   static const beat = Duration(seconds: 5);
@@ -39,7 +38,6 @@ final class LiveRoom implements RoomChannel {
   final String code;
   final String userId;
   final String name;
-  final bool watching;
 
   late final _updates = StreamController<RoomUpdate>(
     onListen: _open,
@@ -209,8 +207,9 @@ final class LiveRoom implements RoomChannel {
     switch (news) {
       case WireUp():
         _up = true;
-        if (watching || _snapshot?.room.matchId != null) {
-          _wire.track({'w': watching, 'n': name});
+        final watches = _snapshot?.player(userId) == null;
+        if (watches || _snapshot?.room.matchId != null) {
+          _wire.track({'w': watches, 'n': name});
         }
         // Whatever happened while it was down.
         unawaited(refresh());
@@ -264,8 +263,7 @@ final class LiveRoom implements RoomChannel {
   void _tellHere() {
     final snapshot = _snapshot;
     if (snapshot == null) return;
-    final here =
-        _visible && !_closed && !watching && snapshot.player(userId) != null;
+    final here = _visible && !_closed && snapshot.player(userId) != null;
     if (!here && !_here) return;
     _here = here;
     _sinceHere = 0;
