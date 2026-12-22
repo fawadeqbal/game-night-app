@@ -69,8 +69,13 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     routerConfig: ref.watch(routerProvider),
-    builder: (context, screen) => ConnectionHost(
-      child: MaintenanceGate(child: ToastHost(child: screen!)),
+    // The material gives its text style to what is above every screen, such as
+    // a toast.
+    builder: (context, screen) => Material(
+      type: MaterialType.transparency,
+      child: ConnectionHost(
+        child: MaintenanceGate(child: ToastHost(child: screen!)),
+      ),
     ),
   );
 }

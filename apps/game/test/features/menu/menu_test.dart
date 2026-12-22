@@ -6,6 +6,7 @@ import 'package:gn_testing/gn_testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/fake_services.dart';
+import '../../support/looks.dart';
 import '../../support/pump_app.dart';
 import '../../support/samples.dart';
 
@@ -29,9 +30,11 @@ void main() {
   Future<TestApp> openMenu(
     WidgetTester tester, {
     Size? size,
+    Look? look,
     Locale locale = const Locale('en'),
   }) async {
     size == null ? usePhone(tester) : usePhone(tester, size);
+    look?.wear(tester, fakes);
     final app = await pumpApp(tester, fakes, locale: locale);
     await tester.tap(find.byType(MenuButton));
     await tester.pumpAndSettle();
@@ -48,17 +51,10 @@ void main() {
   Finder item(String label) => find.widgetWithText(MenuItem, label);
 
   group('looks like the web', () {
-    for (final (folder, size, mode) in const [
-      ('base', Size(390, 844), 'light'),
-      ('dark', Size(390, 844), 'dark'),
-      ('small', Size(375, 667), 'light'),
-      ('large', Size(412, 915), 'light'),
-    ]) {
-      testWidgets(folder, (tester) async {
-        fakes.settings.values['mode'] = mode;
-        await openMenu(tester, size: size);
-        final diff = await screenAgainstWeb(tester, '$folder/home/menu.png');
-        expect(diff.over, lessThan(.05), reason: '$diff');
+    for (final look in Look.values) {
+      testWidgets(look.name, (tester) async {
+        await openMenu(tester, look: look);
+        await look.check(tester, 'home/menu', within: .05);
       });
     }
   });
