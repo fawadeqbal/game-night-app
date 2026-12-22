@@ -4,6 +4,7 @@ import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/l10n/tournament_words.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -137,15 +138,4 @@ class _OngoingCardsState extends ConsumerState<OngoingCards> {
         );
     }
   }
-}
-
-extension StageWords on AppLocalizations {
-  /// Such as "semi-final" or "matchday 3".
-  String stage(MatchStage stage) => switch (stage.roundsLeft) {
-    null => stageMatchday(stage.round),
-    0 => stageFinal,
-    1 => stageSemi,
-    2 => stageQuarter,
-    _ => stageRound(stage.round),
-  };
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/game_looks.dart';
+import 'package:game_night/app/making.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/submitting.dart';
 import 'package:game_night/app/toasts.dart';
@@ -58,7 +59,7 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> with Submitting {
     final words = AppLocalizations.of(context);
     final navigation = AppNavigation.of(context);
     final toasts = ref.read(toastsProvider.notifier);
-    MadeRoom? made;
+    Made? made;
     await submit(() async {
       final result = await _setup.create(
         widget.game,
@@ -70,7 +71,7 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> with Submitting {
     });
     final room = made;
     if (room == null) return;
-    if (room.stake case final failure?) {
+    if (room.price case final failure?) {
       toasts.show(words.stakeFailed(words.problem(failure)), ToastKind.error);
     } else if (room.public case final failure?) {
       toasts.show(words.publicFailed(words.problem(failure)), ToastKind.error);

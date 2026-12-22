@@ -4,6 +4,7 @@ import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
+import 'package:gn_design_system/src/widgets/surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.sus`: one numbered step of setting something up.
@@ -114,20 +115,21 @@ class ChosenRow extends StatelessWidget {
       child: Row(
         spacing: isSetting ? Space.x10 : Space.x12,
         children: [
-          Container(
-            width: side,
-            height: side,
-            alignment: Alignment.center,
-            padding: const EdgeInsets.all(Space.x2),
-            decoration: BoxDecoration(
-              color: c.card,
-              borderRadius: BorderRadius.circular(isSetting ? 12 : 14),
+          if (isSetting || !isLargeText(context))
+            Container(
+              width: side,
+              height: side,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.all(Space.x2),
+              decoration: BoxDecoration(
+                color: c.card,
+                borderRadius: BorderRadius.circular(isSetting ? 12 : 14),
+              ),
+              child: IconTheme.merge(
+                data: IconThemeData(color: c.ink, size: 20),
+                child: picture,
+              ),
             ),
-            child: IconTheme.merge(
-              data: IconThemeData(color: c.ink, size: 20),
-              child: picture,
-            ),
-          ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -24,6 +24,8 @@ import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/settings/fair_dice_screen.dart';
 import 'package:game_night/features/settings/settings_screen.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
+import 'package:game_night/features/tournaments/new_tournament_screen.dart';
+import 'package:game_night/features/tournaments/tournaments_screen.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -81,6 +83,8 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.ranked => const RankedScreen(),
     AppScreen.season => SeasonScreen(widget.argument),
     AppScreen.rooms => const RoomsScreen(),
+    AppScreen.tournaments => const TournamentsScreen(),
+    AppScreen.newTournament => NewTournamentGate(widget.argument),
     AppScreen.openRooms => OpenRoomsScreen(widget.argument),
     AppScreen.rules => const HowToScreen(),
     AppScreen.join => switch (widget.argument) {

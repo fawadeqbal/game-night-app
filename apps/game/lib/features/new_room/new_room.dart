@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/making.dart';
 import 'package:game_night/app/services.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -63,9 +64,6 @@ final newRoomProvider = NotifierProvider<NewRoomNotifier, NewRoom>(
   NewRoomNotifier.new,
 );
 
-/// A room that was made. What couldn't be set can still be set in its lobby.
-typedef MadeRoom = ({String code, Failure? stake, Failure? public});
-
 final class NewRoomNotifier extends Notifier<NewRoom> {
   @override
   NewRoom build() {
@@ -88,41 +86,18 @@ final class NewRoomNotifier extends Notifier<NewRoom> {
       state = state.copyWith(isForCoins: coins, stake: stake);
 
   /// Makes a room for [game], for [stake] coins or none.
-  Future<Result<MadeRoom>> create(
+  Future<Result<Made>> create(
     GameKind game, {
     required String name,
     required int? stake,
-  }) async {
+  }) {
     final rooms = ref.read(servicesProvider).rooms;
     final room = state;
-    final made = await rooms.create(room.rulesOf(game), name: name);
-    if (made case Err(:final failure)) return Err(failure);
-    final code = (made as Ok<String>).value;
-    if (stake == null && !room.isPublic) {
-      return Ok((code: code, stake: null, public: null));
-    }
-    final loaded = await rooms.load(code);
-    final id = loaded.valueOrNull?.room.id;
-    if (id == null) {
-      final failure = switch (loaded) {
-        Err(:final failure) => failure,
-        Ok() => const UnexpectedFailure('new room not found'),
-      };
-      return Ok((
-        code: code,
-        stake: stake == null ? null : failure,
-        public: room.isPublic ? failure : null,
-      ));
-    }
-    // The stake first, so nobody walks in before it is on the table.
-    final staked = stake == null ? null : await rooms.setStake(id, stake);
-    final opened = room.isPublic
-        ? await rooms.setPublic(id, public: true)
-        : null;
-    return Ok((
-      code: code,
-      stake: staked?.failureOrNull,
-      public: opened?.failureOrNull,
-    ));
+    return make(
+      create: () => rooms.create(room.rulesOf(game), name: name),
+      idOf: (code) async => (await rooms.load(code)).map((s) => s?.room.id),
+      setPrice: stake == null ? null : (id) => rooms.setStake(id, stake),
+      open: room.isPublic ? (id) => rooms.setPublic(id, public: true) : null,
+    );
   }
 }

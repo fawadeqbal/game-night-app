@@ -1846,7 +1846,8 @@ mixin _$TournamentSummary {
 
  Tournament get tournament; int get players;/// This player is in it.
  bool get joined;/// This player has a match to play now.
- bool get isMyTurn;/// The round this player went out in.
+ bool get isMyTurn;/// The round being played.
+ int? get liveRound;/// The round this player went out in.
  int? get outInRound; String? get hostName;
 /// Create a copy of TournamentSummary
 /// with the given fields replaced by the non-null parameter values.
@@ -1859,20 +1860,20 @@ $TournamentSummaryCopyWith<TournamentSummary> get copyWith => _$TournamentSummar
 @override
 bool operator ==(Object other) {
   final _this = this as TournamentSummary;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TournamentSummary&&(identical(other.tournament, _this.tournament) || other.tournament == _this.tournament)&&(identical(other.players, _this.players) || other.players == _this.players)&&(identical(other.joined, _this.joined) || other.joined == _this.joined)&&(identical(other.isMyTurn, _this.isMyTurn) || other.isMyTurn == _this.isMyTurn)&&(identical(other.outInRound, _this.outInRound) || other.outInRound == _this.outInRound)&&(identical(other.hostName, _this.hostName) || other.hostName == _this.hostName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TournamentSummary&&(identical(other.tournament, _this.tournament) || other.tournament == _this.tournament)&&(identical(other.players, _this.players) || other.players == _this.players)&&(identical(other.joined, _this.joined) || other.joined == _this.joined)&&(identical(other.isMyTurn, _this.isMyTurn) || other.isMyTurn == _this.isMyTurn)&&(identical(other.liveRound, _this.liveRound) || other.liveRound == _this.liveRound)&&(identical(other.outInRound, _this.outInRound) || other.outInRound == _this.outInRound)&&(identical(other.hostName, _this.hostName) || other.hostName == _this.hostName));
 }
 
 
 @override
 int get hashCode {
   final _this = this as TournamentSummary;
-  return Object.hash(runtimeType,_this.tournament,_this.players,_this.joined,_this.isMyTurn,_this.outInRound,_this.hostName);
+  return Object.hash(runtimeType,_this.tournament,_this.players,_this.joined,_this.isMyTurn,_this.liveRound,_this.outInRound,_this.hostName);
 }
 
 @override
 String toString() {
   final _this = this as TournamentSummary;
-  return 'TournamentSummary(tournament: ${_this.tournament}, players: ${_this.players}, joined: ${_this.joined}, isMyTurn: ${_this.isMyTurn}, outInRound: ${_this.outInRound}, hostName: ${_this.hostName})';
+  return 'TournamentSummary(tournament: ${_this.tournament}, players: ${_this.players}, joined: ${_this.joined}, isMyTurn: ${_this.isMyTurn}, liveRound: ${_this.liveRound}, outInRound: ${_this.outInRound}, hostName: ${_this.hostName})';
 }
 
 
@@ -1883,7 +1884,7 @@ abstract mixin class $TournamentSummaryCopyWith<$Res>  {
   factory $TournamentSummaryCopyWith(TournamentSummary value, $Res Function(TournamentSummary) _then) = _$TournamentSummaryCopyWithImpl;
 @useResult
 $Res call({
- Tournament tournament, int players, bool joined, bool isMyTurn, int? outInRound, String? hostName
+ Tournament tournament, int players, bool joined, bool isMyTurn, int? liveRound, int? outInRound, String? hostName
 });
 
 
@@ -1900,13 +1901,14 @@ class _$TournamentSummaryCopyWithImpl<$Res>
 
 /// Create a copy of TournamentSummary
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? tournament = null,Object? players = null,Object? joined = null,Object? isMyTurn = null,Object? outInRound = freezed,Object? hostName = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? tournament = null,Object? players = null,Object? joined = null,Object? isMyTurn = null,Object? liveRound = freezed,Object? outInRound = freezed,Object? hostName = freezed,}) {
   return _then(TournamentSummary(
 tournament: null == tournament ? _self.tournament : tournament // ignore: cast_nullable_to_non_nullable
 as Tournament,players: null == players ? _self.players : players // ignore: cast_nullable_to_non_nullable
 as int,joined: null == joined ? _self.joined : joined // ignore: cast_nullable_to_non_nullable
 as bool,isMyTurn: null == isMyTurn ? _self.isMyTurn : isMyTurn // ignore: cast_nullable_to_non_nullable
-as bool,outInRound: freezed == outInRound ? _self.outInRound : outInRound // ignore: cast_nullable_to_non_nullable
+as bool,liveRound: freezed == liveRound ? _self.liveRound : liveRound // ignore: cast_nullable_to_non_nullable
+as int?,outInRound: freezed == outInRound ? _self.outInRound : outInRound // ignore: cast_nullable_to_non_nullable
 as int?,hostName: freezed == hostName ? _self.hostName : hostName // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -2002,10 +2004,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Tournament tournament,  int players,  bool joined,  bool isMyTurn,  int? outInRound,  String? hostName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Tournament tournament,  int players,  bool joined,  bool isMyTurn,  int? liveRound,  int? outInRound,  String? hostName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TournamentSummary() when $default != null:
-return $default(_that.tournament,_that.players,_that.joined,_that.isMyTurn,_that.outInRound,_that.hostName);case _:
+return $default(_that.tournament,_that.players,_that.joined,_that.isMyTurn,_that.liveRound,_that.outInRound,_that.hostName);case _:
   return orElse();
 
 }
@@ -2023,10 +2025,10 @@ return $default(_that.tournament,_that.players,_that.joined,_that.isMyTurn,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Tournament tournament,  int players,  bool joined,  bool isMyTurn,  int? outInRound,  String? hostName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Tournament tournament,  int players,  bool joined,  bool isMyTurn,  int? liveRound,  int? outInRound,  String? hostName)  $default,) {final _that = this;
 switch (_that) {
 case _TournamentSummary():
-return $default(_that.tournament,_that.players,_that.joined,_that.isMyTurn,_that.outInRound,_that.hostName);case _:
+return $default(_that.tournament,_that.players,_that.joined,_that.isMyTurn,_that.liveRound,_that.outInRound,_that.hostName);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2043,10 +2045,10 @@ return $default(_that.tournament,_that.players,_that.joined,_that.isMyTurn,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Tournament tournament,  int players,  bool joined,  bool isMyTurn,  int? outInRound,  String? hostName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Tournament tournament,  int players,  bool joined,  bool isMyTurn,  int? liveRound,  int? outInRound,  String? hostName)?  $default,) {final _that = this;
 switch (_that) {
 case _TournamentSummary() when $default != null:
-return $default(_that.tournament,_that.players,_that.joined,_that.isMyTurn,_that.outInRound,_that.hostName);case _:
+return $default(_that.tournament,_that.players,_that.joined,_that.isMyTurn,_that.liveRound,_that.outInRound,_that.hostName);case _:
   return null;
 
 }
@@ -2058,7 +2060,7 @@ return $default(_that.tournament,_that.players,_that.joined,_that.isMyTurn,_that
 
 
 class _TournamentSummary implements TournamentSummary {
-  const _TournamentSummary({required this.tournament, required this.players, required this.joined, this.isMyTurn = false, this.outInRound, this.hostName});
+  const _TournamentSummary({required this.tournament, required this.players, required this.joined, this.isMyTurn = false, this.liveRound, this.outInRound, this.hostName});
   
 
 @override final  Tournament tournament;
@@ -2067,6 +2069,8 @@ class _TournamentSummary implements TournamentSummary {
 @override final  bool joined;
 /// This player has a match to play now.
 @override@JsonKey() final  bool isMyTurn;
+/// The round being played.
+@override final  int? liveRound;
 /// The round this player went out in.
 @override final  int? outInRound;
 @override final  String? hostName;
@@ -2081,18 +2085,18 @@ _$TournamentSummaryCopyWith<_TournamentSummary> get copyWith => __$TournamentSum
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TournamentSummary&&(identical(other.tournament, tournament) || other.tournament == tournament)&&(identical(other.players, players) || other.players == players)&&(identical(other.joined, joined) || other.joined == joined)&&(identical(other.isMyTurn, isMyTurn) || other.isMyTurn == isMyTurn)&&(identical(other.outInRound, outInRound) || other.outInRound == outInRound)&&(identical(other.hostName, hostName) || other.hostName == hostName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TournamentSummary&&(identical(other.tournament, tournament) || other.tournament == tournament)&&(identical(other.players, players) || other.players == players)&&(identical(other.joined, joined) || other.joined == joined)&&(identical(other.isMyTurn, isMyTurn) || other.isMyTurn == isMyTurn)&&(identical(other.liveRound, liveRound) || other.liveRound == liveRound)&&(identical(other.outInRound, outInRound) || other.outInRound == outInRound)&&(identical(other.hostName, hostName) || other.hostName == hostName));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,tournament,players,joined,isMyTurn,outInRound,hostName);
+    return Object.hash(runtimeType,tournament,players,joined,isMyTurn,liveRound,outInRound,hostName);
 }
 
 @override
 String toString() {
-    return 'TournamentSummary(tournament: $tournament, players: $players, joined: $joined, isMyTurn: $isMyTurn, outInRound: $outInRound, hostName: $hostName)';
+    return 'TournamentSummary(tournament: $tournament, players: $players, joined: $joined, isMyTurn: $isMyTurn, liveRound: $liveRound, outInRound: $outInRound, hostName: $hostName)';
 }
 
 
@@ -2103,7 +2107,7 @@ abstract mixin class _$TournamentSummaryCopyWith<$Res> implements $TournamentSum
   factory _$TournamentSummaryCopyWith(_TournamentSummary value, $Res Function(_TournamentSummary) _then) = __$TournamentSummaryCopyWithImpl;
 @override @useResult
 $Res call({
- Tournament tournament, int players, bool joined, bool isMyTurn, int? outInRound, String? hostName
+ Tournament tournament, int players, bool joined, bool isMyTurn, int? liveRound, int? outInRound, String? hostName
 });
 
 
@@ -2120,13 +2124,14 @@ class __$TournamentSummaryCopyWithImpl<$Res>
 
 /// Create a copy of TournamentSummary
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? tournament = null,Object? players = null,Object? joined = null,Object? isMyTurn = null,Object? outInRound = freezed,Object? hostName = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? tournament = null,Object? players = null,Object? joined = null,Object? isMyTurn = null,Object? liveRound = freezed,Object? outInRound = freezed,Object? hostName = freezed,}) {
   return _then(_TournamentSummary(
 tournament: null == tournament ? _self.tournament : tournament // ignore: cast_nullable_to_non_nullable
 as Tournament,players: null == players ? _self.players : players // ignore: cast_nullable_to_non_nullable
 as int,joined: null == joined ? _self.joined : joined // ignore: cast_nullable_to_non_nullable
 as bool,isMyTurn: null == isMyTurn ? _self.isMyTurn : isMyTurn // ignore: cast_nullable_to_non_nullable
-as bool,outInRound: freezed == outInRound ? _self.outInRound : outInRound // ignore: cast_nullable_to_non_nullable
+as bool,liveRound: freezed == liveRound ? _self.liveRound : liveRound // ignore: cast_nullable_to_non_nullable
+as int?,outInRound: freezed == outInRound ? _self.outInRound : outInRound // ignore: cast_nullable_to_non_nullable
 as int?,hostName: freezed == hostName ? _self.hostName : hostName // ignore: cast_nullable_to_non_nullable
 as String?,
   ));

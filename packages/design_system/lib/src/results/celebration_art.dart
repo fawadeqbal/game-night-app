@@ -218,9 +218,24 @@ void _shadow(Canvas canvas, Path shape, double unit) => canvas.drawPath(
     ..maskFilter = MaskFilter.blur(BlurStyle.normal, 9 / unit),
 );
 
+/// The gold cup alone, as the picture of a tournament.
+class CupArt extends StatelessWidget {
+  const CupArt(this.size, {super.key});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.square(size),
+    painter: const _Cup(hasShadow: false),
+  );
+}
+
 /// `CUP` in js/app.js, on a 64 unit grid.
 class _Cup extends CustomPainter {
-  const _Cup();
+  const _Cup({this.hasShadow = true});
+
+  final bool hasShadow;
 
   static const _stem = Color(0xFFE0A92C);
   static const _foot = Color(0xFF7A4A2A);
@@ -258,15 +273,17 @@ class _Cup extends CustomPainter {
       const Rect.fromLTWH(16, 49, 32, 8),
       const Radius.circular(3),
     );
-    _shadow(
-      canvas,
-      Path()
-        ..addPath(bowl, Offset.zero)
-        ..addRect(stem)
-        ..addRRect(plate)
-        ..addRRect(foot),
-      unit,
-    );
+    if (hasShadow) {
+      _shadow(
+        canvas,
+        Path()
+          ..addPath(bowl, Offset.zero)
+          ..addRect(stem)
+          ..addRRect(plate)
+          ..addRRect(foot),
+        unit,
+      );
+    }
     canvas
       ..drawPath(bowl, Paint()..color = GameColors.gold)
       ..drawPath(bowl, _line(2.5))
@@ -279,7 +296,7 @@ class _Cup extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Cup old) => false;
+  bool shouldRepaint(_Cup old) => old.hasShadow != hasShadow;
 }
 
 /// A round medal with a toothed rim, on a 64 unit grid.

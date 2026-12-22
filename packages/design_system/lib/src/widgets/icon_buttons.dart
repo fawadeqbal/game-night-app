@@ -5,6 +5,7 @@ import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/count_badge.dart';
 import 'package:gn_design_system/src/widgets/inset_highlight.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
+import 'package:gn_design_system/src/widgets/surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.ib`: a 48 px icon button on cards and sheets, muted until pressed.
@@ -136,4 +137,27 @@ class FeltButton extends StatelessWidget {
       );
     },
   );
+}
+
+/// Felt buttons of one width beside each other, or one under the other with
+/// large text.
+class FeltButtonRow extends StatelessWidget {
+  const FeltButtonRow(this.buttons, {super.key});
+
+  final List<FeltButton> buttons;
+
+  @override
+  Widget build(BuildContext context) => isLargeText(context)
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.x8,
+          children: buttons,
+        )
+      : IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Space.x8,
+            children: [for (final button in buttons) Expanded(child: button)],
+          ),
+        );
 }

@@ -12,6 +12,7 @@ class CoinTableRow extends ConsumerWidget {
     required this.game,
     required this.stake,
     this.room,
+    this.freeNote,
     this.onPressed,
     super.key,
   });
@@ -21,6 +22,9 @@ class CoinTableRow extends ConsumerWidget {
 
   /// The pot of a room that is there already.
   final TablePot? room;
+
+  /// Under the free table. Otherwise that it is for fun.
+  final String? freeNote;
 
   /// Picks another. Null when it can't be changed.
   final VoidCallback? onPressed;
@@ -34,7 +38,7 @@ class CoinTableRow extends ConsumerWidget {
     final name = stake == 0 ? words.freeTable : look.name;
     final entry = CoinText.amount(stake, isStake: true);
     final detail = switch (room) {
-      _ when stake == 0 => words.friendlyNote,
+      _ when stake == 0 => freeNote ?? words.friendlyNote,
       final room? => words.entryAndPot(entry, room.of(stake, isShort: true)),
       null => words.entryAndPrize(
         entry,

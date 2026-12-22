@@ -31,18 +31,25 @@ final class TablePot {
 
 /// Opens the coin tables of [game] over the screen. Gives the stake of the
 /// one the player picks, or null when they go back. [stakes] with a 0 has the
-/// free table too. In a [room] the pot is that of its players.
+/// free table too. In a [room] the pot is that of its players. [isFee] says
+/// that it is what a tournament costs to enter.
 Future<int?> chooseTable(
   BuildContext context, {
   required GameKind game,
   required List<int> stakes,
   required int initial,
   TablePot? room,
+  bool isFee = false,
 }) => Navigator.of(context).push<int>(
   MaterialPageRoute(
     fullscreenDialog: true,
-    builder: (_) =>
-        _ChooseTable(game: game, stakes: stakes, initial: initial, room: room),
+    builder: (_) => _ChooseTable(
+      game: game,
+      stakes: stakes,
+      initial: initial,
+      room: room,
+      isFee: isFee,
+    ),
   ),
 );
 
@@ -51,12 +58,14 @@ class _ChooseTable extends ConsumerStatefulWidget {
     required this.game,
     required this.stakes,
     required this.initial,
+    required this.isFee,
     this.room,
   });
 
   final GameKind game;
   final List<int> stakes;
   final int initial;
+  final bool isFee;
   final TablePot? room;
 
   @override
@@ -95,7 +104,11 @@ class _ChooseTableState extends ConsumerState<_ChooseTable> {
         ? words.entryEachAndPot(CoinText.amount(_stake), pot.of(_stake))
         : words.entryAndWin(CoinText.amount(_stake), pot.of(_stake));
     return GamePage(
-      title: isRoom ? words.changeTable : words.chooseTable,
+      title: widget.isFee
+          ? words.cupFee
+          : isRoom
+          ? words.changeTable
+          : words.chooseTable,
       onBack: () => Navigator.of(context).pop(),
       actions: const [WalletAction()],
       onRefresh: () => refreshAll(ref),
@@ -104,6 +117,8 @@ class _ChooseTableState extends ConsumerState<_ChooseTable> {
         child: DockButton(
           label: isLocked
               ? words.locked
+              : widget.isFee
+              ? (_stake == 0 ? words.cupMakeFree : words.cupUseFee)
               : _stake == 0
               ? words.useFreeTable
               : isRoom

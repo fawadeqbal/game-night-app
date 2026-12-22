@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:gn_data/src/remote/json.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -74,12 +75,17 @@ MatchSide _side(Json row, String side) => MatchSide(
   score: row['${side}_score'] as int?,
 );
 
-/// The player's own tournament, with `total`, `me` and `my_matches`.
+/// The player's own tournament, with `total`, `me`, `my_matches` and
+/// `open_matches`. A copy kept by an older app has no `open_matches`.
 TournamentSummary mySummaryFromRow(Json row) => TournamentSummary(
   tournament: tournamentFromRow(row),
   players: asList(row['total'], (count) => count.integer('count')).first,
   joined: true,
   isMyTurn: (row['my_matches']! as List).isNotEmpty,
+  liveRound: [
+    for (final match in row['open_matches'] as List? ?? const [])
+      asJson(match).integer('round'),
+  ].minOrNull,
   outInRound: asList(row['me'], (me) => me['out_round'] as int?).first,
 );
 
