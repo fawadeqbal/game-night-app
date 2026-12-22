@@ -29,6 +29,7 @@ final class EveryWay implements NearbyTransport {
   static NearbyAccess _sum(List<NearbyAccess> all) => [
     NearbyAccess.mustAsk,
     NearbyAccess.refused,
+    NearbyAccess.off,
     NearbyAccess.ready,
   ].firstWhere(all.contains, orElse: () => NearbyAccess.missing);
 

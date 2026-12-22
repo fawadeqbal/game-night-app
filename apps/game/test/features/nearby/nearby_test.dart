@@ -82,7 +82,7 @@ void main() {
       final app = await start(tester);
       app.navigation.open('/nearby');
       await settle(tester);
-      expect(find.text('Looking for tables near you…'), findsOne);
+      expect(find.textContaining('No table yet.'), findsOne);
       await tester.tap(find.byType(DockButton));
       await settle(tester);
       containerOf(tester);
@@ -238,6 +238,29 @@ void main() {
     await tester.tap(find.text('Allow'));
     await settle(tester);
     expect(find.textContaining('allow Nearby devices'), findsOne);
+    await friends.goHome();
+  });
+
+  testWidgets('says who has to do what while there is no table', (
+    tester,
+  ) async {
+    final app = await start(tester);
+    app.navigation.open('/nearby');
+    await settle(tester);
+    expect(find.textContaining('No table yet.'), findsOne);
+    await friends.goHome();
+  });
+
+  testWidgets('sees that Bluetooth was switched on', (tester) async {
+    final app = await start(tester);
+    fakes.nearby.allowed = NearbyAccess.off;
+    app.navigation.open('/nearby');
+    await settle(tester);
+    expect(find.textContaining('Turn on Bluetooth'), findsOne);
+    fakes.nearby.allowed = NearbyAccess.ready;
+    await tester.pump(const Duration(seconds: 4));
+    await settle(tester);
+    expect(find.textContaining('Turn on Bluetooth'), findsNothing);
     await friends.goHome();
   });
 }
