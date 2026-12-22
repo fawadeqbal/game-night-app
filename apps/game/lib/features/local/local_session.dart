@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/local/local_save.dart';
 import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_view.dart';
@@ -83,18 +84,37 @@ final class LocalSession extends Notifier<PlayView> {
   int _moves = 0;
   late DateTime _startedAt;
 
+  /// How long it was played for before it was left the last time.
+  Duration _before = Duration.zero;
+
   Random get _chance => ref.read(chanceProvider);
   PlayGame get _game => playGames[_table.rules.game]!;
+  LocalSaves get _saves => ref.read(localSavesProvider.notifier);
   DateTime get _now => ref.read(servicesProvider).clock.now();
 
   /// How long this game has lasted.
-  Duration get took => _now.difference(_startedAt);
+  Duration get took => _before + _now.difference(_startedAt);
 
   @override
   PlayView build() {
     _table = ref.watch(localTableProvider)!;
     ref.onDispose(() => _coming?.cancel());
-    return _start(round: 1);
+    final save = _saves.find(_table.mode, _table.rules.game);
+    // A new game sits down to a new table, even with the same rules.
+    return save != null && identical(save.table, _table)
+        ? _carryOn(save)
+        : _start(round: 1);
+  }
+
+  /// From where a game was left.
+  PlayView _carryOn(LocalSave save) {
+    final LocalSave(:snapshot, :took) = save;
+    _startedAt = _now;
+    _before = took;
+    _moves = snapshot.lastMove?.id ?? 0;
+    final player = snapshot.turnPlayer;
+    if (player != null && LocalTable.isBot(player.userId)) _letComputerPlay();
+    return PlayView(snapshot: snapshot, last: snapshot.lastMove);
   }
 
   /// The same players and rules once more.
@@ -106,24 +126,10 @@ final class LocalSession extends Notifier<PlayView> {
 
   PlayView _start({required int round}) {
     _startedAt = _now;
+    _before = Duration.zero;
     final LocalTable(:rules, :players) = _table;
     final engine = _game.engine;
-    final empty = RoomSnapshot(
-      room: Room(
-        id: 'local',
-        code: '',
-        game: rules.game,
-        name: '',
-        hostId: players.first.userId,
-        rules: rules,
-        status: RoomStatus.playing,
-        kind: RoomKind.casual,
-        round: round,
-        maxPlayers: players.length,
-        updatedAt: _startedAt,
-      ),
-      players: players,
-    );
+    final empty = _table.room(round: round, at: _startedAt);
     return PlayView(
       snapshot: engine.write(engine.start(rules, players.length), empty),
     );
@@ -213,6 +219,17 @@ final class LocalSession extends Notifier<PlayView> {
     final after = _game.engine
         .write(played.state, before)
         .copyWith(lastMove: event);
+    // At once: a roll nobody likes isn't undone by closing the app.
+    after.room.status == RoomStatus.finished
+        ? _saves.drop(_table.mode, _table.rules.game)
+        : _saves.keep(
+            LocalSave(
+              table: _table,
+              snapshot: after,
+              savedAt: _now,
+              took: took,
+            ),
+          );
     _coming = Timer(_game.timeFor(event), () => _settle(after, event));
   }
 
@@ -226,16 +243,20 @@ final class LocalSession extends Notifier<PlayView> {
     if (player == null) return;
     if (ending != null) return _conclude(ending);
     if (LocalTable.isBot(player.userId)) {
-      final thought = _shortestThought + _chance.nextInt(_thoughtSpread);
-      _coming = Timer(
-        Duration(milliseconds: thought),
-        _game.isThrown
-            ? () => _throw(_computerSpin)
-            : () => unawaited(_playForComputer()),
-      );
+      _letComputerPlay();
     } else if (player.seat != before) {
       ref.read(buzzProvider)(BuzzKind.medium);
     }
+  }
+
+  void _letComputerPlay() {
+    final thought = _shortestThought + _chance.nextInt(_thoughtSpread);
+    _coming = Timer(
+      Duration(milliseconds: thought),
+      _game.isThrown
+          ? () => _throw(_computerSpin)
+          : () => unawaited(_playForComputer()),
+    );
   }
 
   Future<void> _playForComputer() async {

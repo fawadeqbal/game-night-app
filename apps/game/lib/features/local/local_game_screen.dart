@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/life.dart';
+import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/local/local_results.dart';
 import 'package:game_night/features/local/local_session.dart';
 import 'package:game_night/features/local/local_table.dart';
@@ -48,7 +49,7 @@ class LocalGameScreen extends ConsumerWidget {
         strip: const RoomStrip(
           start: [SoundSwitch(showLabel: true), VibrationSwitch()],
         ),
-        onLeave: () => unawaited(_leave(context)),
+        onLeave: () => _leave(context, ref),
         onScores: () => unawaited(
           showScoresSheet(context, localPlayProvider, isShared: isShared),
         ),
@@ -56,34 +57,14 @@ class LocalGameScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _leave(BuildContext context) => showGameSheet(
-    context,
-    builder: (sheet) {
-      final words = AppLocalizations.of(sheet);
-      final navigator = Navigator.of(sheet);
-      return GameSheet(
-        title: words.leaveGameTitle,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: Space.x10,
-          children: [
-            Lead(words.leaveLocalNote),
-            GameButton(
-              label: words.keepPlaying,
-              kind: GameButtonKind.gold,
-              onPressed: navigator.pop,
-            ),
-            GameButton(
-              label: words.leaveGame,
-              kind: GameButtonKind.danger,
-              onPressed: () {
-                navigator.pop();
-                AppNavigation.of(context).back();
-              },
-            ),
-          ],
-        ),
-      );
-    },
-  );
+  /// Nothing is lost: the game waits where it is.
+  void _leave(BuildContext context, WidgetRef ref) {
+    final hasBegun = ref.read(localPlayProvider).last != null;
+    if (hasBegun) {
+      ref
+          .read(toastsProvider.notifier)
+          .show(AppLocalizations.of(context).gameKept);
+    }
+    AppNavigation.of(context).back();
+  }
 }

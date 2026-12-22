@@ -3,11 +3,13 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/game_looks.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/local/carry_on_row.dart';
 import 'package:game_night/features/local/local_session.dart';
 import 'package:game_night/features/local/local_setup.dart';
 import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/local/local_words.dart';
 import 'package:game_night/features/new_room/new_room_screen.dart';
+import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/rules/rules_sheet.dart';
 import 'package:game_night/l10n/game_names.dart';
@@ -16,6 +18,7 @@ import 'package:game_night/l10n/rules_words.dart';
 import 'package:game_night/router/navigation.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Who plays on this phone, and by which rules.
@@ -56,7 +59,12 @@ class LocalSetupScreen extends ConsumerWidget {
     ref
         .read(localTableProvider.notifier)
         .sitDown(
-          LocalTable(mode: mode, rules: rules, players: [me, ...others]),
+          LocalTable(
+            mode: mode,
+            rules: rules,
+            players: [me, ...others],
+            level: setup.level,
+          ),
         );
     AppNavigation.of(context).open(mode.screen.location(LocalModeLook.game));
   }
@@ -84,39 +92,45 @@ class LocalSetupScreen extends ConsumerWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Space.x14,
         children: [
-          StepCard(
-            number: 1,
-            title: words.stepGame,
+          CarryOnRow(mode, game: game),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Space.x14,
             children: [
-              ChosenRow(
-                picture: GameArt(game.look),
-                title: words.gameName(game),
-                detail: words.gameAbout(game),
-                actionLabel: words.change,
-                onAction: () => navigation.open(mode.screen.path),
-              ),
-            ],
-          ),
-          StepCard(
-            number: 2,
-            title: isPractice ? words.stepSettings : words.rulePlayers,
-            children: [
-              if (isPractice) _Computers(rules) else _Friends(rules),
-              ChosenRow.setting(
-                picture: const GameIcon(GameIcons.swipeRules),
-                title: words.rules,
-                detail: words.rulesLine(rules),
-                actionLabel: words.customize,
-                onAction: () => unawaited(
-                  showRulesSheet(
-                    context,
-                    rules: rules,
-                    isOffline: true,
-                    onSaved: ref.read(localSetupProvider.notifier).setRules,
+              StepCard(
+                number: 1,
+                title: words.stepGame,
+                children: [
+                  ChosenRow(
+                    picture: GameArt(game.look),
+                    title: words.gameName(game),
+                    detail: words.gameAbout(game),
+                    actionLabel: words.change,
+                    onAction: () => navigation.open(mode.screen.path),
                   ),
-                ),
+                ],
+              ),
+              StepCard(
+                number: 2,
+                title: isPractice ? words.stepSettings : words.rulePlayers,
+                children: [
+                  if (isPractice) _Computers(rules) else _Friends(rules),
+                  ChosenRow.setting(
+                    picture: const GameIcon(GameIcons.swipeRules),
+                    title: words.rules,
+                    detail: words.rulesLine(rules),
+                    actionLabel: words.customize,
+                    onAction: () => unawaited(
+                      showRulesSheet(
+                        context,
+                        rules: rules,
+                        isOffline: true,
+                        onSaved: ref.read(localSetupProvider.notifier).setRules,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -129,7 +143,8 @@ class LocalSetupScreen extends ConsumerWidget {
 String _defaultName(AppLocalizations words, Account? account, int seat) =>
     (seat == 0 ? account?.name : null) ?? words.playerNumber('${seat + 1}');
 
-/// How many computer players, for a game that leaves it open.
+/// How many computer players and how good they are, for a game that leaves it
+/// open.
 class _Computers extends ConsumerWidget {
   const _Computers(this.rules);
 
@@ -137,14 +152,35 @@ class _Computers extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    final change = ref.read(localSetupProvider.notifier);
     final (:least, :most) = LocalTable.seatsOf(rules);
-    if (least == most) return const SizedBox.shrink();
-    return ChoiceField(
-      isLarge: true,
-      label: AppLocalizations.of(context).computerPlayers,
-      options: {for (var n = least - 1; n < most; n++) n: '$n'},
-      value: ref.watch(localSetupProvider.select((s) => s.computers)),
-      onChanged: ref.read(localSetupProvider.notifier).setComputers,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Space.x12,
+      children: [
+        if (least < most)
+          ChoiceField(
+            isLarge: true,
+            label: words.computerPlayers,
+            options: {for (var n = least - 1; n < most; n++) n: '$n'},
+            value: ref.watch(localSetupProvider.select((s) => s.computers)),
+            onChanged: change.setComputers,
+          ),
+        // Dice fall the same for everyone.
+        if (!playGames[rules.game]!.isThrown)
+          ChoiceField(
+            isLarge: true,
+            label: words.computerLevel,
+            options: {
+              BotLevel.easy: words.levelEasy,
+              BotLevel.medium: words.levelMedium,
+              BotLevel.hard: words.levelHard,
+            },
+            value: ref.watch(localSetupProvider.select((s) => s.level)),
+            onChanged: change.setLevel,
+          ),
+      ],
     );
   }
 }

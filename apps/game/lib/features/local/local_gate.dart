@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/games/pick_game_page.dart';
+import 'package:game_night/features/local/carry_on_row.dart';
 import 'package:game_night/features/local/local_game_screen.dart';
 import 'package:game_night/features/local/local_setup.dart';
 import 'package:game_night/features/local/local_setup_screen.dart';
@@ -39,6 +40,7 @@ class LocalGate extends ConsumerWidget {
     return PickGamePage(
       title: mode.title(words),
       note: mode.pickNote(words),
+      header: CarryOnRow(mode),
       games: games,
       initial: ref.read(localSetupProvider).game,
       numbersOf: (_) => mode.facts(words),
