@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/submitting.dart';
 import 'package:game_night/features/auth/perks.dart';
@@ -65,7 +65,7 @@ class _NameScreenState extends ConsumerState<NameScreen>
     // Once home is there.
     await SchedulerBinding.instance.endOfFrame;
     if (navigator.mounted) {
-      ref.read(buzzProvider)(BuzzKind.heavy);
+      ref.read(cueProvider)(Cue.win);
       await _showWelcome(navigator.context, name);
     }
   }

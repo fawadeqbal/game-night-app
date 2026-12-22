@@ -3,7 +3,7 @@ import 'dart:collection';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/results/after_actions.dart';
@@ -73,9 +73,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
       );
     }
     if (result == null || !result.isNew) return;
-    ref.read(buzzProvider)(
-      result.outcome.iWon ? BuzzKind.heavy : BuzzKind.medium,
-    );
+    ref.read(cueProvider)(result.outcome.iWon ? Cue.win : Cue.over);
   }
 
   bool _askedPrize = false;
@@ -114,7 +112,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
     while (_moments.isNotEmpty &&
         mounted &&
         (ModalRoute.of(context)?.isCurrent ?? false)) {
-      ref.read(buzzProvider)(BuzzKind.heavy);
+      ref.read(cueProvider)(Cue.win);
       await showCelebration<void>(context, builder: _moments.removeFirst());
     }
     _isShowing = false;

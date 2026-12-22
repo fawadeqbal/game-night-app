@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/features/local/local_session.dart';
 import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/local/local_words.dart';
@@ -35,7 +35,7 @@ class _LocalResultsState extends ConsumerState<LocalResults> {
   @override
   void initState() {
     super.initState();
-    ref.read(buzzProvider)(_isCheer ? BuzzKind.heavy : BuzzKind.medium);
+    ref.read(cueProvider)(_isCheer ? Cue.win : Cue.over);
   }
 
   @override

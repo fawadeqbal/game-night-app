@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -92,7 +92,7 @@ class _DrawQuestionState extends ConsumerState<DrawQuestion> {
   @override
   void initState() {
     super.initState();
-    ref.read(buzzProvider)(BuzzKind.medium);
+    ref.read(cueProvider)(Cue.asked);
   }
 
   @override

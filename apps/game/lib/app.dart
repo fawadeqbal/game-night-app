@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/connection.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/graphics.dart';
 import 'package:game_night/app/life.dart';
 import 'package:game_night/app/live.dart';
@@ -97,10 +98,12 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
           playerDiceProvider(ref.watch(accountProvider)?.id ?? ''),
         ),
         child: GraphicsHost(
-          child: ConnectionHost(
-            child: MaintenanceGate(
-              child: ToastHost(
-                child: RewardPopHost(child: CallHost(child: screen!)),
+          child: TapSoundHost(
+            child: ConnectionHost(
+              child: MaintenanceGate(
+                child: ToastHost(
+                  child: RewardPopHost(child: CallHost(child: screen!)),
+                ),
               ),
             ),
           ),

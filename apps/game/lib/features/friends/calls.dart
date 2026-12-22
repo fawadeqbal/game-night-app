@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/home/ongoing_cards.dart';
@@ -118,7 +118,7 @@ final class Calls extends Notifier<List<Call>> {
       next.add(call);
       _putAside(call);
     }
-    if (next.length > shown.length) ref.read(buzzProvider)(BuzzKind.medium);
+    if (next.length > shown.length) ref.read(cueProvider)(Cue.asked);
     return next;
   }
 

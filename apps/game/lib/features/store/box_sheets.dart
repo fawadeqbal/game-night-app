@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/copies.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/reward_view.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/submitting.dart';
@@ -94,7 +94,7 @@ class _OpenBoxSheetState extends ConsumerState<_OpenBoxSheet>
   Future<void> _open() async {
     setState(() => _opened = null);
     final store = ref.read(servicesProvider).store;
-    final buzz = ref.read(buzzProvider)..call(BuzzKind.light);
+    final give = ref.read(cueProvider)..call(Cue.roll);
     final wait = Future<void>.delayed(_suspense);
     OpenedBox? opened;
     final isOpen = await submit(() async {
@@ -104,7 +104,7 @@ class _OpenBoxSheetState extends ConsumerState<_OpenBoxSheet>
       return result;
     });
     if (!isOpen || !mounted) return;
-    buzz(BuzzKind.heavy);
+    give(Cue.win);
     setState(() => _opened = opened);
   }
 

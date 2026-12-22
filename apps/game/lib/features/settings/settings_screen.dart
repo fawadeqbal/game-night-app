@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/graphics.dart';
 import 'package:game_night/app/looks.dart';
@@ -104,18 +105,20 @@ class _SoundAndFeel extends ConsumerWidget {
     Widget onOff(
       String label,
       NotifierProvider<SwitchNotifier, bool> setting, {
-      BuzzKind? tryIt,
+      void Function({required bool isOn})? choose,
     }) => ChoiceField(
       label: label,
       value: ref.watch(setting),
       options: {true: words.on, false: words.off},
-      onChanged: (isOn) {
-        ref.read(setting.notifier).choose(isOn: isOn);
-        if (tryIt != null) ref.read(buzzProvider)(tryIt);
-      },
+      onChanged: (isOn) =>
+          (choose ?? ref.read(setting.notifier).choose)(isOn: isOn),
     );
     return _Section(words.soundAndFeel, [
-      onOff(words.sound, soundProvider),
+      onOff(
+        words.sound,
+        soundProvider,
+        choose: ({required isOn}) => chooseSound(ref, isOn: isOn),
+      ),
       ChoiceField(
         label: words.soundPack,
         value: ref.watch(soundPackProvider),
@@ -125,9 +128,13 @@ class _SoundAndFeel extends ConsumerWidget {
           SoundPack.quiet: words.packQuiet,
         },
         note: words.packNote,
-        onChanged: ref.read(soundPackProvider.notifier).choose,
+        onChanged: (pack) => chooseSoundPack(ref, pack),
       ),
-      onOff(words.vibration, vibrationProvider, tryIt: BuzzKind.heavy),
+      onOff(
+        words.vibration,
+        vibrationProvider,
+        choose: ({required isOn}) => chooseVibration(ref, isOn: isOn),
+      ),
       onOff(words.tapSound, tapSoundProvider),
       const _Graphics(),
       ChoiceField(

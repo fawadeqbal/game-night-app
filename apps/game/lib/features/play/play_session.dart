@@ -4,7 +4,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/life.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
@@ -194,6 +194,8 @@ final class PlaySession extends Notifier<PlayView?> {
     _late?.cancel();
     final move = _last = _coming.removeFirst();
     _isShowing = true;
+    // The computer's, and one whose spin never got here.
+    if (_game!.isThrown && !_isThrowing) ref.read(cueProvider)(Cue.otherRoll);
     _isThrowing = false;
     _aim.value = null;
     _tell();
@@ -230,7 +232,7 @@ final class PlaySession extends Notifier<PlayView?> {
         before.turnSeat != now.room.turnSeat ||
         (before.loadUntil != null && now.room.loadUntil == null);
     if (wasWaiting && _view.isTurnOf(_userId ?? '') && _view.hasStarted) {
-      ref.read(buzzProvider)(BuzzKind.medium);
+      ref.read(cueProvider)(Cue.turn);
     }
   }
 
@@ -240,6 +242,7 @@ final class PlaySession extends Notifier<PlayView?> {
     final onTurn = _shown?.turnPlayer;
     if (_isShowing || onTurn == null || userId == _userId) return;
     if (onTurn.seat != seat || onTurn.userId != userId) return;
+    if (!_isThrowing) ref.read(cueProvider)(Cue.otherRoll);
     _isThrowing = true;
     _tell();
     _spinning?.cancel();
@@ -288,7 +291,7 @@ final class PlaySession extends Notifier<PlayView?> {
     _isAsking = true;
     _isThrowing = _game!.isThrown;
     _tell();
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(_isThrowing ? Cue.roll : Cue.send);
     if (_isThrowing) {
       _room.send(RoomSignal.rolling(seat: player.seat, userId: userId));
     }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/silenced.dart';
@@ -228,7 +229,7 @@ final class TalkSession extends Notifier<RoomTalk> {
       return false;
     }
     _lastEmote[me.id] = now;
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(Cue.send);
     _pop(SaidKind.emote, emote.id, userId: me.id, name: me.name);
     _room.send(
       RoomSignal.emote(emoteId: emote.id, userId: me.id, name: me.name),
@@ -245,7 +246,7 @@ final class TalkSession extends Notifier<RoomTalk> {
     final last = _lastEmote[me.id];
     if (last != null && now.difference(last) < ChatRules.cheerPause) return;
     _lastEmote[me.id] = now;
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(Cue.send);
     _pop(SaidKind.emoji, emoji, userId: me.id, name: me.name);
     _room.send(RoomSignal.cheer(emoji: emoji, name: me.name));
   }
@@ -273,7 +274,7 @@ final class TalkSession extends Notifier<RoomTalk> {
         name: me.name,
       );
     }
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(Cue.send);
     final result = await ref
         .read(roomLineProvider(code))
         .rooms

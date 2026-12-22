@@ -176,6 +176,24 @@ void main() {
     expect(find.text('9'), findsOneWidget);
   });
 
+  testWidgets('the dice, a double six and a cancel are heard', (tester) async {
+    await open(tester, _game());
+    fakes.sounds.played.clear();
+    await rollIt(tester, [6, 6]);
+    expect(
+      fakes.sounds.played,
+      containsAllInOrder(['classic/roll', 'classic/great']),
+    );
+    await rollIt(tester, [6, 6]);
+    await rollIt(tester, [6, 6]);
+    expect(fakes.sounds.played, contains('classic/loss'));
+    // Once for every throw.
+    expect(
+      fakes.sounds.played.where((sound) => sound == 'classic/roll'),
+      hasLength(3),
+    );
+  });
+
   testWidgets('chains, cancels and the chase', (tester) async {
     await open(tester, _game(rolls: 1), isMoving: true);
     await rollIt(tester, [6, 6]);

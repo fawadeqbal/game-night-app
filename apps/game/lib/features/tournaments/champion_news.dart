@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/tournaments/champion_moment.dart';
@@ -130,7 +130,7 @@ class _ChampionGateState extends ConsumerState<ChampionGate> {
     _looked = waiting;
     final prize = await ref.read(championNewsProvider).find(widget.code);
     if (prize == null || !mounted) return;
-    ref.read(buzzProvider)(BuzzKind.heavy);
+    ref.read(cueProvider)(Cue.win);
     await showCelebration<void>(context, builder: (_) => ChampionMoment(prize));
   }
 

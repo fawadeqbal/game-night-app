@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/game_looks.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/services.dart';
@@ -56,7 +56,7 @@ class _StartStepsState extends ConsumerState<StartSteps>
   @override
   void initState() {
     super.initState();
-    if (widget.start.isMeeting) ref.read(buzzProvider)(BuzzKind.medium);
+    if (widget.start.isMeeting) ref.read(cueProvider)(Cue.turn);
     _begin();
   }
 

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/reward_pop.dart';
@@ -40,7 +40,7 @@ class _LuckyScreenState extends ConsumerState<LuckyScreen>
     Future<Result<LuckyPlay>> Function() ask, {
     required Set<int> kept,
   }) async {
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(Cue.roll);
     setState(() {
       _isRolling = true;
       _kept = kept;
@@ -98,7 +98,7 @@ class _LuckyScreenState extends ConsumerState<LuckyScreen>
   }
 
   void _keep(int at) {
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(Cue.touch);
     setState(() {
       problem = null;
       _kept = _kept.contains(at) ? _kept.difference({at}) : {..._kept, at};

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/reward_view.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -26,7 +26,7 @@ final class RewardPops extends Notifier<RewardNews?> {
   }
 
   void show(String title, Reward reward) {
-    ref.read(buzzProvider)(BuzzKind.heavy);
+    ref.read(cueProvider)(Cue.win);
     state = (title: title, reward: reward);
     _hiding?.cancel();
     _hiding = Timer(_time, () => state = null);

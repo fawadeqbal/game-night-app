@@ -1,6 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/services.dart';
@@ -61,7 +63,7 @@ class _TrySheet extends ConsumerWidget {
                 if (words.wornTitle((id, 0)) case final title?) TitleTag(title),
               ],
             ),
-            LookKind.sound => Center(child: LookPicture(kind, id)),
+            LookKind.sound => _TrySounds(id),
             LookKind.stickers => StickerRow(id, count: 4),
           },
           SmallNote(switch (kind) {
@@ -78,6 +80,49 @@ class _TrySheet extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Plays some of a pack: a roll, points and a win.
+class _TrySounds extends ConsumerStatefulWidget {
+  const _TrySounds(this.pack);
+
+  final String pack;
+
+  @override
+  ConsumerState<_TrySounds> createState() => _TrySoundsState();
+}
+
+class _TrySoundsState extends ConsumerState<_TrySounds> {
+  static const _sample = [GameSound.roll, GameSound.points, GameSound.win];
+  static const _apart = Duration(milliseconds: 800);
+
+  Timer? _next;
+
+  void _play([int at = 0]) {
+    _next?.cancel();
+    ref.read(playSoundProvider)(_sample[at], pack: widget.pack);
+    if (at + 1 < _sample.length) _next = Timer(_apart, () => _play(at + 1));
+  }
+
+  @override
+  void dispose() {
+    _next?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    spacing: Space.x14,
+    children: [
+      Center(child: LookPicture(LookKind.sound, widget.pack)),
+      GameButton(
+        label: AppLocalizations.of(context).hearSounds,
+        kind: GameButtonKind.soft,
+        icon: const GameIcon(GameIcons.spk),
+        onPressed: _play,
+      ),
+    ],
+  );
 }
 
 /// Two dice to throw.
@@ -98,7 +143,7 @@ class _TryDiceState extends ConsumerState<_TryDice> {
 
   void _throw() {
     final chance = ref.read(chanceProvider);
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(Cue.roll);
     setState(() {
       _throws++;
       _faces = [for (final _ in _faces) chance.nextInt(6) + 1];
