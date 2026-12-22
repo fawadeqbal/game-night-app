@@ -6623,5 +6623,96 @@
   },
   "refDoneBody": "Your welcome gift is waiting in the stash.",
   "refOpenStash": "Open the stash",
-  "refOwn": "Invite your own friends"
+  "refOwn": "Invite your own friends",
+  "safety": "Mute, block or report",
+  "safetyThem": "Mute, block or report {name}",
+  "@safetyThem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "muteThem": "Mute {name}",
+  "@muteThem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unmuteThem": "Unmute {name}",
+  "@unmuteThem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "muteNote": "You won't see their messages, emoji and stickers. It's only on this phone, and they aren't told.",
+  "blockThem": "Block {name}",
+  "@blockThem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockSure": "Tap again to block {name}",
+  "@blockSure": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockThem": "Unblock {name}",
+  "@unblockThem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockNote": "You won't see what they say, and you can't be friends or invite each other. They aren't told.",
+  "nowMuted": "{name} is muted",
+  "@nowMuted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nowUnmuted": "You see {name} again",
+  "@nowUnmuted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nowBlocked": "{name} is blocked",
+  "@nowBlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nowUnblocked": "{name} is no longer blocked",
+  "@nowUnblocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youBlocked": "You blocked this player",
+  "blocked": "Blocked",
+  "muted": "Muted",
+  "safetyList": "Muted and blocked players",
+  "safetyNone": "Nobody. You can mute, block or report a player on their profile, or by tapping what they say in the chat.",
+  "unmute": "Unmute",
+  "unblock": "Unblock",
+  "players": "Players"
 }

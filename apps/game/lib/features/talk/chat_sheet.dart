@@ -4,7 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/silenced.dart';
 import 'package:game_night/features/room/room_session.dart';
+import 'package:game_night/features/safety/safety_sheet.dart';
 import 'package:game_night/features/talk/room_talk.dart';
 import 'package:game_night/features/talk/sticker_tray.dart';
 import 'package:game_night/features/talk/talk_strip.dart';
@@ -69,7 +71,12 @@ class _ChatSheetState extends ConsumerState<_ChatSheet> {
     final name = ref.watch(
       roomProvider(widget.code).select((room) => room.snapshot?.room.name),
     );
-    final messages = [...talk.messages, ...talk.sending];
+    final silenced = ref.watch(silencedProvider);
+    final messages = [
+      for (final message in talk.messages)
+        if (!silenced.contains(message.userId)) message,
+      ...talk.sending,
+    ];
     return ChatPanel(
       title: words.chat,
       subtitle: name ?? '',
@@ -143,6 +150,17 @@ class _ChatSheetState extends ConsumerState<_ChatSheet> {
     return ChatLine(
       key: ValueKey(message.id),
       isMine: isMine,
+      onTap: isMine
+          ? null
+          : () => unawaited(
+              showSafetySheet(
+                context,
+                userId: message.userId,
+                name: message.name,
+                roomCode: widget.code,
+              ),
+            ),
+      tapLabel: words.safety,
       isSending: message.id < 0,
       name: isFirst ? (isMine ? words.you : message.name) : null,
       avatar: isFirst && !isMine

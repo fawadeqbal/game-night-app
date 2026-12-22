@@ -108,6 +108,10 @@ final waitingCountsProvider = _copyProvider((s) => s.notifications.waiting());
 /// Friends and requests, as this phone knows them.
 final peopleProvider = _copyProvider((s) => s.friends.all());
 
+/// Who this player blocked. Null until the phone knows, which is never with a
+/// server that has no blocking yet.
+final blockedProvider = _copyProvider((s) => s.friends.blocked());
+
 /// What someone is to this player, as this phone knows it. Null until it does.
 final relationProvider = Provider.autoDispose.family<Relation?, String>((
   ref,

@@ -15,6 +15,8 @@ class ChatLine extends StatelessWidget {
     this.avatar,
     this.isMine = false,
     this.isSending = false,
+    this.onTap,
+    this.tapLabel,
     super.key,
   });
 
@@ -30,6 +32,11 @@ class ChatLine extends StatelessWidget {
 
   /// On its way: a little lighter until the server has it.
   final bool isSending;
+
+  /// What can be done about whoever wrote it. [tapLabel] says so to a screen
+  /// reader.
+  final VoidCallback? onTap;
+  final String? tapLabel;
 
   static const double avatarSize = 26;
   static const _round = Radius.circular(16);
@@ -73,7 +80,7 @@ class ChatLine extends StatelessWidget {
           Padding(padding: const EdgeInsets.all(3), child: art),
       ],
     );
-    return Padding(
+    final line = Padding(
       padding: EdgeInsets.only(top: isFirst ? Space.x4 : 0),
       child: Align(
         alignment: isMine
@@ -123,6 +130,15 @@ class ChatLine extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+    if (onTap == null) return line;
+    return Semantics(
+      onTapHint: tapLabel,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: line,
       ),
     );
   }

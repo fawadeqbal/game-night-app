@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/silenced.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_session.dart';
@@ -128,6 +129,7 @@ final class TalkSession extends Notifier<RoomTalk> {
         .listen(_onUpdate);
     ref
       ..listen(emoteListProvider, (_, _) {})
+      ..listen(silencedProvider, (_, _) {})
       ..onDispose(() {
         unawaited(updates.cancel());
         for (final timer in _timers) {
@@ -152,18 +154,23 @@ final class TalkSession extends Notifier<RoomTalk> {
 
   bool get _showsEmotes => ref.read(emotesProvider);
 
+  bool _isSilenced(String userId) =>
+      ref.read(silencedProvider).contains(userId);
+
   void _onSaid(RoomMessage message, {required bool isOld}) {
     if (state.messages.any((known) => known.id == message.id)) return;
     final isMine = message.userId == _me?.id;
+    // Kept, so it is there when they are unmuted, but never brought up.
+    final isQuiet = isOld || _isSilenced(message.userId);
     final messages = [...state.messages, message];
     state = state.copyWith(
       messages: messages.length > _most
           ? messages.sublist(messages.length - _most)
           : messages,
       sending: isMine ? _without(message) : null,
-      unread: isMine || isOld || _isOpen ? null : state.unread + 1,
+      unread: isMine || isQuiet || _isOpen ? null : state.unread + 1,
     );
-    if (isMine || isOld) return;
+    if (isMine || isQuiet) return;
     final RoomMessage(:kind, :body, :userId, :name) = message;
     switch (kind) {
       case RoomMessageKind.text when _isOpen:
@@ -194,7 +201,7 @@ final class TalkSession extends Notifier<RoomTalk> {
     final EmoteSignal(:emoteId, :userId) = signal;
     final player = ref.read(roomProvider(code)).snapshot?.player(userId);
     if (player == null || userId == _me?.id || !_showsEmotes) return;
-    if (emoteOf(emoteId) == null) return;
+    if (emoteOf(emoteId) == null || _isSilenced(userId)) return;
     final now = _clock.now();
     final last = _lastEmote[userId];
     if (last != null && now.difference(last) < _quiet) return;

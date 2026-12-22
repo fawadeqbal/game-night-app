@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/looks.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/safety/silenced_sheet.dart';
 import 'package:game_night/features/settings/account_card.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
@@ -30,6 +33,7 @@ class SettingsScreen extends ConsumerWidget {
           const _Appearance(),
           const _SoundAndFeel(),
           const _FairPlay(),
+          const _Players(),
           if (!isGuest) const _Watching(),
         ],
       ),
@@ -154,6 +158,22 @@ class _FairPlay extends StatelessWidget {
         kind: GameButtonKind.soft,
         icon: const GameIcon(GameIcons.menuDice),
         onPressed: () => AppNavigation.of(context).open(AppScreen.fair.path),
+      ),
+    ]);
+  }
+}
+
+class _Players extends StatelessWidget {
+  const _Players();
+
+  @override
+  Widget build(BuildContext context) {
+    final words = AppLocalizations.of(context);
+    return _Section(words.players, [
+      GameButton(
+        label: words.safetyList,
+        kind: GameButtonKind.soft,
+        onPressed: () => unawaited(showSilencedSheet(context)),
       ),
     ]);
   }

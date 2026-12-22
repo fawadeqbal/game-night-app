@@ -222,6 +222,7 @@ void main() {
 
     testWidgets('a report needs a reason', (tester) async {
       await start(tester, '/u/sara');
+      await press(tester, find.text('Mute, block or report'));
       await press(tester, find.text('Report Sara'));
       await press(tester, find.text('Send report'));
       expect(fakes.profile.done, isEmpty);
@@ -238,6 +239,8 @@ void main() {
         ..profile.them.value = sampleProfile()
         ..profile.theirStanding.value = old.profile.theirStanding.value;
       await start(tester, '/u/sara');
+      await press(tester, find.text('Mute, block or report'));
+      expect(find.text('Mute Sara'), findsOne);
       expect(find.text('Report Sara'), findsNothing);
       expect(find.text('Add friend'), findsNothing);
     });

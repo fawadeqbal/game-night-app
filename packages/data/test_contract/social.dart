@@ -72,6 +72,25 @@ void socialContracts() {
     expect((await ali.friends.all().load()).value, isEmpty);
   });
 
+  test('a block ends a friendship and keeps the two apart', () async {
+    await ali.befriend(sara);
+    (await ali.friends.block(sara.id, isOn: true)).value;
+    expect((await ali.friends.blocked().load()).value.single.userId, sara.id);
+    expect((await ali.friends.all().load()).value, isEmpty);
+    expect((await sara.friends.all().load()).value, isEmpty);
+    // The other one can't find out, only that it doesn't work.
+    expect((await sara.friends.blocked().load()).value, isEmpty);
+    final asked = await sara.backend.run('friend_request', {'p_user': ali.id});
+    expect(asked.failureOrNull, isA<RuleFailure>());
+    expect((await ali.friends.all().load()).value, isEmpty);
+
+    (await ali.friends.block(sara.id, isOn: false)).value;
+    expect((await ali.friends.blocked().load()).value, isEmpty);
+    await ali.befriend(sara);
+    await ali.friends.remove(sara.id);
+    await ali.sendActions();
+  });
+
   test('a club from start to handing it over', () async {
     final name = 'Club ${Player.unique(5)}';
     final code = (await ali.clubs.create(
