@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/icons/game_icon.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
-import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _hint = Color(0xFF757575);
@@ -24,8 +24,11 @@ class GameField extends StatelessWidget {
     this.autofill = const [],
     this.capitalization = TextCapitalization.none,
     this.onSubmitted,
+    this.onChanged,
     this.formatters = const [],
     this.isCode = false,
+    this.isBare = false,
+    this.icon,
     super.key,
   });
 
@@ -37,6 +40,12 @@ class GameField extends StatelessWidget {
 
   /// `.codein`: a code friends share, in big letters without a label above.
   final bool isCode;
+
+  /// In a card of its own: only the box, without a label above.
+  final bool isBare;
+
+  /// At the end of the line.
+  final GameIconData? icon;
   final bool autofocus;
   final bool enabled;
   final int? maxLength;
@@ -45,6 +54,7 @@ class GameField extends StatelessWidget {
   final Iterable<String> autofill;
   final TextCapitalization capitalization;
   final VoidCallback? onSubmitted;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -52,14 +62,17 @@ class GameField extends StatelessWidget {
     final isPlain = isCode || keyboard == TextInputType.emailAddress;
     final style = isCode
         ? GameType.display(FontSizes.h1L, letterSpacing: .2)
-        : GameType.body(FontSizes.base, weight: GameFonts.bold);
+        : GameType.body(
+            FontSizes.base,
+            weight: isBare ? GameFonts.extraBold : GameFonts.bold,
+          );
     return Padding(
-      padding: const EdgeInsets.only(bottom: Space.x14),
+      padding: EdgeInsets.only(bottom: isBare ? 0 : Space.x14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Space.x6,
         children: [
-          if (!isCode)
+          if (!isCode && !isBare)
             ExcludeSemantics(
               child: Text(
                 label,
@@ -88,6 +101,7 @@ class GameField extends StatelessWidget {
                 if (maxLength != null)
                   LengthLimitingTextInputFormatter(maxLength),
               ],
+              onChanged: onChanged,
               onSubmitted: onSubmitted == null ? null : (_) => onSubmitted!(),
               cursorColor: c.accent,
               style: style.copyWith(color: c.ink),
@@ -96,6 +110,7 @@ class GameField extends StatelessWidget {
                 hint: hint,
                 hintStyle: style.copyWith(color: isCode ? c.line : _hint),
                 padding: (HitTarget.input - FontSizes.base * 1.5) / 2,
+                icon: icon,
               ),
             ),
           ),
@@ -110,6 +125,7 @@ InputDecoration _box(
   required TextStyle hintStyle,
   required double padding,
   String? hint,
+  GameIconData? icon,
 }) {
   OutlineInputBorder edge(Color color) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(Radii.input),
@@ -123,6 +139,13 @@ InputDecoration _box(
     ),
     hintText: hint,
     hintStyle: hintStyle,
+    suffixIcon: icon == null
+        ? null
+        : Padding(
+            padding: const EdgeInsetsDirectional.only(end: Space.x14),
+            child: GameIcon(icon, size: 20, color: c.muted),
+          ),
+    suffixIconConstraints: const BoxConstraints(),
     filled: false,
     fillColor: _clear,
     enabledBorder: edge(c.line),
@@ -238,143 +261,4 @@ class CodeDigits extends TextInputFormatter {
             selection: TextSelection.collapsed(offset: digits.length),
           );
   }
-}
-
-/// `.err` and `.ok`: how something in a form went. Read out at once.
-class Notice extends StatelessWidget {
-  const Notice(this.text, {this.isError = true, super.key});
-
-  final String text;
-  final bool isError;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = GameColors.of(context);
-    return Semantics(
-      liveRegion: true,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: Space.x14),
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.x14,
-          vertical: Space.x10,
-        ),
-        decoration: BoxDecoration(
-          color: isError
-              ? c.bad.withValues(alpha: .12)
-              : c.accent.withValues(alpha: .16),
-          borderRadius: BorderRadius.circular(Radii.chip),
-        ),
-        child: Text(
-          text,
-          style: GameType.body(
-            FontSizes.base,
-            weight: GameFonts.bold,
-          ).copyWith(color: isError ? c.bad : c.accentText),
-        ),
-      ),
-    );
-  }
-}
-
-/// `.orl`: a word between two lines.
-class OrLine extends StatelessWidget {
-  const OrLine(this.word, {super.key});
-
-  final String word;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = GameColors.of(context);
-    final line = Expanded(child: Container(height: 1, color: c.line));
-    return Padding(
-      padding: const EdgeInsets.only(top: Space.x14, bottom: Space.x10),
-      child: Row(
-        spacing: Space.x10,
-        children: [
-          line,
-          Text(
-            word,
-            style: GameType.body(
-              FontSizes.label,
-              weight: GameFonts.extraBold,
-            ).copyWith(color: c.muted),
-          ),
-          line,
-        ],
-      ),
-    );
-  }
-}
-
-/// `.link`: a quiet button that looks like a link.
-class LinkButton extends StatelessWidget {
-  const LinkButton(
-    this.label, {
-    required this.onPressed,
-    this.isSmall = false,
-    super.key,
-  });
-
-  /// A plain link in a line of small text (`.small a`).
-  final bool isSmall;
-
-  final String label;
-
-  /// Null while it can't be used.
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = GameColors.of(context);
-    return Pressable(
-      label: label,
-      onTap: onPressed,
-      builder: (context, {required pressed}) => Opacity(
-        opacity: onPressed == null || pressed ? .7 : 1,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: HitTarget.button),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: isSmall ? 0 : Space.x4,
-              vertical: Space.x6,
-            ),
-            child: Center(
-              widthFactor: 1,
-              heightFactor: 1,
-              child: Text(
-                label,
-                style:
-                    GameType.body(
-                      isSmall ? FontSizes.body : FontSizes.base,
-                      weight: isSmall ? GameFonts.medium : GameFonts.extraBold,
-                    ).copyWith(
-                      color: isSmall ? c.ink : c.muted,
-                      decoration: onPressed == null
-                          ? null
-                          : TextDecoration.underline,
-                      decorationColor: isSmall ? c.ink : c.muted,
-                    ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// `.small.muted`: a quiet line under something.
-class SmallNote extends StatelessWidget {
-  const SmallNote(this.text, {this.textAlign, super.key});
-
-  final String text;
-  final TextAlign? textAlign;
-
-  @override
-  Widget build(BuildContext context) => Text(
-    text,
-    textAlign: textAlign,
-    style: GameType.body(FontSizes.body)
-        .copyWith(color: GameColors.of(context).muted),
-  );
 }

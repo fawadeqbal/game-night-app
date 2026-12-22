@@ -34,8 +34,44 @@ class TableCard extends StatelessWidget {
     this.locked = false,
     this.ribbon,
     super.key,
-  });
+  }) : isGame = false;
 
+  /// A game to pick (`.gsl`) instead of a table.
+  const TableCard.game({
+    required this.name,
+    required this.light,
+    required this.dark,
+    required this.art,
+    required this.numbers,
+    this.tagline,
+    this.current = false,
+    this.ribbon,
+    super.key,
+  }) : isGame = true,
+       emblem = null,
+       status = null,
+       grand = false,
+       locked = false;
+
+  /// How tall a card [width] wide is, so what is under it can sit close.
+  static double heightFor(
+    double width,
+    TextScaler text, {
+    bool isGame = false,
+    bool hasStatus = false,
+  }) {
+    final art = (width - (isGame ? 8 : 12)) / 1.6;
+    final around = isGame ? 128 : 136;
+    // The part of it that is words.
+    const words = 72;
+    return art +
+        around +
+        text.scale(words * 1.0) -
+        words +
+        (hasStatus ? 26 : 0);
+  }
+
+  final bool isGame;
   final String name;
   final String? tagline;
 
@@ -46,7 +82,7 @@ class TableCard extends StatelessWidget {
   /// A small square badge left of the name.
   final Widget? emblem;
 
-  /// The table picture, 6 px wider than the card's content on each side.
+  /// The picture, 6 px wider than the card's content on each side.
   final Widget art;
 
   /// Two numbers, such as the entry and the prize.
@@ -67,6 +103,8 @@ class TableCard extends StatelessWidget {
   /// A corner ribbon such as "Popular".
   final String? ribbon;
 
+  double get _edge => isGame ? 4 : 6;
+
   static const double radius = 24;
   static const ink = Color(0xFF0D0A10);
   static const deep = Color(0xFF07050A);
@@ -85,8 +123,10 @@ class TableCard extends StatelessWidget {
     ]);
     Widget faded(Widget w) =>
         locked ? ColorFiltered(colorFilter: dim, child: w) : w;
-    Widget inset(Widget w) =>
-        Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: w);
+    Widget inset(Widget w) => Padding(
+      padding: EdgeInsets.symmetric(horizontal: 12 - _edge),
+      child: w,
+    );
     return CustomPaint(
       painter: OutsideShadows(
         radius: radius,
@@ -106,7 +146,7 @@ class TableCard extends StatelessWidget {
             child: Stack(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(6, 14, 6, 12),
+                  padding: EdgeInsets.fromLTRB(_edge, 14, _edge, 12),
                   child: DefaultTextStyle.merge(
                     style: const TextStyle(color: GameColors.onFelt),
                     child: Column(
@@ -128,7 +168,7 @@ class TableCard extends StatelessWidget {
                             ],
                           ),
                         ),
-                        inset(faded(_Numbers(numbers))),
+                        inset(faded(_Numbers(numbers, size: isGame ? 19 : 21))),
                         if (status != null)
                           inset(
                             SizedBox(
@@ -174,7 +214,7 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 44),
+      constraints: BoxConstraints(minHeight: card.isGame ? 40 : 44),
       child: Row(
         spacing: 10,
         children: [
@@ -240,9 +280,10 @@ class _Header extends StatelessWidget {
 
 /// `.tsnums`: two numbers either side of a thin line.
 class _Numbers extends StatelessWidget {
-  const _Numbers(this.numbers);
+  const _Numbers(this.numbers, {required this.size});
 
   final (TableNumber, TableNumber) numbers;
+  final double size;
 
   static const fill = Color(0x57000000);
   static const edge = Color(0x14FFFFFF);
@@ -267,7 +308,7 @@ class _Numbers extends StatelessWidget {
           ),
           DefaultTextStyle.merge(
             style: GameType.display(
-              21,
+              size,
               letterSpacing: 0,
             ).copyWith(height: 1.05, color: GameColors.onFelt),
             child: n.value,

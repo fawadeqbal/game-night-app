@@ -1,0 +1,15 @@
+import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
+
+extension GameLooks on GameKind {
+  /// Its picture and colours.
+  GameLook get look => switch (this) {
+    GameKind.doubleSix => GameLook.doubleSix,
+    GameKind.snakes => GameLook.snakes,
+    GameKind.carrom => GameLook.carrom,
+    GameKind.kat => GameLook.kat,
+  };
+
+  /// More than two can put coins in, so the pot may grow past twice the entry.
+  bool get canPotGrow => this != GameKind.kat;
+}

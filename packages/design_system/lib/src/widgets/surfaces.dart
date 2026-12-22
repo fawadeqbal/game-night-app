@@ -58,6 +58,7 @@ class GameSheet extends StatelessWidget {
     required this.child,
     this.title,
     this.onClose,
+    this.dock,
     this.isMenu = false,
     super.key,
   });
@@ -67,6 +68,9 @@ class GameSheet extends StatelessWidget {
 
   /// Shows the round close button in the corner when set.
   final VoidCallback? onClose;
+
+  /// A button that stays at the bottom while the rest scrolls.
+  final Widget? dock;
 
   /// The menu's own sheet: a little wider, with light in the board's accent
   /// (`.menuov .sheetm`).
@@ -80,6 +84,11 @@ class GameSheet extends StatelessWidget {
     final c = GameColors.of(context);
     final phone = isPhone(context);
     final height = MediaQuery.sizeOf(context).height;
+    final padding =
+        (phone
+                ? const EdgeInsets.fromLTRB(16, 24, 16, 18)
+                : Surfaces.sheetPadding)
+            .copyWith(top: isMenu ? 18 : null);
     return ConstrainedBox(
       constraints: BoxConstraints(
         maxWidth: isMenu ? _menuMaxWidth : Surfaces.sheetMaxWidth,
@@ -104,44 +113,56 @@ class GameSheet extends StatelessWidget {
                     child: CustomPaint(painter: _MenuLight(c.accent)),
                   ),
                 ),
-              SingleChildScrollView(
-                padding:
-                    (phone
-                            ? const EdgeInsets.fromLTRB(16, 24, 16, 18)
-                            : Surfaces.sheetPadding)
-                        .copyWith(top: isMenu ? 18 : null),
-                child: DefaultTextStyle.merge(
-                  style: GameType.body(FontSizes.base).copyWith(color: c.ink),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (title != null)
-                        Padding(
-                          padding: EdgeInsetsDirectional.only(
-                            end: 40,
-                            bottom: isMenu ? Space.x10 : Space.x6,
-                          ),
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(
-                              minHeight: isMenu ? HitTarget.link : 0,
-                            ),
-                            child: Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              heightFactor: 1,
-                              child: Text(
-                                title!,
-                                style: GameType.display(
-                                  isMenu ? FontSizes.h1L : titleSize,
-                                ).copyWith(color: c.ink),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Flexible(
+                    child: SingleChildScrollView(
+                      padding: dock == null
+                          ? padding
+                          : padding.copyWith(bottom: 0),
+                      child: DefaultTextStyle.merge(
+                        style: GameType.body(FontSizes.base)
+                            .copyWith(color: c.ink),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (title != null)
+                              Padding(
+                                padding: EdgeInsetsDirectional.only(
+                                  end: 40,
+                                  bottom: isMenu ? Space.x10 : Space.x6,
+                                ),
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    minHeight: isMenu ? HitTarget.link : 0,
+                                  ),
+                                  child: Align(
+                                    alignment: AlignmentDirectional.centerStart,
+                                    heightFactor: 1,
+                                    child: Text(
+                                      title!,
+                                      style: GameType.display(
+                                        isMenu ? FontSizes.h1L : titleSize,
+                                      ).copyWith(color: c.ink),
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
+                            child,
+                          ],
                         ),
-                      child,
-                    ],
+                      ),
+                    ),
                   ),
-                ),
+                  if (dock case final dock?)
+                    Padding(
+                      padding: padding.copyWith(top: Space.x10),
+                      child: dock,
+                    ),
+                ],
               ),
               if (onClose != null)
                 PositionedDirectional(

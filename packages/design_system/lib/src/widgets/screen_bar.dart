@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:gn_design_system/src/board/page_backdrop.dart';
@@ -128,6 +129,8 @@ class GamePage extends StatelessWidget {
     this.actions = const [],
     this.centered = false,
     this.maxWidth = _widest,
+    this.dock,
+    this.leastHeight,
     super.key,
   });
 
@@ -142,6 +145,13 @@ class GamePage extends StatelessWidget {
   /// How wide the content gets on tablets.
   final double maxWidth;
 
+  /// Stays at the bottom, such as an `ActionDock`.
+  final Widget? dock;
+
+  /// Set when the content fills the screen instead of scrolling. A screen with
+  /// less room than this scrolls after all.
+  final double? leastHeight;
+
   static const double _widest = 1240;
 
   /// `.card.narrow` and `.card.mid`.
@@ -155,43 +165,60 @@ class GamePage extends StatelessWidget {
       Space.x16,
       double.infinity,
     );
+    final isFixed = leastHeight != null;
+    final padding = EdgeInsets.fromLTRB(
+      side > insets.left ? side : insets.left,
+      insets.top + ScreenBar.height + Space.x12,
+      side > insets.right ? side : insets.right,
+      dock != null ? (isFixed ? Space.x12 : Space.x22) : insets.bottom + 72,
+    );
+    final content = LayoutBuilder(
+      builder: (context, box) {
+        final room = math.max(
+          leastHeight ?? 0.0,
+          box.maxHeight - padding.vertical,
+        );
+        return SingleChildScrollView(
+          padding: padding,
+          // It goes on under the dock's round corners.
+          clipBehavior: dock == null ? Clip.hardEdge : Clip.none,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: centered || isFixed ? room : 0,
+              maxHeight: isFixed ? room : double.infinity,
+            ),
+            child: Align(
+              alignment: centered ? Alignment.center : Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: maxWidth),
+                child: child,
+              ),
+            ),
+          ),
+        );
+      },
+    );
     return Scaffold(
       body: PageBackdrop(
         child: Stack(
           children: [
             Positioned.fill(
-              child: LayoutBuilder(
-                builder: (context, box) {
-                  final padding = EdgeInsets.fromLTRB(
-                    side > insets.left ? side : insets.left,
-                    insets.top + ScreenBar.height + Space.x12,
-                    side > insets.right ? side : insets.right,
-                    insets.bottom + 72,
-                  );
-                  return SingleChildScrollView(
-                    padding: padding,
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: centered
-                            ? (box.maxHeight - padding.vertical).clamp(
-                                0,
-                                double.infinity,
-                              )
-                            : 0,
-                      ),
-                      child: Align(
-                        alignment: centered
-                            ? Alignment.center
-                            : Alignment.topCenter,
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(maxWidth: maxWidth),
-                          child: child,
+              child: dock == null
+                  ? content
+                  : Column(
+                      children: [
+                        Expanded(child: content),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: padding.left - Space.x2,
+                          ),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(maxWidth: maxWidth),
+                            child: dock,
+                          ),
                         ),
-                      ),
+                      ],
                     ),
-                  );
-                },
-              ),
             ),
             PositionedDirectional(
               top: 0,

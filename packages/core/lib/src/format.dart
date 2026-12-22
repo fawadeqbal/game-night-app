@@ -17,6 +17,20 @@ String formatShort(int n) {
   return '${n < 0 ? '-' : ''}$text$u';
 }
 
+/// Round amounts such as stakes, shorter still: 500, 5K, 1M (`fmtK`).
+String formatStake(int n) {
+  for (final (size, unit) in const [
+    (1000000000000, 'T'),
+    (1000000000, 'B'),
+    (1000000, 'M'),
+    (1000, 'K'),
+  ]) {
+    if (n < size) continue;
+    return '${n % size == 0 ? n ~/ size : n / size}$unit';
+  }
+  return '$n';
+}
+
 String _commas(int n) {
   final digits = n.abs().toString();
   final out = StringBuffer(n < 0 ? '-' : '');

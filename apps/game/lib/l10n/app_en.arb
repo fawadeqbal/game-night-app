@@ -441,5 +441,362 @@
     }
   },
   "needsOnlineBody": "It opens by itself once you're back online. Until then, these games work without it.",
-  "passThePhone": "Pass one phone around"
+  "passThePhone": "Pass one phone around",
+  "titleChooseGame": "Choose a game",
+  "chooseGameNote": "Pick a game to start",
+  "next": "Next",
+  "chooseGameNext": "{game} · Set up your room",
+  "@chooseGameNext": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "noGamesOpen": "No games are open for this right now. Check back soon.",
+  "tagDoubleSix": "Roll doubles, chase the target",
+  "tagSnakes": "Race to square 100",
+  "tagCarrom": "Pocket your colour, cover the queen",
+  "tagKat": "Line up three, take a piece",
+  "aboutDoubleSix": "Set a target, then chase it. A double six rolls again and adds up, but three in a row scores zero.",
+  "aboutSnakes": "Roll the die and race to square 100. Climb the ladders, dodge the snakes.",
+  "aboutCarrom": "Real carrom for 2 or 4: pocket your colour, cover the queen, win the board.",
+  "aboutKat": "Line up three to make a kat and take a piece. Nine Men's Morris, the way it's played in Pakistan.",
+  "onlineCount": "Online",
+  "popular": "Popular",
+  "stepGame": "Selected game",
+  "stepSettings": "Fast play settings",
+  "change": "Change",
+  "roomNameLabel": "Room name",
+  "roomNameOf": "{name}'s room",
+  "@roomNameOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whoCanJoin": "Who can join?",
+  "publicRoom": "Public",
+  "inviteOnly": "Invite only",
+  "playFor": "Play for",
+  "friendly": "Friendly",
+  "friendlyNote": "No coins at stake",
+  "coinTable": "Coin table",
+  "coinTableNote": "Winner takes the pot",
+  "saveFirst": "Save your progress first",
+  "saveToPlayCoins": "Save your progress to play for coins.",
+  "noCoinTables": "No coin tables right now",
+  "stakeNote": "Everyone puts in {coins} coins when the game starts. The winner takes the pot.",
+  "@stakeNote": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "topUpFirst": "Get a free top-up in your wallet first.",
+  "rules": "Rules",
+  "customize": "Customize",
+  "customizeRules": "Customize rules",
+  "saveRules": "Save rules",
+  "createRoom": "Create room",
+  "creatingRoom": "Creating…",
+  "friendlyNow": "Friendly · Play now",
+  "coinTableEntry": "Coin table · {entry} entry",
+  "@coinTableEntry": {
+    "placeholders": {
+      "entry": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesLater": "You can change the rules in the lobby later.",
+  "stakeFailed": "Room made as a friendly table: {problem}",
+  "@stakeFailed": {
+    "placeholders": {
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "publicFailed": "Room made invite-only: {problem}",
+  "@publicFailed": {
+    "placeholders": {
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseTable": "Choose a table",
+  "chooseThisTable": "Choose this table",
+  "entry": "Entry",
+  "prize": "Prize",
+  "entryAndWin": "Entry {entry} · Win {prize}",
+  "@entryAndWin": {
+    "placeholders": {
+      "entry": {
+        "type": "String"
+      },
+      "prize": {
+        "type": "String"
+      }
+    }
+  },
+  "entryAndPrize": "Entry {entry} · Prize {prize}",
+  "@entryAndPrize": {
+    "placeholders": {
+      "entry": {
+        "type": "String"
+      },
+      "prize": {
+        "type": "String"
+      }
+    }
+  },
+  "locked": "Locked",
+  "needCoins": "You need {coins} coins",
+  "@needCoins": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "needCoinsHelp": "You need {coins} coins for this table. Win games, open your stash or get a top-up in your wallet.",
+  "@needCoinsHelp": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "winMore": "Win {coins} more coins",
+  "@winMore": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "winMoreToOpen": "Win {coins} more coins to open the {table}",
+  "@winMoreToOpen": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "table": {
+        "type": "String"
+      }
+    }
+  },
+  "seconds": "{n}s",
+  "@seconds": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleDice": "Dice",
+  "ruleResults": "Rolls for each player",
+  "ruleRollTime": "Time for each roll",
+  "rollTimeOn": "Every roll, chain rolls too, has {n} seconds. When time runs out the dice roll by themselves.",
+  "@rollTimeOn": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "noCountdown": "No countdown. Players can take as long as they like.",
+  "ruleRerolls": "Gem re-rolls",
+  "eachCount": "{n} each",
+  "@eachCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rerollsOn": "Don't like a roll? Spend {gems} gems, or a re-roll token, to throw it away and roll again while you still have rolls left. Never in ranked.",
+  "@rerollsOn": {
+    "placeholders": {
+      "gems": {
+        "type": "String"
+      }
+    }
+  },
+  "rerollsOff": "Every roll stands.",
+  "sumRolls": "{n, plural, one{1 roll each} other{{n} rolls each}}",
+  "@sumRolls": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sumTimer": "{n}s timer",
+  "@sumTimer": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sumRerolls": "{n, plural, one{1 re-roll} other{{n} re-rolls}}",
+  "@sumRerolls": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleBoard": "Board",
+  "levelEasy": "Easy",
+  "levelMedium": "Medium",
+  "levelHard": "Hard",
+  "levelEasyNote": "Same ladders, only 3 short snakes",
+  "levelMediumNote": "Same ladders, 5 snakes",
+  "levelHardNote": "Same ladders, 8 snakes",
+  "ruleFinish": "Finishing on 100",
+  "exactRoll": "Exact roll",
+  "anyRoll": "Any roll",
+  "ruleSix": "Rolling a 6",
+  "rollAgain": "Roll again",
+  "justSix": "Just a 6",
+  "ruleTurnTimer": "Turn timer",
+  "sumBoard": "{level} board",
+  "@sumBoard": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "sumExact": "Exact roll to finish",
+  "sumAny": "Any roll finishes",
+  "sumSixAgain": "6 rolls again",
+  "sumSixPlain": "no bonus on 6",
+  "sumTurns": "{n}s turns",
+  "@sumTurns": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rulePlayers": "Players",
+  "singles": "Singles · 2",
+  "doubles": "Doubles · 4",
+  "singlesNote": "One against one, facing each other.",
+  "doublesNote": "Two teams of two. Partners sit opposite and share the score.",
+  "ruleLength": "Game length",
+  "oneBoard": "One board",
+  "toPoints": "To {n}",
+  "@toPoints": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "oneBoardNote": "Win the board, win the game.",
+  "toPointsNote": "First to {n} points, or the leader after {boards} boards.",
+  "@toPointsNote": {
+    "placeholders": {
+      "boards": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleShotTime": "Time for each shot",
+  "shotTimeOn": "When time runs out, the turn passes.",
+  "sumSingles": "Singles, 2 players",
+  "sumDoubles": "Doubles, 4 players",
+  "sumOneBoard": "one board",
+  "sumTo": "first to {n} points",
+  "@sumTo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sumShots": "{n}s shots",
+  "@sumShots": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "katNine": "Nine (classic)",
+  "katTwelve": "Twelve",
+  "katSix": "Six",
+  "katThree": "Three",
+  "morris": "{n, select, 3{Three} 6{Six} 12{Twelve} other{Nine}} men's morris",
+  "@morris": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "piecesEach": "{board}: {n} pieces each.",
+  "@piecesEach": {
+    "placeholders": {
+      "board": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "piecesEachDiagonal": "{board}: {n} pieces each, with diagonal lines.",
+  "@piecesEachDiagonal": {
+    "placeholders": {
+      "board": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleFly": "With 3 pieces left",
+  "flyAnywhere": "Fly anywhere",
+  "keepSliding": "Keep sliding",
+  "ruleTake": "A kat may take",
+  "takeProtect": "Not from a mill",
+  "takeAlways": "Any piece",
+  "takeStrict": "Never from a mill",
+  "ruleDouble": "Two kats at once",
+  "takeCount": "Take {n}",
+  "@takeCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleQuiet": "Draw after moves with no capture",
+  "ruleMoveTimer": "Move timer",
+  "sumFly": "flying at 3",
+  "sumNoFly": "no flying",
+  "sumTakeAny": "take any piece",
+  "sumTakeNever": "never from a mill",
+  "sumDouble": "double mill takes 2",
+  "sumMoves": "{n}s moves",
+  "@sumMoves": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  }
 }
