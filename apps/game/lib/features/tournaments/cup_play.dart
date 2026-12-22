@@ -114,17 +114,7 @@ class _LiveNow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Space.x8,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: Space.x8,
-            children: [
-              const Padding(
-                padding: EdgeInsets.only(top: Space.x8),
-                child: PulseDot(color: PulseDot.live, size: 10),
-              ),
-              Expanded(child: SectionTitle(words.cupsLive)),
-            ],
-          ),
+          LiveTitle(words.cupsLive),
           SmallNote(words.cupWatchNote),
           for (final match in matches)
             if (match.id case final id?)

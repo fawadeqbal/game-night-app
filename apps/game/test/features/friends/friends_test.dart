@@ -162,6 +162,34 @@ void main() {
     await settle(tester, 90);
   });
 
+  testWidgets("a friend's game is there to watch", (tester) async {
+    know(const [sara, bilal]);
+    fakes.friends.live.answer = const Ok([saraPlays]);
+    final app = await start(tester);
+    expect(find.text('Live now'), findsOneWidget);
+    expect(find.text('Carrom · Late night'), findsOneWidget);
+    expect(find.text('Playing now'), findsOneWidget);
+    await press(tester, find.byType(MoreButton).first);
+    await press(tester, find.text('Watch live'));
+    expect(app.path.last, '/room/SARA23');
+
+    await app.open('/friends');
+    await settle(tester);
+    await press(tester, find.text('Watch'));
+    expect(app.path.last, '/room/SARA23');
+  });
+
+  testWidgets('a game that is over goes away', (tester) async {
+    know(const [sara]);
+    fakes.friends.live.answer = const Ok([saraPlays]);
+    await start(tester);
+    fakes.friends.live.answer = const Ok([]);
+    await tester.pump(const Duration(seconds: 21));
+    await settle(tester);
+    expect(find.text('Live now'), findsNothing);
+    expect(find.text('Playing now'), findsNothing);
+  });
+
   group('a friend link', () {
     testWidgets('asks to be friends', (tester) async {
       know(const []);

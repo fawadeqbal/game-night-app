@@ -25,3 +25,17 @@ const bilal = Person(
 );
 
 const omar = Person(userId: 'omar', name: 'Omar', relation: Relation.none);
+
+/// Sara playing with someone this player doesn't know.
+const saraPlays = LiveGame(
+  roomId: 'room-SARA23',
+  code: 'SARA23',
+  roomName: 'Late night',
+  game: GameKind.carrom,
+  kind: RoomKind.casual,
+  players: [
+    RoomPlayer(userId: 'zed', name: 'Zed', seat: 0),
+    RoomPlayer(userId: 'sara', name: 'Sara', seat: 1),
+  ],
+  friendIds: {'sara'},
+);
