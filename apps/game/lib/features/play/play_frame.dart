@@ -8,7 +8,6 @@ import 'package:game_night/app/services.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_settings_sheet.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
-import 'package:game_night/l10n/rules_words.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -48,13 +47,15 @@ class PlayFrame extends ConsumerWidget {
     final words = AppLocalizations.of(context);
     final room = table.view.room;
     final game = playGames[room.game]!;
+    final gap = game.backdropColor(GameColors.of(context));
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) => didPop ? null : onLeave(),
       child: GameFrame(
+        background: game.backdrop,
         bar: GameBar(
           title: title,
-          subtitle: '${words.rulesLine(room.rules)} · $place',
+          subtitle: '${game.titleOf(room.rules, words)} · $place',
           leading: GameBarButton(
             label: words.backToMenu,
             icon: const GameIcon(GameIcons.GBACK, flips: true),
@@ -77,7 +78,7 @@ class PlayFrame extends ConsumerWidget {
         players: PlayerStrip(
           seats: [
             for (final player in table.view.snapshot.players)
-              _seat(ref, game, player, words),
+              _seat(ref, game, player, words, gap: gap),
           ],
         ),
         room: strip,
@@ -112,8 +113,9 @@ class PlayFrame extends ConsumerWidget {
     WidgetRef ref,
     PlayGame game,
     RoomPlayer player,
-    AppLocalizations words,
-  ) {
+    AppLocalizations words, {
+    required Color gap,
+  }) {
     final note = game.seat(table, player, words);
     return SeatInfo(
       name: table.isMe(player) ? words.you : player.name,
@@ -122,6 +124,8 @@ class PlayFrame extends ConsumerWidget {
       image: ref.watch(playerPhotoProvider(player.userId)),
       line: note.line,
       progress: note.progress,
+      marker: note.marker,
+      gap: gap,
       me: table.isMe(player),
       state: switch (note.look) {
         SeatLook.waiting => SeatState.waiting,

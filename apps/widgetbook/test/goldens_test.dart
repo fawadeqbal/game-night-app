@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_game_render/gn_game_render.dart';
 import 'package:gn_testing/gn_testing.dart';
 import 'package:gn_widgetbook/entries.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,7 +35,10 @@ Widget _tile(CatalogEntry entry, Board board, Brightness mode) => SizedBox(
 /// `flutter test --update-goldens test/goldens_test.dart`.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(loadFonts);
+  setUpAll(() async {
+    await loadFonts();
+    await WoodGrain.load();
+  });
 
   test('every golden has its own name', () {
     final slugs = [for (final entry in catalogEntries) entry.slug];

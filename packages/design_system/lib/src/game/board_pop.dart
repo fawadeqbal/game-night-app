@@ -18,6 +18,9 @@ enum PopKind {
   /// Something big: it bounces in.
   big(1500),
 
+  /// Something good, in green: it bounces in the same way.
+  lift(1500),
+
   /// Something bad: stamped across the board.
   stamp(1500);
 
@@ -104,7 +107,7 @@ class _BoardPopState extends State<BoardPop>
                 ? (1.0, 1.0, 0.0, 0.0)
                 : switch (pop.kind) {
                     PopKind.points || PopKind.goldPoints => _rise(t),
-                    PopKind.big => _boom(t),
+                    PopKind.big || PopKind.lift => _boom(t),
                     PopKind.stamp => _stamp(t),
                   };
             return Opacity(
@@ -170,17 +173,22 @@ class _PopBox extends StatelessWidget {
   static const _stampInk = Color(0xFFFF6B5B);
   static const _stampFill = Color(0xB3280509);
   static const _shade = Color(0xFF7A4F0A);
+  static const _liftInk = Color(0xFFB9F0A0);
+  static const _liftEdge = Color(0xFF6BBF59);
+  static const _liftShade = Color(0xFF1F4A1A);
 
   @override
   Widget build(BuildContext context) {
     final shade = GameColors.of(context).shade;
     final width = MediaQuery.sizeOf(context).width;
     final isStamp = pop.kind == PopKind.stamp;
-    final isBig = pop.kind == PopKind.big;
+    final isLift = pop.kind == PopKind.lift;
+    final isBig = isLift || pop.kind == PopKind.big;
     final size = switch (pop.kind) {
       PopKind.points || PopKind.goldPoints => (width * .12).clamp(56.0, 84.0),
-      PopKind.big when pop.text.length > 11 => (width * .08).clamp(34.0, 54.0),
-      PopKind.big => (width * .09).clamp(40.0, 64.0),
+      PopKind.big ||
+      PopKind.lift when pop.text.length > 11 => (width * .08).clamp(34.0, 54.0),
+      PopKind.big || PopKind.lift => (width * .09).clamp(40.0, 64.0),
       PopKind.stamp => (width * .09).clamp(38.0, 58.0),
     };
     return Container(
@@ -190,7 +198,8 @@ class _PopBox extends StatelessWidget {
           horizontal: 18,
           vertical: 6,
         ),
-        PopKind.big => const EdgeInsets.fromLTRB(26, 14, 26, 12),
+        PopKind.big ||
+        PopKind.lift => const EdgeInsets.fromLTRB(26, 14, 26, 12),
         _ => const EdgeInsets.fromLTRB(26, 8, 26, 12),
       },
       decoration: BoxDecoration(
@@ -199,7 +208,7 @@ class _PopBox extends StatelessWidget {
         border: isStamp
             ? Border.all(color: _stampInk, width: 6)
             : isBig
-            ? Border.all(color: GameColors.gold, width: 3)
+            ? Border.all(color: isLift ? _liftEdge : GameColors.gold, width: 3)
             : null,
         boxShadow: isStamp
             ? null
@@ -218,13 +227,18 @@ class _PopBox extends StatelessWidget {
                 color: switch (pop.kind) {
                   PopKind.points => GameColors.onFelt,
                   PopKind.stamp => _stampInk,
+                  PopKind.lift => _liftInk,
                   _ => GameColors.gold,
                 },
                 shadows: [
                   if (!isStamp)
                     Shadow(
                       offset: const Offset(0, 4),
-                      color: isBig ? _shade : const Color(0x4D000000),
+                      color: isLift
+                          ? _liftShade
+                          : isBig
+                          ? _shade
+                          : const Color(0x4D000000),
                     ),
                 ],
               ),

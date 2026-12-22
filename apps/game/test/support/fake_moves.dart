@@ -25,19 +25,26 @@ final class FakeMoves extends Fake implements GameMoves {
   int skips = 0;
   int _id = 100;
 
+  static (Map<String, Object?>, RoomSnapshot) _play<S extends GameState, M>(
+    GameEngine<S, M> engine,
+    RoomSnapshot now,
+    M move,
+  ) {
+    final played = engine.play(engine.read(now), move);
+    return (played.event, engine.write(played.state, now));
+  }
+
   /// Rolls for whoever is on turn, and gives what the server would answer.
   Map<String, Object?> _roll({bool isAuto = false}) {
-    const engine = DoubleSixEngine();
     final now = _rooms.current!;
     final player = now.turnPlayer!;
-    final played = engine.play(engine.read(now), dice.removeAt(0));
-    final data = {
-      ...played.event,
-      'name': player.name,
-      if (isAuto) 'auto': true,
+    final faces = dice.removeAt(0);
+    final (event, after) = switch (now.room.game) {
+      GameKind.snakes => _play(const SnakesEngine(), now, faces.single),
+      _ => _play(const DoubleSixEngine(), now, faces),
     };
+    final data = {...event, 'name': player.name, if (isAuto) 'auto': true};
     final id = ++_id;
-    final after = engine.write(played.state, now);
     _rooms.current = after.copyWith(
       room: after.room.copyWith(turnDeadline: null),
       lastMove: RoomEvent(
@@ -60,6 +67,10 @@ final class FakeMoves extends Fake implements GameMoves {
     _channel.tell(RoomUpdate.happened(_rooms.current!.lastMove!));
     await _channel.refresh();
   }
+
+  @override
+  Future<Result<Map<String, Object?>>> rollSnakes(String roomId, {int? seen}) =>
+      rollDoubleSix(roomId, seen: seen);
 
   @override
   Future<Result<Map<String, Object?>>> rollDoubleSix(

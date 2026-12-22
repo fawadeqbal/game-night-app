@@ -75,6 +75,14 @@ class PlayerPill extends StatelessWidget {
   );
 }
 
+/// [text] with what is between two asterisks in [marked].
+TextSpan markedText(String text, TextStyle marked) => TextSpan(
+  children: [
+    for (final (at, part) in text.split('*').indexed)
+      TextSpan(text: part, style: at.isOdd ? marked : null),
+  ],
+);
+
 enum GoalTone {
   plain,
 
@@ -124,12 +132,7 @@ class GoalPill extends StatelessWidget {
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text.rich(
-            TextSpan(
-              children: [
-                for (final (at, part) in text.split('*').indexed)
-                  TextSpan(text: part, style: at.isOdd ? number : null),
-              ],
-            ),
+            markedText(text, number),
             style: GameType.body(
               FontSizes.body,
               weight: GameFonts.extraBold,

@@ -18,3 +18,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  gn_testing: any
+
+flutter:
+  assets:
+    - assets/

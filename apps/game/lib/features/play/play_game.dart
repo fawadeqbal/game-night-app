@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:game_night/features/play/double_six/double_six_game.dart';
 import 'package:game_night/features/play/play_view.dart';
+import 'package:game_night/features/play/snakes/snakes_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -36,6 +37,9 @@ abstract interface class PlayGame {
 
   SeatNote seat(PlayTable table, RoomPlayer player, AppLocalizations words);
 
+  /// The score that ends it. Null when the best score wins.
+  int? goalOf(GameRules rules);
+
   /// How everyone stands, best told from what they made it from.
   List<ScoreNote> scores(PlayTable table, AppLocalizations words);
 
@@ -52,6 +56,13 @@ abstract interface class PlayGame {
   /// How [rules] are played, in the order a player needs to know.
   List<RuleStep> howTo(GameRules rules, AppLocalizations words);
 
+  /// What is played, under the room's name.
+  String titleOf(GameRules rules, AppLocalizations words);
+
+  /// What the whole screen lies on, and its colour on [colors]' board.
+  Widget get backdrop;
+  Color backdropColor(GameColors colors);
+
   /// Fills what is left of the screen.
   Widget board(PlayTable table);
 
@@ -60,10 +71,19 @@ abstract interface class PlayGame {
   Widget? center(PlayTable table);
 }
 
-const playGames = <GameKind, PlayGame>{GameKind.doubleSix: DoubleSixGame()};
+const playGames = <GameKind, PlayGame>{
+  GameKind.doubleSix: DoubleSixGame(),
+  GameKind.snakes: SnakesGame(),
+};
 
-/// What a player's card says.
-typedef SeatNote = ({String line, double progress, SeatLook look});
+/// What a player's card says. The [marker] is what they play with, such as
+/// their pawn.
+typedef SeatNote = ({
+  String line,
+  double progress,
+  SeatLook look,
+  Widget? marker,
+});
 
 enum SeatLook { waiting, active, done, out }
 

@@ -90,7 +90,7 @@ class _SeatRingState extends State<SeatRing>
         size: s - 6,
         fontSize: s * 18 / 44,
         image: info.image,
-        ring: AvatarRing(c.felt2, 2),
+        ring: AvatarRing(info.gap ?? c.felt2, 2),
       ),
     );
     return SizedBox.square(

@@ -149,11 +149,19 @@ class _RingPainter extends CustomPainter {
 /// `.rring`: the turn's time running round the edge of the button that plays
 /// it. The button shakes when it is nearly gone.
 class TurnClockEdge extends StatelessWidget {
-  const TurnClockEdge({required this.clock, required this.child, super.key});
+  const TurnClockEdge({
+    required this.clock,
+    required this.child,
+    this.radius = 18,
+    super.key,
+  });
 
   /// Null for a turn without a limit.
   final TurnClock? clock;
   final Widget child;
+
+  /// Of [child]'s corners.
+  final double radius;
 
   static const _shake = Duration(milliseconds: 500);
 
@@ -166,6 +174,7 @@ class TurnClockEdge extends StatelessWidget {
           ? null
           : _EdgePainter(
               share: clock.share,
+              radius: radius + _EdgePainter._out,
               color: isLow ? TurnClock.hurry : GameColors.of(context).accent,
             ),
       // Always the same tree, so the button under a finger stays the same.
@@ -188,20 +197,24 @@ class TurnClockEdge extends StatelessWidget {
 }
 
 class _EdgePainter extends CustomPainter {
-  const _EdgePainter({required this.share, required this.color});
+  const _EdgePainter({
+    required this.share,
+    required this.color,
+    required this.radius,
+  });
 
   final double share;
   final Color color;
+  final double radius;
 
   static const double _width = 4;
   static const double _out = 6;
-  static const double _radius = 24;
 
   @override
   void paint(Canvas canvas, Size size) {
     final line = RRect.fromRectAndRadius(
       (Offset.zero & size).inflate(_out - _width / 2),
-      const Radius.circular(_radius - _width / 2),
+      Radius.circular(radius - _width / 2),
     );
     final paint = Paint()
       ..style = PaintingStyle.stroke
@@ -241,5 +254,5 @@ class _EdgePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_EdgePainter old) =>
-      old.share != share || old.color != color;
+      old.share != share || old.color != color || old.radius != radius;
 }

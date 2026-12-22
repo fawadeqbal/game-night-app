@@ -41,10 +41,12 @@ class _ScoresSheet extends ConsumerWidget {
       clock: PlayTable.noClock,
       onPlay: ([_]) {},
     );
-    final best = view.snapshot.players.fold(
-      1,
-      (best, player) => player.score > best ? player.score : best,
-    );
+    final full =
+        game.goalOf(view.room.rules) ??
+        view.snapshot.players.fold<int>(
+          1,
+          (best, player) => player.score > best ? player.score : best,
+        );
     return GameSheet(
       title: words.scores,
       onClose: () => Navigator.of(context).pop(),
@@ -65,7 +67,7 @@ class _ScoresSheet extends ConsumerWidget {
                   : player.name,
               score: player.score,
               detail: detail,
-              share: player.score / best,
+              share: player.score / full,
               parts: parts,
               isOnTurn: view.isTurnOf(player.userId),
             ),

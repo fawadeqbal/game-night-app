@@ -56,6 +56,9 @@ final class SnakesState implements GameState {
   /// Sixes the player whose turn it is has rolled in a row.
   final int sixes;
 
+  SnakesSeat? at(int? seat) =>
+      seats.where((one) => one.seat == seat).firstOrNull;
+
   /// Those who are not home yet.
   Iterable<SnakesSeat> get racing => seats.where((one) => one.place == null);
 

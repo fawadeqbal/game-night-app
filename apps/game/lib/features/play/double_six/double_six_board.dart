@@ -7,6 +7,7 @@ import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/features/play/double_six/double_six_game.dart';
 import 'package:game_night/features/play/double_six/double_six_words.dart';
 import 'package:game_night/features/play/play_game.dart';
+import 'package:game_night/features/play/turn_call.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -33,20 +34,8 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
 
   /// Only a roll that lands while the player looks jumps out.
   int? _popped;
-  int _turns = 0;
-  (int?, int) _turn = (null, 0);
 
   PlayTable get _table => widget.table;
-
-  @override
-  void initState() {
-    super.initState();
-    final state = DoubleSixGame.stateOf(_table);
-    _turn = (state.turn, state.superOver);
-    final isNew =
-        state.chain.isEmpty && state.seats.every((s) => s.results.isEmpty);
-    if (isNew) _turns = 1;
-  }
 
   @override
   void didChangeDependencies() {
@@ -61,10 +50,6 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
     if (view.last?.id != old.table.view.last?.id) {
       view.isShowing ? _land() : _landed = view.last;
     }
-    final state = DoubleSixGame.stateOf(_table);
-    final turn = (state.turn, state.superOver);
-    if (turn != _turn && state.turn != null) _turns++;
-    _turn = turn;
   }
 
   /// The dice are on their way down to what was rolled.
@@ -170,7 +155,7 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
                   pop: hasJustLanded ? words.pop(roll!) : null,
                 ),
               ),
-              Positioned.fill(child: Center(child: _banner(words, state))),
+              Positioned.fill(child: _call(words, state)),
             ],
           ),
         ),
@@ -214,28 +199,29 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
     return BoardMessage(_table.isMyTurn ? words.tapToRoll : '');
   }
 
-  Widget _banner(AppLocalizations words, DoubleSixState state) {
+  Widget _call(AppLocalizations words, DoubleSixState state) {
     final onTurn = _table.onTurn;
-    if (onTurn == null || _turns == 0) return const SizedBox.shrink();
-    final isMine = _table.isMyTurn;
+    if (onTurn == null) return const SizedBox.shrink();
     final isFirst =
         state.chain.isEmpty && state.seats.every((s) => s.results.isEmpty);
     final turnOf = _table.isYou ? words.yourTurn : words.turnOf(onTurn.name);
-    return TurnBanner(
-      id: _turns,
-      isMine: isMine,
-      title: isFirst
-          ? words.letsRoll
-          : state.superOver > 0
-          ? words.superOver
-          : turnOf,
-      detail: isFirst
-          ? (_table.isYou ? words.youGoFirst : words.goesFirst(onTurn.name))
-          : state.superOver > 0
-          ? turnOf
-          : words
-                .goal(state.chase!, superOver: state.superOver)
-                .replaceAll('*', ''),
+    final (title, detail) = switch (state.superOver) {
+      _ when isFirst => (
+        words.letsRoll,
+        _table.isYou ? words.youGoFirst : words.goesFirst(onTurn.name),
+      ),
+      > 0 => (words.superOver, turnOf),
+      final superOver => (
+        turnOf,
+        words.goal(state.chase!, superOver: superOver).replaceAll('*', ''),
+      ),
+    };
+    return TurnCall(
+      turn: (state.turn, state.superOver),
+      isMine: _table.isMyTurn,
+      isFirst: isFirst,
+      title: title,
+      detail: detail,
     );
   }
 }
