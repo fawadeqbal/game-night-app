@@ -181,6 +181,7 @@ export 'src/widgets/press_feel.dart';
 export 'src/widgets/pressable.dart';
 export 'src/widgets/pull_to_refresh.dart';
 export 'src/widgets/pulse_dot.dart';
+export 'src/widgets/qr_square.dart';
 export 'src/widgets/rolling_die.dart';
 export 'src/widgets/row_buttons.dart';
 export 'src/widgets/rule_steps.dart';

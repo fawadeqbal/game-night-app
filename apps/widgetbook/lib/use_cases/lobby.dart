@@ -20,6 +20,12 @@ Widget inviteUseCase(BuildContext context) => OnFelt(
             actionLabel: 'Copy',
             onTap: () {},
           ),
+          const Center(
+            child: QrSquare(
+              'https://play.fawadiqbal.dev/join/MKEM2K/',
+              label: 'QR code',
+            ),
+          ),
           GameButton(
             label: 'WhatsApp',
             kind: GameButtonKind.whatsApp,
