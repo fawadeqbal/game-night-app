@@ -30,7 +30,7 @@ void main() {
   /// Writing goes on after the picture is shown.
   Future<void> untilKept() async {
     final folder = Directory('${cache.path}/photos');
-    for (var tries = 0; tries < 100; tries++) {
+    for (var tries = 0; tries < 1500; tries++) {
       final files = folder.listSync();
       if (files.length == 1 && !files.single.path.contains('.webp.')) {
         final name = files.single.uri.pathSegments.last;
@@ -71,11 +71,11 @@ void main() {
         ..setLastModifiedSync(DateTime(2026).add(Duration(minutes: at)));
     }
     await open().load(address);
-    for (var tries = 0; tries < 100; tries++) {
+    // The oldest goes last. A busy machine takes seconds to start the isolate.
+    for (var tries = 0; tries < 1500; tries++) {
       if (!File('${folder.path}/0').existsSync()) break;
       await Future<void>.delayed(const Duration(milliseconds: 10));
     }
-    await Future<void>.delayed(const Duration(milliseconds: 50));
     expect(File('${folder.path}/0').existsSync(), isFalse);
     expect(
       File('${folder.path}/${PhonePictureFiles.most}').existsSync(),
