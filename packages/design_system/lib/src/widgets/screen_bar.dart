@@ -7,6 +7,7 @@ import 'package:gn_design_system/src/icons/game_icon.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
+import 'package:gn_design_system/src/widgets/pull_to_refresh.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.sbar`: the slim bar on every screen but home. Back arrow, title, and
@@ -133,6 +134,7 @@ class GamePage extends StatelessWidget {
     this.maxWidth = _widest,
     this.dock,
     this.leastHeight,
+    this.onRefresh,
     super.key,
   });
 
@@ -153,6 +155,9 @@ class GamePage extends StatelessWidget {
   /// Set when the content fills the screen instead of scrolling. A screen with
   /// less room than this scrolls after all.
   final double? leastHeight;
+
+  /// Asks again for what is on the page when it is pulled down.
+  final Future<void> Function()? onRefresh;
 
   static const double _widest = 1240;
 
@@ -180,24 +185,37 @@ class GamePage extends StatelessWidget {
           leastHeight ?? 0.0,
           box.maxHeight - padding.vertical,
         );
-        return SingleChildScrollView(
-          padding: padding,
-          // It goes on under the dock's round corners.
-          clipBehavior: dock == null ? Clip.hardEdge : Clip.none,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: centered || isFixed ? room : 0,
-              maxHeight: isFixed ? room : double.infinity,
-            ),
-            child: Align(
-              alignment: centered ? Alignment.center : Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: maxWidth),
-                child: child,
-              ),
+        // It goes on under the dock's round corners.
+        final clip = dock == null ? Clip.hardEdge : Clip.none;
+        final body = ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: centered || isFixed ? room : 0,
+            maxHeight: isFixed ? room : double.infinity,
+          ),
+          child: Align(
+            alignment: centered ? Alignment.center : Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: maxWidth),
+              child: child,
             ),
           ),
         );
+        return switch (onRefresh) {
+          null => SingleChildScrollView(
+            padding: padding,
+            clipBehavior: clip,
+            child: body,
+          ),
+          final onRefresh => PullToRefresh(
+            onRefresh: onRefresh,
+            top: insets.top + ScreenBar.height,
+            clipBehavior: clip,
+            sliver: SliverPadding(
+              padding: padding,
+              sliver: SliverToBoxAdapter(child: body),
+            ),
+          ),
+        };
       },
     );
     return Scaffold(

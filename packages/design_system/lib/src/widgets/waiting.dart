@@ -1,11 +1,9 @@
-import 'dart:math' as math;
-
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
-import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/looping.dart';
+import 'package:gn_design_system/src/widgets/rolling_dice.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.waiting`: what the game waits for, with dots that come and go. Read out
@@ -89,13 +87,12 @@ class _DotsPainter extends CustomPainter {
   bool shouldRepaint(_DotsPainter old) => old.color != color;
 }
 
-/// `.loading`: two dice hop while a screen opens, with a line about it.
+/// `.loading`: the dice roll while a screen opens, with a line about it.
 class LoadingDice extends StatelessWidget {
   const LoadingDice(this.text, {super.key});
 
   final String text;
 
-  static const double _height = 44;
   static const double _ink = .9;
 
   @override
@@ -105,64 +102,36 @@ class LoadingDice extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: Space.x14,
       children: [
-        Looping(
-          period: const Duration(milliseconds: 1100),
-          builder: (context, turn) => CustomPaint(
-            size: const Size(_DicePainter.die * 2 + Space.x10, _height),
-            painter: _DicePainter(turn),
-          ),
-        ),
+        const RollingDice(),
         Text(
           text,
           textAlign: TextAlign.center,
           style: GameType.body(
             FontSizes.base,
             weight: GameFonts.bold,
-          ).copyWith(color: Colors.white.withValues(alpha: _ink)),
+          ).copyWith(color: GameColors.onFelt.withValues(alpha: _ink)),
         ),
       ],
     ),
   );
 }
 
-class _DicePainter extends CustomPainter {
-  _DicePainter(this.turn) : super(repaint: turn);
+/// The dice where part of a card is still loading, as high as what comes.
+class LoadingArea extends StatelessWidget {
+  const LoadingArea({required this.height, this.label, super.key});
 
-  final Animation<double> turn;
+  final double height;
 
-  static const double die = 30;
-  static const double _hop = 9;
-  static const _pips = [
-    [Offset.zero, Offset(-8, -8), Offset(8, 8)],
-    [Offset.zero, Offset(-8, -8), Offset(8, 8), Offset(-8, 8), Offset(8, -8)],
-  ];
+  /// For a screen reader, when nothing beside it says so.
+  final String? label;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    for (final (i, pips) in _pips.indexed) {
-      final t = (turn.value - i * .16) % 1;
-      final up = turn.value == 0 ? 0.0 : math.max(0, math.sin(t * 2 * math.pi));
-      final box = Rect.fromLTWH(
-        i * (die + Space.x10),
-        (size.height - die) / 2 - up * _hop,
-        die,
-        die,
-      );
-      final round = RRect.fromRectAndRadius(box, const Radius.circular(8));
-      final shadow = cssShadow(0, 4, 8, const Color(0x40000000));
-      canvas
-        ..drawRRect(round.shift(shadow.offset), shadow.toPaint())
-        ..drawRRect(round, Paint()..color = GameColors.die);
-      for (final pip in pips) {
-        canvas.drawCircle(
-          box.center + pip,
-          3.5,
-          Paint()..color = GameColors.pip,
-        );
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DicePainter old) => false;
+  Widget build(BuildContext context) => Semantics(
+    label: label,
+    liveRegion: label != null,
+    child: SizedBox(
+      height: height,
+      child: const Center(child: RollingDice()),
+    ),
+  );
 }

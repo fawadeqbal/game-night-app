@@ -9,17 +9,19 @@ import 'package:game_night/bootstrap/crashlytics_reporter.dart';
 import 'package:game_night/bootstrap/error_handlers.dart';
 import 'package:game_night/bootstrap/firebase_settings.dart';
 import 'package:game_night/bootstrap/live_services.dart';
+import 'package:game_night/features/shell/start_screen.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Starts the app inside a guarded zone, so no error goes unreported.
 ///
 /// Every entry point calls this. [app] shows once the crash reporter and the
-/// services are ready; until then the launch screen stays.
+/// services are ready; until then the dice roll on the [StartScreen].
 void bootstrap(Widget app) {
   CrashReporter crash = LogCrashReporter(debugPrint);
   runZonedGuarded(() {
     WidgetsFlutterBinding.ensureInitialized();
+    runApp(const StartScreen());
     unawaited(() async {
       crash = await _crashReporter();
       installErrorHandlers(crash);

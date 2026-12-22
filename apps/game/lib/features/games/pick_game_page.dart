@@ -19,6 +19,7 @@ class PickGamePage extends StatefulWidget {
     this.popular,
     this.headers = const [],
     this.actions = const [],
+    this.onRefresh,
     super.key,
   });
 
@@ -37,6 +38,7 @@ class PickGamePage extends StatefulWidget {
   final ValueChanged<GameKind> onNext;
   final GameKind? popular;
   final List<Widget> actions;
+  final Future<void> Function()? onRefresh;
 
   /// Above the deck, such as a game to go on with.
   final List<Widget> headers;
@@ -66,6 +68,7 @@ class _PickGamePageState extends State<PickGamePage> {
       title: widget.title,
       onBack: AppNavigation.of(context).back,
       actions: widget.actions,
+      onRefresh: widget.onRefresh,
       leastHeight:
           PickGamePage.leastHeight +
           MediaQuery.textScalerOf(context).scale(PickGamePage._headerHeight) *

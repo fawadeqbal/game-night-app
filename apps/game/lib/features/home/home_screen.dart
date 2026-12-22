@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/live.dart';
+import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/home/home_news.dart';
@@ -61,41 +62,45 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _TallBody extends StatelessWidget {
+class _TallBody extends ConsumerWidget {
   const _TallBody();
 
   @override
-  Widget build(BuildContext context) => const CustomScrollView(
-    physics: ClampingScrollPhysics(),
-    slivers: [
-      SliverFillRemaining(
-        hasScrollBody: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              // Alone in a stack, it takes no room of its own.
-              child: Stack(children: [Positioned.fill(child: _Scene())]),
-            ),
-            _Sections(),
-          ],
-        ),
+  Widget build(BuildContext context, WidgetRef ref) => PullToRefresh(
+    onRefresh: () => refreshAll(ref),
+    sliver: const SliverFillRemaining(
+      hasScrollBody: false,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            // Alone in a stack, it takes no room of its own.
+            child: Stack(children: [Positioned.fill(child: _Scene())]),
+          ),
+          _Sections(),
+        ],
       ),
-    ],
+    ),
   );
 }
 
-class _WideBody extends StatelessWidget {
+class _WideBody extends ConsumerWidget {
   const _WideBody();
 
   @override
-  Widget build(BuildContext context) => const Row(
+  Widget build(BuildContext context, WidgetRef ref) => Row(
     spacing: Space.x16,
     children: [
-      Expanded(flex: 4, child: _Scene()),
+      const Expanded(flex: 4, child: _Scene()),
       Expanded(
         flex: 5,
-        child: Center(child: SingleChildScrollView(child: _Sections())),
+        child: PullToRefresh(
+          onRefresh: () => refreshAll(ref),
+          sliver: const SliverFillRemaining(
+            hasScrollBody: false,
+            child: Center(child: _Sections()),
+          ),
+        ),
       ),
     ],
   );

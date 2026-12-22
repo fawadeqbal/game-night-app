@@ -15,6 +15,7 @@ class ResultScaffold extends StatelessWidget {
     this.rewards,
     this.children = const [],
     this.dock,
+    this.onRefresh,
     super.key,
   });
 
@@ -34,6 +35,8 @@ class ResultScaffold extends StatelessWidget {
   /// An `ActionDock` with the rematch.
   final Widget? dock;
 
+  final Future<void> Function()? onRefresh;
+
   /// `.rsp`: 600 px at most.
   static const double _maxWidth = 600;
   static const double _gap = Space.x14;
@@ -48,6 +51,7 @@ class ResultScaffold extends StatelessWidget {
       title: title,
       onBack: onBack,
       dock: dock,
+      onRefresh: onRefresh,
       maxWidth: isWide ? _maxWidth * 2 : _maxWidth,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

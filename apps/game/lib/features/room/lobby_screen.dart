@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/life.dart';
+import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/submitting.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/room/lobby_players.dart';
@@ -48,6 +49,7 @@ class LobbyScreen extends ConsumerWidget {
         onBack: AppNavigation.of(context).back,
         actions: [HowToButton(lobby.room.rules)],
         dock: ActionDock(child: _Start(lobby)),
+        onRefresh: () => refreshRoom(ref, code),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: Space.x12,
