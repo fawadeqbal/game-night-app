@@ -28,6 +28,7 @@ final class LiveLine {
   bool _isOpen = true;
 
   bool get isOpen => _isOpen;
+  bool get isOnNetwork => _line.isOnNetwork;
 
   void send(NearbyNote note) {
     if (_isOpen) _line.send(note);

@@ -209,6 +209,9 @@ final class _RadioLine implements NearbyLine {
   final _heard = BytesBuilder(copy: false);
 
   @override
+  bool get isOnNetwork => false;
+
+  @override
   Stream<NearbyNote> get notes => _notes.stream;
 
   @override

@@ -36,6 +36,10 @@ final class NearbyTable {
 /// The line between two phones. It says when it breaks and never mends:
 /// whoever wants to go on opens another.
 abstract interface class NearbyLine {
+  /// Whether both phones are on one Wi-Fi or hotspot, and not only within
+  /// Bluetooth's reach. Voice needs that.
+  bool get isOnNetwork;
+
   /// What the other phone says, in order. Ends when the line breaks or either
   /// side closes it. One listener.
   Stream<NearbyNote> get notes;

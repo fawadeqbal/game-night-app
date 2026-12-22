@@ -32,7 +32,6 @@ final class RoomVoice {
 /// Who may talk in a room: its players, and at a tournament's match everyone
 /// who watches. Friends who watch a game don't hear it.
 final hasVoiceProvider = Provider.autoDispose.family<bool, String>((ref, code) {
-  if (ref.watch(roomLineProvider(code)).isNearby) return false;
   return ref.watch(isPlayerProvider(code)) ||
       ref.watch(
         roomProvider(code)
@@ -127,14 +126,17 @@ final class VoiceSession extends Notifier<RoomVoice> {
     if (me == null || _call != null) return;
     final services = ref.read(servicesProvider);
     final room = ref.read(roomProvider(code).notifier);
+    final isNearby = ref.read(roomLineProvider(code)).isNearby;
     ref.read(buzzProvider)(BuzzKind.light);
     final call = _call = VoiceCall(
       me: me.id,
       name: me.name,
       phone: services.voicePhone,
       send: (message) => room.send(RoomSignal.voice(message)),
-      servers: () async =>
-          (await services.voiceServers.all()).valueOrNull ?? const [],
+      // On one Wi-Fi phones find each other, and there may be no internet.
+      servers: () async => isNearby
+          ? const []
+          : (await services.voiceServers.all()).valueOrNull ?? const [],
       clock: services.clock,
     )..silence(ref.read(silencedProvider));
     _changes = call.states.listen(_onCall);

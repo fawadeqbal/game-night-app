@@ -20,6 +20,10 @@ abstract interface class NearbySeat {
 
   void send(RoomSignal signal);
 
+  /// Whether this phone can hear another one at the table, which takes one
+  /// Wi-Fi or hotspot. A host with nobody there yet can.
+  bool get canTalk;
+
   /// Gets up from the table. As the host this ends it for everyone.
   Future<void> close();
 }

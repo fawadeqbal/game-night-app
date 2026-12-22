@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/talk/talk_strip.dart';
 import 'package:game_night/features/voice/voice_session.dart';
 import 'package:game_night/features/voice/voice_sheet.dart';
@@ -37,7 +39,11 @@ class VoiceStrip extends ConsumerWidget {
             : words.voiceJoinOthers(voice.others),
         showLabel: showLabel,
         count: voice.others,
-        onPressed: session.join,
+        onPressed: () {
+          final seat = ref.read(roomLineProvider(code)).nearby;
+          if (seat?.canTalk ?? true) return session.join();
+          ref.read(toastsProvider.notifier).show(words.voiceNeedsWifi);
+        },
       );
     }
     if (call.phase == VoicePhase.joining) {

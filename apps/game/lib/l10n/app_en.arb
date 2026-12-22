@@ -6848,5 +6848,6 @@
       }
     }
   },
-  "voiceElsewhere": "You joined voice on another phone or tab, so it ended here."
+  "voiceElsewhere": "You joined voice on another phone or tab, so it ended here.",
+  "voiceNeedsWifi": "To talk nearby, join the same Wi-Fi or one phone's hotspot. Bluetooth alone is enough to play, not to talk."
 }

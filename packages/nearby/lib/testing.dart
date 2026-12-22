@@ -22,6 +22,9 @@ final class PretendAir implements NearbyTransport {
   /// Nobody reaches anybody.
   bool isDead = false;
 
+  /// One Wi-Fi, and not only Bluetooth.
+  bool isOnNetwork = true;
+
   /// Breaks every line there is.
   void breakLines() {
     for (final line in [..._lines]) {
@@ -58,8 +61,8 @@ final class PretendAir implements NearbyTransport {
   Future<Result<NearbyLine>> join(NearbyTable table) async {
     final stand = isDead ? null : _tables[table.id]?.$2;
     if (stand == null) return const Err(NetworkFailure());
-    final here = _PretendLine();
-    final there = _PretendLine();
+    final here = _PretendLine(this);
+    final there = _PretendLine(this);
     here._other = there;
     there._other = here;
     _lines.addAll([here, there]);
@@ -94,8 +97,14 @@ final class _PretendStand implements NearbyStand {
 }
 
 final class _PretendLine implements NearbyLine {
+  _PretendLine(this._air);
+
+  final PretendAir _air;
   final _notes = StreamController<NearbyNote>();
   late final _PretendLine _other;
+
+  @override
+  bool get isOnNetwork => _air.isOnNetwork;
 
   @override
   Stream<NearbyNote> get notes => _notes.stream;
