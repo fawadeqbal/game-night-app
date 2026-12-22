@@ -176,7 +176,9 @@ class _Top extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shade = GameColors.of(context).shade;
-    return Row(
+    // Beside large words the tag would leave no room for them.
+    final isLarge = MediaQuery.textScalerOf(context).scale(10) > 14;
+    final names = Row(
       spacing: 10,
       children: [
         if (hero.gameArt != null)
@@ -207,7 +209,7 @@ class _Top extends StatelessWidget {
                   opacity: GameColors.onFeltSoft,
                   child: Text(
                     hero.place!,
-                    maxLines: 1,
+                    maxLines: isLarge ? 2 : 1,
                     overflow: TextOverflow.ellipsis,
                     style: GameType.body(
                       13,
@@ -218,8 +220,14 @@ class _Top extends StatelessWidget {
             ],
           ),
         ),
-        ?hero.tag,
+        if (!isLarge) ?hero.tag,
       ],
+    );
+    if (!isLarge || hero.tag == null) return names;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8,
+      children: [names, hero.tag!],
     );
   }
 }

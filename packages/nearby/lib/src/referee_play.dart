@@ -39,6 +39,7 @@ final class RefereePlay {
         _table.players.length,
         round: round,
       ),
+      isOpening: true,
     );
     _table.happen('start');
   }

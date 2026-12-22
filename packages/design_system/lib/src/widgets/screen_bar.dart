@@ -81,10 +81,8 @@ class ScreenBar extends StatelessWidget {
           Expanded(
             child: Semantics(
               header: true,
-              child: Text(
+              child: _Title(
                 title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style:
                     GameType.display(
                       (width * .06).clamp(22, 28),
@@ -99,6 +97,38 @@ class ScreenBar extends StatelessWidget {
           ),
           ...actions,
         ],
+      ),
+    );
+  }
+}
+
+/// One line of [text]. Where large text has too little room it gets smaller,
+/// down to its usual size, before anything is cut.
+class _Title extends StatelessWidget {
+  const _Title(this.text, {required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final line = Text(
+      text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: style,
+    );
+    final size = style.fontSize!;
+    final scale = MediaQuery.textScalerOf(context).scale(size) / size;
+    if (scale <= 1) return line;
+    return LayoutBuilder(
+      builder: (context, room) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: room.maxWidth * scale),
+          child: line,
+        ),
       ),
     );
   }

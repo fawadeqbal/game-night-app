@@ -219,6 +219,26 @@ void main() {
     expect(headlineOpacity(tester), 1);
   });
 
+  testWidgets('with large text the tag leaves room for the names', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await _pump(
+      tester,
+      MediaQuery.withClampedTextScaling(
+        minScaleFactor: 2,
+        child: SingleChildScrollView(child: _win()),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getTopLeft(find.byType(ResultTag)).dy,
+      greaterThan(tester.getBottomLeft(find.text('Friday night')).dy),
+    );
+  });
+
   testWidgets('with reduced motion the banner is just there', (tester) async {
     await _pump(tester, _win(enter: true), reduced: true);
     expect(headlineOpacity(tester), 1);

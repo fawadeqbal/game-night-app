@@ -25,6 +25,20 @@ void accountContracts() {
     return result;
   }
 
+  test('whoever is online was here, so the clean-up keeps them', () async {
+    Future<Object?> lastSeen() async => (await sara.backend.client
+        .from('player_progress')
+        .select('last_seen')
+        .single())['last_seen'];
+    expect(await lastSeen(), isNull);
+    final watching = sara.online.watch().listen((_) {});
+    addTearDown(watching.cancel);
+    for (var i = 0; i < 20 && await lastSeen() == null; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
+    expect(await lastSeen(), isNotNull);
+  });
+
   test('a deleted account takes nothing of others along', () async {
     await leaver.befriend(sara);
 
