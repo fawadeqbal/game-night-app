@@ -27,6 +27,7 @@ import 'package:game_night/features/shell/closed_screens.dart';
 import 'package:game_night/features/tournaments/new_tournament_screen.dart';
 import 'package:game_night/features/tournaments/tournament_screen.dart';
 import 'package:game_night/features/tournaments/tournaments_screen.dart';
+import 'package:game_night/features/tournaments/watch_screen.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -101,6 +102,10 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     },
     AppScreen.room => switch (widget.argument) {
       final code? => RoomScreen(code.toUpperCase(), key: ValueKey(code)),
+      null => NotReadyScreen(screen),
+    },
+    AppScreen.watch => switch (widget.argument) {
+      final id? => WatchScreen(id, key: ValueKey(id)),
       null => NotReadyScreen(screen),
     },
     AppScreen.replay => switch (widget.argument) {

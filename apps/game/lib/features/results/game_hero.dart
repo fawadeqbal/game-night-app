@@ -20,9 +20,12 @@ ImageProvider? photoOf(WidgetRef ref, OutcomePlayer player) =>
 
 /// The banner of a finished game, whatever game it was.
 class GameHero extends ConsumerStatefulWidget {
-  const GameHero(this.result, {super.key});
+  const GameHero(this.result, {this.said, super.key});
 
   final GameResult result;
+
+  /// What it came to in a tournament, in place of the game's own words.
+  final ResultSaid? said;
 
   @override
   ConsumerState<GameHero> createState() => _GameHeroState();
@@ -36,8 +39,7 @@ class _GameHeroState extends ConsumerState<GameHero> {
     final words = AppLocalizations.of(context);
     final result = widget.result;
     final GameResult(:room, :outcome, :pot) = result;
-    final (tone, headline) = words.headlineOf(result);
-    final why = words.whyOf(result);
+    final (:tone, :headline, :why) = widget.said ?? words.saidOf(result);
     return ResultHero(
       enter: result.isNew,
       tone: tone,

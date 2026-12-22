@@ -8,7 +8,15 @@ import 'package:material_ui/material_ui.dart';
 /// Confetti falling once over [child] (`confetti()` in js/app.js). It takes no
 /// taps, and nothing falls with reduced motion.
 class Confetti extends StatefulWidget {
-  const Confetti({required this.child, this.pieces = 80, super.key});
+  const Confetti({
+    required this.child,
+    this.isOn = true,
+    this.pieces = 80,
+    super.key,
+  });
+
+  /// It falls once, from the moment this is true.
+  final bool isOn;
 
   final Widget child;
   final int pieces;
@@ -26,7 +34,17 @@ class _ConfettiState extends State<Confetti>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_started) return;
+    _start();
+  }
+
+  @override
+  void didUpdateWidget(Confetti old) {
+    super.didUpdateWidget(old);
+    _start();
+  }
+
+  void _start() {
+    if (_started || !widget.isOn) return;
     _started = true;
     final motion = Motion.of(context);
     if (motion.isReduced) return;

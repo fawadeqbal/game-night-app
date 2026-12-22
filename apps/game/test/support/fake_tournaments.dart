@@ -53,6 +53,18 @@ final class FakeTournaments extends Fake implements TournamentsRepository {
       };
 
   @override
+  Future<Result<TournamentDetail?>> ofMatch(String matchId) => byCode('');
+
+  /// The code of every match's room.
+  String? room;
+
+  @override
+  Future<Result<String?>> openRoom(String matchId) async => switch (failure) {
+    final failure? => Err(failure),
+    null => Ok(room),
+  };
+
+  @override
   Future<Result<String>> create({
     required String name,
     required GameRules rules,

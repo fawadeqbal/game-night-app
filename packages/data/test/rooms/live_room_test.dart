@@ -127,7 +127,6 @@ void main() {
           code: 'ABC123',
           userId: watching ? 'fan' : 'me',
           name: 'Me',
-          watching: watching,
         );
         final listening = room.updates.listen(got.add);
         time.flushMicrotasks();
@@ -153,14 +152,7 @@ void main() {
 
   test('opens on the room as it is, without replaying what came before', () {
     fakeAsync((time) {
-      room = LiveRoom(
-        server,
-        wire,
-        code: 'ABC123',
-        userId: 'me',
-        name: 'Me',
-        watching: false,
-      );
+      room = LiveRoom(server, wire, code: 'ABC123', userId: 'me', name: 'Me');
       room.updates.listen(got.add);
       time.flushMicrotasks();
       expect(got.single, isA<RoomChanged>());
@@ -298,14 +290,7 @@ void main() {
   test('old chat is marked old, and each message comes once', () {
     server.chat.add(_message(1));
     fakeAsync((time) {
-      room = LiveRoom(
-        server,
-        wire,
-        code: 'ABC123',
-        userId: 'me',
-        name: 'Me',
-        watching: false,
-      );
+      room = LiveRoom(server, wire, code: 'ABC123', userId: 'me', name: 'Me');
       room.updates.listen(got.add);
       time.flushMicrotasks();
       server.chat.add(_message(2));

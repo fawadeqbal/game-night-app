@@ -74,6 +74,7 @@ class AfterActions extends ConsumerWidget {
     final record = result.record;
     final isHost =
         room.kind == RoomKind.casual &&
+        room.matchId == null &&
         room.hostId == ref.watch(accountProvider)?.id;
     return Wrap(
       alignment: WrapAlignment.center,

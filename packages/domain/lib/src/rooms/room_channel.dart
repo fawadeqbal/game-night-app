@@ -7,14 +7,9 @@ part 'room_channel.freezed.dart';
 /// Opens rooms to follow live.
 // ignore: one_member_abstracts, a repository like the others.
 abstract interface class RoomChannels {
-  /// Follows the room with [code] as [userId]. [watching] is for someone who
-  /// isn't playing; [name] is what players see for them.
-  RoomChannel open(
-    String code, {
-    required String userId,
-    required String name,
-    bool watching = false,
-  });
+  /// Follows the room with [code] as [userId]. [name] is what players see for
+  /// someone who watches without playing.
+  RoomChannel open(String code, {required String userId, required String name});
 }
 
 /// One room, live. It reconnects by itself and catches up on what it missed,

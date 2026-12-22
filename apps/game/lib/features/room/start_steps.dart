@@ -10,6 +10,7 @@ import 'package:game_night/features/quick/match_words.dart';
 import 'package:game_night/features/quick/meeting_card.dart';
 import 'package:game_night/features/quick/quick_table.dart';
 import 'package:game_night/features/room/game_start.dart';
+import 'package:game_night/features/tournaments/match_lobby.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -188,7 +189,7 @@ class _Ready extends ConsumerWidget {
     final look = MatchLook.of(ref, words, kind: room.kind, stake: room.stake);
     final first = start.snapshot.turnPlayer;
     return ReadyCard(
-      colors: room.matchId == null ? look.colors : LitCard.ranked,
+      colors: room.matchId == null ? look.colors : cupColors(context),
       isGrand: look.isGrand,
       art: GameArt(room.game.look),
       game: words.gameName(room.game),

@@ -13,7 +13,9 @@ import 'package:game_night/features/play/play_session.dart';
 import 'package:game_night/features/play/scores_sheet.dart';
 import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/talk/talk_strip.dart';
+import 'package:game_night/features/talk/watchers.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/router/navigation.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -29,6 +31,7 @@ class PlayScreen extends ConsumerWidget {
     final userId = ref.watch(accountProvider.select((account) => account?.id));
     if (view == null || userId == null) return const SizedBox.shrink();
     final session = ref.read(playProvider(code).notifier);
+    final isPlayer = view.snapshot.player(userId) != null;
     return KeepAwake(
       child: PlayClock(
         view: view,
@@ -53,11 +56,16 @@ class PlayScreen extends ConsumerWidget {
             title: view.room.name,
             place: words.roomOf(code),
             strip: RoomStrip(
-              start: [ChatButton(code)],
+              start: [
+                if (isPlayer || view.room.matchId != null) ChatButton(code),
+                WatchersButton(code),
+              ],
               middle: TalkPops(code),
               end: [const SoundSwitch(), EmoteButton(code)],
             ),
-            onLeave: () => unawaited(showLeaveGameSheet(context, code)),
+            onLeave: isPlayer
+                ? () => unawaited(showLeaveGameSheet(context, code))
+                : AppNavigation.of(context).back,
             onScores: () =>
                 unawaited(showScoresSheet(context, playProvider(code))),
             onSkip: _canSkip(table)

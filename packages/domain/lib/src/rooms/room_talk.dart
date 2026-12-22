@@ -73,6 +73,9 @@ abstract final class ChatRules {
   static const cheers = ['👏', '🔥', '😮', '🍀', '😂'];
   static const longest = 200;
 
+  /// Between two cheers of one watcher.
+  static const cheerPause = Duration(milliseconds: 500);
+
   /// Between two quick emotes of one player.
   static const emotePause = Duration(seconds: 2);
 }

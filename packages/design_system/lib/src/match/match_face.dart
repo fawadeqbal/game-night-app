@@ -128,9 +128,10 @@ class MatchFaces extends StatelessWidget {
 
 /// `.mmlv`: "Level 24" with a star.
 class LevelChip extends StatelessWidget {
-  const LevelChip(this.label, {super.key});
+  const LevelChip(this.label, {this.icon = GameIcons.star, super.key});
 
   final String label;
+  final GameIconData icon;
 
   static const _fill = Color(0x2EFFFFFF);
 
@@ -145,7 +146,7 @@ class LevelChip extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: Space.x4,
       children: [
-        const GameIcon(GameIcons.star, size: 12),
+        GameIcon(icon, size: 12),
         Flexible(
           child: Text(
             label,

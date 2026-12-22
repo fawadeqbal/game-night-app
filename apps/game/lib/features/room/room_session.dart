@@ -49,6 +49,15 @@ final botsProvider = FutureProvider<RoomBots>((ref) async {
 final roomProvider = NotifierProvider.autoDispose
     .family<RoomSession, RoomView, String>(RoomSession.new);
 
+/// Whether this player sits in the room, and doesn't only watch it.
+final isPlayerProvider = Provider.autoDispose.family<bool, String>((ref, code) {
+  final id = ref.watch(accountProvider.select((account) => account?.id));
+  return ref.watch(
+    roomProvider(code)
+        .select((room) => room.snapshot?.player(id ?? '') != null),
+  );
+});
+
 final class RoomSession extends Notifier<RoomView> {
   RoomSession(this.code);
 
@@ -109,8 +118,9 @@ final class RoomSession extends Notifier<RoomView> {
     final room = snapshot.room;
     final Room(:status, :game, :isPublic) = room;
     final isPlaying = snapshot.player(_userId ?? '') != null;
-    // A lobby is only for those in it.
-    if (!isPlaying && status == RoomStatus.lobby) {
+    // A lobby is only for those in it. Before a tournament's match everyone in
+    // the tournament may wait to watch.
+    if (!isPlaying && status == RoomStatus.lobby && room.matchId == null) {
       return unawaited(_onGone());
     }
     state = RoomView(snapshot: snapshot);

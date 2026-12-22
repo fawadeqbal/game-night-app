@@ -280,7 +280,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('Victory!'), findsOneWidget);
       expect(find.byType(RewardsCard), findsNothing);
-      expect(find.byType(Confetti), findsNothing);
+      expect(tester.widget<Confetti>(find.byType(Confetti)).isOn, isFalse);
     });
 
     void tellPot(List<String> names, {required int each}) => fakes.room.tell(
