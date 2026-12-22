@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/results/after_actions.dart';
 import 'package:game_night/features/results/everyone_played.dart';
@@ -98,6 +99,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
         end: [EmoteButton(code)],
       ),
       hero: GameHero(result),
+      onRefresh: () => refreshRoom(ref, code),
       rewards: ref.watch(rewardsProvider(code)) == null
           ? null
           : RewardsView(code),

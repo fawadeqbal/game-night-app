@@ -43,6 +43,7 @@ class _FairDiceScreenState extends ConsumerState<FairDiceScreen> {
       title: words.menuFair,
       onBack: AppNavigation.of(context).back,
       maxWidth: GamePage.mid,
+      onRefresh: () => ref.refresh(_fairnessProvider(_asked).future),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 20,
@@ -84,7 +85,7 @@ class _FairDiceScreenState extends ConsumerState<FairDiceScreen> {
   Widget _counts(AppLocalizations words) {
     final provider = _fairnessProvider(_asked);
     return switch (ref.watch(provider).value) {
-      null => const Skeleton(height: 220),
+      null => LoadingArea(height: 220, label: words.loading),
       Err(:final failure) => StatePanel(
         icon: const GameIcon(GameIcons.menuDice),
         message: words.problem(failure),

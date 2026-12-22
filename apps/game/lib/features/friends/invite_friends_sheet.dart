@@ -91,7 +91,7 @@ class _InviteFriendsState extends ConsumerState<_InviteFriends> {
         children: [
           Lead(words.inviteFriendsTo(widget.title)),
           if (people == null)
-            for (var i = 0; i < 3; i++) const Skeleton(height: 56)
+            LoadingArea(height: 184, label: words.friendsLoading)
           else if (friends.isEmpty)
             SmallNote(words.noFriendsYet),
           for (final friend in friends)

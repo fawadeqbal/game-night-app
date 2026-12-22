@@ -3,8 +3,8 @@ import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
-import 'package:gn_design_system/src/widgets/game_button.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
+import 'package:gn_design_system/src/widgets/rolling_dice.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.sucta`: the panel at the bottom of a screen with its main button. It
@@ -80,7 +80,7 @@ class DockButton extends StatelessWidget {
   /// Grey, but it still answers a tap with what is missing.
   final bool isLocked;
 
-  /// Set while the action runs: a spinner with these words, and no taps.
+  /// Set while the action runs: the dice with these words, and no taps.
   final String? busyLabel;
   final VoidCallback? onPressed;
 
@@ -122,7 +122,7 @@ class DockButton extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (isBusy) ButtonSpinner(color: ink),
+                  if (isBusy) const RollingDice(size: RollingDice.small),
                   Text(
                     (busyLabel ?? label).toUpperCase(),
                     style: GameType.display(

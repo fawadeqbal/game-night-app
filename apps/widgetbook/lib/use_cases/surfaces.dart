@@ -34,7 +34,7 @@ Widget sheetUseCase(BuildContext context) => OnFelt(
 /// What a card shows while it loads, when it is empty and when it failed.
 Widget statesUseCase(BuildContext context) => const OnFelt(
   children: [
-    GameCard(child: Skeleton(height: 84)),
+    GameCard(child: LoadingArea(height: 84)),
     GameCard(
       child: StatePanel(
         icon: Icon(Icons.group),

@@ -7,8 +7,8 @@ import 'package:gn_design_system/src/results/count_up.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
-import 'package:gn_design_system/src/widgets/states.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
+import 'package:gn_design_system/src/widgets/waiting.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What a game paid (`.rwd`): tiles for coins, gems, level and ranked
@@ -21,13 +21,9 @@ class RewardsCard extends StatelessWidget {
     super.key,
   });
 
-  /// Placeholder tiles while the server works the rewards out.
+  /// The dice while the server works the rewards out.
   const RewardsCard.loading({required this.title, super.key})
-    : tiles = const [
-        Skeleton(height: 84),
-        Skeleton(height: 84),
-        Skeleton(height: 84),
-      ],
+    : tiles = const [],
       lines = const [];
 
   final String title;
@@ -50,7 +46,10 @@ class RewardsCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          RewardGrid(tiles),
+          if (tiles.isEmpty)
+            const LoadingArea(height: 84)
+          else
+            RewardGrid(tiles),
           if (lines.isNotEmpty) const SizedBox(height: 4),
           for (final line in lines)
             Container(

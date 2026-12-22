@@ -108,6 +108,7 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Lobby', 'PlayerRow', playerRowsUseCase, height: 400),
   const CatalogEntry('Lobby', 'TeamTable', teamTableUseCase, height: 360),
   const CatalogEntry('Lobby', 'Waiting', waitingUseCase, height: 460),
+  const CatalogEntry('Start', 'StartPage', startPageUseCase, height: 700),
   const CatalogEntry('Play', 'Turn', turnUseCase, height: 340),
   const CatalogEntry('Play', 'Roll button', rollControlUseCase, height: 300),
   const CatalogEntry('Play', 'Roll story', rollStoryUseCase, height: 380),

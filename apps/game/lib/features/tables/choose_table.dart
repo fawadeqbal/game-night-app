@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/game_looks.dart';
+import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/wallet/wallet_action.dart';
@@ -97,6 +98,7 @@ class _ChooseTableState extends ConsumerState<_ChooseTable> {
       title: isRoom ? words.changeTable : words.chooseTable,
       onBack: () => Navigator.of(context).pop(),
       actions: const [WalletAction()],
+      onRefresh: () => refreshAll(ref),
       leastHeight: _leastHeight,
       dock: ActionDock(
         child: DockButton(

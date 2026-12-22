@@ -120,6 +120,10 @@ Widget teamTableUseCase(BuildContext context) => OnFelt(
   ],
 );
 
+/// The first thing to see, until the app is ready.
+Widget startPageUseCase(BuildContext context) =>
+    const StartPage(loading: 'Loading…', credit: 'Game Night by Fawad Iqbal');
+
 /// Waiting, and leaving for good.
 Widget waitingUseCase(BuildContext context) => OnFelt(
   children: [
