@@ -7,6 +7,7 @@ import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/talking.dart';
+import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_settings_sheet.dart';
 import 'package:game_night/features/play/settle_sheet.dart';
@@ -173,14 +174,44 @@ class PlayFrame extends ConsumerWidget {
 }
 
 /// The board, with a question from the other player over its foot.
-class _Board extends StatelessWidget {
+class _Board extends ConsumerStatefulWidget {
   const _Board(this.table, this.game);
 
   final PlayTable table;
   final PlayGame game;
 
   @override
+  ConsumerState<_Board> createState() => _BoardState();
+}
+
+class _BoardState extends ConsumerState<_Board> {
+  /// Whoever offered a draw hears it when the answer is no.
+  @override
+  void didUpdateWidget(_Board old) {
+    super.didUpdateWidget(old);
+    final table = widget.table;
+    final before = old.table.view.room;
+    final now = table.view.room;
+    final offered = old.table.drawOfferedBy;
+    if (offered == null ||
+        !table.isMe(offered) ||
+        table.drawOfferedBy != null) {
+      return;
+    }
+    if (now.status != RoomStatus.playing || now.round != before.round) return;
+    final other = table.view.snapshot.players.firstWhere(
+      (player) => player.seat != offered.seat,
+    );
+    final text = AppLocalizations.of(context).drawRefused(other.name);
+    // Not while building.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(toastsProvider.notifier).show(text, ToastKind.info);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final _Board(:table, :game) = widget;
     final asks = table.drawOfferedBy;
     final onSettle = table.onSettle;
     return Stack(
@@ -208,20 +239,25 @@ class _Chips extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
     final balance = ref.watch(progressProvider).value?.value.balance;
     return Row(
       spacing: Space.x6,
       children: [
         if (balance != null) ...[
-          AmountChip(amount: balance.coins, isSmall: true),
+          AmountChip(
+            amount: balance.coins,
+            isSmall: true,
+            spokenLabel: '${balance.coins} ${words.rewardCoins}',
+          ),
           AmountChip(
             amount: balance.gems,
             kind: AmountChipKind.gems,
             isSmall: true,
+            spokenLabel: '${balance.gems} ${words.rewardGems}',
           ),
         ],
-        if (pot > 0)
-          PotPill(coins: pot, label: AppLocalizations.of(context).pot),
+        if (pot > 0) PotPill(coins: pot, label: words.pot),
         if (game case final game?) Flexible(child: game),
       ],
     );
