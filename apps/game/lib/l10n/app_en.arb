@@ -3006,5 +3006,53 @@
         "type": "String"
       }
     }
-  }
+  },
+  "replayLoading": "Loading the replay…",
+  "replayNone": "Replay not available",
+  "replayNoneBody": "This game can't be played back.",
+  "replayNoneCarrom": "This Carrom game is from before replays, so its shots were not saved.",
+  "replayOver": "Replay over",
+  "replayMoves": "Moves played",
+  "replayRestart": "From the start",
+  "replayPlay": "Play",
+  "replayPause": "Pause",
+  "replayWatchAgain": "Watch again",
+  "replaySpeed": "Speed",
+  "replaySlow": "Slow",
+  "replayMedium": "Medium",
+  "replayFast": "Fast",
+  "replayMark": "Replay · {room}",
+  "@replayMark": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "clipShare": "Share a clip",
+  "clipKick": "{game} · {room}",
+  "@clipKick": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "clipBody": "The game plays again on its own board, full screen. Your phone's screen recorder makes the video.",
+  "clipStepRecord": "Start your screen recording.",
+  "clipRecordIphone": "Swipe down from the top-right corner and tap the record button.",
+  "clipRecordAndroid": "Swipe down from the top twice and tap Screen record.",
+  "clipStepStart": "Tap Start below.",
+  "clipStartNote": "After 3, 2, 1 the game plays by itself.",
+  "clipStepStop": "Stop the recording at the end.",
+  "clipStopIphone": "The video is in your Photos, ready for WhatsApp.",
+  "clipStopAndroid": "The video is in your Gallery, ready for WhatsApp.",
+  "clipStart": "Start",
+  "clipDone": "Stop the screen recording now",
+  "clipDoneIphone": "Then share the video from your Photos.",
+  "clipDoneAndroid": "Then share the video from your Gallery.",
+  "clipAgain": "Record again"
 }

@@ -33,7 +33,7 @@ final class KatGame implements SettledGame {
   bool get isThrown => false;
 
   @override
-  Duration timeFor(RoomEvent move) =>
+  Duration timeFor(RoomEvent move, {bool isReplay = false}) =>
       KatFilm.of(KatEvent.fromMap(move.data)).total;
 
   @override

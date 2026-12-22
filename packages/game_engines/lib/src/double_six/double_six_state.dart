@@ -71,6 +71,12 @@ final class DoubleSixSeat implements SeatState {
     score: score + result.value,
     results: [...results, result],
   );
+
+  DoubleSixSeat _withoutLast() => DoubleSixSeat(
+    seat: seat,
+    score: score - results.last.value,
+    results: results.sublist(0, results.length - 1),
+  );
 }
 
 /// What the player whose turn it is has to do.
@@ -120,6 +126,18 @@ final class DoubleSixState implements GameState {
 
   DoubleSixSeat? at(int? seat) =>
       seats.where((one) => one.seat == seat).firstOrNull;
+
+  /// The game before the last roll of the player in [seat], who bought it off
+  /// and rolls again.
+  DoubleSixState withoutLastOf(int seat) => DoubleSixState(
+    rules: rules,
+    seats: [
+      for (final one in seats) one.seat == seat ? one._withoutLast() : one,
+    ],
+    turn: turn,
+    superOver: superOver,
+    tied: tied,
+  );
 
   /// Null once the game is over.
   Chase? get chase {

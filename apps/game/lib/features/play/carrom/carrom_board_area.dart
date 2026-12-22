@@ -108,6 +108,7 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
     final film = CarromGameScreen.filmOf(
       move,
       CarromGameScreen.stateOf(_table).game,
+      isReplay: _table.isReplay,
     );
     final player = _table.view.snapshot.players
         .where((player) => player.seat == move.seat)
@@ -126,7 +127,7 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
     _isWon = false;
     _nudge = null;
     _news = null;
-    _time.duration = film.total;
+    _time.duration = Motion.of(context).paced(film.total);
     unawaited(_time.forward(from: 0));
   }
 

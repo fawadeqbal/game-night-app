@@ -38,7 +38,7 @@ final class DoubleSixGame implements PlayGame {
   bool get isThrown => true;
 
   @override
-  Duration timeFor(RoomEvent move) =>
+  Duration timeFor(RoomEvent move, {bool isReplay = false}) =>
       landing +
       (DoubleSixRoll.fromMap(move.data).outcome == DiceOutcome.again
           ? _readingAgain

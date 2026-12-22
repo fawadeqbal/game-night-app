@@ -135,3 +135,54 @@ class _Cross extends CustomPainter {
   @override
   bool shouldRepaint(_Cross oldDelegate) => false;
 }
+
+/// `.clipsteps`: what to do, in order, each with a note on how.
+class NumberedSteps extends StatelessWidget {
+  const NumberedSteps(this.steps, {super.key});
+
+  final List<(String, String)> steps;
+
+  static const double _numberWidth = 18;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = GameType.body(
+      FontSizes.base,
+      height: 1.4,
+    ).copyWith(color: GameColors.of(context).ink);
+    const strong = TextStyle(fontWeight: GameFonts.extraBold);
+    return Column(
+      spacing: Space.x10,
+      children: [
+        for (final (at, (title, note)) in steps.indexed)
+          MergeSemantics(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Space.x4,
+              children: [
+                SizedBox(
+                  width: _numberWidth,
+                  child: Text(
+                    '${at + 1}.',
+                    textAlign: TextAlign.end,
+                    style: style,
+                  ),
+                ),
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: '$title\n', style: strong),
+                        TextSpan(text: note),
+                      ],
+                    ),
+                    style: style,
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}

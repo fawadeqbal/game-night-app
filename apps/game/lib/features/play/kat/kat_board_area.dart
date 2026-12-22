@@ -92,7 +92,7 @@ class _KatBoardAreaState extends ConsumerState<KatBoardArea>
       _land();
       return;
     }
-    _time.duration = film.total;
+    _time.duration = Motion.of(context).paced(film.total);
     unawaited(_time.forward(from: 0));
   }
 
