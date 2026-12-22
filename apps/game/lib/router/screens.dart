@@ -18,6 +18,8 @@ import 'package:game_night/features/ranked/season_screen.dart';
 import 'package:game_night/features/replay/clip_screen.dart';
 import 'package:game_night/features/replay/replay_screen.dart';
 import 'package:game_night/features/room/room_screen.dart';
+import 'package:game_night/features/rooms/open_rooms_screen.dart';
+import 'package:game_night/features/rooms/rooms_screen.dart';
 import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/settings/fair_dice_screen.dart';
 import 'package:game_night/features/settings/settings_screen.dart';
@@ -78,6 +80,8 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.quick => QuickGate(widget.argument),
     AppScreen.ranked => const RankedScreen(),
     AppScreen.season => SeasonScreen(widget.argument),
+    AppScreen.rooms => const RoomsScreen(),
+    AppScreen.openRooms => OpenRoomsScreen(widget.argument),
     AppScreen.rules => const HowToScreen(),
     AppScreen.join => switch (widget.argument) {
       final asked? => JoinScreen(

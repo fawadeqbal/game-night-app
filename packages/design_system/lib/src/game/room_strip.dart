@@ -4,7 +4,7 @@ import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
-import 'package:gn_design_system/src/widgets/chips.dart';
+import 'package:gn_design_system/src/widgets/count_badge.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 
 /// `.rstrip`: the slim row between the players and the board. What has to do

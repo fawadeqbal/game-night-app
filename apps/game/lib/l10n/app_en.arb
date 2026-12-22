@@ -3592,5 +3592,98 @@
     }
   },
   "seeStandings": "See final standings",
-  "rewardBadge": "A badge"
+  "rewardBadge": "A badge",
+  "nOnline": "{count} online",
+  "@nOnline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "nInGames": "{count} in games",
+  "@nInGames": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "newRoomShort": "New room",
+  "allFilter": "All",
+  "seatsOf": "{taken} of {seats} players",
+  "@seatsOf": {
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      },
+      "taken": {
+        "type": "String"
+      }
+    }
+  },
+  "joinThisRoom": "Join {room}",
+  "@joinThisRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "noOpenRooms": "No open rooms right now",
+  "noOpenRoomsOf": "No open {game} rooms right now",
+  "@noOpenRoomsOf": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "noOpenRoomsNote": "Make a public room and players will find it here, or get matched with someone straight away.",
+  "makePublicRoom": "Create a public room",
+  "joinWithCodeShort": "Join with code",
+  "noRoomsYet": "No rooms yet. Create one and invite your friends.",
+  "roomWaiting": "Waiting",
+  "roomPlaying": "Playing",
+  "roomFinished": "Finished",
+  "tournamentMatch": "Tournament match",
+  "youHost": "you host",
+  "closesInMinute": "Closes in a minute",
+  "closesInMinutes": "Closes in {minutes} min",
+  "@closesInMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "swipeRooms": "Swipe a room left or right for more",
+  "deleteVerb": "Delete",
+  "leaveVerb": "Leave",
+  "deleteRoomTitle": "Delete {room}?",
+  "@deleteRoomTitle": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRoomAlone": "The room is closed. Games already played stay in your history.",
+  "deleteRoomOthers": "The room closes for everyone in it. Games already played stay in everyone's history.",
+  "deleteRoom": "Delete room",
+  "leaveRoomTitle": "Leave {room}?",
+  "@leaveRoomTitle": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveRoomPlaying": "The game goes on without you and it counts as a loss.",
+  "leaveRoomHost": "Someone else in the room becomes the host.",
+  "leaveRoomGuest": "You can join again with the code while the lobby is open.",
+  "leaveTheGame": "Leave the game",
+  "roomDeleted": "Room deleted",
+  "shortDoubleSix": "Double six",
+  "shortSnakes": "Snakes"
 }

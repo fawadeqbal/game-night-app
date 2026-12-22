@@ -5,6 +5,7 @@ import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/count_badge.dart';
 import 'package:gn_design_system/src/widgets/menu_tiles.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
@@ -93,12 +94,17 @@ class ScrollPills<T> extends StatefulWidget {
     required this.options,
     required this.value,
     required this.onChanged,
+    this.counts = const {},
     super.key,
   });
 
   final Map<T, String> options;
   final T value;
   final ValueChanged<T> onChanged;
+
+  /// How much there is behind some of them, such as open rooms. None is not
+  /// shown.
+  final Map<T, int> counts;
 
   @override
   State<ScrollPills<T>> createState() => _ScrollPillsState<T>();
@@ -149,6 +155,7 @@ class _ScrollPillsState<T> extends State<ScrollPills<T>> {
               radius: Radii.pill,
               size: FontSizes.bodyL,
               side: Space.x14,
+              count: widget.counts[key] ?? 0,
               fill: const Color(0x1FFFFFFF),
             ),
           ),
@@ -166,6 +173,7 @@ class _Tab extends StatelessWidget {
     required this.radius,
     required this.size,
     this.side = Space.x6,
+    this.count = 0,
     this.fill,
   });
 
@@ -178,6 +186,7 @@ class _Tab extends StatelessWidget {
 
   /// Left and right of [name].
   final double side;
+  final int count;
   final Color? fill;
 
   @override
@@ -186,7 +195,7 @@ class _Tab extends StatelessWidget {
     return Semantics(
       selected: isOn,
       child: Pressable(
-        label: name,
+        label: count > 0 ? '$name, $count' : name,
         onTap: onTap,
         builder: (context, {required pressed}) => ConstrainedBox(
           constraints: const BoxConstraints(minHeight: HitTarget.button),
@@ -208,13 +217,22 @@ class _Tab extends StatelessWidget {
               ),
               child: Center(
                 heightFactor: 1,
-                child: Text(
-                  name,
-                  textAlign: TextAlign.center,
-                  style: GameType.body(
-                    size,
-                    weight: GameFonts.extraBold,
-                  ).copyWith(color: isOn ? c.accentInk : GameColors.onFelt),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: Space.x6,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        name,
+                        textAlign: TextAlign.center,
+                        style: GameType.body(size, weight: GameFonts.extraBold)
+                            .copyWith(
+                              color: isOn ? c.accentInk : GameColors.onFelt,
+                            ),
+                      ),
+                    ),
+                    if (count > 0) CountBadge.live(count: count),
+                  ],
                 ),
               ),
             ),

@@ -30,6 +30,25 @@ final class FakeRooms extends Fake implements RoomsRepository {
   RoomPreview? found;
   RoomBots allBots = const RoomBots();
 
+  /// Rooms of others, and this player's own.
+  List<OpenRoom> openOnes = const [];
+  List<RoomSummary> own = const [];
+
+  @override
+  Future<Result<List<OpenRoom>>> open({GameKind? game}) => _answer([
+    for (final room in openOnes)
+      if (game == null || room.game == game) room,
+  ]);
+
+  @override
+  Future<Result<List<RoomSummary>>> mine({
+    Set<RoomStatus> statuses = const {RoomStatus.lobby, RoomStatus.playing},
+    int limit = 20,
+  }) => _answer([
+    for (final room in own)
+      if (statuses.contains(room.status)) room,
+  ]);
+
   /// Holds every answer until it is done.
   Completer<void>? wait;
 

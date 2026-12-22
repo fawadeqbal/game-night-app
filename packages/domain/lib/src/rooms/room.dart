@@ -7,6 +7,16 @@ part 'room.freezed.dart';
 /// Where a room is in its life.
 enum RoomStatus { lobby, playing, finished }
 
+/// How long a room stays after its game, on the server's clock. In step with
+/// `private.tick_rooms()` in the database.
+Duration _restOf(RoomKind kind, {required bool isMatch}) => Duration(
+  minutes: isMatch
+      ? 60
+      : kind == RoomKind.casual
+      ? 15
+      : 5,
+);
+
 /// How the players came together.
 enum RoomKind {
   /// Friends, an open room, or a tournament match.
@@ -62,19 +72,10 @@ abstract class Room with _$Room {
       ...((state[key] as List?) ?? const <Object?>[]).cast<String>(),
   };
 
-  /// When a finished room closes by itself, on the server's clock. Null
-  /// before the end. In step with `private.tick_rooms()` in the database.
+  /// When a finished room closes by itself. Null before the end.
   DateTime? get closesAt => status != RoomStatus.finished
       ? null
-      : updatedAt.add(
-          Duration(
-            minutes: matchId != null
-                ? 60
-                : kind == RoomKind.casual
-                ? 15
-                : 5,
-          ),
-        );
+      : updatedAt.add(_restOf(kind, isMatch: matchId != null));
 
   bool get hasTeams => rules.hasTeams;
 }
@@ -163,6 +164,13 @@ abstract class RoomSummary with _$RoomSummary {
     required DateTime updatedAt,
     String? matchId,
   }) = _RoomSummary;
+
+  const RoomSummary._();
+
+  /// The same as [Room.closesAt].
+  DateTime? get closesAt => status != RoomStatus.finished
+      ? null
+      : updatedAt.add(_restOf(kind, isMatch: matchId != null));
 }
 
 /// A public room anyone can join.

@@ -2,6 +2,7 @@ import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/game_bar.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/count_badge.dart';
 import 'package:gn_design_system/src/widgets/inset_highlight.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
@@ -52,21 +53,37 @@ class FeltButton extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.showLabel = true,
+    this.count = 0,
     super.key,
-  });
+  }) : _isGold = false;
+
+  /// The main one of a row (`.tbtn.goldb`).
+  const FeltButton.gold({
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    super.key,
+  }) : showLabel = true,
+       count = 0,
+       _isGold = true;
 
   final String label;
   final Widget? icon;
   final bool showLabel;
   final VoidCallback? onPressed;
 
+  /// How much there is behind it. None is not shown.
+  final int count;
+  final bool _isGold;
+
   static const double radius = 14;
 
   @override
   Widget build(BuildContext context) => Pressable(
-    label: label,
+    label: count > 0 ? '$label, $count' : label,
     onTap: onPressed,
     builder: (context, {required pressed}) {
+      final ink = _isGold ? GameColors.goldInk : GameColors.onFelt;
       final box = Container(
         constraints: const BoxConstraints(
           minWidth: HitTarget.button,
@@ -77,7 +94,7 @@ class FeltButton extends StatelessWidget {
           vertical: Space.x6,
         ),
         decoration: BoxDecoration(
-          color: GameBarButton.fill,
+          color: _isGold ? GameColors.gold : GameBarButton.fill,
           borderRadius: BorderRadius.circular(radius),
         ),
         foregroundDecoration: const InsetShine(
@@ -91,17 +108,23 @@ class FeltButton extends StatelessWidget {
           children: [
             if (icon != null)
               IconTheme.merge(
-                data: const IconThemeData(color: GameColors.onFelt, size: 22),
+                data: IconThemeData(color: ink, size: 22),
                 child: icon!,
               ),
             if (showLabel)
-              Text(
-                label,
-                style: GameType.body(
-                  FontSizes.base,
-                  weight: GameFonts.extraBold,
-                ).copyWith(color: GameColors.onFelt),
+              Flexible(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: GameType.body(
+                    FontSizes.base,
+                    weight: GameFonts.extraBold,
+                  ).copyWith(color: ink),
+                ),
               ),
+            // Its own height, however tall the button is.
+            if (count > 0)
+              UnconstrainedBox(child: CountBadge.live(count: count)),
           ],
         ),
       );

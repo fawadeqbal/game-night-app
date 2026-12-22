@@ -14,6 +14,7 @@ import 'package:gn_widgetbook/use_cases/radii.dart';
 import 'package:gn_widgetbook/use_cases/rank.dart';
 import 'package:gn_widgetbook/use_cases/replay.dart';
 import 'package:gn_widgetbook/use_cases/results.dart';
+import 'package:gn_widgetbook/use_cases/rooms.dart';
 import 'package:gn_widgetbook/use_cases/settings.dart';
 import 'package:gn_widgetbook/use_cases/setup.dart';
 import 'package:gn_widgetbook/use_cases/snakes.dart';
@@ -144,6 +145,9 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Match', 'PotCard', potCardUseCase, height: 1000),
   const CatalogEntry('Menu', 'Menu', menuUseCase, height: 960),
   const CatalogEntry('Settings', 'ChoiceField', choicesUseCase, height: 460),
+  const CatalogEntry('Rooms', 'OpenRoomCard', openRoomUseCase, height: 160),
+  const CatalogEntry('Rooms', 'RoomRow', roomRowUseCase, height: 180),
+  const CatalogEntry('Rooms', 'LiveCounts', liveCountsUseCase, height: 320),
   const CatalogEntry('Rank', 'RankCard', rankCardUseCase, height: 260),
   const CatalogEntry('Rank', 'Tiers and NavCard', tiersUseCase, height: 180),
   const CatalogEntry('Rank', 'SeasonCard', seasonUseCase, height: 220),

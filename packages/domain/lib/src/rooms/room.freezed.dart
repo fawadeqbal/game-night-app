@@ -1501,8 +1501,8 @@ return $default(_that.id,_that.code,_that.name,_that.game,_that.status,_that.kin
 /// @nodoc
 
 
-class _RoomSummary implements RoomSummary {
-  const _RoomSummary({required this.id, required this.code, required this.name, required this.game, required this.status, required this.kind, required this.hostId, required this.players, required this.updatedAt, this.matchId});
+class _RoomSummary extends RoomSummary {
+  const _RoomSummary({required this.id, required this.code, required this.name, required this.game, required this.status, required this.kind, required this.hostId, required this.players, required this.updatedAt, this.matchId}): super._();
   
 
 @override final  String id;

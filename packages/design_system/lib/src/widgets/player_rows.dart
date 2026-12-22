@@ -4,6 +4,7 @@ import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
+import 'package:gn_design_system/src/widgets/rolling_dice.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.plist li`: a player in a list, with what they are or can be done to them
@@ -316,6 +317,8 @@ class RowButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.spokenLabel,
+    this.isAccent = false,
+    this.isBusy = false,
     super.key,
   });
 
@@ -327,15 +330,24 @@ class RowButton extends StatelessWidget {
   /// Null once it is done: a quiet outline.
   final VoidCallback? onPressed;
 
+  /// In the board's accent (`.ojoin`), where gold would shout from every row.
+  final bool isAccent;
+
+  /// The dice instead of [label], and no taps.
+  final bool isBusy;
+
   static const double _height = 40;
 
   @override
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
-    final isDone = onPressed == null;
+    final isDone = onPressed == null && !isBusy;
+    final (fill, ink) = isAccent
+        ? (c.accent, c.accentInk)
+        : (GameColors.gold, GameColors.goldInk);
     return Pressable(
       label: spokenLabel ?? label,
-      onTap: onPressed,
+      onTap: isBusy ? null : onPressed,
       builder: (context, {required pressed}) => Padding(
         padding: const EdgeInsets.symmetric(
           vertical: (HitTarget.button - _height) / 2,
@@ -349,20 +361,22 @@ class RowButton extends StatelessWidget {
               vertical: Space.x6,
             ),
             decoration: BoxDecoration(
-              color: isDone ? null : GameColors.gold,
+              color: isDone ? null : fill,
               borderRadius: BorderRadius.circular(Radii.chip),
               border: isDone ? Border.all(color: c.line, width: 2) : null,
             ),
             child: Center(
               widthFactor: 1,
               heightFactor: 1,
-              child: Text(
-                label,
-                style: GameType.body(
-                  FontSizes.bodyL,
-                  weight: GameFonts.black,
-                ).copyWith(color: isDone ? c.muted : GameColors.goldInk),
-              ),
+              child: isBusy
+                  ? const RollingDice(size: RollingDice.small)
+                  : Text(
+                      label,
+                      style: GameType.body(
+                        FontSizes.bodyL,
+                        weight: GameFonts.black,
+                      ).copyWith(color: isDone ? c.muted : ink),
+                    ),
             ),
           ),
         ),
