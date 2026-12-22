@@ -164,6 +164,7 @@ class _NewCodeButtonState extends ConsumerState<_NewCodeButton> {
   @override
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
+    final colors = GameColors.of(context);
     final now = ref.watch(servicesProvider).clock.now();
     final left = ref.watch(waitingCodeProvider)?.left(now) ?? Duration.zero;
     _ticking?.cancel();
@@ -177,6 +178,14 @@ class _NewCodeButtonState extends ConsumerState<_NewCodeButton> {
           : seconds > 0
           ? words.newCodeIn(seconds)
           : words.sendNewCode,
+      leading: seconds > 0 && !widget.isSending
+          ? CountdownRing(
+              Countdown(left: left, whole: WaitingCode.pause),
+              size: 20,
+              color: colors.accent,
+              track: colors.line,
+            )
+          : null,
       onPressed: seconds > 0 ? null : widget.onPressed,
     );
   }

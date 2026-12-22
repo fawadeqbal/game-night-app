@@ -21,7 +21,7 @@ class PlayClock extends ConsumerStatefulWidget {
 
   final PlayView view;
   final bool isMine;
-  final Widget Function(BuildContext context, ValueListenable<TurnClock?> clock)
+  final Widget Function(BuildContext context, ValueListenable<Countdown?> clock)
   builder;
 
   @override
@@ -29,10 +29,10 @@ class PlayClock extends ConsumerStatefulWidget {
 }
 
 class _PlayClockState extends ConsumerState<PlayClock> {
-  static const _tick = Duration(milliseconds: 200);
+  static const _second = Duration(seconds: 1);
   static const _hurryFrom = 3;
 
-  late final _clock = ValueNotifier<TurnClock?>(_now());
+  late final _clock = ValueNotifier<Countdown?>(_now());
   Timer? _ticking;
 
   @override
@@ -47,21 +47,26 @@ class _PlayClockState extends ConsumerState<PlayClock> {
     _sync();
   }
 
-  /// Without a limit there is nothing to wake the phone up for.
-  void _sync() {
-    if (_now() == null) {
-      _ticking?.cancel();
-      _ticking = null;
-    } else {
-      _ticking ??= Timer.periodic(_tick, (_) => _onTick());
-    }
-    // Everything that listens is being built now.
-    unawaited(Future.microtask(() => mounted ? _onTick() : null));
+  /// Everything that listens is being built now.
+  void _sync() => unawaited(Future.microtask(() => mounted ? _onTick() : null));
+
+  /// Once a second, when the number changes. What is drawn in between runs
+  /// by itself. Without a limit there is nothing to wake the phone up for.
+  void _waitForNext(Countdown? now) {
+    _ticking?.cancel();
+    _ticking = null;
+    if (now == null || now.left == Duration.zero) return;
+    final part = now.left.inMicroseconds % _second.inMicroseconds;
+    _ticking = Timer(
+      part == 0 || !now.isRunning ? _second : Duration(microseconds: part),
+      _onTick,
+    );
   }
 
   void _onTick() {
     final before = _clock.value;
     final now = _clock.value = _now();
+    _waitForNext(now);
     final isNewSecond = before?.seconds != now?.seconds;
     if (now == null || !isNewSecond || !widget.isMine) return;
     if (now.seconds > _hurryFrom || now.seconds < 1) return;
@@ -69,18 +74,19 @@ class _PlayClockState extends ConsumerState<PlayClock> {
     ref.read(cueProvider)(now.seconds == _hurryFrom ? Cue.hurry : Cue.tick);
   }
 
-  TurnClock? _now() {
+  Countdown? _now() {
     final room = widget.view.room;
     final limit = room.rules.timer;
     final deadline = room.turnDeadline;
     if (!widget.view.hasStarted || deadline == null || limit == 0) return null;
     final whole = Duration(seconds: limit);
-    var left = deadline.difference(ref.read(servicesProvider).clock.now());
-    if (widget.view.isShowing || left > whole) left = whole;
-    if (left.isNegative) left = Duration.zero;
-    return TurnClock(
-      seconds: (left.inMilliseconds / 1000).ceil(),
-      share: left.inMilliseconds / whole.inMilliseconds,
+    final left = deadline.difference(ref.read(servicesProvider).clock.now());
+    if (widget.view.isShowing || left > whole) {
+      return Countdown(left: whole, whole: whole, isRunning: false);
+    }
+    return Countdown(
+      left: left.isNegative ? Duration.zero : left,
+      whole: whole,
     );
   }
 

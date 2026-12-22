@@ -36,6 +36,7 @@ export 'src/game/bar_figure.dart';
 export 'src/game/board_pop.dart';
 export 'src/game/board_shell.dart';
 export 'src/game/clip_parts.dart';
+export 'src/game/countdown.dart';
 export 'src/game/deck.dart';
 export 'src/game/dice_table.dart';
 export 'src/game/die.dart';

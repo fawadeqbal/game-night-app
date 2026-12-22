@@ -169,7 +169,7 @@ final class PlayTable {
   });
 
   /// A game without a limit on the time.
-  static final noClock = ValueNotifier<TurnClock?>(null);
+  static final noClock = ValueNotifier<Countdown?>(null);
 
   /// Nobody else aims.
   static const noAim = AlwaysStoppedAnimation<Map<String, Object?>?>(null);
@@ -186,7 +186,7 @@ final class PlayTable {
   final bool isReplay;
 
   /// What is left of the turn. Null without a limit.
-  final ValueListenable<TurnClock?> clock;
+  final ValueListenable<Countdown?> clock;
 
   /// Plays a move of the player on turn.
   final void Function([Object? move]) onPlay;
