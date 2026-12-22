@@ -6,8 +6,18 @@ import 'package:supabase/supabase.dart';
 /// Rows of [table] whose [column] has the watched value.
 typedef WatchedTable = ({String table, String column});
 
+extension RowsFlowing on RealtimeChannel {
+  /// Calls [ready] when the server really passes on table changes. That is a
+  /// moment after it says the channel is subscribed, and a change in between
+  /// never arrives, so whoever listens reads again now.
+  RealtimeChannel onRowsFlowing(void Function() ready) =>
+      onSystemEvents((payload) {
+        if (payload case {'status': 'ok'}) ready();
+      });
+}
+
 extension WatchTables on Backend {
-  /// Says when rows for [value] in [tables] may have changed: once on every
+  /// Says when rows for [value] in [tables] may have changed: on every
   /// connection, because something may have been missed before it, and after
   /// each change. It says nothing about what changed, so the listener reads
   /// again and can't end up with half an update.
@@ -34,7 +44,7 @@ extension WatchTables on Backend {
             callback: (_) => tell(),
           );
         }
-        channel.subscribe((status, _) {
+        channel.onRowsFlowing(tell).subscribe((status, _) {
           if (status == RealtimeSubscribeStatus.subscribed) tell();
         });
       },

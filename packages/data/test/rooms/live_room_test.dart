@@ -287,6 +287,14 @@ void main() {
     });
   });
 
+  test('a message the wire lost still arrives', () {
+    live((time) {
+      server.chat.add(_message(1));
+      time.elapse(LiveRoom.beat * 4);
+      expect(got.whereType<RoomSaid>().single.message.id, 1);
+    });
+  });
+
   test('old chat is marked old, and each message comes once', () {
     server.chat.add(_message(1));
     fakeAsync((time) {

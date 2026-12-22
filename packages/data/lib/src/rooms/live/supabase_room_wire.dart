@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:gn_data/src/remote/json.dart';
+import 'package:gn_data/src/remote/table_changes.dart';
 import 'package:gn_data/src/rooms/live/room_signals.dart';
 import 'package:gn_data/src/rooms/live/room_wire.dart';
 import 'package:supabase/supabase.dart';
@@ -80,6 +81,7 @@ final class SupabaseRoomWire implements RoomWire {
       );
     }
     return channel
+        .onRowsFlowing(() => tell(const WireUp()))
         .onPresenceSync(
           (_) => tell(
             WirePresence({

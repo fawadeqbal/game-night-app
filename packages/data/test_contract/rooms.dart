@@ -1,0 +1,225 @@
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_domain/gn_domain.dart';
+import 'package:test/test.dart';
+
+import 'harness.dart';
+
+void roomContracts() {
+  late Player ali;
+  late Player sara;
+
+  setUpAll(() async {
+    [ali, sara] = await Future.wait([Player.join('Ali'), Player.join('Sara')]);
+  });
+  tearDownAll(() => Future.wait([ali.dispose(), sara.dispose()]));
+
+  Future<Room> roomOf(String code) async =>
+      (await ali.rooms.load(code)).value!.room;
+
+  /// A room with both players in, playing [rules].
+  Future<Room> playing(GameRules rules) async {
+    final code = (await ali.rooms.create(rules)).value;
+    (await sara.rooms.join(code)).value;
+    final id = (await roomOf(code)).id;
+    (await ali.rooms.start(id)).value;
+    (await ali.rooms.boardReady(id)).value;
+    expect((await sara.rooms.boardReady(id)).value, BoardReady.go);
+    return roomOf(code);
+  }
+
+  /// Whoever's turn it is in [room].
+  Player atTurn(Room room, RoomSnapshot snapshot) =>
+      snapshot.turnPlayer!.userId == ali.id ? ali : sara;
+
+  test('every game keeps the rules it was made with', () async {
+    for (final game in GameKind.values) {
+      final rules = GameRules.of(game);
+      final code = (await ali.rooms.create(rules, name: game.id)).value;
+      final room = await roomOf(code);
+      expect(room.rules, rules);
+      expect(room.name, game.id);
+      (await ali.rooms.close(room.id)).value;
+      expect((await ali.rooms.load(code)).value, isNull);
+    }
+  });
+
+  test('a lobby from invite to the host closing it', () async {
+    final code = (await ali.rooms.create(const GameRules.doubleSix())).value;
+    final preview = (await sara.rooms.preview(code)).value!;
+    expect(preview.joined, isFalse);
+    expect(preview.hostName, ali.name);
+    expect((await sara.rooms.preview('ZZZZZZ')).value, isNull);
+
+    expect((await sara.rooms.join(code.toLowerCase())).value, code);
+    final snapshot = (await sara.rooms.load(code)).value!;
+    expect(snapshot.players.map((p) => p.userId), [ali.id, sara.id]);
+    final id = snapshot.room.id;
+
+    const rules = GameRules.doubleSix(results: 3, rerolls: 1);
+    (await ali.rooms.setRules(id, rules)).value;
+    (await ali.rooms.rename(id, 'Friday')).value;
+    (await ali.rooms.setPublic(id, public: true)).value;
+    final room = await roomOf(code);
+    expect(room.rules, rules);
+    expect(room.name, 'Friday');
+    final open = (await sara.rooms.open(game: GameKind.doubleSix)).value;
+    expect(open.singleWhere((r) => r.id == id).joined, isTrue);
+    expect((await sara.rooms.mine()).value.map((r) => r.id), contains(id));
+
+    expect(
+      (await sara.rooms.rename(id, 'Mine')).failure,
+      isA<RuleFailure>(),
+      reason: 'only the host may',
+    );
+
+    (await sara.rooms.say(id, RoomMessageKind.text, 'Salam')).value;
+    expect((await ali.rooms.messages(id)).value.single.body, 'Salam');
+
+    (await ali.rooms.kick(id, sara.id)).value;
+    expect((await sara.rooms.load(code)).value, isNull);
+    (await ali.rooms.close(id)).value;
+  });
+
+  test('a stake is taken from the ones who can pay', () async {
+    await ali.give(coins: 500);
+    final code = (await ali.rooms.create(const GameRules.snakes())).value;
+    final id = (await roomOf(code)).id;
+    (await ali.rooms.setStake(id, 100)).value;
+    expect((await roomOf(code)).stake, 100);
+    (await ali.rooms.close(id)).value;
+  });
+
+  test('players choose their teams in 4-player Carrom', () async {
+    final code = (await ali.rooms.create(const GameRules.carrom(players: 4)))
+        .value;
+    (await sara.rooms.join(code)).value;
+    final id = (await roomOf(code)).id;
+    (await sara.rooms.takeSeat(id, 2)).value;
+    Future<int> seatOf(Player player) async =>
+        (await ali.rooms.load(code)).value!.player(player.id)!.seat;
+    expect(await seatOf(sara), 2);
+    (await ali.rooms.takeSeat(id, 1, userId: sara.id)).value;
+    expect(await seatOf(sara), 1);
+    (await ali.rooms.shuffleTeams(id)).value;
+    expect(await seatOf(ali), lessThan(4));
+    (await ali.rooms.close(id)).value;
+  });
+
+  test('Double Six: roll, then a stale phone is refused', () async {
+    final room = await playing(const GameRules.doubleSix(results: 1));
+    final before = (await ali.rooms.load(room.code)).value!;
+    final player = atTurn(room, before);
+    final roll = (await player.moves.rollDoubleSix(room.id)).value;
+    expect(roll, isNotEmpty);
+
+    final after = (await ali.rooms.load(room.code)).value!;
+    expect(after.lastMove, isNotNull);
+    expect(after.newestEvents.first, greaterThan(before.newestEvents.first));
+    final missed = (await sara.rooms.events(
+      room.id,
+      after: before.newestEvents.first,
+    )).value;
+    expect(missed.map((e) => e.kind), contains('roll'));
+
+    expect(
+      (await atTurn(room, after).moves.rollDoubleSix(room.id, seen: 0)).failure,
+      isA<RuleFailure>(),
+    );
+    (await ali.moves.rerollDoubleSix(room.id)).failure;
+    (await ali.moves.playForLate(room.id)).value;
+    (await ali.rooms.here(room.id, looking: true)).value;
+    (await ali.rooms.imBack(room.id)).value;
+    (await sara.rooms.leave(room.id)).value;
+  });
+
+  test('Snakes: roll, give up, rematch, back to the lobby', () async {
+    final room = await playing(const GameRules.snakes(timer: 0));
+    final snapshot = (await ali.rooms.load(room.code)).value!;
+    (await atTurn(room, snapshot).moves.rollSnakes(room.id)).value;
+    (await ali.moves.skipTurn(room.id)).value;
+    (await sara.rooms.forfeit(room.id)).value;
+    expect((await roomOf(room.code)).status, RoomStatus.finished);
+
+    final record = (await ali.history.ofRoom(room.id, round: 1)).value!;
+    expect(record.player(ali.id)?.rank, 1);
+    expect((await ali.history.mine()).value.first.id, record.id);
+    expect((await ali.history.game(record.id)).value?.players, hasLength(2));
+
+    expect((await ali.rooms.rematch(room.id)).value, isFalse);
+    expect((await roomOf(room.code)).ready, {ali.id});
+    expect((await sara.rooms.rematch(room.id)).value, isTrue);
+    (await sara.rooms.forfeit(room.id)).value;
+    (await ali.rooms.reopen(room.id)).value;
+    expect((await roomOf(room.code)).status, RoomStatus.lobby);
+    (await ali.rooms.close(room.id)).value;
+  });
+
+  test('Kat: move, draws have their time, resign', () async {
+    final room = await playing(const GameRules.kat());
+    final snapshot = (await ali.rooms.load(room.code)).value!;
+    final player = atTurn(room, snapshot);
+    final other = identical(player, ali) ? sara : ali;
+    (await player.moves.moveKat(room.id, {'t': 0})).value;
+    expect(
+      (await player.moves.offerKatDraw(room.id)).failure.message,
+      'You can offer a draw after 10 moves',
+    );
+    expect(
+      (await other.moves.answerKatDraw(room.id, accept: false)).failure,
+      isA<RuleFailure>(),
+    );
+    (await other.moves.resignKat(room.id)).value;
+    expect((await roomOf(room.code)).status, RoomStatus.finished);
+    (await ali.rooms.close(room.id)).value;
+  });
+
+  test('Carrom: the server checks a shot before playing it', () async {
+    final room = await playing(const GameRules.carrom());
+    final snapshot = (await ali.rooms.load(room.code)).value!;
+    // The far side's baseline. A full shot comes with the engine (F6).
+    final shot = await atTurn(room, snapshot).moves.shootCarrom(room.id, {
+      'x': 500,
+      'y': 140,
+      'vx': 0,
+      'vy': 1500,
+      'from': 0,
+    });
+    expect(shot.failure.message, 'Put the striker on your baseline');
+    (await sara.rooms.leave(room.id)).value;
+  });
+
+  test('bots join a free room and leave it', () async {
+    final code = (await ali.rooms.create(const GameRules.doubleSix())).value;
+    final id = (await roomOf(code)).id;
+    final added = await ali.rooms.addBot(id);
+    // A fresh database has no bots set up. The answer must still be one the
+    // app understands.
+    if (added case Err(:final failure)) {
+      expect(failure, isA<RuleFailure>());
+      (await ali.rooms.removeBot(id, sara.id)).fold((_) {}, (failure) {
+        expect(failure, isA<RuleFailure>());
+      });
+    } else {
+      final bot = (await ali.rooms.load(code)).value!.players.last;
+      (await ali.rooms.removeBot(id, bot.userId)).value;
+    }
+    (await ali.rooms.close(id)).value;
+  });
+
+  test('quick match brings two searching players together', () async {
+    await Future.wait([ali.give(coins: 500), sara.give(coins: 500)]);
+    final code = (await ali.matchmaking.find(GameKind.kat, stake: 50)).value;
+    final id = (await roomOf(code)).id;
+    expect((await ali.matchmaking.keepWaiting(id)).value, isTrue);
+    expect(
+      (await ali.matchmaking.traffic()).value
+          .singleWhere((t) => t.game == GameKind.kat)
+          .searching,
+      greaterThan(0),
+    );
+    (await ali.matchmaking.tables(GameKind.kat)).value;
+    expect((await sara.matchmaking.find(GameKind.kat, stake: 50)).value, code);
+    expect((await roomOf(code)).status, RoomStatus.playing);
+    (await sara.rooms.leave(id)).value;
+  });
+}

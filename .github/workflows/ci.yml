@@ -59,6 +59,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          # Maven turns runners away that download too much.
+          cache: gradle
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3
@@ -92,7 +94,7 @@ jobs:
 
   backend:
     # Production schema (ludo-game migrations at supabase/WEB_REF) on a local
-    # Supabase; data-layer integration tests join this job from F4.
+    # Supabase, with the data layer's contract tests against it.
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -102,7 +104,19 @@ jobs:
         with:
           # Pinned: looking up the latest is rate limited and fails at random.
           version: 3.7.0
+      # The runner hands these out to its own connections, and then Supabase
+      # can't have them.
+      - name: Keep Supabase's ports free
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - name: Start local Supabase with all migrations
         run: bash tool/local_supabase.sh
       - name: Smoke test
         run: bash tool/local_supabase_check.sh
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Contract tests, every repository against the real schema
+        run: bash tool/contract_tests.sh

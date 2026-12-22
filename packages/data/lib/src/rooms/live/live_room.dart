@@ -253,7 +253,10 @@ final class LiveRoom implements RoomChannel {
     if (!_up && _snapshot != null && ++_sinceDown >= _downBeats) {
       unawaited(_connect());
     }
-    if (++_sinceRead >= (_up ? _quietBeats : 1)) unawaited(refresh());
+    if (++_sinceRead >= (_up ? _quietBeats : 1)) {
+      unawaited(refresh());
+      unawaited(_readChat());
+    }
     if (++_sinceHere >= _hereBeats) _tellHere();
   }
 

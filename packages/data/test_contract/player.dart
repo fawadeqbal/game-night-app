@@ -1,0 +1,169 @@
+import 'dart:typed_data';
+
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_data/gn_data.dart';
+import 'package:gn_domain/gn_domain.dart';
+import 'package:http/http.dart' as http;
+import 'package:test/test.dart';
+
+import 'harness.dart';
+
+void playerContracts() {
+  late Player ali;
+  late Player sara;
+
+  setUpAll(() async {
+    [ali, sara] = await Future.wait([Player.join('Ali'), Player.join('Sara')]);
+  });
+  tearDownAll(() => Future.wait([ali.dispose(), sara.dispose()]));
+
+  test('profile, looks and standing', () async {
+    final mine = (await ali.profiles.mine()).value;
+    expect(mine.userId, ali.id);
+    expect(mine.friendCode, isNotEmpty);
+
+    final seen = (await sara.profiles.player(ali.id)).value!;
+    expect(seen.relation, Relation.none);
+    expect(seen.name, mine.name);
+    expect((await ali.profiles.standing(sara.id)).value.players, isPositive);
+    expect((await ali.profiles.headToHead(sara.id)).value.games, 0);
+    expect(
+      (await ali.profiles.looks([ali.id, sara.id])).value.keys,
+      containsAll([ali.id, sara.id]),
+    );
+    expect((await ali.profiles.photos([sara.id])).value, isEmpty);
+
+    if (Stack.hasStorage) {
+      // The smallest JPEG header: storage goes by the type it is given.
+      final jpeg = Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xD9]);
+      final photo = (await ali.profiles.setPhoto(jpeg)).value;
+      expect((await sara.profiles.photos([ali.id])).value, {ali.id: photo});
+      final shown = await http.get(ali.profiles.photoUrl(photo));
+      expect(shown.bodyBytes, jpeg);
+      (await ali.profiles.removePhoto(photo)).value;
+    } else {
+      (await ali.profiles.removePhoto('${ali.id}/1.jpg')).value;
+    }
+    expect((await ali.profiles.mine()).value.photo, isNull);
+    expect(
+      (await ali.profiles.setFriendsCanWatch(allowed: false)).value,
+      isFalse,
+    );
+    expect((await ali.profiles.friendsCanWatch()).value, isFalse);
+    expect(
+      (await ali.profiles.report(sara.id, ReportReason.other)).value,
+      isTrue,
+    );
+  });
+
+  test('daily reward, top-up, challenges and wallet', () async {
+    final before = (await sara.progress.load()).value;
+    expect(before.claimedToday, isFalse);
+    expect(before.challenges, hasLength(3));
+    final reward = (await sara.progress.claimDaily()).value;
+    expect(reward.day, 1);
+    expect((await sara.progress.claimDaily()).failure, isA<RuleFailure>());
+    expect((await sara.progress.load()).value.claimedToday, isTrue);
+
+    await sara.give(coins: 50);
+    expect((await sara.progress.claimTopUp()).value.balance.coins, 200);
+    final open = before.challenges.firstWhere((c) => !c.done);
+    final swapped = (await sara.progress.swapChallenge(open.id)).value;
+    expect(swapped.challenges.map((c) => c.id), isNot(contains(open.id)));
+    expect(swapped.swapsUsed, 1);
+
+    final wallet = (await sara.progress.wallet()).value;
+    expect(wallet.first.reason, 'topup');
+    expect((await sara.progress.wallet(before: wallet.last.id)).value, isEmpty);
+    (await sara.history.diceFairness()).value;
+  });
+
+  test('buying, wearing and opening', () async {
+    await ali.give(coins: 100000, gems: 1000);
+    final prices = (await ali.store.prices()).value;
+    final store = (await ali.store.store()).value;
+    expect(prices.dailyCoins, hasLength(7));
+    expect((await ali.store.boxOdds()).value, hasLength(3));
+
+    LookId cheapest(int? Function(LookPrice price) of, Set<LookId> not) =>
+        prices.looks.entries
+            .where((e) => !e.value.retired && e.value.level == null)
+            .where((e) => (of(e.value) ?? 0) > 0 && !not.contains(e.key))
+            .reduce((a, b) => of(a.value)! <= of(b.value)! ? a : b)
+            .key;
+
+    final deal = store.deals.firstWhere((deal) => !deal.owned).look;
+    expect((await ali.store.buyDeal(deal)).value.owned, contains('$deal'));
+    final look = cheapest((price) => price.coins, {deal});
+    expect((await ali.store.buyLook(look)).value.owned, contains('$look'));
+    final gemmed = prices.looks.entries.where(
+      (e) => !e.value.retired && (e.value.gems ?? 0) > 0,
+    );
+    if (gemmed.isNotEmpty) {
+      final byGems = cheapest((price) => price.gems, {deal, look});
+      (await ali.store.buyLook(byGems, withGems: true)).value;
+    } else {
+      (await ali.store.buyLook(look, withGems: true)).failure;
+    }
+    if (look.kind != 'stickers') {
+      final worn = (await ali.store.wear(look)).value;
+      expect(worn.equipped[look.kind], look.id);
+    }
+
+    final boosted = (await ali.store.buyItem('boost', count: 2)).value;
+    expect(boosted.items['boost'], 2);
+    (await ali.store.buyItem('freeze', withGems: true)).value;
+    expect((await ali.store.useItem('boost')).value.boostGames, isPositive);
+    final coins = (await ali.progress.load()).value.balance.coins;
+    expect(
+      (await ali.store.swapGemsForCoins()).value.balance.coins,
+      greaterThan(coins),
+    );
+    (await ali.store.takeGift()).value;
+
+    final box = store.offers.firstWhere(
+      (offer) => offer.reward.items.containsKey(BoxKind.lucky.itemId),
+    );
+    (await ali.store.buyOffer(box.id)).value;
+    final opened = (await ali.store.openBox(BoxKind.lucky)).value;
+    expect(opened.reward, isNot(const Reward()));
+  });
+
+  test('stash, activities, calendar and invites', () async {
+    final activities = (await ali.rewards.activities()).value;
+    expect(activities.all, isNotEmpty);
+    final notDone = activities.all.firstWhere((a) => a.progress < a.goal);
+    expect(
+      (await ali.rewards.collectActivity(notDone.id)).failure,
+      isA<RuleFailure>(),
+    );
+    final day = (await ali.rewards.collectCalendar()).value;
+    expect(day.day, 1);
+    expect((await ali.rewards.calendar()).value.claims, 1);
+
+    final code = (await ali.rewards.invites()).value.code;
+    final redeemed = (await sara.rewards.redeemInvite(code)).value;
+    expect(redeemed.canRedeem, isFalse);
+    expect(redeemed.invitedBy, ali.name);
+    expect((await ali.rewards.invites()).value.friends.single.userId, sara.id);
+
+    final stash = (await sara.rewards.stash()).value;
+    expect(stash.waiting, isNotEmpty, reason: 'the invite gift');
+    final first = stash.waiting.first;
+    expect((await sara.rewards.collect(first.id)).value, first.reward);
+    (await sara.rewards.collectAll()).value;
+    expect((await sara.rewards.stash()).value.waiting, isEmpty);
+  });
+
+  test("app settings, and the server's clock", () async {
+    final config = (await ali.config.load()).value;
+    expect(config.games.keys, containsAll(GameKind.values));
+    expect(config.tables, isNotEmpty);
+    final clock = ServerClock(ali.backend);
+    await clock.sync();
+    expect(
+      clock.now().difference(const SystemClock().now()).inSeconds.abs(),
+      lessThan(60),
+    );
+  });
+}

@@ -37,6 +37,7 @@ count=$(ls supabase/migrations | wc -l | tr -d ' ')
 echo "Applying $count migrations from ludo-game@${ref:0:7}."
 
 $sb stop --no-backup >/dev/null 2>&1 || true
-# Only what the app and its tests talk to: Postgres, Auth, REST, Realtime.
-$sb start -x studio,imgproxy,logflare,vector,edge-runtime,supavisor,postgres-meta,mailpit,storage-api
+# Only what the app and its tests talk to: Postgres, Auth, REST, Realtime,
+# Storage.
+$sb start -x studio,imgproxy,logflare,vector,edge-runtime,supavisor,postgres-meta,mailpit
 $sb status -o env

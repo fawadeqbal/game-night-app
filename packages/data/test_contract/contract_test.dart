@@ -1,0 +1,41 @@
+/// Runs every repository against a real local Supabase with the production
+/// schema, so a change on the server that would break this app fails here
+/// first. Run with `tool/contract_tests.sh`.
+@Timeout(Duration(minutes: 2))
+library;
+
+import 'dart:io';
+
+import 'package:test/test.dart';
+
+import 'harness.dart';
+import 'live.dart';
+import 'player.dart';
+import 'rooms.dart';
+import 'social.dart';
+
+void main() {
+  group('rooms', roomContracts);
+  group('player', playerContracts);
+  group('social', socialContracts);
+  group(
+    'live',
+    liveContracts,
+    skip: Stack.hasRealtime ? null : 'this stack has no realtime server',
+  );
+
+  // Last, once everything above has run.
+  test('every function the app calls was called', () {
+    final source = Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.dart'))
+        .map((file) => file.readAsStringSync())
+        .join();
+    final names = RegExp(
+      r"(?:rpc(?:<[^(]*>)?|run|_run|_play|_change|_collect|_people|_forPlayers)\(\s*'(\w+)'",
+    ).allMatches(source).map((match) => match[1]!).toSet();
+    expect(names.length, greaterThan(100));
+    expect(names.difference(Stack.called), isEmpty);
+  });
+}
