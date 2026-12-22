@@ -240,8 +240,18 @@ final class FakeOnline implements OnlineRepository {
   final everyone = Watched<Online?>(null);
   Doing? doing;
 
+  /// How many listen, which is what shows this player as online.
+  int listeners = 0;
+
   @override
-  Stream<Online?> watch() => everyone.watch();
+  Stream<Online?> watch() => Stream.multi((listener) {
+    listeners++;
+    final changes = everyone.watch().listen(listener.add);
+    listener.onCancel = () {
+      listeners--;
+      return changes.cancel();
+    };
+  });
 
   @override
   void tell(Doing doing) => this.doing = doing;
@@ -249,9 +259,13 @@ final class FakeOnline implements OnlineRepository {
 
 final class FakeMatchmaking extends Fake implements MatchmakingRepository {
   List<GameTraffic> games = [];
+  int asked = 0;
 
   @override
-  Future<Result<List<GameTraffic>>> traffic() async => Ok(games);
+  Future<Result<List<GameTraffic>>> traffic() async {
+    asked++;
+    return Ok(games);
+  }
 }
 
 final class FakeRooms extends Fake implements RoomsRepository {
@@ -312,6 +326,9 @@ final class FakeServices {
   final clock = FixedClock(DateTime(2026, 12, 22, 12));
   int refreshes = 0;
 
+  /// Whether the phone's screen was told to stay on.
+  bool isAwake = false;
+
   late final services = Services(
     auth: auth,
     config: config,
@@ -331,5 +348,6 @@ final class FakeServices {
     connectivity: connectivity,
     clock: clock,
     refresh: () async => refreshes++,
+    keepAwake: ({required on}) async => isAwake = on,
   );
 }
