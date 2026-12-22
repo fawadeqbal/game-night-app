@@ -2,8 +2,10 @@ package dev.fawadiqbal.game_night
 
 import android.Manifest
 import android.app.Activity
+import android.bluetooth.BluetoothManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.location.LocationManager
 import android.os.Build
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
@@ -148,12 +150,22 @@ class NearbyRadio(
                 activity.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
             }
         return when {
-            missing.isEmpty() -> "ready"
+            missing.isEmpty() -> if (isSwitchedOn()) "ready" else "off"
             // Android doesn't ask again after the second no.
             asked.getBoolean(ASKED, false) &&
                 missing.none(activity::shouldShowRequestPermissionRationale) -> "refused"
             else -> "mustAsk"
         }
+    }
+
+    /** Bluetooth, and before Android 13 location too, or nobody is found. */
+    private fun isSwitchedOn(): Boolean {
+        val bluetooth = activity.getSystemService(BluetoothManager::class.java)?.adapter
+        val hasLocation =
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ||
+                Build.VERSION.SDK_INT < Build.VERSION_CODES.P ||
+                activity.getSystemService(LocationManager::class.java)?.isLocationEnabled == true
+        return bluetooth?.isEnabled == true && hasLocation
     }
 
     private fun askAccess(result: MethodChannel.Result) {

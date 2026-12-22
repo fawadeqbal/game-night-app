@@ -3192,5 +3192,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "nearbyNone": "No table yet. One of you opens a table, and it shows up on the other phones.",
+  "nearbyOff": "Turn on Bluetooth, and Location on older phones, so phones find each other without Wi-Fi too."
 }

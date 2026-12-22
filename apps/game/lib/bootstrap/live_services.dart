@@ -29,7 +29,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     connectivity: connectivity,
     sharing: const PhoneSharing(),
     nearby: EveryWay([
-      WifiTransport(const PhoneLocalNetwork()),
+      WifiTransport(PhoneLocalNetwork()),
       if (Platform.isAndroid) RadioTransport(const PhoneNearbyRadio()),
     ]),
     keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),

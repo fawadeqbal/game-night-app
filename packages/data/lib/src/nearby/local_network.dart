@@ -13,4 +13,8 @@ abstract interface class LocalNetwork {
   /// The address of the router. With a hotspot that is the phone that shares
   /// it, which is often the one with the table.
   Future<String?> router();
+
+  /// Does [work] with its connections going over the Wi-Fi. Android else takes
+  /// mobile data when that Wi-Fi has no internet, and reaches nobody on it.
+  Future<T> overWifi<T>(Future<T> Function() work);
 }

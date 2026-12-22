@@ -90,7 +90,7 @@ final class WifiTransport implements NearbyTransport {
   ]) async {
     // Closed with the line over it.
     // ignore: close_sinks
-    final socket = await _reach(spot);
+    final socket = await _network.overWifi(() => _reach(spot));
     if (socket == null) return null;
     final line = SocketLine(socket, keepsFirst: false);
     final table = TableCard.read(
