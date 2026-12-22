@@ -8,7 +8,11 @@ import 'package:material_ui/material_ui.dart';
 Widget dieButtonUseCase(BuildContext context) => OnFelt(
   children: [
     TurnClockEdge(
-      clock: const TurnClock(seconds: 9, share: .6),
+      clock: const Countdown(
+        left: Duration(seconds: 9),
+        whole: Duration(seconds: 15),
+        isRunning: false,
+      ),
       radius: 92 * .28,
       child: DieButton(
         label: 'Roll the die',

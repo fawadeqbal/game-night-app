@@ -71,7 +71,14 @@ class _RoomClosesState extends ConsumerState<RoomCloses> {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: Space.x8,
           children: [
-            const GameIcon(GameIcons.clock, size: 16, color: GameColors.onFelt),
+            CountdownRing(
+              Countdown(
+                left: left.isNegative ? Duration.zero : left,
+                whole: widget.room.rest,
+              ),
+              size: 18,
+              color: GameColors.onFelt,
+            ),
             Flexible(child: FeltNote(text)),
           ],
         ),
