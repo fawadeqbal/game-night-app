@@ -5,6 +5,7 @@ import 'package:gn_widgetbook/use_cases/celebrations.dart';
 import 'package:gn_widgetbook/use_cases/chips.dart';
 import 'package:gn_widgetbook/use_cases/clubs.dart';
 import 'package:gn_widgetbook/use_cases/game.dart';
+import 'package:gn_widgetbook/use_cases/history.dart';
 import 'package:gn_widgetbook/use_cases/home.dart';
 import 'package:gn_widgetbook/use_cases/kat.dart';
 import 'package:gn_widgetbook/use_cases/lobby.dart';
@@ -225,6 +226,13 @@ final List<CatalogEntry> catalogEntries = [
   ),
   const CatalogEntry('Notices', 'NoticeRow', noticeRowUseCase, height: 230),
   const CatalogEntry('Notices', 'NoticeCard', noticeCardUseCase, height: 190),
+  const CatalogEntry('History', 'StatCards', statCardsUseCase, height: 130),
+  const CatalogEntry('History', 'FormStrip', formStripUseCase, height: 90),
+  const CatalogEntry('History', 'GameRow', gameRowUseCase, height: 180),
+  const CatalogEntry('History', 'PlayerTabs', playerTabsUseCase, height: 100),
+  const CatalogEntry('History', 'StatGrid', statGridUseCase, height: 140),
+  const CatalogEntry('History', 'CardLine', cardLineUseCase, height: 250),
+  const CatalogEntry('History', 'ScoreTable', scoreTableUseCase, height: 340),
   const CatalogEntry(
     'Surfaces',
     'MenuTile and TopBar',

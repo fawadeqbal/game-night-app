@@ -3,6 +3,7 @@ import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/snakes/snakes_bar.dart';
 import 'package:game_night/features/play/snakes/snakes_board.dart';
+import 'package:game_night/features/play/snakes/snakes_card.dart';
 import 'package:game_night/features/play/snakes/snakes_how_to.dart';
 import 'package:game_night/features/play/snakes/snakes_words.dart';
 import 'package:game_night/features/results/result_words.dart';
@@ -124,6 +125,16 @@ final class SnakesGame implements PlayGame {
             ],
           ),
   ];
+
+  @override
+  PlayerCard card(
+    GameRecord record,
+    GameRecordPlayer player,
+    AppLocalizations words,
+  ) => snakesCard(player, words);
+
+  @override
+  CardRounds? rounds(GameRecord record, AppLocalizations words) => null;
 
   @override
   String? why(

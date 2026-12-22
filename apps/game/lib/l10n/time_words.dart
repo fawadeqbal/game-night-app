@@ -31,6 +31,20 @@ extension TimeWords on AppLocalizations {
     _ => earlier,
   };
 
+  /// "Today", "Yesterday", "Monday", then "Mon, Dec 14".
+  String dayName(DateTime time, DateTime now) {
+    final local = time.toLocal();
+    return switch (daysAgo(time, now)) {
+      <= 0 => today,
+      1 => yesterday,
+      < 7 => DateFormat.EEEE(localeName).format(local),
+      _ when local.year == now.toLocal().year => DateFormat.MMMEd(
+        localeName,
+      ).format(local),
+      _ => DateFormat.yMMMEd(localeName).format(local),
+    };
+  }
+
   /// Under a [dayTitle]: "5 min ago", then the time, then the date.
   String since(DateTime time, DateTime now) {
     final minutes = now.difference(time).inMinutes;

@@ -19,7 +19,7 @@ class ReplayScreen extends StatelessWidget {
   final String id;
 
   @override
-  Widget build(BuildContext context) => SavedGameGate(
+  Widget build(BuildContext context) => ReplayGate(
     id,
     title: AppLocalizations.of(context).titleReplay,
     builder: (record, replay) {

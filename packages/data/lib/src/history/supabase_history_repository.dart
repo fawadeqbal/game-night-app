@@ -4,6 +4,7 @@ import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/src/remote/backend.dart';
 import 'package:gn_data/src/remote/json.dart';
 import 'package:gn_data/src/sync/answer_rules.dart';
+import 'package:gn_data/src/tournaments/tournament_mappers.dart';
 import 'package:gn_domain/gn_domain.dart';
 
 final class SupabaseHistoryRepository implements HistoryRepository {
@@ -12,7 +13,7 @@ final class SupabaseHistoryRepository implements HistoryRepository {
   /// Everything but the moves, which are large and only a replay needs.
   static const _listed =
       'id, game, room_name, round, rules, players, started_at, finished_at, '
-      'stake';
+      'stake, mode';
 
   final Backend _backend;
 
@@ -100,10 +101,11 @@ final class SupabaseHistoryRepository implements HistoryRepository {
 GameRecord gameRecordFromJson(Json json) {
   final game = gameOf(json);
   final match = asJsonOrNull(json['match']);
+  final (name, stake) = _nameOf(json);
   return GameRecord(
     id: json.text('id'),
     game: game,
-    roomName: json.text('room_name'),
+    roomName: name,
     round: json.integer('round'),
     rules: GameRules.fromMap(game, asJson(json['rules'])),
     players: asList(json['players'], _player)
@@ -111,7 +113,8 @@ GameRecord gameRecordFromJson(Json json) {
     startedAt: json.timeOrNull('started_at'),
     finishedAt: json.time('finished_at'),
     moves: json['moves'] as List?,
-    stake: json.integer('stake'),
+    stake: stake,
+    mode: RecordMode.values.asNameMap()[json['mode']] ?? _modeOf(name, stake),
     match: match == null
         ? null
         : GameRecordMatch(
@@ -119,9 +122,31 @@ GameRecord gameRecordFromJson(Json json) {
             tournament: match.text('tournament'),
             round: match.integer('round'),
             rounds: match.integer('rounds'),
+            format: formatOf(match['format']),
           ),
   );
 }
+
+/// The room's name and the stake. A coin table once kept its stake in the name.
+(String, int) _nameOf(Json json) {
+  final name = json.text('room_name');
+  final old = RegExp(r'^(Quick match) · (\d+) coins$').firstMatch(name);
+  return old == null
+      ? (name, json.integer('stake'))
+      : (old[1]!, int.parse(old[2]!));
+}
+
+/// What the name tells of games from before the mode was kept.
+RecordMode? _modeOf(String name, int stake) => switch (name) {
+  'Quick match' => stake > 0 ? RecordMode.coins : RecordMode.friendly,
+  'Ranked match' => RecordMode.ranked,
+  _ when _stage.hasMatch(name) => RecordMode.tournament,
+  _ => null,
+};
+
+final _stage = RegExp(
+  r' · (Final|Semi-final|Quarter-final|Round \d+|Matchday \d+)$',
+);
 
 GameRecordPlayer _player(Json json) => GameRecordPlayer(
   userId: json.text('user_id'),

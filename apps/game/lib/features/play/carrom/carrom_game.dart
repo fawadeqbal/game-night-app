@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/play/carrom/carrom_bar.dart';
 import 'package:game_night/features/play/carrom/carrom_board_area.dart';
+import 'package:game_night/features/play/carrom/carrom_card.dart';
 import 'package:game_night/features/play/carrom/carrom_how_to.dart';
 import 'package:game_night/features/play/carrom/carrom_words.dart';
 import 'package:game_night/features/play/play_game.dart';
@@ -164,6 +165,16 @@ final class CarromGameScreen implements PlayGame {
       if (fouls > 0) (words.crmStatFouls(fouls), ScoreTone.plain),
     ];
   }
+
+  @override
+  PlayerCard card(
+    GameRecord record,
+    GameRecordPlayer player,
+    AppLocalizations words,
+  ) => carromCard(player, words);
+
+  @override
+  CardRounds? rounds(GameRecord record, AppLocalizations words) => null;
 
   @override
   String? why(

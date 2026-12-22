@@ -48,6 +48,17 @@ abstract interface class PlayGame {
   /// How everyone played, once it is over.
   List<ScoreNote> results(RoomSnapshot snapshot, AppLocalizations words);
 
+  /// How [player] played a saved game, for its scorecard.
+  PlayerCard card(
+    GameRecord record,
+    GameRecordPlayer player,
+    AppLocalizations words,
+  );
+
+  /// What everyone made of each round, side by side. Null for a game that
+  /// isn't played in rounds.
+  CardRounds? rounds(GameRecord record, AppLocalizations words);
+
   /// How it was won, when there is more to it than the score.
   String? why(
     RoomSnapshot snapshot,
@@ -119,6 +130,24 @@ typedef ScoreNote = ({
   int score,
   String detail,
   List<(String, ScoreTone)> parts,
+});
+
+/// A player's part of a scorecard: numbers with what they count, then every
+/// move under a [title].
+typedef PlayerCard = ({
+  String title,
+  List<(String value, String label)> stats,
+  List<CardLine> lines,
+});
+
+/// A cell for each player of the record in each of the [rows], and what a cell
+/// that stands out means.
+typedef CardRounds = ({
+  String title,
+  String corner,
+  String goodMeans,
+  String badMeans,
+  List<(String name, List<(String, CardTone)> cells)> rows,
 });
 
 /// A game with everything its board needs to show it and play on it, whoever

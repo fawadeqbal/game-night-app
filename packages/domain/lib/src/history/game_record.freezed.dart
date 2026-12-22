@@ -19,7 +19,8 @@ mixin _$GameRecord {
  List<GameRecordPlayer> get players; DateTime get finishedAt; DateTime? get startedAt;/// Every move, for the replay. That game's engine reads them. Null for
 /// games from before replays, and in lists.
  List<Object?>? get moves;/// The tournament match it was.
- GameRecordMatch? get match; int get stake;
+ GameRecordMatch? get match; int get stake;/// How it was set up. Null when nobody knows any more.
+ RecordMode? get mode;
 /// Create a copy of GameRecord
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,20 +32,20 @@ $GameRecordCopyWith<GameRecord> get copyWith => _$GameRecordCopyWithImpl<GameRec
 @override
 bool operator ==(Object other) {
   final _this = this as GameRecord;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameRecord&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.game, _this.game) || other.game == _this.game)&&(identical(other.roomName, _this.roomName) || other.roomName == _this.roomName)&&(identical(other.round, _this.round) || other.round == _this.round)&&(identical(other.rules, _this.rules) || other.rules == _this.rules)&&const DeepCollectionEquality().equals(other.players, _this.players)&&(identical(other.finishedAt, _this.finishedAt) || other.finishedAt == _this.finishedAt)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&const DeepCollectionEquality().equals(other.moves, _this.moves)&&(identical(other.match, _this.match) || other.match == _this.match)&&(identical(other.stake, _this.stake) || other.stake == _this.stake));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameRecord&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.game, _this.game) || other.game == _this.game)&&(identical(other.roomName, _this.roomName) || other.roomName == _this.roomName)&&(identical(other.round, _this.round) || other.round == _this.round)&&(identical(other.rules, _this.rules) || other.rules == _this.rules)&&const DeepCollectionEquality().equals(other.players, _this.players)&&(identical(other.finishedAt, _this.finishedAt) || other.finishedAt == _this.finishedAt)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&const DeepCollectionEquality().equals(other.moves, _this.moves)&&(identical(other.match, _this.match) || other.match == _this.match)&&(identical(other.stake, _this.stake) || other.stake == _this.stake)&&(identical(other.mode, _this.mode) || other.mode == _this.mode));
 }
 
 
 @override
 int get hashCode {
   final _this = this as GameRecord;
-  return Object.hash(runtimeType,_this.id,_this.game,_this.roomName,_this.round,_this.rules,const DeepCollectionEquality().hash(_this.players),_this.finishedAt,_this.startedAt,const DeepCollectionEquality().hash(_this.moves),_this.match,_this.stake);
+  return Object.hash(runtimeType,_this.id,_this.game,_this.roomName,_this.round,_this.rules,const DeepCollectionEquality().hash(_this.players),_this.finishedAt,_this.startedAt,const DeepCollectionEquality().hash(_this.moves),_this.match,_this.stake,_this.mode);
 }
 
 @override
 String toString() {
   final _this = this as GameRecord;
-  return 'GameRecord(id: ${_this.id}, game: ${_this.game}, roomName: ${_this.roomName}, round: ${_this.round}, rules: ${_this.rules}, players: ${_this.players}, finishedAt: ${_this.finishedAt}, startedAt: ${_this.startedAt}, moves: ${_this.moves}, match: ${_this.match}, stake: ${_this.stake})';
+  return 'GameRecord(id: ${_this.id}, game: ${_this.game}, roomName: ${_this.roomName}, round: ${_this.round}, rules: ${_this.rules}, players: ${_this.players}, finishedAt: ${_this.finishedAt}, startedAt: ${_this.startedAt}, moves: ${_this.moves}, match: ${_this.match}, stake: ${_this.stake}, mode: ${_this.mode})';
 }
 
 
@@ -55,7 +56,7 @@ abstract mixin class $GameRecordCopyWith<$Res>  {
   factory $GameRecordCopyWith(GameRecord value, $Res Function(GameRecord) _then) = _$GameRecordCopyWithImpl;
 @useResult
 $Res call({
- String id, GameKind game, String roomName, int round, GameRules rules, List<GameRecordPlayer> players, DateTime finishedAt, DateTime? startedAt, List<Object?>? moves, GameRecordMatch? match, int stake
+ String id, GameKind game, String roomName, int round, GameRules rules, List<GameRecordPlayer> players, DateTime finishedAt, DateTime? startedAt, List<Object?>? moves, GameRecordMatch? match, int stake, RecordMode? mode
 });
 
 
@@ -72,7 +73,7 @@ class _$GameRecordCopyWithImpl<$Res>
 
 /// Create a copy of GameRecord
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? game = null,Object? roomName = null,Object? round = null,Object? rules = null,Object? players = null,Object? finishedAt = null,Object? startedAt = freezed,Object? moves = freezed,Object? match = freezed,Object? stake = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? game = null,Object? roomName = null,Object? round = null,Object? rules = null,Object? players = null,Object? finishedAt = null,Object? startedAt = freezed,Object? moves = freezed,Object? match = freezed,Object? stake = null,Object? mode = freezed,}) {
   return _then(GameRecord(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,game: null == game ? _self.game : game // ignore: cast_nullable_to_non_nullable
@@ -85,7 +86,8 @@ as DateTime,startedAt: freezed == startedAt ? _self.startedAt : startedAt // ign
 as DateTime?,moves: freezed == moves ? _self.moves : moves // ignore: cast_nullable_to_non_nullable
 as List<Object?>?,match: freezed == match ? _self.match : match // ignore: cast_nullable_to_non_nullable
 as GameRecordMatch?,stake: null == stake ? _self.stake : stake // ignore: cast_nullable_to_non_nullable
-as int,
+as int,mode: freezed == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
+as RecordMode?,
   ));
 }
 /// Create a copy of GameRecord
@@ -191,10 +193,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  GameKind game,  String roomName,  int round,  GameRules rules,  List<GameRecordPlayer> players,  DateTime finishedAt,  DateTime? startedAt,  List<Object?>? moves,  GameRecordMatch? match,  int stake)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  GameKind game,  String roomName,  int round,  GameRules rules,  List<GameRecordPlayer> players,  DateTime finishedAt,  DateTime? startedAt,  List<Object?>? moves,  GameRecordMatch? match,  int stake,  RecordMode? mode)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameRecord() when $default != null:
-return $default(_that.id,_that.game,_that.roomName,_that.round,_that.rules,_that.players,_that.finishedAt,_that.startedAt,_that.moves,_that.match,_that.stake);case _:
+return $default(_that.id,_that.game,_that.roomName,_that.round,_that.rules,_that.players,_that.finishedAt,_that.startedAt,_that.moves,_that.match,_that.stake,_that.mode);case _:
   return orElse();
 
 }
@@ -212,10 +214,10 @@ return $default(_that.id,_that.game,_that.roomName,_that.round,_that.rules,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  GameKind game,  String roomName,  int round,  GameRules rules,  List<GameRecordPlayer> players,  DateTime finishedAt,  DateTime? startedAt,  List<Object?>? moves,  GameRecordMatch? match,  int stake)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  GameKind game,  String roomName,  int round,  GameRules rules,  List<GameRecordPlayer> players,  DateTime finishedAt,  DateTime? startedAt,  List<Object?>? moves,  GameRecordMatch? match,  int stake,  RecordMode? mode)  $default,) {final _that = this;
 switch (_that) {
 case _GameRecord():
-return $default(_that.id,_that.game,_that.roomName,_that.round,_that.rules,_that.players,_that.finishedAt,_that.startedAt,_that.moves,_that.match,_that.stake);case _:
+return $default(_that.id,_that.game,_that.roomName,_that.round,_that.rules,_that.players,_that.finishedAt,_that.startedAt,_that.moves,_that.match,_that.stake,_that.mode);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -232,10 +234,10 @@ return $default(_that.id,_that.game,_that.roomName,_that.round,_that.rules,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  GameKind game,  String roomName,  int round,  GameRules rules,  List<GameRecordPlayer> players,  DateTime finishedAt,  DateTime? startedAt,  List<Object?>? moves,  GameRecordMatch? match,  int stake)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  GameKind game,  String roomName,  int round,  GameRules rules,  List<GameRecordPlayer> players,  DateTime finishedAt,  DateTime? startedAt,  List<Object?>? moves,  GameRecordMatch? match,  int stake,  RecordMode? mode)?  $default,) {final _that = this;
 switch (_that) {
 case _GameRecord() when $default != null:
-return $default(_that.id,_that.game,_that.roomName,_that.round,_that.rules,_that.players,_that.finishedAt,_that.startedAt,_that.moves,_that.match,_that.stake);case _:
+return $default(_that.id,_that.game,_that.roomName,_that.round,_that.rules,_that.players,_that.finishedAt,_that.startedAt,_that.moves,_that.match,_that.stake,_that.mode);case _:
   return null;
 
 }
@@ -247,7 +249,7 @@ return $default(_that.id,_that.game,_that.roomName,_that.round,_that.rules,_that
 
 
 class _GameRecord extends GameRecord {
-  const _GameRecord({required this.id, required this.game, required this.roomName, required this.round, required this.rules, required  List<GameRecordPlayer> players, required this.finishedAt, this.startedAt,  List<Object?>? moves, this.match, this.stake = 0}): _players = players,_moves = moves,super._();
+  const _GameRecord({required this.id, required this.game, required this.roomName, required this.round, required this.rules, required  List<GameRecordPlayer> players, required this.finishedAt, this.startedAt,  List<Object?>? moves, this.match, this.stake = 0, this.mode}): _players = players,_moves = moves,super._();
   
 
 @override final  String id;
@@ -282,6 +284,8 @@ class _GameRecord extends GameRecord {
 /// The tournament match it was.
 @override final  GameRecordMatch? match;
 @override@JsonKey() final  int stake;
+/// How it was set up. Null when nobody knows any more.
+@override final  RecordMode? mode;
 
 /// Create a copy of GameRecord
 /// with the given fields replaced by the non-null parameter values.
@@ -293,18 +297,18 @@ _$GameRecordCopyWith<_GameRecord> get copyWith => __$GameRecordCopyWithImpl<_Gam
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameRecord&&(identical(other.id, id) || other.id == id)&&(identical(other.game, game) || other.game == game)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.round, round) || other.round == round)&&(identical(other.rules, rules) || other.rules == rules)&&const DeepCollectionEquality().equals(other.players, _players)&&(identical(other.finishedAt, finishedAt) || other.finishedAt == finishedAt)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&const DeepCollectionEquality().equals(other.moves, _moves)&&(identical(other.match, match) || other.match == match)&&(identical(other.stake, stake) || other.stake == stake));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameRecord&&(identical(other.id, id) || other.id == id)&&(identical(other.game, game) || other.game == game)&&(identical(other.roomName, roomName) || other.roomName == roomName)&&(identical(other.round, round) || other.round == round)&&(identical(other.rules, rules) || other.rules == rules)&&const DeepCollectionEquality().equals(other.players, _players)&&(identical(other.finishedAt, finishedAt) || other.finishedAt == finishedAt)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&const DeepCollectionEquality().equals(other.moves, _moves)&&(identical(other.match, match) || other.match == match)&&(identical(other.stake, stake) || other.stake == stake)&&(identical(other.mode, mode) || other.mode == mode));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,game,roomName,round,rules,const DeepCollectionEquality().hash(_players),finishedAt,startedAt,const DeepCollectionEquality().hash(_moves),match,stake);
+    return Object.hash(runtimeType,id,game,roomName,round,rules,const DeepCollectionEquality().hash(_players),finishedAt,startedAt,const DeepCollectionEquality().hash(_moves),match,stake,mode);
 }
 
 @override
 String toString() {
-    return 'GameRecord(id: $id, game: $game, roomName: $roomName, round: $round, rules: $rules, players: $players, finishedAt: $finishedAt, startedAt: $startedAt, moves: $moves, match: $match, stake: $stake)';
+    return 'GameRecord(id: $id, game: $game, roomName: $roomName, round: $round, rules: $rules, players: $players, finishedAt: $finishedAt, startedAt: $startedAt, moves: $moves, match: $match, stake: $stake, mode: $mode)';
 }
 
 
@@ -315,7 +319,7 @@ abstract mixin class _$GameRecordCopyWith<$Res> implements $GameRecordCopyWith<$
   factory _$GameRecordCopyWith(_GameRecord value, $Res Function(_GameRecord) _then) = __$GameRecordCopyWithImpl;
 @override @useResult
 $Res call({
- String id, GameKind game, String roomName, int round, GameRules rules, List<GameRecordPlayer> players, DateTime finishedAt, DateTime? startedAt, List<Object?>? moves, GameRecordMatch? match, int stake
+ String id, GameKind game, String roomName, int round, GameRules rules, List<GameRecordPlayer> players, DateTime finishedAt, DateTime? startedAt, List<Object?>? moves, GameRecordMatch? match, int stake, RecordMode? mode
 });
 
 
@@ -332,7 +336,7 @@ class __$GameRecordCopyWithImpl<$Res>
 
 /// Create a copy of GameRecord
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? game = null,Object? roomName = null,Object? round = null,Object? rules = null,Object? players = null,Object? finishedAt = null,Object? startedAt = freezed,Object? moves = freezed,Object? match = freezed,Object? stake = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? game = null,Object? roomName = null,Object? round = null,Object? rules = null,Object? players = null,Object? finishedAt = null,Object? startedAt = freezed,Object? moves = freezed,Object? match = freezed,Object? stake = null,Object? mode = freezed,}) {
   return _then(_GameRecord(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,game: null == game ? _self.game : game // ignore: cast_nullable_to_non_nullable
@@ -345,7 +349,8 @@ as DateTime,startedAt: freezed == startedAt ? _self.startedAt : startedAt // ign
 as DateTime?,moves: freezed == moves ? _self._moves : moves // ignore: cast_nullable_to_non_nullable
 as List<Object?>?,match: freezed == match ? _self.match : match // ignore: cast_nullable_to_non_nullable
 as GameRecordMatch?,stake: null == stake ? _self.stake : stake // ignore: cast_nullable_to_non_nullable
-as int,
+as int,mode: freezed == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
+as RecordMode?,
   ));
 }
 
@@ -669,7 +674,7 @@ as List<Object?>,
 /// @nodoc
 mixin _$GameRecordMatch {
 
- String get tournamentId; String get tournament; int get round; int get rounds;
+ String get tournamentId; String get tournament; int get round; int get rounds; TournamentFormat get format;
 /// Create a copy of GameRecordMatch
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -681,20 +686,20 @@ $GameRecordMatchCopyWith<GameRecordMatch> get copyWith => _$GameRecordMatchCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as GameRecordMatch;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameRecordMatch&&(identical(other.tournamentId, _this.tournamentId) || other.tournamentId == _this.tournamentId)&&(identical(other.tournament, _this.tournament) || other.tournament == _this.tournament)&&(identical(other.round, _this.round) || other.round == _this.round)&&(identical(other.rounds, _this.rounds) || other.rounds == _this.rounds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameRecordMatch&&(identical(other.tournamentId, _this.tournamentId) || other.tournamentId == _this.tournamentId)&&(identical(other.tournament, _this.tournament) || other.tournament == _this.tournament)&&(identical(other.round, _this.round) || other.round == _this.round)&&(identical(other.rounds, _this.rounds) || other.rounds == _this.rounds)&&(identical(other.format, _this.format) || other.format == _this.format));
 }
 
 
 @override
 int get hashCode {
   final _this = this as GameRecordMatch;
-  return Object.hash(runtimeType,_this.tournamentId,_this.tournament,_this.round,_this.rounds);
+  return Object.hash(runtimeType,_this.tournamentId,_this.tournament,_this.round,_this.rounds,_this.format);
 }
 
 @override
 String toString() {
   final _this = this as GameRecordMatch;
-  return 'GameRecordMatch(tournamentId: ${_this.tournamentId}, tournament: ${_this.tournament}, round: ${_this.round}, rounds: ${_this.rounds})';
+  return 'GameRecordMatch(tournamentId: ${_this.tournamentId}, tournament: ${_this.tournament}, round: ${_this.round}, rounds: ${_this.rounds}, format: ${_this.format})';
 }
 
 
@@ -705,7 +710,7 @@ abstract mixin class $GameRecordMatchCopyWith<$Res>  {
   factory $GameRecordMatchCopyWith(GameRecordMatch value, $Res Function(GameRecordMatch) _then) = _$GameRecordMatchCopyWithImpl;
 @useResult
 $Res call({
- String tournamentId, String tournament, int round, int rounds
+ String tournamentId, String tournament, int round, int rounds, TournamentFormat format
 });
 
 
@@ -722,13 +727,14 @@ class _$GameRecordMatchCopyWithImpl<$Res>
 
 /// Create a copy of GameRecordMatch
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? tournamentId = null,Object? tournament = null,Object? round = null,Object? rounds = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? tournamentId = null,Object? tournament = null,Object? round = null,Object? rounds = null,Object? format = null,}) {
   return _then(GameRecordMatch(
 tournamentId: null == tournamentId ? _self.tournamentId : tournamentId // ignore: cast_nullable_to_non_nullable
 as String,tournament: null == tournament ? _self.tournament : tournament // ignore: cast_nullable_to_non_nullable
 as String,round: null == round ? _self.round : round // ignore: cast_nullable_to_non_nullable
 as int,rounds: null == rounds ? _self.rounds : rounds // ignore: cast_nullable_to_non_nullable
-as int,
+as int,format: null == format ? _self.format : format // ignore: cast_nullable_to_non_nullable
+as TournamentFormat,
   ));
 }
 
@@ -813,10 +819,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String tournamentId,  String tournament,  int round,  int rounds)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String tournamentId,  String tournament,  int round,  int rounds,  TournamentFormat format)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameRecordMatch() when $default != null:
-return $default(_that.tournamentId,_that.tournament,_that.round,_that.rounds);case _:
+return $default(_that.tournamentId,_that.tournament,_that.round,_that.rounds,_that.format);case _:
   return orElse();
 
 }
@@ -834,10 +840,10 @@ return $default(_that.tournamentId,_that.tournament,_that.round,_that.rounds);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String tournamentId,  String tournament,  int round,  int rounds)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String tournamentId,  String tournament,  int round,  int rounds,  TournamentFormat format)  $default,) {final _that = this;
 switch (_that) {
 case _GameRecordMatch():
-return $default(_that.tournamentId,_that.tournament,_that.round,_that.rounds);case _:
+return $default(_that.tournamentId,_that.tournament,_that.round,_that.rounds,_that.format);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -854,10 +860,10 @@ return $default(_that.tournamentId,_that.tournament,_that.round,_that.rounds);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String tournamentId,  String tournament,  int round,  int rounds)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String tournamentId,  String tournament,  int round,  int rounds,  TournamentFormat format)?  $default,) {final _that = this;
 switch (_that) {
 case _GameRecordMatch() when $default != null:
-return $default(_that.tournamentId,_that.tournament,_that.round,_that.rounds);case _:
+return $default(_that.tournamentId,_that.tournament,_that.round,_that.rounds,_that.format);case _:
   return null;
 
 }
@@ -868,14 +874,15 @@ return $default(_that.tournamentId,_that.tournament,_that.round,_that.rounds);ca
 /// @nodoc
 
 
-class _GameRecordMatch implements GameRecordMatch {
-  const _GameRecordMatch({required this.tournamentId, required this.tournament, required this.round, required this.rounds});
+class _GameRecordMatch extends GameRecordMatch {
+  const _GameRecordMatch({required this.tournamentId, required this.tournament, required this.round, required this.rounds, this.format = TournamentFormat.knockout}): super._();
   
 
 @override final  String tournamentId;
 @override final  String tournament;
 @override final  int round;
 @override final  int rounds;
+@override@JsonKey() final  TournamentFormat format;
 
 /// Create a copy of GameRecordMatch
 /// with the given fields replaced by the non-null parameter values.
@@ -887,18 +894,18 @@ _$GameRecordMatchCopyWith<_GameRecordMatch> get copyWith => __$GameRecordMatchCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameRecordMatch&&(identical(other.tournamentId, tournamentId) || other.tournamentId == tournamentId)&&(identical(other.tournament, tournament) || other.tournament == tournament)&&(identical(other.round, round) || other.round == round)&&(identical(other.rounds, rounds) || other.rounds == rounds));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameRecordMatch&&(identical(other.tournamentId, tournamentId) || other.tournamentId == tournamentId)&&(identical(other.tournament, tournament) || other.tournament == tournament)&&(identical(other.round, round) || other.round == round)&&(identical(other.rounds, rounds) || other.rounds == rounds)&&(identical(other.format, format) || other.format == format));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,tournamentId,tournament,round,rounds);
+    return Object.hash(runtimeType,tournamentId,tournament,round,rounds,format);
 }
 
 @override
 String toString() {
-    return 'GameRecordMatch(tournamentId: $tournamentId, tournament: $tournament, round: $round, rounds: $rounds)';
+    return 'GameRecordMatch(tournamentId: $tournamentId, tournament: $tournament, round: $round, rounds: $rounds, format: $format)';
 }
 
 
@@ -909,7 +916,7 @@ abstract mixin class _$GameRecordMatchCopyWith<$Res> implements $GameRecordMatch
   factory _$GameRecordMatchCopyWith(_GameRecordMatch value, $Res Function(_GameRecordMatch) _then) = __$GameRecordMatchCopyWithImpl;
 @override @useResult
 $Res call({
- String tournamentId, String tournament, int round, int rounds
+ String tournamentId, String tournament, int round, int rounds, TournamentFormat format
 });
 
 
@@ -926,13 +933,14 @@ class __$GameRecordMatchCopyWithImpl<$Res>
 
 /// Create a copy of GameRecordMatch
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? tournamentId = null,Object? tournament = null,Object? round = null,Object? rounds = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? tournamentId = null,Object? tournament = null,Object? round = null,Object? rounds = null,Object? format = null,}) {
   return _then(_GameRecordMatch(
 tournamentId: null == tournamentId ? _self.tournamentId : tournamentId // ignore: cast_nullable_to_non_nullable
 as String,tournament: null == tournament ? _self.tournament : tournament // ignore: cast_nullable_to_non_nullable
 as String,round: null == round ? _self.round : round // ignore: cast_nullable_to_non_nullable
 as int,rounds: null == rounds ? _self.rounds : rounds // ignore: cast_nullable_to_non_nullable
-as int,
+as int,format: null == format ? _self.format : format // ignore: cast_nullable_to_non_nullable
+as TournamentFormat,
   ));
 }
 
