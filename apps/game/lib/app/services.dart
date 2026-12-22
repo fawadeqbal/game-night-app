@@ -25,6 +25,7 @@ final class Services {
     required this.moves,
     required this.nearby,
     required this.ongoing,
+    required this.seasons,
     required this.tournaments,
     required this.clubs,
     required this.outbox,
@@ -54,6 +55,7 @@ final class Services {
   /// Friends in the same place, without the server.
   final NearbyTransport nearby;
   final OngoingRepository ongoing;
+  final SeasonsRepository seasons;
   final TournamentsRepository tournaments;
   final ClubsRepository clubs;
   final Outbox outbox;

@@ -11,6 +11,7 @@ import 'package:gn_widgetbook/use_cases/match.dart';
 import 'package:gn_widgetbook/use_cases/menu.dart';
 import 'package:gn_widgetbook/use_cases/play.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
+import 'package:gn_widgetbook/use_cases/rank.dart';
 import 'package:gn_widgetbook/use_cases/replay.dart';
 import 'package:gn_widgetbook/use_cases/results.dart';
 import 'package:gn_widgetbook/use_cases/settings.dart';
@@ -143,6 +144,12 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Match', 'PotCard', potCardUseCase, height: 1000),
   const CatalogEntry('Menu', 'Menu', menuUseCase, height: 960),
   const CatalogEntry('Settings', 'ChoiceField', choicesUseCase, height: 460),
+  const CatalogEntry('Rank', 'RankCard', rankCardUseCase, height: 260),
+  const CatalogEntry('Rank', 'Tiers and NavCard', tiersUseCase, height: 180),
+  const CatalogEntry('Rank', 'SeasonCard', seasonUseCase, height: 220),
+  const CatalogEntry('Rank', 'Standings', standingsUseCase, height: 300),
+  const CatalogEntry('Rank', 'TierReward', tierRewardsUseCase, height: 220),
+  const CatalogEntry('Rank', 'PastCard', pastSeasonUseCase, height: 180),
   const CatalogEntry('Settings', 'GameTabs', tabsUseCase, height: 460),
   const CatalogEntry('Surfaces', 'GameCard', cardUseCase, height: 160),
   const CatalogEntry('Surfaces', 'GameSheet', sheetUseCase, height: 320),

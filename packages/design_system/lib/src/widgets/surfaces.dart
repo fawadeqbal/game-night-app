@@ -14,6 +14,11 @@ import 'package:material_ui/material_ui.dart';
 bool isPhone(BuildContext context) =>
     MediaQuery.sizeOf(context).width <= Breakpoints.compact;
 
+/// The player reads with text so large that what stands side by side has to
+/// go one under the other.
+bool isLargeText(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(1) > 1.4;
+
 /// `.card`: the light (or dark) panel everything sits on.
 class GameCard extends StatelessWidget {
   const GameCard({required this.child, this.padding, super.key});

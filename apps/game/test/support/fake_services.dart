@@ -357,6 +357,40 @@ final class FakeTournaments extends Fake implements TournamentsRepository {
   Future<Result<TournamentPreview?>> preview(String code) async => Ok(found);
 }
 
+final class FakeSeasons extends Fake implements SeasonsRepository {
+  final kept = FakeKept<RankedSeason>();
+  final keptRules = FakeKept<SeasonRules>();
+  final keptHistory = FakeKept<List<PastSeason>>();
+  final _tables = <(String?, bool), FakeKept<List<SeasonRow>>>{};
+  List<SeasonResult> ended = const [];
+
+  FakeKept<List<SeasonRow>> table(String season, {bool friendsOnly = false}) =>
+      _tables.putIfAbsent((season, friendsOnly), FakeKept.new);
+
+  @override
+  Kept<RankedSeason> current() => kept;
+
+  @override
+  Kept<SeasonRules> rules() => keptRules;
+
+  @override
+  Kept<List<PastSeason>> history({int limit = 12}) => keptHistory;
+
+  @override
+  Kept<List<SeasonRow>> standings({
+    String? season,
+    bool friendsOnly = false,
+    int limit = 100,
+  }) => table(season!, friendsOnly: friendsOnly);
+
+  @override
+  Future<Result<List<SeasonResult>>> news() async {
+    final told = ended;
+    ended = const [];
+    return Ok(told);
+  }
+}
+
 final class FakeClubs extends Fake implements ClubsRepository {
   ClubPreview? found;
 
@@ -409,6 +443,7 @@ final class FakeServices {
   PretendAir nearby = PretendAir();
   final sharing = FakeSharing();
   final ongoing = FakeOngoing();
+  final seasons = FakeSeasons();
   final tournaments = FakeTournaments();
   final clubs = FakeClubs();
   final outbox = FakeOutbox();
@@ -437,6 +472,7 @@ final class FakeServices {
     nearby: nearby,
     sharing: sharing,
     ongoing: ongoing,
+    seasons: seasons,
     tournaments: tournaments,
     clubs: clubs,
     outbox: outbox,

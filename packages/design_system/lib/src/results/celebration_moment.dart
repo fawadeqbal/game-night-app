@@ -16,11 +16,11 @@ import 'package:gn_design_system/src/widgets/game_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Fades a [CelebrationMoment] in over everything.
-Future<void> showCelebration(
+Future<T?> showCelebration<T>(
   BuildContext context, {
   required WidgetBuilder builder,
 }) => Navigator.of(context, rootNavigator: true).push(
-  PageRouteBuilder<void>(
+  PageRouteBuilder<T>(
     opaque: false,
     transitionDuration: Motion.of(context).glow,
     reverseTransitionDuration: Motion.of(context).glow,
