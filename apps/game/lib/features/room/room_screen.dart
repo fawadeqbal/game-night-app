@@ -7,6 +7,9 @@ import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_screen.dart';
 import 'package:game_night/features/play/play_session.dart';
+import 'package:game_night/features/results/results_screen.dart';
+import 'package:game_night/features/results/results_session.dart';
+import 'package:game_night/features/results/rewards_session.dart';
 import 'package:game_night/features/room/lobby_screen.dart';
 import 'package:game_night/features/room/room_news.dart';
 import 'package:game_night/features/room/room_session.dart';
@@ -42,7 +45,14 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
     // from the lobby to the results.
     ref
       ..listenManual(botsProvider, (_, _) {})
-      ..listenManual(talkProvider(widget.code), (_, _) {});
+      ..listenManual(talkProvider(widget.code), (_, _) {})
+      // They remember the game, to tell what it came to.
+      ..listenManual(resultProvider(widget.code), (_, _) {})
+      ..listenManual(rewardsProvider(widget.code), (_, _) {})
+      ..listenManual<Room?>(
+        roomProvider(widget.code).select((room) => room.snapshot?.room),
+        _onRoom,
+      );
   }
 
   void _tell(RoomUpdate update) {
@@ -60,6 +70,16 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
   void dispose() {
     unawaited(_news.cancel());
     super.dispose();
+  }
+
+  /// The number of the game that a rematch just started.
+  int? _rematch;
+
+  void _onRoom(Room? before, Room? now) {
+    final isRematch =
+        before?.status == RoomStatus.finished &&
+        now?.status == RoomStatus.playing;
+    if (isRematch) setState(() => _rematch = now!.round);
   }
 
   void _onEnd(RoomEnd? end) {
@@ -83,8 +103,22 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
       RoomView(end: RoomEnd.notJoined || RoomEnd.left) => _opening(words),
       RoomView(:final end?) => _RoomEnded(widget.code, end),
       // The end waits for the last move to cross the board.
-      RoomView(:final snapshot?) => _open(
-        ref.watch(playProvider(widget.code))?.room ?? snapshot.room,
+      RoomView(:final snapshot?) => Stack(
+        fit: StackFit.expand,
+        children: [
+          _open(ref.watch(playProvider(widget.code))?.room ?? snapshot.room),
+          BoardPop(
+            id: _rematch,
+            pop: switch (_rematch) {
+              final number? => PopText(
+                words.rematchNews,
+                PopKind.big,
+                detail: words.gameNumber('$number'),
+              ),
+              null => null,
+            },
+          ),
+        ],
       ),
       RoomView(:final failure?) => ClosedScreen(
         bar: words.titleRoom,
@@ -110,6 +144,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
     RoomStatus.playing when playGames.containsKey(room.game) => PlayScreen(
       widget.code,
     ),
+    RoomStatus.finished => ResultsScreen(widget.code),
     _ => const NotReadyScreen(AppScreen.room),
   };
 

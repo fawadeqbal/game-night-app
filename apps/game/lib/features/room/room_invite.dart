@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/sharing.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/friends/invite_friends_sheet.dart';
 import 'package:game_night/l10n/game_names.dart';
@@ -100,7 +101,7 @@ class RoomInvite extends ConsumerWidget {
                     sharing.share(
                       _textFor(words, _room),
                       title: _room.name,
-                      from: _placeOf(context),
+                      from: placeOf(context),
                     ),
                   ),
                 ),
@@ -141,11 +142,4 @@ class RoomInvite extends ConsumerWidget {
       ],
     );
   }
-
-  static Rect? _placeOf(BuildContext context) =>
-      switch (context.findRenderObject()) {
-        final RenderBox box when box.hasSize =>
-          box.localToGlobal(Offset.zero) & box.size,
-        _ => null,
-      };
 }

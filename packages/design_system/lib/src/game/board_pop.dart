@@ -55,7 +55,12 @@ class BoardPop extends StatefulWidget {
 
 class _BoardPopState extends State<BoardPop>
     with SingleTickerProviderStateMixin {
-  late final _time = AnimationController(vsync: this, value: 1);
+  /// It is the time to read, so it is as long with reduced motion.
+  late final _time = AnimationController(
+    vsync: this,
+    value: 1,
+    animationBehavior: AnimationBehavior.preserve,
+  );
 
   @override
   void initState() {

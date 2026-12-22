@@ -74,31 +74,60 @@ final class DoubleSixGame implements PlayGame {
   @override
   List<ScoreNote> scores(PlayTable table, AppLocalizations words) {
     final state = stateOf(table);
-    return [
-      for (final player in table.view.snapshot.players)
-        if (state.at(player.seat) case final seat?)
-          (
-            player: player,
-            detail: _standing(state, seat, words),
-            parts: [
-              for (final result in seat.results)
-                result.isCancelled
-                    ? (
-                        result.throws.map((dice) => dice.join('+')).join(' '),
-                        ScoreTone.lost,
-                      )
-                    : (
-                        '${result.value}',
-                        result.superOver > 0
-                            ? ScoreTone.extra
-                            : result.throws.length > 1
-                            ? ScoreTone.gold
-                            : ScoreTone.plain,
-                      ),
-            ],
-          ),
-    ];
+    return _notes(
+      table.view.snapshot,
+      state,
+      (seat) => _standing(state, seat, words),
+    );
   }
+
+  @override
+  List<ScoreNote> results(RoomSnapshot snapshot, AppLocalizations words) =>
+      _notes(snapshot, _engine.read(snapshot), (seat) {
+        final cancelled = seat.results.where((r) => r.isCancelled).length;
+        return '${words.rollsCount(seat.results.length)} · '
+            '${words.cancelledCount('$cancelled')}';
+      });
+
+  @override
+  String? why(
+    RoomSnapshot snapshot,
+    GameOutcome outcome,
+    AppLocalizations words,
+  ) {
+    final state = _engine.read(snapshot);
+    final hadSuperOver = state.seats.any(
+      (seat) => seat.results.any((result) => result.superOver > 0),
+    );
+    return hadSuperOver && !outcome.isTie
+        ? words.whySuperOver('${state.topScore}')
+        : null;
+  }
+
+  static List<ScoreNote> _notes(
+    RoomSnapshot snapshot,
+    DoubleSixState state,
+    String Function(DoubleSixSeat seat) detail,
+  ) => [
+    for (final player in snapshot.players)
+      if (state.at(player.seat) case final seat?)
+        (
+          player: player,
+          detail: detail(seat),
+          parts: [for (final result in seat.results) _part(result)],
+        ),
+  ];
+
+  static (String, ScoreTone) _part(DiceResult result) => result.isCancelled
+      ? (result.throws.map((dice) => dice.join('+')).join(' '), ScoreTone.lost)
+      : (
+          '${result.value}',
+          result.superOver > 0
+              ? ScoreTone.extra
+              : result.throws.length > 1
+              ? ScoreTone.gold
+              : ScoreTone.plain,
+        );
 
   String _standing(
     DoubleSixState state,

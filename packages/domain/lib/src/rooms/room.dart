@@ -62,6 +62,20 @@ abstract class Room with _$Room {
       ...((state[key] as List?) ?? const <Object?>[]).cast<String>(),
   };
 
+  /// When a finished room closes by itself, on the server's clock. Null
+  /// before the end. In step with `private.tick_rooms()` in the database.
+  DateTime? get closesAt => status != RoomStatus.finished
+      ? null
+      : updatedAt.add(
+          Duration(
+            minutes: matchId != null
+                ? 60
+                : kind == RoomKind.casual
+                ? 15
+                : 5,
+          ),
+        );
+
   /// Partners sit opposite in 4-player Carrom.
   bool get hasTeams => switch (rules) {
     CarromRules(:final players) => players == 4,

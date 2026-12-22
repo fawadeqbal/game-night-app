@@ -1,0 +1,155 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/game_looks.dart';
+import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/app/services.dart';
+import 'package:game_night/features/results/result_words.dart';
+import 'package:game_night/features/results/results_session.dart';
+import 'package:game_night/l10n/game_names.dart';
+import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/l10n/rules_words.dart';
+import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_game_engines/gn_game_engines.dart';
+
+Color seatColorOf(OutcomePlayer player) => PlayerAvatar.seatColor(player.seat);
+
+ImageProvider? photoOf(WidgetRef ref, OutcomePlayer player) =>
+    ref.watch(playerPhotoProvider(player.userId));
+
+/// The banner of a finished game, whatever game it was.
+class GameHero extends ConsumerStatefulWidget {
+  const GameHero(this.result, {super.key});
+
+  final GameResult result;
+
+  @override
+  ConsumerState<GameHero> createState() => _GameHeroState();
+}
+
+class _GameHeroState extends ConsumerState<GameHero> {
+  bool _showsRules = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final words = AppLocalizations.of(context);
+    final result = widget.result;
+    final GameResult(:room, :outcome, :pot) = result;
+    final (tone, headline) = words.headline(outcome);
+    final why = words.whyOf(result);
+    return ResultHero(
+      enter: result.isNew,
+      tone: tone,
+      headline: headline,
+      subline: why.isEmpty ? null : why,
+      gameName: words.gameName(room.game),
+      gameArt: GameArt(room.game.look),
+      place: room.round > 1
+          ? words.gameOfRoom('${room.round}', room.name)
+          : room.name,
+      tag: _tagOf(room, words),
+      players: [
+        for (final side in outcome.sides) _stand(ref, words, result, side),
+      ],
+      chips: [
+        if (result.minutes case final minutes?)
+          ResultChip(
+            label: words.minutesShort('$minutes'),
+            icon: const GameIcon(GameIcons.scoreClock),
+          ),
+        if (room.kind == RoomKind.casual)
+          ResultChip(
+            label: room.code,
+            icon: const GameIcon(GameIcons.scoreHash),
+          ),
+        ResultChip(
+          label: words.rules,
+          icon: const GameIcon(GameIcons.scoreInfo),
+          selected: _showsRules,
+          onPressed: () => setState(() => _showsRules = !_showsRules),
+        ),
+      ],
+      footer: _showsRules || pot != null
+          ? Column(
+              spacing: Space.x10,
+              children: [
+                if (_showsRules) FeltNote(words.rulesLine(room.rules)),
+                if (pot != null)
+                  _Pot(pot, me: ref.watch(accountProvider)?.name),
+              ],
+            )
+          : null,
+    );
+  }
+}
+
+ResultTag _tagOf(Room room, AppLocalizations words) {
+  final (label, icon, isGold) = switch (room) {
+    Room(matchId: _?) => (words.titleTournament, GameIcons.trophy, true),
+    Room(kind: RoomKind.ranked) => (words.titleRanked, GameIcons.medal, true),
+    Room(kind: RoomKind.quick) => (words.titleQuick, GameIcons.bolt, false),
+    Room(isPublic: true) => (words.kindPublic, GameIcons.resultGlobe, false),
+    _ => (words.kindFriends, GameIcons.resultLobby, false),
+  };
+  return ResultTag(label: label, icon: GameIcon(icon), gold: isGold);
+}
+
+PodiumPlayer _stand(
+  WidgetRef ref,
+  AppLocalizations words,
+  GameResult result,
+  OutcomeSide side,
+) {
+  final first = side.players.first;
+  final partner = side.players.length > 1 ? side.players[1] : null;
+  final hasGone = side.players.every((p) => result.gone.contains(p.userId));
+  return PodiumPlayer(
+    name: first.name,
+    color: seatColorOf(first),
+    image: photoOf(ref, first),
+    partner: partner == null
+        ? null
+        : PlayerFace(
+            name: partner.name,
+            color: seatColorOf(partner),
+            image: photoOf(ref, partner),
+          ),
+    teamName: partner == null ? null : words.sideName(side),
+    place: side.place,
+    placeLabel: side.hasLeft ? '–' : words.place(side.place),
+    score: '${side.score}',
+    unit: side.hasLeft
+        ? words.unitLeft
+        : hasGone
+        ? words.unitGone
+        : words.unitOf(result.room.game),
+    me: side == result.outcome.mine,
+    left: hasGone,
+    forfeit: side.hasLeft,
+  );
+}
+
+/// Where the pot of a table went.
+class _Pot extends StatelessWidget {
+  const _Pot(this.pot, {this.me});
+
+  final PotResult pot;
+  final String? me;
+
+  @override
+  Widget build(BuildContext context) {
+    final words = AppLocalizations.of(context);
+    final isMine = pot.names.contains(me);
+    final isSplit = pot.names.length > 1;
+    return PotNote(
+      isMine: isMine,
+      coins: isMine && isSplit ? pot.each : pot.pot,
+      label: switch ((isMine, isSplit)) {
+        (true, false) => words.potIsMine,
+        (true, true) => words.potIsShared,
+        (false, false) => words.potWentTo(words.listed(pot.names)),
+        (false, true) => words.potWasSplit(words.listed(pot.names)),
+      },
+    );
+  }
+}

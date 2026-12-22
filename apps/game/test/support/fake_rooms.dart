@@ -100,6 +100,38 @@ final class FakeRooms extends Fake implements RoomsRepository {
   Future<Result<void>> start(String roomId) =>
       _changeRoom('start', (r) => r.copyWith(status: RoomStatus.playing));
 
+  /// Everyone else says yes to a rematch at once.
+  bool everyoneIsIn = false;
+
+  @override
+  Future<Result<bool>> rematch(String roomId) async {
+    final isStarting = everyoneIsIn;
+    final result = await _changeRoom(
+      'rematch',
+      (r) => isStarting
+          ? r.copyWith(
+              status: RoomStatus.playing,
+              round: r.round + 1,
+              turnSeat: 0,
+              state: const {},
+            )
+          : r.copyWith(
+              state: {
+                ...r.state,
+                'rematch': [...r.ready, 'ali'],
+              },
+            ),
+    );
+    return switch (result) {
+      Ok() => Ok(isStarting),
+      Err(:final failure) => Err(failure),
+    };
+  }
+
+  @override
+  Future<Result<void>> reopen(String roomId) =>
+      _changeRoom('reopen', (r) => r.copyWith(status: RoomStatus.lobby));
+
   @override
   Future<Result<BoardReady>> boardReady(String roomId) {
     asked.add('ready');

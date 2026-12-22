@@ -121,19 +121,27 @@ class ScoreCard extends StatelessWidget {
             if (parts.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: Wrap(
-                  spacing: 5,
-                  runSpacing: 5,
-                  children: [
-                    for (final (text, tone) in parts) _Part(text, tone),
-                  ],
-                ),
+                child: ScoreParts(parts),
               ),
           ],
         ),
       ),
     );
   }
+}
+
+/// `.rs`: what a score was made from, each part a chip.
+class ScoreParts extends StatelessWidget {
+  const ScoreParts(this.parts, {super.key});
+
+  final List<(String, ScoreTone)> parts;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: 5,
+    runSpacing: 5,
+    children: [for (final (text, tone) in parts) _Part(text, tone)],
+  );
 }
 
 /// `.rs span`: one roll or board of a score.

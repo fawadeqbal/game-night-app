@@ -11,7 +11,9 @@ class ResultRowsCard extends StatelessWidget {
   const ResultRowsCard({required this.title, required this.rows, super.key});
 
   final String title;
-  final List<ResultRow> rows;
+
+  /// [ResultRow]s.
+  final List<Widget> rows;
 
   @override
   Widget build(BuildContext context) => GameCard(

@@ -1,4 +1,3 @@
-import 'package:gn_design_system/src/results/result_hero.dart';
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/widgets/screen_bar.dart';
@@ -24,7 +23,9 @@ class ResultScaffold extends StatelessWidget {
 
   /// Above everything, such as the room's chat.
   final Widget? strip;
-  final ResultHero hero;
+
+  /// A `ResultHero`.
+  final Widget hero;
 
   /// A `RewardsCard`, when the game paid anything.
   final Widget? rewards;

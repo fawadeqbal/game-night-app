@@ -102,6 +102,7 @@ final List<CatalogEntry> catalogEntries = [
       state: moment.name,
       height: 844,
     ),
+  const CatalogEntry('Results', 'After a game', afterGameUseCase, height: 440),
   const CatalogEntry('Home', 'HomeScene', homeSceneUseCase, height: 420),
   const CatalogEntry('Home', 'Cards', homeCardsUseCase, height: 320),
   const CatalogEntry('Home', 'ContinueCard', continueCardsUseCase, height: 360),

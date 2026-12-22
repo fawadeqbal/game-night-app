@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/game_looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/room/leave_room.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/features/rules/rules_sheet.dart';
 import 'package:game_night/features/tables/choose_table.dart';
@@ -28,8 +29,6 @@ class LobbySettings extends ConsumerStatefulWidget {
 }
 
 class _LobbySettingsState extends ConsumerState<LobbySettings> {
-  bool _isLeaving = false;
-
   Lobby get _lobby => widget.lobby;
   Room get _room => _lobby.room;
 
@@ -71,19 +70,6 @@ class _LobbySettingsState extends ConsumerState<LobbySettings> {
     players: _lobby.players.length < 2 ? 2 : _lobby.players.length,
     canGrow: !_lobby.isFull && _room.game.canPotGrow,
   );
-
-  Future<void> _leave({required bool close}) async {
-    final words = AppLocalizations.of(context);
-    final toasts = ref.read(toastsProvider.notifier);
-    setState(() => _isLeaving = true);
-    final result = await _session.leave(close: close);
-    if (result case Err(:final failure)) {
-      toasts.showFailure(failure);
-      if (mounted) setState(() => _isLeaving = false);
-    } else {
-      toasts.show(close ? words.roomClosed : words.youLeftRoom);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -163,19 +149,7 @@ class _LobbySettingsState extends ConsumerState<LobbySettings> {
                 _number(_lobby.potOf(_room.stake)),
               ),
             ),
-          if (isHost && _lobby.players.length > 1)
-            ConfirmButton(
-              label: words.leaveRoom,
-              confirmLabel: words.tapAgainHand,
-              kind: GameButtonKind.secondary,
-              onConfirmed: () => unawaited(_leave(close: false)),
-            ),
-          ConfirmButton(
-            label: isHost ? words.closeRoom : words.leaveRoom,
-            confirmLabel: isHost ? words.tapAgainClose : words.tapAgainLeave,
-            busyLabel: _isLeaving ? words.oneMoment : null,
-            onConfirmed: () => unawaited(_leave(close: isHost)),
-          ),
+          LeaveRoom(_room, others: _lobby.players.length - 1),
         ],
       ),
     );

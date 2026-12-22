@@ -17,6 +17,22 @@ import 'package:gn_design_system/src/widgets/looping.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Fades a [CelebrationMoment] in over everything.
+Future<void> showCelebration(
+  BuildContext context, {
+  required WidgetBuilder builder,
+}) => Navigator.of(context, rootNavigator: true).push(
+  PageRouteBuilder<void>(
+    opaque: false,
+    transitionDuration: Motion.of(context).glow,
+    reverseTransitionDuration: Motion.of(context).glow,
+    pageBuilder: (context, _, _) =>
+        Material(type: MaterialType.transparency, child: builder(context)),
+    transitionsBuilder: (context, shown, _, child) =>
+        FadeTransition(opacity: shown, child: child),
+  ),
+);
+
 /// The whole screen for something big (`.pwin`): a trophy, a team's win or a
 /// new level, with everything it paid. Every game and tournament uses this
 /// one. With reduced motion it stands still and says the same.
