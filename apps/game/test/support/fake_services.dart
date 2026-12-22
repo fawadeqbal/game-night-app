@@ -194,6 +194,10 @@ final class FakeFriends extends Fake implements FriendsRepository {
 
 final class FakeNotifications extends Fake implements NotificationsRepository {
   final counts = FakeKept<WaitingCounts>();
+  final byCategory = Watched<Map<NotificationCategory, int>>(const {});
+
+  @override
+  Stream<Map<NotificationCategory, int>> watchUnread() => byCategory.watch();
 
   @override
   Kept<WaitingCounts> waiting() => counts;

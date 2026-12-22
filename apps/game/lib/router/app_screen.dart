@@ -15,6 +15,7 @@ enum AppScreen {
   settings('/settings'),
   fair('/fair'),
   notifications('/notifications', tabs: true),
+  rules('/rules', signedOut: true),
 
   // Play.
   play('/play'),

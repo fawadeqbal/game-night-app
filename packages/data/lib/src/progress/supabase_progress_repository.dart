@@ -83,6 +83,7 @@ Progress progressFromJson(Object? answer) {
     bestStreak: json.integer('best_streak'),
     claimedToday: json.flag('claimed_today'),
     nextRewardDay: json['next_day'] as int?,
+    luckyLeft: json['lucky_left'] as int? ?? 0,
     freezesNeeded: json.integer('freeze_needed'),
     challenges: asList(
       json['challenges'],

@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -11,8 +12,20 @@ typedef Waiting = ({
   int gameInvites,
   int tournamentInvites,
 
-  /// Today's reward, or a day of the calendar.
-  bool isDailyReady,
+  /// Unread in the inbox.
+  int unread,
+
+  /// Free rolls of the Lucky dice.
+  int luckyRolls,
+
+  /// Today's reward.
+  bool isRewardReady,
+
+  /// A day of the calendar.
+  bool isCalendarReady,
+
+  /// The shop's deals change every day, and today's weren't seen yet.
+  bool isShopNew,
 });
 
 final waitingProvider = Provider<Waiting>((ref) {
@@ -33,18 +46,41 @@ final waitingProvider = Provider<Waiting>((ref) {
         .length,
     gameInvites: invites.length - tournaments,
     tournamentInvites: tournaments,
-    isDailyReady:
-        (progress != null && !progress.claimedToday) ||
-        (calendar != null &&
-            !calendar.claimedToday &&
-            calendar.claims < calendar.days.length),
+    unread: ref.watch(_unreadProvider).value ?? 0,
+    luckyRolls: progress?.luckyLeft ?? 0,
+    isRewardReady: progress != null && !progress.claimedToday,
+    isCalendarReady:
+        calendar != null &&
+        !calendar.claimedToday &&
+        calendar.claims < calendar.days.length,
+    isShopNew:
+        progress != null &&
+        ref.watch(settingsProvider.select((all) => all[shopSeenSetting])) !=
+            dayOf(progress),
   );
 });
 
+/// The last day the player saw the shop, kept on this phone.
+const shopSeenSetting = 'shop_seen';
+
+/// The server's day, as [shopSeenSetting] keeps it.
+String dayOf(Progress progress) =>
+    progress.today.toIso8601String().split('T').first;
+
 extension SomethingWaits on Waiting {
+  bool get isDailyReady => isRewardReady || isCalendarReady;
+
+  /// The inbox has its own number, so it doesn't count here.
   bool get isAnything =>
       isDailyReady ||
-      stash + activities + friendRequests + gameInvites + tournamentInvites > 0;
+      isShopNew ||
+      stash +
+              activities +
+              friendRequests +
+              gameInvites +
+              tournamentInvites +
+              luckyRolls >
+          0;
 }
 
 /// Follows a copy on this phone, for whoever is signed in.
@@ -54,8 +90,25 @@ StreamProvider<T?> _copyProvider<T>(Kept<T> Function(Services services) of) =>
       return of(ref.watch(servicesProvider)).watch().map((copy) => copy?.value);
     });
 
+final _unreadProvider = StreamProvider<int>((ref) {
+  ref.watch(accountProvider.select((account) => account?.id));
+  return ref
+      .watch(servicesProvider)
+      .notifications
+      .watchUnread()
+      .map((unread) => unread.values.fold(0, (sum, count) => sum + count));
+});
+
 final _countsProvider = _copyProvider((s) => s.notifications.waiting());
 final _peopleProvider = _copyProvider((s) => s.friends.all());
 final _invitesProvider = _copyProvider((s) => s.friends.invites());
 final _calendarProvider = _copyProvider((s) => s.rewards.calendar());
 final profileProvider = _copyProvider((s) => s.profile.mine());
+
+/// The player's own photo, or null.
+final myPhotoProvider = Provider<ImageProvider?>((ref) {
+  final photo = ref.watch(profileProvider).value?.photo;
+  if (photo == null) return null;
+  final address = ref.watch(servicesProvider).profile.photoUrl(photo);
+  return NetworkImage('$address');
+});

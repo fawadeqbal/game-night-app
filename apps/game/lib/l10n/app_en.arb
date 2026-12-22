@@ -331,5 +331,18 @@
       }
     }
   },
-  "watch": "Watch"
+  "watch": "Watch",
+  "titleRules": "How to play",
+  "menuRewards": "Rewards",
+  "menuYou": "You",
+  "menuRooms": "Rooms",
+  "menuInvite": "Invite",
+  "menuMyGames": "My games",
+  "menuInbox": "Inbox",
+  "menuProfile": "Profile",
+  "menuFair": "Fair dice",
+  "lightMode": "Light mode",
+  "darkMode": "Dark mode",
+  "soundOn": "Sound on",
+  "soundOff": "Sound off"
 }

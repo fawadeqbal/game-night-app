@@ -1,4 +1,5 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/color/glow.dart';
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
@@ -53,7 +54,13 @@ class GameCard extends StatelessWidget {
 
 /// `.sheetm`: the bottom sheet used for every dialog and form.
 class GameSheet extends StatelessWidget {
-  const GameSheet({required this.child, this.title, this.onClose, super.key});
+  const GameSheet({
+    required this.child,
+    this.title,
+    this.onClose,
+    this.isMenu = false,
+    super.key,
+  });
 
   final String? title;
   final Widget child;
@@ -61,7 +68,12 @@ class GameSheet extends StatelessWidget {
   /// Shows the round close button in the corner when set.
   final VoidCallback? onClose;
 
+  /// The menu's own sheet: a little wider, with light in the board's accent
+  /// (`.menuov .sheetm`).
+  final bool isMenu;
+
   static const double titleSize = 34;
+  static const double _menuMaxWidth = 560;
 
   @override
   Widget build(BuildContext context) {
@@ -70,8 +82,9 @@ class GameSheet extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     return ConstrainedBox(
       constraints: BoxConstraints(
-        maxWidth: Surfaces.sheetMaxWidth,
-        maxHeight: height * (phone ? .92 : Surfaces.sheetMaxHeight),
+        maxWidth: isMenu ? _menuMaxWidth : Surfaces.sheetMaxWidth,
+        // All the screen has but the margins around it.
+        maxHeight: height - 2 * Space.x10,
       ),
       // As wide as it may be (`width: min(520px, 100%)`).
       child: SizedBox(
@@ -84,10 +97,19 @@ class GameSheet extends StatelessWidget {
           ),
           child: Stack(
             children: [
+              if (isMenu)
+                Positioned.fill(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(Radii.sheet),
+                    child: CustomPaint(painter: _MenuLight(c.accent)),
+                  ),
+                ),
               SingleChildScrollView(
-                padding: phone
-                    ? const EdgeInsets.fromLTRB(16, 24, 16, 18)
-                    : Surfaces.sheetPadding,
+                padding:
+                    (phone
+                            ? const EdgeInsets.fromLTRB(16, 24, 16, 18)
+                            : Surfaces.sheetPadding)
+                        .copyWith(top: isMenu ? 18 : null),
                 child: DefaultTextStyle.merge(
                   style: GameType.body(FontSizes.base).copyWith(color: c.ink),
                   child: Column(
@@ -96,14 +118,24 @@ class GameSheet extends StatelessWidget {
                     children: [
                       if (title != null)
                         Padding(
-                          padding: const EdgeInsetsDirectional.only(
+                          padding: EdgeInsetsDirectional.only(
                             end: 40,
-                            bottom: Space.x6,
+                            bottom: isMenu ? Space.x10 : Space.x6,
                           ),
-                          child: Text(
-                            title!,
-                            style: GameType.display(titleSize)
-                                .copyWith(color: c.ink),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight: isMenu ? HitTarget.link : 0,
+                            ),
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              heightFactor: 1,
+                              child: Text(
+                                title!,
+                                style: GameType.display(
+                                  isMenu ? FontSizes.h1L : titleSize,
+                                ).copyWith(color: c.ink),
+                              ),
+                            ),
                           ),
                         ),
                       child,
@@ -123,6 +155,25 @@ class GameSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+class _MenuLight extends CustomPainter {
+  const _MenuLight(this.accent);
+
+  final Color accent;
+
+  @override
+  void paint(Canvas canvas, Size size) => paintGlow(
+    canvas,
+    size,
+    center: const Offset(1, 0),
+    radius: const Size(1.2, .6),
+    color: accent.withValues(alpha: .16),
+    reach: .6,
+  );
+
+  @override
+  bool shouldRepaint(_MenuLight old) => old.accent != accent;
 }
 
 class _CloseButton extends StatelessWidget {
@@ -163,7 +214,6 @@ Future<T?> showGameSheet<T>(
 }) {
   final motion = Motion.of(context);
   final shade = GameColors.of(context).shade;
-  final phone = isPhone(context);
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: true,
@@ -174,7 +224,12 @@ Future<T?> showGameSheet<T>(
       child: Padding(
         // Above the keyboard.
         padding:
-            EdgeInsets.all(phone ? Space.x10 : Space.x16) +
+            const EdgeInsets.fromLTRB(
+              Space.x12,
+              Space.x8,
+              Space.x12,
+              Space.x12,
+            ) +
             EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
         child: Align(
           alignment: Alignment.bottomCenter,
