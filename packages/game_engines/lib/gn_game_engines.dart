@@ -2,6 +2,15 @@
 /// [GameOutcome].
 library;
 
+export 'src/carrom/carrom_board.dart';
+export 'src/carrom/carrom_engine.dart';
+export 'src/carrom/carrom_event.dart';
+export 'src/carrom/carrom_game.dart';
+export 'src/carrom/carrom_physics.dart';
+export 'src/carrom/carrom_rulebook.dart';
+export 'src/carrom/carrom_state.dart';
+export 'src/carrom/carrom_stroke.dart';
+export 'src/carrom/carrom_verdict.dart';
 export 'src/double_six/double_six_engine.dart';
 export 'src/double_six/double_six_roll.dart';
 export 'src/double_six/double_six_state.dart';
