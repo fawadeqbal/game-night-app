@@ -16,6 +16,7 @@ final class SupabaseOnlineRepository implements OnlineRepository {
 
   RealtimeChannel? _channel;
   bool _isUp = false;
+  bool _isSeen = false;
   Doing _doing = const Doing(DoingWhat.menu);
 
   late final _online = StreamController<Online?>.broadcast(
@@ -45,6 +46,8 @@ final class SupabaseOnlineRepository implements OnlineRepository {
   void _connect() {
     final me = _backend.playerId;
     if (me == null) return;
+    _isSeen = false;
+    unawaited(_beSeen());
     final channel = _channel = _backend.client.channel(
       'online',
       opts: RealtimeChannelConfig(key: me),
@@ -62,7 +65,18 @@ final class SupabaseOnlineRepository implements OnlineRepository {
           if (!identical(channel, _channel)) return;
           _isUp = status == RealtimeSubscribeStatus.subscribed;
           _isUp ? _track() : _online.add(null);
+          // The first try may have been without a connection.
+          if (_isUp) unawaited(_beSeen());
         });
+  }
+
+  /// Tells the server the player was here today. Without it a guest looks gone
+  /// and is deleted after 30 days, however much they play.
+  Future<void> _beSeen() async {
+    if (_isSeen) return;
+    _isSeen = true;
+    final seen = await _backend.rpc('seen', decode: (_) {});
+    if (seen is! Ok) _isSeen = false;
   }
 
   void _disconnect() {

@@ -24,6 +24,9 @@ final class RefereeTable {
 
   /// Like the server, a moment more than the player sees.
   static const _grace = Duration(seconds: 2);
+
+  /// Every phone says "Get ready" before the first turn.
+  static const _opening = Duration(seconds: 2);
   static const _mostMessages = 60;
   static const _mostEvents = 12;
 
@@ -50,8 +53,9 @@ final class RefereeTable {
       if (one.userId == player.userId) player else one,
   ]);
 
-  /// With the time for the turn starting now.
-  void setRoom(Room room) {
+  /// With the time for the turn starting now, or once the phones have opened
+  /// the game.
+  void setRoom(Room room, {bool isOpening = false}) {
     final now = clock.now();
     final timer = room.rules.timer;
     final hasClock = room.status == RoomStatus.playing && timer > 0;
@@ -59,7 +63,11 @@ final class RefereeTable {
       room: room.copyWith(
         updatedAt: now,
         turnDeadline: hasClock
-            ? now.add(Duration(seconds: timer) + _grace)
+            ? now.add(
+                Duration(seconds: timer) +
+                    _grace +
+                    (isOpening ? _opening : Duration.zero),
+              )
             : null,
       ),
     );
@@ -90,9 +98,9 @@ final class RefereeTable {
   void tellRoom() => onUpdate(RoomUpdate.changed(snapshot));
 
   /// The game goes on from [state].
-  void put(GameState state) {
+  void put(GameState state, {bool isOpening = false}) {
     snapshot = engine.write(state, snapshot);
-    setRoom(room);
+    setRoom(room, isOpening: isOpening);
   }
 
   void say(RoomPlayer player, NearbyNote more) {

@@ -172,9 +172,18 @@ void main() {
         ..start();
       party.ask('sara', NearbyAsk.late);
       expect(party.room.lastMove, isNull);
-      time.elapse(Duration(seconds: party.room.room.rules.timer + 3));
+      // Two seconds of grace, and two for "Get ready" before the first turn.
+      final timer = party.room.room.rules.timer;
+      time.elapse(Duration(seconds: timer + 3));
       party.ask('sara', NearbyAsk.late);
-      expect(party.room.lastMove!.data['auto'], isTrue);
+      expect(party.room.lastMove, isNull);
+      time.elapse(const Duration(seconds: 2));
+      party.ask('sara', NearbyAsk.late);
+      final first = party.room.lastMove!;
+      expect(first.data['auto'], isTrue);
+      time.elapse(Duration(seconds: timer + 3));
+      party.ask('sara', NearbyAsk.late);
+      expect(party.room.lastMove!.id, isNot(first.id));
     });
 
     at('a guest cannot do what only the host may', (_, party) {
