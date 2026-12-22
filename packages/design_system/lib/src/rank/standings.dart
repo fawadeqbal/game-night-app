@@ -73,6 +73,7 @@ class StandingRow extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: TallScript.gap(context),
                 children: [
                   Text(
                     name,

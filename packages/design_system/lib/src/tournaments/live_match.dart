@@ -72,7 +72,7 @@ class LiveMatchRow extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: Space.x6,
+                spacing: TallScript.gap(context, Space.x6),
                 children: [
                   player(first),
                   player(second),

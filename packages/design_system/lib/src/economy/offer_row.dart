@@ -77,7 +77,7 @@ class OfferRow extends StatelessWidget {
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: Space.x4,
+            spacing: TallScript.gap(context, Space.x4),
             children: [
               Text(
                 title,

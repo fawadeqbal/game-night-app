@@ -196,7 +196,7 @@ class ShortcutTile extends StatelessWidget {
       onPressed: onPressed,
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: Space.x3,
+        spacing: TallScript.gap(context, Space.x3),
         children: [
           Container(
             width: _box,

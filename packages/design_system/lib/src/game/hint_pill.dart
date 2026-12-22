@@ -30,8 +30,7 @@ class HintPill extends StatelessWidget {
     final ink = isMine ? c.accentInk : GameColors.onFelt;
     final width = MediaQuery.sizeOf(context).width;
     final isSmall = width <= 420;
-    // Urdu letters hang far below their line.
-    final isTall = Directionality.of(context) == TextDirection.rtl;
+    final isTall = TallScript.of(context);
     return Semantics(
       liveRegion: true,
       child: Container(

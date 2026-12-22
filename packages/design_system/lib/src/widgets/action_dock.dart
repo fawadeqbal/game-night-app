@@ -121,6 +121,7 @@ class DockButton extends StatelessWidget {
                   .copyWith(color: ink.withValues(alpha: .85)),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
+                spacing: TallScript.gap(context),
                 children: [
                   if (isBusy) const RollingDie(size: RollingDie.small),
                   Text(

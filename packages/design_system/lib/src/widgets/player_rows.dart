@@ -62,6 +62,7 @@ class PlayerRow extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: TallScript.gap(context),
             children: [
               Row(
                 spacing: Space.x6,

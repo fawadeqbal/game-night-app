@@ -238,6 +238,7 @@ class _Header extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
+              spacing: TallScript.gap(context),
               children: [
                 Text(
                   card.name,

@@ -97,7 +97,7 @@ class NoticeRow extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: Space.x2,
+                spacing: TallScript.gap(context, Space.x2),
                 children: [
                   Text(
                     title,

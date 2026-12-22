@@ -138,6 +138,7 @@ class ChosenRow extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: TallScript.gap(context),
               children: [
                 Text(
                   title,
@@ -303,7 +304,7 @@ class ModeTile extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 1,
+                    spacing: TallScript.gap(context, 1),
                     children: [
                       Text(
                         title,

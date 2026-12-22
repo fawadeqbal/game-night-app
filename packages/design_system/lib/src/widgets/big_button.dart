@@ -308,7 +308,7 @@ class BigButton extends StatelessWidget {
                                       title,
                                       maxLines: 1,
                                       style: GameType.display(
-                                        size.title,
+                                        TallScript.fit(context, size.title),
                                         letterSpacing: .02,
                                       ).copyWith(color: look.ink),
                                     ),
