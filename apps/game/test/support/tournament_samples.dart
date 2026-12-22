@@ -16,6 +16,7 @@ Tournament sampleCup({
   String? championId,
   String? championName,
   DateTime? startsAt,
+  ClubMatchup? clubs,
 }) => Tournament(
   id: 'cup-$code',
   code: code,
@@ -33,6 +34,7 @@ Tournament sampleCup({
   championId: championId,
   championName: championName,
   startsAt: startsAt,
+  clubs: clubs,
 );
 
 /// [cup] in a list.
@@ -52,4 +54,61 @@ TournamentSummary cupInList(
   liveRound: liveRound,
   outInRound: outInRound,
   hostName: hostName,
+);
+
+const _names = {
+  'ali': 'Ali',
+  'sara': 'Sara',
+  'omar': 'Omar',
+  'zoya': 'Zoya',
+  'bilal': 'Bilal',
+};
+
+MatchSide _side(String? id, [int? score]) =>
+    MatchSide(userId: id, name: _names[id], score: score);
+
+/// A match between two of the players of [cupWith].
+TournamentMatch cupMatch(
+  int round,
+  int slot,
+  MatchStatus status, {
+  String? first,
+  String? second,
+  (int, int)? score,
+  String? winnerId,
+  bool walkover = false,
+  int replays = 0,
+  String? roomId,
+}) => TournamentMatch(
+  id: 'match-$round-$slot',
+  round: round,
+  slot: slot,
+  status: status,
+  first: _side(first, score?.$1),
+  second: _side(second, score?.$2),
+  winnerId: winnerId,
+  walkover: walkover,
+  replays: replays,
+  roomId: roomId,
+);
+
+/// [cup] with [players] in it, by id, and the round each went out in.
+TournamentDetail cupWith(
+  Tournament cup, {
+  List<String> players = const ['ali', 'sara', 'omar', 'zoya'],
+  Map<String, int> out = const {},
+  Map<String, String> clubs = const {},
+  List<TournamentMatch> matches = const [],
+}) => TournamentDetail(
+  tournament: cup,
+  players: [
+    for (final id in players)
+      TournamentPlayer(
+        userId: id,
+        name: _names[id]!,
+        outInRound: out[id],
+        clubId: clubs[id],
+      ),
+  ],
+  matches: matches,
 );

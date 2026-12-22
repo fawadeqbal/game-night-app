@@ -314,6 +314,8 @@ class GameAvatar extends StatelessWidget {
             ? null
             : Text(
                 initial,
+                // It fills a circle that keeps its size.
+                textScaler: TextScaler.noScaling,
                 style: GameType.display(
                   fontSize ?? size / 2,
                   letterSpacing: 0,

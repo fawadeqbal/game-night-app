@@ -11,6 +11,7 @@ import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/features/rules/rules_sheet.dart';
 import 'package:game_night/features/tables/choose_table.dart';
 import 'package:game_night/features/tables/table_row.dart';
+import 'package:game_night/features/tables/who_can_join.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/rules_words.dart';
 import 'package:gn_core/gn_core.dart';
@@ -116,31 +117,17 @@ class _LobbySettingsState extends ConsumerState<LobbySettings> {
     required bool isHost,
     required bool isGuest,
   }) => [
-    LabeledField(
-      label: words.whoCanJoin,
-      isLarge: true,
-      gap: Space.x6,
-      child: isHost
-          ? SplitChoice(
-              options: {
-                true: (GameIcons.resultGlobe, words.publicRoom),
-                false: (GameIcons.lock, words.inviteOnly),
-              },
-              value: _room.isPublic,
-              onChanged: (isPublic) => unawaited(
-                _choose(
-                  RoomChoice.isPublic,
-                  isPublic,
-                  (rooms, id) => rooms.setPublic(id, public: isPublic),
-                  isPublic ? words.nowPublic : words.nowInviteOnly,
-                ),
+    WhoCanJoin(
+      isPublic: _room.isPublic,
+      onChanged: !isHost
+          ? null
+          : (isPublic) => unawaited(
+              _choose(
+                RoomChoice.isPublic,
+                isPublic,
+                (rooms, id) => rooms.setPublic(id, public: isPublic),
+                isPublic ? words.nowPublic : words.nowInviteOnly,
               ),
-            )
-          : IconNote(
-              icon: GameIcon(
-                _room.isPublic ? GameIcons.resultGlobe : GameIcons.lock,
-              ),
-              text: _room.isPublic ? words.publicRoom : words.inviteOnly,
             ),
     ),
     if (isHost && !isGuest && !_lobby.hasBots)

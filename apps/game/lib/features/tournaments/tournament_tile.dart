@@ -6,6 +6,7 @@ import 'package:game_night/app/game_looks.dart';
 import 'package:game_night/app/leaving.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/tournaments/cup_parts.dart';
 import 'package:game_night/features/tournaments/tournament_copies.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -119,17 +120,7 @@ class TournamentTile extends ConsumerWidget {
               TournamentStatus.finished => CupMood.finished,
             },
       tags: [
-        switch (_cup.status) {
-          TournamentStatus.registration => CupTag(
-            words.cupSignUpOpen,
-            look: CupTagLook.signUp,
-          ),
-          TournamentStatus.playing => CupTag(
-            words.cupLive,
-            look: CupTagLook.live,
-          ),
-          TournamentStatus.finished => CupTag(words.cupFinished),
-        },
+        cupStatusTag(words, _cup.status),
         if (cup.isMyTurn)
           CupTag(words.cupYourMatch, look: CupTagLook.organiser),
         if (cup.joined) ...[

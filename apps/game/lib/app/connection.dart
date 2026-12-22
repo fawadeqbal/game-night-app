@@ -4,10 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/l10n/time_words.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Whether what counts now is connected, and whether that is a line of its
@@ -111,16 +111,11 @@ class AsOfNote extends ConsumerWidget {
     if (at == null || ref.watch(isOnlineProvider)) {
       return const SizedBox.shrink();
     }
-    final language = Localizations.localeOf(context).languageCode;
+    final words = AppLocalizations.of(context);
     final now = ref.watch(servicesProvider).clock.now().toLocal();
     final isToday = DateUtils.isSameDay(at, now);
-    final when = isToday
-        ? DateFormat.jm(language)
-        : DateFormat.MMMd(language).add_jm();
-    return SmallNote(
-      AppLocalizations.of(context).savedAt(when.format(at)),
-      textAlign: TextAlign.center,
-    );
+    final when = isToday ? words.timeOfDay(at) : words.dayAndTime(at);
+    return SmallNote(words.savedAt(when), textAlign: TextAlign.center);
   }
 }
 

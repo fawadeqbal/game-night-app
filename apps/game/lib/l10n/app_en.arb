@@ -3912,5 +3912,510 @@
   "cupLeaveNote": "You can join again before the draw if there's still room.",
   "cupLeave": "Leave tournament",
   "cupDeleted": "Tournament deleted",
-  "cupLeft": "You left the tournament"
+  "cupLeft": "You left the tournament",
+  "cupOpening": "Opening the tournament…",
+  "cupNotFound": "Tournament not found",
+  "cupNotFoundBody": "There's no tournament with the code {code}. The organiser may have deleted it, or the code has a typo.",
+  "@cupNotFoundBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cupWasDeleted": "The organiser deleted this tournament",
+  "cupRemovedYou": "You are no longer in this tournament",
+  "cupMyTournaments": "My tournaments",
+  "cupInvitedYou": "{name} invited you to a tournament",
+  "@cupInvitedYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupJoinedCount": "joined",
+  "cupSpotsLeft": "spots left",
+  "cupFeeSoFar": "Entry fee {fee} coins · pot so far {pot}.",
+  "@cupFeeSoFar": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "pot": {
+        "type": "String"
+      }
+    }
+  },
+  "cupJoinFree": "Join tournament",
+  "cupJoinFor": "Join · {coins}",
+  "@cupJoinFor": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "cupJoining": "Joining…",
+  "cupFull": "This tournament is full.",
+  "cupStarted": "This tournament has already started.",
+  "cupOver": "This tournament is over. Champion: {name}",
+  "@cupOver": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupClubsOnly": "Only members of the two clubs can join this match.",
+  "cupYoureIn": "You're in! Waiting for the draw",
+  "cupPaid": "You're in! {coins} coins paid",
+  "@cupPaid": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "cupYouOrganise": "you organise",
+  "cupSignUp": "Sign-up",
+  "cupFixtures": "Fixtures",
+  "cupChampion": "Champion",
+  "cupResult": "Result",
+  "cupMatchdayOf": "Matchday {day} of {days}",
+  "@cupMatchdayOf": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "cupCode": "Tournament code",
+  "cupCodeSpoken": "Tournament code {letters}. Copy",
+  "@cupCodeSpoken": {
+    "placeholders": {
+      "letters": {
+        "type": "String"
+      }
+    }
+  },
+  "cupMoreCanJoin": "More players can still join",
+  "cupWaitingPlayers": "Waiting for players to join…",
+  "cupTheDraw": "The draw",
+  "cupFeeLocked": "The fee can only change before anyone else joins.",
+  "cupFeeBack": "Leaving before the draw gives the fee back.",
+  "cupFeeClosed": "This entry fee is closed now. Pick another one before the draw.",
+  "cupFeeSet": "Entry fee set to {coins} coins. Yours is paid.",
+  "@cupFeeSet": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "cupNowFree": "Free to enter",
+  "cupNowPublic": "Your tournament is public. Anyone can find it under Open.",
+  "cupNowInviteOnly": "Only people with the code or link can join now.",
+  "cupPublicOne": "Public tournament",
+  "cupStartTime": "Start time",
+  "cupNoStartTime": "Not set",
+  "cupStarts": "Starts {when}",
+  "@cupStarts": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "cupStartNote": "Players with notifications on get a reminder 10 minutes before.",
+  "cupSetTime": "Set",
+  "cupClearTime": "Clear the start time",
+  "cupTimeSaved": "Start time saved",
+  "cupTimeCleared": "Start time cleared",
+  "cupStart": "Draw fixtures and start",
+  "cupStartNeedsTwo": "Needs 2 players to start",
+  "cupStartNeedsClubs": "Each club needs a player",
+  "cupDrawing": "Drawing fixtures…",
+  "cupWaitsForHost": "Waiting for {name} to make the draw",
+  "@cupWaitsForHost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupClubSides": "{a} vs {b} players · {n, plural, one{1 match} other{{n} matches}}. Up to 6 a side.",
+  "@cupClubSides": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cupTapDelete": "Tap again to delete for everyone",
+  "cupTapLeave": "Tap again to leave",
+  "cupMatchOn": "Match in progress",
+  "cupReplayOn": "Replay after a tie",
+  "cupToPlay": "{n, plural, one{1 to play} other{{n} to play}}",
+  "@cupToPlay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cupPlayMatch": "Play match",
+  "cupGoToMatch": "Go to match",
+  "cupOpeningMatch": "Opening…",
+  "cupHigherGoesThrough": "The higher total goes through.",
+  "cupTieSuperOver": "The higher total goes through; a tie goes to a super over.",
+  "cupTablePoints": "3 points for a win, 1 each for a draw. Play your matches in any order.",
+  "cupAllPlayed": "Your matches are done",
+  "cupAllPlayedKick": "All played",
+  "cupWaitsForOthers": "Waiting for the other matches to finish",
+  "cupWaitsForOther": "Waiting for the other match to finish",
+  "cupThrough": "You're through",
+  "cupNext": "Next: {stage}",
+  "@cupNext": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "cupLostTo": "{name} went through {score}. You can still follow every match below.",
+  "@cupLostTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "cupLostWalkover": "{name} went through on a walkover. You can still follow every match below.",
+  "@cupLostWalkover": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupScoreTo": "{high} to {low}",
+  "@cupScoreTo": {
+    "placeholders": {
+      "high": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "cupWatchNote": "Tap to watch every move",
+  "cupTbd": "To be decided",
+  "cupEither": "{first} or {second}",
+  "@cupEither": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "cupWinnerOf": "Winner of {stage}",
+  "@cupWinnerOf": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "cupBye": "Bye",
+  "cupStWaiting": "Waiting",
+  "cupStReady": "Ready",
+  "cupStReplay": "Replay",
+  "cupStDone": "Done",
+  "cupStDraw": "Draw",
+  "cupStWalkover": "Walkover",
+  "cupStillIn": "Still in",
+  "cupRunnerUp": "Runner-up",
+  "cupOutIn": "Out in {stage}",
+  "@cupOutIn": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "cupWins": "{n, plural, one{1 win} other{{n} wins}}",
+  "@cupWins": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cupWonNote": "Won {name} · {players}",
+  "@cupWonNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "players": {
+        "type": "String"
+      }
+    }
+  },
+  "cupTopNote": "Top of the table in {name} · {players}",
+  "@cupTopNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "players": {
+        "type": "String"
+      }
+    }
+  },
+  "cupYou": "{name} (you!)",
+  "@cupYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupWinners": "Winners",
+  "cupFullTime": "Full time",
+  "cupDrawnClubs": "It's a draw",
+  "cupTable": "Table",
+  "cupPlayedOf": "{done} of {all} played",
+  "@cupPlayedOf": {
+    "placeholders": {
+      "all": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "cupAnyOrder": "Matches can be played in any order",
+  "cupSwipeStages": "Swipe to see every stage",
+  "cupLine": "Played {played} · Won {won} · Drawn {drawn} · Lost {lost} · {diff}",
+  "@cupLine": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      },
+      "drawn": {
+        "type": "String"
+      },
+      "lost": {
+        "type": "String"
+      },
+      "played": {
+        "type": "String"
+      },
+      "won": {
+        "type": "String"
+      }
+    }
+  },
+  "cupNoteWaiting": "Waiting for the players from the previous stage.",
+  "cupNoteReady": "Ready to play. Either player can open the match.",
+  "cupNoteInRoom": "The players are in the match room. Wait there and watch when they start.",
+  "cupNoteReplay": "Tied {score}, so it's being replayed.",
+  "@cupNoteReplay": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "cupNotePlaying": "Being played right now.",
+  "cupNoteDraw": "A draw, {score} each. A point each.",
+  "@cupNoteDraw": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "cupNoteThrough": "{name} went through.",
+  "@cupNoteThrough": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupNoteWalkover": "{name} went through on a walkover.",
+  "@cupNoteWalkover": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupNoteAwarded": "Awarded to {name}.",
+  "@cupNoteAwarded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupNoteWon": "{name} won.",
+  "@cupNoteWon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupNoteBye": "{name} goes straight through to the next stage.",
+  "@cupNoteBye": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupWatchLive": "Watch live",
+  "cupWaitInRoom": "Wait in the match room",
+  "cupAward": "Organiser: award this match",
+  "cupAwardNoteThrough": "Use this if a player can't play. The other player goes through without a game.",
+  "cupAwardNoteWin": "Use this if a player can't play. The other player gets the win without a game.",
+  "cupGoesThrough": "{name} goes through",
+  "@cupGoesThrough": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupGetsWin": "{name} wins",
+  "@cupGetsWin": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupTapConfirm": "Tap again to confirm",
+  "cupAwarded": "Match awarded",
+  "cupDrawMade": "The draw is made. Good luck!",
+  "cupYourStageReady": "Your {stage} is ready",
+  "@cupYourStageReady": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "cupNowLive": "{first} vs {second} is live",
+  "@cupNowLive": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "cupPlayerJoined": "{name} joined",
+  "@cupPlayerJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupNotOpened": "Couldn't open the tournament",
+  "cupColPlayer": "Player",
+  "cupColPlayed": "P",
+  "cupColWon": "W",
+  "cupColDrawn": "D",
+  "cupColLost": "L",
+  "cupColDiff": "+/−",
+  "cupColPoints": "Pts",
+  "cupInvitePlayers": "Invite players",
+  "cupClubsCode": "{a} vs {b}. Members of both clubs join with this code.",
+  "@cupClubsCode": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "cupClubLine": "{a} {first} to {second} {b}",
+  "@cupClubLine": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "cupPotSoFar": "Entry fee {fee} coins. Pot so far: {pot}.",
+  "@cupPotSoFar": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "pot": {
+        "type": "String"
+      }
+    }
+  },
+  "cupDeleting": "Deleting…",
+  "cupLeaving": "Leaving…",
+  "cupVersus": "{first} vs {second}",
+  "@cupVersus": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "cupReplayTag": "{stage} · replay",
+  "@cupReplayTag": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "cupRemoveBody": "They leave the tournament and get any entry fee back.",
+  "cupTheOrganiser": "the organiser",
+  "cupGoneTitle": "This tournament was deleted"
 }

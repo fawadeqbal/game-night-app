@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/l10n/time_words.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Covers the app while the team works on the game. What was open stays under
@@ -84,9 +84,6 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     final Maintenance(:title, :message, :until) = widget.work;
-    final language = Localizations.localeOf(context).languageCode;
-    String when(DateTime time) =>
-        DateFormat.MMMd(language).add_jm().format(time.toLocal());
     return Scaffold(
       body: PageBackdrop(
         child: SafeArea(
@@ -108,7 +105,7 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
                         Lead(message, textAlign: TextAlign.center),
                       if (until != null)
                         Lead(
-                          words.expectedBack(when(until)),
+                          words.expectedBack(words.dayAndTime(until)),
                           textAlign: TextAlign.center,
                         ),
                       if (_stillOn)

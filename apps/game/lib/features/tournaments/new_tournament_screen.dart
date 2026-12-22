@@ -12,6 +12,7 @@ import 'package:game_night/features/new_room/new_room_screen.dart';
 import 'package:game_night/features/rules/rules_sheet.dart';
 import 'package:game_night/features/tables/choose_table.dart';
 import 'package:game_night/features/tables/table_row.dart';
+import 'package:game_night/features/tables/who_can_join.dart';
 import 'package:game_night/features/tournaments/new_tournament.dart';
 import 'package:game_night/features/wallet/wallet_action.dart';
 import 'package:game_night/l10n/failure_words.dart';
@@ -236,21 +237,12 @@ class _NewTournamentScreenState extends ConsumerState<NewTournamentScreen>
                 most: setup.most,
                 onChanged: _setup.setMost,
               ),
-              LabeledField(
-                label: words.whoCanJoin,
-                isLarge: true,
-                gap: Space.x6,
+              WhoCanJoin(
+                isPublic: setup.isPublic,
+                onChanged: (isPublic) => _setup.setPublic(isPublic: isPublic),
                 note: setup.isPublic
                     ? words.cupPublicNote
                     : words.cupInviteOnlyNote,
-                child: SplitChoice(
-                  options: {
-                    true: (GameIcons.resultGlobe, words.publicRoom),
-                    false: (GameIcons.lock, words.inviteOnly),
-                  },
-                  value: setup.isPublic,
-                  onChanged: (isPublic) => _setup.setPublic(isPublic: isPublic),
-                ),
               ),
               if (fee != null)
                 LabeledField(
