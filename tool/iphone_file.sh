@@ -6,7 +6,8 @@
 set -euo pipefail
 
 out=$1 number=$2 version=${3:-}
-cd "$(dirname "$0")/../apps/game"
+checks=$(cd "$(dirname "$0")" && pwd)
+cd "$checks/../apps/game"
 
 args=(--release --no-codesign --build-number "$number"
       --dart-define-from-file=../../env/prod.json)
@@ -23,3 +24,4 @@ cp -R build/ios/iphoneos/Runner.app "$stage/Payload/"
 (cd "$stage" && zip -qry app.ipa Payload)
 mv "$stage/app.ipa" "$out"
 du -h "$out"
+python3 "$checks/check_iphone_file.py" "$out" "$number" "$version"

@@ -25,7 +25,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/android-release.yml
-      - tool/iphone_file.sh
+      - tool/*iphone_file*
       - apps/game/android/**
 
 permissions:
