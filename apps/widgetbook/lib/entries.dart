@@ -234,7 +234,7 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('History', 'StatGrid', statGridUseCase, height: 140),
   const CatalogEntry('History', 'CardLine', cardLineUseCase, height: 250),
   const CatalogEntry('History', 'ScoreTable', scoreTableUseCase, height: 340),
-  const CatalogEntry('Profile', 'ProfileHead', profileHeadUseCase, height: 330),
+  const CatalogEntry('Profile', 'ProfileHead', profileHeadUseCase, height: 350),
   const CatalogEntry(
     'Profile',
     'HeadToHeadBar',
@@ -247,8 +247,8 @@ final List<CatalogEntry> catalogEntries = [
     profileTilesUseCase,
     height: 220,
   ),
-  const CatalogEntry('Profile', 'Trophies', trophiesUseCase, height: 270),
-  const CatalogEntry('Profile', 'BadgeTile', badgeTileUseCase, height: 230),
+  const CatalogEntry('Profile', 'Trophies', trophiesUseCase, height: 290),
+  const CatalogEntry('Profile', 'BadgeTile', badgeTileUseCase, height: 250),
   const CatalogEntry(
     'Surfaces',
     'MenuTile and TopBar',
