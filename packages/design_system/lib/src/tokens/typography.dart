@@ -95,3 +95,18 @@ abstract final class GameType {
     labelSmall: body(FontSizes.caption, weight: GameFonts.bold),
   ).apply(bodyColor: ink, displayColor: ink);
 }
+
+/// Urdu letters climb above their line and hang below it, so lines that sit
+/// close together in English need more room.
+abstract final class TallScript {
+  static bool of(BuildContext context) =>
+      Directionality.of(context) == TextDirection.rtl;
+
+  /// What goes between a title and the line under it, on top of [usual].
+  static double gap(BuildContext context, [double usual = 0]) =>
+      of(context) ? usual + 7 : usual;
+
+  /// A size for one large word in a box of a fixed height.
+  static double fit(BuildContext context, double size) =>
+      of(context) ? size * .78 : size;
+}

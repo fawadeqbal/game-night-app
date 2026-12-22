@@ -39,6 +39,7 @@ class DailyCard extends StatelessWidget {
     final isLarge = isLargeText(context);
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: TallScript.gap(context),
       children: [
         Text(
           title,

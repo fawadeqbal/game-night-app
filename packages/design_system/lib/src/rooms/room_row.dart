@@ -38,7 +38,7 @@ class RoomRow extends StatelessWidget {
     final isLarge = isLargeText(context);
     final about = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: Space.x4,
+      spacing: TallScript.gap(context, Space.x4),
       children: [
         Text(
           name,
@@ -90,7 +90,7 @@ class RoomRow extends StatelessWidget {
         child: isLarge
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: Space.x8,
+                spacing: TallScript.gap(context, Space.x8),
                 children: [about, chip],
               )
             : Row(

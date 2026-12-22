@@ -86,7 +86,7 @@ class ClubHero extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: Space.x4,
+              spacing: TallScript.gap(context, Space.x4),
               children: [
                 Wrap(
                   spacing: Space.x8,
@@ -173,6 +173,7 @@ class ClubRow extends StatelessWidget {
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: TallScript.gap(context),
                   children: [
                     Row(
                       spacing: Space.x6,
