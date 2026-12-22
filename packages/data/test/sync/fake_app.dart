@@ -60,7 +60,10 @@ final class FakeApp {
     if (answer == null) return json(request, {'message': 'not here'}, 404);
     // On its way.
     await Future<void>.delayed(Duration.zero);
-    return json(request, answer(sent));
+    final said = answer(sent);
+    return said is Refusal
+        ? json(request, {'message': said.message, 'code': said.code}, 400)
+        : json(request, said);
   }
 
   Future<void> dispose() async {
@@ -68,6 +71,14 @@ final class FakeApp {
     await copies.dispose();
     await database.close();
   }
+}
+
+/// The server saying no.
+final class Refusal {
+  const Refusal(this.message, {this.code = 'P0001'});
+
+  final String message;
+  final String code;
 }
 
 final class FakeConnectivity implements Connectivity {

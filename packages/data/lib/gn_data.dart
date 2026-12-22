@@ -24,6 +24,7 @@ export 'src/social/supabase_clubs_repository.dart';
 export 'src/social/supabase_friends_repository.dart';
 export 'src/social/supabase_notifications_repository.dart';
 export 'src/sync/local_copies.dart' show LocalCopies;
+export 'src/sync/local_outbox.dart';
 export 'src/sync/player_sync.dart';
 export 'src/sync/sync_engine.dart';
 export 'src/tournaments/supabase_tournaments_repository.dart';

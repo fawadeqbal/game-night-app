@@ -82,6 +82,9 @@ class Notifications extends Table {
   /// Kept apart from [body], because reading it on this phone changes it here
   /// first.
   BoolColumn get read => boolean()();
+
+  /// Put away on this phone. The server leaves these out.
+  BoolColumn get hidden => boolean().withDefault(const Constant(false))();
   TextColumn get body => text().map(const JsonObjectText())();
 
   @override

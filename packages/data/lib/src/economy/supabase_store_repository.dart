@@ -125,8 +125,17 @@ final class SupabaseStoreRepository implements StoreRepository {
       _change('item_use', {'p_item': itemId});
 
   @override
-  Future<Result<Progress>> wear(LookId look) =>
-      _change('shop_equip', _lookParams(look));
+  Future<void> wear(LookId look) => _backend.act(
+    'shop_equip',
+    _lookParams(look),
+    show: (copies) => copies.edit('my_progress', (body) {
+      final progress = asJson(body);
+      return {
+        ...progress,
+        'equipped': {...asJson(progress['equipped']), look.kind: look.id},
+      };
+    }),
+  );
 
   @override
   Future<Result<OpenedBox>> openBox(BoxKind box) => _backend.rpc(

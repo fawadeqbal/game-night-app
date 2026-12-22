@@ -23,6 +23,9 @@ typedef SyncSignal = ({Stream<void> Function() listen, Set<String> jobs});
 /// old, when the server says something changed, and after an action that
 /// changed it. Without a connection jobs wait. The same job never runs twice
 /// at once; asked for while it runs, it runs once more after.
+///
+/// The outbox goes before everything else, so a job never brings back what the
+/// player has just changed.
 final class SyncEngine {
   SyncEngine({
     required this._auth,
@@ -155,7 +158,9 @@ final class SyncEngine {
 
   void _next() {
     if (_stopped || !_connectivity.isOnline) return;
-    for (final name in [..._waiting]) {
+    const outbox = LocalCopies.outboxJob;
+    if (_running.contains(outbox)) return;
+    for (final name in _waiting.contains(outbox) ? [outbox] : [..._waiting]) {
       if (_running.length >= _atOnce) return;
       if (_running.contains(name)) continue;
       _waiting.remove(name);

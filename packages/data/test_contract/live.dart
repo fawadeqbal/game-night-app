@@ -81,7 +81,8 @@ void liveContracts() {
     await Future<void>.delayed(const Duration(seconds: 4));
     expect(heard, containsAll(['friends', 'inbox']));
     heard.clear();
-    (await ali.friends.request(sara.id)).value;
+    await ali.friends.request(sara.id, name: sara.name);
+    await ali.sendActions();
     for (var n = 0; n < 100 && heard.toSet().length < 2; n++) {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     }

@@ -70,19 +70,21 @@ abstract interface class FriendsRepository {
   /// The player with this friend code, or null.
   Future<Result<Person?>> byCode(String code);
 
-  /// Asks to be friends. The answer is `friend` when they had already asked.
-  Future<Result<Relation>> request(String userId);
-  Future<Result<void>> respond(String friendshipId, {required bool accept});
+  // These go through the `Outbox`: `all` and `invites` change at once.
+
+  /// Asks to be friends, or says yes when they had already asked.
+  Future<void> request(String userId, {required String name});
+  Future<void> respond(String friendshipId, {required bool accept});
 
   /// Ends a friendship or takes a request back.
-  Future<Result<void>> remove(String userId);
+  Future<void> remove(String userId);
+
+  /// Takes an invite away. Dismissing only puts it aside.
+  Future<void> declineInvite(String inviteId);
+  Future<void> dismissInvite(String inviteId);
 
   Kept<List<GameInvite>> invites();
   Future<Result<void>> invite(String userId, {required String code});
-
-  /// Tells the friend no. Dismissing says nothing to them.
-  Future<Result<void>> declineInvite(String inviteId);
-  Future<Result<void>> dismissInvite(String inviteId);
 
   Kept<List<LiveGame>> gamesToWatch();
 

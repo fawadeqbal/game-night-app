@@ -63,17 +63,19 @@ abstract interface class NotificationsRepository {
   Future<Result<int>> unread();
   Kept<WaitingCounts> waiting();
 
-  Future<Result<void>> markRead(List<int> ids, {bool read = true});
-  Future<Result<void>> markAllRead({NotificationCategory? category});
+  // These go through the `Outbox`: `watch` changes at once.
+
+  Future<void> markRead(List<int> ids, {bool read = true});
+  Future<void> markAllRead({NotificationCategory? category});
 
   /// Marks read whatever leads to [path], because the player is there now.
-  Future<Result<void>> markPathRead(String path);
+  Future<void> markPathRead(String path);
 
   /// Hides notifications, or brings them back for an undo.
-  Future<Result<void>> hide(List<int> ids, {bool hidden = true});
+  Future<void> hide(List<int> ids, {bool hidden = true});
 
-  /// Clears everything read, and says how many went.
-  Future<Result<int>> clearRead();
+  /// Hides everything read, and says which went, for an undo.
+  Future<List<int>> clearRead();
 
   /// Says when the inbox may have changed.
   Stream<void> changes();

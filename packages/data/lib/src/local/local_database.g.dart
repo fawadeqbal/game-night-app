@@ -867,6 +867,19 @@ class $NotificationsTable extends Notifications
       'CHECK ("read" IN (0, 1))',
     ),
   );
+  static const VerificationMeta _hiddenMeta = const VerificationMeta('hidden');
+  @override
+  late final GeneratedColumn<bool> hidden = GeneratedColumn<bool>(
+    'hidden',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("hidden" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   late final GeneratedColumnWithTypeConverter<Json, String> body =
       GeneratedColumn<String>(
@@ -877,7 +890,7 @@ class $NotificationsTable extends Notifications
         requiredDuringInsert: true,
       ).withConverter<Json>($NotificationsTable.$converterbody);
   @override
-  List<GeneratedColumn> get $columns => [id, category, read, body];
+  List<GeneratedColumn> get $columns => [id, category, read, hidden, body];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -909,6 +922,12 @@ class $NotificationsTable extends Notifications
     } else if (isInserting) {
       context.missing(_readMeta);
     }
+    if (data.containsKey('hidden')) {
+      context.handle(
+        _hiddenMeta,
+        hidden.isAcceptableOrUnknown(data['hidden']!, _hiddenMeta),
+      );
+    }
     return context;
   }
 
@@ -929,6 +948,10 @@ class $NotificationsTable extends Notifications
       read: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}read'],
+      )!,
+      hidden: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}hidden'],
       )!,
       body: $NotificationsTable.$converterbody.fromSql(
         attachedDatabase.typeMapping.read(
@@ -955,11 +978,15 @@ class SavedNotification extends DataClass
   /// Kept apart from [body], because reading it on this phone changes it here
   /// first.
   final bool read;
+
+  /// Put away on this phone. The server leaves these out.
+  final bool hidden;
   final Json body;
   const SavedNotification({
     required this.id,
     required this.category,
     required this.read,
+    required this.hidden,
     required this.body,
   });
   @override
@@ -968,6 +995,7 @@ class SavedNotification extends DataClass
     map['id'] = Variable<int>(id);
     map['category'] = Variable<String>(category);
     map['read'] = Variable<bool>(read);
+    map['hidden'] = Variable<bool>(hidden);
     {
       map['body'] = Variable<String>(
         $NotificationsTable.$converterbody.toSql(body),
@@ -981,6 +1009,7 @@ class SavedNotification extends DataClass
       id: Value(id),
       category: Value(category),
       read: Value(read),
+      hidden: Value(hidden),
       body: Value(body),
     );
   }
@@ -994,6 +1023,7 @@ class SavedNotification extends DataClass
       id: serializer.fromJson<int>(json['id']),
       category: serializer.fromJson<String>(json['category']),
       read: serializer.fromJson<bool>(json['read']),
+      hidden: serializer.fromJson<bool>(json['hidden']),
       body: serializer.fromJson<Json>(json['body']),
     );
   }
@@ -1004,6 +1034,7 @@ class SavedNotification extends DataClass
       'id': serializer.toJson<int>(id),
       'category': serializer.toJson<String>(category),
       'read': serializer.toJson<bool>(read),
+      'hidden': serializer.toJson<bool>(hidden),
       'body': serializer.toJson<Json>(body),
     };
   }
@@ -1012,11 +1043,13 @@ class SavedNotification extends DataClass
     int? id,
     String? category,
     bool? read,
+    bool? hidden,
     Json? body,
   }) => SavedNotification(
     id: id ?? this.id,
     category: category ?? this.category,
     read: read ?? this.read,
+    hidden: hidden ?? this.hidden,
     body: body ?? this.body,
   );
   SavedNotification copyWithCompanion(NotificationsCompanion data) {
@@ -1024,6 +1057,7 @@ class SavedNotification extends DataClass
       id: data.id.present ? data.id.value : this.id,
       category: data.category.present ? data.category.value : this.category,
       read: data.read.present ? data.read.value : this.read,
+      hidden: data.hidden.present ? data.hidden.value : this.hidden,
       body: data.body.present ? data.body.value : this.body,
     );
   }
@@ -1034,13 +1068,14 @@ class SavedNotification extends DataClass
           ..write('id: $id, ')
           ..write('category: $category, ')
           ..write('read: $read, ')
+          ..write('hidden: $hidden, ')
           ..write('body: $body')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, category, read, body);
+  int get hashCode => Object.hash(id, category, read, hidden, body);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1048,6 +1083,7 @@ class SavedNotification extends DataClass
           other.id == this.id &&
           other.category == this.category &&
           other.read == this.read &&
+          other.hidden == this.hidden &&
           other.body == this.body);
 }
 
@@ -1055,17 +1091,20 @@ class NotificationsCompanion extends UpdateCompanion<SavedNotification> {
   final Value<int> id;
   final Value<String> category;
   final Value<bool> read;
+  final Value<bool> hidden;
   final Value<Json> body;
   const NotificationsCompanion({
     this.id = const Value.absent(),
     this.category = const Value.absent(),
     this.read = const Value.absent(),
+    this.hidden = const Value.absent(),
     this.body = const Value.absent(),
   });
   NotificationsCompanion.insert({
     this.id = const Value.absent(),
     required String category,
     required bool read,
+    this.hidden = const Value.absent(),
     required Json body,
   }) : category = Value(category),
        read = Value(read),
@@ -1074,12 +1113,14 @@ class NotificationsCompanion extends UpdateCompanion<SavedNotification> {
     Expression<int>? id,
     Expression<String>? category,
     Expression<bool>? read,
+    Expression<bool>? hidden,
     Expression<String>? body,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (category != null) 'category': category,
       if (read != null) 'read': read,
+      if (hidden != null) 'hidden': hidden,
       if (body != null) 'body': body,
     });
   }
@@ -1088,12 +1129,14 @@ class NotificationsCompanion extends UpdateCompanion<SavedNotification> {
     Value<int>? id,
     Value<String>? category,
     Value<bool>? read,
+    Value<bool>? hidden,
     Value<Json>? body,
   }) {
     return NotificationsCompanion(
       id: id ?? this.id,
       category: category ?? this.category,
       read: read ?? this.read,
+      hidden: hidden ?? this.hidden,
       body: body ?? this.body,
     );
   }
@@ -1110,6 +1153,9 @@ class NotificationsCompanion extends UpdateCompanion<SavedNotification> {
     if (read.present) {
       map['read'] = Variable<bool>(read.value);
     }
+    if (hidden.present) {
+      map['hidden'] = Variable<bool>(hidden.value);
+    }
     if (body.present) {
       map['body'] = Variable<String>(
         $NotificationsTable.$converterbody.toSql(body.value),
@@ -1124,6 +1170,7 @@ class NotificationsCompanion extends UpdateCompanion<SavedNotification> {
           ..write('id: $id, ')
           ..write('category: $category, ')
           ..write('read: $read, ')
+          ..write('hidden: $hidden, ')
           ..write('body: $body')
           ..write(')'))
         .toString();
@@ -2550,6 +2597,7 @@ typedef $$NotificationsTableCreateCompanionBuilder =
       Value<int> id,
       required String category,
       required bool read,
+      Value<bool> hidden,
       required Json body,
     });
 typedef $$NotificationsTableUpdateCompanionBuilder =
@@ -2557,6 +2605,7 @@ typedef $$NotificationsTableUpdateCompanionBuilder =
       Value<int> id,
       Value<String> category,
       Value<bool> read,
+      Value<bool> hidden,
       Value<Json> body,
     });
 
@@ -2581,6 +2630,11 @@ class $$NotificationsTableFilterComposer
 
   ColumnFilters<bool> get read => $composableBuilder(
     column: $table.read,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get hidden => $composableBuilder(
+    column: $table.hidden,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2615,6 +2669,11 @@ class $$NotificationsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get hidden => $composableBuilder(
+    column: $table.hidden,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get body => $composableBuilder(
     column: $table.body,
     builder: (column) => ColumnOrderings(column),
@@ -2638,6 +2697,9 @@ class $$NotificationsTableAnnotationComposer
 
   GeneratedColumn<bool> get read =>
       $composableBuilder(column: $table.read, builder: (column) => column);
+
+  GeneratedColumn<bool> get hidden =>
+      $composableBuilder(column: $table.hidden, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<Json, String> get body =>
       $composableBuilder(column: $table.body, builder: (column) => column);
@@ -2683,11 +2745,13 @@ class $$NotificationsTableTableManager
                 Value<int> id = const Value.absent(),
                 Value<String> category = const Value.absent(),
                 Value<bool> read = const Value.absent(),
+                Value<bool> hidden = const Value.absent(),
                 Value<Json> body = const Value.absent(),
               }) => NotificationsCompanion(
                 id: id,
                 category: category,
                 read: read,
+                hidden: hidden,
                 body: body,
               ),
           createCompanionCallback:
@@ -2695,11 +2759,13 @@ class $$NotificationsTableTableManager
                 Value<int> id = const Value.absent(),
                 required String category,
                 required bool read,
+                Value<bool> hidden = const Value.absent(),
                 required Json body,
               }) => NotificationsCompanion.insert(
                 id: id,
                 category: category,
                 read: read,
+                hidden: hidden,
                 body: body,
               ),
           withReferenceMapper: (p0) => p0

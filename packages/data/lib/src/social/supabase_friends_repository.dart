@@ -29,22 +29,74 @@ final class SupabaseFriendsRepository implements FriendsRepository {
   );
 
   @override
-  Future<Result<Relation>> request(String userId) => _backend.rpc(
+  Future<void> request(String userId, {required String name}) => _backend.act(
     'friend_request',
-    params: {'p_user': userId},
-    decode: relationOf,
+    {'p_user': userId},
+    show: (copies) async {
+      await copies.editRows('friends_list', (rows) {
+        final known = rows.any((row) => row['user_id'] == userId);
+        return [
+          for (final row in rows)
+            row['user_id'] == userId && row['relation'] == 'received'
+                ? {...row, 'relation': 'friend'}
+                : row,
+          if (!known)
+            {
+              'user_id': userId,
+              'name': name,
+              'relation': 'sent',
+              'games_together': 0,
+            },
+        ];
+      });
+      await copies.removeRow('friend_suggestions', 'user_id', userId);
+    },
   );
 
   @override
-  Future<Result<void>> respond(String friendshipId, {required bool accept}) =>
-      _backend.run('friend_respond', {
-        'p_id': friendshipId,
-        'p_accept': accept,
-      });
+  Future<void> respond(String friendshipId, {required bool accept}) =>
+      _backend.act(
+        'friend_respond',
+        {'p_id': friendshipId, 'p_accept': accept},
+        show: (copies) => accept
+            ? copies.editRows(
+                'friends_list',
+                (rows) => [
+                  for (final row in rows)
+                    row['friendship_id'] == friendshipId
+                        ? {...row, 'relation': 'friend'}
+                        : row,
+                ],
+              )
+            : copies.removeRow('friends_list', 'friendship_id', friendshipId),
+      );
 
   @override
-  Future<Result<void>> remove(String userId) =>
-      _backend.run('friend_remove', {'p_user': userId});
+  Future<void> remove(String userId) => _backend.act('friend_remove', {
+    'p_user': userId,
+  }, show: (copies) => copies.removeRow('friends_list', 'user_id', userId));
+
+  @override
+  Future<void> declineInvite(String inviteId) => _backend.act(
+    'invite_decline',
+    {'p_id': inviteId},
+    show: (copies) => copies.removeRow('game_invites', 'id', inviteId),
+  );
+
+  @override
+  Future<void> dismissInvite(String inviteId) => _backend.act(
+    'invite_dismiss',
+    {'p_id': inviteId},
+    show: (copies) => copies.editRows(
+      'game_invites',
+      (rows) => [
+        for (final row in rows)
+          row['id'] == inviteId
+              ? {...row, 'dismissed_at': row['created_at']}
+              : row,
+      ],
+    ),
+  );
 
   @override
   Kept<List<GameInvite>> invites() => _backend.kept(
@@ -73,14 +125,6 @@ final class SupabaseFriendsRepository implements FriendsRepository {
   @override
   Future<Result<void>> invite(String userId, {required String code}) =>
       _backend.run('invite_friend', {'p_to': userId, 'p_code': code});
-
-  @override
-  Future<Result<void>> declineInvite(String inviteId) =>
-      _backend.run('invite_decline', {'p_id': inviteId});
-
-  @override
-  Future<Result<void>> dismissInvite(String inviteId) =>
-      _backend.run('invite_dismiss', {'p_id': inviteId});
 
   @override
   Kept<List<LiveGame>> gamesToWatch() => _backend.kept(

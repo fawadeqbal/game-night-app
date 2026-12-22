@@ -54,10 +54,7 @@ const outdates = <String, Set<String>>{
   'invite_decline': _invites,
   'invite_dismiss': _invites,
   'notif_read': _inbox,
-  'notif_read_all': _inbox,
-  'notif_seen_href': _inbox,
   'notif_hide': _inbox,
-  'notif_clear_read': _inbox,
   'club_create': {..._club, 'my_progress'},
   'club_join': _club,
   'club_leave': _club,
@@ -70,4 +67,12 @@ const outdates = <String, Set<String>>{
   'room_loaded': {'my_progress'},
   'room_forfeit': {'my_progress'},
   'room_leave': {'my_progress'},
+};
+
+/// Copies to fetch again when the server refuses [action], because this phone
+/// had already changed them.
+Set<String> undoes(String action) => switch (action) {
+  'shop_equip' => const {'my_progress'},
+  'watch_setting' => const {'watch_setting'},
+  _ => outdates[action] ?? const {},
 };

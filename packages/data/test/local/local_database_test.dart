@@ -111,11 +111,11 @@ void main() {
         _note(4, category: 'news', read: true),
       ]);
       expect(await inbox.watchUnread().first, {'games': 2, 'news': 1});
-      await inbox.markRead(ids: [1]);
+      await inbox.markRead([1]);
       expect(await inbox.watchUnread().first, {'games': 1, 'news': 1});
-      await inbox.markRead(category: 'games');
+      await inbox.markRead([2]);
       expect(await inbox.watchUnread().first, {'news': 1});
-      await inbox.markRead();
+      await inbox.markRead([3]);
       expect(await inbox.watchUnread().first, isEmpty);
     });
 

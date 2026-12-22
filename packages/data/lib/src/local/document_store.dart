@@ -14,13 +14,13 @@ final class DocumentStore {
 
   Future<SavedDocument?> read(String name) => _named(name).getSingleOrNull();
 
-  Future<void> save(String name, Object? body) => _database
+  Future<void> save(String name, Object? body, {DateTime? at}) => _database
       .into(_database.documents)
       .insertOnConflictUpdate(
         DocumentsCompanion.insert(
           name: name,
           body: body,
-          savedAt: _clock.now().toUtc(),
+          savedAt: (at ?? _clock.now()).toUtc(),
         ),
       );
 

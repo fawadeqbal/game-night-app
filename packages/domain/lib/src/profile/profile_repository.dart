@@ -37,6 +37,8 @@ abstract interface class ProfileRepository {
   });
 
   /// Whether friends may watch this player's games.
-  Future<Result<bool>> friendsCanWatch();
-  Future<Result<bool>> setFriendsCanWatch({required bool allowed});
+  Kept<bool> friendsCanWatch();
+
+  /// Goes through the `Outbox`.
+  Future<void> setFriendsCanWatch({required bool allowed});
 }

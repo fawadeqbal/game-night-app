@@ -11,11 +11,20 @@ final class InboxStore {
 
   final LocalDatabase _database;
 
-  Stream<List<SavedNotification>> watchNotifications({String? category}) {
+  Stream<List<SavedNotification>> watchNotifications({String? category}) =>
+      _notifications(category).watch();
+
+  Future<List<SavedNotification>> notifications({String? category}) =>
+      _notifications(category).get();
+
+  SimpleSelectStatement<$NotificationsTable, SavedNotification> _notifications(
+    String? category,
+  ) {
     final query = _database.select(_database.notifications)
+      ..where((n) => n.hidden.equals(false))
       ..orderBy([(n) => OrderingTerm.desc(n.id)]);
     if (category != null) query.where((n) => n.category.equals(category));
-    return query.watch();
+    return query;
   }
 
   /// Unread notifications by category.
@@ -24,7 +33,7 @@ final class InboxStore {
     final count = table.id.count();
     final query = _database.selectOnly(table)
       ..addColumns([table.category, count])
-      ..where(table.read.equals(false))
+      ..where(table.read.equals(false) & table.hidden.equals(false))
       ..groupBy([table.category]);
     return query.watch().map(
       (rows) => {
@@ -61,20 +70,23 @@ final class InboxStore {
     ]),
   );
 
-  /// Null [ids] is all of them, or all in [category].
-  Future<void> markRead({List<int>? ids, String? category, bool read = true}) =>
-      (_database.update(_database.notifications)..where(
-            (n) =>
-                (ids == null ? const Constant(true) : n.id.isIn(ids)) &
-                (category == null
-                    ? const Constant(true)
-                    : n.category.equals(category)),
-          ))
-          .write(NotificationsCompanion(read: Value(read)));
+  Future<void> markRead(List<int> ids, {bool read = true}) =>
+      _change(ids, NotificationsCompanion(read: Value(read)));
 
-  Future<void> removeNotifications(List<int> ids) => (_database.delete(
-    _database.notifications,
-  )..where((n) => n.id.isIn(ids))).go();
+  /// Hidden ones are read too, as on the server. They stay here for an undo,
+  /// until the next sync leaves them out.
+  Future<void> hide(List<int> ids, {bool hidden = true}) => _change(
+    ids,
+    NotificationsCompanion(
+      hidden: Value(hidden),
+      read: hidden ? const Value(true) : const Value.absent(),
+    ),
+  );
+
+  Future<void> _change(List<int> ids, NotificationsCompanion change) =>
+      (_database.update(
+        _database.notifications,
+      )..where((n) => n.id.isIn(ids))).write(change);
 
   /// Newest first.
   Stream<List<SavedWalletEntry>> watchWallet() =>
