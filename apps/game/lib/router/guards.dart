@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -13,7 +15,7 @@ String? redirectFor(
 }) {
   final screen = AppScreen.at(location);
   if (account == null) {
-    if (screen == AppScreen.login) return null;
+    if (screen == AppScreen.login || (screen?.signedOut ?? false)) return null;
     // Come back to it after signing in.
     if (screen != null && screen != AppScreen.home) pending.save(location);
     return AppScreen.login.path;
@@ -33,14 +35,20 @@ String? redirectFor(
 }
 
 /// The screen a link asked for before the player had signed in.
-final class PendingLink {
-  String? _location;
+final class PendingLink extends ValueNotifier<String?> {
+  PendingLink() : super(null);
 
-  void save(String location) => _location = location;
+  void save(String location) => value = location;
 
   String? take() {
-    final location = _location;
-    _location = null;
+    final location = value;
+    value = null;
     return location;
   }
 }
+
+final pendingLinkProvider = Provider<PendingLink>((ref) {
+  final pending = PendingLink();
+  ref.onDispose(pending.dispose);
+  return pending;
+});

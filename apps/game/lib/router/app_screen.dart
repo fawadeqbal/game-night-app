@@ -27,7 +27,7 @@ enum AppScreen {
   quick('/quick', tabs: true, gate: GuestGate.quickMatch, feature: 'quick'),
   ranked('/ranked', gate: GuestGate.ranked, feature: 'ranked'),
   cpu('/cpu', argument: true),
-  offline('/offline', argument: true),
+  offline('/offline', argument: true, signedOut: true),
 
   // After a game.
   history('/history'),
@@ -80,6 +80,7 @@ enum AppScreen {
     this.path, {
     this.argument = false,
     this.tabs = false,
+    this.signedOut = false,
     this.gate,
     this.feature,
   });
@@ -92,6 +93,9 @@ enum AppScreen {
 
   /// The address goes on with a tab. All tabs are one screen.
   final bool tabs;
+
+  /// Needs no account.
+  final bool signedOut;
 
   /// Closed to guests.
   final GuestGate? gate;

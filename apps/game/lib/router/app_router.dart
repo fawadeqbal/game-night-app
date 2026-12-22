@@ -10,7 +10,7 @@ import 'package:go_router/go_router.dart';
 /// The app's one router. Every screen is a child of home, so a link from
 /// outside opens with home under it and Back always has somewhere to go.
 final routerProvider = Provider<GoRouter>((ref) {
-  final pending = PendingLink();
+  final pending = ref.watch(pendingLinkProvider);
   final account = ValueNotifier(ref.read(accountProvider));
   ref.listen(accountProvider, (_, next) => account.value = next);
   final router = GoRouter(

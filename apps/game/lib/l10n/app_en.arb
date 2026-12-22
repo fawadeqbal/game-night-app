@@ -98,5 +98,136 @@
         "type": "String"
       }
     }
-  }
+  },
+  "signInTitle": "Welcome",
+  "signInBody": "Enter your email. We'll send you a code to sign in. New here? This makes your account.",
+  "signInToJoinTitle": "Join the game",
+  "signInToJoinBody": "Enter your email or play as a guest to join your friend's room.",
+  "signInInvitedTitle": "A friend invited you",
+  "signInInvitedBody": "Enter your email to make your account. Your welcome gift of 500 coins, 10 gems and a Lucky box is waiting.",
+  "email": "Email",
+  "sendCode": "Send me a code",
+  "or": "or",
+  "playAsGuest": "Play as guest",
+  "guestNote": "No email needed. You can save your progress any time.",
+  "playOffline": "Play offline",
+  "tagline": "Dice games with friends, live on every phone.",
+  "credit": "Game Night by Fawad Iqbal",
+  "playingAsGuest": "You're playing as {name}. Change the name in your profile.",
+  "@playingAsGuest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checkEmail": "Check your email",
+  "codeSentTo": "We sent a 6-digit code to {email}.",
+  "@codeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "codeLabel": "6-digit code from the email",
+  "continueLabel": "Continue",
+  "pasteCode": "Paste code",
+  "sendNewCode": "Send a new code",
+  "newCodeIn": "New code in {seconds}s",
+  "@newCodeIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "useAnotherEmail": "Use another email",
+  "noEmail": "No email? Look in spam or promotions.",
+  "newCodeSent": "A new code is on its way.",
+  "sending": "Sending…",
+  "checking": "Checking…",
+  "starting": "Starting…",
+  "pleaseWait": "Please wait…",
+  "enterValidEmail": "Enter a valid email address.",
+  "enterCode": "Enter the 6-digit code from the email.",
+  "copyCodeFirst": "Copy the 6-digit code from the email first.",
+  "nameTitle": "Welcome to Game Night!",
+  "nameBody": "What should friends call you?",
+  "yourName": "Your name",
+  "nameHint": "What friends call you",
+  "letsPlay": "Let's play",
+  "enterName": "Enter your name.",
+  "nameTooLong": "That name is too long.",
+  "nameIsGuest": "Choose your own name, not a guest name.",
+  "savedTitle": "Your progress is saved!",
+  "savedBody": "Last step: choose the name friends will see.",
+  "done": "Done",
+  "saveTitle": "Create your account",
+  "saveBody": "Everything you earned as a guest stays with you.",
+  "youKeep": "You keep",
+  "youUnlock": "You unlock",
+  "keepCoins": "{coins} coins",
+  "@keepCoins": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "keepCoinsAndGems": "{coins} coins and {gems} gems",
+  "@keepCoinsAndGems": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "gems": {
+        "type": "String"
+      }
+    }
+  },
+  "keepLevel": "Level {level}",
+  "@keepLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "keepBalance": "Your coins and level",
+  "keepLooks": "Your dice, boards and looks",
+  "keepGames": "Every game you played",
+  "saveNote": "We'll email you a 6-digit code. No password needed.",
+  "emailHasAccount": "{email} already has a Game Night account.",
+  "@emailHasAccount": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailHasAccountBody": "You can sign in to it, but what this guest earned can't be moved into it. Signing in ends this guest for good.",
+  "signInToIt": "Sign in to it",
+  "tapAgainLoseGuest": "Tap again. This guest will be lost",
+  "welcomeName": "Welcome, {name}!",
+  "@welcomeName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBody": "Your account is ready and everything is unlocked.",
+  "playRanked": "Play ranked",
+  "findFriends": "Find friends",
+  "backToMenu": "Back to the menu",
+  "problemOffline": "You're offline. Connect to the internet and try again.",
+  "problemNetwork": "Could not reach the server. Check your internet connection.",
+  "problemCode": "That code is wrong or has expired. Check the newest email, or send a new code.",
+  "problemTooMany": "Too many tries. Please wait a minute and try again.",
+  "problemGuestsOff": "Guest play is switched off right now. Create a free account instead, it only takes a minute.",
+  "problemMethodOff": "Signing in this way isn't available right now.",
+  "problemBanned": "This account can't play right now.",
+  "problemSignedOut": "Sign in again to continue.",
+  "problemOther": "Something went wrong. Please try again."
 }

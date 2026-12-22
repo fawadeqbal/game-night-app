@@ -84,7 +84,7 @@ class GameField extends StatelessWidget {
                 c,
                 hint: hint,
                 hintStyle: style.copyWith(color: _hint),
-                height: HitTarget.input,
+                padding: (HitTarget.input - FontSizes.base * 1.5) / 2,
               ),
             ),
           ),
@@ -97,7 +97,7 @@ class GameField extends StatelessWidget {
 InputDecoration _box(
   GameColors c, {
   required TextStyle hintStyle,
-  required double height,
+  required double padding,
   String? hint,
 }) {
   OutlineInputBorder edge(Color color) => OutlineInputBorder(
@@ -106,11 +106,9 @@ InputDecoration _box(
   );
   return InputDecoration(
     isDense: true,
-    constraints: BoxConstraints(minHeight: height),
-    // The web's 10 and 14 px inside a 2 px edge.
-    contentPadding: const EdgeInsets.symmetric(
-      horizontal: Space.x16,
-      vertical: Space.x12,
+    contentPadding: EdgeInsets.symmetric(
+      horizontal: Space.x14,
+      vertical: padding,
     ),
     hintText: hint,
     hintStyle: hintStyle,
@@ -170,25 +168,30 @@ class _CodeFieldState extends State<CodeField> {
       padding: const EdgeInsets.only(top: Space.x2, bottom: Space.x14),
       child: Semantics(
         label: widget.label,
-        child: TextField(
-          controller: widget.controller,
-          focusNode: widget.focusNode,
-          autofocus: true,
-          readOnly: !widget.enabled,
-          keyboardType: TextInputType.number,
-          textInputAction: TextInputAction.go,
-          textAlign: TextAlign.center,
-          autofillHints: const [AutofillHints.oneTimeCode],
-          inputFormatters: const [CodeDigits()],
-          onChanged: _changed,
-          onSubmitted: (_) => widget.onComplete(),
-          cursorColor: c.accent,
-          style: style.copyWith(color: c.ink),
-          decoration: _box(
-            c,
-            hint: '•' * widget.length,
-            hintStyle: style.copyWith(color: c.line),
-            height: 62,
+        child: ValueListenableBuilder(
+          valueListenable: widget.controller,
+          // A caret between the dots only gets in their way.
+          builder: (context, typed, _) => TextField(
+            showCursor: typed.text.isNotEmpty,
+            controller: widget.controller,
+            focusNode: widget.focusNode,
+            autofocus: true,
+            readOnly: !widget.enabled,
+            keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.go,
+            textAlign: TextAlign.center,
+            autofillHints: const [AutofillHints.oneTimeCode],
+            inputFormatters: const [CodeDigits()],
+            onChanged: _changed,
+            onSubmitted: (_) => widget.onComplete(),
+            cursorColor: c.accent,
+            style: style.copyWith(color: c.ink),
+            decoration: _box(
+              c,
+              hint: '•' * widget.length,
+              hintStyle: style.copyWith(color: c.line),
+              padding: Space.x12,
+            ),
           ),
         ),
       ),

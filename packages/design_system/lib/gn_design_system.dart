@@ -6,6 +6,7 @@ export 'src/board/felt.dart';
 export 'src/board/page_backdrop.dart';
 export 'src/brand/brand_mark.dart';
 export 'src/brand/title_mark.dart';
+export 'src/brand/welcome_page.dart';
 export 'src/color/board_palette.dart';
 export 'src/color/game_colors.dart';
 export 'src/color/glow.dart';

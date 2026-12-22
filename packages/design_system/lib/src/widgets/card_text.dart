@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
+import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 
@@ -13,7 +14,7 @@ class CardTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: Space.x6),
+    padding: const EdgeInsets.only(bottom: Space.x6 + 1),
     child: Semantics(
       header: true,
       child: Text(
@@ -29,21 +30,41 @@ class CardTitle extends StatelessWidget {
 
 /// `.lead`: the sentence under a title.
 class Lead extends StatelessWidget {
-  const Lead(this.text, {this.textAlign, super.key});
+  const Lead(this.text, {this.textAlign, super.key}) : strong = null;
+
+  /// With one part of [text] in bold, such as an address.
+  const Lead.strong(this.text, {required this.strong, super.key})
+    : textAlign = null;
 
   final String text;
+  final String? strong;
   final TextAlign? textAlign;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: Space.x16),
-    child: Text(
-      text,
-      textAlign: textAlign,
-      style: GameType.body(FontSizes.base)
-          .copyWith(color: GameColors.of(context).muted),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final style = GameType.body(FontSizes.base)
+        .copyWith(color: GameColors.of(context).muted);
+    final at = strong == null ? -1 : text.indexOf(strong!);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.x16),
+      child: Text.rich(
+        TextSpan(
+          children: at < 0
+              ? [TextSpan(text: text)]
+              : [
+                  TextSpan(text: text.substring(0, at)),
+                  TextSpan(
+                    text: strong,
+                    style: const TextStyle(fontWeight: GameFonts.bold),
+                  ),
+                  TextSpan(text: text.substring(at + strong!.length)),
+                ],
+        ),
+        textAlign: textAlign,
+        style: style,
+      ),
+    );
+  }
 }
 
 /// `.upcols h4`: a small heading over a list.
@@ -130,4 +151,55 @@ class BigEmoji extends StatelessWidget {
       style: GameType.body(54, height: 1),
     ),
   );
+}
+
+/// `.exists`: something to decide inside a form, on a soft panel.
+class NotePanel extends StatelessWidget {
+  const NotePanel({
+    required this.title,
+    required this.body,
+    required this.children,
+    super.key,
+  });
+
+  final String title;
+  final String body;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = GameColors.of(context);
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: Space.x10),
+        padding: const EdgeInsets.all(Space.x12),
+        decoration: BoxDecoration(
+          color: c.soft,
+          borderRadius: BorderRadius.circular(Radii.button),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.x8,
+          children: [
+            Text(
+              title,
+              style: GameType.body(
+                FontSizes.base,
+                weight: GameFonts.extraBold,
+              ).copyWith(color: c.ink),
+            ),
+            Text(
+              body,
+              style: GameType.body(
+                FontSizes.base,
+                weight: GameFonts.bold,
+              ).copyWith(color: c.muted),
+            ),
+            ...children,
+          ],
+        ),
+      ),
+    );
+  }
 }

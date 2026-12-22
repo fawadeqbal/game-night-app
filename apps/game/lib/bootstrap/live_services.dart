@@ -23,6 +23,7 @@ Future<Services> liveServices(CrashReporter crash) async {
   );
   final auth = SupabaseAuthRepository(backend, const SecureSessionStore());
   await auth.restore();
+  final settings = SettingsStore(database);
   final sync = PlayerSync(backend);
   final engine = sync.engine(auth, connectivity)..start();
   final clock = ServerClock(backend);
@@ -34,7 +35,8 @@ Future<Services> liveServices(CrashReporter crash) async {
     friends: SupabaseFriendsRepository(backend),
     notifications: SupabaseNotificationsRepository(backend),
     outbox: sync.outbox,
-    settings: SettingsStore(database),
+    settings: settings,
+    saved: await settings.all(),
     connectivity: connectivity,
     clock: clock,
     refresh: () async {

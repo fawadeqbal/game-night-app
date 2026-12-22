@@ -34,6 +34,7 @@ class GameButton extends StatelessWidget {
     this.icon,
     this.fullWidth,
     this.compact = false,
+    this.large = false,
     this.busyLabel,
     super.key,
   });
@@ -52,6 +53,9 @@ class GameButton extends StatelessWidget {
   /// The smaller button inside a panel (`.state .btn`): 17 px type, as
   /// wide as its label.
   final bool compact;
+
+  /// A secondary button that matters as much as the main one.
+  final bool large;
 
   /// Set while the action runs: a spinner with these words, and no taps.
   final String? busyLabel;
@@ -72,7 +76,10 @@ class GameButton extends StatelessWidget {
     final style = compact
         ? GameType.display(FontSizes.title)
         : kind == GameButtonKind.secondary
-        ? GameType.body(FontSizes.base, weight: GameFonts.extraBold)
+        ? GameType.body(
+            large ? FontSizes.title : FontSizes.base,
+            weight: GameFonts.extraBold,
+          )
         : kind == GameButtonKind.danger
         ? GameType.display(FontSizes.titleL, letterSpacing: .02)
         : GameType.button;
@@ -97,7 +104,9 @@ class GameButton extends StatelessWidget {
           ),
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: compact || kind == GameButtonKind.secondary
+              minHeight: large
+                  ? HitTarget.input
+                  : compact || kind == GameButtonKind.secondary
                   ? HitTarget.button
                   : HitTarget.mainButton,
             ),
