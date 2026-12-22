@@ -85,7 +85,7 @@ class StandingRow extends StatelessWidget {
                   ),
                   Text(
                     note,
-                    maxLines: 1,
+                    maxLines: isLargeText(context) ? 2 : 1,
                     overflow: TextOverflow.ellipsis,
                     style: GameType.body(
                       FontSizes.small,

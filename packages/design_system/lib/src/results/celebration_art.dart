@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:gn_design_system/src/color/game_colors.dart';
-import 'package:gn_design_system/src/results/podium.dart';
+import 'package:gn_design_system/src/results/podium_player.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/chips.dart';

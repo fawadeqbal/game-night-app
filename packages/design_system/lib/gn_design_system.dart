@@ -90,6 +90,7 @@ export 'src/results/confetti.dart';
 export 'src/results/count_up.dart';
 export 'src/results/crown.dart';
 export 'src/results/podium.dart';
+export 'src/results/podium_player.dart';
 export 'src/results/pot_note.dart';
 export 'src/results/rematch_roster.dart';
 export 'src/results/result_hero.dart';

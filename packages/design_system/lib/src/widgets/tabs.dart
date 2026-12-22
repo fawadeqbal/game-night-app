@@ -68,23 +68,31 @@ class FeltPills<T> extends StatelessWidget {
   final ValueChanged<T> onChanged;
 
   @override
-  Widget build(BuildContext context) => Row(
-    spacing: Space.x6,
-    children: [
+  Widget build(BuildContext context) {
+    final pills = [
       for (final MapEntry(:key, value: name) in options.entries)
-        Expanded(
-          child: _Tab(
-            name,
-            isOn: key == value,
-            onTap: () => key == value ? null : onChanged(key),
-            height: 38,
-            radius: Radii.pill,
-            size: FontSizes.body,
-            fill: const Color(0x1FFFFFFF),
-          ),
+        _Tab(
+          name,
+          isOn: key == value,
+          onTap: () => key == value ? null : onChanged(key),
+          height: 38,
+          radius: Radii.pill,
+          size: FontSizes.body,
+          fill: const Color(0x1FFFFFFF),
         ),
-    ],
-  );
+    ];
+    // Equal parts of a line would break large words in the middle.
+    return isLargeText(context)
+        ? Wrap(
+            spacing: Space.x6,
+            runSpacing: Space.x6,
+            children: [for (final pill in pills) IntrinsicWidth(child: pill)],
+          )
+        : Row(
+            spacing: Space.x6,
+            children: [for (final pill in pills) Expanded(child: pill)],
+          );
+  }
 }
 
 /// `.seamo`: as many choices as there are on one line, which scrolls sideways

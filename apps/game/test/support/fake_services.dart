@@ -311,6 +311,27 @@ final class FakeSeasons extends Fake implements SeasonsRepository {
     int limit = 100,
   }) => table(season!, friendsOnly: friendsOnly);
 
+  /// Every leaderboard that was asked for, by game.
+  final boards = <GameKind, FakeKept<List<LeaderboardRow>>>{};
+  final lengths = FakeKept<Map<int, int>>();
+
+  /// The last one, to see what was asked.
+  ({DateTime? since, LeaderboardScope scope, int? rolls})? asked;
+
+  @override
+  Kept<List<LeaderboardRow>> leaderboard(
+    GameKind game, {
+    DateTime? since,
+    LeaderboardScope scope = LeaderboardScope.all,
+    int? results,
+  }) {
+    asked = (since: since, scope: scope, rolls: results);
+    return boards.putIfAbsent(game, FakeKept.new);
+  }
+
+  @override
+  Kept<Map<int, int>> doubleSixLengths() => lengths;
+
   @override
   Future<Result<List<SeasonResult>>> news() async {
     final told = ended;

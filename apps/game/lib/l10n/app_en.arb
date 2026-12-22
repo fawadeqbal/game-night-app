@@ -5517,5 +5517,80 @@
   "reportWhat": "What happened (optional)",
   "reportWhatHint": "A few words help us check",
   "reportSend": "Send report",
-  "reportSent": "Thanks. We'll look into it."
+  "reportSent": "Thanks. We'll look into it.",
+  "boardWithMe": "Played with me",
+  "boardAllTime": "All time",
+  "boardSort": "Sort",
+  "boardRankBy": "Rank by",
+  "boardByAll": "{what} · everyone",
+  "@boardByAll": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "boardByFriends": "{what} · you and your friends",
+  "@boardByFriends": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "boardByMine": "{what} · players you played with",
+  "@boardByMine": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "boardRollsEach": "{n, plural, one{1 roll each} other{{n} rolls each}}",
+  "@boardRollsEach": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boardRankedCap": "Ranked points this season",
+  "boardTotalPoints": "Total points",
+  "boardRolls": "Rolls for each player",
+  "boardRollsNote": "Points only compare fairly between games with the same number of rolls.",
+  "boardShow": "Show results",
+  "boardReset": "Reset",
+  "boardNote": "{games} · {percent}% wins",
+  "@boardNote": {
+    "placeholders": {
+      "games": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "boardGames": "{n, plural, one{1 game} other{{n} games}}",
+  "@boardGames": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boardNotOn": "You're not on this list yet. Finish a game with friends to join it.",
+  "boardNotRanked": "You haven't played ranked this season. Play a ranked game to get on the board.",
+  "boardEmpty": "No one here yet. Finish a game with friends and the leaderboard fills up.",
+  "boardEmptyRolls": "{n, plural, one{No games of 1 roll each in this period.} other{No games of {n} rolls each in this period.}}",
+  "@boardEmptyRolls": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boardOnlyYou": "Only you so far. Add friends, finish a game with them, and you'll see how you compare.",
+  "boardRankedEmpty": "No ranked games yet this season. They earn points for this month's standings. Win for +25.",
+  "boardRankedFriends": "None of your friends play ranked yet."
 }

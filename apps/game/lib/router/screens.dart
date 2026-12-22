@@ -14,6 +14,7 @@ import 'package:game_night/features/history/history_screen.dart';
 import 'package:game_night/features/history/scorecard_screen.dart';
 import 'package:game_night/features/home/home_screen.dart';
 import 'package:game_night/features/join/join_screen.dart';
+import 'package:game_night/features/leaderboard/leaderboard_screen.dart';
 import 'package:game_night/features/local/local_gate.dart';
 import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/nearby/nearby_screen.dart';
@@ -94,6 +95,7 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.nearby => NearbyGate(widget.argument),
     AppScreen.quick => QuickGate(widget.argument),
     AppScreen.ranked => const RankedScreen(),
+    AppScreen.leaderboard => const LeaderboardScreen(),
     AppScreen.season => SeasonScreen(widget.argument),
     AppScreen.history => const HistoryScreen(),
     AppScreen.notifications => NotificationsScreen(widget.argument),
