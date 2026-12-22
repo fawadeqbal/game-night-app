@@ -1,5 +1,6 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
+import 'package:gn_design_system/src/icons/game_icon.dart';
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
@@ -9,7 +10,31 @@ import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The home screen's big 3D buttons (`.mbtn` on the web).
-enum BigButtonKind { play, quick, ranked, cpu, join, off }
+enum BigButtonKind { play, quick, ranked, cpu, join, off, cup }
+
+/// How big a [BigButton] is.
+@immutable
+final class BigButtonSize {
+  const BigButtonSize({
+    required this.height,
+    required this.title,
+    required this.icon,
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: 20,
+      vertical: Space.x14,
+    ),
+    this.gap = Space.x16,
+    this.radius = 22,
+  });
+
+  /// At least.
+  final double height;
+  final double title;
+  final double icon;
+  final EdgeInsets padding;
+  final double gap;
+  final double radius;
+}
 
 /// How one [BigButtonKind] looks on the current board.
 @immutable
@@ -22,6 +47,7 @@ final class BigButtonLook {
     required this.pressedShadows,
     required this.highlight,
     this.middle,
+    this.border,
   });
 
   /// `.mbtn.<kind>` resolved against the board colours [c].
@@ -75,6 +101,21 @@ final class BigButtonLook {
           highlight: const Color(0x99FFFFFF),
         );
       }(),
+      BigButtonKind.cup => () {
+        final shadows = [
+          cssShadow(0, 12, 22, const Color(0x4D000000)),
+          cssShadow(0, 6, 0, mixOklab(c.trophy, black, .55)),
+        ];
+        return BigButtonLook(
+          top: c.trophyHi,
+          bottom: c.trophy,
+          ink: GameColors.gold,
+          shadows: shadows,
+          pressedShadows: shadows,
+          highlight: const Color(0x59FFD678),
+          border: GameColors.goldEdge,
+        );
+      }(),
     };
   }
 
@@ -82,6 +123,9 @@ final class BigButtonLook {
   final Color? middle;
   final Color bottom;
   final Color ink;
+
+  /// A 2 px edge all round.
+  final Color? border;
 
   /// Bottom-most first (CSS lists them top-most first).
   final List<BoxShadow> shadows;
@@ -98,6 +142,7 @@ final class BigButtonLook {
     shadows: shadows,
     pressedShadows: pressedShadows,
     highlight: highlight,
+    border: border,
   );
 
   LinearGradient get gradient {
@@ -153,8 +198,20 @@ class BigButton extends StatelessWidget {
     this.icon,
     this.subtitle,
     this.centered = false,
+    this.size,
+    this.isLocked = false,
+    this.badge,
     super.key,
   });
+
+  /// The web's sizes away from home when null.
+  final BigButtonSize? size;
+
+  /// Shows a small lock: it opens once the player has an account.
+  final bool isLocked;
+
+  /// Pinned to the top corner.
+  final Widget? badge;
 
   /// Centre the content (the home screen's Play button).
   final bool centered;
@@ -170,7 +227,6 @@ class BigButton extends StatelessWidget {
   static const rankedHue = Color(0xFF4A9BE0);
   static const cpuHue = Color(0xFF9D84F2);
 
-  static const double radius = 22;
   static const double pressDepth = 4;
   static const pressDuration = Duration(milliseconds: 80);
 
@@ -179,7 +235,14 @@ class BigButton extends StatelessWidget {
     final look = BigButtonLook.of(kind, GameColors.of(context));
     final play = kind == BigButtonKind.play;
     final narrow = MediaQuery.sizeOf(context).width <= Breakpoints.small;
-    final titleSize = play ? (narrow ? 34.0 : 40.0) : (narrow ? 26.0 : 30.0);
+    final size =
+        this.size ??
+        BigButtonSize(
+          height: play ? 92 : 76,
+          title: play ? (narrow ? 34 : 40) : (narrow ? 26 : 30),
+          icon: play ? 44 : 34,
+        );
+    final radius = size.radius;
 
     return Pressable(
       label: title,
@@ -198,66 +261,83 @@ class BigButton extends StatelessWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 gradient: look.gradient,
+                border: look.border == null
+                    ? null
+                    : Border.all(color: look.border!, width: 2),
                 borderRadius: BorderRadius.circular(radius),
               ),
               child: CustomPaint(
                 foregroundPainter: InsetHighlight(
                   radius: radius,
                   color: look.highlight,
+                  inset: look.border == null ? 0 : 2,
                 ),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: play ? 92 : 76,
-                    minWidth: double.infinity,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: Space.x14,
-                    ),
-                    child: Row(
-                      spacing: Space.x16,
-                      mainAxisAlignment: centered
-                          ? MainAxisAlignment.center
-                          : MainAxisAlignment.start,
-                      children: [
-                        if (icon != null)
-                          IconTheme.merge(
-                            data: IconThemeData(
-                              color: look.ink,
-                              size: play ? 44 : 34,
-                            ),
-                            child: icon!,
-                          ),
-                        Flexible(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                title,
-                                style: GameType.display(
-                                  titleSize,
-                                  letterSpacing: .02,
-                                ).copyWith(color: look.ink),
-                              ),
-                              if (subtitle != null)
-                                Opacity(
-                                  opacity: .8,
-                                  child: Text(
-                                    subtitle!,
-                                    style: GameType.body(
-                                      FontSizes.body,
-                                      weight: GameFonts.extraBold,
-                                    ).copyWith(color: look.ink),
-                                  ),
+                child: Stack(
+                  children: [
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: size.height,
+                        minWidth: double.infinity,
+                      ),
+                      child: Padding(
+                        padding: size.padding,
+                        child: Row(
+                          spacing: size.gap,
+                          mainAxisAlignment: centered
+                              ? MainAxisAlignment.center
+                              : MainAxisAlignment.start,
+                          children: [
+                            if (icon != null)
+                              IconTheme.merge(
+                                data: IconThemeData(
+                                  color: look.ink,
+                                  size: size.icon,
                                 ),
-                            ],
-                          ),
+                                child: icon!,
+                              ),
+                            Flexible(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // A longer word in another language, or larger
+                                  // text, still fits the button.
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      title,
+                                      maxLines: 1,
+                                      style: GameType.display(
+                                        size.title,
+                                        letterSpacing: .02,
+                                      ).copyWith(color: look.ink),
+                                    ),
+                                  ),
+                                  if (subtitle != null)
+                                    Opacity(
+                                      opacity: .8,
+                                      child: Text(
+                                        subtitle!,
+                                        style: GameType.body(
+                                          FontSizes.body,
+                                          weight: GameFonts.extraBold,
+                                        ).copyWith(color: look.ink),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                    if (isLocked || badge != null)
+                      PositionedDirectional(
+                        top: Space.x6,
+                        end: Space.x8,
+                        child: badge ?? LockMark(color: look.ink),
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -266,4 +346,25 @@ class BigButton extends StatelessWidget {
       ),
     );
   }
+}
+
+/// `.lk::after`: this opens once the player has an account.
+class LockMark extends StatelessWidget {
+  const LockMark({required this.color, this.size = 16, super.key});
+
+  final Color color;
+  final double size;
+
+  static const _lock = GameIconData(
+    fill:
+        'M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1'
+        '-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z',
+  );
+
+  @override
+  Widget build(BuildContext context) => GameIcon(
+    _lock,
+    size: size,
+    color: color.withValues(alpha: color.a * .85),
+  );
 }

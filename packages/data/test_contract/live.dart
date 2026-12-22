@@ -14,6 +14,22 @@ void liveContracts() {
   });
   tearDownAll(() => Future.wait([ali.dispose(), sara.dispose()]));
 
+  test('both phones see who is online and what they do', () async {
+    ali.online.tell(const Doing(DoingWhat.play, game: GameKind.carrom));
+    final hers = sara.online.watch().listen((_) {});
+    final seen = await ali.online
+        .watch()
+        .firstWhere(
+          (online) =>
+              online != null &&
+              online.players.keys.toSet().containsAll([ali.id, sara.id]),
+        )
+        .timeout(const Duration(seconds: 30));
+    expect(seen!.players[ali.id]!.what.isPlaying, isTrue);
+    expect(seen.players[sara.id], const Doing(DoingWhat.menu));
+    await hers.cancel();
+  });
+
   test('a room is followed live by both phones', () async {
     final code = (await ali.rooms.create(const GameRules.snakes())).value;
     final mine = <RoomUpdate>[];

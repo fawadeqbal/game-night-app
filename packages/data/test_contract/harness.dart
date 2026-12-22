@@ -78,6 +78,7 @@ final class Player {
 
   late final outbox = LocalOutbox(backend);
   late final rooms = SupabaseRoomsRepository(backend);
+  late final ongoing = SupabaseOngoingRepository(backend);
   late final channels = SupabaseRoomChannels(backend, rooms);
   late final moves = SupabaseGameMoves(backend);
   late final matchmaking = SupabaseMatchmakingRepository(backend);
@@ -88,6 +89,7 @@ final class Player {
   late final rewards = SupabaseRewardsRepository(backend);
   late final config = SupabaseConfigRepository(backend);
   late final friends = SupabaseFriendsRepository(backend);
+  late final online = SupabaseOnlineRepository(backend, const SystemClock());
   late final inbox = SupabaseNotificationsRepository(backend);
   late final clubs = SupabaseClubsRepository(backend);
   late final tournaments = SupabaseTournamentsRepository(backend);

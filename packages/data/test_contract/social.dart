@@ -149,7 +149,18 @@ void socialContracts() {
     final match = (await cups.byCode(code)).value!.nextFor(ali.id)!;
     final room = (await cups.matchRoom(match.id!)).value;
     expect((await sara.tournaments.matchRoom(match.id!)).value, room);
+    expect(
+      (await ali.ongoing.now()).value,
+      contains(
+        isA<OngoingMatch>().having((m) => m.tournamentCode, 'code', code),
+      ),
+    );
     (await cups.award(match.id!, winnerId: ali.id)).value;
+    // What is left is the lobby or nothing, never a finished match.
+    expect(
+      (await ali.ongoing.now()).value,
+      isNot(contains(isA<OngoingMatch>())),
+    );
 
     final card = (await cups.card(id)).value!;
     expect(card.tournament.status, TournamentStatus.finished);

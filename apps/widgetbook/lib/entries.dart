@@ -2,6 +2,7 @@ import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_widgetbook/use_cases/buttons.dart';
 import 'package:gn_widgetbook/use_cases/chips.dart';
 import 'package:gn_widgetbook/use_cases/game.dart';
+import 'package:gn_widgetbook/use_cases/home.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
 import 'package:gn_widgetbook/use_cases/results.dart';
 import 'package:gn_widgetbook/use_cases/surfaces.dart';
@@ -39,7 +40,7 @@ final class CatalogEntry {
 /// Every component and state, in the order the catalog lists them.
 final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Buttons', 'GameButton', gameButtonsUseCase, height: 560),
-  const CatalogEntry('Buttons', 'BigButton', bigButtonsUseCase, height: 640),
+  const CatalogEntry('Buttons', 'BigButton', bigButtonsUseCase, height: 740),
   const CatalogEntry(
     'Buttons',
     'Icon and felt buttons',
@@ -70,6 +71,9 @@ final List<CatalogEntry> catalogEntries = [
       state: tone.name,
       height: 1180,
     ),
+  const CatalogEntry('Home', 'HomeScene', homeSceneUseCase, height: 420),
+  const CatalogEntry('Home', 'Cards', homeCardsUseCase, height: 320),
+  const CatalogEntry('Home', 'ContinueCard', continueCardsUseCase, height: 360),
   const CatalogEntry('Surfaces', 'GameCard', cardUseCase, height: 160),
   const CatalogEntry('Surfaces', 'GameSheet', sheetUseCase, height: 320),
   const CatalogEntry('Surfaces', 'StatePanel', statesUseCase, height: 640),

@@ -227,6 +227,39 @@ abstract final class GameIcons {
     stroke: 'M7.2 10.5h9.6a2.2 2.2 0 0 1 2.2 2.2v5.6a2.2 2.2 0 0 1 -2.2 2.2h-9.6a2.2 2.2 0 0 1 -2.2 -2.2v-5.6a2.2 2.2 0 0 1 2.2 -2.2z M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5',
     width: 2.4,
   );
+  static const cup = GameIconData(
+    stroke: 'M7 4h10v5a5 5 0 0 1-10 0z M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3M12 14v3M8 21h8l-1-4H9z',
+    width: 2.2,
+  );
+  static const eye = GameIconData(
+    stroke: 'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z',
+    width: 2.3,
+  );
+  static const bracket = GameIconData(
+    stroke: 'M3 5h5v5H3M3 14h5v5H3M8 7.5h3v9H8M11 12h4M15 9.5h6v5h-6z',
+    width: 2.2,
+  );
+  static const bell = GameIconData(
+    stroke: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5a2.2 2.2 0 0 0 4 0',
+    width: 2.2,
+  );
+  static const friends = GameIconData(
+    stroke: 'M5.6 8a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0z M2.5 20c.7-3.6 3.3-5.6 6.5-5.6s5.8 2 6.5 5.6 M19 8v6M16 11h6',
+    width: 2.2,
+  );
+  static const lock = GameIconData(
+    stroke: 'M7.5 10.5h9a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1 -2.5 2.5h-9a2.5 2.5 0 0 1 -2.5 -2.5v-5a2.5 2.5 0 0 1 2.5 -2.5z M8 10.5V8a4 4 0 0 1 8 0v2.5',
+    width: 2.2,
+  );
+  static const doors = GameIconData(
+    stroke: 'M4 21V5l7-2v18M11 5h5v16M2 21h20 M7.6 12.5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z',
+    fill: 'M7.6 12.5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z',
+    width: 2.2,
+  );
+  static const search = GameIconData(
+    stroke: 'M4.5 11a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z M16 16l4.5 4.5',
+    width: 2.4,
+  );
 
   static const all = <String, GameIconData>{
     'play': play,
@@ -287,5 +320,13 @@ abstract final class GameIcons {
     'ecoicGoals': ecoicGoals,
     'ecoicMail': ecoicMail,
     'ecoicLock': ecoicLock,
+    'cup': cup,
+    'eye': eye,
+    'bracket': bracket,
+    'bell': bell,
+    'friends': friends,
+    'lock': lock,
+    'doors': doors,
+    'search': search,
   };
 }

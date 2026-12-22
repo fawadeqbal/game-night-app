@@ -1,0 +1,384 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/live.dart';
+import 'package:game_night/app/services.dart';
+import 'package:game_night/app/waiting.dart';
+import 'package:game_night/features/home/home_news.dart';
+import 'package:game_night/features/home/join_sheet.dart';
+import 'package:game_night/features/home/ongoing_cards.dart';
+import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/router/app_screen.dart';
+import 'package:game_night/router/navigation.dart';
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_design_system/gn_design_system.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Where everything starts. It fits one screen, with the dice taking what is
+/// left, and scrolls only when large text needs the room.
+class HomeScreen extends ConsumerWidget {
+  const HomeScreen({super.key});
+
+  static const double _maxWidth = 560;
+  static const double _maxWidthWide = 980;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final screen = MediaQuery.sizeOf(context);
+    // A phone on its side: the dice beside the buttons.
+    final isWide =
+        screen.width > screen.height &&
+        screen.height <= Breakpoints.shortLandscape;
+    return Scaffold(
+      body: PageBackdrop(
+        child: Column(
+          children: [
+            const _TopRow(),
+            Expanded(
+              child: SafeArea(
+                top: false,
+                minimum: const EdgeInsets.only(
+                  left: Space.x16,
+                  right: Space.x16,
+                  bottom: Space.x10,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: isWide ? _maxWidthWide : _maxWidth,
+                    ),
+                    child: isWide ? const _WideBody() : const _TallBody(),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TallBody extends StatelessWidget {
+  const _TallBody();
+
+  @override
+  Widget build(BuildContext context) => const CustomScrollView(
+    physics: ClampingScrollPhysics(),
+    slivers: [
+      SliverFillRemaining(
+        hasScrollBody: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              // Alone in a stack, it takes no room of its own.
+              child: Stack(children: [Positioned.fill(child: _Scene())]),
+            ),
+            _Sections(),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
+class _WideBody extends StatelessWidget {
+  const _WideBody();
+
+  @override
+  Widget build(BuildContext context) => const Row(
+    spacing: Space.x16,
+    children: [
+      Expanded(flex: 4, child: _Scene()),
+      Expanded(
+        flex: 5,
+        child: Center(child: SingleChildScrollView(child: _Sections())),
+      ),
+    ],
+  );
+}
+
+class _Scene extends StatelessWidget {
+  const _Scene();
+
+  @override
+  Widget build(BuildContext context) => HomeScene(
+    diceLabel: AppLocalizations.of(context).rollForFun,
+    onRoll: HapticFeedback.lightImpact,
+  );
+}
+
+class _TopRow extends ConsumerWidget {
+  const _TopRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    void open(AppScreen screen) => AppNavigation.of(context).open(screen.path);
+    final name = ref.watch(accountProvider.select((a) => a?.name)) ?? '';
+    final progress = ref.watch(progressProvider).value?.value;
+    final photo = ref.watch(profileProvider).value?.photo;
+    return HomeTopRow(
+      player: PlayerChip(
+        name: name,
+        levelLabel: progress == null ? null : words.levelShort(progress.level),
+        progress: (progress?.intoLevel ?? 0) / 100,
+        image: photo == null
+            ? null
+            : NetworkImage(
+                '${ref.watch(servicesProvider).profile.photoUrl(photo)}',
+              ),
+        onPressed: () => open(AppScreen.profile),
+      ),
+      wallet: progress == null
+          ? null
+          : WalletButton(
+              coins: progress.balance.coins,
+              gems: progress.balance.gems,
+              label: words.walletHas(
+                progress.balance.coins,
+                progress.balance.gems,
+              ),
+              onPressed: () => open(AppScreen.wallet),
+            ),
+      menu: MenuButton(
+        label: words.menu,
+        hasNews: ref.watch(waitingProvider.select((w) => w.isAnything)),
+        // The menu itself comes with F4.5.
+        onPressed: () => open(AppScreen.settings),
+      ),
+    );
+  }
+}
+
+/// Everything under the dice.
+class _Sections extends StatelessWidget {
+  const _Sections();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final section in const [
+        HomeNews(),
+        _LiveNumbers(),
+        OngoingCards(),
+        _PlayButtons(),
+        _Invite(),
+        _Dock(),
+      ])
+        GapAbove(HomeMetrics.of(context).gap, child: section),
+    ],
+  );
+}
+
+class _LiveNumbers extends ConsumerWidget {
+  const _LiveNumbers();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    final now = ref.watch(liveNowProvider(null));
+    String number(int? n) => n == null ? '–' : formatShort(n);
+    return LiveStrip(
+      label: words.titleOpenRooms,
+      isLive: now != null,
+      numbers: [
+        (value: number(now?.online), label: words.liveOnline),
+        (value: number(now?.playing), label: words.liveInGames),
+        if (ref.watch(configProvider).has(AppScreen.openRooms.feature!))
+          (value: number(now?.openRooms), label: words.liveOpenRooms),
+      ],
+      roomsLabel: words.rooms,
+      onPressed: () => AppNavigation.of(context).open(AppScreen.openRooms.path),
+    );
+  }
+}
+
+class _PlayButtons extends ConsumerWidget {
+  const _PlayButtons();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    final metrics = HomeMetrics.of(context);
+    final isGuest = ref.watch(accountProvider.select((a) => a?.isGuest));
+    final invites = ref.watch(
+      waitingProvider.select((waiting) => waiting.tournamentInvites),
+    );
+    void open(AppScreen screen) => AppNavigation.of(context).open(screen.path);
+
+    Widget button(
+      BigButtonKind kind,
+      String title,
+      GameIconData icon,
+      VoidCallback onPressed, {
+      bool needsAccount = false,
+      int count = 0,
+    }) => Expanded(
+      child: BigButton(
+        kind: kind,
+        title: title,
+        icon: GameIcon(icon),
+        size: metrics.button,
+        centered: true,
+        isLocked: needsAccount && (isGuest ?? false),
+        badge: count == 0 ? null : CountBadge(count: count, size: 20),
+        onPressed: onPressed,
+      ),
+    );
+    Widget pair(Widget first, Widget second) =>
+        Row(spacing: metrics.gap, children: [first, second]);
+
+    return Column(
+      spacing: metrics.gap,
+      children: [
+        BigButton(
+          kind: BigButtonKind.play,
+          title: words.play,
+          icon: const GameIcon(GameIcons.play),
+          size: metrics.play,
+          centered: true,
+          onPressed: () => open(AppScreen.play),
+        ),
+        pair(
+          button(
+            BigButtonKind.quick,
+            words.titleQuick,
+            GameIcons.bolt,
+            () => open(AppScreen.quick),
+          ),
+          button(
+            BigButtonKind.ranked,
+            words.titleRanked,
+            GameIcons.medal,
+            () => open(AppScreen.ranked),
+            needsAccount: true,
+          ),
+        ),
+        pair(
+          button(
+            BigButtonKind.join,
+            words.join,
+            GameIcons.join,
+            () => unawaited(showJoinSheet(context)),
+          ),
+          button(
+            BigButtonKind.cup,
+            words.titleTournament,
+            GameIcons.cup,
+            () => open(AppScreen.tournaments),
+            needsAccount: true,
+            count: invites,
+          ),
+        ),
+        pair(
+          button(
+            BigButtonKind.cpu,
+            words.titleCpu,
+            GameIcons.bot,
+            () => open(AppScreen.cpu),
+          ),
+          button(
+            BigButtonKind.off,
+            words.offline,
+            GameIcons.table,
+            () => open(AppScreen.offline),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Invite extends ConsumerWidget {
+  const _Invite();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(configProvider).has(AppScreen.invite.feature!)) {
+      return const SizedBox.shrink();
+    }
+    final words = AppLocalizations.of(context);
+    return InviteBanner(
+      title: words.inviteBoth,
+      action: words.inviteVerb,
+      onPressed: () => AppNavigation.of(context).open(AppScreen.invite.path),
+    );
+  }
+}
+
+class _Dock extends ConsumerWidget {
+  const _Dock();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    final metrics = HomeMetrics.of(context);
+    final waiting = ref.watch(waitingProvider);
+    final isGuest = ref.watch(accountProvider.select((a) => a?.isGuest));
+    final mint = DockColors.of(context).mint;
+
+    Widget tile(
+      AppScreen screen,
+      String label,
+      GameIconData icon,
+      Color color, {
+      int count = 0,
+      bool hasDot = false,
+      bool needsAccount = false,
+    }) => MenuTile(
+      icon: GameIcon(icon),
+      iconColor: color,
+      label: label,
+      dock: true,
+      size: metrics.dock,
+      isLocked: needsAccount && (isGuest ?? false),
+      badge: count > 0
+          ? CountBadge(count: count, size: 18, hasRing: true)
+          : hasDot
+          ? const RedDot()
+          : null,
+      onPressed: () => AppNavigation.of(context).open(screen.path),
+    );
+
+    return TileGrid(
+      columns: 4,
+      gap: metrics.gap,
+      children: [
+        tile(
+          AppScreen.store,
+          words.titleShop,
+          GameIcons.ecoicCart,
+          GameColors.gold,
+        ),
+        tile(
+          AppScreen.activities,
+          words.titleActivities,
+          GameIcons.ecoicGoals,
+          mint,
+          count: waiting.activities,
+          hasDot: waiting.isDailyReady,
+        ),
+        tile(
+          AppScreen.stash,
+          words.titleStash,
+          GameIcons.ecoicChest,
+          DockColors.of(context).chest,
+          count: waiting.stash,
+        ),
+        tile(
+          AppScreen.friends,
+          words.titleFriends,
+          GameIcons.friends,
+          mint,
+          count: waiting.friendRequests,
+          needsAccount: true,
+        ),
+      ],
+    );
+  }
+}

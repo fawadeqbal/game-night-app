@@ -172,8 +172,8 @@ Future<PixelDiff> _diff(
   final dump = Platform.environment['DUMP_DIR'];
   if (dump != null) {
     final png = await mine.toByteData(format: ui.ImageByteFormat.png);
-    File('$dump/${reference.split('/').last}')
-        .writeAsBytesSync(png!.buffer.asUint8List());
+    final name = reference.split('/reference/').last.replaceAll('/', '_');
+    File('$dump/$name').writeAsBytesSync(png!.buffer.asUint8List());
   }
   return _compare(await _rgba(mine), await _rgba(web));
 }))!;

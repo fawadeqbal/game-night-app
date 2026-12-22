@@ -164,7 +164,15 @@ final class FixedClock implements Clock {
   DateTime now() => time;
 }
 
-final class _Profile extends Fake implements ProfileRepository {}
+final class FakeProfile extends Fake implements ProfileRepository {
+  final kept = FakeKept<Profile>();
+
+  @override
+  Kept<Profile> mine() => kept;
+
+  @override
+  Uri photoUrl(String photo) => Uri.parse('https://photos.test/$photo');
+}
 
 final class FakeProgress extends Fake implements ProgressRepository {
   final kept = FakeKept<Progress>();
@@ -173,9 +181,70 @@ final class FakeProgress extends Fake implements ProgressRepository {
   Kept<Progress> mine() => kept;
 }
 
-final class _Friends extends Fake implements FriendsRepository {}
+final class FakeFriends extends Fake implements FriendsRepository {
+  final people = FakeKept<List<Person>>();
+  final invited = FakeKept<List<GameInvite>>();
 
-final class _Notifications extends Fake implements NotificationsRepository {}
+  @override
+  Kept<List<Person>> all() => people;
+
+  @override
+  Kept<List<GameInvite>> invites() => invited;
+}
+
+final class FakeNotifications extends Fake implements NotificationsRepository {
+  final counts = FakeKept<WaitingCounts>();
+
+  @override
+  Kept<WaitingCounts> waiting() => counts;
+}
+
+final class FakeRewards extends Fake implements RewardsRepository {
+  final month = FakeKept<RewardCalendar>();
+
+  @override
+  Kept<RewardCalendar> calendar() => month;
+}
+
+final class FakeOnline implements OnlineRepository {
+  final everyone = Watched<Online?>(null);
+  Doing? doing;
+
+  @override
+  Stream<Online?> watch() => everyone.watch();
+
+  @override
+  void tell(Doing doing) => this.doing = doing;
+}
+
+final class FakeMatchmaking extends Fake implements MatchmakingRepository {
+  List<GameTraffic> games = [];
+
+  @override
+  Future<Result<List<GameTraffic>>> traffic() async => Ok(games);
+}
+
+final class FakeRooms extends Fake implements RoomsRepository {
+  Failure? failure;
+  final left = <String>[];
+
+  @override
+  Future<Result<void>> leave(String roomId) async {
+    left.add(roomId);
+    return failure == null ? const Ok(null) : Err(failure!);
+  }
+}
+
+final class FakeOngoing implements OngoingRepository {
+  List<Ongoing> going = [];
+  int asked = 0;
+
+  @override
+  Future<Result<List<Ongoing>>> now() async {
+    asked++;
+    return Ok(going);
+  }
+}
 
 final class _Outbox extends Fake implements Outbox {}
 
@@ -198,7 +267,15 @@ final class FakeServices {
 
   final FakeAuth auth;
   final config = FakeConfig();
+  final profile = FakeProfile();
   final progress = FakeProgress();
+  final friends = FakeFriends();
+  final notifications = FakeNotifications();
+  final rewards = FakeRewards();
+  final online = FakeOnline();
+  final matchmaking = FakeMatchmaking();
+  final rooms = FakeRooms();
+  final ongoing = FakeOngoing();
   final settings = FakeSettings();
   final connectivity = FakeConnectivity();
   final clock = FixedClock(DateTime(2026, 12, 22, 12));
@@ -207,10 +284,15 @@ final class FakeServices {
   late final services = Services(
     auth: auth,
     config: config,
-    profile: _Profile(),
+    profile: profile,
     progress: progress,
-    friends: _Friends(),
-    notifications: _Notifications(),
+    friends: friends,
+    notifications: notifications,
+    rewards: rewards,
+    online: online,
+    matchmaking: matchmaking,
+    rooms: rooms,
+    ongoing: ongoing,
     outbox: _Outbox(),
     settings: settings,
     saved: Map.of(settings.values),

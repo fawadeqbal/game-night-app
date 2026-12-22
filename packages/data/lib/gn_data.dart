@@ -18,11 +18,14 @@ export 'src/remote/server_clock.dart';
 export 'src/rooms/live/supabase_room_channels.dart';
 export 'src/rooms/supabase_game_moves.dart';
 export 'src/rooms/supabase_matchmaking_repository.dart';
+export 'src/rooms/supabase_ongoing_repository.dart';
 export 'src/rooms/supabase_rooms_repository.dart';
 export 'src/seasons/supabase_seasons_repository.dart';
 export 'src/social/supabase_clubs_repository.dart';
 export 'src/social/supabase_friends_repository.dart';
 export 'src/social/supabase_notifications_repository.dart';
+export 'src/social/supabase_online_repository.dart'
+    show SupabaseOnlineRepository;
 export 'src/sync/local_copies.dart' show LocalCopies;
 export 'src/sync/local_outbox.dart';
 export 'src/sync/player_sync.dart';
