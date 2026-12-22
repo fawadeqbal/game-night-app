@@ -224,6 +224,19 @@ final class FakeHistory extends Fake implements HistoryRepository {
     required int round,
   }) async => Ok(record);
 
+  /// All games of a room.
+  List<GameRecord> inRoom = const [];
+
+  @override
+  Future<Result<List<GameRecord>>> earlierIn(
+    String roomId, {
+    required int round,
+    int limit = 5,
+  }) async => Ok([
+    for (final game in inRoom)
+      if (game.round <= round) game,
+  ]);
+
   /// Why [game] can't be had now.
   Failure? failure;
 

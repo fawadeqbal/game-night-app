@@ -6956,5 +6956,6 @@
   "qrOther": "That QR code is not from Game Night.",
   "qrNoCamera": "The camera did not open. Type the code instead.",
   "qrNearbyNote": "Your friend taps Scan a QR code in Play nearby and points at it. No internet needed.",
-  "nearbyFinding": "Looking for that table…"
+  "nearbyFinding": "Looking for that table…",
+  "earlierInRoom": "Earlier games in this room"
 }

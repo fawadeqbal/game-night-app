@@ -6,6 +6,7 @@ import 'package:game_night/app/life.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/submitting.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/history/earlier_games.dart';
 import 'package:game_night/features/room/lobby_players.dart';
 import 'package:game_night/features/room/lobby_settings.dart';
 import 'package:game_night/features/room/room_invite.dart';
@@ -66,6 +67,8 @@ class LobbyScreen extends ConsumerWidget {
               ),
             ),
             SideBySide(room, settings),
+            if (lobby.room.matchId == null)
+              EarlierGames(code, lobby.room.id, upTo: lobby.room.round),
           ],
         ),
       ),

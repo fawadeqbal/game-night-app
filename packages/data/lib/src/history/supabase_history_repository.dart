@@ -111,6 +111,25 @@ final class SupabaseHistoryRepository implements HistoryRepository {
       });
 
   @override
+  Future<Result<List<GameRecord>>> earlierIn(
+    String roomId, {
+    required int round,
+    int limit = 5,
+  }) => _backend.guard(
+    () async => asList(
+      await _backend.client
+          .from('game_results')
+          .select(_listed)
+          .eq('room_id', roomId)
+          .lte('round', round)
+          .order('finished_at', ascending: false)
+          .limit(limit),
+      gameRecordFromJson,
+      where: knowsGame,
+    ),
+  );
+
+  @override
   Future<Result<DiceFairness>> diceFairness({GameKind? game, int days = 30}) =>
       _backend.rpc(
         'dice_stats',

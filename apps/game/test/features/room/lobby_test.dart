@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/features/history/saved_game_row.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -8,6 +9,7 @@ import 'package:gn_testing/gn_testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/fake_services.dart';
+import '../../support/history_samples.dart';
 import '../../support/looks.dart';
 import '../../support/pump_app.dart';
 import '../../support/samples.dart';
@@ -379,5 +381,20 @@ void main() {
     fakes.rooms.failure = null;
     await tapText(tester, 'Try again');
     expect(find.text('Friday night'), findsOneWidget);
+  });
+
+  testWidgets('shows what was played here before', (tester) async {
+    fakes.history.inRoom = [playedGame('g2').copyWith(round: 2)];
+    final room = sampleRoom(code: 'MKEM2K', name: 'Friday night');
+    await open(tester, RoomSnapshot(room: room, players: _two));
+    expect(find.text('Earlier games in this room'), findsNothing);
+
+    await fakes.room.change(
+      RoomSnapshot(room: room.copyWith(round: 2), players: _two),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Earlier games in this room'), findsOneWidget);
+    await tap(tester, find.byType(SavedGameRow));
+    expect(find.text('Scorecard'), findsOneWidget);
   });
 }
