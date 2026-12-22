@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/live.dart';
+import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/games/pick_game_page.dart';
 import 'package:game_night/features/quick/quick_table.dart';
@@ -38,6 +39,7 @@ class _PickGame extends ConsumerWidget {
     final busy = {for (final g in games) g: ref.watch(liveNowProvider(g))};
     String number(int? n) => n == null ? '–' : formatShort(n);
     return PickGamePage(
+      onRefresh: () => refreshAll(ref),
       title: words.titleQuick,
       note: words.quickPickNote,
       games: games,

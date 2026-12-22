@@ -1,7 +1,4 @@
-import 'dart:async';
-
 import 'package:gn_design_system/src/color/game_colors.dart';
-import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/game_button.dart';
@@ -78,55 +75,4 @@ class StatePanel extends StatelessWidget {
       ),
     );
   }
-}
-
-/// `.sk`: a soft block that fades to 45% and back, in the shape of what is
-/// still loading.
-class Skeleton extends StatefulWidget {
-  const Skeleton({required this.height, this.radius = 16, super.key});
-
-  final double height;
-  final double radius;
-
-  @override
-  State<Skeleton> createState() => _SkeletonState();
-}
-
-class _SkeletonState extends State<Skeleton>
-    with SingleTickerProviderStateMixin {
-  late final _pulse = AnimationController(vsync: this);
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final motion = Motion.of(context);
-    if (motion.isReduced) {
-      _pulse
-        ..stop()
-        ..value = 0;
-    } else {
-      _pulse.duration = motion.skeleton;
-      if (!_pulse.isAnimating) unawaited(_pulse.repeat(reverse: true));
-    }
-  }
-
-  @override
-  void dispose() {
-    _pulse.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => FadeTransition(
-    opacity: _pulse
-        .drive(CurveTween(curve: Curves.easeInOut))
-        .drive(Tween(begin: 1, end: .45)),
-    child: Container(
-      height: widget.height,
-      decoration: BoxDecoration(
-        color: GameColors.of(context).soft,
-        borderRadius: BorderRadius.circular(widget.radius),
-      ),
-    ),
-  );
 }

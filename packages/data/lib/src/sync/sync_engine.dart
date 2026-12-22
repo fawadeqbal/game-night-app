@@ -45,6 +45,9 @@ final class SyncEngine {
   /// opened once.
   static const _forgottenAfter = Duration(days: 30);
 
+  /// How long [syncAll] waits. A slow answer still gets into its copy.
+  static const _patience = Duration(seconds: 12);
+
   /// Waits before trying a job again when the connection let it down. After
   /// the last, it waits for the next reason to run.
   static const retries = [
@@ -72,6 +75,7 @@ final class SyncEngine {
   /// Changes of player, one after another.
   Future<void> _switching = Future.value();
   Future<void>? _checking;
+  Completer<void>? _allDone;
   String? _player;
   bool _stopped = false;
 
@@ -109,6 +113,19 @@ final class SyncEngine {
     // One that is running now is about to be fresh.
     _waiting.addAll(stale.where((name) => !_running.contains(name)));
     _next();
+  }
+
+  /// Renews every copy, old or not, and waits for the answers. For a player
+  /// who asks. Without a connection there is nothing to wait for.
+  Future<void> syncAll() {
+    if (_stopped || _player == null || !_connectivity.isOnline) {
+      return Future.value();
+    }
+    _jobs.keys.forEach(request);
+    return (_allDone ??= Completer()).future.timeout(
+      _patience,
+      onTimeout: () {},
+    );
   }
 
   /// Runs the job [name] as soon as possible. Unknown names are for copies
@@ -157,6 +174,10 @@ final class SyncEngine {
   }
 
   void _next() {
+    if (_waiting.isEmpty && _running.isEmpty) {
+      _allDone?.complete();
+      _allDone = null;
+    }
     if (_stopped || !_connectivity.isOnline) return;
     const outbox = LocalCopies.outboxJob;
     if (_running.contains(outbox)) return;

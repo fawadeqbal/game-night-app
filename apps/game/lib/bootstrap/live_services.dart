@@ -81,8 +81,9 @@ Future<Services> servicesOver(
     clock: clock,
     sharing: sharing,
     keepAwake: keepAwake,
-    refresh: () async {
-      await (clock.sync(), engine.syncStale()).wait;
+    refresh: ({all = false}) async {
+      final copies = all ? engine.syncAll() : engine.syncStale();
+      await (clock.sync(), copies).wait;
     },
   );
 }
