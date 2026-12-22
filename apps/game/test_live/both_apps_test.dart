@@ -113,6 +113,27 @@ void main() {
     expectSame(mine, await web.ending);
   }, timeout: const Timeout(Duration(minutes: 3)));
 
+  testWidgets('two strangers meet in Quick match and play for coins', (
+    tester,
+  ) async {
+    final (ali, sara) = await (
+      LocalStack.join('Ali Phone'),
+      LocalStack.join('Sara Web'),
+    ).wait;
+    await (LocalStack.topUp(ali), LocalStack.topUp(sara)).wait;
+    final navigation = await start(tester, ali);
+    navigation.open('/quick/double_six');
+    final go = find.text('PLAY');
+    await until(tester, go);
+    await tester.tap(go);
+    await until(tester, find.textContaining('Looking for a player'));
+    web = await WebPlayer.quick(sara);
+    addTearDown(web.close);
+    await until(tester, find.text('Opponent found!'), seconds: 60, from: web);
+    final mine = await play(tester, 'app-quick-result');
+    expectSame(mine, await web.ending);
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
   testWidgets("this app joins a room by the web app's link", (tester) async {
     final (ali, sara) = await (
       LocalStack.join('Ali Phone'),

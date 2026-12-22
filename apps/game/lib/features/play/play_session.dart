@@ -40,7 +40,6 @@ final class PlaySession extends Notifier<PlayView?> {
   static const _botGrace = Duration(milliseconds: 80);
   static const _othersGrace = Duration(milliseconds: 1800);
   static const _askAgain = Duration(milliseconds: 2500);
-  static const _readyAgain = Duration(seconds: 4);
 
   /// Refusals that only mean this phone was a moment behind.
   static const _behind = {
@@ -71,7 +70,6 @@ final class PlaySession extends Notifier<PlayView?> {
   Timer? _showing;
   Timer? _spinning;
   Timer? _late;
-  Timer? _ready;
 
   final _aim = ValueNotifier<Map<String, Object?>?>(null);
 
@@ -94,14 +92,14 @@ final class PlaySession extends Notifier<PlayView?> {
     ref.onDispose(() {
       unawaited(updates.cancel());
       _aim.dispose();
-      for (final timer in [_showing, _spinning, _late, _ready]) {
+      for (final timer in [_showing, _spinning, _late]) {
         timer?.cancel();
       }
     });
     final snapshot = ref.read(roomProvider(code)).snapshot;
     if (snapshot == null) return null;
     _latest = snapshot;
-    // After the first frame, because it tells the server the board is there.
+    // After the first frame, because it may tell the server something.
     unawaited(Future.microtask(() => ref.mounted ? _settle() : null));
     _begin(snapshot);
     return _view;
@@ -224,7 +222,6 @@ final class PlaySession extends Notifier<PlayView?> {
     _tell();
     _buzzForTurn(before.room, latest);
     _watchClock();
-    _sayReady();
     _sayBack(latest);
   }
 
@@ -367,25 +364,6 @@ final class PlaySession extends Notifier<PlayView?> {
     _isThrowing = false;
     _tell();
     _watchClock();
-  }
-
-  /// The server starts the clock once every player's board is there.
-  void _sayReady() {
-    final room = _shown!.room;
-    if (room.loadUntil == null || room.status != RoomStatus.playing) {
-      _ready?.cancel();
-      _ready = null;
-      return;
-    }
-    if (_ready != null || _shown!.player(_userId ?? '') == null) return;
-    Future<void> say() async {
-      final result = await _line.rooms.boardReady(room.id);
-      if (!ref.mounted) return;
-      if (result.valueOrNull != BoardReady.wait) unawaited(_room.refresh());
-    }
-
-    unawaited(say());
-    _ready = Timer.periodic(_readyAgain, (_) => unawaited(say()));
   }
 
   /// The computer has been playing for them, and they are looking again.

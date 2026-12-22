@@ -27,7 +27,7 @@ class ChooseGameScreen extends ConsumerWidget {
       note: words.chooseGameNote,
       games: games,
       initial: ref.read(newRoomProvider).game,
-      popular: _busiest(busy),
+      popular: busiestOf(busy),
       actions: const [WalletAction()],
       numbersOf: (game) => (
         TableNumber(words.onlineCount, Text(number(busy[game]?.online))),
@@ -39,18 +39,5 @@ class ChooseGameScreen extends ConsumerWidget {
         AppNavigation.of(context).open(AppScreen.newRoom.location(game.id));
       },
     );
-  }
-
-  /// The game most people are in, or null when nobody is.
-  static GameKind? _busiest(Map<GameKind, LiveNow?> busy) {
-    GameKind? best;
-    var most = 0;
-    for (final MapEntry(key: game, value: now) in busy.entries) {
-      if ((now?.online ?? 0) > most) {
-        most = now!.online;
-        best = game;
-      }
-    }
-    return best;
   }
 }
