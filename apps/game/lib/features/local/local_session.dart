@@ -130,9 +130,12 @@ final class LocalSession extends Notifier<PlayView> {
     final LocalTable(:rules, :players) = _table;
     final engine = _game.engine;
     final empty = _table.room(round: round, at: _startedAt);
-    return PlayView(
-      snapshot: engine.write(engine.start(rules, players.length), empty),
+    final first = engine.write(
+      engine.start(rules, players.length, round: round),
+      empty,
     );
+    if (LocalTable.isBot(first.turnPlayer!.userId)) _letComputerPlay();
+    return PlayView(snapshot: first);
   }
 
   /// Plays a move for whoever's turn it is. A tap at any other time, or while

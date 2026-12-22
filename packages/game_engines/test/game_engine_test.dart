@@ -31,7 +31,7 @@ final class _CountTo3 implements GameEngine<_Count, int> {
   GameKind get kind => GameKind.doubleSix;
 
   @override
-  _Count start(GameRules rules, int players) =>
+  _Count start(GameRules rules, int players, {int round = 1}) =>
       _Count([for (var i = 0; i < players; i++) _Seat(i, 0)], 0);
 
   @override
@@ -54,6 +54,12 @@ final class _CountTo3 implements GameEngine<_Count, int> {
   @override
   bool allows(_Count state, int move) =>
       state.turn != null && (move == 1 || move == 2);
+
+  @override
+  int standIn(_Count state, Random random) => 1;
+
+  @override
+  _Count? passOn(_Count state) => null;
 
   @override
   Played<_Count> play(_Count state, int move) {

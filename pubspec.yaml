@@ -10,6 +10,7 @@ workspace:
   - packages/core
   - packages/domain
   - packages/game_engines
+  - packages/nearby
   - packages/data
   - packages/design_system
   - packages/game_render

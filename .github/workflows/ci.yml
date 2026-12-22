@@ -33,7 +33,7 @@ jobs:
           bash tool/check_rules_test.sh
       - name: Test pure Dart packages
         run: |
-          for d in packages/core packages/domain packages/game_engines packages/data; do
+          for d in packages/core packages/domain packages/game_engines packages/nearby packages/data; do
             (cd "$d" && dart test)
           done
       - name: Test Flutter packages and the app

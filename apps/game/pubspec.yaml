@@ -23,6 +23,7 @@ dependencies:
   gn_domain: any
   gn_game_engines: any
   gn_game_render: any
+  gn_nearby: any
   go_router: ^18.2.1
   intl: ^0.20.3
   material_ui: ^1.1.0

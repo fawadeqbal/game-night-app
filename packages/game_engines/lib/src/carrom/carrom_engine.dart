@@ -24,7 +24,7 @@ final class CarromEngine implements GameEngine<CarromState, CarromStroke> {
   GameKind get kind => GameKind.carrom;
 
   @override
-  CarromState start(GameRules rules, int players) {
+  CarromState start(GameRules rules, int players, {int round = 1}) {
     final game = CarromGame.start([
       for (var seat = 0; seat < players; seat++) seat,
     ], target: (rules as CarromRules).target);
@@ -160,6 +160,12 @@ final class CarromEngine implements GameEngine<CarromState, CarromStroke> {
     Random random, {
     BotLevel level = BotLevel.medium,
   }) => strokeOf(state, CarromBrain(state, random, level).choose());
+
+  @override
+  CarromStroke standIn(CarromState state, Random random) => passOf(state);
+
+  @override
+  CarromState passOn(CarromState state) => record(state, passOf(state)).state;
 
   @override
   Played<CarromState> play(CarromState state, CarromStroke move) {
