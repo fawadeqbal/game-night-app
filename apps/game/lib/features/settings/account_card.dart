@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/services.dart';
-import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/settings/name_sheet.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
@@ -29,7 +29,6 @@ class AccountCard extends ConsumerWidget {
           _Who(
             name: account?.name ?? '',
             detail: isGuest ? words.guestAccount : account?.email ?? '',
-            image: ref.watch(myPhotoProvider),
           ),
           const SizedBox(height: Space.x16),
           if (isGuest) ...[
@@ -64,11 +63,10 @@ class AccountCard extends ConsumerWidget {
 }
 
 class _Who extends StatelessWidget {
-  const _Who({required this.name, required this.detail, this.image});
+  const _Who({required this.name, required this.detail});
 
   final String name;
   final String detail;
-  final ImageProvider? image;
 
   @override
   Widget build(BuildContext context) {
@@ -77,15 +75,7 @@ class _Who extends StatelessWidget {
       child: Row(
         spacing: Space.x12,
         children: [
-          ExcludeSemantics(
-            child: GameAvatar(
-              name: name,
-              color: GameAvatar.colors.first,
-              size: 52,
-              fontSize: FontSizes.h2L,
-              image: image,
-            ),
-          ),
+          const ExcludeSemantics(child: MyAvatar(size: 52)),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

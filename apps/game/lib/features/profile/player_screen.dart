@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/copies.dart';
 import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
@@ -104,7 +105,7 @@ class _Head extends ConsumerWidget {
         userId: userId,
         name: name,
         size: ProfileHead.avatarSize,
-        ring: ProfileHead.ring,
+        ring: ProfileHead.ringFor(ref.watch(playerFrameProvider(userId))),
       ),
       name: name,
       tags: profileTags(context, ref, userId, level: between?.level),

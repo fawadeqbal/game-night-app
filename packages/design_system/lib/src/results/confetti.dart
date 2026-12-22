@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:gn_design_system/src/tokens/motion.dart';
-import 'package:gn_design_system/src/widgets/chips.dart';
+import 'package:gn_design_system/src/widgets/game_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Confetti falling once over [child] (`confetti()` in js/app.js). It takes no

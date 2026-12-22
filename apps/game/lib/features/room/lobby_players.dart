@@ -4,11 +4,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/instant.dart';
 import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/room/room_invite.dart';
 import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/l10n/look_words.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -136,6 +138,7 @@ class _LobbyPlayersState extends ConsumerState<LobbyPlayers> {
     ),
     name: _nameOf(words, player),
     tag: _lobby.bots.isBot(player.userId) ? words.bot : null,
+    title: words.wornTitle(ref.watch(playerTitleProvider(player.userId))),
     trailing: _isHost(player)
         ? GoldPill(words.host)
         : _lobby.isHost

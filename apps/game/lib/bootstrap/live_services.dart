@@ -69,6 +69,7 @@ Future<Services> servicesOver(
     friends: SupabaseFriendsRepository(backend),
     notifications: SupabaseNotificationsRepository(backend),
     rewards: SupabaseRewardsRepository(backend),
+    store: SupabaseStoreRepository(backend),
     online: SupabaseOnlineRepository(backend, clock),
     matchmaking: SupabaseMatchmakingRepository(backend),
     rooms: rooms,

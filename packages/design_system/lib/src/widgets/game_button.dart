@@ -16,6 +16,9 @@ enum GameButtonKind {
   /// `.btn.gold`: gold with a 5 px edge that squashes when pressed.
   gold,
 
+  /// `.btn.gemb`: [gold], for something paid with gems.
+  gem,
+
   /// `.btn.soft`: soft fill with a 2 px line ring.
   soft,
 
@@ -36,6 +39,9 @@ enum GameButtonKind {
 
   /// `.wa`: opens WhatsApp.
   whatsApp;
+
+  /// It stands on an edge.
+  bool get _isRaised => this == gold || this == gem;
 
   bool get _isDanger => switch (this) {
     danger || dangerSmall || dangerArmed => true,
@@ -61,10 +67,14 @@ class GameButton extends StatelessWidget {
     this.large = false,
     this.busyLabel,
     this.iconSize = 22,
+    this.spokenLabel,
     super.key,
   });
 
   final String label;
+
+  /// Read out instead of [label], such as "Buy for 150 coins" for "150".
+  final String? spokenLabel;
 
   /// Null disables the button.
   final VoidCallback? onPressed;
@@ -95,6 +105,7 @@ class GameButton extends StatelessWidget {
     final (fill, ink) = switch (kind) {
       GameButtonKind.primary => (c.accent, c.accentInk),
       GameButtonKind.gold => (GameColors.gold, GameColors.goldInk),
+      GameButtonKind.gem => (GameColors.gem, GameColors.gemInk),
       GameButtonKind.soft => (c.soft, c.ink),
       GameButtonKind.secondary => (c.line, c.ink),
       GameButtonKind.danger ||
@@ -116,10 +127,10 @@ class GameButton extends StatelessWidget {
         : GameType.button;
 
     return Pressable(
-      label: busyLabel ?? label,
+      label: busyLabel ?? spokenLabel ?? label,
       onTap: busyLabel == null ? onPressed : null,
       builder: (context, {required pressed}) {
-        final gold = kind == GameButtonKind.gold;
+        final raised = kind._isRaised;
         final box = DecoratedBox(
           decoration: BoxDecoration(
             color: fill,
@@ -133,9 +144,12 @@ class GameButton extends StatelessWidget {
               ),
               _ => null,
             },
-            boxShadow: gold
-                ? (pressed ? Shadows.goldPressed : Shadows.gold)
-                : null,
+            boxShadow: switch (kind) {
+              GameButtonKind.gold =>
+                pressed ? Shadows.goldPressed : Shadows.gold,
+              GameButtonKind.gem => pressed ? Shadows.gemPressed : Shadows.gem,
+              _ => null,
+            },
           ),
           child: ConstrainedBox(
             constraints: BoxConstraints(
@@ -174,12 +188,12 @@ class GameButton extends StatelessWidget {
             ),
           ),
         );
-        final look = pressed && !gold
+        final look = pressed && !raised
             ? ColorFiltered(colorFilter: DisabledLook.pressedDim, child: box)
             : box;
         return DisabledLook(
           disabled: onPressed == null || busyLabel != null,
-          child: gold
+          child: raised
               ? PressShift(
                   pressed: pressed,
                   depth: Shadows.goldPressDepth,

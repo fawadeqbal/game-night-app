@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/submitting.dart';
 import 'package:game_night/app/toasts.dart';
@@ -88,15 +89,7 @@ class _PhotoSheetState extends ConsumerState<_PhotoSheet>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Space.x12,
         children: [
-          Center(
-            child: GameAvatar(
-              name: ref.watch(accountProvider)?.name ?? '',
-              color: GameAvatar.colors.first,
-              size: _size,
-              ring: ProfileHead.ring,
-              image: ref.watch(myPhotoProvider),
-            ),
-          ),
+          const Center(child: MyAvatar(size: _size, isHead: true)),
           Lead(words.photoNote),
           if (problem case final problem?) Notice(problem),
           GameButton(

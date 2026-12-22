@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/profile/past_sheets.dart';
 import 'package:game_night/features/profile/profile_copies.dart';
@@ -10,6 +11,7 @@ import 'package:game_night/features/ranked/season_words.dart';
 import 'package:game_night/features/results/result_words.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/l10n/look_words.dart';
 import 'package:game_night/l10n/time_words.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
@@ -26,7 +28,9 @@ List<Widget> profileTags(
 }) {
   final words = AppLocalizations.of(context);
   final look = ref.watch(playerLookProvider(userId)).value;
+  final title = words.wornTitle(ref.watch(playerTitleProvider(userId)));
   return [
+    if (title != null) TitleTag(title),
     if (level ?? look?.level case final level?)
       HeadTag(words.levelNumber('$level'), icon: GameIcons.star),
     if (look?.tier case final tier?) TierChip(tier.look, words.tierName(tier)),

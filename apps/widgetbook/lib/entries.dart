@@ -9,6 +9,7 @@ import 'package:gn_widgetbook/use_cases/history.dart';
 import 'package:gn_widgetbook/use_cases/home.dart';
 import 'package:gn_widgetbook/use_cases/kat.dart';
 import 'package:gn_widgetbook/use_cases/lobby.dart';
+import 'package:gn_widgetbook/use_cases/looks.dart';
 import 'package:gn_widgetbook/use_cases/match.dart';
 import 'package:gn_widgetbook/use_cases/menu.dart';
 import 'package:gn_widgetbook/use_cases/notices.dart';
@@ -234,6 +235,16 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('History', 'StatGrid', statGridUseCase, height: 140),
   const CatalogEntry('History', 'CardLine', cardLineUseCase, height: 250),
   const CatalogEntry('History', 'ScoreTable', scoreTableUseCase, height: 340),
+  const CatalogEntry('Looks', 'LookTile', lookTileUseCase, height: 240),
+  const CatalogEntry(
+    'Looks',
+    'LookTile Locked',
+    lockedLookTileUseCase,
+    height: 240,
+  ),
+  const CatalogEntry('Looks', 'DiceSkins', diceSkinsUseCase, height: 490),
+  const CatalogEntry('Looks', 'AvatarFrames', framesUseCase, height: 210),
+  const CatalogEntry('Looks', 'BoardPicture', boardPictureUseCase, height: 180),
   const CatalogEntry('Profile', 'ProfileHead', profileHeadUseCase, height: 350),
   const CatalogEntry(
     'Profile',

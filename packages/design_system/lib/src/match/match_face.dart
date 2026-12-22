@@ -8,7 +8,7 @@ import 'package:gn_design_system/src/match/versus_badge.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
-import 'package:gn_design_system/src/widgets/chips.dart';
+import 'package:gn_design_system/src/widgets/game_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.mmp` and `.gsp`: a player on the card of a match, big, with their name.

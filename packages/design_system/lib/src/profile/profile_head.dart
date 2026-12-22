@@ -1,11 +1,12 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
+import 'package:gn_design_system/src/looks/avatar_frame.dart';
 import 'package:gn_design_system/src/profile/profile_tiles.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
-import 'package:gn_design_system/src/widgets/chips.dart';
+import 'package:gn_design_system/src/widgets/game_avatar.dart';
 import 'package:gn_design_system/src/widgets/icon_buttons.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
@@ -49,6 +50,10 @@ class ProfileHead extends StatelessWidget {
 
   static const double avatarSize = 84;
   static const ring = AvatarRing(GameColors.gold, 5);
+
+  /// [ring], unless the player wears a [frame] of their own.
+  static AvatarRing? ringFor(AvatarFrame frame) =>
+      frame == AvatarFrame.none ? ring : null;
   static const double _camera = 32;
 
   @override

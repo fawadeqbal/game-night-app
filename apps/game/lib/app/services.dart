@@ -19,6 +19,7 @@ final class Services {
     required this.friends,
     required this.notifications,
     required this.rewards,
+    required this.store,
     required this.online,
     required this.matchmaking,
     required this.rooms,
@@ -48,6 +49,7 @@ final class Services {
   final FriendsRepository friends;
   final NotificationsRepository notifications;
   final RewardsRepository rewards;
+  final StoreRepository store;
   final OnlineRepository online;
   final MatchmakingRepository matchmaking;
   final RoomsRepository rooms;

@@ -12,6 +12,9 @@ class ConfirmButton extends StatefulWidget {
     required this.onConfirmed,
     this.kind = GameButtonKind.dangerSmall,
     this.busyLabel,
+    this.icon,
+    this.spokenLabel,
+    this.isEnabled = true,
     super.key,
   });
 
@@ -20,6 +23,13 @@ class ConfirmButton extends StatefulWidget {
   final VoidCallback onConfirmed;
   final GameButtonKind kind;
   final String? busyLabel;
+
+  /// Next to [label], until the first tap.
+  final Widget? icon;
+
+  /// Read out instead of [label].
+  final String? spokenLabel;
+  final bool isEnabled;
 
   static const wait = Duration(seconds: 4);
 
@@ -58,7 +68,9 @@ class _ConfirmButtonState extends State<ConfirmButton> {
           : widget.kind,
       fullWidth: true,
       busyLabel: widget.busyLabel,
-      onPressed: _onPressed,
+      icon: _isArmed ? null : widget.icon,
+      spokenLabel: _isArmed ? null : widget.spokenLabel,
+      onPressed: widget.isEnabled ? _onPressed : null,
     ),
   );
 }
