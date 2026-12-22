@@ -6,6 +6,7 @@ export 'src/auth/session_store.dart';
 export 'src/auth/supabase_auth_repository.dart' show SupabaseAuthRepository;
 export 'src/backend_config.dart';
 export 'src/config/supabase_config_repository.dart';
+export 'src/devices/supabase_devices_repository.dart';
 export 'src/economy/supabase_rewards_repository.dart';
 export 'src/economy/supabase_store_repository.dart';
 export 'src/history/supabase_history_repository.dart';

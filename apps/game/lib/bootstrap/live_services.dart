@@ -11,6 +11,7 @@ import 'package:game_night/bootstrap/phone_close_radio.dart';
 import 'package:game_night/bootstrap/phone_code_scanner.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
 import 'package:game_night/bootstrap/phone_database.dart';
+import 'package:game_night/bootstrap/phone_facts.dart';
 import 'package:game_night/bootstrap/phone_local_network.dart';
 import 'package:game_night/bootstrap/phone_memory.dart';
 import 'package:game_night/bootstrap/phone_nearby_radio.dart';
@@ -46,7 +47,8 @@ Future<Services> liveServices(CrashReporter crash) async {
     pictures: PhonePictureFiles(),
     isSmallPhone: isSmallPhone(),
     voicePhone: const PhoneVoice(),
-    timeZone: () async => (await FlutterTimezone.getLocalTimezone()).identifier,
+    timeZone: _timeZone,
+    facts: () => phoneFacts(_timeZone),
     nearby: EveryWay([
       WifiTransport(PhoneLocalNetwork()),
       if (Platform.isAndroid) RadioTransport(const PhoneNearbyRadio()),
@@ -56,6 +58,9 @@ Future<Services> liveServices(CrashReporter crash) async {
     keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
   );
 }
+
+Future<String> _timeZone() async =>
+    (await FlutterTimezone.getLocalTimezone()).identifier;
 
 /// Opens what is kept on the phone, signs the player back in and starts the
 /// sync. Nothing here waits for the network, so the app opens as fast
@@ -72,6 +77,7 @@ Future<Services> servicesOver(
   bool isSmallPhone = false,
   required VoicePhone voicePhone,
   required Future<String> Function() timeZone,
+  required Future<DeviceFacts> Function() facts,
   required NearbyTransport nearby,
   required ProximityFinder proximity,
   required CodeScanner scanner,
@@ -96,6 +102,7 @@ Future<Services> servicesOver(
     rewards: SupabaseRewardsRepository(backend),
     store: SupabaseStoreRepository(backend),
     online: SupabaseOnlineRepository(backend, clock),
+    devices: SupabaseDevicesRepository(backend, settings, facts),
     matchmaking: SupabaseMatchmakingRepository(backend),
     rooms: rooms,
     roomChannels: SupabaseRoomChannels(backend, rooms),

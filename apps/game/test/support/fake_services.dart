@@ -140,6 +140,16 @@ final class FakeConnectivity implements Connectivity {
   Stream<bool> watch() => online.watch();
 }
 
+final class FakeDevices implements DevicesRepository {
+  int told = 0;
+
+  @override
+  Future<Result<void>> tell() async {
+    told++;
+    return const Ok(null);
+  }
+}
+
 final class FakeProgress extends Fake implements ProgressRepository {
   final kept = FakeKept<Progress>();
 
@@ -495,6 +505,7 @@ final class FakeServices {
   final rewards = FakeRewards();
   final store = FakeStore();
   final online = FakeOnline();
+  final devices = FakeDevices();
   final matchmaking = FakeMatchmaking();
   final history = FakeHistory();
   final rooms = FakeRooms();
@@ -535,6 +546,7 @@ final class FakeServices {
     rewards: rewards,
     store: store,
     online: online,
+    devices: devices,
     matchmaking: matchmaking,
     rooms: rooms,
     roomChannels: room,

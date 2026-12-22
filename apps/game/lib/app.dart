@@ -58,6 +58,7 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     ref
       // Listening is what shows this player as online.
       ..listenManual(onlineProvider, (_, _) {})
+      ..listenManual(tellDeviceProvider, (_, _) {})
       // Whoever is there has seen what leads there.
       ..listenManual(hereProvider, (_, here) {
         final screen = AppScreen.at(here);
