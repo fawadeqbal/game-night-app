@@ -155,7 +155,7 @@ class _Relation extends ConsumerWidget {
         ? ref.watch(friendGameProvider(player.userId))
         : null;
     Widget add({required bool hasAsked}) => GameButton(
-      label: hasAsked ? words.friendAcceptRequest : words.friendAdd,
+      label: hasAsked ? words.friendAcceptRequest : words.friendAddOne,
       kind: GameButtonKind.gold,
       icon: const GameIcon(GameIcons.friends),
       onPressed: () => unawaited(
@@ -164,7 +164,7 @@ class _Relation extends ConsumerWidget {
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Space.x8,
+      spacing: Space.x12,
       children: switch (relation) {
         Relation.me => const [],
         Relation.friend => [

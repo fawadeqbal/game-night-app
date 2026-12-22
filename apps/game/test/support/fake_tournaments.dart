@@ -52,6 +52,12 @@ final class FakeTournaments extends Fake implements TournamentsRepository {
         _ => Ok(current),
       };
 
+  /// What anyone may see of a tournament they aren't in.
+  final cards = <String, TournamentDetail>{};
+
+  @override
+  Future<Result<TournamentDetail?>> card(String id) async => Ok(cards[id]);
+
   @override
   Future<Result<TournamentDetail?>> ofMatch(String matchId) => byCode('');
 

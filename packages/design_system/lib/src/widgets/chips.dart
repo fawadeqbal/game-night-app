@@ -309,16 +309,16 @@ class GameAvatar extends StatelessWidget {
         decoration: BoxDecoration(
           color: color,
           shape: BoxShape.circle,
-          image: image == null
-              ? null
-              : DecorationImage(image: image!, fit: BoxFit.cover),
           boxShadow: ring == null
               ? null
               : [BoxShadow(color: ring!.color, spreadRadius: ring!.width)],
         ),
-        child: image != null
-            ? null
-            : Text(
+        // The letter shows until the photo is there, and when it can't be had.
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Center(
+              child: Text(
                 initial,
                 // It fills a circle that keeps its size.
                 textScaler: TextScaler.noScaling,
@@ -327,6 +327,18 @@ class GameAvatar extends StatelessWidget {
                   letterSpacing: 0,
                 ).copyWith(color: GameColors.pip, height: 1.5),
               ),
+            ),
+            if (image case final image?)
+              ClipOval(
+                child: Image(
+                  image: image,
+                  fit: BoxFit.cover,
+                  gaplessPlayback: true,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+          ],
+        ),
       ),
     );
     if (!isOnline) return face;
