@@ -65,7 +65,12 @@ class GameFrame extends StatelessWidget {
                   if (room != null) row(m.room, room!),
                   Expanded(
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(m.pad, 0, m.pad, 8),
+                      padding: EdgeInsets.fromLTRB(
+                        m.pad,
+                        0,
+                        m.pad,
+                        FrameMetrics.underBoard,
+                      ),
                       child: board,
                     ),
                   ),
@@ -97,7 +102,7 @@ class GameHud extends StatelessWidget {
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final m = FrameMetrics.of(context);
-    final bottom = math.max(10.0, media.padding.bottom);
+    final bottom = FrameMetrics.hudBottom(media);
     final c = GameColors.of(context);
     return Container(
       height: m.hud + bottom,

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -140,6 +142,26 @@ final class FrameMetrics {
       hudButton: 40,
     );
   }
+
+  /// How high the board can be on this screen, between the rows and the
+  /// bottom bar.
+  double boardHeight(MediaQueryData media) =>
+      media.size.height -
+      media.padding.top -
+      bar -
+      (2 + chips + rowGap) -
+      (players + rowGap) -
+      (room + rowGap) -
+      underBoard -
+      hud -
+      hudBottom(media);
+
+  /// The space between the board and the bottom bar.
+  static const double underBoard = 8;
+
+  /// What the bottom bar keeps free under its buttons.
+  static double hudBottom(MediaQueryData media) =>
+      math.max(10, media.padding.bottom);
 
   /// Row heights: the bar, the chips row, the players, the room strip and
   /// the bottom bar (before the safe area).

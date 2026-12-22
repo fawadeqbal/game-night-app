@@ -11,6 +11,7 @@ import 'package:gn_widgetbook/use_cases/radii.dart';
 import 'package:gn_widgetbook/use_cases/results.dart';
 import 'package:gn_widgetbook/use_cases/settings.dart';
 import 'package:gn_widgetbook/use_cases/setup.dart';
+import 'package:gn_widgetbook/use_cases/snakes.dart';
 import 'package:gn_widgetbook/use_cases/surfaces.dart';
 import 'package:gn_widgetbook/use_cases/talk.dart';
 import 'package:material_ui/material_ui.dart';
@@ -70,6 +71,9 @@ final List<CatalogEntry> catalogEntries = [
     tablesUseCase,
     height: 420,
   ),
+  const CatalogEntry('Game', 'DieButton', dieButtonUseCase, height: 300),
+  const CatalogEntry('Game', 'StatusPill', statusPillUseCase, height: 300),
+  const CatalogEntry('Game', 'Snakes board', snakesBoardUseCase, height: 420),
   const CatalogEntry('Game', 'Game scenes', gameScenesUseCase, height: 560),
   const CatalogEntry('Setup', 'New room steps', setupUseCase, height: 460),
   const CatalogEntry('Setup', 'Rules of a game', ruleStepsUseCase, height: 420),

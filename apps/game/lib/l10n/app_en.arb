@@ -2150,5 +2150,231 @@
         "type": "String"
       }
     }
-  }
+  },
+  "snkTapDie": "Your turn · tap the die to roll",
+  "snkSixAgain": "*Six!* Roll again",
+  "snkSixAgainOf": "*Six!* {name} rolls again",
+  "@snkSixAgainOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "snkRolled": "You rolled *{n}*",
+  "@snkRolled": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "snkRolledOf": "{name} rolled *{n}*",
+  "@snkRolledOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "snkNeed": "You rolled {n}. You need exactly *{need}* to finish",
+  "@snkNeed": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "snkNeedOf": "{name} rolled {n}. Needs exactly *{need}* to finish",
+  "@snkNeedOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "snkClimbed": "You climbed from *{from}* to *{to}*",
+  "@snkClimbed": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "snkClimbedOf": "{name} climbed from *{from}* to *{to}*",
+  "@snkClimbedOf": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "snkSlid": "You slid from *{from}* down to *{to}*",
+  "@snkSlid": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "snkSlidOf": "{name} slid from *{from}* down to *{to}*",
+  "@snkSlidOf": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "snkFinished": "You finished {place}! The others race on",
+  "@snkFinished": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "snkFinishedOf": "{name} finished {place}! The others race on",
+  "@snkFinishedOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "snkHome": "You reached *100*!",
+  "snkHomeOf": "{name} reached *100*!",
+  "@snkHomeOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "snkThreeSixes": "Three 6s in a row. Your turn is over",
+  "snkThreeSixesOf": "Three 6s in a row. {name}'s turn is over",
+  "@snkThreeSixesOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "snkPopLadder": "Ladder!",
+  "snkPopSnake": "Snake bite!",
+  "snkPopWay": "{from} to {to}",
+  "@snkPopWay": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "snkPopWin": "You win!",
+  "snkPopPlace": "{place} place!",
+  "@snkPopPlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "snkGoal": "Square 100",
+  "snkSquare": "Square",
+  "snkOnSquare": "Square {n}",
+  "@snkOnSquare": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "snkStart": "Start",
+  "snkRace": "Race to 100!",
+  "snkOf100": "Square {n} of 100",
+  "@snkOf100": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "snkRollDie": "Roll the die",
+  "snkRollingNow": "Rolling…",
+  "snkLadders": "{n, plural, one{1 ladder} other{{n} ladders}}",
+  "@snkLadders": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "snkSnakes": "{n, plural, one{1 snake} other{{n} snakes}}",
+  "@snkSnakes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "howRace": "Roll the die and move your pawn that many squares. The first to reach 100 wins.",
+  "howLadderTitle": "Up the ladders",
+  "howLadder": "Land at the foot of a ladder and climb straight to its top. This board has {n}.",
+  "@howLadder": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "howSnakeTitle": "Down the snakes",
+  "howSnake": "Land on a snake's head and slide down to its tail. This board has {n}.",
+  "@howSnake": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "howSnkSix": "But three sixes in a row end your turn.",
+  "howExactTitle": "Land exactly on 100",
+  "howExact": "Roll too high and your pawn stays where it is.",
+  "howAny": "Any roll that reaches 100 or goes past it wins.",
+  "howRaceOnTitle": "Then race for 2nd",
+  "howRaceOn": "With three or more players, the rest play on for the next places until one is left."
 }

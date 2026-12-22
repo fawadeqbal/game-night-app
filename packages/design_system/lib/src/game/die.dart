@@ -50,6 +50,7 @@ class Die extends StatefulWidget {
     this.spins = (720, 1080),
     this.throwId,
     this.isLit,
+    this.shadow = DiePainter.onFelt,
     super.key,
   });
 
@@ -66,6 +67,9 @@ class Die extends StatefulWidget {
 
   /// Whether the die shines. Without it, a 6 does.
   final bool? isLit;
+
+  /// How far under the die its shadow reaches, and how high it is.
+  final (double, double) shadow;
 
   @override
   State<Die> createState() => _DieState();
@@ -173,6 +177,7 @@ class _DieState extends State<Die> with TickerProviderStateMixin {
               painter: DiePainter(
                 turn: turn,
                 hop: hop,
+                below: widget.shadow,
                 lucky: widget.isLit ?? (!widget.rolling && widget.value == 6),
               ),
             );
@@ -185,11 +190,21 @@ class _DieState extends State<Die> with TickerProviderStateMixin {
 
 /// Paints the cube turned by [turn], [hop] px up, over its shadow.
 class DiePainter extends CustomPainter {
-  const DiePainter({required this.turn, this.hop = 0, this.lucky = false});
+  const DiePainter({
+    required this.turn,
+    this.hop = 0,
+    this.lucky = false,
+    this.below = onFelt,
+  });
+
+  static const onFelt = (26.0, 18.0);
 
   final Matrix4 turn;
   final double hop;
   final bool lucky;
+
+  /// How far under the die its shadow reaches, and how high it is.
+  final (double, double) below;
 
   static const shadow = Color(0x59000000);
 
@@ -214,8 +229,9 @@ class DiePainter extends CustomPainter {
     // `.dwrap::after`: an 18 px ellipse 26 px under the die, 8% in. The
     // web paints it after the cube, so it also darkens the die's lower
     // edge when the die leans back; kept for a like-for-like look.
+    final (reach, height) = below;
     canvas.drawOval(
-      Rect.fromLTRB(s * .08, s + 26 - 18, s * .92, s + 26),
+      Rect.fromLTRB(s * .08, s + reach - height, s * .92, s + reach),
       Paint()..color = shadow,
     );
   }
@@ -241,5 +257,8 @@ class DiePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(DiePainter old) =>
-      old.turn != turn || old.hop != hop || old.lucky != lucky;
+      old.turn != turn ||
+      old.hop != hop ||
+      old.lucky != lucky ||
+      old.below != below;
 }

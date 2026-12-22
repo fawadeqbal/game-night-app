@@ -36,6 +36,7 @@ final class SeatInfo {
     this.me = false,
     this.ringColor = GameColors.gold,
     this.marker,
+    this.gap,
     this.image,
     this.initialOf,
   });
@@ -58,6 +59,10 @@ final class SeatInfo {
 
   /// A game's piece badge on the ring's lower left.
   final Widget? marker;
+
+  /// Between the avatar and the ring, the colour of what is behind them.
+  /// Without it, the felt's.
+  final Color? gap;
 
   /// Their photo, when they have one.
   final ImageProvider? image;

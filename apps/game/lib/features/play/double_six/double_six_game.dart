@@ -5,9 +5,10 @@ import 'package:game_night/features/play/double_six/double_six_how_to.dart';
 import 'package:game_night/features/play/double_six/double_six_words.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/l10n/rules_words.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart'
-    show RuleStep, ScoreTone;
+    show GameColors, PageBackdrop, RuleStep, ScoreTone;
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 
@@ -73,8 +74,12 @@ final class DoubleSixGame implements PlayGame {
           : isDone
           ? SeatLook.done
           : SeatLook.waiting,
+      marker: null,
     );
   }
+
+  @override
+  int? goalOf(GameRules rules) => null;
 
   @override
   List<ScoreNote> scores(PlayTable table, AppLocalizations words) {
@@ -158,6 +163,16 @@ final class DoubleSixGame implements PlayGame {
   @override
   List<RuleStep> howTo(GameRules rules, AppLocalizations words) =>
       doubleSixHowTo(rules as DoubleSixRules, words);
+
+  @override
+  String titleOf(GameRules rules, AppLocalizations words) =>
+      words.rulesLine(rules);
+
+  @override
+  Widget get backdrop => const PageBackdrop();
+
+  @override
+  Color backdropColor(GameColors colors) => colors.felt2;
 
   @override
   Widget board(PlayTable table) => DoubleSixBoard(table);

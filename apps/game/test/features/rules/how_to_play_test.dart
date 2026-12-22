@@ -48,12 +48,37 @@ void main() {
     expect(plain.last, 'A tie? Super over');
   });
 
+  test('snakes says what this room plays', () {
+    expect(titles(const GameRules.snakes(), 'en'), [
+      'Race to square 100',
+      'Up the ladders',
+      'Down the snakes',
+      'A six rolls again',
+      'Land exactly on 100',
+      'Then race for 2nd',
+      '15 seconds for each roll',
+    ]);
+    const plain = GameRules.snakes(
+      exact: false,
+      sixRollsAgain: false,
+      timer: 0,
+    );
+    expect(titles(plain, 'en').skip(3), [
+      'Any roll finishes',
+      'Then race for 2nd',
+    ]);
+  });
+
   testWidgets('from the menu, signed out and offline', (tester) async {
     final app = await pumpApp(tester, FakeServices());
     await app.open('/rules');
     expect(find.text('How to play'), findsOneWidget);
-    expect(find.text('Double six dice'), findsOneWidget);
+    // One of the games to pick from, and the name over its rules.
+    expect(find.text('Double six dice'), findsNWidgets(2));
     expect(find.byType(RuleStep), findsNWidgets(8));
+    await tester.tap(find.text('Snakes and ladders'));
+    await tester.pumpAndSettle();
+    expect(find.text('Down the snakes'), findsOneWidget);
   });
 
   testWidgets('before a game starts, with the rules picked', (tester) async {
