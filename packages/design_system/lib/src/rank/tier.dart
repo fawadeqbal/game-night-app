@@ -1,6 +1,7 @@
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/kept_paint.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The colours of a ranked tier (`tierEmblem` in js/app.js and `.tier`).
@@ -59,8 +60,11 @@ class TierEmblem extends StatelessWidget {
   static const double _big = 60;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
+  Widget build(BuildContext context) => KeptPaint(
+    id: (TierLook, look, hasShadow ?? size >= _big),
     size: Size.square(size),
+    // The shadow is wider than the shield.
+    reach: 12,
     painter: _EmblemPainter(look, hasShadow: hasShadow ?? size >= _big),
   );
 }

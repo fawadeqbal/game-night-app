@@ -5,7 +5,7 @@ import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
-import 'package:gn_design_system/src/widgets/rolling_dice.dart';
+import 'package:gn_design_system/src/widgets/rolling_die.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The web's `.btn` family.
@@ -97,7 +97,7 @@ class GameButton extends StatelessWidget {
   /// A secondary button that matters as much as the main one.
   final bool large;
 
-  /// Set while the action runs: the dice with these words, and no taps.
+  /// Set while the action runs: the die with these words, and no taps.
   final String? busyLabel;
 
   bool get expand =>
@@ -183,7 +183,7 @@ class GameButton extends StatelessWidget {
                 spacing: isTight ? Space.x4 : Space.x8,
                 children: [
                   if (busyLabel != null)
-                    const RollingDice(size: RollingDice.small)
+                    const RollingDie(size: RollingDie.small)
                   else if (icon != null)
                     IconTheme.merge(
                       data: IconThemeData(color: iconInk, size: iconSize),

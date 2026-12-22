@@ -42,7 +42,7 @@ class SavedGameGate extends ConsumerWidget {
       child: child,
     );
     return switch (ref.watch(savedGameProvider(id)).value) {
-      null => page(LoadingDice(loading)),
+      null => page(LoadingDie(loading)),
       Ok(value: null) => _NoGame(bar: title, none: none),
       Ok(value: final game?) => builder(game),
       Err(:final failure) => page(

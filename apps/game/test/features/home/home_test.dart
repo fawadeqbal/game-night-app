@@ -70,6 +70,20 @@ void main() {
     }
   });
 
+  testWidgets('the dice are the ones the player chose, at once', (
+    tester,
+  ) async {
+    DiceSkin worn() => WornDice.of(tester.element(find.byType(IdleDie).first));
+    fakes.progress.kept.value = sampleProgress();
+    await open(tester);
+    expect(worn(), DiceSkin.classic);
+    fakes.progress.kept.value = sampleProgress().copyWith(
+      equipped: const {'dice': 'ruby'},
+    );
+    await tester.pumpAndSettle();
+    expect(worn(), DiceSkin.ruby);
+  });
+
   testWidgets('counts who is here, and says so while it is not known', (
     tester,
   ) async {

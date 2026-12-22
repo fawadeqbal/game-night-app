@@ -6,6 +6,7 @@ import 'package:game_night/app/graphics.dart';
 import 'package:game_night/app/life.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/looks.dart';
+import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/reward_pop.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
@@ -81,6 +82,8 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     theme: GameTheme.build(ref.watch(boardProvider), Brightness.light),
     darkTheme: GameTheme.build(ref.watch(boardProvider), Brightness.dark),
     themeMode: ref.watch(modeProvider),
+    // At once, as on the web. Fading would build the whole app a dozen times.
+    themeAnimationStyle: AnimationStyle.noAnimation,
     locale: ref.watch(languageProvider) ?? widget.locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
@@ -89,11 +92,16 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     // a toast.
     builder: (context, screen) => Material(
       type: MaterialType.transparency,
-      child: GraphicsHost(
-        child: ConnectionHost(
-          child: MaintenanceGate(
-            child: ToastHost(
-              child: RewardPopHost(child: CallHost(child: screen!)),
+      child: WornDice(
+        skin: ref.watch(
+          playerDiceProvider(ref.watch(accountProvider)?.id ?? ''),
+        ),
+        child: GraphicsHost(
+          child: ConnectionHost(
+            child: MaintenanceGate(
+              child: ToastHost(
+                child: RewardPopHost(child: CallHost(child: screen!)),
+              ),
             ),
           ),
         ),

@@ -23,6 +23,7 @@ class LookGrid extends StatelessWidget {
     final words = AppLocalizations.of(context);
     return TileGrid(
       columns: lockerColumns(context),
+      isLong: true,
       children: [
         for (final item in looks)
           LookTile(

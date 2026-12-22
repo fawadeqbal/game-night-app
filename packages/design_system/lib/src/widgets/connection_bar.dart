@@ -2,7 +2,7 @@ import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
-import 'package:gn_design_system/src/widgets/rolling_dice.dart';
+import 'package:gn_design_system/src/widgets/rolling_die.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The web's `.net`: a strip along the top that says the phone is offline, or
@@ -42,7 +42,7 @@ class ConnectionBar extends StatelessWidget {
                         size: 18,
                         color: GameColors.onFelt,
                       )
-                    : const RollingDice(size: RollingDice.small),
+                    : const RollingDie(size: RollingDie.small),
               ),
               Flexible(
                 child: Text(

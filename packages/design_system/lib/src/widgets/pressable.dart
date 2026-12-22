@@ -123,13 +123,18 @@ class DisabledLook extends StatelessWidget {
   static const double opacity = .62;
   static const double saturation = .55;
 
-  /// A colour matrix for CSS `saturate(s)`.
-  static List<double> saturate(double s) => [
+  /// A colour matrix for CSS `saturate(s)`, and `opacity` with it: together
+  /// they take a phone half of what one after the other does.
+  static List<double> saturate(double s, {double opacity = 1}) => [
     .213 + .787 * s, .715 - .715 * s, .072 - .072 * s, 0, 0, //
     .213 - .213 * s, .715 + .285 * s, .072 - .072 * s, 0, 0, //
     .213 - .213 * s, .715 - .715 * s, .072 + .928 * s, 0, 0, //
-    0, 0, 0, 1, 0,
+    0, 0, 0, opacity, 0,
   ];
+
+  static final _filter = ColorFilter.matrix(
+    saturate(saturation, opacity: opacity),
+  );
 
   /// The web's pressed look for plain buttons: `filter:brightness(.94)`.
   static const pressedDim = ColorFilter.matrix([
@@ -140,13 +145,6 @@ class DisabledLook extends StatelessWidget {
   ]);
 
   @override
-  Widget build(BuildContext context) => disabled
-      ? Opacity(
-          opacity: opacity,
-          child: ColorFiltered(
-            colorFilter: ColorFilter.matrix(saturate(saturation)),
-            child: child,
-          ),
-        )
-      : child;
+  Widget build(BuildContext context) =>
+      disabled ? ColorFiltered(colorFilter: _filter, child: child) : child;
 }

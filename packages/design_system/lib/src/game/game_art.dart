@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/glow.dart';
 import 'package:gn_design_system/src/game/art_canvas.dart';
+import 'package:gn_design_system/src/looks/dice_skin.dart';
+import 'package:gn_design_system/src/looks/worn_dice.dart';
 
 /// How each game looks wherever it is named: its picture and its two colours.
 enum GameLook {
@@ -37,7 +39,9 @@ class GameArt extends StatelessWidget {
     child: AspectRatio(
       aspectRatio: size.aspectRatio,
       child: RepaintBoundary(
-        child: CustomPaint(painter: _ArtPainter(look, shadow)),
+        child: CustomPaint(
+          painter: _ArtPainter(look, shadow, WornDice.of(context)),
+        ),
       ),
     ),
   );
@@ -105,10 +109,11 @@ class _BannerPainter extends CustomPainter {
 }
 
 class _ArtPainter extends CustomPainter {
-  const _ArtPainter(this.look, this.shadow);
+  const _ArtPainter(this.look, this.shadow, this.dice);
 
   final GameLook look;
   final Shadow? shadow;
+  final DiceSkin dice;
 
   static const _ground = Color(0x4D000000);
   static const _white = Color(0xFFFFFAF0);
@@ -167,8 +172,15 @@ class _ArtPainter extends CustomPainter {
   static const _right = Offset(105, 52);
 
   void _dice(Canvas canvas) {
-    void die(double x, double y, Color face, Color pip) {
-      canvas.box(x, y, 64, 64, face, radius: 14);
+    // The plain pair is white and gold. A chosen pair is alike.
+    final isPlain = dice == DiceSkin.classic;
+    void die(double x, double y, Color plain, Color plainPip) {
+      final box = Rect.fromLTWH(x, y, 64, 64);
+      final pip = isPlain ? plainPip : dice.pip;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(box, const Radius.circular(14)),
+        isPlain ? (Paint()..color = plain) : dice.paintFor(box),
+      );
       for (final dx in [16.0, 48.0]) {
         for (final dy in [16.0, 32.0, 48.0]) {
           canvas.disc(x + dx, y + dy, 6, pip);
@@ -332,5 +344,5 @@ class _ArtPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ArtPainter old) =>
-      old.look != look || old.shadow != shadow;
+      old.look != look || old.shadow != shadow || old.dice != dice;
 }

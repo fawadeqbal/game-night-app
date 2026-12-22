@@ -162,7 +162,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
     title: words.titleRoom,
     onBack: AppNavigation.of(context).back,
     centered: true,
-    child: LoadingDice(words.openingRoom(widget.code)),
+    child: LoadingDie(words.openingRoom(widget.code)),
   );
 }
 

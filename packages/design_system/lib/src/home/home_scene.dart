@@ -4,6 +4,7 @@ import 'package:gn_design_system/src/brand/title_mark.dart';
 import 'package:gn_design_system/src/color/glow.dart';
 import 'package:gn_design_system/src/game/die.dart';
 import 'package:gn_design_system/src/home/home_metrics.dart';
+import 'package:gn_design_system/src/looks/worn_dice.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
@@ -102,6 +103,7 @@ class _FunDiceState extends State<_FunDice> {
   Widget build(BuildContext context) {
     final m = widget.metrics;
     final faces = _faces;
+    final skin = WornDice.of(context);
     return Pressable(
       label: widget.label,
       onTap: _roll,
@@ -117,12 +119,12 @@ class _FunDiceState extends State<_FunDice> {
             if (faces == null)
               IdleDie(size: m.die)
             else
-              Die(value: faces.$1, size: m.die),
+              Die(value: faces.$1, size: m.die, skin: skin),
             Padding(
               padding: EdgeInsets.only(top: m.diceDrop),
               child: faces == null
                   ? IdleDie(size: m.die, isSecond: true)
-                  : Die(value: faces.$2, size: m.die),
+                  : Die(value: faces.$2, size: m.die, skin: skin),
             ),
           ],
         ),

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/game/die.dart';
+import 'package:gn_design_system/src/looks/worn_dice.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -136,6 +137,7 @@ class _IdleDieState extends State<IdleDie> with TickerProviderStateMixin {
           child: CustomPaint(
             painter: DiePainter(
               sharpness: MediaQuery.devicePixelRatioOf(context),
+              skin: WornDice.of(context),
               turn: dieTurn(
                 -22,
                 360 * (widget.isSecond ? -1 : 1) * _turn.value,

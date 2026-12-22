@@ -1,9 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/big_button.dart';
 import 'package:gn_design_system/src/widgets/chips.dart';
 import 'package:gn_design_system/src/widgets/inset_highlight.dart';
+import 'package:gn_design_system/src/widgets/long_column.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -172,6 +175,7 @@ class TileGrid extends StatelessWidget {
     required this.children,
     this.columns = 3,
     this.gap = Space.x10,
+    this.isLong = false,
     super.key,
   });
 
@@ -179,25 +183,29 @@ class TileGrid extends StatelessWidget {
   final int columns;
   final double gap;
 
+  /// Begins with a screenful, and makes the rest on the way down.
+  final bool isLong;
+
+  static const _screenful = 4;
+
+  int get _rows => (children.length / columns).ceil();
+
   @override
-  Widget build(BuildContext context) {
-    final rows = <Widget>[];
-    for (var i = 0; i < children.length; i += columns) {
-      rows.add(
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: gap,
-            children: [
-              for (var k = i; k < i + columns; k++)
-                Expanded(
-                  child: k < children.length ? children[k] : const SizedBox(),
-                ),
-            ],
-          ),
-        ),
-      );
-    }
-    return Column(mainAxisSize: MainAxisSize.min, spacing: gap, children: rows);
-  }
+  Widget build(BuildContext context) => LongColumn(
+    count: _rows,
+    step: isLong ? _screenful : math.max(1, _rows),
+    spacing: gap,
+    builder: (context, row) => IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: gap,
+        children: [
+          for (var k = row * columns; k < (row + 1) * columns; k++)
+            Expanded(
+              child: k < children.length ? children[k] : const SizedBox(),
+            ),
+        ],
+      ),
+    ),
+  );
 }
