@@ -1,4 +1,5 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -131,7 +132,14 @@ class LoadingArea extends StatelessWidget {
     liveRegion: label != null,
     child: SizedBox(
       height: height,
-      child: const Center(child: RollingDice()),
+      // What is on this phone is here within a moment, without the dice.
+      child: TweenAnimationBuilder(
+        tween: Tween<double>(begin: 0, end: 1),
+        duration: Motion.of(context).turn,
+        curve: const Interval(.5, 1),
+        builder: (_, shown, child) => Opacity(opacity: shown, child: child),
+        child: const Center(child: RollingDice()),
+      ),
     ),
   );
 }

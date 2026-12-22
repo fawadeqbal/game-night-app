@@ -87,14 +87,10 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('the top bar is plain with less to draw', (tester) async {
-    Widget page({required bool isLight}) => _app(
-      GamePage(title: 'Page', onBack: () {}, child: const Text('Text')),
-      isLight: isLight,
+  testWidgets('the top bar blurs nothing', (tester) async {
+    await tester.pumpWidget(
+      _app(GamePage(title: 'Page', onBack: () {}, child: const Text('Text'))),
     );
-    await tester.pumpWidget(page(isLight: false));
-    expect(find.byType(BackdropFilter), findsOneWidget);
-    await tester.pumpWidget(page(isLight: true));
     expect(find.byType(BackdropFilter), findsNothing);
   });
 

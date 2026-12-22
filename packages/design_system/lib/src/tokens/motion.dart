@@ -32,6 +32,10 @@ final class Motion {
   /// How long something that takes [time] in a game takes here.
   Duration paced(Duration time) => time * _pace;
 
+  /// From one screen to the next, and back, which is quicker still.
+  static const open = Duration(milliseconds: 220);
+  static const close = Duration(milliseconds: 160);
+
   /// Button press: transform .12 s.
   Duration get press => _d(120);
 

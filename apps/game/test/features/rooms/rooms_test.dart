@@ -47,6 +47,19 @@ void main() {
       });
     }
 
+    testWidgets('opened again shows at once what it had', (tester) async {
+      fakes.rooms.openOnes = [openRoom('AAA222')];
+      final app = await start(tester, '/open');
+      await app.back();
+      final wait = fakes.rooms.wait = Completer();
+      fakes.rooms.openOnes = [];
+      await app.open('/open');
+      expect(find.text("Sara's table"), findsOne);
+      wait.complete();
+      await tester.pumpAndSettle();
+      expect(find.text("Sara's table"), findsNothing);
+    });
+
     testWidgets('a tab shows the rooms of its game', (tester) async {
       fakes.rooms.openOnes = [
         openRoom('AAA222'),

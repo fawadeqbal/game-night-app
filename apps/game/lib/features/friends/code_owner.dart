@@ -14,6 +14,9 @@ final class CodeOwner extends LiveNotifier<Person?> {
   final String code;
 
   @override
+  Object get about => (runtimeType, code);
+
+  @override
   Future<Result<Person?>> ask() =>
       ref.read(servicesProvider).friends.byCode(code);
 }

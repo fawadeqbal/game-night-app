@@ -1,8 +1,13 @@
+import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Tap handling shared by every button: tracks the pressed state, ignores
 /// taps when disabled, and gives the semantics a screen reader needs.
+///
+/// It looks pressed in the very next picture after a finger comes down. A
+/// [GestureDetector] in a list only says so 100 ms later, or not at all after
+/// a quick tap, and a button that waits that long feels slow.
 /// Each button draws its own pressed look from [builder].
 class Pressable extends StatefulWidget {
   const Pressable({
@@ -24,10 +29,35 @@ class Pressable extends StatefulWidget {
 }
 
 class _PressableState extends State<Pressable> {
-  bool _pressed = false;
+  /// The finger that is on some button. One inside another keeps the outer
+  /// one still.
+  static int? _taken;
 
-  void _set(bool v) {
-    if (widget.onTap != null && v != _pressed) setState(() => _pressed = v);
+  bool _pressed = false;
+  Offset _downAt = Offset.zero;
+
+  void _down(PointerDownEvent event) {
+    if (widget.onTap == null || _taken == event.pointer) return;
+    _taken = event.pointer;
+    _downAt = event.position;
+    setState(() => _pressed = true);
+  }
+
+  /// The finger scrolls.
+  void _move(PointerMoveEvent event) {
+    if (_pressed && (event.position - _downAt).distance > kTouchSlop) {
+      setState(() => _pressed = false);
+    }
+  }
+
+  /// However quick the tap, it was seen in one picture at least.
+  void _release(PointerEvent _) {
+    if (!_pressed) return;
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) {
+        if (mounted && _pressed) setState(() => _pressed = false);
+      })
+      ..ensureVisualUpdate();
   }
 
   @override
@@ -37,19 +67,23 @@ class _PressableState extends State<Pressable> {
     label: widget.label,
     excludeSemantics: true,
     onTap: widget.onTap,
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTapDown: (_) => _set(true),
-      onTapUp: (_) => _set(false),
-      onTapCancel: () => _set(false),
-      onTap: widget.onTap,
-      child: widget.builder(context, pressed: _pressed),
+    child: Listener(
+      onPointerDown: _down,
+      onPointerMove: _move,
+      onPointerUp: _release,
+      onPointerCancel: _release,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        child: widget.builder(context, pressed: _pressed),
+      ),
     ),
   );
 }
 
 /// Slides [child] down by [depth] while pressed, like the web's
-/// `:active{transform:translateY(..)}`. No movement with reduced motion.
+/// `:active{transform:translateY(..)}`. It goes down at once and comes back
+/// gently. No movement with reduced motion.
 class PressShift extends StatelessWidget {
   const PressShift({
     required this.pressed,
@@ -68,7 +102,7 @@ class PressShift extends StatelessWidget {
   Widget build(BuildContext context) {
     final motion = Motion.of(context);
     return AnimatedContainer(
-      duration: duration ?? motion.press,
+      duration: pressed ? Duration.zero : duration ?? motion.press,
       transform: Matrix4.translationValues(
         0,
         pressed && !motion.isReduced ? depth : 0,

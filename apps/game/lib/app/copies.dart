@@ -32,11 +32,41 @@ final class CopyView<T> {
       CopyView(value: value, failure: failure, isKnown: isKnown);
 }
 
+/// The last answers of this visit, by what was asked. A screen that opens
+/// again starts with what it showed before, while it asks anew.
+final _seenProvider = Provider<Map<Object, CopyView<Object?>>>((ref) {
+  ref.watch(accountProvider.select((account) => account?.id));
+  return {};
+});
+
+mixin _Remembers<T> on Notifier<CopyView<T>> {
+  /// What this asks for.
+  Object get about;
+
+  CopyView<T> get _start {
+    final seen = ref.watch(_seenProvider);
+    listenSelf((_, now) {
+      if (now.isKnown) {
+        seen[about] = CopyView<T>(value: now.value, isKnown: true);
+      }
+    });
+    return switch (seen[about]) {
+      final CopyView<T> last => last,
+      _ => CopyView<T>(),
+    };
+  }
+}
+
 /// Something a screen keeps asking for while it is open. What was there stays
 /// until the next answer. The one way for a screen to follow what the phone
 /// keeps no copy of.
-abstract class LiveNotifier<T> extends Notifier<CopyView<T>> {
+abstract class LiveNotifier<T> extends Notifier<CopyView<T>>
+    with _Remembers<T> {
   Timer? _next;
+
+  /// Those that ask about one of many add which one.
+  @override
+  Object get about => runtimeType;
 
   /// How often. Null asks once, and again when told to.
   Duration? get every => null;
@@ -45,13 +75,13 @@ abstract class LiveNotifier<T> extends Notifier<CopyView<T>> {
 
   @override
   CopyView<T> build() {
-    ref.watch(accountProvider.select((account) => account?.id));
+    final start = _start;
     ref.onDispose(() => _next?.cancel());
     if (ref.watch(isOnlineProvider) && ref.watch(isVisibleProvider)) {
       _next = Timer(Duration.zero, refresh);
-      return stateOrNull ?? CopyView<T>();
+      return start;
     }
-    return stateOrNull ?? CopyView<T>(failure: const NetworkFailure('offline'));
+    return start.failed(const NetworkFailure('offline'));
   }
 
   Future<void> refresh() async {
@@ -70,15 +100,18 @@ abstract class LiveNotifier<T> extends Notifier<CopyView<T>> {
 /// Shows the copy on this phone at once, and asks the server when a screen
 /// opens and when the connection is back. The one way for a screen to follow
 /// a [Kept].
-final class CopyNotifier<T> extends Notifier<CopyView<T>> {
-  CopyNotifier(this._of);
+final class CopyNotifier<T> extends Notifier<CopyView<T>> with _Remembers<T> {
+  CopyNotifier(this._of, this.about);
+
+  @override
+  final Object about;
 
   final Kept<T> Function(Services services) _of;
   late Kept<T> _kept;
 
   @override
   CopyView<T> build() {
-    ref.watch(accountProvider.select((account) => account?.id));
+    final start = _start;
     _kept = _of(ref.watch(servicesProvider));
     final copies = _kept.watch().listen((copy) {
       if (copy != null) state = CopyView(value: copy.value, isKnown: true);
@@ -90,7 +123,7 @@ final class CopyNotifier<T> extends Notifier<CopyView<T>> {
       ..listen(isOnlineProvider, (_, isOnline) {
         if (isOnline) unawaited(refresh());
       });
-    return CopyView<T>();
+    return start;
   }
 
   Future<void> refresh() async {
@@ -106,14 +139,15 @@ typedef CopyProvider<T> = NotifierProvider<CopyNotifier<T>, CopyView<T>>;
 
 /// Follows [of] while a screen shows it.
 CopyProvider<T> copyProvider<T>(Kept<T> Function(Services services) of) =>
-    NotifierProvider.autoDispose(() => CopyNotifier<T>(of));
+    NotifierProvider.autoDispose(() => CopyNotifier<T>(of, of));
 
 /// The same, for one of many, such as a month.
 CopyProvider<T> Function(A about) copyProviderFamily<T, A>(
   Kept<T> Function(Services services, A about) of,
 ) => NotifierProvider.autoDispose
     .family<CopyNotifier<T>, CopyView<T>, A>(
-      (about) => CopyNotifier<T>((services) => of(services, about)),
+      (about) =>
+          CopyNotifier<T>((services) => of(services, about), (of, about)),
     )
     .call;
 
