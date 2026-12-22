@@ -29,6 +29,7 @@ final class Services {
     required this.ongoing,
     required this.seasons,
     required this.tournaments,
+    required this.weeklyCups,
     required this.clubs,
     required this.outbox,
     required this.settings,
@@ -37,6 +38,7 @@ final class Services {
     required this.keepAwake,
     required this.sharing,
     required this.photos,
+    required this.timeZone,
     this.saved = const {},
     this.isSmallPhone = false,
     this.clock = const SystemClock(),
@@ -62,6 +64,7 @@ final class Services {
   final OngoingRepository ongoing;
   final SeasonsRepository seasons;
   final TournamentsRepository tournaments;
+  final WeeklyCupsRepository weeklyCups;
   final ClubsRepository clubs;
   final Outbox outbox;
   final LocalSettings settings;
@@ -82,6 +85,9 @@ final class Services {
   /// With little memory: it starts with less to draw.
   final bool isSmallPhone;
   final PhotoPicker photos;
+
+  /// Where the phone is by its clock, such as "Asia/Karachi".
+  final Future<String> Function() timeZone;
 }
 
 final servicesProvider = Provider<Services>(

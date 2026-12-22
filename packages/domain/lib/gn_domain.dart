@@ -52,3 +52,4 @@ export 'src/tournaments/cup_prize.dart';
 export 'src/tournaments/match_end.dart';
 export 'src/tournaments/tournament.dart';
 export 'src/tournaments/tournaments_repository.dart';
+export 'src/tournaments/weekly_cup.dart';

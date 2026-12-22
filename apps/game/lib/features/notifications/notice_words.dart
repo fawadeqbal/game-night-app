@@ -39,6 +39,12 @@ extension NoticeWords on AppLocalizations {
         title: noticeCupDone(title),
         body: name is String ? noticeCupChampion(name) : noticeCupDoneBody,
       ),
+      ('weekly_missed', _, final String title) => (
+        title: noticeWeekMissed(title),
+        body: line.data['paused'] == true
+            ? noticeWeekPausedBody
+            : noticeWeekMissedBody,
+      ),
       ('stash', _, _) => (
         title: _reward('${line.data['source']}'),
         body: _worth(line.data) ?? noticeClaimInStash,

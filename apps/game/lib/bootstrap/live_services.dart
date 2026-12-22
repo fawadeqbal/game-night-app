@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
@@ -33,6 +34,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     sharing: const PhoneSharing(),
     photos: PhonePhotoPicker(),
     isSmallPhone: isSmallPhone(),
+    timeZone: () async => (await FlutterTimezone.getLocalTimezone()).identifier,
     nearby: EveryWay([
       WifiTransport(PhoneLocalNetwork()),
       if (Platform.isAndroid) RadioTransport(const PhoneNearbyRadio()),
@@ -52,6 +54,7 @@ Future<Services> servicesOver(
   required Sharing sharing,
   required PhotoPicker photos,
   bool isSmallPhone = false,
+  required Future<String> Function() timeZone,
   required NearbyTransport nearby,
   required Future<void> Function({required bool on}) keepAwake,
 }) async {
@@ -82,6 +85,7 @@ Future<Services> servicesOver(
     ongoing: SupabaseOngoingRepository(backend),
     seasons: SupabaseSeasonsRepository(backend),
     tournaments: SupabaseTournamentsRepository(backend),
+    weeklyCups: SupabaseWeeklyCupsRepository(backend),
     clubs: SupabaseClubsRepository(backend),
     outbox: sync.outbox,
     settings: settings,
@@ -91,6 +95,7 @@ Future<Services> servicesOver(
     sharing: sharing,
     photos: photos,
     isSmallPhone: isSmallPhone,
+    timeZone: timeZone,
     keepAwake: keepAwake,
     refresh: ({all = false}) async {
       final copies = all ? engine.syncAll() : engine.syncStale();

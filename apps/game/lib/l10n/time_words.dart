@@ -20,6 +20,13 @@ extension TimeWords on AppLocalizations {
       '${DateFormat.MMMEd(localeName).format(time.toLocal())}, '
       '${timeOfDay(time)}';
 
+  /// Such as "Every Friday at 8:00 PM".
+  String everyWeekAt(DateTime time) => weekAt(weekdayOf(time), timeOfDay(time));
+
+  /// Such as "Friday".
+  String weekdayOf(DateTime time) =>
+      DateFormat.EEEE(localeName).format(time.toLocal());
+
   /// Such as "9h 59m", for something to wait for. Never less than a minute.
   String waitFor(Duration left) => switch (left.inHours) {
     >= Duration.hoursPerDay => timeDaysHours(

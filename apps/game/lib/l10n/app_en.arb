@@ -6724,5 +6724,81 @@
   "leaveLocalNote": "Save it to carry on another time, or end it now.",
   "saveAndLeave": "Save and leave",
   "tapAgainEnd": "Tap again to end it",
-  "gameEnded": "The game is ended"
+  "gameEnded": "The game is ended",
+  "weekEvery": "Every week",
+  "weekAt": "Every {day} at {time}",
+  "@weekAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weekOnce": "Only this once",
+  "weekMake": "Repeat",
+  "weekAsk": "Play this every week?",
+  "weekAskBody": "Every {day} at {time} a new tournament like this one starts by itself. Three days before, everyone who played gets an invite. You can pause or stop it whenever you like.",
+  "@weekAskBody": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weekClub": "Invite the whole club every week",
+  "weekFree": "A weekly cup is free to join. Take the entry fee off first.",
+  "weekStart": "Play every week",
+  "weekMade": "It now comes back every week",
+  "weekNext": "Next: {when}",
+  "@weekNext": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "weekPaused": "Paused",
+  "weekPausedBody": "Nothing new opens until you turn it on again.",
+  "weekBy": "Organised by {name}",
+  "@weekBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weekForClub": "{club} is invited every week",
+  "@weekForClub": {
+    "placeholders": {
+      "club": {
+        "type": "String"
+      }
+    }
+  },
+  "weekChampions": "Past champions",
+  "weekNoChampions": "Nobody yet. The first champion shows here.",
+  "weekPause": "Pause",
+  "weekResume": "Turn on again",
+  "weekStop": "Stop for good",
+  "weekStopSure": "Tap again to stop it",
+  "weekStopped": "It no longer comes back",
+  "weekInvites": "Invite me every week",
+  "weekOpen": "Open this week's",
+  "weekSee": "See",
+  "noticeWeekMissed": "{title} didn't have enough players",
+  "@noticeWeekMissed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeWeekMissedBody": "It's back next week.",
+  "noticeWeekPausedBody": "That was four weeks in a row, so it's paused. Turn it on again when you like."
 }

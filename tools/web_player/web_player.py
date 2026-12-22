@@ -70,7 +70,13 @@ def host(page):
 def join(page, code):
     page.goto(f'{page.site}/index.html#/join/{code}')
     page.click('#jb')
-    page.wait_for_selector('.codebig')
+    try:
+        page.wait_for_selector('.codebig', timeout=6_000)
+    except TimeoutError:
+        # The page was drawn again under the tap, so tap again, as anyone would.
+        if page.is_visible('#jb'):
+            page.click('#jb')
+        page.wait_for_selector('.codebig')
 
 
 def quick(page):

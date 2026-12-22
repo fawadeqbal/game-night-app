@@ -35,3 +35,4 @@ export 'src/sync/local_outbox.dart';
 export 'src/sync/player_sync.dart';
 export 'src/sync/sync_engine.dart';
 export 'src/tournaments/supabase_tournaments_repository.dart';
+export 'src/tournaments/supabase_weekly_cups_repository.dart';
