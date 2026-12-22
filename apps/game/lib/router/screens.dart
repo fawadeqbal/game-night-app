@@ -74,7 +74,10 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.nearby => NearbyGate(widget.argument),
     AppScreen.rules => const HowToScreen(),
     AppScreen.join => switch (widget.argument) {
-      final code? => JoinScreen(JoinCode.of(code)),
+      final asked? => JoinScreen(
+        JoinCode.of(asked.split('-').first),
+        place: int.tryParse(asked.split('-').last),
+      ),
       null => NotReadyScreen(screen),
     },
     AppScreen.room => switch (widget.argument) {

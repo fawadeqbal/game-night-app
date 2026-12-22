@@ -197,10 +197,10 @@ class _Friends extends ConsumerStatefulWidget {
 
 class _FriendsState extends ConsumerState<_Friends> {
   /// By seat, made when a seat is first shown.
-  final _names = <int, TextEditingController>{};
+  final _typed = <int, TextEditingController>{};
 
   TextEditingController _nameOf(int seat) =>
-      _names[seat] ??= TextEditingController(
+      _typed[seat] ??= TextEditingController(
         text:
             ref.read(localSetupProvider).names[seat] ??
             _defaultName(
@@ -212,11 +212,38 @@ class _FriendsState extends ConsumerState<_Friends> {
 
   @override
   void dispose() {
-    for (final name in _names.values) {
+    for (final name in _typed.values) {
       name.dispose();
     }
     super.dispose();
   }
+
+  Widget _names(String label, List<int> seats) => LabeledField(
+    isLarge: true,
+    label: label,
+    child: Column(
+      spacing: Space.x8,
+      children: [
+        for (final seat in seats)
+          NumberedRow(
+            key: ValueKey(seat),
+            number: seat + 1,
+            child: GameField(
+              isBare: true,
+              label: AppLocalizations.of(context).playerNumber('${seat + 1}'),
+              controller: _nameOf(seat),
+              maxLength: 20,
+              capitalization: TextCapitalization.words,
+              action: seat == seats.last
+                  ? TextInputAction.done
+                  : TextInputAction.next,
+              onChanged: (name) =>
+                  ref.read(localSetupProvider.notifier).setName(seat, name),
+            ),
+          ),
+      ],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -238,31 +265,14 @@ class _FriendsState extends ConsumerState<_Friends> {
             value: count,
             onChanged: setup.setFriends,
           ),
-        LabeledField(
-          isLarge: true,
-          label: words.playerNames,
-          child: Column(
-            spacing: Space.x8,
-            children: [
-              for (var seat = 0; seat < count; seat++)
-                NumberedRow(
-                  key: ValueKey(seat),
-                  number: seat + 1,
-                  child: GameField(
-                    isBare: true,
-                    label: words.playerNumber('${seat + 1}'),
-                    controller: _nameOf(seat),
-                    maxLength: 20,
-                    capitalization: TextCapitalization.words,
-                    action: seat == count - 1
-                        ? TextInputAction.done
-                        : TextInputAction.next,
-                    onChanged: (name) => setup.setName(seat, name),
-                  ),
-                ),
-            ],
-          ),
-        ),
+        if (widget.rules.hasTeams)
+          // Partners sit opposite, so they take turns with the others.
+          for (final team in const [0, 1])
+            _names(words.teamNumber('${team + 1}'), [
+              for (var seat = team; seat < count; seat += 2) seat,
+            ])
+        else
+          _names(words.playerNames, [for (var s = 0; s < count; s++) s]),
       ],
     );
   }

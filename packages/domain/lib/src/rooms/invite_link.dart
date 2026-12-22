@@ -3,8 +3,16 @@
 abstract final class InviteLink {
   static const site = 'https://play.fawadiqbal.dev';
 
-  /// Straight into a room.
-  static String room(String code) => '$site/join/$code/';
+  static const _place = 'place';
+
+  /// Straight into a room. With a [place], into that seat of a team game, if
+  /// it is still free.
+  static String room(String code, {int? place}) =>
+      '$site/join/$code/${place == null ? '' : '?$_place=$place'}';
+
+  /// The seat in a link made by [room].
+  static int? placeIn(Uri link) =>
+      int.tryParse(link.queryParameters[_place] ?? '');
 
   /// The scorecard of a finished game.
   static String game(String id) => '$site/game/$id/';

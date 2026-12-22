@@ -11,6 +11,7 @@ void main() {
     '$site/room/ABC123': '/room/ABC123',
     '$site/invite/K7': '/r/K7',
     'https://play.fawadiqbal.dev/join/ABC123/': '/join/ABC123',
+    'https://play.fawadiqbal.dev/join/ABC123/?place=2': '/join/ABC123-2',
     'https://play.fawadiqbal.dev/t/ABC123/': '/t/ABC123',
     '$site/#/join/ABC123': '/join/ABC123',
     '/invite': '/invite',

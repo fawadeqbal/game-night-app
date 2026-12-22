@@ -151,4 +151,10 @@ sealed class GameRules with _$GameRules {
       'timer': timer,
     },
   };
+
+  /// Partners sit opposite in 4-player Carrom.
+  bool get hasTeams => switch (this) {
+    CarromRules(:final players) => players == 4,
+    _ => false,
+  };
 }
