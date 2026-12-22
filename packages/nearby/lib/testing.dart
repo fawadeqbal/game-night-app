@@ -128,3 +128,63 @@ final class _PretendLine implements NearbyLine {
     _other._break();
   }
 }
+
+/// Phones to hold close, without Bluetooth.
+final class PretendBump implements ProximityFinder {
+  NearbyAccess allowed = NearbyAccess.mustAsk;
+
+  /// What the player says when asked.
+  NearbyAccess answer = NearbyAccess.ready;
+
+  /// The card others see. Null while it isn't looking.
+  CloseCard? shown;
+  final told = <(ClosePhone, NearbyNote)>[];
+
+  /// Nothing arrives at the other phones.
+  bool isDead = false;
+
+  var _phones = <ClosePhone>[];
+  StreamController<Result<List<ClosePhone>>>? _around;
+  final _notes = StreamController<(ClosePhone, NearbyNote)>.broadcast();
+  final _bumps = StreamController<ClosePhone>.broadcast();
+
+  /// Holds [phones] next to this one, and takes away the others.
+  void hold(List<ClosePhone> phones) => _around?.add(Ok(_phones = phones));
+
+  void bump(ClosePhone phone) => _bumps.add(phone);
+
+  void say(ClosePhone phone, NearbyNote note) => _notes.add((phone, note));
+
+  @override
+  Future<NearbyAccess> access() async => allowed;
+  @override
+  Future<NearbyAccess> askAccess() async => allowed = answer;
+  @override
+  Stream<(ClosePhone, NearbyNote)> get notes => _notes.stream;
+  @override
+  Stream<ClosePhone> get bumps => _bumps.stream;
+
+  @override
+  Stream<Result<List<ClosePhone>>> around(CloseCard card) {
+    late final StreamController<Result<List<ClosePhone>>> around;
+    around = StreamController(
+      onListen: () {
+        _around = around;
+        shown = card;
+        around.add(Ok(_phones));
+      },
+      onCancel: () {
+        if (_around == around) shown = null;
+        unawaited(around.close());
+      },
+    );
+    return around.stream;
+  }
+
+  @override
+  Future<bool> tell(ClosePhone phone, NearbyNote note) async {
+    if (isDead) return false;
+    told.add((phone, note));
+    return true;
+  }
+}

@@ -30,6 +30,7 @@ final class Services {
     required this.voiceServers,
     required this.voicePhone,
     required this.nearby,
+    required this.proximity,
     required this.ongoing,
     required this.seasons,
     required this.tournaments,
@@ -70,6 +71,9 @@ final class Services {
 
   /// Friends in the same place, without the server.
   final NearbyTransport nearby;
+
+  /// The friend whose phone is held next to this one.
+  final ProximityFinder proximity;
   final OngoingRepository ongoing;
   final SeasonsRepository seasons;
   final TournamentsRepository tournaments;

@@ -6,6 +6,7 @@ import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/graphics.dart';
 import 'package:game_night/app/looks.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/bump/bump.dart';
 import 'package:game_night/features/safety/silenced_sheet.dart';
 import 'package:game_night/features/settings/account_card.dart';
 import 'package:game_night/features/settings/help_pages.dart';
@@ -198,13 +199,25 @@ class _FairPlay extends StatelessWidget {
   }
 }
 
-class _Players extends StatelessWidget {
+class _Players extends ConsumerWidget {
   const _Players();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
+    final canBump = switch (ref.watch(bumpAccessProvider).value) {
+      null || NearbyAccess.missing => false,
+      _ => true,
+    };
     return _Section(words.players, [
+      if (canBump)
+        ChoiceField(
+          label: words.bumpTitle,
+          value: ref.watch(bumpOnProvider),
+          options: {true: words.on, false: words.off},
+          note: words.bumpPrivacy,
+          onChanged: (isOn) => unawaited(chooseBump(ref, isOn: isOn)),
+        ),
       GameButton(
         label: words.safetyList,
         kind: GameButtonKind.soft,

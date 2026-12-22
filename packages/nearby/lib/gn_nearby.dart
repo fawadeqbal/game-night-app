@@ -2,6 +2,7 @@
 /// ask the server. Nothing here knows how the phones reach each other.
 library;
 
+export 'src/bump_deal.dart';
 export 'src/every_way.dart';
 export 'src/nearby_guest.dart';
 export 'src/nearby_host.dart';

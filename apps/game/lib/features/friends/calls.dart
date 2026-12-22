@@ -56,7 +56,7 @@ final class Calls extends Notifier<List<Call>> {
   static const _pause = Duration(minutes: 2);
 
   /// Where nothing may cover the screen.
-  static const _quiet = {
+  static const quiet = {
     null,
     AppScreen.login,
     AppScreen.save,
@@ -98,7 +98,7 @@ final class Calls extends Notifier<List<Call>> {
   List<Call> _next(List<Call> shown, {List<Ongoing>? going}) {
     final here = ref.read(hereProvider);
     final screen = AppScreen.at(here);
-    if (_quiet.contains(screen)) {
+    if (quiet.contains(screen)) {
       _forget(here);
       return const [];
     }

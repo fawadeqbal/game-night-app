@@ -6,6 +6,7 @@ import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
+import 'package:game_night/bootstrap/phone_close_radio.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
 import 'package:game_night/bootstrap/phone_local_network.dart';
 import 'package:game_night/bootstrap/phone_memory.dart';
@@ -45,6 +46,7 @@ Future<Services> liveServices(CrashReporter crash) async {
       WifiTransport(PhoneLocalNetwork()),
       if (Platform.isAndroid) RadioTransport(const PhoneNearbyRadio()),
     ]),
+    proximity: BluetoothFinder(const PhoneCloseRadio()),
     keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
   );
 }
@@ -64,6 +66,7 @@ Future<Services> servicesOver(
   required VoicePhone voicePhone,
   required Future<String> Function() timeZone,
   required NearbyTransport nearby,
+  required ProximityFinder proximity,
   required Future<void> Function({required bool on}) keepAwake,
 }) async {
   final backend = Backend.connect(config, copies: LocalCopies(database));
@@ -92,6 +95,7 @@ Future<Services> servicesOver(
     voiceServers: SupabaseVoiceServersRepository(backend),
     voicePhone: voicePhone,
     nearby: nearby,
+    proximity: proximity,
     ongoing: SupabaseOngoingRepository(backend),
     seasons: SupabaseSeasonsRepository(backend),
     tournaments: SupabaseTournamentsRepository(backend),

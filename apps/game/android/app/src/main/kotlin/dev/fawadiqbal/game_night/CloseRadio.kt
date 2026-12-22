@@ -21,6 +21,10 @@ import android.bluetooth.le.ScanFilter
 import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
 import android.content.pm.PackageManager
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.location.LocationManager
 import android.os.Build
 import android.os.Handler
@@ -31,10 +35,12 @@ import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.util.UUID
+import kotlin.math.abs
 
 /**
  * Bluetooth for `phone_close_radio.dart`: this phone shows a code, sees the
- * codes of others and how strong they are, and hands them a few bytes.
+ * codes of others and how strong they are, and hands them a few bytes. It also
+ * feels when the phone is knocked.
  *
  * It decides nothing. `CloseRadio.swift` does the same on an iPhone, and the
  * two understand each other: an iPhone can only show its code as a name.
@@ -48,11 +54,13 @@ class CloseRadio(
     private val events = EventChannel(messenger, "game_night/close_radio/events")
     private val manager = activity.getSystemService(BluetoothManager::class.java)
     private val main = Handler(Looper.getMainLooper())
+    private val motion = activity.getSystemService(SensorManager::class.java)
     private var sink: EventChannel.EventSink? = null
 
     private var server: BluetoothGattServer? = null
     private var showing: AdvertiseCallback? = null
     private var isLooking = false
+    private val knocks = Knocks { tell("what" to "knocked") }
     private val phones = mutableMapOf<String, BluetoothDevice>()
     private val links = mutableMapOf<String, Link>()
 
@@ -162,6 +170,7 @@ class CloseRadio(
                 ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
             bluetooth.bluetoothLeScanner.startScan(listOf(filter), settings, seen)
             isLooking = true
+            motion?.let { it.registerListener(knocks, it.getDefaultSensor(Sensor.TYPE_ACCELEROMETER), EVERY) }
         }
         showing?.let { bluetooth.bluetoothLeAdvertiser.stopAdvertising(it) }
         val shown =
@@ -189,6 +198,7 @@ class CloseRadio(
     }
 
     private fun rest() {
+        motion?.unregisterListener(knocks)
         links.values.toList().forEach(Link::close)
         links.clear()
         phones.clear()
@@ -363,5 +373,37 @@ class CloseRadio(
         /** Enough for the most that Dart hands over at once, 150 bytes. */
         const val ROOM = 247
         const val PATIENCE = 6000L
+
+        /** Microseconds between two looks at the motion sensor. */
+        const val EVERY = 10_000
+    }
+}
+
+/**
+ * A knock is over in a moment: the push on the phone changes a lot from one
+ * look to the next. Walking and turning a phone change it slowly.
+ */
+private class Knocks(private val onKnock: () -> Unit) : SensorEventListener {
+    private val last = FloatArray(3)
+    private var looks = 0
+    private var restUntil = 0L
+
+    override fun onSensorChanged(event: SensorEvent) {
+        val jump = (0..2).maxOf { abs(event.values[it] - last[it]) }
+        event.values.copyInto(last, endIndex = 3)
+        // The first look has nothing before it.
+        if (looks++ == 0 || jump < HARD || event.timestamp < restUntil) return
+        restUntil = event.timestamp + REST
+        onKnock()
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) = Unit
+
+    private companion object {
+        /** In m/s², 0.7 g. */
+        const val HARD = 7f
+
+        /** Nanoseconds. The same knock shakes the phone for a while. */
+        const val REST = 700_000_000L
     }
 }

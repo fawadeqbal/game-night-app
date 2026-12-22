@@ -6887,5 +6887,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bumpTitle": "Bump to play",
+  "bumpNote": "Hold two phones together and you are at one table. Your friend needs this on too.",
+  "bumpPrivacy": "Your name is only shown to phones held close to yours.",
+  "bumpTurnOn": "Turn on",
+  "bumpReady": "It is on. Knock your phones together gently.",
+  "bumpAllow": "Allow Bluetooth",
+  "bumpMustAllow": "The app needs Bluetooth to see the phone next to yours.",
+  "bumpRefused": "Bluetooth is not allowed for this app. You can change that in the phone's settings.",
+  "bumpBluetoothOff": "Turn on Bluetooth, and Location on older phones.",
+  "bumpIsClose": "Right next to you",
+  "bumpMet": "You and {name}",
+  "@bumpMet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bumpPick": "Pick a game to play together.",
+  "bumpWants": "{name} wants to play {game}.",
+  "@bumpWants": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bumpPlay": "Play {game}",
+  "@bumpPlay": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "bumpWaiting": "Waiting for {name} to say yes…",
+  "@bumpWaiting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bumpOpening": "Getting your table ready…",
+  "bumpSaidNo": "{name} said not now.",
+  "@bumpSaidNo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bumpLost": "{name}'s phone did not answer. Hold them together once more.",
+  "@bumpLost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bumpGame": "Which game?"
 }

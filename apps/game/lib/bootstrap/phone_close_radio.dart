@@ -31,6 +31,7 @@ final class PhoneCloseRadio implements CloseRadio {
           event['strength']! as int,
         ),
         'heard' => CloseHeard(event['bytes']! as Uint8List),
+        'knocked' => const CloseKnocked(),
         _ => null,
       };
 

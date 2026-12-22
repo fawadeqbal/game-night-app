@@ -22,6 +22,11 @@ final class CloseHeard extends CloseEvent {
   final Uint8List bytes;
 }
 
+/// Something knocked against this phone just now, perhaps another phone.
+final class CloseKnocked extends CloseEvent {
+  const CloseKnocked();
+}
+
 /// Bluetooth as both Android and iPhone have it: a phone shows eight letters,
 /// sees those of others, and hands them a few bytes at a time.
 abstract interface class CloseRadio {

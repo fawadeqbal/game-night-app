@@ -7,6 +7,7 @@ import 'package:game_night/app/life.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/bump/bump_card.dart';
 import 'package:game_night/features/games/pick_game_page.dart';
 import 'package:game_night/features/nearby/nearby_code_sheet.dart';
 import 'package:game_night/features/nearby/nearby_kept.dart';
@@ -182,6 +183,7 @@ class _TablesState extends ConsumerState<_Tables> {
                 around == null ? words.nearbyLooking : words.nearbyNone,
               ),
             ),
+          const BumpCard(),
           const _Access(),
           GameCard(
             child: Column(

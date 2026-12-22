@@ -84,6 +84,7 @@ abstract final class LocalStack {
     voicePhone: FakeVoicePhone(),
     timeZone: () async => 'Asia/Karachi',
     nearby: PretendAir(),
+    proximity: PretendBump(),
     keepAwake: ({required on}) async {},
   );
 }
