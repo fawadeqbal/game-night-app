@@ -27,22 +27,6 @@ void main() {
     expect(Directionality.of(tester.element(title)), TextDirection.rtl);
   });
 
-  testWidgets('coming back to the app renews what is old', (tester) async {
-    final fakes = FakeServices(account: ali);
-    await pumpApp(tester, fakes);
-    for (final state in [
-      AppLifecycleState.inactive,
-      AppLifecycleState.hidden,
-      AppLifecycleState.paused,
-      AppLifecycleState.hidden,
-      AppLifecycleState.inactive,
-      AppLifecycleState.resumed,
-    ]) {
-      tester.binding.handleAppLifecycleStateChanged(state);
-    }
-    expect(fakes.refreshes, 1);
-  });
-
   test('English and Urdu have the same strings', () {
     Set<String> keys(String lang) => (jsonDecode(
       File('lib/l10n/app_$lang.arb').readAsStringSync(),

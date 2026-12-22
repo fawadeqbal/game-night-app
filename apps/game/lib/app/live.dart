@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/life.dart';
 import 'package:game_night/app/services.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -20,11 +21,27 @@ final class IsOnlineNotifier extends Notifier<bool> {
   }
 }
 
+/// Whether the app has been in the background for a while.
+final _isAwayProvider = NotifierProvider<_IsAway, bool>(_IsAway.new);
+
+final class _IsAway extends Notifier<bool> {
+  static const _after = Duration(seconds: 30);
+
+  @override
+  bool build() {
+    if (ref.watch(isVisibleProvider)) return false;
+    final leaving = Timer(_after, () => state = true);
+    ref.onDispose(leaving.cancel);
+    return false;
+  }
+}
+
 /// Everyone who has the game open. Null until it is known. The app listens as
-/// long as someone is signed in, which is what makes them online to others.
+/// long as someone is signed in and looking, which is what makes them online to
+/// others. A quick look at another app doesn't count as leaving.
 final onlineProvider = StreamProvider<Online?>((ref) {
   final id = ref.watch(accountProvider.select((account) => account?.id));
-  return id == null
+  return id == null || ref.watch(_isAwayProvider)
       ? Stream.value(null)
       : ref.watch(servicesProvider).online.watch();
 });
@@ -51,8 +68,11 @@ final class TrafficNotifier extends Notifier<List<GameTraffic>?> {
       ..onDispose(() => _next?.cancel());
     // A new build starts over.
     _isSoon = false;
-    if (ref.watch(isOnlineProvider)) unawaited(Future(_ask));
-    return null;
+    _next = null;
+    if (ref.watch(isOnlineProvider) && ref.watch(isVisibleProvider)) {
+      unawaited(Future(_ask));
+    }
+    return stateOrNull;
   }
 
   void _soon() {

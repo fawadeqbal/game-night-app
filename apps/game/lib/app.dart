@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/life.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/looks.dart';
 import 'package:game_night/app/services.dart';
@@ -24,26 +25,18 @@ class GameNightApp extends ConsumerStatefulWidget {
 }
 
 class _GameNightAppState extends ConsumerState<GameNightApp> {
-  /// Coming back to the app renews what is old.
-  late final _life = AppLifecycleListener(
-    onResume: () {
-      unawaited(ref.read(servicesProvider).refresh());
-      ref.invalidate(ongoingProvider);
-    },
-  );
-
   @override
   void initState() {
     super.initState();
-    _life;
-    // Listening is what shows this player as online.
-    ref.listenManual(onlineProvider, (_, _) {});
-  }
-
-  @override
-  void dispose() {
-    _life.dispose();
-    super.dispose();
+    ref
+      // Listening is what shows this player as online.
+      ..listenManual(onlineProvider, (_, _) {})
+      // Coming back to the app renews what is old.
+      ..listenManual(isVisibleProvider, (_, isVisible) {
+        if (!isVisible) return;
+        unawaited(ref.read(servicesProvider).refresh());
+        ref.invalidate(ongoingProvider);
+      });
   }
 
   @override

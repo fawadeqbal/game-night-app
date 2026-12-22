@@ -8,6 +8,7 @@ import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 /// Opens what is kept on the phone, signs the player back in and starts the
 /// sync. Nothing here waits for the network, so the app opens as fast
@@ -45,6 +46,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     saved: await settings.all(),
     connectivity: connectivity,
     clock: clock,
+    keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
     refresh: () async {
       await (clock.sync(), engine.syncStale()).wait;
     },

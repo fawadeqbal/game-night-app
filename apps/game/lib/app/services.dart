@@ -25,6 +25,7 @@ final class Services {
     required this.settings,
     required this.connectivity,
     required this.refresh,
+    required this.keepAwake,
     this.saved = const {},
     this.clock = const SystemClock(),
   });
@@ -51,6 +52,9 @@ final class Services {
 
   /// Renews what is old. For when the app comes to the front.
   final Future<void> Function() refresh;
+
+  /// Whether the phone's screen stays on by itself.
+  final Future<void> Function({required bool on}) keepAwake;
 }
 
 final servicesProvider = Provider<Services>(
