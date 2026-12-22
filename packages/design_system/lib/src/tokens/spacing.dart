@@ -43,5 +43,4 @@ abstract final class Surfaces {
   static const double sheetMaxWidth = 520;
 
   /// A sheet is at most this share of the screen height.
-  static const double sheetMaxHeight = .88;
 }

@@ -8,6 +8,7 @@ extension ScreenNames on AppLocalizations {
     AppScreen.save => titleSave,
     AppScreen.settings => settings,
     AppScreen.fair => titleFair,
+    AppScreen.rules => titleRules,
     AppScreen.notifications => titleNotifications,
     AppScreen.play => play,
     AppScreen.newRoom => titleNewRoom,

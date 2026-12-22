@@ -8,6 +8,7 @@ import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/home/home_news.dart';
 import 'package:game_night/features/home/join_sheet.dart';
 import 'package:game_night/features/home/ongoing_cards.dart';
+import 'package:game_night/features/menu/menu_sheet.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
@@ -119,17 +120,12 @@ class _TopRow extends ConsumerWidget {
     void open(AppScreen screen) => AppNavigation.of(context).open(screen.path);
     final name = ref.watch(accountProvider.select((a) => a?.name)) ?? '';
     final progress = ref.watch(progressProvider).value?.value;
-    final photo = ref.watch(profileProvider).value?.photo;
     return HomeTopRow(
       player: PlayerChip(
         name: name,
         levelLabel: progress == null ? null : words.levelShort(progress.level),
         progress: (progress?.intoLevel ?? 0) / 100,
-        image: photo == null
-            ? null
-            : NetworkImage(
-                '${ref.watch(servicesProvider).profile.photoUrl(photo)}',
-              ),
+        image: ref.watch(myPhotoProvider),
         onPressed: () => open(AppScreen.profile),
       ),
       wallet: progress == null
@@ -146,8 +142,7 @@ class _TopRow extends ConsumerWidget {
       menu: MenuButton(
         label: words.menu,
         hasNews: ref.watch(waitingProvider.select((w) => w.isAnything)),
-        // The menu itself comes with F4.5.
-        onPressed: () => open(AppScreen.settings),
+        onPressed: () => unawaited(showMenuSheet(context)),
       ),
     );
   }

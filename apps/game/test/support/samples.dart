@@ -7,6 +7,7 @@ Progress sampleProgress({
   int level = 1,
   int intoLevel = 0,
   bool claimedToday = false,
+  int luckyLeft = 0,
 }) => Progress(
   balance: Money(coins: coins, gems: gems),
   xp: (level - 1) * 100 + intoLevel,
@@ -15,6 +16,7 @@ Progress sampleProgress({
   streak: 0,
   bestStreak: 0,
   claimedToday: claimedToday,
+  luckyLeft: luckyLeft,
   freezesNeeded: 0,
   challenges: const [],
   swapsUsed: 0,

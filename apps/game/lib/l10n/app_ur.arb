@@ -173,5 +173,18 @@
   "matchOn": "آپ کا {stage} جاری ہے",
   "liveNow": "ابھی لائیو · {tournament} · {stage}",
   "versus": "{first} بمقابلہ {second}",
-  "watch": "دیکھیں"
+  "watch": "دیکھیں",
+  "titleRules": "کیسے کھیلیں",
+  "menuRewards": "انعامات",
+  "menuYou": "آپ",
+  "menuRooms": "کمرے",
+  "menuInvite": "دعوت دیں",
+  "menuMyGames": "میری گیمز",
+  "menuInbox": "ان باکس",
+  "menuProfile": "پروفائل",
+  "menuFair": "منصفانہ ڈائس",
+  "lightMode": "لائٹ موڈ",
+  "darkMode": "ڈارک موڈ",
+  "soundOn": "آواز آن",
+  "soundOff": "آواز بند"
 }

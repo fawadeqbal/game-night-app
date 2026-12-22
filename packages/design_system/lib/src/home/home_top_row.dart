@@ -148,24 +148,7 @@ class PlayerChip extends StatelessWidget {
         Row(
           spacing: Space.x6,
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: Space.x6,
-                vertical: Space.x2,
-              ),
-              decoration: BoxDecoration(
-                color: GameColors.gold,
-                borderRadius: BorderRadius.circular(Radii.pill),
-              ),
-              child: Text(
-                level,
-                style: GameType.body(
-                  FontSizes.chip,
-                  weight: GameFonts.black,
-                  height: 1,
-                ).copyWith(color: GameColors.goldInk),
-              ),
-            ),
+            LevelTag(level, isSmall: true),
             Expanded(
               child: XpBar(
                 progress: progress,

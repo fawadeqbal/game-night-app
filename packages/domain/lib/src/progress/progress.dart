@@ -51,6 +51,9 @@ abstract class Progress with _$Progress {
 
     /// Day 1 to 7 of the reward waiting. Null once claimed.
     int? nextRewardDay,
+
+    /// Free rolls of the Lucky dice left today.
+    @Default(0) int luckyLeft,
   }) = _Progress;
 
   const Progress._();

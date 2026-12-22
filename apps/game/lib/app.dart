@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/live.dart';
+import 'package:game_night/app/looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/home/ongoing_cards.dart';
@@ -51,6 +52,8 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
     debugShowCheckedModeBanner: false,
     theme: GameTheme.build(Board.classic, Brightness.light),
+    darkTheme: GameTheme.build(Board.classic, Brightness.dark),
+    themeMode: ref.watch(modeProvider),
     locale: widget.locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,

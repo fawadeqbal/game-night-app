@@ -3,6 +3,7 @@ import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
+import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/currency_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -94,6 +95,7 @@ class XpBar extends StatelessWidget {
   final double maxWidth;
 
   static const track = Color(0x2EFFFFFF);
+  static const _goldTrack = Color(0x47000000);
   static const _mint = Color(0xFF8FF0E6);
   static const _white = Color(0xFFFFFFFF);
   static const grow = Duration(milliseconds: 800);
@@ -110,7 +112,10 @@ class XpBar extends StatelessWidget {
       child: SizedBox(
         height: height,
         child: DecoratedBox(
-          decoration: BoxDecoration(color: track, borderRadius: radius),
+          decoration: BoxDecoration(
+            color: gold ? _goldTrack : track,
+            borderRadius: radius,
+          ),
           child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: TweenAnimationBuilder<double>(
@@ -141,32 +146,81 @@ class CountBadge extends StatelessWidget {
     this.size = 22,
     this.hasRing = false,
     super.key,
-  });
+  }) : _isAlert = false;
+
+  /// White on red with a ring of the card, for the menu (`.mi .badge`).
+  const CountBadge.alert({required this.count, super.key})
+    : size = 21,
+      hasRing = true,
+      _isAlert = true;
+
+  static const alertFill = Color(0xFFFF3B4F);
 
   final int count;
+  final bool _isAlert;
 
   /// 22 on menu tiles, 16 on icon buttons.
   final double size;
 
-  /// A ring of the felt, so it stands off what it sits on.
+  /// A ring of what is under it, so it stands off.
   final bool hasRing;
 
   @override
   Widget build(BuildContext context) => Container(
+    height: _isAlert ? size : null,
     constraints: BoxConstraints(minWidth: size, minHeight: size),
     padding: EdgeInsets.symmetric(horizontal: size > 18 ? 6 : 3),
     alignment: Alignment.center,
     decoration: BoxDecoration(
-      color: GameColors.gold,
+      color: _isAlert ? alertFill : GameColors.gold,
       borderRadius: BorderRadius.circular(Radii.pill),
       boxShadow: hasRing
-          ? [BoxShadow(color: GameColors.of(context).felt, spreadRadius: 3)]
+          ? [
+              if (_isAlert) cssShadow(0, 2, 4, const Color(0x33000000)),
+              BoxShadow(
+                color: _isAlert
+                    ? GameColors.of(context).card
+                    : GameColors.of(context).felt,
+                spreadRadius: _isAlert ? 2.5 : 3,
+              ),
+            ]
           : null,
     ),
     child: Text(
       count > 99 ? '99+' : '$count',
       style: GameType.body(
-        size > 18 ? FontSizes.label : FontSizes.caption,
+        _isAlert
+            ? FontSizes.chip
+            : size > 18
+            ? FontSizes.label
+            : FontSizes.caption,
+        weight: GameFonts.black,
+        height: 1,
+      ).copyWith(color: _isAlert ? GameColors.onFelt : GameColors.goldInk),
+    ),
+  );
+}
+
+/// The player's level on gold, such as "Lv 24" (`.plv em`).
+class LevelTag extends StatelessWidget {
+  const LevelTag(this.label, {this.isSmall = false, super.key});
+
+  final String label;
+  final bool isSmall;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: isSmall
+        ? const EdgeInsets.symmetric(horizontal: 6, vertical: 2)
+        : const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+    decoration: BoxDecoration(
+      color: GameColors.gold,
+      borderRadius: BorderRadius.circular(Radii.pill),
+    ),
+    child: Text(
+      label,
+      style: GameType.body(
+        isSmall ? FontSizes.chip : FontSizes.small,
         weight: GameFonts.black,
         height: 1,
       ).copyWith(color: GameColors.goldInk),
