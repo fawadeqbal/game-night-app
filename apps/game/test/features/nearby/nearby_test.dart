@@ -10,9 +10,11 @@ import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_render/gn_game_render.dart';
 import 'package:gn_nearby/gn_nearby.dart';
 import 'package:gn_testing/gn_testing.dart';
+import 'package:gn_voice/gn_voice.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/fake_services.dart';
+import '../../support/fake_voice.dart';
 import '../../support/looks.dart';
 import '../../support/nearby_phones.dart';
 import '../../support/pump_app.dart';
@@ -74,6 +76,53 @@ void main() {
       }
     }
     await tester.pump(const Duration(seconds: 2));
+  }
+
+  for (final isOnNetwork in [true, false]) {
+    testWidgets('talks ${isOnNetwork ? 'on one Wi-Fi' : 'not by Bluetooth'}', (
+      tester,
+    ) async {
+      final app = await start(tester);
+      fakes.nearby.isOnNetwork = isOnNetwork;
+      app.navigation.open('/nearby');
+      await settle(tester);
+      await tester.tap(find.byType(DockButton));
+      await settle(tester);
+      await tester.tap(find.byType(DockButton).last);
+      await settle(tester);
+      final code = tester.widget<BigCode>(find.byType(BigCode)).code;
+      final sara = await friends.join('Sara', code);
+      await settle(tester);
+
+      final phone = FakeVoicePhone();
+      final call = VoiceCall(
+        me: sara.userId,
+        name: 'Sara',
+        phone: phone,
+        send: (message) => sara.send(RoomSignal.voice(message)),
+        servers: () async => const [],
+      );
+      final signals = sara.updates.listen((update) {
+        if (update case RoomSignalled(signal: VoiceSignal(:final data))) {
+          call.receive(data);
+        }
+      });
+      if (isOnNetwork) await call.join();
+      await settle(tester);
+      await tester.tap(find.bySemanticsLabel(RegExp('^Join voice chat')));
+      await settle(tester);
+      if (isOnNetwork) {
+        expect(call.state.people.single.name, 'Ali');
+        final faces = tester.widget<VoiceFaces>(find.byType(VoiceFaces));
+        expect(faces.faces, hasLength(2));
+      } else {
+        expect(find.textContaining('join the same Wi-Fi'), findsOne);
+        expect(fakes.voice.isInCall, isFalse);
+      }
+      call.leave();
+      final _ = signals.cancel();
+      await friends.goHome();
+    });
   }
 
   for (final game in GameKind.values) {

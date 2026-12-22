@@ -33,6 +33,9 @@ final class SocketLine implements NearbyLine {
   Future<NearbyNote?> get first => _first.future;
 
   @override
+  bool get isOnNetwork => true;
+
+  @override
   Stream<NearbyNote> get notes => _notes.stream;
 
   @override

@@ -13,7 +13,7 @@ final class RoomLine {
     required this.rooms,
     required this.channels,
     required this.moves,
-    this.isNearby = false,
+    this.nearby,
   });
 
   final RoomsRepository rooms;
@@ -21,7 +21,10 @@ final class RoomLine {
   final GameMoves moves;
 
   /// Without coins, links, bots, strangers and history: those need the server.
-  final bool isNearby;
+  bool get isNearby => nearby != null;
+
+  /// The place at a table nearby.
+  final NearbySeat? nearby;
 }
 
 /// By the room's code.
@@ -39,7 +42,7 @@ final roomLineProvider = Provider.autoDispose.family<RoomLine, String>((
       rooms: NearbyRooms(seat),
       channels: NearbyChannels(seat),
       moves: NearbyMoves(seat),
-      isNearby: true,
+      nearby: seat,
     );
   }
   final services = ref.watch(servicesProvider);

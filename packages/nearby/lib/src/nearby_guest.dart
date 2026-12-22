@@ -60,6 +60,8 @@ final class NearbyGuest implements NearbySeat {
   List<RoomMessage> get messages => List.unmodifiable(_messages);
   @override
   Stream<RoomUpdate> get updates => _updates.stream;
+  @override
+  bool get canTalk => _line?.isOnNetwork ?? false;
 
   /// Knocks at the table. Answers with why it says no, or null when this
   /// player is in.

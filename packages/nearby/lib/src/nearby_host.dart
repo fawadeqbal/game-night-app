@@ -77,6 +77,9 @@ final class NearbyHost implements NearbySeat {
   List<RoomMessage> get messages => _referee.messages;
   @override
   Stream<RoomUpdate> get updates => _updates.stream;
+  @override
+  bool get canTalk =>
+      _lines.isEmpty || _lines.values.any((line) => line.isOnNetwork);
 
   /// The table as other phones find it.
   NearbyTable get table {

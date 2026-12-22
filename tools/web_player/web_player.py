@@ -19,6 +19,7 @@ import time
 import traceback
 from urllib.parse import urlparse
 
+from playwright.sync_api import TimeoutError as PageTimeout
 from playwright.sync_api import sync_playwright
 
 RESULT = """() => ({
@@ -70,13 +71,14 @@ def host(page):
 def join(page, code):
     page.goto(f'{page.site}/index.html#/join/{code}')
     page.click('#jb')
-    try:
-        page.wait_for_selector('.codebig', timeout=6_000)
-    except TimeoutError:
-        # The page was drawn again under the tap, so tap again, as anyone would.
-        if page.is_visible('#jb'):
-            page.click('#jb')
-        page.wait_for_selector('.codebig')
+    for _ in range(3):
+        try:
+            return page.wait_for_selector('.codebig', timeout=6_000)
+        except PageTimeout:
+            # The page was drawn again under the tap, so tap again, as anyone would.
+            if page.is_visible('#jb'):
+                page.click('#jb')
+    page.wait_for_selector('.codebig')
 
 
 def quick(page):
