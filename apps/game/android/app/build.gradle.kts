@@ -14,6 +14,10 @@ val keyProperties =
     }
 val hasReleaseKey = keyProperties.getProperty("storeFile") != null
 
+// For an APK that people download by themselves. A store sends each phone only
+// its own part, so its bundle stays as Android prefers it.
+val isDirectDownload = providers.gradleProperty("directDownload").orNull == "true"
+
 android {
     namespace = "dev.fawadiqbal.game_night"
     compileSdk = flutter.compileSdkVersion
@@ -46,6 +50,17 @@ android {
                 storePassword = keyProperties.getProperty("storePassword")
                 keyAlias = keyProperties.getProperty("keyAlias")
                 keyPassword = keyProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
+    if (isDirectDownload) {
+        packaging {
+            jniLibs {
+                // Packed small: a third of the download, for some more room on the phone.
+                useLegacyPackaging = true
+                // Only emulators and a few laptops have such a processor.
+                excludes += "lib/x86_64/**"
             }
         }
     }
