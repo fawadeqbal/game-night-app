@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/copies.dart';
+import 'package:game_night/app/live_search.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/clubs/club_copies.dart';
@@ -12,11 +12,9 @@ import 'package:game_night/features/clubs/club_words.dart';
 import 'package:game_night/features/clubs/new_club_sheet.dart';
 import 'package:game_night/features/home/join_sheet.dart';
 import 'package:game_night/features/ranked/season_words.dart';
-import 'package:game_night/l10n/failure_words.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
-import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -83,74 +81,25 @@ class _NoClub extends StatelessWidget {
   }
 }
 
-class _FindClub extends ConsumerStatefulWidget {
+class _FindClub extends ConsumerWidget {
   const _FindClub();
 
   @override
-  ConsumerState<_FindClub> createState() => _FindClubState();
-}
-
-class _FindClubState extends ConsumerState<_FindClub> {
-  final _text = TextEditingController();
-  Timer? _typing;
-  int _asked = 0;
-
-  /// Null until something was looked for.
-  Result<List<ClubBadge>>? _found;
-
-  static const _pause = Duration(milliseconds: 250);
-  static const _least = 2;
-
-  @override
-  void dispose() {
-    _typing?.cancel();
-    _text.dispose();
-    super.dispose();
-  }
-
-  void _onChanged(String _) {
-    _typing?.cancel();
-    _typing = Timer(_pause, () => unawaited(_find()));
-  }
-
-  Future<void> _find() async {
-    final text = _text.text.trim();
-    final turn = ++_asked;
-    final found = text.length < _least
-        ? null
-        : await ref.read(servicesProvider).clubs.search(text);
-    if (mounted && turn == _asked) setState(() => _found = found);
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
     return GameCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Space.x8,
         children: [
           SectionTitle(words.clubFind),
-          GameField(
-            isBare: true,
+          LiveSearch<ClubBadge>(
             label: words.clubFind,
             hint: words.clubFindHint,
-            controller: _text,
             maxLength: 24,
-            action: TextInputAction.search,
-            onChanged: _onChanged,
+            ask: ref.watch(servicesProvider).clubs.search,
+            none: (_) => words.clubNoneFound,
+            row: (club) => _row(context, club, words.clubMembers(club.members)),
           ),
-          ...switch (_found) {
-            null => const <Widget>[],
-            Err(:final failure) => [Notice(words.problem(failure))],
-            Ok(value: []) => [
-              SmallNote(words.clubNoneFound, textAlign: TextAlign.center),
-            ],
-            Ok(:final value) => [
-              for (final club in value)
-                _row(context, club, words.clubMembers(club.members)),
-            ],
-          },
         ],
       ),
     );

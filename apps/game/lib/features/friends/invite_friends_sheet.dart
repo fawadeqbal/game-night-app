@@ -69,14 +69,10 @@ class _InviteFriendsState extends ConsumerState<_InviteFriends> {
     final people = ref.watch(peopleProvider).value;
     final online = ref.watch(onlineProvider).value?.players ?? const {};
     bool isOnline(Person person) => online.containsKey(person.userId);
-    final friends =
-        [...?people?.where((person) => person.relation == Relation.friend)]
-          ..sort((a, b) {
-            final byOnline = (isOnline(b) ? 1 : 0) - (isOnline(a) ? 1 : 0);
-            return byOnline != 0
-                ? byOnline
-                : a.name.toLowerCase().compareTo(b.name.toLowerCase());
-          });
+    final friends = friendsInOrder(
+      people ?? const [],
+      online: online.keys.toSet(),
+    );
     return GameSheet(
       title: words.inviteFriends,
       onClose: () => Navigator.of(context).pop(),
@@ -97,7 +93,11 @@ class _InviteFriendsState extends ConsumerState<_InviteFriends> {
           for (final friend in friends)
             PlayerRow(
               key: ValueKey(friend.userId),
-              avatar: PlayerAvatar(userId: friend.userId, name: friend.name),
+              avatar: PlayerAvatar(
+                userId: friend.userId,
+                name: friend.name,
+                isOnline: isOnline(friend),
+              ),
               name: friend.name,
               isGood: isOnline(friend),
               detail: isOnline(friend)

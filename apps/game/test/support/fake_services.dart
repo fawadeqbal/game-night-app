@@ -7,12 +7,14 @@ import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_nearby/testing.dart';
 
 import 'fake_clubs.dart';
+import 'fake_friends.dart';
 import 'fake_kept.dart';
 import 'fake_moves.dart';
 import 'fake_rooms.dart';
 import 'fake_tournaments.dart';
 
 export 'fake_clubs.dart';
+export 'fake_friends.dart';
 export 'fake_kept.dart';
 export 'fake_rooms.dart';
 export 'fake_tournaments.dart';
@@ -185,27 +187,6 @@ final class FakeHistory extends Fake implements HistoryRepository {
   }) async {
     asked.add((game, days));
     return fairness ?? const Err(NetworkFailure(''));
-  }
-}
-
-final class FakeFriends extends Fake implements FriendsRepository {
-  final people = FakeKept<List<Person>>();
-  final invited = FakeKept<List<GameInvite>>();
-
-  @override
-  Kept<List<Person>> all() => people;
-
-  @override
-  Kept<List<GameInvite>> invites() => invited;
-
-  /// Who was invited, and to what.
-  final asked = <String>[];
-  Failure? failure;
-
-  @override
-  Future<Result<void>> invite(String userId, {required String code}) async {
-    asked.add('$userId to $code');
-    return failure == null ? const Ok(null) : Err(failure!);
   }
 }
 

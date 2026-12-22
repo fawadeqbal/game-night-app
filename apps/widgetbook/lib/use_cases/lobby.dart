@@ -81,6 +81,40 @@ Widget playerRowsUseCase(BuildContext context) => OnFelt(
   ],
 );
 
+/// Friends, and someone who asks to be one.
+Widget friendRowsUseCase(BuildContext context) => OnFelt(
+  children: [
+    GameCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.x8,
+        children: [
+          PlayerRow(
+            avatar: _avatar('Zara', 1),
+            name: 'Zara',
+            detail: 'Wants to be your friend',
+            actions: [
+              RowButton(label: 'Accept', isAccent: true, onPressed: () {}),
+              RowButton(label: 'Decline', isQuiet: true, onPressed: () {}),
+            ],
+          ),
+          PlayerRow(
+            avatar: GameAvatar(
+              name: 'Sara',
+              color: GameAvatar.colors[2],
+              isOnline: true,
+            ),
+            name: 'Sara',
+            detail: 'Online now',
+            isGood: true,
+            trailing: MoreButton(label: 'More for Sara', onPressed: () {}),
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+
 /// Two teams of two, with one player picked up.
 Widget teamTableUseCase(BuildContext context) => OnFelt(
   children: [
