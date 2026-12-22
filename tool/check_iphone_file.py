@@ -11,6 +11,7 @@ import sys
 import zipfile
 
 APP = "Payload/Runner.app/"
+WIDGETS = APP + "PlugIns/HomeWidgets.appex/"
 # The start of a 64-bit program, and the number for arm64 behind it.
 PROGRAM = 0xFEEDFACF
 ARM64 = 0x0100000C
@@ -24,8 +25,15 @@ def main(path, number, version=None):
         expect("build number", info["CFBundleVersion"], number)
         if version:
             expect("version", info["CFBundleShortVersionString"], version)
+        # An iPhone refuses the app when these don't belong to it.
+        widgets = plistlib.loads(ipa.read(WIDGETS + "Info.plist"))
+        expect("widgets' bundle id", widgets["CFBundleIdentifier"],
+               info["CFBundleIdentifier"] + ".HomeWidgets")
+        for same in ("CFBundleVersion", "CFBundleShortVersionString"):
+            expect(f"widgets' {same}", widgets[same], info[same])
         # A debug build has no Dart program, and only opens from a computer.
-        for program in ("Runner", "Frameworks/App.framework/App"):
+        for program in ("Runner", "Frameworks/App.framework/App",
+                        "PlugIns/HomeWidgets.appex/HomeWidgets"):
             with ipa.open(APP + program) as file:
                 expect(program, struct.unpack("<II", file.read(8)), (PROGRAM, ARM64))
         if APP + "Frameworks/App.framework/flutter_assets/kernel_blob.bin" in names:
