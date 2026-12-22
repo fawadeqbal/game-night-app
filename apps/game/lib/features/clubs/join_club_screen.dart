@@ -24,6 +24,9 @@ final class _Invited extends LiveNotifier<ClubPreview?> {
   final String code;
 
   @override
+  Object get about => (runtimeType, code);
+
+  @override
   Future<Result<ClubPreview?>> ask() =>
       ref.read(servicesProvider).clubs.preview(code);
 }

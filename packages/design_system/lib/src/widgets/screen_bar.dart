@@ -1,10 +1,8 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:gn_design_system/src/board/page_backdrop.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
-import 'package:gn_design_system/src/tokens/graphics.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
@@ -26,7 +24,10 @@ class ScreenBar extends StatelessWidget {
   final List<Widget> actions;
 
   static const double height = 56;
-  static const _frost = 14.0;
+
+  /// The web frosts what scrolls under it. Blurring that anew in every
+  /// picture is the dearest thing on a screen, and shows next to nothing.
+  static const _cover = .96;
   static const _line = Color(0x14FFFFFF);
   static const _pressed = Color(0x24FFFFFF);
   static const _titleShadow = Shadow(
@@ -48,8 +49,7 @@ class ScreenBar extends StatelessWidget {
         : b > c
         ? b
         : c;
-    final isLight = Graphics.isLightOf(context);
-    final bar = Container(
+    return Container(
       constraints: BoxConstraints(minHeight: height + insets.top),
       padding: EdgeInsetsDirectional.fromSTEB(
         most(2, width * .04 - 14, startInset),
@@ -58,7 +58,7 @@ class ScreenBar extends StatelessWidget {
         4,
       ),
       decoration: BoxDecoration(
-        color: isLight ? c.felt : c.felt.withValues(alpha: .86),
+        color: c.felt.withValues(alpha: _cover),
         border: const Border(bottom: BorderSide(color: _line)),
       ),
       child: Row(
@@ -100,13 +100,6 @@ class ScreenBar extends StatelessWidget {
           ),
           ...actions,
         ],
-      ),
-    );
-    if (isLight) return bar;
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: _frost, sigmaY: _frost),
-        child: bar,
       ),
     );
   }

@@ -42,6 +42,9 @@ final class MatchCup extends LiveNotifier<TournamentDetail?> {
   MatchCup(this.matchId);
 
   final String matchId;
+
+  @override
+  Object get about => (runtimeType, matchId);
   StreamSubscription<void>? _changes;
 
   TournamentsRepository get _cups => ref.read(servicesProvider).tournaments;

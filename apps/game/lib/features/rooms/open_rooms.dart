@@ -17,6 +17,9 @@ final class OpenRoomsNotifier extends LiveNotifier<List<OpenRoom>> {
   final GameKind? game;
 
   @override
+  Object get about => (runtimeType, game);
+
+  @override
   Duration get every => const Duration(seconds: 10);
 
   @override
