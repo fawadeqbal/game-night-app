@@ -11,6 +11,8 @@ export 'src/economy/supabase_store_repository.dart';
 export 'src/history/supabase_history_repository.dart';
 export 'src/local/local_database.dart' show LocalDatabase;
 export 'src/local/settings_store.dart';
+export 'src/nearby/close/bluetooth_finder.dart';
+export 'src/nearby/close/close_radio.dart';
 export 'src/nearby/local_network.dart';
 export 'src/nearby/nearby_radio.dart';
 export 'src/nearby/radio_transport.dart';

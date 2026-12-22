@@ -17,6 +17,7 @@ export 'src/history/game_record.dart';
 export 'src/kept.dart';
 export 'src/local_settings.dart';
 export 'src/nearby/nearby_transport.dart';
+export 'src/nearby/proximity_finder.dart';
 export 'src/outbox.dart';
 export 'src/profile/badge.dart';
 export 'src/profile/profile.dart';

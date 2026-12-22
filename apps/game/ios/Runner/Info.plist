@@ -24,6 +24,8 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>To see a friend's phone held next to yours, so you can play together.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_gamenight._tcp</string>
