@@ -13,6 +13,7 @@ import 'package:gn_widgetbook/use_cases/match.dart';
 import 'package:gn_widgetbook/use_cases/menu.dart';
 import 'package:gn_widgetbook/use_cases/notices.dart';
 import 'package:gn_widgetbook/use_cases/play.dart';
+import 'package:gn_widgetbook/use_cases/profile.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
 import 'package:gn_widgetbook/use_cases/rank.dart';
 import 'package:gn_widgetbook/use_cases/replay.dart';
@@ -233,6 +234,21 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('History', 'StatGrid', statGridUseCase, height: 140),
   const CatalogEntry('History', 'CardLine', cardLineUseCase, height: 250),
   const CatalogEntry('History', 'ScoreTable', scoreTableUseCase, height: 340),
+  const CatalogEntry('Profile', 'ProfileHead', profileHeadUseCase, height: 350),
+  const CatalogEntry(
+    'Profile',
+    'HeadToHeadBar',
+    headToHeadBarUseCase,
+    height: 160,
+  ),
+  const CatalogEntry(
+    'Profile',
+    'ProfileTiles',
+    profileTilesUseCase,
+    height: 220,
+  ),
+  const CatalogEntry('Profile', 'Trophies', trophiesUseCase, height: 290),
+  const CatalogEntry('Profile', 'BadgeTile', badgeTileUseCase, height: 250),
   const CatalogEntry(
     'Surfaces',
     'MenuTile and TopBar',

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/profile/open_player.dart';
 import 'package:game_night/features/tournaments/cup_match.dart';
 import 'package:game_night/features/tournaments/cup_my_match.dart';
 import 'package:game_night/features/tournaments/cup_parts.dart';
@@ -212,6 +213,7 @@ class _Players extends StatelessWidget {
               isGood:
                   player.outInRound == null &&
                   cup.tournament.status == TournamentStatus.playing,
+              onOpen: () => openPlayer(context, player.userId),
               trailing: _isChampion(player)
                   ? GoldPill(words.cupChampion)
                   : null,
@@ -276,6 +278,7 @@ class _Table extends StatelessWidget {
                   ),
                   name: line.player.name,
                   tag: cup.clubOf(line.player),
+                  onOpen: () => openPlayer(context, line.player.userId),
                   played: line.played,
                   won: line.won,
                   drawn: line.drawn,

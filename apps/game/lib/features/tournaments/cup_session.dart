@@ -47,7 +47,11 @@ final cupProvider = NotifierProvider.autoDispose
 final class CupSession extends Notifier<CupView> {
   CupSession(this.code);
 
+  /// Its code, or its id: that is all someone who isn't in it knows of a
+  /// tournament they saw on a profile.
   final String code;
+
+  static bool isId(String code) => code.contains('-');
 
   /// Changes come at once. This is for when one gets lost.
   static const every = Duration(seconds: 20);
@@ -82,7 +86,7 @@ final class CupSession extends Notifier<CupView> {
     _next?.cancel();
     if (state.end != null) return;
     final asked = ++_asked;
-    final result = await _cups.byCode(code);
+    final result = await _read();
     // An older answer never comes after a newer one.
     if (!ref.mounted || state.end != null || asked < _shown) return;
     _shown = asked;
@@ -103,6 +107,14 @@ final class CupSession extends Notifier<CupView> {
     _askIn(every);
   }
 
+  Future<Result<TournamentDetail?>> _read() async {
+    if (!isId(code)) return _cups.byCode(code);
+    final card = await _cups.card(code);
+    final own = card.valueOrNull?.tournament.code;
+    // Those who are in it get the whole page.
+    return own == null ? card : _cups.byCode(own);
+  }
+
   void _follow(String id) =>
       _changes ??= _cups.changes(id).listen((_) => _askIn(_together));
 
@@ -114,6 +126,7 @@ final class CupSession extends Notifier<CupView> {
   /// There is none, or this player isn't in it.
   Future<void> _onNotIn() async {
     final wasIn = state.detail != null;
+    if (isId(code)) return _end(CupEnd.notFound);
     final preview = await _cups.preview(code);
     if (!ref.mounted || state.end != null) return;
     switch (preview) {

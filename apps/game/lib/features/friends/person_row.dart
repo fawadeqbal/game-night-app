@@ -9,6 +9,7 @@ import 'package:game_night/features/friends/friend_actions.dart';
 import 'package:game_night/features/friends/friend_sheet.dart';
 import 'package:game_night/features/friends/invite_friend_sheet.dart';
 import 'package:game_night/features/friends/live_games.dart';
+import 'package:game_night/features/profile/open_player.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -67,6 +68,7 @@ class PersonRow extends ConsumerWidget {
         ],
       ),
       actions: [if (isBelow) ?button, ...below],
+      onOpen: () => openPlayer(context, person.userId),
     );
   }
 

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -34,6 +35,7 @@ final class Services {
     required this.refresh,
     required this.keepAwake,
     required this.sharing,
+    required this.photos,
     this.saved = const {},
     this.clock = const SystemClock(),
   });
@@ -73,6 +75,7 @@ final class Services {
   /// Whether the phone's screen stays on by itself.
   final Future<void> Function({required bool on}) keepAwake;
   final Sharing sharing;
+  final PhotoPicker photos;
 }
 
 final servicesProvider = Provider<Services>(

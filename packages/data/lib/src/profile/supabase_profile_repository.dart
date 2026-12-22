@@ -29,21 +29,21 @@ final class SupabaseProfileRepository implements ProfileRepository {
   );
 
   @override
-  Future<Result<PlayerProfile?>> player(String userId) => _backend.rpc(
+  Kept<PlayerProfile?> player(String userId) => _backend.kept(
     'player_profile',
     params: {'p_user': userId},
     decode: (json) => json == null ? null : playerProfileFromJson(asJson(json)),
   );
 
   @override
-  Future<Result<PlayerStanding>> standing(String userId) => _backend.rpc(
+  Kept<PlayerStanding> standing(String userId) => _backend.kept(
     'player_wallet',
     params: {'p_user': userId},
     decode: (json) => standingFromJson(asJson(json)),
   );
 
   @override
-  Future<Result<HeadToHead>> headToHead(String userId) => _backend.rpc(
+  Kept<HeadToHead> headToHead(String userId) => _backend.kept(
     'head_to_head',
     params: {'p_user': userId},
     decode: (json) => headToHeadFromJson(asJson(json)),

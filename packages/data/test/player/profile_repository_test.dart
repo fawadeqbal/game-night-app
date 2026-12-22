@@ -77,7 +77,7 @@ void main() {
       );
 
   test("reads another player's profile", () async {
-    final player = (await answering(_profile).player('u2')).value!;
+    final player = (await answering(_profile).player('u2').load()).value!;
     expect(player.relation, Relation.friend);
     expect(player.all, const PlayRecord(games: 4, wins: 3));
     expect(player.withOthers, const PlayRecord(games: 1, wins: 1));

@@ -2114,7 +2114,8 @@ as List<PastTournament>,
 mixin _$PastTournament {
 
  String get id; String get name; int get players; DateTime? get at; String? get champion;/// The round this player went out in, of [rounds].
- int? get outInRound; int? get rounds;
+ int? get outInRound; int? get rounds; TournamentFormat get format;/// Still being played.
+ bool get isRunning;
 /// Create a copy of PastTournament
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2126,20 +2127,20 @@ $PastTournamentCopyWith<PastTournament> get copyWith => _$PastTournamentCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as PastTournament;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PastTournament&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.players, _this.players) || other.players == _this.players)&&(identical(other.at, _this.at) || other.at == _this.at)&&(identical(other.champion, _this.champion) || other.champion == _this.champion)&&(identical(other.outInRound, _this.outInRound) || other.outInRound == _this.outInRound)&&(identical(other.rounds, _this.rounds) || other.rounds == _this.rounds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PastTournament&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.players, _this.players) || other.players == _this.players)&&(identical(other.at, _this.at) || other.at == _this.at)&&(identical(other.champion, _this.champion) || other.champion == _this.champion)&&(identical(other.outInRound, _this.outInRound) || other.outInRound == _this.outInRound)&&(identical(other.rounds, _this.rounds) || other.rounds == _this.rounds)&&(identical(other.format, _this.format) || other.format == _this.format)&&(identical(other.isRunning, _this.isRunning) || other.isRunning == _this.isRunning));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PastTournament;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.players,_this.at,_this.champion,_this.outInRound,_this.rounds);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.players,_this.at,_this.champion,_this.outInRound,_this.rounds,_this.format,_this.isRunning);
 }
 
 @override
 String toString() {
   final _this = this as PastTournament;
-  return 'PastTournament(id: ${_this.id}, name: ${_this.name}, players: ${_this.players}, at: ${_this.at}, champion: ${_this.champion}, outInRound: ${_this.outInRound}, rounds: ${_this.rounds})';
+  return 'PastTournament(id: ${_this.id}, name: ${_this.name}, players: ${_this.players}, at: ${_this.at}, champion: ${_this.champion}, outInRound: ${_this.outInRound}, rounds: ${_this.rounds}, format: ${_this.format}, isRunning: ${_this.isRunning})';
 }
 
 
@@ -2150,7 +2151,7 @@ abstract mixin class $PastTournamentCopyWith<$Res>  {
   factory $PastTournamentCopyWith(PastTournament value, $Res Function(PastTournament) _then) = _$PastTournamentCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, int players, DateTime? at, String? champion, int? outInRound, int? rounds
+ String id, String name, int players, DateTime? at, String? champion, int? outInRound, int? rounds, TournamentFormat format, bool isRunning
 });
 
 
@@ -2167,7 +2168,7 @@ class _$PastTournamentCopyWithImpl<$Res>
 
 /// Create a copy of PastTournament
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? players = null,Object? at = freezed,Object? champion = freezed,Object? outInRound = freezed,Object? rounds = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? players = null,Object? at = freezed,Object? champion = freezed,Object? outInRound = freezed,Object? rounds = freezed,Object? format = null,Object? isRunning = null,}) {
   return _then(PastTournament(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -2176,7 +2177,9 @@ as int,at: freezed == at ? _self.at : at // ignore: cast_nullable_to_non_nullabl
 as DateTime?,champion: freezed == champion ? _self.champion : champion // ignore: cast_nullable_to_non_nullable
 as String?,outInRound: freezed == outInRound ? _self.outInRound : outInRound // ignore: cast_nullable_to_non_nullable
 as int?,rounds: freezed == rounds ? _self.rounds : rounds // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,format: null == format ? _self.format : format // ignore: cast_nullable_to_non_nullable
+as TournamentFormat,isRunning: null == isRunning ? _self.isRunning : isRunning // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -2261,10 +2264,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  int players,  DateTime? at,  String? champion,  int? outInRound,  int? rounds)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  int players,  DateTime? at,  String? champion,  int? outInRound,  int? rounds,  TournamentFormat format,  bool isRunning)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PastTournament() when $default != null:
-return $default(_that.id,_that.name,_that.players,_that.at,_that.champion,_that.outInRound,_that.rounds);case _:
+return $default(_that.id,_that.name,_that.players,_that.at,_that.champion,_that.outInRound,_that.rounds,_that.format,_that.isRunning);case _:
   return orElse();
 
 }
@@ -2282,10 +2285,10 @@ return $default(_that.id,_that.name,_that.players,_that.at,_that.champion,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  int players,  DateTime? at,  String? champion,  int? outInRound,  int? rounds)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  int players,  DateTime? at,  String? champion,  int? outInRound,  int? rounds,  TournamentFormat format,  bool isRunning)  $default,) {final _that = this;
 switch (_that) {
 case _PastTournament():
-return $default(_that.id,_that.name,_that.players,_that.at,_that.champion,_that.outInRound,_that.rounds);case _:
+return $default(_that.id,_that.name,_that.players,_that.at,_that.champion,_that.outInRound,_that.rounds,_that.format,_that.isRunning);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2302,10 +2305,10 @@ return $default(_that.id,_that.name,_that.players,_that.at,_that.champion,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  int players,  DateTime? at,  String? champion,  int? outInRound,  int? rounds)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  int players,  DateTime? at,  String? champion,  int? outInRound,  int? rounds,  TournamentFormat format,  bool isRunning)?  $default,) {final _that = this;
 switch (_that) {
 case _PastTournament() when $default != null:
-return $default(_that.id,_that.name,_that.players,_that.at,_that.champion,_that.outInRound,_that.rounds);case _:
+return $default(_that.id,_that.name,_that.players,_that.at,_that.champion,_that.outInRound,_that.rounds,_that.format,_that.isRunning);case _:
   return null;
 
 }
@@ -2316,8 +2319,8 @@ return $default(_that.id,_that.name,_that.players,_that.at,_that.champion,_that.
 /// @nodoc
 
 
-class _PastTournament implements PastTournament {
-  const _PastTournament({required this.id, required this.name, required this.players, this.at, this.champion, this.outInRound, this.rounds});
+class _PastTournament extends PastTournament {
+  const _PastTournament({required this.id, required this.name, required this.players, this.at, this.champion, this.outInRound, this.rounds, this.format = TournamentFormat.knockout, this.isRunning = false}): super._();
   
 
 @override final  String id;
@@ -2328,6 +2331,9 @@ class _PastTournament implements PastTournament {
 /// The round this player went out in, of [rounds].
 @override final  int? outInRound;
 @override final  int? rounds;
+@override@JsonKey() final  TournamentFormat format;
+/// Still being played.
+@override@JsonKey() final  bool isRunning;
 
 /// Create a copy of PastTournament
 /// with the given fields replaced by the non-null parameter values.
@@ -2339,18 +2345,18 @@ _$PastTournamentCopyWith<_PastTournament> get copyWith => __$PastTournamentCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PastTournament&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.players, players) || other.players == players)&&(identical(other.at, at) || other.at == at)&&(identical(other.champion, champion) || other.champion == champion)&&(identical(other.outInRound, outInRound) || other.outInRound == outInRound)&&(identical(other.rounds, rounds) || other.rounds == rounds));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PastTournament&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.players, players) || other.players == players)&&(identical(other.at, at) || other.at == at)&&(identical(other.champion, champion) || other.champion == champion)&&(identical(other.outInRound, outInRound) || other.outInRound == outInRound)&&(identical(other.rounds, rounds) || other.rounds == rounds)&&(identical(other.format, format) || other.format == format)&&(identical(other.isRunning, isRunning) || other.isRunning == isRunning));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,players,at,champion,outInRound,rounds);
+    return Object.hash(runtimeType,id,name,players,at,champion,outInRound,rounds,format,isRunning);
 }
 
 @override
 String toString() {
-    return 'PastTournament(id: $id, name: $name, players: $players, at: $at, champion: $champion, outInRound: $outInRound, rounds: $rounds)';
+    return 'PastTournament(id: $id, name: $name, players: $players, at: $at, champion: $champion, outInRound: $outInRound, rounds: $rounds, format: $format, isRunning: $isRunning)';
 }
 
 
@@ -2361,7 +2367,7 @@ abstract mixin class _$PastTournamentCopyWith<$Res> implements $PastTournamentCo
   factory _$PastTournamentCopyWith(_PastTournament value, $Res Function(_PastTournament) _then) = __$PastTournamentCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, int players, DateTime? at, String? champion, int? outInRound, int? rounds
+ String id, String name, int players, DateTime? at, String? champion, int? outInRound, int? rounds, TournamentFormat format, bool isRunning
 });
 
 
@@ -2378,7 +2384,7 @@ class __$PastTournamentCopyWithImpl<$Res>
 
 /// Create a copy of PastTournament
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? players = null,Object? at = freezed,Object? champion = freezed,Object? outInRound = freezed,Object? rounds = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? players = null,Object? at = freezed,Object? champion = freezed,Object? outInRound = freezed,Object? rounds = freezed,Object? format = null,Object? isRunning = null,}) {
   return _then(_PastTournament(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -2387,7 +2393,9 @@ as int,at: freezed == at ? _self.at : at // ignore: cast_nullable_to_non_nullabl
 as DateTime?,champion: freezed == champion ? _self.champion : champion // ignore: cast_nullable_to_non_nullable
 as String?,outInRound: freezed == outInRound ? _self.outInRound : outInRound // ignore: cast_nullable_to_non_nullable
 as int?,rounds: freezed == rounds ? _self.rounds : rounds // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,format: null == format ? _self.format : format // ignore: cast_nullable_to_non_nullable
+as TournamentFormat,isRunning: null == isRunning ? _self.isRunning : isRunning // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

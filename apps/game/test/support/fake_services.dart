@@ -11,12 +11,14 @@ import 'fake_friends.dart';
 import 'fake_kept.dart';
 import 'fake_moves.dart';
 import 'fake_notifications.dart';
+import 'fake_profile.dart';
 import 'fake_rooms.dart';
 import 'fake_tournaments.dart';
 
 export 'fake_clubs.dart';
 export 'fake_friends.dart';
 export 'fake_kept.dart';
+export 'fake_profile.dart';
 export 'fake_rooms.dart';
 export 'fake_tournaments.dart';
 
@@ -129,29 +131,6 @@ final class FakeConnectivity implements Connectivity {
   Stream<bool> watch() => online.watch();
 }
 
-final class FakeProfile extends Fake implements ProfileRepository {
-  final kept = FakeKept<Profile>();
-
-  final canWatch = FakeKept<bool>();
-
-  @override
-  Kept<Profile> mine() => kept;
-
-  @override
-  Kept<bool> friendsCanWatch() => canWatch;
-
-  @override
-  Future<void> setFriendsCanWatch({required bool allowed}) async =>
-      canWatch.value = allowed;
-
-  @override
-  Future<Result<Map<String, String>>> photos(Iterable<String> userIds) async =>
-      const Ok({});
-
-  @override
-  Uri photoUrl(String photo) => Uri.parse('https://photos.test/$photo');
-}
-
 final class FakeProgress extends Fake implements ProgressRepository {
   final kept = FakeKept<Progress>();
 
@@ -164,6 +143,12 @@ final class FakeHistory extends Fake implements HistoryRepository {
 
   /// The games kept on this phone, newest first.
   final kept = Watched<List<GameRecord>>(const []);
+
+  /// Anyone's games with others.
+  List<PastGame> theirs = const [];
+
+  @override
+  Future<Result<List<PastGame>>> ofPlayer(String userId) async => Ok(theirs);
 
   @override
   Stream<List<GameRecord>> watchMine() => kept.watch();
@@ -378,6 +363,7 @@ final class FakeServices {
   /// The phones around, and the lines between them.
   PretendAir nearby = PretendAir();
   final sharing = FakeSharing();
+  final photos = FakePhotos();
   final ongoing = FakeOngoing();
   final seasons = FakeSeasons();
   final tournaments = FakeTournaments();
@@ -407,6 +393,7 @@ final class FakeServices {
     moves: moves,
     nearby: nearby,
     sharing: sharing,
+    photos: photos,
     ongoing: ongoing,
     seasons: seasons,
     tournaments: tournaments,

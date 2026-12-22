@@ -1,6 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gn_domain/src/game_kind.dart';
 import 'package:gn_domain/src/progress/progress.dart';
+import 'package:gn_domain/src/rooms/ongoing.dart';
+import 'package:gn_domain/src/tournaments/tournament.dart';
 
 part 'profile.freezed.dart';
 
@@ -118,7 +120,25 @@ abstract class PastTournament with _$PastTournament {
     /// The round this player went out in, of [rounds].
     int? outInRound,
     int? rounds,
+    @Default(TournamentFormat.knockout) TournamentFormat format,
+
+    /// Still being played.
+    @Default(false) bool isRunning,
   }) = _PastTournament;
+
+  const PastTournament._();
+
+  /// How far this player got. Null for the champion, for one who still plays,
+  /// and when nobody knows.
+  MatchStage? get wentOutIn => switch ((outInRound, rounds)) {
+    (final round?, final rounds?) => MatchStage(
+      tournament: name,
+      format: format,
+      round: round,
+      rounds: rounds,
+    ),
+    _ => null,
+  };
 }
 
 /// What to draw around a player's name: frame, title, level, medals.

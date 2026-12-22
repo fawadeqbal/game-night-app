@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
 import 'package:game_night/bootstrap/phone_local_network.dart';
 import 'package:game_night/bootstrap/phone_nearby_radio.dart';
+import 'package:game_night/bootstrap/phone_photo_picker.dart';
 import 'package:game_night/bootstrap/phone_sharing.dart';
 import 'package:game_night/bootstrap/secure_session_store.dart';
 import 'package:gn_core/gn_core.dart';
@@ -28,6 +30,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     sessions: const SecureSessionStore(),
     connectivity: connectivity,
     sharing: const PhoneSharing(),
+    photos: PhonePhotoPicker(),
     nearby: EveryWay([
       WifiTransport(PhoneLocalNetwork()),
       if (Platform.isAndroid) RadioTransport(const PhoneNearbyRadio()),
@@ -45,6 +48,7 @@ Future<Services> servicesOver(
   required SessionStore sessions,
   required Connectivity connectivity,
   required Sharing sharing,
+  required PhotoPicker photos,
   required NearbyTransport nearby,
   required Future<void> Function({required bool on}) keepAwake,
 }) async {
@@ -81,6 +85,7 @@ Future<Services> servicesOver(
     connectivity: connectivity,
     clock: clock,
     sharing: sharing,
+    photos: photos,
     keepAwake: keepAwake,
     refresh: ({all = false}) async {
       final copies = all ? engine.syncAll() : engine.syncStale();

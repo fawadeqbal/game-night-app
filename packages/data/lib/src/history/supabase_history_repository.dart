@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:gn_core/gn_core.dart';
+import 'package:gn_data/src/profile/profile_mappers.dart';
 import 'package:gn_data/src/remote/backend.dart';
 import 'package:gn_data/src/remote/json.dart';
 import 'package:gn_data/src/sync/answer_rules.dart';
@@ -62,6 +63,34 @@ final class SupabaseHistoryRepository implements HistoryRepository {
     return Ok(gameRecordFromJson({...saved.body, 'moves': saved.moves}));
   }
 
+  /// What the server has at most.
+  static const _pastGames = 200;
+
+  @override
+  Future<Result<List<PastGame>>> ofPlayer(String userId) =>
+      _backend.guard(() async {
+        final params = {'p_user': userId, 'p_limit': _pastGames};
+        final client = _backend.client;
+        final [games, people] = await Future.wait([
+          client.rpc<Object?>('player_games2', params: params),
+          client.rpc<Object?>('player_game_people', params: params),
+        ]);
+        final playersOf = Map.fromEntries(
+          asList(people, (row) => MapEntry(row.text('id'), row['people'])),
+        );
+        return asList(
+          games,
+          (row) => (
+            record: gameRecordFromJson({
+              ...row,
+              'players': playersOf[row.text('id')],
+            }),
+            dice: diceRecordsFromJson(row),
+          ),
+          where: (row) => knowsGame(row) && playersOf.containsKey(row['id']),
+        );
+      });
+
   @override
   Future<Result<GameRecord?>> ofRoom(String roomId, {required int round}) =>
       _backend.guard(() async {
@@ -107,7 +136,7 @@ GameRecord gameRecordFromJson(Json json) {
     game: game,
     roomName: name,
     round: json.integer('round'),
-    rules: GameRules.fromMap(game, asJson(json['rules'])),
+    rules: GameRules.fromMap(game, asJsonOrNull(json['rules']) ?? const {}),
     players: asList(json['players'], _player)
       ..sort((a, b) => a.rank == b.rank ? a.seat - b.seat : a.rank - b.rank),
     startedAt: json.timeOrNull('started_at'),
@@ -122,7 +151,7 @@ GameRecord gameRecordFromJson(Json json) {
             tournament: match.text('tournament'),
             round: match.integer('round'),
             rounds: match.integer('rounds'),
-            format: formatOf(match['format']),
+            format: pastFormatOf(match['format']),
           ),
   );
 }

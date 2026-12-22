@@ -98,4 +98,43 @@ void main() {
       expect((game.mode, game.stake), (expected, coins), reason: name);
     }
   });
+
+  test("a player's games come with everyone who played", () async {
+    final history = SupabaseHistoryRepository(
+      fakeBackend((request) async {
+        return json(
+          request,
+          request.url.path.endsWith('player_games2')
+              ? [
+                  for (final id in ['g1', 'nobody'])
+                    {
+                      'id': id,
+                      'game': 'double_six',
+                      'room_name': 'Friday',
+                      'finished_at': _game['finished_at'],
+                      'rank': 1,
+                      'score': 34,
+                      'players': 2,
+                      'best_result': 31,
+                      'longest_chain': 2,
+                      'chains': 1,
+                      'cancels': 0,
+                      'mode': 'ranked',
+                      'stake': 0,
+                    },
+                ]
+              : [
+                  {
+                    'id': 'g1',
+                    'people': [_player('b', 1, 2), _player('a', 0, 1)],
+                  },
+                ],
+        );
+      }),
+    );
+    final (:record, :dice) = (await history.ofPlayer('a')).value.single;
+    expect(record.players.map((p) => p.name), ['a', 'b']);
+    expect(record.mode, RecordMode.ranked);
+    expect(dice.bestResult, 31);
+  });
 }

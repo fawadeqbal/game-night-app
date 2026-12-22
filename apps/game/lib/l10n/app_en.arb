@@ -5340,5 +5340,182 @@
   "cardFoulLast": "Foul: last piece",
   "cardMissed": "Missed",
   "watchReplay": "Watch the replay",
-  "cardChain": "Six chain"
+  "cardChain": "Six chain",
+  "coins": "Coins",
+  "gems": "Gems",
+  "wealthRankLabel": "Wealth rank",
+  "rankTop": "Top {percent}%",
+  "@rankTop": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "xpToLevel": "{xp} XP to level {level}",
+  "@xpToLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "xp": {
+        "type": "String"
+      }
+    }
+  },
+  "gamesAll": "Games",
+  "gamesHigh": "Rolls of 30 or more",
+  "gamesLongChains": "Chains of 3 throws",
+  "gamesChains": "Games with a six chain",
+  "gamesCancelled": "Rolls lost to three sixes",
+  "gamesSnakesWins": "Snakes and ladders wins",
+  "statTitles": "Titles",
+  "records": "Records",
+  "recordBestGame": "Best game",
+  "recordStreak": "Longest win streak",
+  "recordChain": "Longest chain",
+  "recordsNote": "From Double six games with other players.",
+  "noneYet": "None yet.",
+  "trophyCabinet": "Trophy cabinet",
+  "trophySemis": "Semi-finals",
+  "trophyNone": "No tournament titles yet.",
+  "trophyNoneMine": "Win a tournament and it shows up here.",
+  "pastCupsWon": "Tournaments won",
+  "pastCupsFinals": "Finals lost",
+  "pastCupsReached": "Finals reached",
+  "pastCupsPlayed": "Tournaments played",
+  "pastCupsPlayedCount": "{n, plural, one{1 tournament played} other{{n} tournaments played}}",
+  "@pastCupsPlayedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cupRunnerUpTo": "Runner-up to {name}",
+  "@cupRunnerUpTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cupStillPlaying": "Still playing",
+  "cupPlayedIt": "Played",
+  "cupNotShown": "This tournament doesn't exist any more, or it hasn't started yet.",
+  "badges": "Badges",
+  "badgeOf": "{count} of {goal}",
+  "@badgeOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeUnlocked": "Unlocked",
+  "badgeWhichGames": "Which games",
+  "badgeWhichCups": "Which tournaments",
+  "badgeChampion": "Champion",
+  "badgeChampionNote": "Win a tournament",
+  "badgeFinalist": "Finalist",
+  "badgeFinalistNote": "Reach a tournament final",
+  "badgeFirstWin": "First win",
+  "badgeFirstWinNote": "Win a game against friends",
+  "badgeHatTrick": "Hat-trick",
+  "badgeHatTrickNote": "Win 3 games in a row",
+  "badgeTenWins": "Ten wins",
+  "badgeTenWinsNote": "Win 10 games",
+  "badgeRoyalty": "Dice royalty",
+  "badgeRoyaltyNote": "Win 50 games",
+  "badgeRegular": "Regular",
+  "badgeRegularNote": "Play 25 games",
+  "badgeVeteran": "Veteran",
+  "badgeVeteranNote": "Play 100 games",
+  "badgeHighRoller": "High roller",
+  "badgeHighRollerNote": "Score 30 or more in one roll",
+  "badgeDangerous": "Living dangerously",
+  "badgeDangerousNote": "Roll 2 double sixes in a row and keep the roll",
+  "badgeChainMaster": "Chain master",
+  "badgeChainMasterNote": "Score 10 double six chains",
+  "badgeSoClose": "So close",
+  "badgeSoCloseNote": "Lose a roll to three double sixes",
+  "badgeClimber": "Ladder climber",
+  "badgeClimberNote": "Win a game of Snakes and ladders",
+  "shortShopNote": "Looks to try",
+  "shortInventoryNote": "What you own",
+  "shortDaily": "Daily",
+  "shortDailyNote": "Rewards",
+  "lastPlayed": "Last played {date}",
+  "@lastPlayed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "playerNone": "Player not found",
+  "playerNoneBody": "This player doesn't exist any more.",
+  "youVersus": "You vs {name}",
+  "@youVersus": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youVersusSpoken": "You won {mine}, {name} won {theirs}",
+  "@youVersusSpoken": {
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "theirs": {
+        "type": "String"
+      }
+    }
+  },
+  "friendRequestSent": "Friend request sent",
+  "friendViewProfile": "View profile",
+  "photoTitle": "Your photo",
+  "photoNote": "Friends see it in rooms, on the leaderboard and on your profile.",
+  "photoAdd": "Choose a photo",
+  "photoChange": "Change photo",
+  "photoRemove": "Remove photo",
+  "photoTapRemove": "Tap again to remove",
+  "photoSaved": "Photo saved. Friends see it everywhere.",
+  "photoRemoved": "Photo removed",
+  "photoUnreadable": "That picture couldn't be opened. Try another one.",
+  "photoSaveFirst": "Save your progress to add a photo",
+  "reportThem": "Report {name}",
+  "@reportThem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportNote": "The Game Night team looks at every report. {name} isn't told who sent it.",
+  "@reportNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportCheating": "Cheating",
+  "reportAbuse": "Rude or abusive chat",
+  "reportName": "Bad name",
+  "reportPhoto": "Bad photo",
+  "reportSpam": "Spam",
+  "reportOther": "Something else",
+  "reportWhat": "What happened (optional)",
+  "reportWhatHint": "A few words help us check",
+  "reportSend": "Send report",
+  "reportSent": "Thanks. We'll look into it."
 }

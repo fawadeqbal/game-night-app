@@ -1,5 +1,6 @@
 import 'package:gn_data/src/progress/supabase_progress_repository.dart';
 import 'package:gn_data/src/remote/json.dart';
+import 'package:gn_data/src/tournaments/tournament_mappers.dart';
 import 'package:gn_domain/gn_domain.dart';
 
 Profile profileFromJson(Json json) => Profile(
@@ -32,13 +33,7 @@ PlayerProfile playerProfileFromJson(Json json) {
       for (final MapEntry(:key, :value) in byGame.entries)
         ?GameKind.fromId(key): _stats(asJson(value)),
     },
-    dice: DiceRecords(
-      bestResult: dice.integer('best_result'),
-      bestResultGameId: dice.textOrNull('best_result_id'),
-      longestChain: dice.integer('longest_chain'),
-      chains: dice.integer('chains'),
-      cancels: dice.integer('cancels'),
-    ),
+    dice: diceRecordsFromJson(dice),
     winStreak: json.integer('streak'),
     winStreakGames: asValues(json['streak_ids']),
     recent: asList(
@@ -63,6 +58,15 @@ PlayerProfile playerProfileFromJson(Json json) {
   );
 }
 
+/// Of all games or of one: the names are the same.
+DiceRecords diceRecordsFromJson(Json json) => DiceRecords(
+  bestResult: json.integer('best_result'),
+  bestResultGameId: json.textOrNull('best_result_id'),
+  longestChain: json.integer('longest_chain'),
+  chains: json.integer('chains'),
+  cancels: json.integer('cancels'),
+);
+
 PlayRecord _record(Json json) =>
     PlayRecord(games: json.integer('games'), wins: json.integer('wins'));
 
@@ -82,6 +86,8 @@ PastTournament _tournament(Json row) => PastTournament(
   champion: row.textOrNull('champion'),
   outInRound: row['out_round'] as int?,
   rounds: row['rounds'] as int?,
+  format: pastFormatOf(row['format']),
+  isRunning: row['status'] == 'playing',
 );
 
 /// A tier the app doesn't know shows as none.

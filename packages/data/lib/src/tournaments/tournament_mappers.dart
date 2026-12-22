@@ -138,6 +138,12 @@ TournamentPreview tournamentPreviewFromJson(Json json) {
 TournamentStatus statusOf(Json row) =>
     TournamentStatus.values.byName(row.text('status'));
 
+/// For a list or a line about the past: a format that isn't said, or that the
+/// app doesn't know, shows as a knockout.
+TournamentFormat pastFormatOf(Object? id) =>
+    TournamentFormat.values.where((format) => format.id == id).firstOrNull ??
+    TournamentFormat.knockout;
+
 TournamentFormat formatOf(Object? id) => TournamentFormat.values.firstWhere(
   (format) => format.id == id,
   orElse: () => throw FormatException('Unknown tournament format $id'),

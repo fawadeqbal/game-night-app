@@ -6,6 +6,7 @@ import 'package:game_night/app/instant.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/friends/invite_links.dart';
+import 'package:game_night/features/profile/open_player.dart';
 import 'package:game_night/features/tournaments/cup_parts.dart';
 import 'package:game_night/features/tournaments/cup_session.dart';
 import 'package:game_night/features/tournaments/cup_settings.dart';
@@ -96,6 +97,7 @@ class _Players extends ConsumerWidget {
                   ? words.nameYou(player.name)
                   : player.name,
               tag: cup.clubOf(player),
+              onOpen: () => openPlayer(context, player.userId),
               trailing: player.userId == hostId
                   ? GoldPill(words.cupOrganiser)
                   : hostId == me

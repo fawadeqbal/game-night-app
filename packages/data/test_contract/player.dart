@@ -22,16 +22,20 @@ void playerContracts() {
     expect(mine.userId, ali.id);
     expect(mine.friendCode, isNotEmpty);
 
-    final seen = (await sara.profiles.player(ali.id)).value!;
+    final seen = (await sara.profiles.player(ali.id).load()).value!;
     expect(seen.relation, Relation.none);
     expect(seen.name, mine.name);
-    expect((await ali.profiles.standing(sara.id)).value.players, isPositive);
-    expect((await ali.profiles.headToHead(sara.id)).value.games, 0);
+    expect(
+      (await ali.profiles.standing(sara.id).load()).value.players,
+      isPositive,
+    );
+    expect((await ali.profiles.headToHead(sara.id).load()).value.games, 0);
     expect(
       (await ali.profiles.looks([ali.id, sara.id])).value.keys,
       containsAll([ali.id, sara.id]),
     );
     expect((await ali.profiles.photos([sara.id])).value, isEmpty);
+    expect((await sara.history.ofPlayer(ali.id)).value, isEmpty);
 
     if (Stack.hasStorage) {
       // The smallest JPEG header: storage goes by the type it is given.

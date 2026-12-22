@@ -20,6 +20,8 @@ import 'package:game_night/features/nearby/nearby_screen.dart';
 import 'package:game_night/features/new_room/choose_game_screen.dart';
 import 'package:game_night/features/new_room/new_room_gate.dart';
 import 'package:game_night/features/notifications/notifications_screen.dart';
+import 'package:game_night/features/profile/player_screen.dart';
+import 'package:game_night/features/profile/profile_screen.dart';
 import 'package:game_night/features/quick/quick_gate.dart';
 import 'package:game_night/features/ranked/ranked_screen.dart';
 import 'package:game_night/features/ranked/season_screen.dart';
@@ -32,6 +34,7 @@ import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/settings/fair_dice_screen.dart';
 import 'package:game_night/features/settings/settings_screen.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
+import 'package:game_night/features/tournaments/cup_session.dart';
 import 'package:game_night/features/tournaments/new_tournament_screen.dart';
 import 'package:game_night/features/tournaments/tournament_screen.dart';
 import 'package:game_night/features/tournaments/tournaments_screen.dart';
@@ -97,7 +100,10 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.rooms => const RoomsScreen(),
     AppScreen.tournaments => const TournamentsScreen(),
     AppScreen.tournament => switch (widget.argument) {
-      final code? => TournamentScreen(code.toUpperCase(), key: ValueKey(code)),
+      final code? => TournamentScreen(
+        CupSession.isId(code) ? code : code.toUpperCase(),
+        key: ValueKey(code),
+      ),
       null => NotReadyScreen(screen),
     },
     AppScreen.newTournament => NewTournamentGate(widget.argument),
@@ -131,6 +137,11 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.watch => switch (widget.argument) {
       final id? => WatchScreen(id, key: ValueKey(id)),
       null => NotReadyScreen(screen),
+    },
+    AppScreen.profile => const ProfileScreen(),
+    AppScreen.player => switch (widget.argument) {
+      final id? => PlayerScreen(id, key: ValueKey(id)),
+      null => const ProfileScreen(),
     },
     AppScreen.game => switch (widget.argument) {
       final id? => ScorecardScreen(id, key: ValueKey(id)),

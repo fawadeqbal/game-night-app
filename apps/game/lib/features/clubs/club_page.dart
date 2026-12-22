@@ -11,6 +11,7 @@ import 'package:game_night/features/clubs/club_copies.dart';
 import 'package:game_night/features/clubs/club_words.dart';
 import 'package:game_night/features/clubs/member_sheet.dart';
 import 'package:game_night/features/friends/invite_links.dart';
+import 'package:game_night/features/profile/open_player.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
@@ -174,6 +175,7 @@ class _Member extends StatelessWidget {
         ],
       ),
       actions: [if (isBelow) ?manage],
+      onOpen: () => openPlayer(context, member.userId),
     );
   }
 }
