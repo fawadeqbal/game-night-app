@@ -118,3 +118,30 @@ final liveNowProvider = Provider.autoDispose.family<LiveNow?, GameKind?>((
     openRooms: sum((t) => t.openRooms),
   );
 });
+
+/// Whether what is on show is connected in its own way, such as to a friend's
+/// phone. Null while the internet is what counts.
+final ownLineProvider = NotifierProvider<OwnLine, bool?>(OwnLine.new);
+
+final class OwnLine extends Notifier<bool?> {
+  final _lines = <Object, bool>{};
+
+  @override
+  bool? build() => null;
+
+  /// [owner] is what has the line. Null when it needs none any more.
+  void set(Object owner, {required bool? isUp}) => unawaited(
+    // After the frame, because a provider can't change while one is built.
+    Future.microtask(() {
+      if (!ref.mounted) return;
+      isUp == null ? _lines.remove(owner) : _lines[owner] = isUp;
+      state = _lines.isEmpty ? null : !_lines.containsValue(false);
+    }),
+  );
+}
+
+/// Whether there is anyone to ask: the server, or a friend's phone. A line that
+/// just broke mends itself, so asking over it is worth the wait.
+final canAskProvider = Provider<bool>(
+  (ref) => ref.watch(ownLineProvider) != null || ref.watch(isOnlineProvider),
+);

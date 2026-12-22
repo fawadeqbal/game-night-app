@@ -11,6 +11,7 @@ import 'package:game_night/features/play/play_frame.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_session.dart';
 import 'package:game_night/features/play/scores_sheet.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/talk/talk_strip.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -61,7 +62,10 @@ class PlayScreen extends ConsumerWidget {
                 unawaited(showScoresSheet(context, playProvider(code))),
             onSkip: _canSkip(table)
                 ? () => unawaited(
-                    ref.read(servicesProvider).moves.skipTurn(view.room.id),
+                    ref
+                        .read(roomLineProvider(code))
+                        .moves
+                        .skipTurn(view.room.id),
                   )
                 : null,
           );

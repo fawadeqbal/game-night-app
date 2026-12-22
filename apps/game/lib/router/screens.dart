@@ -9,6 +9,7 @@ import 'package:game_night/features/home/home_screen.dart';
 import 'package:game_night/features/join/join_screen.dart';
 import 'package:game_night/features/local/local_gate.dart';
 import 'package:game_night/features/local/local_table.dart';
+import 'package:game_night/features/nearby/nearby_screen.dart';
 import 'package:game_night/features/new_room/choose_game_screen.dart';
 import 'package:game_night/features/new_room/new_room_gate.dart';
 import 'package:game_night/features/replay/clip_screen.dart';
@@ -70,6 +71,7 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.newRoom => NewRoomGate(widget.argument),
     AppScreen.cpu => LocalGate(LocalMode.computer, widget.argument),
     AppScreen.offline => LocalGate(LocalMode.onePhone, widget.argument),
+    AppScreen.nearby => NearbyGate(widget.argument),
     AppScreen.rules => const HowToScreen(),
     AppScreen.join => switch (widget.argument) {
       final code? => JoinScreen(JoinCode.of(code)),

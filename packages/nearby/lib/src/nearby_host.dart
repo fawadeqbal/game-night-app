@@ -106,7 +106,10 @@ final class NearbyHost implements NearbySeat {
     NearbyNote more = const {},
   ]) async {
     try {
-      return Ok(_referee.ask(userId, what, more));
+      final answer = _referee.ask(userId, what, more);
+      // The host left, and with them the table.
+      if (!_referee.isOpen) unawaited(_shut());
+      return Ok(answer);
     } on RuleFailure catch (failure) {
       return Err(failure);
     }

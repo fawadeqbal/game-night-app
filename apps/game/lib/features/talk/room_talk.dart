@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -253,7 +254,7 @@ final class TalkSession extends Notifier<RoomTalk> {
     }
     ref.read(buzzProvider)(BuzzKind.light);
     final result = await ref
-        .read(servicesProvider)
+        .read(roomLineProvider(code))
         .rooms
         .say(roomId, kind, body);
     if (!ref.mounted) return result.isOk;

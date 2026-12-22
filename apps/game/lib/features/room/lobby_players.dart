@@ -6,6 +6,7 @@ import 'package:game_night/app/instant.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/room/room_invite.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -149,10 +150,14 @@ class _LobbyPlayersState extends ConsumerState<LobbyPlayers> {
       );
 
   /// On every empty seat.
-  Widget _inviteDot(AppLocalizations words) => InviteDot(
-    label: words.inviteEmptySeat,
-    onPressed: () => unawaited(inviteOnWhatsApp(context, ref, _lobby.room)),
-  );
+  Widget? _inviteDot(AppLocalizations words) =>
+      ref.watch(roomLineProvider(_lobby.room.code)).isNearby
+      ? null
+      : InviteDot(
+          label: words.inviteEmptySeat,
+          onPressed: () =>
+              unawaited(inviteOnWhatsApp(context, ref, _lobby.room)),
+        );
 
   List<Widget> _teams(AppLocalizations words) {
     final lobby = _lobby;

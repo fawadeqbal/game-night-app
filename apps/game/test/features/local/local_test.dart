@@ -109,7 +109,10 @@ void main() {
 
       testWidgets('one phone (${look.name})', (tester) async {
         await open(tester, '/offline', look: look);
-        await look.check(tester, 'modes/offline-setup', within: .3);
+        // Ours has one more row, to play on everyone's own phone. On a small
+        // phone it moves nearly everything down.
+        final within = look == Look.small ? .57 : .42;
+        await look.check(tester, 'modes/offline-setup', within: within);
       });
     }
   });

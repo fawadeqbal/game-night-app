@@ -17,7 +17,7 @@ class PickGamePage extends StatefulWidget {
     required this.nextOf,
     required this.onNext,
     this.popular,
-    this.header,
+    this.headers = const [],
     this.actions = const [],
     super.key,
   });
@@ -39,10 +39,13 @@ class PickGamePage extends StatefulWidget {
   final List<Widget> actions;
 
   /// Above the deck, such as a game to go on with.
-  final Widget? header;
+  final List<Widget> headers;
 
   /// The deck, its dots and the line above.
   static const double leastHeight = 320;
+
+  /// A row in a card. It grows with the text, and pushes the deck down.
+  static const double _headerHeight = 98;
 
   @override
   State<PickGamePage> createState() => _PickGamePageState();
@@ -63,7 +66,10 @@ class _PickGamePageState extends State<PickGamePage> {
       title: widget.title,
       onBack: AppNavigation.of(context).back,
       actions: widget.actions,
-      leastHeight: PickGamePage.leastHeight,
+      leastHeight:
+          PickGamePage.leastHeight +
+          MediaQuery.textScalerOf(context).scale(PickGamePage._headerHeight) *
+              widget.headers.length,
       dock: games.isEmpty
           ? null
           : ActionDock(
@@ -77,7 +83,7 @@ class _PickGamePageState extends State<PickGamePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ?widget.header,
+          ...widget.headers,
           FeltNote(games.isEmpty ? words.noGamesOpen : widget.note),
           if (games.isNotEmpty)
             Expanded(
