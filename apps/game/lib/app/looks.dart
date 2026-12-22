@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
+import 'package:gn_design_system/gn_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Light, dark, or as the phone is set.
@@ -21,17 +24,47 @@ final class ModeNotifier extends Notifier<ThemeMode> {
       .set(_setting, mode == ThemeMode.system ? null : mode.name);
 }
 
-/// Whether the app makes sounds.
-final soundProvider = NotifierProvider<SoundNotifier, bool>(SoundNotifier.new);
+/// The board the app wears. The one from the locker, which also paints the app
+/// before the player's things are known.
+final boardProvider = NotifierProvider<BoardNotifier, Board>(BoardNotifier.new);
 
-final class SoundNotifier extends Notifier<bool> {
-  static const _setting = 'sound';
-  static const _off = 'off';
+final class BoardNotifier extends Notifier<Board> {
+  static const _setting = 'board';
 
   @override
-  bool build() =>
-      ref.watch(settingsProvider.select((all) => all[_setting])) != _off;
+  Board build() {
+    final worn = ref.watch(
+      progressProvider.select((copy) => copy.value?.value.equipped['theme']),
+    );
+    if (worn != null && worn != ref.read(settingsProvider)[_setting]) {
+      // Not while building.
+      unawaited(
+        Future(() {
+          if (ref.mounted) {
+            ref.read(settingsProvider.notifier).set(_setting, worn);
+          }
+        }),
+      );
+    }
+    final id = worn ?? ref.watch(settingsProvider.select((s) => s[_setting]));
+    return Board.values.asNameMap()[id] ?? Board.classic;
+  }
+}
 
-  void choose({required bool isOn}) =>
-      ref.read(settingsProvider.notifier).set(_setting, isOn ? null : _off);
+/// The languages the app speaks. Null follows the phone.
+final languageProvider = NotifierProvider<LanguageNotifier, Locale?>(
+  LanguageNotifier.new,
+);
+
+final class LanguageNotifier extends Notifier<Locale?> {
+  static const _setting = 'language';
+
+  @override
+  Locale? build() {
+    final saved = ref.watch(settingsProvider.select((all) => all[_setting]));
+    return saved == null ? null : Locale(saved);
+  }
+
+  void choose(Locale language) =>
+      ref.read(settingsProvider.notifier).set(_setting, language.languageCode);
 }

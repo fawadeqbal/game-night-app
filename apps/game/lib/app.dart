@@ -16,8 +16,7 @@ import 'package:material_ui/material_ui.dart';
 class GameNightApp extends ConsumerStatefulWidget {
   const GameNightApp({super.key, this.locale});
 
-  /// Forces a language (tests, the in-app language switch); null follows
-  /// the device.
+  /// The language until the player picks one; null follows the device.
   final Locale? locale;
 
   @override
@@ -51,10 +50,10 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
   Widget build(BuildContext context) => MaterialApp.router(
     onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
     debugShowCheckedModeBanner: false,
-    theme: GameTheme.build(Board.classic, Brightness.light),
-    darkTheme: GameTheme.build(Board.classic, Brightness.dark),
+    theme: GameTheme.build(ref.watch(boardProvider), Brightness.light),
+    darkTheme: GameTheme.build(ref.watch(boardProvider), Brightness.dark),
     themeMode: ref.watch(modeProvider),
-    locale: widget.locale,
+    locale: ref.watch(languageProvider) ?? widget.locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     routerConfig: ref.watch(routerProvider),

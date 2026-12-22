@@ -69,6 +69,28 @@ abstract class DiceFairness with _$DiceFairness {
   }) = _DiceFairness;
 }
 
+/// What a count of dice says about them.
+enum FairnessVerdict { tooFew, fair, uneven }
+
+/// A count of each face, 1 to 6.
+extension FaceCount on List<int> {
+  int get dice => fold(0, (sum, count) => sum + count);
+
+  /// How often each face came up, together 1.
+  List<double> get shares => [for (final count in this) count / dice];
+
+  FairnessVerdict get verdict {
+    if (dice < 120) return FairnessVerdict.tooFew;
+    final even = dice / 6;
+    final chi = fold(
+      0.0,
+      (sum, count) => sum + (count - even) * (count - even) / even,
+    );
+    // With 5 degrees of freedom, chance alone passes this 1 time in 100.
+    return chi <= 15.09 ? FairnessVerdict.fair : FairnessVerdict.uneven;
+  }
+}
+
 /// Finished games.
 abstract interface class HistoryRepository {
   /// The games kept on this phone, newest first, now and after every change.

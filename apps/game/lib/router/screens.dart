@@ -5,6 +5,8 @@ import 'package:game_night/features/auth/name_screen.dart';
 import 'package:game_night/features/auth/save_screen.dart';
 import 'package:game_night/features/auth/sign_in_screen.dart';
 import 'package:game_night/features/home/home_screen.dart';
+import 'package:game_night/features/settings/fair_dice_screen.dart';
+import 'package:game_night/features/settings/settings_screen.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
 import 'package:game_night/router/app_screen.dart';
 
@@ -37,6 +39,8 @@ class GuardedScreen extends ConsumerWidget {
     AppScreen.login => const SignInScreen(),
     AppScreen.name => const NameScreen(),
     AppScreen.save => const SaveScreen(),
+    AppScreen.settings => const SettingsScreen(),
+    AppScreen.fair => const FairDiceScreen(),
     _ => NotReadyScreen(screen),
   };
 }

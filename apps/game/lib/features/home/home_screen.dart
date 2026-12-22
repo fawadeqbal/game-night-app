@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
@@ -101,13 +101,13 @@ class _WideBody extends StatelessWidget {
   );
 }
 
-class _Scene extends StatelessWidget {
+class _Scene extends ConsumerWidget {
   const _Scene();
 
   @override
-  Widget build(BuildContext context) => HomeScene(
+  Widget build(BuildContext context, WidgetRef ref) => HomeScene(
     diceLabel: AppLocalizations.of(context).rollForFun,
-    onRoll: HapticFeedback.lightImpact,
+    onRoll: () => ref.read(buzzProvider)(BuzzKind.light),
   );
 }
 

@@ -2,8 +2,8 @@
 enum GameKind {
   doubleSix('double_six'),
   snakes('snakes'),
-  kat('kat'),
-  carrom('carrom');
+  carrom('carrom'),
+  kat('kat');
 
   const GameKind(this.id);
 

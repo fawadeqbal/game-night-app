@@ -32,6 +32,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     config: SupabaseConfigRepository(backend),
     profile: SupabaseProfileRepository(backend),
     progress: SupabaseProgressRepository(backend),
+    history: SupabaseHistoryRepository(backend),
     friends: SupabaseFriendsRepository(backend),
     notifications: SupabaseNotificationsRepository(backend),
     rewards: SupabaseRewardsRepository(backend),

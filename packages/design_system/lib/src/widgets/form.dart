@@ -308,7 +308,15 @@ class OrLine extends StatelessWidget {
 
 /// `.link`: a quiet button that looks like a link.
 class LinkButton extends StatelessWidget {
-  const LinkButton(this.label, {required this.onPressed, super.key});
+  const LinkButton(
+    this.label, {
+    required this.onPressed,
+    this.isSmall = false,
+    super.key,
+  });
+
+  /// A plain link in a line of small text (`.small a`).
+  final bool isSmall;
 
   final String label;
 
@@ -324,10 +332,10 @@ class LinkButton extends StatelessWidget {
       builder: (context, {required pressed}) => Opacity(
         opacity: onPressed == null || pressed ? .7 : 1,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: HitTarget.link),
+          constraints: const BoxConstraints(minHeight: HitTarget.button),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: Space.x4,
+            padding: EdgeInsets.symmetric(
+              horizontal: isSmall ? 0 : Space.x4,
               vertical: Space.x6,
             ),
             child: Center(
@@ -337,14 +345,14 @@ class LinkButton extends StatelessWidget {
                 label,
                 style:
                     GameType.body(
-                      FontSizes.base,
-                      weight: GameFonts.extraBold,
+                      isSmall ? FontSizes.body : FontSizes.base,
+                      weight: isSmall ? GameFonts.medium : GameFonts.extraBold,
                     ).copyWith(
-                      color: c.muted,
+                      color: isSmall ? c.ink : c.muted,
                       decoration: onPressed == null
                           ? null
                           : TextDecoration.underline,
-                      decorationColor: c.muted,
+                      decorationColor: isSmall ? c.ink : c.muted,
                     ),
               ),
             ),
