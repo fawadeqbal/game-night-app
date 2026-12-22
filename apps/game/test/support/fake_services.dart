@@ -15,6 +15,7 @@ import 'fake_profile.dart';
 import 'fake_rooms.dart';
 import 'fake_store.dart';
 import 'fake_tournaments.dart';
+import 'fake_weekly_cups.dart';
 
 export 'fake_clubs.dart';
 export 'fake_friends.dart';
@@ -485,6 +486,7 @@ final class FakeServices {
   PretendAir nearby = PretendAir();
   final sharing = FakeSharing();
   final photos = FakePhotos();
+  final weekly = FakeWeeklyCups();
   final ongoing = FakeOngoing();
   final seasons = FakeSeasons();
   final tournaments = FakeTournaments();
@@ -516,6 +518,8 @@ final class FakeServices {
     nearby: nearby,
     sharing: sharing,
     photos: photos,
+    timeZone: () async => 'Asia/Karachi',
+    weeklyCups: weekly,
     ongoing: ongoing,
     seasons: seasons,
     tournaments: tournaments,

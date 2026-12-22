@@ -78,6 +78,7 @@ abstract final class LocalStack {
     connectivity: const _AlwaysOnline(),
     sharing: FakeSharing(),
     photos: FakePhotos(),
+    timeZone: () async => 'Asia/Karachi',
     nearby: PretendAir(),
     keepAwake: ({required on}) async {},
   );

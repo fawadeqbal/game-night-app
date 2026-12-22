@@ -12,6 +12,7 @@ import 'package:game_night/features/tournaments/cup_parts.dart';
 import 'package:game_night/features/tournaments/cup_session.dart';
 import 'package:game_night/features/tournaments/cup_start_time.dart';
 import 'package:game_night/features/tournaments/new_tournament_screen.dart';
+import 'package:game_night/features/weekly/weekly_choice.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/rules_words.dart';
 import 'package:game_night/l10n/tournament_words.dart';
@@ -160,6 +161,7 @@ class _CupSettingsState extends ConsumerState<CupSettings> {
                     ),
                   ),
           ),
+          WeeklyChoice(cup),
           LeaveCup(widget.code, isHost: isHost),
         ],
       ),

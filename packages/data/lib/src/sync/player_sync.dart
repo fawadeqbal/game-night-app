@@ -16,6 +16,7 @@ import 'package:gn_data/src/sync/local_outbox.dart';
 import 'package:gn_data/src/sync/sync_engine.dart';
 import 'package:gn_data/src/sync/sync_marks.dart';
 import 'package:gn_data/src/tournaments/supabase_tournaments_repository.dart';
+import 'package:gn_data/src/tournaments/supabase_weekly_cups_repository.dart';
 import 'package:gn_domain/gn_domain.dart';
 
 /// Everything a player can see without a connection, most wanted first. The
@@ -68,6 +69,7 @@ final class PlayerSync {
       job('friends_list', friends.all()),
       job('players_blocked', friends.blocked(), seldom),
       job('tournaments', SupabaseTournamentsRepository(_backend).mine()),
+      job('weekly_cups_list', SupabaseWeeklyCupsRepository(_backend).mine()),
       job('inbox_counts', SupabaseNotificationsRepository(_backend).waiting()),
       (name: 'games', freshFor: often, run: _games),
       job('stash_list', rewards.stash()),

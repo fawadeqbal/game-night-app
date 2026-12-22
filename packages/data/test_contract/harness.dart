@@ -93,6 +93,7 @@ final class Player {
   late final inbox = SupabaseNotificationsRepository(backend);
   late final clubs = SupabaseClubsRepository(backend);
   late final tournaments = SupabaseTournamentsRepository(backend);
+  late final weeklyCups = SupabaseWeeklyCupsRepository(backend);
   late final seasons = SupabaseSeasonsRepository(backend);
 
   static final _random = Random();

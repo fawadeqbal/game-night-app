@@ -203,4 +203,45 @@ void socialContracts() {
     }
     (await ali.seasons.doubleSixLengths().load()).value;
   });
+
+  test('a tournament that comes back every week', () async {
+    final Player(:tournaments, :weeklyCups) = ali;
+    final code = (await tournaments.create(
+      name: 'Friday cup',
+      rules: const GameRules.kat(),
+      maxPlayers: 4,
+    )).value;
+    final id = (await tournaments.byCode(code)).value!.tournament.id;
+    final early = await weeklyCups.make(id, zone: 'Asia/Karachi');
+    expect(early.failureOrNull, isA<RuleFailure>());
+
+    final at = DateTime.now().add(const Duration(days: 2));
+    (await tournaments.schedule(id, at)).value;
+    (await weeklyCups.make(id, zone: 'Asia/Karachi')).value;
+    (await sara.tournaments.join(code)).value;
+
+    final weekly = (await sara.weeklyCups.mine().load()).value.single;
+    expect(weekly.hostId, ali.id);
+    expect(weekly.code, code);
+    expect(weekly.nextAt.difference(at).abs(), lessThan(_aSecond));
+    expect((weekly.isOn, weekly.isInvited), (true, true));
+    expect(weekly.champions, isEmpty);
+
+    (await sara.weeklyCups.setInvited(weekly.id, isInvited: false)).value;
+    expect(
+      (await sara.weeklyCups.mine().load()).value.single.isInvited,
+      isFalse,
+    );
+    final notTheirs = await sara.weeklyCups.stop(weekly.id);
+    expect(notTheirs.failureOrNull, isA<RuleFailure>());
+    (await weeklyCups.setOn(weekly.id, isOn: false)).value;
+    expect((await weeklyCups.mine().load()).value.single.isOn, isFalse);
+    (await weeklyCups.stop(weekly.id)).value;
+    expect((await weeklyCups.mine().load()).value, isEmpty);
+    // This week's is still there.
+    expect((await tournaments.byCode(code)).value, isNotNull);
+    (await tournaments.leave(id)).value;
+  });
 }
+
+const _aSecond = Duration(seconds: 1);

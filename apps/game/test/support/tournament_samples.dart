@@ -112,3 +112,37 @@ TournamentDetail cupWith(
   ],
   matches: matches,
 );
+
+/// Friday night's, with two champions already.
+WeeklyCup sampleWeekly({
+  String hostId = 'ali',
+  bool isOn = true,
+  bool isInvited = true,
+  String? clubName,
+}) => WeeklyCup(
+  id: 'week',
+  name: 'Friday cup',
+  game: GameKind.kat,
+  hostId: hostId,
+  hostName: hostId == 'ali' ? 'Ali' : 'Sara',
+  nextAt: DateTime(2026, 12, 25, 21),
+  isOn: isOn,
+  isInvited: isInvited,
+  clubName: clubName,
+  tournamentId: 'cup-CUP234',
+  code: 'CUP234',
+  champions: [
+    PastChampion(
+      tournamentId: 'b',
+      name: 'Omar',
+      userId: 'omar',
+      at: DateTime(2026, 12, 18, 22),
+    ),
+    PastChampion(
+      tournamentId: 'a',
+      name: 'Sara',
+      userId: 'sara',
+      at: DateTime(2026, 12, 11, 22),
+    ),
+  ],
+);

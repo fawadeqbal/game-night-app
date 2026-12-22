@@ -13,6 +13,7 @@ import 'package:game_night/features/home/join_sheet.dart';
 import 'package:game_night/features/home/ongoing_cards.dart';
 import 'package:game_night/features/tournaments/tournament_copies.dart';
 import 'package:game_night/features/tournaments/tournament_tile.dart';
+import 'package:game_night/features/weekly/weekly_cards.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/tournament_words.dart';
 import 'package:game_night/router/app_screen.dart';
@@ -36,6 +37,7 @@ class TournamentsScreen extends ConsumerWidget {
         refreshAll(ref),
         ref.read(myCupsProvider.notifier).refresh(),
         ref.read(openCupsProvider.notifier).refresh(),
+        ref.read(weeklyCupsProvider.notifier).refresh(),
       ]),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -88,7 +90,10 @@ class _CupsState extends ConsumerState<_Cups> {
     // Null while it isn't known, so nothing jumps to it later.
     final open = ref.watch(openCupsProvider).value;
     final toJoin = [...?open?.where((cup) => !cup.joined)];
-    if (mine.isEmpty && toJoin.isEmpty) return const _FirstCup();
+    final weekly = ref.watch(weeklyCupsProvider).value ?? const <WeeklyCup>[];
+    if (mine.isEmpty && toJoin.isEmpty && weekly.isEmpty) {
+      return const _FirstCup();
+    }
 
     bool isOver(TournamentSummary cup) =>
         cup.tournament.status == TournamentStatus.finished;
@@ -97,7 +102,7 @@ class _CupsState extends ConsumerState<_Cups> {
     final done = [...mine.where(isOver)];
     final tab =
         _picked ??
-        (active.isNotEmpty
+        (active.isNotEmpty || weekly.isNotEmpty
             ? _Tab.active
             : toJoin.isNotEmpty
             ? _Tab.open
@@ -149,7 +154,7 @@ class _CupsState extends ConsumerState<_Cups> {
                 ? [_Empty(words.cupsNoneOpen, words.cupNew, create)]
                 : _tiles(toJoin),
           _Tab.active =>
-            active.isEmpty
+            active.isEmpty && weekly.isEmpty
                 ? [_Empty(words.cupsNoneActive, words.cupStartOne, create)]
                 : [
                     ..._group(
@@ -162,6 +167,7 @@ class _CupsState extends ConsumerState<_Cups> {
                         (c) => isAt(c, TournamentStatus.registration),
                       ),
                     ),
+                    if (weekly.isNotEmpty) WeeklyCards(weekly),
                   ],
           _Tab.mine =>
             own.isEmpty
