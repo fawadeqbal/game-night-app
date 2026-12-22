@@ -16,7 +16,7 @@ class GuestGateScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
-    return _ClosedScreen(
+    return ClosedScreen(
       bar: words.screenName(screen),
       icon: const GameIcon(GameIcons.star, size: 44, color: GameColors.gold),
       title: words.gateTitle(gate),
@@ -50,7 +50,7 @@ class NeedsOnlineScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     void open(AppScreen screen) => AppNavigation.of(context).open(screen.path);
-    return _ClosedScreen(
+    return ClosedScreen(
       bar: words.screenName(screen),
       title: words.needsOnline(words.screenName(screen)),
       body: words.needsOnlineBody,
@@ -81,7 +81,7 @@ class FeatureOffScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     final name = words.screenName(screen);
-    return _ClosedScreen(
+    return ClosedScreen(
       bar: name,
       title: words.featureOff(name),
       body: words.featureOffBody,
@@ -99,7 +99,7 @@ class NotReadyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
-    return _ClosedScreen(
+    return ClosedScreen(
       bar: words.screenName(screen),
       title: words.notReady,
       body: words.notReadyBody,
@@ -121,14 +121,17 @@ class _GoHome extends StatelessWidget {
   );
 }
 
-class _ClosedScreen extends StatelessWidget {
-  const _ClosedScreen({
+/// One card in the middle that says why there is nothing here, and what to do
+/// instead.
+class ClosedScreen extends StatelessWidget {
+  const ClosedScreen({
     required this.bar,
     required this.title,
     required this.body,
     required this.buttons,
     this.icon,
     this.list,
+    super.key,
   });
 
   final String bar;

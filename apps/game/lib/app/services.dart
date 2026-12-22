@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/sharing.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -20,12 +21,14 @@ final class Services {
     required this.online,
     required this.matchmaking,
     required this.rooms,
+    required this.roomChannels,
     required this.ongoing,
     required this.outbox,
     required this.settings,
     required this.connectivity,
     required this.refresh,
     required this.keepAwake,
+    required this.sharing,
     this.saved = const {},
     this.clock = const SystemClock(),
   });
@@ -41,6 +44,7 @@ final class Services {
   final OnlineRepository online;
   final MatchmakingRepository matchmaking;
   final RoomsRepository rooms;
+  final RoomChannels roomChannels;
   final OngoingRepository ongoing;
   final Outbox outbox;
   final LocalSettings settings;
@@ -55,6 +59,7 @@ final class Services {
 
   /// Whether the phone's screen stays on by itself.
   final Future<void> Function({required bool on}) keepAwake;
+  final Sharing sharing;
 }
 
 final servicesProvider = Provider<Services>(

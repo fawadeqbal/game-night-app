@@ -53,3 +53,22 @@ Room sampleRoom({
   stake: stake,
   isPublic: isPublic,
 );
+
+const aliInRoom = RoomPlayer(userId: 'ali', name: 'Ali', seat: 0);
+const saraInRoom = RoomPlayer(userId: 'sara', name: 'Sara', seat: 1);
+const botInRoom = RoomPlayer(userId: 'bot', name: 'Bot Ali', seat: 7);
+
+/// The web's screenshots: "Friday night", with Sara or without.
+RoomSnapshot sampleLobby({
+  GameRules rules = const GameRules.doubleSix(),
+  List<RoomPlayer> players = const [aliInRoom],
+  int stake = 0,
+}) => RoomSnapshot(
+  room: sampleRoom(
+    code: 'MKEM2K',
+    name: 'Friday night',
+    rules: rules,
+    stake: stake,
+  ),
+  players: players,
+);

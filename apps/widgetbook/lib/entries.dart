@@ -3,6 +3,7 @@ import 'package:gn_widgetbook/use_cases/buttons.dart';
 import 'package:gn_widgetbook/use_cases/chips.dart';
 import 'package:gn_widgetbook/use_cases/game.dart';
 import 'package:gn_widgetbook/use_cases/home.dart';
+import 'package:gn_widgetbook/use_cases/lobby.dart';
 import 'package:gn_widgetbook/use_cases/menu.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
 import 'package:gn_widgetbook/use_cases/results.dart';
@@ -69,6 +70,10 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Game', 'Game scenes', gameScenesUseCase, height: 560),
   const CatalogEntry('Setup', 'New room steps', setupUseCase, height: 460),
   const CatalogEntry('Setup', 'Rule choices', ruleChoicesUseCase, height: 460),
+  const CatalogEntry('Lobby', 'Invite', inviteUseCase, height: 380),
+  const CatalogEntry('Lobby', 'PlayerRow', playerRowsUseCase, height: 400),
+  const CatalogEntry('Lobby', 'TeamTable', teamTableUseCase, height: 360),
+  const CatalogEntry('Lobby', 'Waiting', waitingUseCase, height: 460),
   const CatalogEntry('Setup', 'ActionDock', actionDockUseCase, height: 300),
   for (final tone in ResultTone.values)
     CatalogEntry(

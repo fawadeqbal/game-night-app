@@ -30,7 +30,7 @@ typedef Waiting = ({
 
 final waitingProvider = Provider<Waiting>((ref) {
   final counts = ref.watch(_countsProvider).value ?? const WaitingCounts();
-  final people = ref.watch(_peopleProvider).value ?? const [];
+  final people = ref.watch(peopleProvider).value ?? const [];
   final invites = [
     for (final invite in ref.watch(_invitesProvider).value ?? <GameInvite>[])
       if (!invite.dismissed) invite,
@@ -100,7 +100,9 @@ final _unreadProvider = StreamProvider<int>((ref) {
 });
 
 final _countsProvider = _copyProvider((s) => s.notifications.waiting());
-final _peopleProvider = _copyProvider((s) => s.friends.all());
+
+/// Friends and requests, as this phone knows them.
+final peopleProvider = _copyProvider((s) => s.friends.all());
 final _invitesProvider = _copyProvider((s) => s.friends.invites());
 final _calendarProvider = _copyProvider((s) => s.rewards.calendar());
 final profileProvider = _copyProvider((s) => s.profile.mine());

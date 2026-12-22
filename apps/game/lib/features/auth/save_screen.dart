@@ -169,7 +169,7 @@ class _SaveFormState extends ConsumerState<_SaveForm>
 }
 
 /// The two accounts can't be joined, so say what happens.
-class _EmailTaken extends StatefulWidget {
+class _EmailTaken extends StatelessWidget {
   const _EmailTaken(
     this.email, {
     required this.onOther,
@@ -181,44 +181,24 @@ class _EmailTaken extends StatefulWidget {
   final VoidCallback onSignIn;
 
   @override
-  State<_EmailTaken> createState() => _EmailTakenState();
-}
-
-class _EmailTakenState extends State<_EmailTaken> {
-  /// Losing a guest can't be undone, so it takes a second tap soon after.
-  Timer? _armed;
-
-  void _signIn() {
-    if (_armed?.isActive ?? false) return widget.onSignIn();
-    _armed = Timer(const Duration(seconds: 4), () => setState(() {}));
-    setState(() {});
-  }
-
-  @override
-  void dispose() {
-    _armed?.cancel();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     return NotePanel(
-      title: words.emailHasAccount(widget.email),
+      title: words.emailHasAccount(email),
       body: words.emailHasAccountBody,
       children: [
         GameButton(
           label: words.useAnotherEmail,
           kind: GameButtonKind.secondary,
           fullWidth: true,
-          onPressed: widget.onOther,
+          onPressed: onOther,
         ),
-        GameButton(
-          label: (_armed?.isActive ?? false)
-              ? words.tapAgainLoseGuest
-              : words.signInToIt,
+        // Losing a guest can't be undone.
+        ConfirmButton(
+          label: words.signInToIt,
+          confirmLabel: words.tapAgainLoseGuest,
           kind: GameButtonKind.danger,
-          onPressed: _signIn,
+          onConfirmed: onSignIn,
         ),
       ],
     );

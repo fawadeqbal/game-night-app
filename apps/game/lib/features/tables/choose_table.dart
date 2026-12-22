@@ -9,17 +9,39 @@ import 'package:gn_domain/gn_domain.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// What the players of a table play for together.
+@immutable
+final class TablePot {
+  const TablePot({required this.players, required this.canGrow});
+
+  /// Two players put coins in, or more in a [game] for more.
+  TablePot.start(GameKind game) : this(players: 2, canGrow: game.canPotGrow);
+
+  /// How many put coins in as it stands.
+  final int players;
+
+  /// More players may still come.
+  final bool canGrow;
+
+  /// The prize for one [stake], for a `CoinText`.
+  String of(int stake, {bool isShort = false}) =>
+      CoinText.amount(stake * players, canGrow: canGrow, isStake: isShort);
+}
+
 /// Opens the coin tables of [game] over the screen. Gives the stake of the
-/// one the player picks, or null when they go back.
+/// one the player picks, or null when they go back. [stakes] with a 0 has the
+/// free table too. In a [room] the pot is that of its players.
 Future<int?> chooseTable(
   BuildContext context, {
   required GameKind game,
   required List<int> stakes,
   required int initial,
+  TablePot? room,
 }) => Navigator.of(context).push<int>(
   MaterialPageRoute(
     fullscreenDialog: true,
-    builder: (_) => _ChooseTable(game: game, stakes: stakes, initial: initial),
+    builder: (_) =>
+        _ChooseTable(game: game, stakes: stakes, initial: initial, room: room),
   ),
 );
 
@@ -28,11 +50,13 @@ class _ChooseTable extends ConsumerStatefulWidget {
     required this.game,
     required this.stakes,
     required this.initial,
+    this.room,
   });
 
   final GameKind game;
   final List<int> stakes;
   final int initial;
+  final TablePot? room;
 
   @override
   ConsumerState<_ChooseTable> createState() => _ChooseTableState();
@@ -60,20 +84,29 @@ class _ChooseTableState extends ConsumerState<_ChooseTable> {
     final words = AppLocalizations.of(context);
     final coins = ref.watch(progressProvider).value?.value.balance.coins ?? 0;
     final isLocked = _stake > coins;
+    final isRoom = widget.room != null;
+    final pot = widget.room ?? TablePot.start(widget.game);
     final detail = isLocked
         ? words.needCoins(_number(_stake))
-        : words.entryAndWin(
-            CoinText.amount(_stake),
-            CoinText.amount(_stake * 2, canGrow: widget.game.canPotGrow),
-          );
+        : _stake == 0
+        ? words.noEntry
+        : isRoom
+        ? words.entryEachAndPot(CoinText.amount(_stake), pot.of(_stake))
+        : words.entryAndWin(CoinText.amount(_stake), pot.of(_stake));
     return GamePage(
-      title: words.chooseTable,
+      title: isRoom ? words.changeTable : words.chooseTable,
       onBack: () => Navigator.of(context).pop(),
       actions: const [WalletAction()],
       leastHeight: _leastHeight,
       dock: ActionDock(
         child: DockButton(
-          label: isLocked ? words.locked : words.chooseThisTable,
+          label: isLocked
+              ? words.locked
+              : _stake == 0
+              ? words.useFreeTable
+              : isRoom
+              ? words.useThisTable
+              : words.chooseThisTable,
           detail: CoinText(detail),
           detailLabel: CoinText.plain(detail),
           isLocked: isLocked,
@@ -85,6 +118,8 @@ class _ChooseTableState extends ConsumerState<_ChooseTable> {
         stakes: widget.stakes,
         coins: coins,
         initial: widget.initial,
+        pot: pot,
+        potLabel: isRoom ? words.pot : words.prize,
         onChanged: (stake) => setState(() => _stake = stake),
         onTap: _choose,
       ),
@@ -99,6 +134,8 @@ class CoinTableDeck extends ConsumerWidget {
     required this.stakes,
     required this.coins,
     required this.initial,
+    required this.pot,
+    required this.potLabel,
     required this.onChanged,
     required this.onTap,
     super.key,
@@ -110,6 +147,8 @@ class CoinTableDeck extends ConsumerWidget {
   /// What the player has. A table that needs more is locked.
   final int coins;
   final int initial;
+  final TablePot pot;
+  final String potLabel;
   final ValueChanged<int> onChanged;
 
   /// A tap on the table in the middle.
@@ -160,8 +199,8 @@ class CoinTableDeck extends ConsumerWidget {
     final isLocked = stake > coins;
     final short = NumberFormat.decimalPattern().format(stake - coins);
     return TableCard(
-      name: look.name,
-      tagline: look.tagline,
+      name: stake == 0 ? words.freeTable : look.name,
+      tagline: stake == 0 ? words.justForFun : look.tagline,
       emblem: Text(look.icon, style: GameType.body(FontSizes.h2, height: 1)),
       light: Color(look.light),
       dark: Color(look.dark),
@@ -174,14 +213,15 @@ class CoinTableDeck extends ConsumerWidget {
       numbers: (
         TableNumber(
           words.entry,
-          CoinText(CoinText.amount(stake), coinSize: _coin),
+          stake == 0
+              ? Text(words.free)
+              : CoinText(CoinText.amount(stake), coinSize: _coin),
         ),
         TableNumber(
-          words.prize,
-          CoinText(
-            CoinText.amount(stake * 2, canGrow: game.canPotGrow),
-            coinSize: _coin,
-          ),
+          potLabel,
+          stake == 0
+              ? Text(words.nothing)
+              : CoinText(pot.of(stake), coinSize: _coin),
         ),
       ),
       current: isCurrent,

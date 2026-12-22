@@ -35,13 +35,24 @@ extension CoinTables on AppConfig {
         : above - 1;
   }
 
-  TableLook lookOf(int stake) => _looks[_indexFor(stake)];
+  TableLook lookOf(int stake) =>
+      stake == 0 ? _freeTable : _looks[_indexFor(stake)];
 
   /// Where a table stands among all of them, from 0 to [topTier].
   int tierOf(int stake) => _looks.length < 2
       ? 0
       : (_indexFor(stake) * topTier / (_looks.length - 1)).round();
 }
+
+/// The table without coins, as a choice among the others.
+const _freeTable = TableLook(
+  stake: 0,
+  name: 'Free table',
+  tagline: 'Just for fun',
+  icon: '🤝',
+  light: 0xFF56A57C,
+  dark: 0xFF1F5239,
+);
 
 const _starting = [
   TableLook(

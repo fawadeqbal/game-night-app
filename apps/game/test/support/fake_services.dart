@@ -5,7 +5,9 @@ import 'package:game_night/app/services.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
 
-import 'samples.dart';
+import 'fake_rooms.dart';
+
+export 'fake_rooms.dart';
 
 const guest = Account(id: 'guest', isGuest: true);
 const ali = Account(
@@ -183,6 +185,10 @@ final class FakeProfile extends Fake implements ProfileRepository {
       canWatch.value = allowed;
 
   @override
+  Future<Result<Map<String, String>>> photos(Iterable<String> userIds) async =>
+      const Ok({});
+
+  @override
   Uri photoUrl(String photo) => Uri.parse('https://photos.test/$photo');
 }
 
@@ -218,6 +224,16 @@ final class FakeFriends extends Fake implements FriendsRepository {
 
   @override
   Kept<List<GameInvite>> invites() => invited;
+
+  /// Who was invited, and to what.
+  final asked = <String>[];
+  Failure? failure;
+
+  @override
+  Future<Result<void>> invite(String userId, {required String code}) async {
+    asked.add('$userId to $code');
+    return failure == null ? const Ok(null) : Err(failure!);
+  }
 }
 
 final class FakeNotifications extends Fake implements NotificationsRepository {
@@ -270,56 +286,6 @@ final class FakeMatchmaking extends Fake implements MatchmakingRepository {
   }
 }
 
-final class FakeRooms extends Fake implements RoomsRepository {
-  Failure? failure;
-
-  /// Only for the choices made after a room is there.
-  Failure? choiceFailure;
-  final left = <String>[];
-
-  /// What was asked, in order.
-  final asked = <String>[];
-  GameRules? made;
-
-  Result<T> _answer<T>(T value, [Failure? why]) => switch (why ?? failure) {
-    final failure? => Err(failure),
-    null => Ok(value),
-  };
-
-  @override
-  Future<Result<void>> leave(String roomId) async {
-    left.add(roomId);
-    return _answer(null);
-  }
-
-  @override
-  Future<Result<String>> create(GameRules rules, {String name = ''}) async {
-    asked.add('create $name');
-    made = rules;
-    return _answer('ABC234');
-  }
-
-  @override
-  Future<Result<RoomSnapshot?>> load(String code) async => _answer(
-    RoomSnapshot(
-      room: sampleRoom(code: code),
-      players: const [],
-    ),
-  );
-
-  @override
-  Future<Result<void>> setStake(String roomId, int stake) async {
-    asked.add('stake $stake');
-    return _answer(null, choiceFailure);
-  }
-
-  @override
-  Future<Result<void>> setPublic(String roomId, {required bool public}) async {
-    asked.add('public $public');
-    return _answer(null, choiceFailure);
-  }
-}
-
 final class FakeOngoing implements OngoingRepository {
   List<Ongoing> going = [];
   int asked = 0;
@@ -369,6 +335,8 @@ final class FakeServices {
   final matchmaking = FakeMatchmaking();
   final history = FakeHistory();
   final rooms = FakeRooms();
+  late final room = FakeRoomChannel(rooms);
+  final sharing = FakeSharing();
   final ongoing = FakeOngoing();
   final outbox = FakeOutbox();
   final settings = FakeSettings();
@@ -391,6 +359,8 @@ final class FakeServices {
     online: online,
     matchmaking: matchmaking,
     rooms: rooms,
+    roomChannels: room,
+    sharing: sharing,
     ongoing: ongoing,
     outbox: outbox,
     settings: settings,

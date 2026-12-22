@@ -1,4 +1,5 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
@@ -26,6 +27,26 @@ enum GameButtonKind {
 
   /// [danger] as big as [secondary], on a page.
   dangerSmall,
+
+  /// `.danger.arm`: [dangerSmall], one tap away from happening.
+  dangerArmed,
+
+  /// `.invfb`: outlined in the accent, for the friendly way to do something.
+  accent,
+
+  /// `.wa`: opens WhatsApp.
+  whatsApp;
+
+  bool get _isDanger => switch (this) {
+    danger || dangerSmall || dangerArmed => true,
+    _ => false,
+  };
+
+  /// The page's plain buttons: Nunito 16, 48 px.
+  bool get _isSmall => switch (this) {
+    secondary || dangerSmall || dangerArmed || accent || whatsApp => true,
+    _ => false,
+  };
 }
 
 /// A full-width action button: Lilita One 20, at least 54 px tall.
@@ -65,6 +86,9 @@ class GameButton extends StatelessWidget {
   /// Set while the action runs: a spinner with these words, and no taps.
   final String? busyLabel;
 
+  static const _whatsApp = Color(0xFF25D366);
+  static const _whatsAppInk = Color(0xFF06301A);
+
   bool get expand =>
       fullWidth ?? (kind != GameButtonKind.secondary && !compact);
 
@@ -78,16 +102,18 @@ class GameButton extends StatelessWidget {
       GameButtonKind.secondary => (c.line, c.ink),
       GameButtonKind.danger ||
       GameButtonKind.dangerSmall => (const Color(0x00000000), c.bad),
+      GameButtonKind.dangerArmed => (c.bad, c.card),
+      GameButtonKind.accent => (mixOklab(c.accent, c.card, .18), c.ink),
+      GameButtonKind.whatsApp => (_whatsApp, _whatsAppInk),
     };
+    final iconInk = kind == GameButtonKind.accent ? c.accentText : ink;
     final style = compact
         ? GameType.display(FontSizes.title)
-        : kind == GameButtonKind.secondary
+        : kind._isSmall
         ? GameType.body(
             large ? FontSizes.title : FontSizes.base,
             weight: GameFonts.extraBold,
           )
-        : kind == GameButtonKind.dangerSmall
-        ? GameType.body(FontSizes.base, weight: GameFonts.extraBold)
         : kind == GameButtonKind.danger
         ? GameType.display(FontSizes.titleL, letterSpacing: .02)
         : GameType.button;
@@ -103,8 +129,11 @@ class GameButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(Radii.button),
             border: switch (kind) {
               GameButtonKind.soft => Shadows.selected(c.line),
-              GameButtonKind.danger ||
-              GameButtonKind.dangerSmall => Border.all(color: c.bad, width: 2),
+              _ when kind._isDanger => Border.all(color: c.bad, width: 2),
+              GameButtonKind.accent => Border.all(
+                color: c.accent.withValues(alpha: .55),
+                width: 2,
+              ),
               _ => null,
             },
             boxShadow: gold
@@ -115,9 +144,7 @@ class GameButton extends StatelessWidget {
             constraints: BoxConstraints(
               minHeight: large
                   ? HitTarget.input
-                  : compact ||
-                        kind == GameButtonKind.secondary ||
-                        kind == GameButtonKind.dangerSmall
+                  : compact || kind._isSmall
                   ? HitTarget.button
                   : HitTarget.mainButton,
             ),
@@ -135,7 +162,7 @@ class GameButton extends StatelessWidget {
                     ButtonSpinner(color: ink)
                   else if (icon != null)
                     IconTheme.merge(
-                      data: IconThemeData(color: ink, size: iconSize),
+                      data: IconThemeData(color: iconInk, size: iconSize),
                       child: icon!,
                     ),
                   Flexible(

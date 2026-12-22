@@ -798,5 +798,306 @@
         "type": "String"
       }
     }
-  }
+  },
+  "changeTable": "Change the table",
+  "noEntry": "No entry",
+  "entryEachAndPot": "Entry {entry} each · Pot {pot}",
+  "@entryEachAndPot": {
+    "placeholders": {
+      "entry": {
+        "type": "String"
+      },
+      "pot": {
+        "type": "String"
+      }
+    }
+  },
+  "entryAndPot": "Entry {entry} · Pot {pot}",
+  "@entryAndPot": {
+    "placeholders": {
+      "entry": {
+        "type": "String"
+      },
+      "pot": {
+        "type": "String"
+      }
+    }
+  },
+  "useFreeTable": "Use the free table",
+  "useThisTable": "Use this table",
+  "pot": "Pot",
+  "freeTable": "Free table",
+  "justForFun": "Just for fun",
+  "free": "Free",
+  "nothing": "None",
+  "openingRoom": "Opening room {code}…",
+  "@openingRoom": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "roomNotOpened": "Couldn't open the room",
+  "roomClosed": "Room closed",
+  "roomClosedBody": "Room {code} isn't open any more. The host may have closed it, or you left it.",
+  "@roomClosedBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "roomClosedAfterGame": "Nobody started another game, so room {code} closed. Your game is saved in My games.",
+  "@roomClosedAfterGame": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "roomRemovedBody": "The host removed you from this room. You can't join it again.",
+  "myGames": "My games",
+  "gameLobby": "{game} · Lobby",
+  "@gameLobby": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "roomCode": "Room code",
+  "roomCodeSpoken": "Room code {letters}. Tap to copy.",
+  "@roomCodeSpoken": {
+    "placeholders": {
+      "letters": {
+        "type": "String"
+      }
+    }
+  },
+  "codeCopied": "Code copied",
+  "inviteWithLink": "Invite friends with this link",
+  "copyLink": "Copy link",
+  "copyWord": "Copy",
+  "linkCopied": "Link copied",
+  "share": "Share",
+  "whatsApp": "WhatsApp",
+  "noWhatsApp": "Couldn't open WhatsApp. Share the link another way.",
+  "inviteText": "Join my {game} room \"{room}\" on Game Night: {link}",
+  "@inviteText": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFriends": "Invite friends",
+  "inviteFriendsTo": "To {room}. They get the invite on their home screen.",
+  "@inviteFriendsTo": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteThem": "Invite {name}",
+  "@inviteThem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invited": "Invited ✓",
+  "joinedAlready": "Joined",
+  "friendsLoading": "Loading your friends…",
+  "noFriendsYet": "No friends yet. Add players from the Friends screen, or send the invite link instead.",
+  "findMoreFriends": "Find more friends",
+  "onlineNow": "Online now",
+  "friend": "Friend",
+  "gamesTogether": "{n, plural, one{1 game together} other{{n} games together}}",
+  "@gamesTogether": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "playersOf": "{count} of {most}",
+  "@playersOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "nameYou": "{name} (you)",
+  "@nameYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "host": "Host",
+  "bot": "Bot",
+  "waitingForFriends": "Waiting for friends to join…",
+  "addBot": "Add a bot",
+  "botsNote": "Games with a bot are just for fun: they don't count for history, the leaderboard, ranked or coins. If someone leaves, a bot plays their seat.",
+  "botsNoCoins": "Remove the bots to play for coins.",
+  "removePlayer": "Remove {name}",
+  "@removePlayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removePlayerAsk": "Remove {name}?",
+  "@removePlayerAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removePlayerBody": "They can't join this room again.",
+  "keepThem": "Keep them",
+  "remove": "Remove",
+  "yourTeam": "Your team",
+  "teamNumber": "Team {n}",
+  "@teamNumber": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "freePlace": "Free place",
+  "sitHere": "Sit here",
+  "moveHere": "Move here",
+  "movePlayer": "Move {name}",
+  "@movePlayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "swapWith": "Swap with {name}",
+  "@swapWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamsHostNote": "Partners share the score. Tap a player to move them.",
+  "teamsNote": "Partners share the score. Tap a free place to change team.",
+  "teamsPick": "Now tap where they should sit.",
+  "shuffle": "Shuffle",
+  "rulesSaved": "Rules saved",
+  "nowPublic": "Your room is listed under Open rooms",
+  "nowInviteOnly": "Only people with the link can join now",
+  "tableLabel": "Table",
+  "potNote": "Everyone puts in {coins} coins when the game starts. The winner takes the pot of {pot}.",
+  "@potNote": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "pot": {
+        "type": "String"
+      }
+    }
+  },
+  "freeTableNote": "Free table: no coins at stake.",
+  "leaveRoom": "Leave room",
+  "closeRoom": "Close room",
+  "tapAgainLeave": "Tap again to leave",
+  "tapAgainClose": "Tap again to close for everyone",
+  "tapAgainHand": "Tap again: the next player becomes host",
+  "youLeftRoom": "You left the room",
+  "startSolo": "Start game (just you)",
+  "startTogether": "Start game with {n} players",
+  "@startTogether": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "startSingles": "Start singles",
+  "startSinglesOfTwo": "Start singles (2 players)",
+  "startDoubles": "Start doubles",
+  "needsSecondPlayer": "{game} needs a second player",
+  "@needsSecondPlayer": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "needsFourPlayers": "Doubles needs 4 players",
+  "waitingForHost": "Waiting for {name} to start",
+  "@waitingForHost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playerJoined": "{name} joined",
+  "@playerJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playerLeft": "{name} left the room",
+  "@playerLeft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playerRemoved": "{name} was removed",
+  "@playerRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youAreHost": "You're the host now",
+  "newHost": "{name} is the host now",
+  "@newHost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hostSetStake": "The host set the stake to {coins} coins each",
+  "@hostSetStake": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "hostSetFree": "The host made this a free table",
+  "someone": "A player",
+  "oneMoment": "One moment…"
 }
