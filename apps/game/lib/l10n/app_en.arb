@@ -6503,5 +6503,125 @@
         "type": "String"
       }
     }
-  }
+  },
+  "refTitle": "Invite friends. You both win.",
+  "refYouGet": "For every friend who joins with your code and plays, you get up to",
+  "refTheyGet": "and your friend gets",
+  "refCode": "Your invite code",
+  "refCodeSpoken": "Your invite code: {code}. Tap to copy.",
+  "@refCodeSpoken": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "refLinkTitle": "Play with me on Game Night",
+  "refText": "Play dice games with me on Game Night! Use my invite code {code} and we both get coins, gems and lucky boxes: {link}",
+  "@refText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "refSave": "Save your progress to get your invite code",
+  "refBy": "You were invited by",
+  "refHow": "How it works",
+  "refToStash": "Rewards go to your stash",
+  "refYou": "You get",
+  "refThey": "They get",
+  "refStepJoin": "Your friend joins with your code",
+  "refStepPlay": "Your friend plays 3 games",
+  "refStepLevel": "Your friend reaches level 5",
+  "refFriends": "Your friends",
+  "refCounts": "{joined} joined, {played} played",
+  "@refCounts": {
+    "placeholders": {
+      "joined": {
+        "type": "String"
+      },
+      "played": {
+        "type": "String"
+      }
+    }
+  },
+  "refNobody": "Nobody yet. Send your link to a friend. When they join, you both get your first rewards straight away.",
+  "refJoined": "Joined",
+  "refGames": "{done}/3 games",
+  "@refGames": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "refLevel": "Level {level}/5",
+  "@refLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "refMilestones": "Invite milestones",
+  "refMilestonesNote": "A friend counts once they've played 3 games. Claim each tier to unlock the next.",
+  "refGot": "Got an invite code?",
+  "refGotNote": "New players can use a friend's code until {day}. You both get rewards.",
+  "@refGotNote": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refUse": "Use code",
+  "refWrong": "Invite codes have 6 letters and numbers.",
+  "refWelcome": "Your welcome gift is in the stash",
+  "refMost": "Up to {most} friends can use one code. Coins, gems and boxes are play money.",
+  "@refMost": {
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "refTheyInvited": "{name} invited you",
+  "@refTheyInvited": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "refNotFound": "Invite not found",
+  "refNotFoundBody": "No player has the invite code {code}. Check it with your friend.",
+  "@refNotFoundBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "refMine": "This is your invite link",
+  "refMineBody": "Send it to friends. When they join, you both get rewards.",
+  "refSee": "See your invites",
+  "refGuestBody": "Save your progress to get your welcome gift. You're playing as a guest right now.",
+  "refGuestSave": "Save progress and claim",
+  "refTakeBody": "You become friends, and your welcome gift goes to your stash.",
+  "refTake": "Accept and get the gift",
+  "refDone": "Welcome! You and {name} are friends now",
+  "@refDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "refDoneBody": "Your welcome gift is waiting in the stash.",
+  "refOpenStash": "Open the stash",
+  "refOwn": "Invite your own friends"
 }

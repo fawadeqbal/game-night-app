@@ -28,6 +28,7 @@ export 'src/economy/lucky_parts.dart';
 export 'src/economy/offer_row.dart';
 export 'src/economy/play_card.dart';
 export 'src/economy/price_marks.dart';
+export 'src/economy/referral_parts.dart';
 export 'src/economy/reward_chips.dart';
 export 'src/economy/reward_pop.dart';
 export 'src/economy/wallet_row.dart';

@@ -268,6 +268,18 @@ final List<CatalogEntry> catalogEntries = [
     calendarTileUseCase,
     height: 290,
   ),
+  const CatalogEntry(
+    'Rewards',
+    'ReferralHero',
+    referralHeroUseCase,
+    height: 420,
+  ),
+  const CatalogEntry(
+    'Rewards',
+    'ReferralStep',
+    referralStepUseCase,
+    height: 300,
+  ),
   const CatalogEntry('Rewards', 'LuckyTable', luckyTableUseCase, height: 330),
   const CatalogEntry('Profile', 'ProfileHead', profileHeadUseCase, height: 350),
   const CatalogEntry(

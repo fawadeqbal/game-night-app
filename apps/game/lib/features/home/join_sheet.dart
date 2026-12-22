@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart';
+import 'package:game_night/app/code_letters.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
@@ -51,7 +51,7 @@ class _JoinSheetState extends State<_JoinSheet> {
             autofocus: true,
             action: TextInputAction.go,
             capitalization: TextCapitalization.characters,
-            formatters: const [_CodeLetters()],
+            formatters: const [CodeLetters()],
             onSubmitted: _join,
           ),
           if (_isWrong) Notice(words.joinCodeWrong),
@@ -80,29 +80,6 @@ class _JoinSheetState extends State<_JoinSheet> {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Keeps a code to its letters, and leaves a pasted link as it is.
-class _CodeLetters extends TextInputFormatter {
-  const _CodeLetters();
-
-  @override
-  TextEditingValue formatEditUpdate(
-    TextEditingValue oldValue,
-    TextEditingValue newValue,
-  ) {
-    final text = newValue.text;
-    if (text.contains('/') || text.contains(':')) return newValue;
-    final code = JoinCode.of(text);
-    if (code == text && code.length <= JoinCode.length) return newValue;
-    final kept = code.length > JoinCode.length
-        ? code.substring(0, JoinCode.length)
-        : code;
-    return TextEditingValue(
-      text: kept,
-      selection: TextSelection.collapsed(offset: kept.length),
     );
   }
 }

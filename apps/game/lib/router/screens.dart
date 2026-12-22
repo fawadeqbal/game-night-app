@@ -16,6 +16,8 @@ import 'package:game_night/features/history/history_screen.dart';
 import 'package:game_night/features/history/scorecard_screen.dart';
 import 'package:game_night/features/home/home_screen.dart';
 import 'package:game_night/features/inventory/inventory_screen.dart';
+import 'package:game_night/features/invites/invited_screen.dart';
+import 'package:game_night/features/invites/invites_screen.dart';
 import 'package:game_night/features/join/join_screen.dart';
 import 'package:game_night/features/leaderboard/leaderboard_screen.dart';
 import 'package:game_night/features/local/local_gate.dart';
@@ -158,6 +160,11 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.activities => ActivitiesScreen(widget.argument),
     AppScreen.calendar => const CalendarScreen(),
     AppScreen.lucky => const LuckyScreen(),
+    AppScreen.invite => const InvitesScreen(),
+    AppScreen.invited => switch (widget.argument) {
+      final code? => InvitedScreen(code, key: ValueKey(code)),
+      null => const InvitesScreen(),
+    },
     AppScreen.stash => const StashScreen(),
     AppScreen.store => StoreScreen(widget.argument),
     AppScreen.shop => LockerScreen(widget.argument),
@@ -173,6 +180,5 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
       final id? => ClipScreen(id, key: ValueKey(id)),
       null => NotReadyScreen(screen),
     },
-    _ => NotReadyScreen(screen),
   };
 }

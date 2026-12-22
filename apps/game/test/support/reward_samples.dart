@@ -172,3 +172,88 @@ const sampleChallenges = [
     done: false,
   ),
 ];
+
+/// Someone new, with one friend who joined and one who plays a lot.
+final sampleInvites = Invites(
+  code: 'ALI234',
+  isGuest: false,
+  canRedeem: true,
+  redeemUntil: DateTime(2026, 12, 29),
+  joined: 2,
+  qualified: 1,
+  most: 25,
+  steps: const [
+    InviteStep(
+      id: 'join',
+      title: 'Your friend joins with your code',
+      forInviter: Reward(money: Money(coins: 100)),
+      forFriend: Reward(
+        money: Money(coins: 500, gems: 10),
+        items: {'box_lucky': 1},
+      ),
+    ),
+    InviteStep(
+      id: 'play',
+      title: 'Your friend plays 3 games',
+      forInviter: Reward(
+        money: Money(coins: 300, gems: 10),
+        items: {'box_lucky': 1},
+      ),
+      forFriend: Reward(money: Money(coins: 200)),
+    ),
+    InviteStep(
+      id: 'level',
+      title: 'Your friend reaches level 5',
+      forInviter: Reward(money: Money(coins: 500, gems: 20)),
+      forFriend: Reward(money: Money(coins: 300, gems: 5)),
+    ),
+  ],
+  friends: [
+    InvitedFriend(
+      userId: 'omar',
+      name: 'Omar',
+      at: DateTime(2026, 12, 21),
+      games: 1,
+      level: 2,
+      played: false,
+      leveledUp: false,
+    ),
+    InvitedFriend(
+      userId: 'sara',
+      name: 'Sara',
+      at: DateTime(2026, 12, 18),
+      games: 3,
+      level: 7,
+      played: true,
+      leveledUp: true,
+    ),
+  ],
+);
+
+/// The rewards for inviting one friend, and then three.
+final sampleInviteActivities = Activities(
+  dayEnds: DateTime(2026, 12, 23),
+  weekEnds: DateTime(2026, 12, 27, 14),
+  all: const [
+    Activity(
+      id: 'm_refer_1',
+      kind: ActivityKind.milestone,
+      title: 'Bring in a friend',
+      icon: '💌',
+      reward: Reward(money: Money(coins: 200)),
+      progress: 1,
+      metric: 'referrals',
+    ),
+    Activity(
+      id: 'm_refer_2',
+      kind: ActivityKind.milestone,
+      title: 'Bring in 3 friends',
+      icon: '💌',
+      reward: Reward(money: Money(coins: 500, gems: 10)),
+      goal: 3,
+      progress: 1,
+      tier: 2,
+      metric: 'referrals',
+    ),
+  ],
+);

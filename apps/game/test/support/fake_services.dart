@@ -238,6 +238,21 @@ final class FakeHistory extends Fake implements HistoryRepository {
 }
 
 final class FakeRewards extends Fake implements RewardsRepository {
+  final invited = FakeKept<Invites>();
+
+  /// The codes used.
+  final codes = <String>[];
+
+  @override
+  Kept<Invites> invites() => invited;
+
+  @override
+  Future<Result<Invites>> redeemInvite(String code) async {
+    if (failure case final failure?) return Err(failure);
+    codes.add(code);
+    return Ok(invited.value!);
+  }
+
   final month = FakeKept<RewardCalendar>();
 
   @override

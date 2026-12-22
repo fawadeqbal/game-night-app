@@ -291,3 +291,38 @@ Widget luckyTableUseCase(BuildContext context) => OnFelt(
     ),
   ],
 );
+
+Widget referralHeroUseCase(BuildContext context) => const OnFelt(
+  children: [
+    ReferralHero(
+      title: 'Invite friends. You both win.',
+      forYou: 'For every friend who joins, you get up to',
+      yours: RewardChips(
+        spokenLabel: '900 coins, 30 gems',
+        coins: 900,
+        gems: 30,
+        isOnDark: true,
+      ),
+      forThem: 'and your friend gets',
+      theirs: RewardChips(spokenLabel: '500 coins', coins: 500, isOnDark: true),
+    ),
+  ],
+);
+
+Widget referralStepUseCase(BuildContext context) => const OnFelt(
+  children: [
+    ReferralStep(
+      number: 1,
+      title: 'Your friend joins with your code',
+      yourLabel: 'You get',
+      yours: RewardChips(spokenLabel: '100 coins', coins: 100),
+      theirLabel: 'They get',
+      theirs: RewardChips(
+        spokenLabel: '500 coins, 10 gems',
+        coins: 500,
+        gems: 10,
+      ),
+    ),
+    GameCard(child: StepTags([('Joined', true), ('1/3 games', false)])),
+  ],
+);
