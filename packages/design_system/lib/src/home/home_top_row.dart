@@ -11,6 +11,9 @@ import 'package:gn_design_system/src/widgets/inset_highlight.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// How far a finger may miss what is drawn, so that all of it is 48 px high.
+const double _reach = 3;
+
 /// Home's `.top`: who is playing, what they have, and the menu.
 class HomeTopRow extends StatelessWidget {
   const HomeTopRow({
@@ -33,11 +36,12 @@ class HomeTopRow extends StatelessWidget {
         : (width * .04).clamp(Space.x16, double.infinity);
     return SafeArea(
       bottom: false,
-      minimum: EdgeInsets.symmetric(horizontal: side),
+      minimum: EdgeInsets.symmetric(horizontal: side - _reach),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: Space.x12),
+        padding: const EdgeInsets.symmetric(vertical: Space.x12 - _reach),
         child: Row(
           children: [
+            const SizedBox(width: _reach),
             Expanded(
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
@@ -47,7 +51,7 @@ class HomeTopRow extends StatelessWidget {
             SizedBox(width: isPhone ? Space.x8 : Space.x12),
             if (wallet != null) ...[
               wallet!,
-              SizedBox(width: isPhone ? Space.x6 : Space.x8),
+              SizedBox(width: (isPhone ? Space.x6 : Space.x8) - _reach),
             ],
             menu,
           ],
@@ -88,6 +92,7 @@ class PlayerChip extends StatelessWidget {
       label: levelLabel == null ? name : '$name, $levelLabel',
       onTap: onPressed,
       builder: (context, {required pressed}) => Container(
+        margin: const EdgeInsets.symmetric(vertical: _reach),
         constraints: isTiny ? null : const BoxConstraints(maxWidth: 260),
         padding: isTiny
             ? const EdgeInsets.all(Space.x4)
@@ -242,6 +247,7 @@ class MenuButton extends StatelessWidget {
         onPressed: onPressed,
         depth: .4,
         padding: Space.x10,
+        sideReach: _reach,
         child: const CustomPaint(
           size: Size.square(20),
           painter: _BarsPainter(),
@@ -249,8 +255,8 @@ class MenuButton extends StatelessWidget {
       ),
       if (hasNews)
         const PositionedDirectional(
-          top: Space.x4,
-          end: Space.x4,
+          top: Space.x4 + _reach,
+          end: Space.x4 + _reach,
           child: IgnorePointer(child: RedDot()),
         ),
     ],
@@ -264,6 +270,7 @@ class _TopButton extends StatelessWidget {
     required this.depth,
     required this.padding,
     required this.child,
+    this.sideReach = 0,
   });
 
   final String label;
@@ -272,6 +279,9 @@ class _TopButton extends StatelessWidget {
   /// How dark it is on the felt.
   final double depth;
   final double padding;
+
+  /// For one that is narrow too.
+  final double sideReach;
   final Widget child;
 
   @override
@@ -282,6 +292,7 @@ class _TopButton extends StatelessWidget {
       label: label,
       onTap: onPressed,
       builder: (context, {required pressed}) => Container(
+        margin: EdgeInsets.symmetric(vertical: _reach, horizontal: sideReach),
         constraints: BoxConstraints(minWidth: side, minHeight: side),
         padding: EdgeInsets.symmetric(horizontal: padding),
         decoration: BoxDecoration(
