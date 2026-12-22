@@ -37,7 +37,12 @@ void main() {
             r"(?:rpc(?:<[^(]*>)?|run|kept|_run|_play|_change|_collect|_people|_forPlayers)\(\s*'(\w+)'",
           ).allMatches(source).map((match) => match[1]!).toSet()
           // Kept answers that come from tables.
-          ..removeAll({'game_invites', 'tournaments', 'season_rules'});
+          ..removeAll({
+            'game_invites',
+            'tournaments',
+            'season_rules',
+            'emote_sets',
+          });
     expect(names.length, greaterThan(100));
     expect(names.difference(Stack.called), isEmpty);
   });
