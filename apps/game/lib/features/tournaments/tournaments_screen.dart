@@ -7,6 +7,8 @@ import 'package:game_night/app/instant.dart';
 import 'package:game_night/app/leaving.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/waiting.dart';
+import 'package:game_night/features/friends/pending_invites.dart';
 import 'package:game_night/features/home/join_sheet.dart';
 import 'package:game_night/features/home/ongoing_cards.dart';
 import 'package:game_night/features/tournaments/tournament_copies.dart';
@@ -49,6 +51,8 @@ class TournamentsScreen extends ConsumerWidget {
               onPressed: () => navigation.open(AppScreen.newTournament.path),
             ),
           ]),
+          if (ref.watch(cupInvitesProvider).isNotEmpty)
+            PendingInvites(cupInvitesProvider),
           CopyArea(myCupsProvider, icon: GameIcons.trophy, builder: _Cups.new),
         ],
       ),

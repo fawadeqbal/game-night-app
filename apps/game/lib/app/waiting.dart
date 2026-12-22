@@ -32,22 +32,17 @@ final waitingProvider = Provider<Waiting>((ref) {
   final counts =
       ref.watch(waitingCountsProvider).value ?? const WaitingCounts();
   final people = ref.watch(peopleProvider).value ?? const [];
-  final invites = [
-    for (final invite in ref.watch(_invitesProvider).value ?? <GameInvite>[])
-      if (!invite.dismissed) invite,
-  ];
   final progress = ref.watch(progressProvider).value?.value;
   final calendar = ref.watch(_calendarProvider).value;
-  final tournaments = invites.where((invite) => invite.isTournament).length;
   return (
     stash: counts.stash,
     activities: counts.activities,
     friendRequests: people
         .where((person) => person.relation == Relation.received)
         .length,
-    gameInvites: invites.length - tournaments,
-    tournamentInvites: tournaments,
-    unread: ref.watch(_unreadProvider).value ?? 0,
+    gameInvites: ref.watch(roomInvitesProvider).length,
+    tournamentInvites: ref.watch(cupInvitesProvider).length,
+    unread: unreadIn(ref.watch(unreadProvider).value),
     luckyRolls: progress?.luckyLeft ?? 0,
     isRewardReady: progress != null && !progress.claimedToday,
     isCalendarReady:
@@ -67,6 +62,19 @@ const shopSeenSetting = 'shop_seen';
 /// The server's day, as [shopSeenSetting] keeps it.
 String dayOf(Progress progress) =>
     progress.today.toIso8601String().split('T').first;
+
+final cupInvitesProvider = _invitesTo(tournaments: true);
+final roomInvitesProvider = _invitesTo(tournaments: false);
+
+Provider<List<GameInvite>> _invitesTo({required bool tournaments}) => Provider(
+  (ref) => [
+    for (final invite in ref.watch(invitesProvider))
+      if (invite.isTournament == tournaments) invite,
+  ],
+);
+
+int unreadIn(Map<NotificationCategory, int>? unread) =>
+    unread?.values.fold<int>(0, (sum, count) => sum + count) ?? 0;
 
 extension SomethingWaits on Waiting {
   bool get isDailyReady => isRewardReady || isCalendarReady;
@@ -91,13 +99,10 @@ StreamProvider<T?> _copyProvider<T>(Kept<T> Function(Services services) of) =>
       return of(ref.watch(servicesProvider)).watch().map((copy) => copy?.value);
     });
 
-final _unreadProvider = StreamProvider<int>((ref) {
+/// How many lines of the inbox are unread, by what they are about.
+final unreadProvider = StreamProvider<Map<NotificationCategory, int>>((ref) {
   ref.watch(accountProvider.select((account) => account?.id));
-  return ref
-      .watch(servicesProvider)
-      .notifications
-      .watchUnread()
-      .map((unread) => unread.values.fold(0, (sum, count) => sum + count));
+  return ref.watch(servicesProvider).notifications.watchUnread();
 });
 
 /// The numbers on the badges, as this phone knows them.
@@ -121,6 +126,15 @@ final relationProvider = Provider.autoDispose.family<Relation?, String>((
       Relation.none;
 });
 final _invitesProvider = _copyProvider((s) => s.friends.invites());
+
+/// Invites that wait for an answer. A room is over long before a tournament.
+final invitesProvider = Provider<List<GameInvite>>((ref) {
+  final now = ref.watch(servicesProvider).clock.now();
+  return [
+    for (final invite in ref.watch(_invitesProvider).value ?? <GameInvite>[])
+      if (invite.isTournament || now.difference(invite.at).inDays < 2) invite,
+  ];
+});
 final _calendarProvider = _copyProvider((s) => s.rewards.calendar());
 final profileProvider = _copyProvider((s) => s.profile.mine());
 

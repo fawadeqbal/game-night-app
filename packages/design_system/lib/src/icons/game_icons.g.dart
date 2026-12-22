@@ -161,6 +161,24 @@ abstract final class GameIcons {
     stroke: 'M3 5h5v6H3M3 13h5v6H3M8 8h4v8h-4M12 12h4M16 9h5v6h-5',
     width: 2.2,
   );
+  static const friends = GameIconData(
+    stroke: 'M5.6 8a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0z M2.5 20c.7-3.6 3.3-5.6 6.5-5.6s5.8 2 6.5 5.6 M19 8v6M16 11h6',
+    width: 2.2,
+  );
+  static const noticeGames = GameIconData(
+    stroke: 'M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-8a4 4 0 0 1 4 -4z M7.6 9a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z M13.6 15a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z M13.6 9a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z M7.6 15a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z',
+    fill: 'M7.6 9a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z M13.6 15a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z M13.6 9a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z M7.6 15a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z',
+    width: 2.2,
+    round: false,
+  );
+  static const noticeRewards = GameIconData(
+    stroke: 'M5.5 9h13a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-13a2 2 0 0 1 -2 -2v-7a2 2 0 0 1 2 -2z M3.5 13h17M12 9v11M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z',
+    width: 2.2,
+  );
+  static const noticeNews = GameIconData(
+    stroke: 'M4 10v4h3l7 4V6L7 10z M17.5 9a4 4 0 0 1 0 6',
+    width: 2.2,
+  );
   static const menuCal = GameIconData(
     stroke: 'M6 5h12a2.5 2.5 0 0 1 2.5 2.5v10.5a2.5 2.5 0 0 1 -2.5 2.5h-12a2.5 2.5 0 0 1 -2.5 -2.5v-10.5a2.5 2.5 0 0 1 2.5 -2.5z M3.5 10h17M8 3v4M16 3v4 M8 14h2M14 14h2M8 17h2',
     width: 2.2,
@@ -275,10 +293,6 @@ abstract final class GameIcons {
     stroke: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5a2.2 2.2 0 0 0 4 0',
     width: 2.2,
   );
-  static const friends = GameIconData(
-    stroke: 'M5.6 8a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0z M2.5 20c.7-3.6 3.3-5.6 6.5-5.6s5.8 2 6.5 5.6 M19 8v6M16 11h6',
-    width: 2.2,
-  );
   static const lock = GameIconData(
     stroke: 'M7.5 10.5h9a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1 -2.5 2.5h-9a2.5 2.5 0 0 1 -2.5 -2.5v-5a2.5 2.5 0 0 1 2.5 -2.5z M8 10.5V8a4 4 0 0 1 8 0v2.5',
     width: 2.2,
@@ -367,6 +381,10 @@ abstract final class GameIcons {
     'cupCrown': cupCrown,
     'cupUsers': cupUsers,
     'cupBracket': cupBracket,
+    'friends': friends,
+    'noticeGames': noticeGames,
+    'noticeRewards': noticeRewards,
+    'noticeNews': noticeNews,
     'menuCal': menuCal,
     'menuWallet': menuWallet,
     'menuBag': menuBag,
@@ -395,7 +413,6 @@ abstract final class GameIcons {
     'eye': eye,
     'bracket': bracket,
     'bell': bell,
-    'friends': friends,
     'lock': lock,
     'doors': doors,
     'search': search,

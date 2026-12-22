@@ -8,6 +8,8 @@ import 'package:game_night/app/leaving.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/waiting.dart';
+import 'package:game_night/features/friends/pending_invites.dart';
 import 'package:game_night/features/home/join_sheet.dart';
 import 'package:game_night/features/rooms/room_actions.dart';
 import 'package:game_night/l10n/game_names.dart';
@@ -55,6 +57,8 @@ class RoomsScreen extends ConsumerWidget {
         spacing: Space.x14,
         children: [
           const _Doors(),
+          if (ref.watch(roomInvitesProvider).isNotEmpty)
+            PendingInvites(roomInvitesProvider),
           CopyArea(myRoomsProvider, icon: GameIcons.rooms, builder: _Rooms.new),
         ],
       ),

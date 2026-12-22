@@ -10,6 +10,7 @@ import 'fake_clubs.dart';
 import 'fake_friends.dart';
 import 'fake_kept.dart';
 import 'fake_moves.dart';
+import 'fake_notifications.dart';
 import 'fake_rooms.dart';
 import 'fake_tournaments.dart';
 
@@ -188,17 +189,6 @@ final class FakeHistory extends Fake implements HistoryRepository {
     asked.add((game, days));
     return fairness ?? const Err(NetworkFailure(''));
   }
-}
-
-final class FakeNotifications extends Fake implements NotificationsRepository {
-  final counts = FakeKept<WaitingCounts>();
-  final byCategory = Watched<Map<NotificationCategory, int>>(const {});
-
-  @override
-  Stream<Map<NotificationCategory, int>> watchUnread() => byCategory.watch();
-
-  @override
-  Kept<WaitingCounts> waiting() => counts;
 }
 
 final class FakeRewards extends Fake implements RewardsRepository {

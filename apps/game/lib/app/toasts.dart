@@ -13,16 +13,20 @@ final toastsProvider = NotifierProvider<Toasts, Toast?>(Toasts.new);
 /// A short message at the top of the screen.
 @immutable
 final class Toast {
-  const Toast(String this._text, this.kind) : _failure = null;
+  const Toast(String this._text, this.kind, {this.undo}) : _failure = null;
 
   /// Why something didn't work, in words for the player.
   const Toast.failure(Failure this._failure)
     : _text = null,
+      undo = null,
       kind = ToastKind.error;
 
   final String? _text;
   final Failure? _failure;
   final ToastKind kind;
+
+  /// Brings back what was just taken away.
+  final void Function()? undo;
 
   String text(AppLocalizations words) => _text ?? words.problem(_failure!);
 }
@@ -41,6 +45,16 @@ final class Toasts extends Notifier<Toast?> {
     _show(Toast(text, kind), length: text.length);
   }
 
+  /// For something that went at once and can come back.
+  void showUndo(String text, void Function() undo) =>
+      _show(Toast(text, ToastKind.info, undo: undo), length: text.length);
+
+  void _undo(Toast toast) {
+    _hiding?.cancel();
+    state = null;
+    toast.undo?.call();
+  }
+
   /// For a failure outside a form. Forms show it above themselves.
   void showFailure(Failure failure) => _show(Toast.failure(failure));
 
@@ -51,8 +65,13 @@ final class Toasts extends Notifier<Toast?> {
     }
     state = toast;
     _hiding?.cancel();
-    _hiding = Timer(_timeToRead(length, toast.kind), () => state = null);
+    _hiding = Timer(
+      toast.undo == null ? _timeToRead(length, toast.kind) : _timeToUndo,
+      () => state = null,
+    );
   }
+
+  static const _timeToUndo = Duration(seconds: 6);
 
   /// At least as long as on the web, and longer for more words.
   static Duration _timeToRead(int length, ToastKind kind) {
@@ -79,6 +98,7 @@ class ToastHost extends ConsumerWidget {
           left: 0,
           right: 0,
           child: IgnorePointer(
+            ignoring: toast?.undo == null,
             child: SafeArea(
               bottom: false,
               child: Padding(
@@ -102,6 +122,12 @@ class ToastHost extends ConsumerWidget {
                           child: ToastCard(
                             message: toast.text(AppLocalizations.of(context)),
                             kind: toast.kind,
+                            actionLabel: AppLocalizations.of(context).undo,
+                            onAction: toast.undo == null
+                                ? null
+                                : () => ref
+                                      .read(toastsProvider.notifier)
+                                      ._undo(toast),
                           ),
                         ),
                 ),

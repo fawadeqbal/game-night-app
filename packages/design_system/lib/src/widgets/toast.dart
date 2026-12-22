@@ -3,6 +3,7 @@ import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/form_notes.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The three toast styles.
@@ -10,10 +11,20 @@ enum ToastKind { ok, error, info }
 
 /// `.toast`: a pill with a round icon, shown at the top of the screen.
 class ToastCard extends StatelessWidget {
-  const ToastCard({required this.message, required this.kind, super.key});
+  const ToastCard({
+    required this.message,
+    required this.kind,
+    this.actionLabel,
+    this.onAction,
+    super.key,
+  });
 
   final String message;
   final ToastKind kind;
+
+  /// `.tundo`: a way to take it back, such as "Undo". Shown when both are set.
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   static const okGreen = Color(0xFF1F9D6B);
 
@@ -71,6 +82,8 @@ class ToastCard extends StatelessWidget {
                 ).copyWith(color: c.ink),
               ),
             ),
+            if ((actionLabel, onAction) case (final label?, final onAction?))
+              LinkButton(label, onPressed: onAction),
           ],
         ),
       ),

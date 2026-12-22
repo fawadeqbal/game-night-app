@@ -54,11 +54,17 @@ Widget statesUseCase(BuildContext context) => const OnFelt(
 );
 
 /// Every toast kind.
-Widget toastsUseCase(BuildContext context) => const OnFelt(
+Widget toastsUseCase(BuildContext context) => OnFelt(
   children: [
-    ToastCard(message: 'Link copied', kind: ToastKind.ok),
-    ToastCard(message: "You're offline", kind: ToastKind.error),
-    ToastCard(message: 'New season starts', kind: ToastKind.info),
+    const ToastCard(message: 'Link copied', kind: ToastKind.ok),
+    const ToastCard(message: "You're offline", kind: ToastKind.error),
+    const ToastCard(message: 'New season starts', kind: ToastKind.info),
+    ToastCard(
+      message: 'Notification deleted',
+      kind: ToastKind.info,
+      actionLabel: 'Undo',
+      onAction: () {},
+    ),
   ],
 );
 
