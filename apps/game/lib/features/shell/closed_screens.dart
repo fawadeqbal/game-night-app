@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:game_night/features/auth/perks.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/screen_names.dart';
 import 'package:game_night/router/app_screen.dart';
@@ -20,14 +21,7 @@ class GuestGateScreen extends StatelessWidget {
       icon: const GameIcon(GameIcons.star, size: 44, color: GameColors.gold),
       title: words.gateTitle(gate),
       body: words.gateBody,
-      list: PerkList([
-        words.perkRanked,
-        words.perkTournaments,
-        words.perkFriends,
-        words.perkCoins,
-        words.perkPhoto,
-        words.perkAnyPhone,
-      ]),
+      list: PerkList(words.savedPerks),
       buttons: [
         GameButton(
           label: words.createAccount,

@@ -1,4 +1,5 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
@@ -33,6 +34,8 @@ class GameButton extends StatelessWidget {
     this.icon,
     this.fullWidth,
     this.compact = false,
+    this.large = false,
+    this.busyLabel,
     super.key,
   });
 
@@ -51,6 +54,12 @@ class GameButton extends StatelessWidget {
   /// wide as its label.
   final bool compact;
 
+  /// A secondary button that matters as much as the main one.
+  final bool large;
+
+  /// Set while the action runs: a spinner with these words, and no taps.
+  final String? busyLabel;
+
   bool get expand =>
       fullWidth ?? (kind != GameButtonKind.secondary && !compact);
 
@@ -67,14 +76,17 @@ class GameButton extends StatelessWidget {
     final style = compact
         ? GameType.display(FontSizes.title)
         : kind == GameButtonKind.secondary
-        ? GameType.body(FontSizes.base, weight: GameFonts.extraBold)
+        ? GameType.body(
+            large ? FontSizes.title : FontSizes.base,
+            weight: GameFonts.extraBold,
+          )
         : kind == GameButtonKind.danger
         ? GameType.display(FontSizes.titleL, letterSpacing: .02)
         : GameType.button;
 
     return Pressable(
-      label: label,
-      onTap: onPressed,
+      label: busyLabel ?? label,
+      onTap: busyLabel == null ? onPressed : null,
       builder: (context, {required pressed}) {
         final gold = kind == GameButtonKind.gold;
         final box = DecoratedBox(
@@ -92,7 +104,9 @@ class GameButton extends StatelessWidget {
           ),
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: compact || kind == GameButtonKind.secondary
+              minHeight: large
+                  ? HitTarget.input
+                  : compact || kind == GameButtonKind.secondary
                   ? HitTarget.button
                   : HitTarget.mainButton,
             ),
@@ -106,14 +120,16 @@ class GameButton extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: Space.x8,
                 children: [
-                  if (icon != null)
+                  if (busyLabel != null)
+                    ButtonSpinner(color: ink)
+                  else if (icon != null)
                     IconTheme.merge(
                       data: IconThemeData(color: ink, size: 22),
                       child: icon!,
                     ),
                   Flexible(
                     child: Text(
-                      label,
+                      busyLabel ?? label,
                       textAlign: TextAlign.center,
                       style: style.copyWith(color: ink),
                     ),
@@ -127,7 +143,7 @@ class GameButton extends StatelessWidget {
             ? ColorFiltered(colorFilter: DisabledLook.pressedDim, child: box)
             : box;
         return DisabledLook(
-          disabled: onPressed == null,
+          disabled: onPressed == null || busyLabel != null,
           child: gold
               ? PressShift(
                   pressed: pressed,
@@ -139,4 +155,22 @@ class GameButton extends StatelessWidget {
       },
     );
   }
+}
+
+/// `.bspin`: the small ring that turns in a button at work.
+class ButtonSpinner extends StatelessWidget {
+  const ButtonSpinner({required this.color, super.key});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 20,
+    child: CircularProgressIndicator(
+      // Standing still with reduced motion.
+      value: Motion.of(context).isReduced ? .75 : null,
+      strokeWidth: 3,
+      color: color,
+    ),
+  );
 }

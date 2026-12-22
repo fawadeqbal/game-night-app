@@ -16,6 +16,10 @@ Future<TestApp> pumpApp(
   FakeServices fakes, {
   Locale locale = const Locale('en'),
 }) async {
+  // The dice on the title screen never stop rolling otherwise.
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
   final container = ProviderContainer(
     overrides: [servicesProvider.overrideWithValue(fakes.services)],
   );

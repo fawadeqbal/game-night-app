@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/shell/maintenance_screen.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_router.dart';
@@ -47,6 +48,7 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     routerConfig: ref.watch(routerProvider),
-    builder: (context, screen) => MaintenanceGate(child: screen!),
+    builder: (context, screen) =>
+        MaintenanceGate(child: ToastHost(child: screen!)),
   );
 }

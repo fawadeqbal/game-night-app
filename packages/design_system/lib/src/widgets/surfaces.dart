@@ -172,7 +172,10 @@ Future<T?> showGameSheet<T>(
     transitionDuration: motion.sheet,
     pageBuilder: (context, _, _) => SafeArea(
       child: Padding(
-        padding: EdgeInsets.all(phone ? Space.x10 : Space.x16),
+        // Above the keyboard.
+        padding:
+            EdgeInsets.all(phone ? Space.x10 : Space.x16) +
+            EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
         child: Align(
           alignment: Alignment.bottomCenter,
           child: Material(

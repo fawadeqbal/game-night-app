@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -17,6 +19,7 @@ final class Services {
     required this.settings,
     required this.connectivity,
     required this.refresh,
+    this.saved = const {},
     this.clock = const SystemClock(),
   });
 
@@ -28,6 +31,9 @@ final class Services {
   final NotificationsRepository notifications;
   final Outbox outbox;
   final LocalSettings settings;
+
+  /// What [settings] held when the app opened, so nothing flashes.
+  final Map<String, String> saved;
   final Connectivity connectivity;
   final Clock clock;
 
@@ -70,3 +76,30 @@ final class ConfigNotifier extends Notifier<AppConfig> {
     return const AppConfig();
   }
 }
+
+/// The choices kept on this phone, by name. Known from the first frame.
+final settingsProvider =
+    NotifierProvider<SettingsNotifier, Map<String, String>>(
+      SettingsNotifier.new,
+    );
+
+final class SettingsNotifier extends Notifier<Map<String, String>> {
+  @override
+  Map<String, String> build() => ref.watch(servicesProvider).saved;
+
+  /// Shows at once and is saved behind it. Null goes back to the default.
+  void set(String name, String? value) {
+    state = {
+      for (final MapEntry(key: saved, value: old) in state.entries)
+        if (saved != name) saved: old,
+      name: ?value,
+    };
+    unawaited(ref.read(servicesProvider).settings.set(name, value));
+  }
+}
+
+/// What the player has earned, as this phone knows it. Null until it does.
+final progressProvider = StreamProvider<Copy<Progress>?>((ref) {
+  ref.watch(accountProvider.select((account) => account?.id));
+  return ref.watch(servicesProvider).progress.mine().watch();
+});

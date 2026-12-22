@@ -21,6 +21,7 @@ abstract final class Space {
 
 /// Minimum touch sizes.
 abstract final class HitTarget {
+  static const double link = 44;
   static const double button = 48;
   static const double mainButton = 54;
   static const double input = 50;

@@ -1,6 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/auth/name_screen.dart';
+import 'package:game_night/features/auth/save_screen.dart';
+import 'package:game_night/features/auth/sign_in_screen.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
 import 'package:game_night/router/app_screen.dart';
 
@@ -29,6 +32,9 @@ class GuardedScreen extends ConsumerWidget {
 
   /// Each feature replaces its line here when it is built.
   Widget _build() => switch (screen) {
+    AppScreen.login => const SignInScreen(),
+    AppScreen.name => const NameScreen(),
+    AppScreen.save => const SaveScreen(),
     _ => NotReadyScreen(screen),
   };
 }

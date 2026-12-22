@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
+import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 
@@ -13,7 +14,7 @@ class CardTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: Space.x6),
+    padding: const EdgeInsets.only(bottom: Space.x6 + 1),
     child: Semantics(
       header: true,
       child: Text(
@@ -29,35 +30,90 @@ class CardTitle extends StatelessWidget {
 
 /// `.lead`: the sentence under a title.
 class Lead extends StatelessWidget {
-  const Lead(this.text, {this.textAlign, super.key});
+  const Lead(this.text, {this.textAlign, super.key}) : strong = null;
+
+  /// With one part of [text] in bold, such as an address.
+  const Lead.strong(this.text, {required this.strong, super.key})
+    : textAlign = null;
 
   final String text;
+  final String? strong;
   final TextAlign? textAlign;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: Space.x16),
+  Widget build(BuildContext context) {
+    final style = GameType.body(FontSizes.base)
+        .copyWith(color: GameColors.of(context).muted);
+    final at = strong == null ? -1 : text.indexOf(strong!);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.x16),
+      child: Text.rich(
+        TextSpan(
+          children: at < 0
+              ? [TextSpan(text: text)]
+              : [
+                  TextSpan(text: text.substring(0, at)),
+                  TextSpan(
+                    text: strong,
+                    style: const TextStyle(fontWeight: GameFonts.bold),
+                  ),
+                  TextSpan(text: text.substring(at + strong!.length)),
+                ],
+        ),
+        textAlign: textAlign,
+        style: style,
+      ),
+    );
+  }
+}
+
+/// `.upcols h4`: a small heading over a list.
+class ListHeading extends StatelessWidget {
+  const ListHeading(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    label: text,
+    excludeSemantics: true,
     child: Text(
-      text,
-      textAlign: textAlign,
-      style: GameType.body(FontSizes.base)
-          .copyWith(color: GameColors.of(context).muted),
+      text.toUpperCase(),
+      style: GameType.body(FontSizes.label, weight: GameFonts.bold).copyWith(
+        color: GameColors.of(context).muted,
+        letterSpacing: FontSizes.label * .06,
+      ),
     ),
   );
 }
 
-/// `.gperks`: what something brings, a tick in front of each line.
+/// `.gperks`: what something brings, a tick or a star in front of each line.
 class PerkList extends StatelessWidget {
-  const PerkList(this.perks, {super.key});
+  const PerkList(
+    this.perks, {
+    this.isNew = false,
+    this.dense = false,
+    super.key,
+  });
 
   final List<String> perks;
+
+  /// Stars, for what the player doesn't have yet (`.un`).
+  final bool isNew;
+
+  /// The smaller list in two columns (`.upcols .gperks`).
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
-    final style = GameType.body(FontSizes.base, weight: GameFonts.bold);
+    final style = GameType.body(
+      dense ? FontSizes.body : FontSizes.base,
+      weight: GameFonts.bold,
+    );
     return Column(
-      spacing: Space.x6,
+      spacing: dense ? Space.x4 : Space.x6,
       children: [
         for (final perk in perks)
           Row(
@@ -65,9 +121,9 @@ class PerkList extends StatelessWidget {
             children: [
               ExcludeSemantics(
                 child: GameIcon(
-                  GameIcons.resultCheck,
-                  size: Space.x16,
-                  color: c.accent,
+                  isNew ? GameIcons.star : GameIcons.resultCheck,
+                  size: dense ? Space.x14 : Space.x16,
+                  color: isNew ? GameColors.gold : c.accent,
                 ),
               ),
               Expanded(
@@ -95,4 +151,55 @@ class BigEmoji extends StatelessWidget {
       style: GameType.body(54, height: 1),
     ),
   );
+}
+
+/// `.exists`: something to decide inside a form, on a soft panel.
+class NotePanel extends StatelessWidget {
+  const NotePanel({
+    required this.title,
+    required this.body,
+    required this.children,
+    super.key,
+  });
+
+  final String title;
+  final String body;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = GameColors.of(context);
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: Space.x10),
+        padding: const EdgeInsets.all(Space.x12),
+        decoration: BoxDecoration(
+          color: c.soft,
+          borderRadius: BorderRadius.circular(Radii.button),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.x8,
+          children: [
+            Text(
+              title,
+              style: GameType.body(
+                FontSizes.base,
+                weight: GameFonts.extraBold,
+              ).copyWith(color: c.ink),
+            ),
+            Text(
+              body,
+              style: GameType.body(
+                FontSizes.base,
+                weight: GameFonts.bold,
+              ).copyWith(color: c.muted),
+            ),
+            ...children,
+          ],
+        ),
+      ),
+    );
+  }
 }
