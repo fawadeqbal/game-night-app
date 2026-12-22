@@ -3194,5 +3194,111 @@
     }
   },
   "nearbyNone": "No table yet. One of you opens a table, and it shows up on the other phones.",
-  "nearbyOff": "Turn on Bluetooth, and Location on older phones, so phones find each other without Wi-Fi too."
+  "nearbyOff": "Turn on Bluetooth, and Location on older phones, so phones find each other without Wi-Fi too.",
+  "quickPickNote": "Pick a game, then a table",
+  "quickPickNext": "{game} · Choose your table",
+  "@quickPickNext": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "searchingCount": "Searching",
+  "playNow": "Play",
+  "quickTableEntry": "{table} · Entry {coins} · Ranked",
+  "@quickTableEntry": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "table": {
+        "type": "String"
+      }
+    }
+  },
+  "winMoreToPlay": "Win {coins} more coins to play here",
+  "@winMoreToPlay": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "quickRankedNote": "Every table is ranked: a win is +25 points. You only meet players at the same table.",
+  "quickRankedNoteBoard": "Every table is ranked: a win is +25 points. You only meet players at the same table and board.",
+  "noTablesOpen": "No tables are open for this game right now. Check back soon.",
+  "playingCount": "{n} playing",
+  "@playingCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingCount": "{n} waiting",
+  "@waitingCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rankedWin": "Win +25 points",
+  "freeTableWin": "No entry · A win pays 25 coins",
+  "levelNumber": "Level {n}",
+  "@levelNumber": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "searchingNow": "Searching…",
+  "winLabel": "Win",
+  "entryEachRanked": "Entry {coins} each · Ranked",
+  "@entryEachRanked": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "nobodyFree": "Nobody's free right now. You can keep looking or play the computer.",
+  "playComputer": "Play the computer",
+  "cancelling": "Cancelling…",
+  "cancel": "Cancel",
+  "waitingForInternet": "Waiting for your internet to come back…",
+  "opponentFound": "Opponent found!",
+  "getReady": "Get ready!",
+  "friendlyGame": "Friendly game",
+  "tablePot": "{table} · {coins} pot",
+  "@tablePot": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "table": {
+        "type": "String"
+      }
+    }
+  },
+  "youBreak": "You break · you play white",
+  "someoneBreaks": "{name} breaks · plays white",
+  "@someoneBreaks": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youStartLight": "You go first with Light",
+  "someoneStartsLight": "{name} goes first with Light",
+  "@someoneStartsLight": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

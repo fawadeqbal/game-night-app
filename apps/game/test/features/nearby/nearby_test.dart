@@ -50,6 +50,7 @@ void main() {
     NearbySeat friend, {
     void Function(int turn)? onTurn,
   }) async {
+    await skipSteps(tester);
     final chance = Random(5);
     final container = ProviderScope.containerOf(
       tester.element(find.byType(GameFrame)),
@@ -122,6 +123,7 @@ void main() {
       await settle(tester);
       await friends.ask(sara, NearbyAsk.rematch);
       await settle(tester);
+      await skipSteps(tester);
       expect(find.byType(GameFrame), findsOne);
       expect(sara.snapshot!.room.round, 2);
       expect(tester.takeException(), isNull);
@@ -152,6 +154,7 @@ void main() {
 
     await friends.ask(sara, NearbyAsk.start);
     await settle(tester);
+    await skipSteps(tester);
     expect(find.byType(GameFrame), findsOne);
 
     // Sara's phone is too far away for a moment.
@@ -186,6 +189,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.byType(GameButton).last);
     await settle(tester);
+    await skipSteps(tester);
     final before = sara.snapshot!.room.round;
     final kept = fakes.settings.values['nearby_table'];
     final container = ProviderScope.containerOf(

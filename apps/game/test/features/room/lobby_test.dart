@@ -251,8 +251,16 @@ void main() {
 
     testWidgets('starts', (tester) async {
       await open(tester, sampleLobby(players: _two));
-      await tapText(tester, 'Start game with 2 players');
+      await tester.tap(find.text('Start game with 2 players'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
       expect(fakes.rooms.asked, ['start']);
+      expect(find.text('Get ready!'), findsOneWidget);
+      expect(find.text('Friendly game'), findsOneWidget);
+      // It goes on by itself.
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(StepPage), findsNothing);
       expect(find.byType(GoldPill), findsNothing);
     });
 

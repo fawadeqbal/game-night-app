@@ -61,6 +61,13 @@ abstract final class LocalStack {
     return jsonEncode(session);
   }
 
+  /// The daily top-up for the player of [session], who has no coins yet.
+  static Future<void> topUp(String session) => _post(
+    '/rest/v1/rpc/claim_topup',
+    (jsonDecode(session) as Map)['access_token'] as String,
+    const {},
+  );
+
   /// All the app has on a phone, but what only a phone can give.
   static Future<Services> phoneOf(String session) => servicesOver(
     BackendConfig(url: url, anonKey: anonKey),

@@ -138,6 +138,7 @@ class CoinTableDeck extends ConsumerWidget {
     required this.potLabel,
     required this.onChanged,
     required this.onTap,
+    this.traffic = const {},
     super.key,
   });
 
@@ -154,6 +155,9 @@ class CoinTableDeck extends ConsumerWidget {
   /// A tap on the table in the middle.
   final VoidCallback onTap;
 
+  /// Who is at each table now, where that matters.
+  final Map<int, TableTraffic> traffic;
+
   static const double _coin = 17;
 
   @override
@@ -169,7 +173,7 @@ class CoinTableDeck extends ConsumerWidget {
           child: CardDeck(
             count: stakes.length,
             initial: stakes.indexOf(initial),
-            hasStatus: next != null,
+            hasStatus: next != null || traffic.isNotEmpty,
             onChanged: (i) => onChanged(stakes[i]),
             onTap: (_) => onTap(),
             cardBuilder: (context, i, {required current}) =>
@@ -184,6 +188,42 @@ class CoinTableDeck extends ConsumerWidget {
             ),
             progress: coins / next,
           ),
+      ],
+    );
+  }
+
+  static int _countAt(TableTraffic? table) =>
+      table == null ? 0 : table.playing + table.waiting;
+
+  /// The table with the most people at it, or null when nobody plays.
+  int? get _busiest {
+    final open = stakes.where((stake) => _countAt(traffic[stake]) > 0);
+    return open.isEmpty
+        ? null
+        : open.reduce(
+            (best, stake) => _countAt(traffic[stake]) > _countAt(traffic[best])
+                ? stake
+                : best,
+          );
+  }
+
+  /// "3 playing · 1 waiting".
+  Widget? _here(AppLocalizations words, int stake) {
+    final table = traffic[stake];
+    if (_countAt(table) == 0) return null;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: Space.x6,
+      children: [
+        const PulseDot(color: PulseDot.online),
+        Flexible(
+          child: Text(
+            [
+              if (table!.playing > 0) words.playingCount('${table.playing}'),
+              if (table.waiting > 0) words.waitingCount('${table.waiting}'),
+            ].join(' · '),
+          ),
+        ),
       ],
     );
   }
@@ -227,7 +267,8 @@ class CoinTableDeck extends ConsumerWidget {
       current: isCurrent,
       grand: tier >= CoinTableArt.grandTier,
       locked: isLocked,
-      status: isLocked ? Text(words.winMore(short)) : null,
+      status: isLocked ? Text(words.winMore(short)) : _here(words, stake),
+      ribbon: !isLocked && stake == _busiest ? words.popular : null,
     );
   }
 }

@@ -31,6 +31,9 @@ final class WebPlayer {
 
   static Future<WebPlayer> host(String session) => _start(session, ['host']);
 
+  /// Looks for someone at the Double six table offered first.
+  static Future<WebPlayer> quick(String session) => _start(session, ['quick']);
+
   static Future<WebPlayer> _start(String session, List<String> what) async {
     final env = Platform.environment;
     return WebPlayer._(
