@@ -1,4 +1,5 @@
 import 'package:game_night/router/app_screen.dart';
+import 'package:gn_domain/gn_domain.dart';
 
 /// Turns an address from outside the app into one of its own.
 ///
@@ -23,6 +24,13 @@ String locationFromLink(Uri link) {
     'quick' when rest == 'ranked' => AppScreen.ranked,
     _ => AppScreen.at('/${segments.first}'),
   };
+  if ((screen, rest, InviteLink.placeIn(path)) case (
+    AppScreen.join,
+    final code?,
+    final place?,
+  )) {
+    return AppScreen.join.location('$code-$place');
+  }
   return switch ((segments.first, screen)) {
     (_, null) => AppScreen.home.path,
     ('daily', _) => AppScreen.activities.location('daily'),

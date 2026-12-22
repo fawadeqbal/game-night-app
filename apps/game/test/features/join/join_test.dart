@@ -60,6 +60,21 @@ void main() {
     expect(find.text('Waiting for Ali to start'), findsOneWidget);
   });
 
+  testWidgets('someone asked to be a partner sits with who asked', (
+    tester,
+  ) async {
+    fakes.rooms.found = _room.copyWith(
+      game: GameKind.carrom,
+      rules: const GameRules.carrom(players: 4),
+    );
+    final app = await start(tester);
+    await app.link(InviteLink.room('MKEM2K', place: 2));
+    await tester.tap(find.text('Join room'));
+    await tester.pumpAndSettle();
+    expect(fakes.rooms.asked, ['join MKEM2K', 'seat 2']);
+    expect(app.path, ['/', '/room/MKEM2K']);
+  });
+
   testWidgets('the link waits for a new player to sign in and pick a name', (
     tester,
   ) async {

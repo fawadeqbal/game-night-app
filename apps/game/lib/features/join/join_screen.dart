@@ -76,9 +76,12 @@ final _invitedProvider = FutureProvider.autoDispose
 
 /// Someone shared a code: what it is for, and one button to be in.
 class JoinScreen extends ConsumerWidget {
-  const JoinScreen(this.code, {super.key});
+  const JoinScreen(this.code, {this.place, super.key});
 
   final String code;
+
+  /// Where to sit in a team game, for someone asked to be a partner.
+  final int? place;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -93,6 +96,7 @@ class JoinScreen extends ConsumerWidget {
     return switch (ref.watch(provider).value) {
       Ok(value: InvitedToRoom(:final room)) => _RoomInvitation(
         room,
+        place: place,
         onCheckAgain: askAgain,
       ),
       Ok(value: InvitedNowhere()) => ClosedScreen(
@@ -130,9 +134,10 @@ class JoinScreen extends ConsumerWidget {
 }
 
 class _RoomInvitation extends ConsumerStatefulWidget {
-  const _RoomInvitation(this.room, {required this.onCheckAgain});
+  const _RoomInvitation(this.room, {required this.onCheckAgain, this.place});
 
   final RoomPreview room;
+  final int? place;
   final VoidCallback onCheckAgain;
 
   @override
@@ -144,10 +149,22 @@ class _RoomInvitationState extends ConsumerState<_RoomInvitation>
   Future<void> _join() async {
     final navigation = AppNavigation.of(context);
     final code = widget.room.code;
-    final isIn = await submit(
-      () => ref.read(servicesProvider).rooms.join(code),
-    );
+    final rooms = ref.read(servicesProvider).rooms;
+    final isIn = await submit(() async {
+      final joined = await rooms.join(code);
+      if (joined.isOk) await _sit(rooms);
+      return joined;
+    });
     if (isIn) navigation.replace(AppScreen.room.location(code));
+  }
+
+  /// They are in either way: when someone else sits there by now, the lobby
+  /// shows what is free.
+  Future<void> _sit(RoomsRepository rooms) async {
+    final place = widget.place;
+    if (place == null || !widget.room.rules.hasTeams) return;
+    final snapshot = (await rooms.load(widget.room.code)).valueOrNull;
+    if (snapshot != null) await rooms.takeSeat(snapshot.room.id, place);
   }
 
   @override

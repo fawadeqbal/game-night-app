@@ -65,11 +65,18 @@ void main() {
         }
 
         // And once more.
+        final seats = {
+          for (final one in party.room.players) one.userId: one.seat,
+        };
         for (final id in ['ali', ...party.guests.keys]) {
           expect(party.ask(id, NearbyAsk.rematch).isOk, isTrue);
         }
         expect(party.room.room.status, RoomStatus.playing);
         expect(party.room.room.round, 2);
+        // Partners stay partners.
+        expect({
+          for (final one in party.room.players) one.userId: one.seat,
+        }, seats);
         party.run(party.host.close());
         expect(
           party.guests.values.map((one) => one.snapshot),
