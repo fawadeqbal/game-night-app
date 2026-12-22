@@ -20,6 +20,12 @@ BoxShadow cssShadow(
   color: color,
 );
 
+/// The same for a `text-shadow` straight down.
+Shadow cssTextShadow(double y, double blur, Color color) {
+  final box = cssShadow(0, y, blur, color);
+  return Shadow(offset: box.offset, blurRadius: box.blurRadius, color: color);
+}
+
 /// The Gaussian sigma of a CSS blur radius, for painters that blur by hand
 /// (inset shadows, glows).
 double cssBlurSigma(double blur) => blur / 2;

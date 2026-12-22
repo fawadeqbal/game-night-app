@@ -57,29 +57,29 @@ class GameIcon extends StatelessWidget {
   }
 }
 
+final _paths = <String, Path>{};
+
+/// SVG path data as a path. Each drawing is read once.
+Path svgPath(String data) => _paths[data] ??= () {
+  final path = _PathSink(Path());
+  writeSvgPathDataToPath(data, path);
+  return path.path;
+}();
+
 class _IconPainter extends CustomPainter {
   const _IconPainter(this.icon, this.color);
 
   final GameIconData icon;
   final Color color;
 
-  /// Each drawing is read once.
-  static final _paths = <String, Path>{};
-
-  static Path _path(String data) => _paths[data] ??= () {
-    final path = _PathSink(Path());
-    writeSvgPathDataToPath(data, path);
-    return path.path;
-  }();
-
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 24, size.height / 24);
     final paint = Paint()..color = color;
-    if (icon.fill case final data?) canvas.drawPath(_path(data), paint);
+    if (icon.fill case final data?) canvas.drawPath(svgPath(data), paint);
     if (icon.stroke case final data?) {
       canvas.drawPath(
-        _path(data),
+        svgPath(data),
         paint
           ..style = PaintingStyle.stroke
           ..strokeWidth = icon.width

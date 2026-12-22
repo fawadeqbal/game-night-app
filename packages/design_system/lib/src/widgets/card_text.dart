@@ -46,18 +46,53 @@ class Lead extends StatelessWidget {
   );
 }
 
-/// `.gperks`: what something brings, a tick in front of each line.
+/// `.upcols h4`: a small heading over a list.
+class ListHeading extends StatelessWidget {
+  const ListHeading(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    label: text,
+    excludeSemantics: true,
+    child: Text(
+      text.toUpperCase(),
+      style: GameType.body(FontSizes.label, weight: GameFonts.bold).copyWith(
+        color: GameColors.of(context).muted,
+        letterSpacing: FontSizes.label * .06,
+      ),
+    ),
+  );
+}
+
+/// `.gperks`: what something brings, a tick or a star in front of each line.
 class PerkList extends StatelessWidget {
-  const PerkList(this.perks, {super.key});
+  const PerkList(
+    this.perks, {
+    this.isNew = false,
+    this.dense = false,
+    super.key,
+  });
 
   final List<String> perks;
+
+  /// Stars, for what the player doesn't have yet (`.un`).
+  final bool isNew;
+
+  /// The smaller list in two columns (`.upcols .gperks`).
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
-    final style = GameType.body(FontSizes.base, weight: GameFonts.bold);
+    final style = GameType.body(
+      dense ? FontSizes.body : FontSizes.base,
+      weight: GameFonts.bold,
+    );
     return Column(
-      spacing: Space.x6,
+      spacing: dense ? Space.x4 : Space.x6,
       children: [
         for (final perk in perks)
           Row(
@@ -65,9 +100,9 @@ class PerkList extends StatelessWidget {
             children: [
               ExcludeSemantics(
                 child: GameIcon(
-                  GameIcons.resultCheck,
-                  size: Space.x16,
-                  color: c.accent,
+                  isNew ? GameIcons.star : GameIcons.resultCheck,
+                  size: dense ? Space.x14 : Space.x16,
+                  color: isNew ? GameColors.gold : c.accent,
                 ),
               ),
               Expanded(
