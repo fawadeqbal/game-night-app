@@ -1,4 +1,4 @@
-name: Android release APK
+name: Release APK and iPhone file
 
 # Builds a release APK signed with the app's own key.
 #   Run with a version, such as 1.0.1: tags that commit and publishes a GitHub
@@ -8,6 +8,8 @@ name: Android release APK
 #   Pull request touching the Android build: signs with a throwaway key, only
 #   to prove that the release build and signing work. No secrets, no upload.
 # One-time setup of the secrets: docs/android-release.md
+# Beside it an iPhone file without a signature, which joins the release when it
+# is ready. How to install it: docs/iphone-file.md
 
 on:
   workflow_dispatch:
@@ -23,6 +25,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/android-release.yml
+      - tool/*iphone_file*
       - apps/game/android/**
 
 permissions:
@@ -66,6 +69,9 @@ jobs:
           # Release builds run Android lint, which calls List.removeLast() and
           # so crashes on anything older than Java 21.
           java-version: 21
+          # Maven turns runners away that download too much. CI on main keeps
+          # this same cache warm.
+          cache: gradle
 
       - name: Create a throwaway key (pull requests only)
         if: github.event_name == 'pull_request'
@@ -182,3 +188,53 @@ jobs:
             args+=(--generate-notes)
           fi
           gh release create "$RELEASE_TAG" ./*.apk "${args[@]}"
+
+  # Apple's own certificate needs a paid account (F9.7). Until then the file has
+  # no signature, and a tool such as Sideloadly signs it for one phone. A Mac can
+  # take long to come free, so the APK never waits for this.
+  iphone:
+    if: github.event_name != 'pull_request'
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the prod build settings
+        env:
+          PROD_ENV_JSON: ${{ secrets.PROD_ENV_JSON }}
+        run: |
+          if [ -z "$PROD_ENV_JSON" ]; then
+            echo "::error::Add the PROD_ENV_JSON secret first. See docs/android-release.md."
+            exit 1
+          fi
+          printf '%s' "$PROD_ENV_JSON" > env/prod.json
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - name: Build
+        run: |
+          name=${RELEASE_TAG:-${GITHUB_REF_NAME//\//-}}
+          tool/iphone_file.sh "$RUNNER_TEMP/game-night-$name-$GITHUB_RUN_NUMBER.ipa" \
+            "$GITHUB_RUN_NUMBER" "${RELEASE_TAG#v}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-night-ipa
+          path: ${{ runner.temp }}/*.ipa
+          if-no-files-found: error
+
+  publish-iphone:
+    needs: [publish, iphone]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: game-night-ipa
+      - name: Add the iPhone file to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "$RELEASE_TAG" ./*.ipa --clobber
