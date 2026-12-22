@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:gn_domain/src/progress/lucky_play.dart';
 
 part 'progress.freezed.dart';
 
@@ -54,6 +55,9 @@ abstract class Progress with _$Progress {
 
     /// Free rolls of the Lucky dice left today.
     @Default(0) int luckyLeft,
+
+    /// A play of the Lucky dice that wasn't cashed in.
+    LuckyPlay? lucky,
   }) = _Progress;
 
   const Progress._();

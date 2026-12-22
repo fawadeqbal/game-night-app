@@ -262,6 +262,13 @@ final List<CatalogEntry> catalogEntries = [
     height: 230,
   ),
   const CatalogEntry('Rewards', 'PlayCard', playCardUseCase, height: 200),
+  const CatalogEntry(
+    'Rewards',
+    'CalendarTile',
+    calendarTileUseCase,
+    height: 290,
+  ),
+  const CatalogEntry('Rewards', 'LuckyTable', luckyTableUseCase, height: 330),
   const CatalogEntry('Profile', 'ProfileHead', profileHeadUseCase, height: 350),
   const CatalogEntry(
     'Profile',

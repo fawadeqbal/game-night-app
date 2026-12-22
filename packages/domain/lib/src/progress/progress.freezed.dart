@@ -292,7 +292,8 @@ mixin _$Progress {
  Map<String, String> get equipped;/// The server's day, which daily rewards and challenges follow.
  DateTime get today;/// Day 1 to 7 of the reward waiting. Null once claimed.
  int? get nextRewardDay;/// Free rolls of the Lucky dice left today.
- int get luckyLeft;
+ int get luckyLeft;/// A play of the Lucky dice that wasn't cashed in.
+ LuckyPlay? get lucky;
 /// Create a copy of Progress
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -304,20 +305,20 @@ $ProgressCopyWith<Progress> get copyWith => _$ProgressCopyWithImpl<Progress>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as Progress;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Progress&&(identical(other.balance, _this.balance) || other.balance == _this.balance)&&(identical(other.xp, _this.xp) || other.xp == _this.xp)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.intoLevel, _this.intoLevel) || other.intoLevel == _this.intoLevel)&&(identical(other.streak, _this.streak) || other.streak == _this.streak)&&(identical(other.bestStreak, _this.bestStreak) || other.bestStreak == _this.bestStreak)&&(identical(other.claimedToday, _this.claimedToday) || other.claimedToday == _this.claimedToday)&&(identical(other.freezesNeeded, _this.freezesNeeded) || other.freezesNeeded == _this.freezesNeeded)&&const DeepCollectionEquality().equals(other.challenges, _this.challenges)&&(identical(other.swapsUsed, _this.swapsUsed) || other.swapsUsed == _this.swapsUsed)&&(identical(other.swapCost, _this.swapCost) || other.swapCost == _this.swapCost)&&(identical(other.canTopUp, _this.canTopUp) || other.canTopUp == _this.canTopUp)&&(identical(other.boostGames, _this.boostGames) || other.boostGames == _this.boostGames)&&const DeepCollectionEquality().equals(other.owned, _this.owned)&&const DeepCollectionEquality().equals(other.items, _this.items)&&const DeepCollectionEquality().equals(other.equipped, _this.equipped)&&(identical(other.today, _this.today) || other.today == _this.today)&&(identical(other.nextRewardDay, _this.nextRewardDay) || other.nextRewardDay == _this.nextRewardDay)&&(identical(other.luckyLeft, _this.luckyLeft) || other.luckyLeft == _this.luckyLeft));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Progress&&(identical(other.balance, _this.balance) || other.balance == _this.balance)&&(identical(other.xp, _this.xp) || other.xp == _this.xp)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.intoLevel, _this.intoLevel) || other.intoLevel == _this.intoLevel)&&(identical(other.streak, _this.streak) || other.streak == _this.streak)&&(identical(other.bestStreak, _this.bestStreak) || other.bestStreak == _this.bestStreak)&&(identical(other.claimedToday, _this.claimedToday) || other.claimedToday == _this.claimedToday)&&(identical(other.freezesNeeded, _this.freezesNeeded) || other.freezesNeeded == _this.freezesNeeded)&&const DeepCollectionEquality().equals(other.challenges, _this.challenges)&&(identical(other.swapsUsed, _this.swapsUsed) || other.swapsUsed == _this.swapsUsed)&&(identical(other.swapCost, _this.swapCost) || other.swapCost == _this.swapCost)&&(identical(other.canTopUp, _this.canTopUp) || other.canTopUp == _this.canTopUp)&&(identical(other.boostGames, _this.boostGames) || other.boostGames == _this.boostGames)&&const DeepCollectionEquality().equals(other.owned, _this.owned)&&const DeepCollectionEquality().equals(other.items, _this.items)&&const DeepCollectionEquality().equals(other.equipped, _this.equipped)&&(identical(other.today, _this.today) || other.today == _this.today)&&(identical(other.nextRewardDay, _this.nextRewardDay) || other.nextRewardDay == _this.nextRewardDay)&&(identical(other.luckyLeft, _this.luckyLeft) || other.luckyLeft == _this.luckyLeft)&&(identical(other.lucky, _this.lucky) || other.lucky == _this.lucky));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Progress;
-  return Object.hashAll([runtimeType,_this.balance,_this.xp,_this.level,_this.intoLevel,_this.streak,_this.bestStreak,_this.claimedToday,_this.freezesNeeded,const DeepCollectionEquality().hash(_this.challenges),_this.swapsUsed,_this.swapCost,_this.canTopUp,_this.boostGames,const DeepCollectionEquality().hash(_this.owned),const DeepCollectionEquality().hash(_this.items),const DeepCollectionEquality().hash(_this.equipped),_this.today,_this.nextRewardDay,_this.luckyLeft]);
+  return Object.hashAll([runtimeType,_this.balance,_this.xp,_this.level,_this.intoLevel,_this.streak,_this.bestStreak,_this.claimedToday,_this.freezesNeeded,const DeepCollectionEquality().hash(_this.challenges),_this.swapsUsed,_this.swapCost,_this.canTopUp,_this.boostGames,const DeepCollectionEquality().hash(_this.owned),const DeepCollectionEquality().hash(_this.items),const DeepCollectionEquality().hash(_this.equipped),_this.today,_this.nextRewardDay,_this.luckyLeft,_this.lucky]);
 }
 
 @override
 String toString() {
   final _this = this as Progress;
-  return 'Progress(balance: ${_this.balance}, xp: ${_this.xp}, level: ${_this.level}, intoLevel: ${_this.intoLevel}, streak: ${_this.streak}, bestStreak: ${_this.bestStreak}, claimedToday: ${_this.claimedToday}, freezesNeeded: ${_this.freezesNeeded}, challenges: ${_this.challenges}, swapsUsed: ${_this.swapsUsed}, swapCost: ${_this.swapCost}, canTopUp: ${_this.canTopUp}, boostGames: ${_this.boostGames}, owned: ${_this.owned}, items: ${_this.items}, equipped: ${_this.equipped}, today: ${_this.today}, nextRewardDay: ${_this.nextRewardDay}, luckyLeft: ${_this.luckyLeft})';
+  return 'Progress(balance: ${_this.balance}, xp: ${_this.xp}, level: ${_this.level}, intoLevel: ${_this.intoLevel}, streak: ${_this.streak}, bestStreak: ${_this.bestStreak}, claimedToday: ${_this.claimedToday}, freezesNeeded: ${_this.freezesNeeded}, challenges: ${_this.challenges}, swapsUsed: ${_this.swapsUsed}, swapCost: ${_this.swapCost}, canTopUp: ${_this.canTopUp}, boostGames: ${_this.boostGames}, owned: ${_this.owned}, items: ${_this.items}, equipped: ${_this.equipped}, today: ${_this.today}, nextRewardDay: ${_this.nextRewardDay}, luckyLeft: ${_this.luckyLeft}, lucky: ${_this.lucky})';
 }
 
 
@@ -328,7 +329,7 @@ abstract mixin class $ProgressCopyWith<$Res>  {
   factory $ProgressCopyWith(Progress value, $Res Function(Progress) _then) = _$ProgressCopyWithImpl;
 @useResult
 $Res call({
- Money balance, int xp, int level, int intoLevel, int streak, int bestStreak, bool claimedToday, int freezesNeeded, List<DailyChallenge> challenges, int swapsUsed, SwapCost swapCost, bool canTopUp, int boostGames, Set<String> owned, Map<String, int> items, Map<String, String> equipped, DateTime today, int? nextRewardDay, int luckyLeft
+ Money balance, int xp, int level, int intoLevel, int streak, int bestStreak, bool claimedToday, int freezesNeeded, List<DailyChallenge> challenges, int swapsUsed, SwapCost swapCost, bool canTopUp, int boostGames, Set<String> owned, Map<String, int> items, Map<String, String> equipped, DateTime today, int? nextRewardDay, int luckyLeft, LuckyPlay? lucky
 });
 
 
@@ -345,7 +346,7 @@ class _$ProgressCopyWithImpl<$Res>
 
 /// Create a copy of Progress
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? balance = null,Object? xp = null,Object? level = null,Object? intoLevel = null,Object? streak = null,Object? bestStreak = null,Object? claimedToday = null,Object? freezesNeeded = null,Object? challenges = null,Object? swapsUsed = null,Object? swapCost = null,Object? canTopUp = null,Object? boostGames = null,Object? owned = null,Object? items = null,Object? equipped = null,Object? today = null,Object? nextRewardDay = freezed,Object? luckyLeft = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? balance = null,Object? xp = null,Object? level = null,Object? intoLevel = null,Object? streak = null,Object? bestStreak = null,Object? claimedToday = null,Object? freezesNeeded = null,Object? challenges = null,Object? swapsUsed = null,Object? swapCost = null,Object? canTopUp = null,Object? boostGames = null,Object? owned = null,Object? items = null,Object? equipped = null,Object? today = null,Object? nextRewardDay = freezed,Object? luckyLeft = null,Object? lucky = freezed,}) {
   return _then(Progress(
 balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
 as Money,xp: null == xp ? _self.xp : xp // ignore: cast_nullable_to_non_nullable
@@ -366,7 +367,8 @@ as Map<String, int>,equipped: null == equipped ? _self.equipped : equipped // ig
 as Map<String, String>,today: null == today ? _self.today : today // ignore: cast_nullable_to_non_nullable
 as DateTime,nextRewardDay: freezed == nextRewardDay ? _self.nextRewardDay : nextRewardDay // ignore: cast_nullable_to_non_nullable
 as int?,luckyLeft: null == luckyLeft ? _self.luckyLeft : luckyLeft // ignore: cast_nullable_to_non_nullable
-as int,
+as int,lucky: freezed == lucky ? _self.lucky : lucky // ignore: cast_nullable_to_non_nullable
+as LuckyPlay?,
   ));
 }
 /// Create a copy of Progress
@@ -460,10 +462,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Money balance,  int xp,  int level,  int intoLevel,  int streak,  int bestStreak,  bool claimedToday,  int freezesNeeded,  List<DailyChallenge> challenges,  int swapsUsed,  SwapCost swapCost,  bool canTopUp,  int boostGames,  Set<String> owned,  Map<String, int> items,  Map<String, String> equipped,  DateTime today,  int? nextRewardDay,  int luckyLeft)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Money balance,  int xp,  int level,  int intoLevel,  int streak,  int bestStreak,  bool claimedToday,  int freezesNeeded,  List<DailyChallenge> challenges,  int swapsUsed,  SwapCost swapCost,  bool canTopUp,  int boostGames,  Set<String> owned,  Map<String, int> items,  Map<String, String> equipped,  DateTime today,  int? nextRewardDay,  int luckyLeft,  LuckyPlay? lucky)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Progress() when $default != null:
-return $default(_that.balance,_that.xp,_that.level,_that.intoLevel,_that.streak,_that.bestStreak,_that.claimedToday,_that.freezesNeeded,_that.challenges,_that.swapsUsed,_that.swapCost,_that.canTopUp,_that.boostGames,_that.owned,_that.items,_that.equipped,_that.today,_that.nextRewardDay,_that.luckyLeft);case _:
+return $default(_that.balance,_that.xp,_that.level,_that.intoLevel,_that.streak,_that.bestStreak,_that.claimedToday,_that.freezesNeeded,_that.challenges,_that.swapsUsed,_that.swapCost,_that.canTopUp,_that.boostGames,_that.owned,_that.items,_that.equipped,_that.today,_that.nextRewardDay,_that.luckyLeft,_that.lucky);case _:
   return orElse();
 
 }
@@ -481,10 +483,10 @@ return $default(_that.balance,_that.xp,_that.level,_that.intoLevel,_that.streak,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Money balance,  int xp,  int level,  int intoLevel,  int streak,  int bestStreak,  bool claimedToday,  int freezesNeeded,  List<DailyChallenge> challenges,  int swapsUsed,  SwapCost swapCost,  bool canTopUp,  int boostGames,  Set<String> owned,  Map<String, int> items,  Map<String, String> equipped,  DateTime today,  int? nextRewardDay,  int luckyLeft)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Money balance,  int xp,  int level,  int intoLevel,  int streak,  int bestStreak,  bool claimedToday,  int freezesNeeded,  List<DailyChallenge> challenges,  int swapsUsed,  SwapCost swapCost,  bool canTopUp,  int boostGames,  Set<String> owned,  Map<String, int> items,  Map<String, String> equipped,  DateTime today,  int? nextRewardDay,  int luckyLeft,  LuckyPlay? lucky)  $default,) {final _that = this;
 switch (_that) {
 case _Progress():
-return $default(_that.balance,_that.xp,_that.level,_that.intoLevel,_that.streak,_that.bestStreak,_that.claimedToday,_that.freezesNeeded,_that.challenges,_that.swapsUsed,_that.swapCost,_that.canTopUp,_that.boostGames,_that.owned,_that.items,_that.equipped,_that.today,_that.nextRewardDay,_that.luckyLeft);case _:
+return $default(_that.balance,_that.xp,_that.level,_that.intoLevel,_that.streak,_that.bestStreak,_that.claimedToday,_that.freezesNeeded,_that.challenges,_that.swapsUsed,_that.swapCost,_that.canTopUp,_that.boostGames,_that.owned,_that.items,_that.equipped,_that.today,_that.nextRewardDay,_that.luckyLeft,_that.lucky);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -501,10 +503,10 @@ return $default(_that.balance,_that.xp,_that.level,_that.intoLevel,_that.streak,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Money balance,  int xp,  int level,  int intoLevel,  int streak,  int bestStreak,  bool claimedToday,  int freezesNeeded,  List<DailyChallenge> challenges,  int swapsUsed,  SwapCost swapCost,  bool canTopUp,  int boostGames,  Set<String> owned,  Map<String, int> items,  Map<String, String> equipped,  DateTime today,  int? nextRewardDay,  int luckyLeft)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Money balance,  int xp,  int level,  int intoLevel,  int streak,  int bestStreak,  bool claimedToday,  int freezesNeeded,  List<DailyChallenge> challenges,  int swapsUsed,  SwapCost swapCost,  bool canTopUp,  int boostGames,  Set<String> owned,  Map<String, int> items,  Map<String, String> equipped,  DateTime today,  int? nextRewardDay,  int luckyLeft,  LuckyPlay? lucky)?  $default,) {final _that = this;
 switch (_that) {
 case _Progress() when $default != null:
-return $default(_that.balance,_that.xp,_that.level,_that.intoLevel,_that.streak,_that.bestStreak,_that.claimedToday,_that.freezesNeeded,_that.challenges,_that.swapsUsed,_that.swapCost,_that.canTopUp,_that.boostGames,_that.owned,_that.items,_that.equipped,_that.today,_that.nextRewardDay,_that.luckyLeft);case _:
+return $default(_that.balance,_that.xp,_that.level,_that.intoLevel,_that.streak,_that.bestStreak,_that.claimedToday,_that.freezesNeeded,_that.challenges,_that.swapsUsed,_that.swapCost,_that.canTopUp,_that.boostGames,_that.owned,_that.items,_that.equipped,_that.today,_that.nextRewardDay,_that.luckyLeft,_that.lucky);case _:
   return null;
 
 }
@@ -516,7 +518,7 @@ return $default(_that.balance,_that.xp,_that.level,_that.intoLevel,_that.streak,
 
 
 class _Progress extends Progress {
-  const _Progress({required this.balance, required this.xp, required this.level, required this.intoLevel, required this.streak, required this.bestStreak, required this.claimedToday, required this.freezesNeeded, required  List<DailyChallenge> challenges, required this.swapsUsed, required this.swapCost, required this.canTopUp, required this.boostGames, required  Set<String> owned, required  Map<String, int> items, required  Map<String, String> equipped, required this.today, this.nextRewardDay, this.luckyLeft = 0}): _challenges = challenges,_owned = owned,_items = items,_equipped = equipped,super._();
+  const _Progress({required this.balance, required this.xp, required this.level, required this.intoLevel, required this.streak, required this.bestStreak, required this.claimedToday, required this.freezesNeeded, required  List<DailyChallenge> challenges, required this.swapsUsed, required this.swapCost, required this.canTopUp, required this.boostGames, required  Set<String> owned, required  Map<String, int> items, required  Map<String, String> equipped, required this.today, this.nextRewardDay, this.luckyLeft = 0, this.lucky}): _challenges = challenges,_owned = owned,_items = items,_equipped = equipped,super._();
   
 
 @override final  Money balance;
@@ -575,6 +577,8 @@ class _Progress extends Progress {
 @override final  int? nextRewardDay;
 /// Free rolls of the Lucky dice left today.
 @override@JsonKey() final  int luckyLeft;
+/// A play of the Lucky dice that wasn't cashed in.
+@override final  LuckyPlay? lucky;
 
 /// Create a copy of Progress
 /// with the given fields replaced by the non-null parameter values.
@@ -586,18 +590,18 @@ _$ProgressCopyWith<_Progress> get copyWith => __$ProgressCopyWithImpl<_Progress>
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Progress&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.xp, xp) || other.xp == xp)&&(identical(other.level, level) || other.level == level)&&(identical(other.intoLevel, intoLevel) || other.intoLevel == intoLevel)&&(identical(other.streak, streak) || other.streak == streak)&&(identical(other.bestStreak, bestStreak) || other.bestStreak == bestStreak)&&(identical(other.claimedToday, claimedToday) || other.claimedToday == claimedToday)&&(identical(other.freezesNeeded, freezesNeeded) || other.freezesNeeded == freezesNeeded)&&const DeepCollectionEquality().equals(other.challenges, _challenges)&&(identical(other.swapsUsed, swapsUsed) || other.swapsUsed == swapsUsed)&&(identical(other.swapCost, swapCost) || other.swapCost == swapCost)&&(identical(other.canTopUp, canTopUp) || other.canTopUp == canTopUp)&&(identical(other.boostGames, boostGames) || other.boostGames == boostGames)&&const DeepCollectionEquality().equals(other.owned, _owned)&&const DeepCollectionEquality().equals(other.items, _items)&&const DeepCollectionEquality().equals(other.equipped, _equipped)&&(identical(other.today, today) || other.today == today)&&(identical(other.nextRewardDay, nextRewardDay) || other.nextRewardDay == nextRewardDay)&&(identical(other.luckyLeft, luckyLeft) || other.luckyLeft == luckyLeft));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Progress&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.xp, xp) || other.xp == xp)&&(identical(other.level, level) || other.level == level)&&(identical(other.intoLevel, intoLevel) || other.intoLevel == intoLevel)&&(identical(other.streak, streak) || other.streak == streak)&&(identical(other.bestStreak, bestStreak) || other.bestStreak == bestStreak)&&(identical(other.claimedToday, claimedToday) || other.claimedToday == claimedToday)&&(identical(other.freezesNeeded, freezesNeeded) || other.freezesNeeded == freezesNeeded)&&const DeepCollectionEquality().equals(other.challenges, _challenges)&&(identical(other.swapsUsed, swapsUsed) || other.swapsUsed == swapsUsed)&&(identical(other.swapCost, swapCost) || other.swapCost == swapCost)&&(identical(other.canTopUp, canTopUp) || other.canTopUp == canTopUp)&&(identical(other.boostGames, boostGames) || other.boostGames == boostGames)&&const DeepCollectionEquality().equals(other.owned, _owned)&&const DeepCollectionEquality().equals(other.items, _items)&&const DeepCollectionEquality().equals(other.equipped, _equipped)&&(identical(other.today, today) || other.today == today)&&(identical(other.nextRewardDay, nextRewardDay) || other.nextRewardDay == nextRewardDay)&&(identical(other.luckyLeft, luckyLeft) || other.luckyLeft == luckyLeft)&&(identical(other.lucky, lucky) || other.lucky == lucky));
 }
 
 
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,balance,xp,level,intoLevel,streak,bestStreak,claimedToday,freezesNeeded,const DeepCollectionEquality().hash(_challenges),swapsUsed,swapCost,canTopUp,boostGames,const DeepCollectionEquality().hash(_owned),const DeepCollectionEquality().hash(_items),const DeepCollectionEquality().hash(_equipped),today,nextRewardDay,luckyLeft]);
+    return Object.hashAll([runtimeType,balance,xp,level,intoLevel,streak,bestStreak,claimedToday,freezesNeeded,const DeepCollectionEquality().hash(_challenges),swapsUsed,swapCost,canTopUp,boostGames,const DeepCollectionEquality().hash(_owned),const DeepCollectionEquality().hash(_items),const DeepCollectionEquality().hash(_equipped),today,nextRewardDay,luckyLeft,lucky]);
 }
 
 @override
 String toString() {
-    return 'Progress(balance: $balance, xp: $xp, level: $level, intoLevel: $intoLevel, streak: $streak, bestStreak: $bestStreak, claimedToday: $claimedToday, freezesNeeded: $freezesNeeded, challenges: $challenges, swapsUsed: $swapsUsed, swapCost: $swapCost, canTopUp: $canTopUp, boostGames: $boostGames, owned: $owned, items: $items, equipped: $equipped, today: $today, nextRewardDay: $nextRewardDay, luckyLeft: $luckyLeft)';
+    return 'Progress(balance: $balance, xp: $xp, level: $level, intoLevel: $intoLevel, streak: $streak, bestStreak: $bestStreak, claimedToday: $claimedToday, freezesNeeded: $freezesNeeded, challenges: $challenges, swapsUsed: $swapsUsed, swapCost: $swapCost, canTopUp: $canTopUp, boostGames: $boostGames, owned: $owned, items: $items, equipped: $equipped, today: $today, nextRewardDay: $nextRewardDay, luckyLeft: $luckyLeft, lucky: $lucky)';
 }
 
 
@@ -608,7 +612,7 @@ abstract mixin class _$ProgressCopyWith<$Res> implements $ProgressCopyWith<$Res>
   factory _$ProgressCopyWith(_Progress value, $Res Function(_Progress) _then) = __$ProgressCopyWithImpl;
 @override @useResult
 $Res call({
- Money balance, int xp, int level, int intoLevel, int streak, int bestStreak, bool claimedToday, int freezesNeeded, List<DailyChallenge> challenges, int swapsUsed, SwapCost swapCost, bool canTopUp, int boostGames, Set<String> owned, Map<String, int> items, Map<String, String> equipped, DateTime today, int? nextRewardDay, int luckyLeft
+ Money balance, int xp, int level, int intoLevel, int streak, int bestStreak, bool claimedToday, int freezesNeeded, List<DailyChallenge> challenges, int swapsUsed, SwapCost swapCost, bool canTopUp, int boostGames, Set<String> owned, Map<String, int> items, Map<String, String> equipped, DateTime today, int? nextRewardDay, int luckyLeft, LuckyPlay? lucky
 });
 
 
@@ -625,7 +629,7 @@ class __$ProgressCopyWithImpl<$Res>
 
 /// Create a copy of Progress
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? balance = null,Object? xp = null,Object? level = null,Object? intoLevel = null,Object? streak = null,Object? bestStreak = null,Object? claimedToday = null,Object? freezesNeeded = null,Object? challenges = null,Object? swapsUsed = null,Object? swapCost = null,Object? canTopUp = null,Object? boostGames = null,Object? owned = null,Object? items = null,Object? equipped = null,Object? today = null,Object? nextRewardDay = freezed,Object? luckyLeft = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? balance = null,Object? xp = null,Object? level = null,Object? intoLevel = null,Object? streak = null,Object? bestStreak = null,Object? claimedToday = null,Object? freezesNeeded = null,Object? challenges = null,Object? swapsUsed = null,Object? swapCost = null,Object? canTopUp = null,Object? boostGames = null,Object? owned = null,Object? items = null,Object? equipped = null,Object? today = null,Object? nextRewardDay = freezed,Object? luckyLeft = null,Object? lucky = freezed,}) {
   return _then(_Progress(
 balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
 as Money,xp: null == xp ? _self.xp : xp // ignore: cast_nullable_to_non_nullable
@@ -646,7 +650,8 @@ as Map<String, int>,equipped: null == equipped ? _self._equipped : equipped // i
 as Map<String, String>,today: null == today ? _self.today : today // ignore: cast_nullable_to_non_nullable
 as DateTime,nextRewardDay: freezed == nextRewardDay ? _self.nextRewardDay : nextRewardDay // ignore: cast_nullable_to_non_nullable
 as int?,luckyLeft: null == luckyLeft ? _self.luckyLeft : luckyLeft // ignore: cast_nullable_to_non_nullable
-as int,
+as int,lucky: freezed == lucky ? _self.lucky : lucky // ignore: cast_nullable_to_non_nullable
+as LuckyPlay?,
   ));
 }
 

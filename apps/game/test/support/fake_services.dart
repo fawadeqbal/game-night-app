@@ -165,6 +165,20 @@ final class FakeProgress extends Fake implements ProgressRepository {
   @override
   Future<Result<DailyReward>> claimDaily() => _do('daily', daily);
 
+  /// The answers to rolling and cashing in, in order.
+  final plays = <LuckyPlay>[];
+
+  @override
+  Future<Result<LuckyPlay>> startLucky() => _do('start', plays.removeAt(0));
+
+  @override
+  Future<Result<LuckyPlay>> rollLucky(String playId, Set<int> kept) =>
+      _do('roll $playId keeping ${kept.join(' ')}', plays.removeAt(0));
+
+  @override
+  Future<Result<LuckyPlay>> cashLucky(String playId) =>
+      _do('cash $playId', plays.removeAt(0));
+
   @override
   Future<Result<Progress>> swapChallenge(String challengeId) =>
       _do('swap $challengeId', kept.value!);
@@ -252,6 +266,11 @@ final class FakeRewards extends Fake implements RewardsRepository {
     taken.add(what);
     return Ok(gives);
   }
+
+  @override
+  Future<Result<CalendarDay>> collectCalendar() async =>
+      (await _take('calendar'))
+          .map((reward) => CalendarDay(day: 9, reward: reward, rare: false));
 
   @override
   Future<Result<Reward>> collectAll() => _take('all');

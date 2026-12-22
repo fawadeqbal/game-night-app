@@ -224,3 +224,70 @@ Widget playCardUseCase(BuildContext context) => OnFelt(
     ),
   ],
 );
+
+Widget calendarTileUseCase(BuildContext context) => OnFelt(
+  children: [
+    CalendarHero(
+      title: 'Day 9',
+      detail: 'A rare reward is waiting',
+      isRare: true,
+      reward: const RewardChips(
+        spokenLabel: '65 coins',
+        coins: 65,
+        isOnDark: true,
+      ),
+      action: GameButton(
+        label: 'Claim',
+        kind: GameButtonKind.gold,
+        isTight: true,
+        fullWidth: true,
+        onPressed: () {},
+      ),
+    ),
+    const TileGrid(
+      children: [
+        CalendarTile(
+          day: '8',
+          picture: GemIcon(size: 28),
+          label: '3 gems',
+          spokenLabel: 'Day 8, 3 gems, collected',
+          state: CalendarTileState.taken,
+        ),
+        CalendarTile(
+          day: '9',
+          picture: CoinIcon(size: 28),
+          label: '65 coins',
+          spokenLabel: 'Day 9, 65 coins, ready now',
+          state: CalendarTileState.now,
+        ),
+        CalendarTile(
+          day: '10',
+          picture: EmojiPicture('🎁'),
+          label: 'Golden box',
+          spokenLabel: 'Day 10, Golden box, rare',
+          state: CalendarTileState.later,
+          rareLabel: 'Rare',
+        ),
+      ],
+    ),
+  ],
+);
+
+Widget luckyTableUseCase(BuildContext context) => OnFelt(
+  children: [
+    const PayTable(
+      rows: [('Triple!', '80 coins and 2 gems'), ('Pair', '30 coins')],
+      lit: 1,
+    ),
+    LuckyTable(
+      dice: const [
+        (face: 4, throwId: 0, isKept: true, label: 'Die 1: 4'),
+        (face: 4, throwId: 0, isKept: false, label: 'Die 2: 4'),
+        (face: 2, throwId: 0, isKept: false, label: 'Die 3: 2'),
+      ],
+      keepLabel: 'Keep',
+      keptLabel: 'Kept',
+      onPressed: (_) {},
+    ),
+  ],
+);

@@ -6381,5 +6381,127 @@
       }
     }
   },
-  "chalUnknown": "A new kind of challenge. Update the app to see it."
+  "chalUnknown": "A new kind of challenge. Update the app to see it.",
+  "calDay": "Day {day}",
+  "@calDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calAll": "All done!",
+  "calSeeYou": "See you tomorrow",
+  "calToday": "Your reward for today",
+  "calRareWaits": "A rare reward is waiting",
+  "calCollected": "{claims} of {all} collected",
+  "@calCollected": {
+    "placeholders": {
+      "all": {
+        "type": "String"
+      },
+      "claims": {
+        "type": "String"
+      }
+    }
+  },
+  "calNote": "Claim one reward each day you play. Missed days aren't lost: you always get the next one. A new calendar starts on the 1st.",
+  "calRare": "Rare",
+  "calOwned": "{n, plural, one{Owned: +1 gem} other{Owned: +{n} gems}}",
+  "@calOwned": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "calUnlocked": "{name} unlocked!",
+  "@calUnlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calDupe": "You have {name}, so gems instead",
+  "@calDupe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calGems": "{n, plural, one{1 gem} other{{n} gems}}",
+  "@calGems": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "calItems": "{count} × {name}",
+  "@calItems": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calTakenSpoken": "collected",
+  "calNowSpoken": "ready now",
+  "luckyHow": "Roll 3 dice. Tap any dice to keep them, roll the rest up to 2 more times, then cash in.",
+  "luckySixes": "Three sixes!",
+  "luckyTriple": "Triple!",
+  "luckyStraight": "Straight!",
+  "luckyPair": "Pair",
+  "luckyNone": "No match",
+  "luckySixesPays": "150 coins and 3 gems",
+  "luckyTriplePays": "80 coins and 2 gems",
+  "luckyStraightPays": "60 coins and a free item",
+  "luckyPairPays": "30 coins",
+  "luckyNonePays": "Coins equal to your dice total",
+  "luckyRoll": "{n, plural, one{Roll · 1 free play left} other{Roll · {n} free plays left}}",
+  "@luckyRoll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "luckyAgain": "{n, plural, one{Play again, 1 left} other{Play again, {n} left}}",
+  "@luckyAgain": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "luckyReroll": "{n, plural, one{Roll again, 1 left} other{Roll again, {n} left}}",
+  "@luckyReroll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "luckyCash": "Cash in",
+  "luckyKeep": "Keep",
+  "luckyKept": "Kept",
+  "luckyTapToKeep": "Tap dice to keep them, then roll the rest.",
+  "luckyAllKept": "Let go of at least one die to roll again.",
+  "luckyOver": "That's your 3 plays today. Come back tomorrow!",
+  "luckyDie": "Die {at}: {face}",
+  "@luckyDie": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      },
+      "face": {
+        "type": "String"
+      }
+    }
+  }
 }

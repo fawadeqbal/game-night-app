@@ -38,6 +38,9 @@ const afterGame = {
 const outdates = <String, Set<String>>{
   'claim_daily': {..._rewards, 'my_calendar'},
   'calendar_claim': {..._rewards, 'my_calendar'},
+  'lucky_start': _rewards,
+  'lucky_reroll': {'my_progress'},
+  'lucky_cash': _rewards,
   'stash_claim': _rewards,
   'stash_claim_all': _rewards,
   'activity_claim': _rewards,
