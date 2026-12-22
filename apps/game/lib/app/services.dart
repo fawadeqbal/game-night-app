@@ -23,6 +23,7 @@ final class Services {
     required this.rooms,
     required this.roomChannels,
     required this.moves,
+    required this.nearby,
     required this.ongoing,
     required this.tournaments,
     required this.clubs,
@@ -49,6 +50,9 @@ final class Services {
   final RoomsRepository rooms;
   final RoomChannels roomChannels;
   final GameMoves moves;
+
+  /// Friends in the same place, without the server.
+  final NearbyTransport nearby;
   final OngoingRepository ongoing;
   final TournamentsRepository tournaments;
   final ClubsRepository clubs;

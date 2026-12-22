@@ -44,6 +44,7 @@ List<MenuSection> menuGroups(AppLocalizations words, Waiting waiting) => [
       ),
       MenuPlace(AppScreen.cpu, words.titleCpu, GameIcons.bot),
       MenuPlace(AppScreen.offline, words.offline, GameIcons.table),
+      MenuPlace(AppScreen.nearby, words.titleNearby, GameIcons.cupUsers),
       MenuPlace(AppScreen.join, words.join, GameIcons.join),
       MenuPlace(
         AppScreen.rooms,

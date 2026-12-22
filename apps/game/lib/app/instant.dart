@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:game_night/app/live.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:gn_core/gn_core.dart';
@@ -47,7 +48,7 @@ final class Instant extends Notifier<Map<Object, Object?>> {
       await _saving[what];
       if (!isNewest()) return true;
     }
-    final result = ref.read(servicesProvider).connectivity.isOnline
+    final result = ref.read(canAskProvider)
         ? await _run(what, save)
         : const Err<Object?>(NetworkFailure('offline'));
     if (!isNewest()) return result.isOk;

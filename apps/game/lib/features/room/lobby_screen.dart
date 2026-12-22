@@ -8,6 +8,7 @@ import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/room/lobby_players.dart';
 import 'package:game_night/features/room/lobby_settings.dart';
 import 'package:game_night/features/room/room_invite.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/talk/talk_strip.dart';
@@ -121,7 +122,11 @@ class _StartState extends ConsumerState<_Start> with Submitting {
         words.waitingForHost(lobby.host?.name ?? words.someone),
       );
     }
-    final start = lobby.start;
+    final isNearby = ref.watch(roomLineProvider(lobby.room.code)).isNearby;
+    // Alone there is Vs computer. A table nearby is for company.
+    final start = isNearby && lobby.start == LobbyStart.solo
+        ? LobbyStart.needsTwo
+        : lobby.start;
     final label = switch (start) {
       LobbyStart.solo => words.startSolo,
       LobbyStart.together => words.startTogether('${lobby.players.length}'),

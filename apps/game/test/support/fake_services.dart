@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/app/services.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_nearby/testing.dart';
 
 import 'fake_moves.dart';
 import 'fake_rooms.dart';
@@ -364,6 +365,9 @@ final class FakeServices {
   final rooms = FakeRooms();
   late final room = FakeRoomChannel(rooms);
   late final moves = FakeMoves(rooms, room);
+
+  /// The phones around, and the lines between them.
+  PretendAir nearby = PretendAir();
   final sharing = FakeSharing();
   final ongoing = FakeOngoing();
   final tournaments = FakeTournaments();
@@ -391,6 +395,7 @@ final class FakeServices {
     rooms: rooms,
     roomChannels: room,
     moves: moves,
+    nearby: nearby,
     sharing: sharing,
     ongoing: ongoing,
     tournaments: tournaments,

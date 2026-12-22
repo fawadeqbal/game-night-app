@@ -6,6 +6,7 @@ import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/friends/invite_friends_sheet.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -31,6 +32,12 @@ Future<void> inviteOnWhatsApp(
   toasts.show(words.noWhatsApp, ToastKind.error);
 }
 
+Future<void> _copy(WidgetRef ref, String text, String done) async {
+  final toasts = ref.read(toastsProvider.notifier);
+  await ref.read(servicesProvider).sharing.copy(text);
+  toasts.show(done, ToastKind.ok);
+}
+
 /// The room's name and code, and every way to bring a friend in.
 class RoomInvite extends ConsumerWidget {
   const RoomInvite(this.lobby, {super.key});
@@ -43,15 +50,8 @@ class RoomInvite extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
     final c = GameColors.of(context);
-    final sharing = ref.watch(servicesProvider).sharing;
-    final toasts = ref.read(toastsProvider.notifier);
-    final link = InviteLink.room(_room.code);
-    final isGuest = ref.watch(accountProvider)?.isGuest ?? true;
-
-    Future<void> copy(String text, String done) async {
-      await sharing.copy(text);
-      toasts.show(done, ToastKind.ok);
-    }
+    final isNearby = ref.watch(roomLineProvider(_room.code)).isNearby;
+    final letters = _room.code.split('').join(' ');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -64,12 +64,38 @@ class RoomInvite extends ConsumerWidget {
           ).copyWith(color: c.muted),
         ),
         CardTitle(_room.name),
-        SmallNote(words.roomCode),
+        SmallNote(isNearby ? words.nearbyCode : words.roomCode),
         BigCode(
           _room.code,
-          label: words.roomCodeSpoken(_room.code.split('').join(' ')),
-          onTap: () => unawaited(copy(_room.code, words.codeCopied)),
+          label: isNearby
+              ? words.nearbyCodeSpoken(letters)
+              : words.roomCodeSpoken(letters),
+          onTap: () => unawaited(_copy(ref, _room.code, words.codeCopied)),
         ),
+        if (isNearby) SmallNote(words.nearbyInvite) else _InviteLinks(lobby),
+      ],
+    );
+  }
+}
+
+/// The link into the room, and who to send it to.
+class _InviteLinks extends ConsumerWidget {
+  const _InviteLinks(this.lobby);
+
+  final Lobby lobby;
+
+  Room get _room => lobby.room;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    final c = GameColors.of(context);
+    final sharing = ref.watch(servicesProvider).sharing;
+    final link = InviteLink.room(_room.code);
+    final isGuest = ref.watch(accountProvider)?.isGuest ?? true;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
         Text(
           words.inviteWithLink,
           style: GameType.body(
@@ -82,7 +108,7 @@ class RoomInvite extends ConsumerWidget {
           link,
           label: words.copyLink,
           actionLabel: words.copyWord,
-          onTap: () => unawaited(copy(link, words.linkCopied)),
+          onTap: () => unawaited(_copy(ref, link, words.linkCopied)),
         ),
         const SizedBox(height: Space.x8),
         Row(
