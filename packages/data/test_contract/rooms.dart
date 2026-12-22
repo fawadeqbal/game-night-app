@@ -1,4 +1,5 @@
 import 'package:gn_core/gn_core.dart';
+import 'package:gn_data/gn_data.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:test/test.dart';
 
@@ -234,5 +235,11 @@ void roomContracts() {
     expect((await sara.matchmaking.find(GameKind.kat, stake: 50)).value, code);
     expect((await roomOf(code)).status, RoomStatus.playing);
     (await sara.rooms.leave(id)).value;
+  });
+
+  test('there are servers for voice', () async {
+    final servers = await SupabaseVoiceServersRepository(ali.backend).all();
+    expect(servers.value, isNotEmpty);
+    expect(servers.value.first.urls.first, startsWith('stun:'));
   });
 }

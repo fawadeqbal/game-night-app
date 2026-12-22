@@ -30,6 +30,8 @@
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>To find friends on the same Wi-Fi or hotspot and play without the internet.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Lets you talk with the other players in your room.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>To choose a picture for your profile.</string>
 	<key>LSRequiresIPhoneOS</key>

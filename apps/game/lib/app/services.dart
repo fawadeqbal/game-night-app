@@ -5,6 +5,7 @@ import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_voice/gn_voice.dart';
 
 /// Everything the screens may ask for, as interfaces. `bootstrap` makes the
 /// real ones and tests make their own, so nothing above this line knows where
@@ -25,6 +26,8 @@ final class Services {
     required this.rooms,
     required this.roomChannels,
     required this.moves,
+    required this.voiceServers,
+    required this.voicePhone,
     required this.nearby,
     required this.ongoing,
     required this.seasons,
@@ -58,6 +61,10 @@ final class Services {
   final RoomsRepository rooms;
   final RoomChannels roomChannels;
   final GameMoves moves;
+  final VoiceServersRepository voiceServers;
+
+  /// The microphone and the way to other phones, for talking.
+  final VoicePhone voicePhone;
 
   /// Friends in the same place, without the server.
   final NearbyTransport nearby;

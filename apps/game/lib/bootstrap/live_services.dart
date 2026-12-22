@@ -11,11 +11,13 @@ import 'package:game_night/bootstrap/phone_memory.dart';
 import 'package:game_night/bootstrap/phone_nearby_radio.dart';
 import 'package:game_night/bootstrap/phone_photo_picker.dart';
 import 'package:game_night/bootstrap/phone_sharing.dart';
+import 'package:game_night/bootstrap/phone_voice.dart';
 import 'package:game_night/bootstrap/secure_session_store.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_nearby/gn_nearby.dart';
+import 'package:gn_voice/gn_voice.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -34,6 +36,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     sharing: const PhoneSharing(),
     photos: PhonePhotoPicker(),
     isSmallPhone: isSmallPhone(),
+    voicePhone: const PhoneVoice(),
     timeZone: () async => (await FlutterTimezone.getLocalTimezone()).identifier,
     nearby: EveryWay([
       WifiTransport(PhoneLocalNetwork()),
@@ -54,6 +57,7 @@ Future<Services> servicesOver(
   required Sharing sharing,
   required PhotoPicker photos,
   bool isSmallPhone = false,
+  required VoicePhone voicePhone,
   required Future<String> Function() timeZone,
   required NearbyTransport nearby,
   required Future<void> Function({required bool on}) keepAwake,
@@ -81,6 +85,8 @@ Future<Services> servicesOver(
     rooms: rooms,
     roomChannels: SupabaseRoomChannels(backend, rooms),
     moves: SupabaseGameMoves(backend),
+    voiceServers: SupabaseVoiceServersRepository(backend),
+    voicePhone: voicePhone,
     nearby: nearby,
     ongoing: SupabaseOngoingRepository(backend),
     seasons: SupabaseSeasonsRepository(backend),

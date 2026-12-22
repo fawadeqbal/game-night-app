@@ -73,6 +73,25 @@ class RoomStrip extends StatelessWidget {
   );
 }
 
+/// What a [RoomStripButton] says with its colour.
+enum StripTone {
+  plain(Color(0x1FFFFFFF), GameColors.onFelt),
+
+  /// `.rb.live`: the microphone is on.
+  live(Color(0x2E39E07A), Color(0xFF5EF095)),
+
+  /// `.rb.off`: it is off.
+  off(Color(0x1FFFFFFF), Color(0xFFFF8F86)),
+
+  /// `.rb.hang`: ends a call.
+  hang(Color(0xFFD93C31), GameColors.onFelt);
+
+  const StripTone(this.fill, this.ink);
+
+  final Color fill;
+  final Color ink;
+}
+
 /// `.rb`: a button in the [RoomStrip].
 class RoomStripButton extends StatelessWidget {
   const RoomStripButton({
@@ -82,8 +101,19 @@ class RoomStripButton extends StatelessWidget {
     this.showLabel = false,
     this.isOff = false,
     this.count = 0,
+    this.tone = StripTone.plain,
+    this.spokenLabel,
+    this.isWaiting = false,
     super.key,
   });
+
+  final StripTone tone;
+
+  /// Read out in place of [label], when that says too little by itself.
+  final String? spokenLabel;
+
+  /// Something it began isn't done yet.
+  final bool isWaiting;
 
   /// How many are waiting behind it, in its corner.
   final int count;
@@ -98,11 +128,10 @@ class RoomStripButton extends StatelessWidget {
   final bool isOff;
 
   static const double _side = 32;
-  static const _fill = Color(0x1FFFFFFF);
 
   @override
   Widget build(BuildContext context) => Pressable(
-    label: label,
+    label: spokenLabel ?? label,
     onTap: onPressed,
     builder: (context, {required pressed}) => Container(
       height: HitTarget.button,
@@ -111,7 +140,7 @@ class RoomStripButton extends StatelessWidget {
       child: _Counted(
         count: count,
         child: Opacity(
-          opacity: isOff ? .75 : 1,
+          opacity: isOff || isWaiting ? .75 : 1,
           child: Container(
             height: _side,
             constraints: const BoxConstraints(minWidth: _side),
@@ -119,7 +148,7 @@ class RoomStripButton extends StatelessWidget {
                 ? const EdgeInsetsDirectional.only(start: 9, end: 11)
                 : null,
             decoration: BoxDecoration(
-              color: _fill,
+              color: tone.fill,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
@@ -129,7 +158,7 @@ class RoomStripButton extends StatelessWidget {
               children: [
                 CustomPaint(
                   foregroundPainter: isOff ? const _OffPainter() : null,
-                  child: GameIcon(icon, size: 18, color: GameColors.onFelt),
+                  child: GameIcon(icon, size: 18, color: tone.ink),
                 ),
                 if (showLabel)
                   Text(

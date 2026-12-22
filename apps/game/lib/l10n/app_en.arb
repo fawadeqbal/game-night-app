@@ -6649,7 +6649,7 @@
       }
     }
   },
-  "muteNote": "You won't see their messages, emoji and stickers. It's only on this phone, and they aren't told.",
+  "muteNote": "You won't see their messages, emoji and stickers, or hear them in voice. It's only on this phone, and they aren't told.",
   "blockThem": "Block {name}",
   "@blockThem": {
     "placeholders": {
@@ -6800,5 +6800,53 @@
     }
   },
   "noticeWeekMissedBody": "It's back next week.",
-  "noticeWeekPausedBody": "That was four weeks in a row, so it's paused. Turn it on again when you like."
+  "noticeWeekPausedBody": "That was four weeks in a row, so it's paused. Turn it on again when you like.",
+  "voice": "Voice",
+  "voiceJoin": "Join voice chat",
+  "voiceJoinOthers": "{n, plural, one{Join voice chat. 1 player is in it} other{Join voice chat. {n} players are in it}}",
+  "@voiceJoinOthers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceJoining": "Joining…",
+  "voiceCancel": "Joining voice. Tap to cancel",
+  "voiceTitle": "In voice",
+  "voiceWho": "In voice: {names}. Tap to see everyone",
+  "@voiceWho": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceMute": "Mute",
+  "voiceUnmute": "Unmute",
+  "voiceTurnMicOn": "Turn the microphone on",
+  "voiceLeave": "Leave voice",
+  "voiceSpeakerOn": "Speaker on",
+  "voiceSpeakerOff": "Speaker off",
+  "voiceMicOn": "Mic on",
+  "voiceMicOff": "Muted",
+  "voiceListening": "Listening only",
+  "voiceHushed": "Muted on this phone",
+  "voiceConnecting": "Connecting…",
+  "voiceReconnecting": "Reconnecting…",
+  "voiceIn": "You are in voice. Tap the mic to mute.",
+  "voiceLeft": "You left voice",
+  "voiceRefused": "Game Night can't use the microphone, so you can listen but not talk. Allow it in your phone's settings, then tap the mic.",
+  "voiceNoMic": "No microphone found, so you can listen but not talk.",
+  "voiceMicFailed": "The microphone didn't start, so you can listen for now. Tap the mic to try again.",
+  "voiceMicLost": "Your microphone stopped. You can still listen. Tap the mic to try again.",
+  "voiceFull": "Voice is full ({most} people). Try again when someone leaves.",
+  "@voiceFull": {
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceElsewhere": "You joined voice on another phone or tab, so it ended here."
 }

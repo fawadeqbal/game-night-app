@@ -64,6 +64,7 @@ export 'src/game/table_art.dart';
 export 'src/game/table_card.dart';
 export 'src/game/turn_clock.dart';
 export 'src/game/turn_pill.dart';
+export 'src/game/voice_faces.dart';
 export 'src/history/game_row.dart';
 export 'src/history/history_parts.dart';
 export 'src/history/score_card.dart';
