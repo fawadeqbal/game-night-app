@@ -376,7 +376,8 @@ $GameRecordMatchCopyWith<$Res>? get match {
 /// @nodoc
 mixin _$GameRecordPlayer {
 
- String get userId; String get name; int get seat; int get score; int get rank;/// The game's own score lines, for the scorecard.
+ String get userId; String get name; int get seat; int get score; int get rank;/// Left or was removed before the end.
+ bool get hasLeft;/// The game's own score lines, for the scorecard.
  List<Object?> get results;
 /// Create a copy of GameRecordPlayer
 /// with the given fields replaced by the non-null parameter values.
@@ -389,20 +390,20 @@ $GameRecordPlayerCopyWith<GameRecordPlayer> get copyWith => _$GameRecordPlayerCo
 @override
 bool operator ==(Object other) {
   final _this = this as GameRecordPlayer;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameRecordPlayer&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.seat, _this.seat) || other.seat == _this.seat)&&(identical(other.score, _this.score) || other.score == _this.score)&&(identical(other.rank, _this.rank) || other.rank == _this.rank)&&const DeepCollectionEquality().equals(other.results, _this.results));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameRecordPlayer&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.seat, _this.seat) || other.seat == _this.seat)&&(identical(other.score, _this.score) || other.score == _this.score)&&(identical(other.rank, _this.rank) || other.rank == _this.rank)&&(identical(other.hasLeft, _this.hasLeft) || other.hasLeft == _this.hasLeft)&&const DeepCollectionEquality().equals(other.results, _this.results));
 }
 
 
 @override
 int get hashCode {
   final _this = this as GameRecordPlayer;
-  return Object.hash(runtimeType,_this.userId,_this.name,_this.seat,_this.score,_this.rank,const DeepCollectionEquality().hash(_this.results));
+  return Object.hash(runtimeType,_this.userId,_this.name,_this.seat,_this.score,_this.rank,_this.hasLeft,const DeepCollectionEquality().hash(_this.results));
 }
 
 @override
 String toString() {
   final _this = this as GameRecordPlayer;
-  return 'GameRecordPlayer(userId: ${_this.userId}, name: ${_this.name}, seat: ${_this.seat}, score: ${_this.score}, rank: ${_this.rank}, results: ${_this.results})';
+  return 'GameRecordPlayer(userId: ${_this.userId}, name: ${_this.name}, seat: ${_this.seat}, score: ${_this.score}, rank: ${_this.rank}, hasLeft: ${_this.hasLeft}, results: ${_this.results})';
 }
 
 
@@ -413,7 +414,7 @@ abstract mixin class $GameRecordPlayerCopyWith<$Res>  {
   factory $GameRecordPlayerCopyWith(GameRecordPlayer value, $Res Function(GameRecordPlayer) _then) = _$GameRecordPlayerCopyWithImpl;
 @useResult
 $Res call({
- String userId, String name, int seat, int score, int rank, List<Object?> results
+ String userId, String name, int seat, int score, int rank, bool hasLeft, List<Object?> results
 });
 
 
@@ -430,14 +431,15 @@ class _$GameRecordPlayerCopyWithImpl<$Res>
 
 /// Create a copy of GameRecordPlayer
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? name = null,Object? seat = null,Object? score = null,Object? rank = null,Object? results = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? name = null,Object? seat = null,Object? score = null,Object? rank = null,Object? hasLeft = null,Object? results = null,}) {
   return _then(GameRecordPlayer(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,seat: null == seat ? _self.seat : seat // ignore: cast_nullable_to_non_nullable
 as int,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
 as int,rank: null == rank ? _self.rank : rank // ignore: cast_nullable_to_non_nullable
-as int,results: null == results ? _self.results : results // ignore: cast_nullable_to_non_nullable
+as int,hasLeft: null == hasLeft ? _self.hasLeft : hasLeft // ignore: cast_nullable_to_non_nullable
+as bool,results: null == results ? _self.results : results // ignore: cast_nullable_to_non_nullable
 as List<Object?>,
   ));
 }
@@ -523,10 +525,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String userId,  String name,  int seat,  int score,  int rank,  List<Object?> results)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String userId,  String name,  int seat,  int score,  int rank,  bool hasLeft,  List<Object?> results)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameRecordPlayer() when $default != null:
-return $default(_that.userId,_that.name,_that.seat,_that.score,_that.rank,_that.results);case _:
+return $default(_that.userId,_that.name,_that.seat,_that.score,_that.rank,_that.hasLeft,_that.results);case _:
   return orElse();
 
 }
@@ -544,10 +546,10 @@ return $default(_that.userId,_that.name,_that.seat,_that.score,_that.rank,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String userId,  String name,  int seat,  int score,  int rank,  List<Object?> results)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String userId,  String name,  int seat,  int score,  int rank,  bool hasLeft,  List<Object?> results)  $default,) {final _that = this;
 switch (_that) {
 case _GameRecordPlayer():
-return $default(_that.userId,_that.name,_that.seat,_that.score,_that.rank,_that.results);case _:
+return $default(_that.userId,_that.name,_that.seat,_that.score,_that.rank,_that.hasLeft,_that.results);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -564,10 +566,10 @@ return $default(_that.userId,_that.name,_that.seat,_that.score,_that.rank,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String userId,  String name,  int seat,  int score,  int rank,  List<Object?> results)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String userId,  String name,  int seat,  int score,  int rank,  bool hasLeft,  List<Object?> results)?  $default,) {final _that = this;
 switch (_that) {
 case _GameRecordPlayer() when $default != null:
-return $default(_that.userId,_that.name,_that.seat,_that.score,_that.rank,_that.results);case _:
+return $default(_that.userId,_that.name,_that.seat,_that.score,_that.rank,_that.hasLeft,_that.results);case _:
   return null;
 
 }
@@ -579,7 +581,7 @@ return $default(_that.userId,_that.name,_that.seat,_that.score,_that.rank,_that.
 
 
 class _GameRecordPlayer implements GameRecordPlayer {
-  const _GameRecordPlayer({required this.userId, required this.name, required this.seat, required this.score, required this.rank,  List<Object?> results = const <Object?>[]}): _results = results;
+  const _GameRecordPlayer({required this.userId, required this.name, required this.seat, required this.score, required this.rank, this.hasLeft = false,  List<Object?> results = const <Object?>[]}): _results = results;
   
 
 @override final  String userId;
@@ -587,6 +589,8 @@ class _GameRecordPlayer implements GameRecordPlayer {
 @override final  int seat;
 @override final  int score;
 @override final  int rank;
+/// Left or was removed before the end.
+@override@JsonKey() final  bool hasLeft;
 /// The game's own score lines, for the scorecard.
  final  List<Object?> _results;
 /// The game's own score lines, for the scorecard.
@@ -607,18 +611,18 @@ _$GameRecordPlayerCopyWith<_GameRecordPlayer> get copyWith => __$GameRecordPlaye
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameRecordPlayer&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.name, name) || other.name == name)&&(identical(other.seat, seat) || other.seat == seat)&&(identical(other.score, score) || other.score == score)&&(identical(other.rank, rank) || other.rank == rank)&&const DeepCollectionEquality().equals(other.results, _results));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameRecordPlayer&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.name, name) || other.name == name)&&(identical(other.seat, seat) || other.seat == seat)&&(identical(other.score, score) || other.score == score)&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.hasLeft, hasLeft) || other.hasLeft == hasLeft)&&const DeepCollectionEquality().equals(other.results, _results));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,userId,name,seat,score,rank,const DeepCollectionEquality().hash(_results));
+    return Object.hash(runtimeType,userId,name,seat,score,rank,hasLeft,const DeepCollectionEquality().hash(_results));
 }
 
 @override
 String toString() {
-    return 'GameRecordPlayer(userId: $userId, name: $name, seat: $seat, score: $score, rank: $rank, results: $results)';
+    return 'GameRecordPlayer(userId: $userId, name: $name, seat: $seat, score: $score, rank: $rank, hasLeft: $hasLeft, results: $results)';
 }
 
 
@@ -629,7 +633,7 @@ abstract mixin class _$GameRecordPlayerCopyWith<$Res> implements $GameRecordPlay
   factory _$GameRecordPlayerCopyWith(_GameRecordPlayer value, $Res Function(_GameRecordPlayer) _then) = __$GameRecordPlayerCopyWithImpl;
 @override @useResult
 $Res call({
- String userId, String name, int seat, int score, int rank, List<Object?> results
+ String userId, String name, int seat, int score, int rank, bool hasLeft, List<Object?> results
 });
 
 
@@ -646,14 +650,15 @@ class __$GameRecordPlayerCopyWithImpl<$Res>
 
 /// Create a copy of GameRecordPlayer
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? name = null,Object? seat = null,Object? score = null,Object? rank = null,Object? results = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? name = null,Object? seat = null,Object? score = null,Object? rank = null,Object? hasLeft = null,Object? results = null,}) {
   return _then(_GameRecordPlayer(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,seat: null == seat ? _self.seat : seat // ignore: cast_nullable_to_non_nullable
 as int,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
 as int,rank: null == rank ? _self.rank : rank // ignore: cast_nullable_to_non_nullable
-as int,results: null == results ? _self._results : results // ignore: cast_nullable_to_non_nullable
+as int,hasLeft: null == hasLeft ? _self.hasLeft : hasLeft // ignore: cast_nullable_to_non_nullable
+as bool,results: null == results ? _self._results : results // ignore: cast_nullable_to_non_nullable
 as List<Object?>,
   ));
 }

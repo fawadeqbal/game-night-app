@@ -129,5 +129,6 @@ GameRecordPlayer _player(Json json) => GameRecordPlayer(
   seat: json.integer('seat'),
   score: json.integer('score'),
   rank: json.integer('rank'),
+  hasLeft: json.flag('forfeit'),
   results: asValues(json['results']),
 );
