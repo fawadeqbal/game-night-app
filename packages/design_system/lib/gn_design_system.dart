@@ -8,6 +8,7 @@ export 'src/brand/brand_mark.dart';
 export 'src/brand/start_page.dart';
 export 'src/brand/title_mark.dart';
 export 'src/brand/welcome_page.dart';
+export 'src/clubs/club_parts.dart';
 export 'src/color/board_palette.dart';
 export 'src/color/carrom_colors.dart';
 export 'src/color/game_colors.dart';

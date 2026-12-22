@@ -3,6 +3,7 @@ import 'package:gn_widgetbook/use_cases/buttons.dart';
 import 'package:gn_widgetbook/use_cases/carrom.dart';
 import 'package:gn_widgetbook/use_cases/celebrations.dart';
 import 'package:gn_widgetbook/use_cases/chips.dart';
+import 'package:gn_widgetbook/use_cases/clubs.dart';
 import 'package:gn_widgetbook/use_cases/game.dart';
 import 'package:gn_widgetbook/use_cases/home.dart';
 import 'package:gn_widgetbook/use_cases/kat.dart';
@@ -194,6 +195,9 @@ final List<CatalogEntry> catalogEntries = [
     guideStepsUseCase,
     height: 240,
   ),
+  const CatalogEntry('Clubs', 'ClubHero', clubHeroUseCase, height: 150),
+  const CatalogEntry('Clubs', 'ClubRow', clubRowUseCase, height: 290),
+  const CatalogEntry('Clubs', 'EmblemChoice', emblemChoiceUseCase, height: 150),
   const CatalogEntry('Rank', 'RankCard', rankCardUseCase, height: 260),
   const CatalogEntry('Rank', 'Tiers and NavCard', tiersUseCase, height: 180),
   const CatalogEntry('Rank', 'SeasonCard', seasonUseCase, height: 220),

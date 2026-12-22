@@ -46,7 +46,7 @@ class PickedRow extends StatelessWidget {
   static const double _radius = 18;
   static const double _artWidth = 76;
   static const double _nameSize = 19;
-  static const _chevron = GameIconData(stroke: 'M9 5l7 7-7 7', width: 2.8);
+  static const chevron = GameIconData(stroke: 'M9 5l7 7-7 7', width: 2.8);
 
   @override
   Widget build(BuildContext context) => Pressable(
@@ -141,7 +141,7 @@ class _Arrow extends StatelessWidget {
       border: Border.all(color: const Color(0x33FFFFFF), width: 1.5),
     ),
     child: const GameIcon(
-      PickedRow._chevron,
+      PickedRow.chevron,
       size: 17,
       color: GameColors.onFelt,
       flips: true,

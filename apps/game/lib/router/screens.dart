@@ -5,6 +5,9 @@ import 'package:game_night/app/services.dart';
 import 'package:game_night/features/auth/name_screen.dart';
 import 'package:game_night/features/auth/save_screen.dart';
 import 'package:game_night/features/auth/sign_in_screen.dart';
+import 'package:game_night/features/clubs/club_screen.dart';
+import 'package:game_night/features/clubs/clubs_screen.dart';
+import 'package:game_night/features/clubs/join_club_screen.dart';
 import 'package:game_night/features/home/home_screen.dart';
 import 'package:game_night/features/join/join_screen.dart';
 import 'package:game_night/features/local/local_gate.dart';
@@ -103,6 +106,15 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.room => switch (widget.argument) {
       final code? => RoomScreen(code.toUpperCase(), key: ValueKey(code)),
       null => NotReadyScreen(screen),
+    },
+    AppScreen.clubs => const ClubsScreen(),
+    AppScreen.club => switch (widget.argument) {
+      final id? => ClubScreen(id, key: ValueKey(id)),
+      null => const ClubsScreen(),
+    },
+    AppScreen.joinClub => switch (widget.argument) {
+      final code? => JoinClubScreen(JoinCode.of(code), key: ValueKey(code)),
+      null => const ClubsScreen(),
     },
     AppScreen.watch => switch (widget.argument) {
       final id? => WatchScreen(id, key: ValueKey(id)),

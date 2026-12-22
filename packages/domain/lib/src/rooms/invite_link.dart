@@ -17,6 +17,9 @@ abstract final class InviteLink {
   /// To sign up for a tournament.
   static String tournament(String code) => '$site/t/$code/';
 
+  /// Into a club.
+  static String club(String code) => '$site/club/$code/';
+
   /// The scorecard of a finished game.
   static String game(String id) => '$site/game/$id/';
 }
