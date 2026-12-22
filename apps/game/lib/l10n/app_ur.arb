@@ -492,5 +492,19 @@
   "hostSetStake": "میزبان نے ہر ایک کے {coins} سکے رکھ دیے",
   "hostSetFree": "میزبان نے اسے مفت ٹیبل بنا دیا",
   "someone": "ایک کھلاڑی",
-  "oneMoment": "ایک لمحہ…"
+  "oneMoment": "ایک لمحہ…",
+  "lookingForCode": "{code} ڈھونڈ رہے ہیں…",
+  "codeNotFound": "نہیں ملا",
+  "codeNotFoundBody": "{code} کوڈ والا کوئی کمرہ، ٹورنامنٹ یا کلب نہیں۔ شاید بند ہو گیا، یا کوڈ میں غلطی ہے۔",
+  "somethingWrong": "کچھ غلط ہو گیا",
+  "invitedYouTo": "{name} نے آپ کو بلایا ہے",
+  "aFriend": "ایک دوست",
+  "joinRoom": "کمرے میں شامل ہوں",
+  "joiningRoom": "شامل ہو رہے ہیں…",
+  "playersOfMost": "{most} میں سے {count} کھلاڑی",
+  "roomFull": "یہ کمرہ بھر چکا ہے۔",
+  "roomStarted": "یہ گیم شروع ہو چکی ہے۔ میزبان لابی دوبارہ کھولے تو آپ شامل ہو سکتے ہیں۔",
+  "checkAgain": "دوبارہ دیکھیں",
+  "startYourOwn": "اپنا کمرہ بنائیں",
+  "inviteEmptySeat": "واٹس ایپ پر دوست کو بلائیں"
 }

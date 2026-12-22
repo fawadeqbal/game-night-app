@@ -1,4 +1,6 @@
 import 'package:flutter/widgets.dart';
+import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/color/glow.dart';
 import 'package:gn_design_system/src/game/art_canvas.dart';
 
 /// How each game looks wherever it is named: its picture and its two colours.
@@ -39,6 +41,67 @@ class GameArt extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// `.game .art`: a game's picture on the player's own table, with its rim.
+class GameBanner extends StatelessWidget {
+  const GameBanner(this.look, {super.key});
+
+  final GameLook look;
+
+  static const double _height = 150;
+  static const double _rim = 6;
+  static const double _radius = 16;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = GameColors.of(context);
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(_radius),
+        child: CustomPaint(
+          painter: _BannerPainter(c.felt, c.felt2, c.rim),
+          child: Container(
+            height: _height,
+            padding: const EdgeInsets.only(bottom: _rim),
+            alignment: Alignment.center,
+            child: GameArt(look, width: GameArt.size.width),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BannerPainter extends CustomPainter {
+  const _BannerPainter(this.felt, this.felt2, this.rim);
+
+  final Color felt;
+  final Color felt2;
+  final Color rim;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final table = Size(size.width, size.height - GameBanner._rim);
+    canvas
+      ..drawRect(Offset.zero & size, Paint()..color = rim)
+      ..drawRect(Offset.zero & table, Paint()..color = felt)
+      ..save()
+      ..clipRect(Offset.zero & table);
+    paintGlow(
+      canvas,
+      table,
+      center: const Offset(.5, .4),
+      radius: const Size(.707, .849),
+      color: felt2,
+      reach: .8,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_BannerPainter old) =>
+      old.felt != felt || old.felt2 != felt2 || old.rim != rim;
 }
 
 class _ArtPainter extends CustomPainter {

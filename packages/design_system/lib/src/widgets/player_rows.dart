@@ -1,4 +1,5 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/icons/game_icon.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -103,9 +104,12 @@ class PlayerRow extends StatelessWidget {
 
 /// `.ghost`: a place nobody has taken yet.
 class EmptyRow extends StatelessWidget {
-  const EmptyRow(this.text, {super.key});
+  const EmptyRow(this.text, {this.trailing, super.key});
 
   final String text;
+
+  /// Such as an [InviteDot].
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -113,16 +117,26 @@ class EmptyRow extends StatelessWidget {
     return CustomPaint(
       painter: DashedBorder(color: c.line, radius: Radii.button),
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.x14,
-          vertical: Space.x12,
+        padding: EdgeInsetsDirectional.only(
+          start: Space.x14,
+          end: trailing == null ? Space.x14 : Space.x6,
         ),
-        child: Text(
-          text,
-          style: GameType.body(
-            FontSizes.base,
-            weight: GameFonts.bold,
-          ).copyWith(color: c.muted),
+        child: Row(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: Space.x12),
+                child: Text(
+                  text,
+                  style: GameType.body(
+                    FontSizes.base,
+                    weight: GameFonts.bold,
+                  ).copyWith(color: c.muted),
+                ),
+              ),
+            ),
+            ?trailing,
+          ],
         ),
       ),
     );
@@ -258,6 +272,42 @@ class _CrossPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CrossPainter old) => old.color != color;
+}
+
+/// A round WhatsApp button on a place nobody has taken.
+class InviteDot extends StatelessWidget {
+  const InviteDot({required this.label, required this.onPressed, super.key});
+
+  /// Read out.
+  final String label;
+  final VoidCallback onPressed;
+
+  static const double _size = 34;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    label: label,
+    onTap: onPressed,
+    builder: (context, {required pressed}) => SizedBox.square(
+      dimension: HitTarget.button,
+      child: Center(
+        child: Container(
+          width: _size,
+          height: _size,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: GameColors.whatsApp.withValues(alpha: pressed ? .8 : 1),
+            shape: BoxShape.circle,
+          ),
+          child: const GameIcon(
+            GameIcons.whatsApp,
+            size: 20,
+            color: GameColors.whatsAppInk,
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /// `.fbtn`: a small button at the end of a row, 40 px in a 48 px tap box.

@@ -27,18 +27,15 @@ final class TeamPlace {
     this.note,
     this.isChosen = false,
     this.onTap,
-    this.removeLabel,
-    this.onRemove,
+    this.corner,
   });
 
   /// Nobody sits here; [name] says what a tap does.
-  const TeamPlace.free(this.name, {this.onTap})
+  const TeamPlace.free(this.name, {this.onTap, this.corner})
     : avatar = null,
       label = name,
       note = null,
-      isChosen = false,
-      removeLabel = null,
-      onRemove = null;
+      isChosen = false;
 
   final Widget? avatar;
   final String name;
@@ -52,8 +49,9 @@ final class TeamPlace {
   /// Picked up, to be put somewhere else.
   final bool isChosen;
   final VoidCallback? onTap;
-  final String? removeLabel;
-  final VoidCallback? onRemove;
+
+  /// A small button of its own, such as a [RemoveButton] or an [InviteDot].
+  final Widget? corner;
 }
 
 /// `.teams`: two teams of two, side by side. [places] go round the table, so
@@ -211,15 +209,8 @@ class _Place extends StatelessWidget {
             ),
           ),
         ),
-        if (place.onRemove case final onRemove?)
-          PositionedDirectional(
-            top: 0,
-            end: 0,
-            child: RemoveButton(
-              label: place.removeLabel ?? '',
-              onPressed: onRemove,
-            ),
-          ),
+        if (place.corner case final corner?)
+          PositionedDirectional(top: 0, end: 0, child: corner),
       ],
     );
   }

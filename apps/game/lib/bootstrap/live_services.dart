@@ -44,6 +44,8 @@ Future<Services> liveServices(CrashReporter crash) async {
     rooms: rooms,
     roomChannels: SupabaseRoomChannels(backend, rooms),
     ongoing: SupabaseOngoingRepository(backend),
+    tournaments: SupabaseTournamentsRepository(backend),
+    clubs: SupabaseClubsRepository(backend),
     outbox: sync.outbox,
     settings: settings,
     saved: await settings.all(),

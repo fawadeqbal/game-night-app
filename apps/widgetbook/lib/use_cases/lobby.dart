@@ -71,7 +71,10 @@ Widget playerRowsUseCase(BuildContext context) => OnFelt(
             detail: '4 games together',
             trailing: const RowButton(label: 'Joined', onPressed: null),
           ),
-          const EmptyRow('Waiting for friends to join…'),
+          EmptyRow(
+            'Waiting for friends to join…',
+            trailing: InviteDot(label: 'Invite', onPressed: () {}),
+          ),
         ],
       ),
     ),
@@ -98,10 +101,13 @@ Widget teamTableUseCase(BuildContext context) => OnFelt(
             label: 'Move Sara',
             isChosen: true,
             onTap: () {},
-            removeLabel: 'Remove Sara',
-            onRemove: () {},
+            corner: RemoveButton(label: 'Remove Sara', onPressed: () {}),
           ),
-          TeamPlace.free('Move here', onTap: () {}),
+          TeamPlace.free(
+            'Move here',
+            onTap: () {},
+            corner: InviteDot(label: 'Invite', onPressed: () {}),
+          ),
           TeamPlace.taken(
             avatar: _avatar('Omar', 3),
             name: 'Omar',

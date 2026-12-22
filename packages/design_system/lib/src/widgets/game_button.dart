@@ -86,9 +86,6 @@ class GameButton extends StatelessWidget {
   /// Set while the action runs: a spinner with these words, and no taps.
   final String? busyLabel;
 
-  static const _whatsApp = Color(0xFF25D366);
-  static const _whatsAppInk = Color(0xFF06301A);
-
   bool get expand =>
       fullWidth ?? (kind != GameButtonKind.secondary && !compact);
 
@@ -104,7 +101,7 @@ class GameButton extends StatelessWidget {
       GameButtonKind.dangerSmall => (const Color(0x00000000), c.bad),
       GameButtonKind.dangerArmed => (c.bad, c.card),
       GameButtonKind.accent => (mixOklab(c.accent, c.card, .18), c.ink),
-      GameButtonKind.whatsApp => (_whatsApp, _whatsAppInk),
+      GameButtonKind.whatsApp => (GameColors.whatsApp, GameColors.whatsAppInk),
     };
     final iconInk = kind == GameButtonKind.accent ? c.accentText : ink;
     final style = compact

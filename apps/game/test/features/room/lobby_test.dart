@@ -104,6 +104,12 @@ void main() {
       await readToast(tester);
     });
 
+    testWidgets('from an empty seat', (tester) async {
+      await open(tester, sampleLobby());
+      await tap(tester, find.byType(InviteDot));
+      expect(fakes.sharing.done, ['whatsapp $text']);
+    });
+
     testWidgets('says when WhatsApp is not there', (tester) async {
       fakes.sharing.hasWhatsApp = false;
       await open(tester, sampleLobby());

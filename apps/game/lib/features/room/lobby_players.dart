@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/instant.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/room/room_invite.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -96,7 +97,8 @@ class _LobbyPlayersState extends ConsumerState<LobbyPlayers> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final player in lobby.players) _row(words, player),
-              if (lobby.players.length < 2) EmptyRow(words.waitingForFriends),
+              if (lobby.players.length < 2)
+                EmptyRow(words.waitingForFriends, trailing: _inviteDot(words)),
             ],
           ),
         if (lobby.canAddBot) ...[
@@ -136,11 +138,20 @@ class _LobbyPlayersState extends ConsumerState<LobbyPlayers> {
     trailing: _isHost(player)
         ? GoldPill(words.host)
         : _lobby.isHost
-        ? RemoveButton(
-            label: words.removePlayer(player.name),
-            onPressed: () => unawaited(_remove(player)),
-          )
+        ? _removeButton(words, player)
         : null,
+  );
+
+  Widget _removeButton(AppLocalizations words, RoomPlayer player) =>
+      RemoveButton(
+        label: words.removePlayer(player.name),
+        onPressed: () => unawaited(_remove(player)),
+      );
+
+  /// On every empty seat.
+  Widget _inviteDot(AppLocalizations words) => InviteDot(
+    label: words.inviteEmptySeat,
+    onPressed: () => unawaited(inviteOnWhatsApp(context, ref, _lobby.room)),
   );
 
   List<Widget> _teams(AppLocalizations words) {
@@ -161,6 +172,7 @@ class _LobbyPlayersState extends ConsumerState<LobbyPlayers> {
                         ? words.freePlace
                         : words.sitHere,
                     onTap: () => _moveTo(place),
+                    corner: _picked == null ? _inviteDot(words) : null,
                   )
                 : _place(words, place, player),
         ],
@@ -221,8 +233,7 @@ class _LobbyPlayersState extends ConsumerState<LobbyPlayers> {
           : _picked != null && !isPicked
           ? () => _moveTo(place)
           : () => setState(() => _picked = isPicked ? null : player.userId),
-      removeLabel: words.removePlayer(player.name),
-      onRemove: canMove && !isMe ? () => unawaited(_remove(player)) : null,
+      corner: canMove && !isMe ? _removeButton(words, player) : null,
     );
   }
 }

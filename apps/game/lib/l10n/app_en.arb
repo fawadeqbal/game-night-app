@@ -28,7 +28,7 @@
   "titleFair": "Fair play",
   "titleNotifications": "Notifications",
   "titleNewRoom": "New room",
-  "titleJoin": "Join a room",
+  "titleJoin": "Join a game",
   "titleRoom": "Room",
   "titleRooms": "Your rooms",
   "titleOpenRooms": "Open rooms",
@@ -1099,5 +1099,50 @@
   },
   "hostSetFree": "The host made this a free table",
   "someone": "A player",
-  "oneMoment": "One moment…"
+  "oneMoment": "One moment…",
+  "lookingForCode": "Finding {code}…",
+  "@lookingForCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "codeNotFound": "Not found",
+  "codeNotFoundBody": "There's no room, tournament or club with the code {code}. It may have been closed, or the code has a typo.",
+  "@codeNotFoundBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "somethingWrong": "Something went wrong",
+  "invitedYouTo": "{name} invited you to",
+  "@invitedYouTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aFriend": "A friend",
+  "joinRoom": "Join room",
+  "joiningRoom": "Joining…",
+  "playersOfMost": "{count} of {most} players",
+  "@playersOfMost": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "roomFull": "This room is full.",
+  "roomStarted": "This game has already started. You can join when the host opens the lobby again.",
+  "checkAgain": "Check again",
+  "startYourOwn": "Start your own room",
+  "inviteEmptySeat": "Invite a friend on WhatsApp"
 }
