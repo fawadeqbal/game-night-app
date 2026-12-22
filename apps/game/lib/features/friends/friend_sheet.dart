@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/features/friends/friend_actions.dart';
 import 'package:game_night/features/friends/invite_friend_sheet.dart';
+import 'package:game_night/features/friends/live_games.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -23,6 +24,7 @@ class _FriendSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
+    final game = ref.watch(friendGameProvider(friend.userId));
     return GameSheet(
       title: friend.name,
       onClose: Navigator.of(context).pop,
@@ -32,9 +34,16 @@ class _FriendSheet extends ConsumerWidget {
         children: [
           if (friend.gamesTogether > 0)
             Lead(words.gamesTogether(friend.gamesTogether)),
+          if (game != null)
+            GameButton(
+              label: words.watchLive,
+              kind: GameButtonKind.gold,
+              icon: const GameIcon(GameIcons.eye),
+              onPressed: () => watchGame(context, game),
+            ),
           GameButton(
             label: words.friendInvite,
-            kind: GameButtonKind.gold,
+            kind: game == null ? GameButtonKind.gold : GameButtonKind.soft,
             onPressed: () {
               Navigator.of(context).pop();
               if (page.mounted) unawaited(showInviteFriend(page, friend));

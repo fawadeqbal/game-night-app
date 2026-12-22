@@ -7,6 +7,7 @@ import 'fake_kept.dart';
 final class FakeFriends extends Fake implements FriendsRepository {
   final people = FakeKept<List<Person>>();
   final played = FakeKept<List<Person>>();
+  final live = FakeKept<List<LiveGame>>()..answer = const Ok([]);
   final invited = FakeKept<List<GameInvite>>();
 
   /// What a search finds, and whose the friend codes are.
@@ -22,6 +23,9 @@ final class FakeFriends extends Fake implements FriendsRepository {
 
   @override
   Kept<List<Person>> suggestions() => played;
+
+  @override
+  Kept<List<LiveGame>> gamesToWatch() => live;
 
   @override
   Kept<List<GameInvite>> invites() => invited;

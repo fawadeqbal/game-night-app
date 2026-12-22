@@ -2,7 +2,9 @@ import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/card_text.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
+import 'package:gn_design_system/src/widgets/pulse_dot.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -85,4 +87,24 @@ class LiveMatchRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// `.lhead`: the title over what is being played now.
+class LiveTitle extends StatelessWidget {
+  const LiveTitle(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: Space.x8,
+    children: [
+      const Padding(
+        padding: EdgeInsets.only(top: Space.x8),
+        child: PulseDot(color: PulseDot.live, size: 10),
+      ),
+      Expanded(child: SectionTitle(text)),
+    ],
+  );
 }

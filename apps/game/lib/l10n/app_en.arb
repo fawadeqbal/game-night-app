@@ -4938,5 +4938,16 @@
       }
     }
   },
-  "friendAddOne": "Add friend"
+  "friendAddOne": "Add friend",
+  "friendsLive": "Live now",
+  "playingNow": "Playing now",
+  "watchThem": "Watch {names}'s game",
+  "@watchThem": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "watchLive": "Watch live"
 }

@@ -9,6 +9,7 @@ import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/friends/invite_links.dart';
+import 'package:game_night/features/friends/live_games.dart';
 import 'package:game_night/features/friends/person_row.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/navigation.dart';
@@ -28,6 +29,7 @@ class FriendsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
     final friends = ref.watch(servicesProvider).friends;
+    final live = ref.watch(liveGamesProvider).value ?? const [];
     final playedWith = ref.watch(_playedWithProvider).value ?? const [];
     return GamePage(
       title: words.titleFriends,
@@ -37,6 +39,7 @@ class FriendsScreen extends ConsumerWidget {
         refreshAll(ref),
         ref.read(_peopleProvider.notifier).refresh(),
         ref.read(_playedWithProvider.notifier).refresh(),
+        ref.read(liveGamesProvider.notifier).refresh(),
       ]),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -51,6 +54,7 @@ class FriendsScreen extends ConsumerWidget {
               row: (person) => PersonRow(person, key: ValueKey(person.userId)),
             ),
           ),
+          if (live.isNotEmpty) FriendsLive(live),
           CopyArea(
             _peopleProvider,
             icon: GameIcons.friends,

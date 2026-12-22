@@ -1596,5 +1596,9 @@
   "friendSentTo": "درخواست بھیج دی۔ {name} کا انتظار ہے۔",
   "friendAcceptRequest": "دوستی قبول کریں",
   "inviteToPlace": "انہیں {name} میں بلائیں",
-  "friendAddOne": "دوست بنائیں"
+  "friendAddOne": "دوست بنائیں",
+  "friendsLive": "ابھی جاری",
+  "playingNow": "کھیل میں",
+  "watchThem": "{names} کی گیم دیکھیں",
+  "watchLive": "لائیو دیکھیں"
 }

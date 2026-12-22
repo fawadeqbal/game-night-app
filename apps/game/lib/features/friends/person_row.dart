@@ -8,6 +8,7 @@ import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/friends/friend_actions.dart';
 import 'package:game_night/features/friends/friend_sheet.dart';
 import 'package:game_night/features/friends/invite_friend_sheet.dart';
+import 'package:game_night/features/friends/live_games.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -35,6 +36,9 @@ class PersonRow extends ConsumerWidget {
                 online.value?.players.containsKey(person.userId) ?? false,
           ),
         );
+    final isPlaying =
+        relation == Relation.friend &&
+        ref.watch(friendGameProvider(person.userId)) != null;
     final (button, below) = _buttons(context, ref, relation);
     // Large text leaves no room for it next to the name.
     final isBelow = isLargeText(context);
@@ -42,11 +46,15 @@ class PersonRow extends ConsumerWidget {
       avatar: PlayerAvatar(
         userId: person.userId,
         name: person.name,
-        isOnline: isOnline,
+        isOnline: isOnline || isPlaying,
       ),
       name: relation == Relation.me ? words.nameYou(person.name) : person.name,
-      isGood: isOnline,
-      detail: isOnline ? words.onlineNow : detail ?? _together(words, relation),
+      isGood: isOnline || isPlaying,
+      detail: isPlaying
+          ? words.playingNow
+          : isOnline
+          ? words.onlineNow
+          : detail ?? _together(words, relation),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
