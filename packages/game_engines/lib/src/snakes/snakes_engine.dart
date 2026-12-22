@@ -22,11 +22,14 @@ final class SnakesEngine implements GameEngine<SnakesState, int> {
   GameKind get kind => GameKind.snakes;
 
   @override
-  SnakesState start(GameRules rules, int players) => SnakesState(
-    rules: rules as SnakesRules,
-    seats: [for (var seat = 0; seat < players; seat++) SnakesSeat(seat: seat)],
-    turn: 0,
-  );
+  SnakesState start(GameRules rules, int players, {int round = 1}) =>
+      SnakesState(
+        rules: rules as SnakesRules,
+        seats: [
+          for (var seat = 0; seat < players; seat++) SnakesSeat(seat: seat),
+        ],
+        turn: 0,
+      );
 
   @override
   SnakesState read(RoomSnapshot snapshot) {
@@ -93,6 +96,19 @@ final class SnakesEngine implements GameEngine<SnakesState, int> {
     Random random, {
     BotLevel level = BotLevel.medium,
   }) => 1 + random.nextInt(6);
+
+  @override
+  int standIn(SnakesState state, Random random) => choose(state, random);
+
+  /// One who races alone has nobody left to race.
+  @override
+  SnakesState passOn(SnakesState state) {
+    final SnakesState(:rules, :seats, :turn) = state;
+    final racing = state.racing.toList();
+    return racing.isEmpty || (racing.length == 1 && seats.length > 1)
+        ? _finish(rules, seats)
+        : SnakesState(rules: rules, seats: seats, turn: _next(racing, turn!));
+  }
 
   @override
   Played<SnakesState> play(SnakesState state, int move) {

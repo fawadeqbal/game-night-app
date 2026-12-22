@@ -55,6 +55,21 @@ final class CarromStroke {
     board: _settled(pieces, CarromRulebook.pass(game, seat, seats).left),
   );
 
+  /// From [toShotMap], as the phone that shot sends it.
+  factory CarromStroke.fromShotMap(Map<String, Object?> map) => CarromStroke(
+    shot: CarromShot.fromMap(map),
+    facts: (
+      pocketed: [
+        for (final id in map['p']! as List<Object?>) (id! as num).toInt(),
+      ],
+      isStrikerIn: map['sk'] == true,
+      hasTouched: map['t'] == true,
+      isBackHit: map['bh'] == true,
+    ),
+    board: CarromBoard.readPieces(map['board']! as List<Object?>),
+    from: (map['from'] as num?)?.toInt() ?? 0,
+  );
+
   /// From a `roll` event. Null when [map] isn't one of Carrom.
   static CarromStroke? tryParse(Map<String, Object?> map) {
     if (map['board'] is! List) return null;

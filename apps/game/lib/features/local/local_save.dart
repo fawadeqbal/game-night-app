@@ -29,99 +29,40 @@ final class LocalSave {
   /// Changes when what is written here does. Older ones are left alone.
   static const _version = 1;
 
-  String toText() {
-    final RoomSnapshot(:room, :players, :lastMove) = snapshot;
-    return jsonEncode({
-      'v': _version,
-      'mode': table.mode.name,
-      'level': table.level.name,
-      'game': room.game.id,
-      'rules': room.rules.toMap(),
-      'round': room.round,
-      'turn': room.turnSeat,
-      'state': room.state,
-      'took': took.inSeconds,
-      'at': savedAt.toUtc().toIso8601String(),
-      'players': [
-        for (final player in players)
-          {
-            'id': player.userId,
-            'name': player.name,
-            'score': player.score,
-            'state': player.state,
-          },
-      ],
-      if (lastMove != null)
-        'last': {
-          'n': lastMove.id,
-          'kind': lastMove.kind,
-          'seat': lastMove.seat,
-          'data': lastMove.data,
-        },
-    });
-  }
+  String toText() => jsonEncode({
+    'v': _version,
+    'mode': table.mode.name,
+    'level': table.level.name,
+    'took': took.inSeconds,
+    'at': savedAt.toUtc().toIso8601String(),
+    'game': RoomJson.ofSnapshot(snapshot),
+  });
 
   /// Null when [text] isn't a game this version can go on with.
   static LocalSave? tryParse(String? text) {
     if (text == null) return null;
     try {
-      final json = _map(jsonDecode(text));
+      final json = (jsonDecode(text) as Map).cast<String, Object?>();
       if (json['v'] != _version) return null;
-      final game = GameKind.fromId(json['game']! as String)!;
-      final rules = GameRules.fromMap(game, _map(json['rules']));
-      final at = DateTime.parse(json['at']! as String);
-      final players = [
-        for (final (seat, one) in (json['players']! as List).indexed)
-          if (_map(one) case final player)
-            RoomPlayer(
-              userId: player['id']! as String,
-              name: player['name']! as String,
-              seat: seat,
-              score: (player['score']! as num).toInt(),
-              state: _map(player['state']),
-            ),
-      ];
-      final table = LocalTable(
-        mode: LocalMode.values.byName(json['mode']! as String),
-        level: BotLevel.values.byName(json['level']! as String),
-        rules: rules,
-        players: [
-          for (final RoomPlayer(:userId, :name, :seat) in players)
-            RoomPlayer(userId: userId, name: name, seat: seat),
-        ],
-      );
-      final empty = table.room(round: (json['round']! as num).toInt(), at: at);
+      final snapshot = RoomJson.snapshot(json['game']);
       return LocalSave(
-        table: table,
-        savedAt: at,
-        took: Duration(seconds: (json['took']! as num).toInt()),
-        snapshot: RoomSnapshot(
-          room: empty.room.copyWith(
-            turnSeat: (json['turn']! as num).toInt(),
-            state: _map(json['state']),
-          ),
-          players: players,
-          lastMove: switch (json['last']) {
-            final Map<Object?, Object?> last => RoomEvent(
-              id: (last['n']! as num).toInt(),
-              kind: last['kind']! as String,
-              round: empty.room.round,
-              at: at,
-              userId: players[(last['seat']! as num).toInt()].userId,
-              seat: (last['seat']! as num).toInt(),
-              data: _map(last['data']),
-            ),
-            _ => null,
-          },
+        table: LocalTable(
+          mode: LocalMode.values.byName(json['mode']! as String),
+          level: BotLevel.values.byName(json['level']! as String),
+          rules: snapshot.room.rules,
+          players: [
+            for (final RoomPlayer(:userId, :name, :seat) in snapshot.players)
+              RoomPlayer(userId: userId, name: name, seat: seat),
+          ],
         ),
+        snapshot: snapshot,
+        savedAt: DateTime.parse(json['at']! as String),
+        took: Duration(seconds: (json['took']! as num).toInt()),
       );
     } on Object {
       return null;
     }
   }
-
-  static Map<String, Object?> _map(Object? json) =>
-      (json! as Map).cast<String, Object?>();
 }
 
 /// The games on this phone that aren't over, one for each way to play each

@@ -24,10 +24,10 @@ final class KatEngine implements GameEngine<KatState, KatMove> {
   GameKind get kind => GameKind.kat;
 
   @override
-  KatState start(GameRules rules, int players) => KatState(
+  KatState start(GameRules rules, int players, {int round = 1}) => KatState(
     rules: rules as KatRules,
     position: KatPosition.start(rules),
-    lightSeat: 0,
+    lightSeat: round.isOdd ? 0 : 1,
     seats: [for (var seat = 0; seat < players; seat++) KatSeat(seat: seat)],
   );
 
@@ -107,6 +107,12 @@ final class KatEngine implements GameEngine<KatState, KatMove> {
     Random random, {
     BotLevel level = BotLevel.medium,
   }) => KatBrain(state.book, random, level).best(state.position, state.seen);
+
+  @override
+  KatMove standIn(KatState state, Random random) => choose(state, random);
+
+  @override
+  KatState? passOn(KatState state) => null;
 
   @override
   Played<KatState> play(KatState state, KatMove move) {

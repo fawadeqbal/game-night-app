@@ -13,6 +13,7 @@ export 'src/game_kind.dart';
 export 'src/history/game_record.dart';
 export 'src/kept.dart';
 export 'src/local_settings.dart';
+export 'src/nearby/nearby_transport.dart';
 export 'src/outbox.dart';
 export 'src/profile/profile.dart';
 export 'src/profile/profile_repository.dart';
@@ -28,8 +29,10 @@ export 'src/rooms/matchmaking_repository.dart';
 export 'src/rooms/ongoing.dart';
 export 'src/rooms/rematch.dart';
 export 'src/rooms/room.dart';
+
 export 'src/rooms/room_bots.dart';
 export 'src/rooms/room_channel.dart';
+export 'src/rooms/room_json.dart';
 export 'src/rooms/room_talk.dart';
 export 'src/rooms/rooms_repository.dart';
 export 'src/rooms/rule_choices.dart';
