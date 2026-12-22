@@ -1,0 +1,112 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/live.dart';
+import 'package:game_night/app/services.dart';
+import 'package:game_night/l10n/failure_words.dart';
+import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
+
+/// Something the server knows, as a screen shows it: the copy on this phone,
+/// or why there is none.
+@immutable
+final class CopyView<T> {
+  const CopyView({this.value, this.failure});
+
+  final T? value;
+
+  /// Why the last ask didn't work. A [value] is still worth showing.
+  final Failure? failure;
+}
+
+/// Shows the copy on this phone at once, and asks the server when a screen
+/// opens and when the connection is back. The one way for a screen to follow
+/// a [Kept].
+final class CopyNotifier<T> extends Notifier<CopyView<T>> {
+  CopyNotifier(this._of);
+
+  final Kept<T> Function(Services services) _of;
+  late Kept<T> _kept;
+
+  @override
+  CopyView<T> build() {
+    ref.watch(accountProvider.select((account) => account?.id));
+    _kept = _of(ref.watch(servicesProvider));
+    final copies = _kept.watch().listen((copy) {
+      if (copy != null) state = CopyView(value: copy.value);
+    });
+    final first = Timer(Duration.zero, refresh);
+    ref
+      ..onDispose(copies.cancel)
+      ..onDispose(first.cancel)
+      ..listen(isOnlineProvider, (_, isOnline) {
+        if (isOnline) unawaited(refresh());
+      });
+    return CopyView<T>();
+  }
+
+  Future<void> refresh() async {
+    final result = await _kept.load();
+    if (!ref.mounted) return;
+    if (result case Err(:final failure)) {
+      state = CopyView(value: state.value, failure: failure);
+    }
+  }
+}
+
+typedef CopyProvider<T> = NotifierProvider<CopyNotifier<T>, CopyView<T>>;
+
+/// Follows [of] while a screen shows it.
+CopyProvider<T> copyProvider<T>(Kept<T> Function(Services services) of) =>
+    NotifierProvider.autoDispose(() => CopyNotifier<T>(of));
+
+/// The same, for one of many, such as a month.
+CopyProvider<T> Function(A about) copyProviderFamily<T, A>(
+  Kept<T> Function(Services services, A about) of,
+) => NotifierProvider.autoDispose
+    .family<CopyNotifier<T>, CopyView<T>, A>(
+      (about) => CopyNotifier<T>((services) => of(services, about)),
+    )
+    .call;
+
+/// What is in a copy, the dice until it is there, or why it can't be shown
+/// with a way to try again.
+class CopyArea<T> extends ConsumerWidget {
+  const CopyArea(
+    this.copy, {
+    required this.icon,
+    required this.builder,
+    this.height = 184,
+    super.key,
+  });
+
+  final CopyProvider<T> copy;
+
+  /// Of what it is about, when it can't be shown.
+  final GameIconData icon;
+
+  /// How much room the dice take.
+  final double height;
+  final Widget Function(T value) builder;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final view = ref.watch(copy);
+    if (view.value case final value?) return builder(value);
+    final failure = view.failure;
+    if (failure == null) return LoadingArea(height: height);
+    final words = AppLocalizations.of(context);
+    return GameCard(
+      child: StatePanel(
+        icon: GameIcon(icon),
+        message: words.problem(failure),
+        isError: true,
+        actionLabel: words.tryAgain,
+        onAction: () => ref.invalidate(copy),
+      ),
+    );
+  }
+}

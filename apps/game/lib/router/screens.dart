@@ -13,6 +13,8 @@ import 'package:game_night/features/nearby/nearby_screen.dart';
 import 'package:game_night/features/new_room/choose_game_screen.dart';
 import 'package:game_night/features/new_room/new_room_gate.dart';
 import 'package:game_night/features/quick/quick_gate.dart';
+import 'package:game_night/features/ranked/ranked_screen.dart';
+import 'package:game_night/features/ranked/season_screen.dart';
 import 'package:game_night/features/replay/clip_screen.dart';
 import 'package:game_night/features/replay/replay_screen.dart';
 import 'package:game_night/features/room/room_screen.dart';
@@ -74,6 +76,8 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.offline => LocalGate(LocalMode.onePhone, widget.argument),
     AppScreen.nearby => NearbyGate(widget.argument),
     AppScreen.quick => QuickGate(widget.argument),
+    AppScreen.ranked => const RankedScreen(),
+    AppScreen.season => SeasonScreen(widget.argument),
     AppScreen.rules => const HowToScreen(),
     AppScreen.join => switch (widget.argument) {
       final asked? => JoinScreen(

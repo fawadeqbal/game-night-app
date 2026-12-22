@@ -136,7 +136,14 @@ class XpBar extends StatelessWidget {
     this.height = 8,
     this.maxWidth = 220,
     super.key,
-  });
+  }) : _isOnCard = false;
+
+  /// On a light card, as wide as it can be (`.rkinfo .xp`).
+  const XpBar.onCard({required this.progress, super.key})
+    : gold = false,
+      height = 10,
+      maxWidth = double.infinity,
+      _isOnCard = true;
 
   /// 0 to 1.
   final double progress;
@@ -145,6 +152,7 @@ class XpBar extends StatelessWidget {
   final bool gold;
   final double height;
   final double maxWidth;
+  final bool _isOnCard;
 
   static const track = Color(0x2EFFFFFF);
   static const _goldTrack = Color(0x47000000);
@@ -157,7 +165,7 @@ class XpBar extends StatelessWidget {
     final c = GameColors.of(context);
     final colors = gold
         ? [GameColors.gold, mixOklab(GameColors.gold, _white, .65)]
-        : [c.accent, _mint];
+        : [c.accent, if (_isOnCard) c.accent else _mint];
     final radius = BorderRadius.circular(9);
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: maxWidth),
@@ -165,7 +173,11 @@ class XpBar extends StatelessWidget {
         height: height,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: gold ? _goldTrack : track,
+            color: _isOnCard
+                ? c.line
+                : gold
+                ? _goldTrack
+                : track,
             borderRadius: radius,
           ),
           child: Align(
