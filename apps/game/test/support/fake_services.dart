@@ -290,7 +290,15 @@ final class FakeOngoing implements OngoingRepository {
   }
 }
 
-final class _Outbox extends Fake implements Outbox {}
+final class FakeOutbox extends Fake implements Outbox {
+  final _refusals = Watched<RefusedAction?>(null);
+
+  void refuse(RefusedAction action) => _refusals.value = action;
+
+  @override
+  Stream<RefusedAction> get refused =>
+      _refusals.watch().where((action) => action != null).cast();
+}
 
 final class FakeSettings extends Fake implements LocalSettings {
   final values = <String, String>{};
@@ -321,6 +329,7 @@ final class FakeServices {
   final history = FakeHistory();
   final rooms = FakeRooms();
   final ongoing = FakeOngoing();
+  final outbox = FakeOutbox();
   final settings = FakeSettings();
   final connectivity = FakeConnectivity();
   final clock = FixedClock(DateTime(2026, 12, 22, 12));
@@ -342,7 +351,7 @@ final class FakeServices {
     matchmaking: matchmaking,
     rooms: rooms,
     ongoing: ongoing,
-    outbox: _Outbox(),
+    outbox: outbox,
     settings: settings,
     saved: Map.of(settings.values),
     connectivity: connectivity,

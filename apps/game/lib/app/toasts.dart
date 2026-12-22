@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
+import 'package:game_night/l10n/failure_words.dart';
+import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 
 final toastsProvider = NotifierProvider<Toasts, Toast?>(Toasts.new);
@@ -10,10 +13,18 @@ final toastsProvider = NotifierProvider<Toasts, Toast?>(Toasts.new);
 /// A short message at the top of the screen.
 @immutable
 final class Toast {
-  const Toast(this.text, this.kind);
+  const Toast(String this._text, this.kind) : _failure = null;
 
-  final String text;
+  /// Why something didn't work, in words for the player.
+  const Toast.failure(Failure this._failure)
+    : _text = null,
+      kind = ToastKind.error;
+
+  final String? _text;
+  final Failure? _failure;
   final ToastKind kind;
+
+  String text(AppLocalizations words) => _text ?? words.problem(_failure!);
 }
 
 /// One message at a time: a new one takes the place of the last.
@@ -27,16 +38,26 @@ final class Toasts extends Notifier<Toast?> {
   }
 
   void show(String text, [ToastKind kind = ToastKind.info]) {
-    if (kind == ToastKind.error) ref.read(buzzProvider)(BuzzKind.medium);
-    state = Toast(text, kind);
+    _show(Toast(text, kind), length: text.length);
+  }
+
+  /// For a failure outside a form. Forms show it above themselves.
+  void showFailure(Failure failure) => _show(Toast.failure(failure));
+
+  /// Most failures are about 60 letters.
+  void _show(Toast toast, {int length = 60}) {
+    if (toast.kind == ToastKind.error) {
+      ref.read(buzzProvider)(BuzzKind.medium);
+    }
+    state = toast;
     _hiding?.cancel();
-    _hiding = Timer(_timeToRead(text, kind), () => state = null);
+    _hiding = Timer(_timeToRead(length, toast.kind), () => state = null);
   }
 
   /// At least as long as on the web, and longer for more words.
-  static Duration _timeToRead(String text, ToastKind kind) {
+  static Duration _timeToRead(int length, ToastKind kind) {
     final least = kind == ToastKind.error ? 3600 : 2400;
-    final reading = text.length * 60;
+    final reading = length * 60;
     return Duration(milliseconds: reading > least ? reading : least);
   }
 }
@@ -79,7 +100,7 @@ class ToastHost extends ConsumerWidget {
                           key: ObjectKey(toast),
                           heightFactor: 1,
                           child: ToastCard(
-                            message: toast.text,
+                            message: toast.text(AppLocalizations.of(context)),
                             kind: toast.kind,
                           ),
                         ),
