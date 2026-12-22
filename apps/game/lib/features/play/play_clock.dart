@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/play/play_view.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -30,7 +30,7 @@ class PlayClock extends ConsumerStatefulWidget {
 
 class _PlayClockState extends ConsumerState<PlayClock> {
   static const _tick = Duration(milliseconds: 200);
-  static const _buzzFrom = 3;
+  static const _hurryFrom = 3;
 
   late final _clock = ValueNotifier<TurnClock?>(_now());
   Timer? _ticking;
@@ -64,9 +64,9 @@ class _PlayClockState extends ConsumerState<PlayClock> {
     final now = _clock.value = _now();
     final isNewSecond = before?.seconds != now?.seconds;
     if (now == null || !isNewSecond || !widget.isMine) return;
-    if (now.seconds == _buzzFrom && !widget.view.isLocked) {
-      ref.read(buzzProvider)(BuzzKind.light);
-    }
+    if (now.seconds > _hurryFrom || now.seconds < 1) return;
+    if (widget.view.isLocked) return;
+    ref.read(cueProvider)(now.seconds == _hurryFrom ? Cue.hurry : Cue.tick);
   }
 
   TurnClock? _now() {

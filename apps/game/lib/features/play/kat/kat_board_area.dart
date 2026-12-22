@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/features/play/board_size.dart';
 import 'package:game_night/features/play/kat/kat_game.dart';
 import 'package:game_night/features/play/kat/kat_hand.dart';
@@ -122,7 +122,7 @@ class _KatBoardAreaState extends ConsumerState<KatBoardArea>
     ];
     if (rows.isEmpty) return;
     _rows = (id: _films, rows: rows);
-    ref.read(buzzProvider)(BuzzKind.medium);
+    ref.read(cueProvider)(Cue.great);
   }
 
   void _onTap(int point) {
@@ -154,7 +154,7 @@ class _KatBoardAreaState extends ConsumerState<KatBoardArea>
     );
     switch (tap) {
       case KatTap.nothing || KatTap.chosen:
-        ref.read(buzzProvider)(BuzzKind.light);
+        ref.read(cueProvider)(Cue.touch);
       case KatTap.undone:
         setState(() => _film = null);
       case KatTap.moved || KatTap.closed:

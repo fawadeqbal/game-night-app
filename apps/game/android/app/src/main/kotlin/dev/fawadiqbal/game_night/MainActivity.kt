@@ -8,6 +8,7 @@ import io.flutter.embedding.engine.FlutterEngine
 class MainActivity : FlutterActivity() {
     private var radio: NearbyRadio? = null
     private var wifi: WifiRoute? = null
+    private var sounds: Sounds? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,6 +30,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         radio = NearbyRadio(this, flutterEngine.dartExecutor.binaryMessenger)
         wifi = WifiRoute(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
+        sounds = Sounds(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
@@ -36,6 +38,8 @@ class MainActivity : FlutterActivity() {
         radio = null
         wifi?.stop()
         wifi = null
+        sounds?.stop()
+        sounds = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

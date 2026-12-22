@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/features/play/double_six/double_six_game.dart';
@@ -72,15 +72,17 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
   }
 
   void _feel(RoomEvent roll) {
-    final buzz = ref.read(buzzProvider);
-    switch (DoubleSixRoll.fromMap(roll.data).outcome) {
+    final give = ref.read(cueProvider);
+    final now = DoubleSixRoll.fromMap(roll.data);
+    switch (now.outcome) {
       case DiceOutcome.again:
-        buzz(BuzzKind.medium);
+        give(Cue.great);
       case DiceOutcome.cancel:
-        buzz(BuzzKind.heavy);
-      case DiceOutcome.result when roll.userId == _table.userId:
-        buzz(BuzzKind.light);
-      default:
+        give(Cue.loss);
+      case DiceOutcome.result when now.hasPassed || now.chain.length > 1:
+        give(Cue.great);
+      case DiceOutcome.result:
+        give(roll.userId == _table.userId ? Cue.points : Cue.otherPoints);
     }
   }
 

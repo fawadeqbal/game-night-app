@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/features/replay/replay_board.dart';
 import 'package:game_night/features/replay/replay_session.dart';
 import 'package:game_night/features/replay/replay_speed.dart';
@@ -65,7 +65,7 @@ class _ClipState extends ConsumerState<_Clip> {
   }
 
   void _tick() {
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(Cue.hurry);
     _timer = Timer(_beat, () {
       if (_count > 1) {
         setState(() => _count--);

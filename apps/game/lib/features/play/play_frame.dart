@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/services.dart';
@@ -247,7 +248,7 @@ class SoundSwitch extends ConsumerWidget {
       },
       showLabel: showLabel,
       isOff: !isOn,
-      onPressed: () => ref.read(soundProvider.notifier).choose(isOn: !isOn),
+      onPressed: () => chooseSound(ref, isOn: !isOn),
     );
   }
 }
@@ -266,8 +267,7 @@ class VibrationSwitch extends ConsumerWidget {
       showLabel: true,
       isOff: !isOn,
       onPressed: () {
-        ref.read(vibrationProvider.notifier).choose(isOn: !isOn);
-        ref.read(buzzProvider)(BuzzKind.heavy);
+        chooseVibration(ref, isOn: !isOn);
       },
     );
   }

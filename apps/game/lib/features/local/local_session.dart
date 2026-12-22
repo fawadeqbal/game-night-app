@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/local/local_save.dart';
 import 'package:game_night/features/local/local_table.dart';
@@ -148,7 +148,7 @@ final class LocalSession extends Notifier<PlayView> {
     final player = state.snapshot.turnPlayer;
     if (player == null || !state.canPlay(player.userId)) return;
     if (LocalTable.isBot(player.userId)) return;
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(move == null ? Cue.roll : Cue.send);
     move == null ? _throw(_spin) : _play(move);
   }
 
@@ -260,7 +260,7 @@ final class LocalSession extends Notifier<PlayView> {
     if (LocalTable.isBot(player.userId)) {
       _letComputerPlay();
     } else if (player.seat != before) {
-      ref.read(buzzProvider)(BuzzKind.medium);
+      ref.read(cueProvider)(Cue.turn);
     }
   }
 

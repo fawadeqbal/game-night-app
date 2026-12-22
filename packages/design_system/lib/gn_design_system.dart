@@ -177,6 +177,7 @@ export 'src/widgets/notice_card.dart';
 export 'src/widgets/notice_row.dart';
 export 'src/widgets/number_stepper.dart';
 export 'src/widgets/player_rows.dart';
+export 'src/widgets/press_feel.dart';
 export 'src/widgets/pressable.dart';
 export 'src/widgets/pull_to_refresh.dart';
 export 'src/widgets/pulse_dot.dart';

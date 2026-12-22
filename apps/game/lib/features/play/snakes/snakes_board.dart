@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/features/play/board_size.dart';
 import 'package:game_night/features/play/play_game.dart';
@@ -79,14 +79,16 @@ class _SnakesBoardAreaState extends ConsumerState<SnakesBoardArea>
   }
 
   void _feel(SnakesRoll roll, SnakesStage stage) {
-    final buzz = ref.read(buzzProvider);
+    final give = ref.read(cueProvider);
     switch ((stage, roll.move.via)) {
       case (SnakesStage.carried, SnakesVia.ladder):
-        buzz(BuzzKind.medium);
+        give(Cue.great);
       case (SnakesStage.carried, SnakesVia.snake):
-        buzz(BuzzKind.heavy);
+        give(Cue.loss);
       case (SnakesStage.done, _) when roll.place != null || roll.rollsAgain:
-        buzz(BuzzKind.medium);
+        give(Cue.great);
+      case (SnakesStage.done, _) when roll.move.via == null:
+        give(Cue.otherPoints);
       default:
     }
   }

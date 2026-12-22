@@ -13,6 +13,7 @@ import 'fake_moves.dart';
 import 'fake_notifications.dart';
 import 'fake_profile.dart';
 import 'fake_rooms.dart';
+import 'fake_sounds.dart';
 import 'fake_store.dart';
 import 'fake_tournaments.dart';
 import 'fake_voice.dart';
@@ -487,6 +488,7 @@ final class FakeServices {
   PretendAir nearby = PretendAir();
   final sharing = FakeSharing();
   final photos = FakePhotos();
+  final sounds = FakeSounds();
   final voice = FakeVoicePhone();
   final weekly = FakeWeeklyCups();
   final ongoing = FakeOngoing();
@@ -520,6 +522,7 @@ final class FakeServices {
     nearby: nearby,
     sharing: sharing,
     photos: photos,
+    sounds: sounds,
     voicePhone: voice,
     voiceServers: voice,
     timeZone: () async => 'Asia/Karachi',

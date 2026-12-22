@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:gn_core/gn_core.dart';
@@ -40,6 +41,7 @@ final class Services {
     required this.refresh,
     required this.keepAwake,
     required this.sharing,
+    required this.sounds,
     required this.photos,
     required this.timeZone,
     this.saved = const {},
@@ -91,6 +93,7 @@ final class Services {
 
   /// With little memory: it starts with less to draw.
   final bool isSmallPhone;
+  final SoundPlayer sounds;
   final PhotoPicker photos;
 
   /// Where the phone is by its clock, such as "Asia/Karachi".

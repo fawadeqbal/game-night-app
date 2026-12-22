@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/l10n/failure_words.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_core/gn_core.dart';
@@ -61,7 +61,7 @@ final class Toasts extends Notifier<Toast?> {
   /// Most failures are about 60 letters.
   void _show(Toast toast, {int length = 60}) {
     if (toast.kind == ToastKind.error) {
-      ref.read(buzzProvider)(BuzzKind.medium);
+      ref.read(cueProvider)(Cue.refused);
     }
     state = toast;
     _hiding?.cancel();

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/features/play/board_size.dart';
 import 'package:game_night/features/play/carrom/carrom_aim.dart';
 import 'package:game_night/features/play/carrom/carrom_bench.dart';
@@ -54,6 +54,12 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
   bool _isWon = false;
   int _films = 0;
   int _heard = 0;
+  Duration _lastKnock = -_betweenKnocks;
+
+  static const _betweenKnocks = Duration(milliseconds: 35);
+
+  /// Nobody hears a piece that is barely touched.
+  static const _softest = .06;
 
   /// What the last turn came to, while that is still worth reading.
   CarromStory? _news;
@@ -114,6 +120,7 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
         .where((player) => player.seat == move.seat)
         .firstOrNull;
     if (film != null) {
+      ref.read(cueProvider)(Cue.otherShot);
       _show(film, player == null || _table.isMe(player) ? null : player.name);
     }
   }
@@ -123,6 +130,7 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
     _name = name;
     _films++;
     _heard = 0;
+    _lastKnock = -_betweenKnocks;
     _hasLanded = false;
     _isWon = false;
     _nudge = null;
@@ -139,17 +147,25 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
     while (_heard < moments.length && moments[_heard].$1 <= now) {
       switch (moments[_heard++].$2) {
         case CarromPocketed(id: null):
-          ref.read(buzzProvider)(BuzzKind.heavy);
+          ref.read(cueProvider)(Cue.loss);
         case CarromPocketed():
-          ref.read(buzzProvider)(BuzzKind.medium);
-        case CarromKnock():
+          ref.read(cueProvider)(Cue.pocket);
+        case CarromKnock(:final force):
+          _knock(now, force);
       }
     }
     if (!_hasLanded && now >= film.landing) setState(() => _hasLanded = true);
     if (!_isWon && film.event.verdict.winner != null && now >= film.winning) {
       setState(() => _isWon = true);
-      ref.read(buzzProvider)(BuzzKind.heavy);
+      ref.read(cueProvider)(Cue.win);
     }
+  }
+
+  /// A break is dozens of knocks at once: only those that can be told apart.
+  void _knock(Duration now, double force) {
+    if (force < _softest || now - _lastKnock < _betweenKnocks) return;
+    _lastKnock = now;
+    ref.read(cueProvider)(Cue.knock, volume: force.clamp(.15, 1));
   }
 
   void _shoot(CarromPose? pose) {
@@ -180,7 +196,7 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
         _table.isShared ? _table.onTurn!.name : null,
       ),
     );
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(Cue.shot);
     _table.onPlay(stroke);
   }
 

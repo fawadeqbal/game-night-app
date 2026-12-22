@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/submitting.dart';
 import 'package:game_night/app/toasts.dart';
@@ -64,7 +64,7 @@ class _RematchDockState extends ConsumerState<RematchDock> with Submitting {
       final isNews =
           _read(old).step == RematchStep.open &&
           _read(now).step == RematchStep.asked;
-      if (isNews) ref.read(buzzProvider)(BuzzKind.medium);
+      if (isNews) ref.read(cueProvider)(Cue.asked);
     });
     final words = AppLocalizations.of(context);
     final rematch = _read(snapshot);

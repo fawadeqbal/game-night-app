@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:gn_design_system/src/tokens/motion.dart';
+import 'package:gn_design_system/src/widgets/press_feel.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Tap handling shared by every button: tracks the pressed state, ignores
@@ -60,6 +61,11 @@ class _PressableState extends State<Pressable> {
       ..ensureVisualUpdate();
   }
 
+  void _tap() {
+    PressFeel.tell(context);
+    widget.onTap?.call();
+  }
+
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
@@ -74,7 +80,7 @@ class _PressableState extends State<Pressable> {
       onPointerCancel: _release,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
+        onTap: widget.onTap == null ? null : _tap,
         child: widget.builder(context, pressed: _pressed),
       ),
     ),

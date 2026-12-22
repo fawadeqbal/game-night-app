@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
@@ -115,7 +115,7 @@ class _Scene extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => HomeScene(
     diceLabel: AppLocalizations.of(context).rollForFun,
-    onRoll: () => ref.read(buzzProvider)(BuzzKind.light),
+    onRoll: () => ref.read(cueProvider)(Cue.roll),
   );
 }
 

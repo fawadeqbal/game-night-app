@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -36,7 +37,7 @@ class _PlaySettings extends ConsumerWidget {
       GameIconData icon,
       String label,
       NotifierProvider<SwitchNotifier, bool> setting, {
-      BuzzKind? tryIt,
+      void Function({required bool isOn})? choose,
     }) => SettingRow(
       icon: icon,
       label: label,
@@ -44,8 +45,7 @@ class _PlaySettings extends ConsumerWidget {
         value: ref.watch(setting),
         options: {true: words.on, false: words.off},
         onChanged: (isOn) {
-          ref.read(setting.notifier).choose(isOn: isOn);
-          if (tryIt != null) ref.read(buzzProvider)(tryIt);
+          (choose ?? ref.read(setting.notifier).choose)(isOn: isOn);
         },
       ),
     );
@@ -56,7 +56,12 @@ class _PlaySettings extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Space.x12,
         children: [
-          onOff(GameIcons.spk, words.sound, soundProvider),
+          onOff(
+            GameIcons.spk,
+            words.sound,
+            soundProvider,
+            choose: ({required isOn}) => chooseSound(ref, isOn: isOn),
+          ),
           SettingRow(
             icon: GameIcons.NOTE,
             label: words.soundPack,
@@ -67,14 +72,14 @@ class _PlaySettings extends ConsumerWidget {
                 SoundPack.stadium: words.packStadium,
                 SoundPack.quiet: words.packQuiet,
               },
-              onChanged: ref.read(soundPackProvider.notifier).choose,
+              onChanged: (pack) => chooseSoundPack(ref, pack),
             ),
           ),
           onOff(
             GameIcons.VIB,
             words.vibration,
             vibrationProvider,
-            tryIt: BuzzKind.heavy,
+            choose: ({required isOn}) => chooseVibration(ref, isOn: isOn),
           ),
           if (hasTalk) onOff(GameIcons.EMO_ICON, words.emotes, emotesProvider),
           GameButton(

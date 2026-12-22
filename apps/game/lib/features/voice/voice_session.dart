@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/life.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/silenced.dart';
@@ -127,7 +127,7 @@ final class VoiceSession extends Notifier<RoomVoice> {
     final services = ref.read(servicesProvider);
     final room = ref.read(roomProvider(code).notifier);
     final isNearby = ref.read(roomLineProvider(code)).isNearby;
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(Cue.send);
     final call = _call = VoiceCall(
       me: me.id,
       name: me.name,
@@ -164,7 +164,7 @@ final class VoiceSession extends Notifier<RoomVoice> {
   void leave() => _call?.leave();
 
   void toggleMic() {
-    ref.read(buzzProvider)(BuzzKind.light);
+    ref.read(cueProvider)(Cue.send);
     _call?.setMuted(isMuted: !(state.call?.isMuted ?? true));
   }
 
