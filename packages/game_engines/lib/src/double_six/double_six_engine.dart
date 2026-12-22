@@ -21,13 +21,14 @@ final class DoubleSixEngine implements GameEngine<DoubleSixState, Dice> {
   GameKind get kind => GameKind.doubleSix;
 
   @override
-  DoubleSixState start(GameRules rules, int players) => DoubleSixState(
-    rules: rules as DoubleSixRules,
-    seats: [
-      for (var seat = 0; seat < players; seat++) DoubleSixSeat(seat: seat),
-    ],
-    turn: 0,
-  );
+  DoubleSixState start(GameRules rules, int players, {int round = 1}) =>
+      DoubleSixState(
+        rules: rules as DoubleSixRules,
+        seats: [
+          for (var seat = 0; seat < players; seat++) DoubleSixSeat(seat: seat),
+        ],
+        turn: 0,
+      );
 
   @override
   DoubleSixState read(RoomSnapshot snapshot) {
@@ -103,6 +104,12 @@ final class DoubleSixEngine implements GameEngine<DoubleSixState, Dice> {
   }) => [
     for (var die = 0; die < state.rules.dice; die++) 1 + random.nextInt(6),
   ];
+
+  @override
+  Dice standIn(DoubleSixState state, Random random) => choose(state, random);
+
+  @override
+  DoubleSixState passOn(DoubleSixState state) => _next(state);
 
   @override
   Played<DoubleSixState> play(DoubleSixState state, Dice move) {

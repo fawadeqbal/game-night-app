@@ -1,0 +1,17 @@
+name: gn_nearby
+description: "Play nearby: one phone is the referee for the others. Pure Dart."
+publish_to: none
+version: 0.0.1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  gn_core: any
+  gn_domain: any
+  gn_game_engines: any
+
+dev_dependencies:
+  fake_async: any
+  test: any

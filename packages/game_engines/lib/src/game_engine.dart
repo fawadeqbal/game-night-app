@@ -19,8 +19,9 @@ import 'package:gn_domain/gn_domain.dart';
 abstract interface class GameEngine<S extends GameState, M> {
   GameKind get kind;
 
-  /// A new game for [players] people, in seats 0 and up.
-  S start(GameRules rules, int players);
+  /// A new game for [players] people, in seats 0 and up. Where going first
+  /// matters they take turns at it, [round] after round.
+  S start(GameRules rules, int players, {int round = 1});
 
   /// The game in [room], as the server or this phone saved it.
   S read(RoomSnapshot room);
@@ -40,6 +41,14 @@ abstract interface class GameEngine<S extends GameState, M> {
   /// What the phone does for a player: a throw of the dice, or the computer's
   /// move at [level].
   M choose(S state, Random random, {BotLevel level = BotLevel.medium});
+
+  /// What is played for someone who took too long.
+  M standIn(S state, Random random);
+
+  /// The game when the player on turn is passed over, or has just left it and
+  /// isn't in [state] any more. Null where nobody can be: someone has to
+  /// move, so [standIn] does.
+  S? passOn(S state);
 }
 
 /// A game in progress, or just over. Never changes; a move makes a new one.

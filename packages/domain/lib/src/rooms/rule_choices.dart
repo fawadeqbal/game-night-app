@@ -58,7 +58,10 @@ extension KatSizes on KatRules {
 
 /// Without a server nobody has to be hurried and nothing can be bought.
 extension OfflineRules on GameRules {
-  GameRules get offline => switch (withTimer(0)) {
+  GameRules get offline => withTimer(0).withoutCoins;
+
+  /// For a game that can't take or give anything: nothing in it costs gems.
+  GameRules get withoutCoins => switch (this) {
     final DoubleSixRules rules => rules.copyWith(rerolls: 0),
     final rules => rules,
   };
