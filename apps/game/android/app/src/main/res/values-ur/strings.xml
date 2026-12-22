@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_play">کھیلیں</string>
+    <string name="widget_play_note">کھیل چنیں یا فوری میچ شروع کریں</string>
+    <string name="widget_daily">روزانہ انعام</string>
+    <string name="widget_daily_note">آپ کا سلسلہ اور آج کے سکے</string>
+    <string name="widget_goals">آج کے چیلنج</string>
+    <string name="widget_goals_note">آج کے تین چیلنج اور آپ کہاں تک پہنچے</string>
+    <string name="widget_rank">رینکڈ</string>
+    <string name="widget_rank_note">آپ کا درجہ، پوائنٹس اور سیزن کے باقی دن</string>
+    <string name="widget_cup">ہفتہ وار کپ</string>
+    <string name="widget_cup_note">اگلے آغاز تک کا وقت</string>
+    <string name="widget_friends">دوست</string>
+    <string name="widget_friends_note">دعوتیں اور دیکھنے کے لیے کھیل</string>
+    <string name="widget_all">Game Night، بڑا</string>
+    <string name="widget_all_note">سلسلہ، چیلنج اور کھیل ایک ساتھ</string>
+    <string name="widget_open_once">اسے بھرنے کے لیے ایک بار Game Night کھولیں</string>
+</resources>

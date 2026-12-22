@@ -13,6 +13,7 @@ import 'package:gn_widgetbook/use_cases/looks.dart';
 import 'package:gn_widgetbook/use_cases/match.dart';
 import 'package:gn_widgetbook/use_cases/menu.dart';
 import 'package:gn_widgetbook/use_cases/notices.dart';
+import 'package:gn_widgetbook/use_cases/phone_widgets.dart';
 import 'package:gn_widgetbook/use_cases/play.dart';
 import 'package:gn_widgetbook/use_cases/profile.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
@@ -302,6 +303,48 @@ final List<CatalogEntry> catalogEntries = [
     'MenuTile and TopBar',
     tilesUseCase,
     height: 260,
+  ),
+  const CatalogEntry(
+    'Phone widgets',
+    'PlayPhoneWidget',
+    playPhoneWidgetUseCase,
+    height: 562,
+  ),
+  const CatalogEntry(
+    'Phone widgets',
+    'DailyPhoneWidget',
+    dailyPhoneWidgetUseCase,
+    height: 745,
+  ),
+  const CatalogEntry(
+    'Phone widgets',
+    'GoalsPhoneWidget',
+    goalsPhoneWidgetUseCase,
+    height: 379,
+  ),
+  const CatalogEntry(
+    'Phone widgets',
+    'RankPhoneWidget',
+    rankPhoneWidgetUseCase,
+    height: 379,
+  ),
+  const CatalogEntry(
+    'Phone widgets',
+    'CupPhoneWidget',
+    cupPhoneWidgetUseCase,
+    height: 379,
+  ),
+  const CatalogEntry(
+    'Phone widgets',
+    'FriendsPhoneWidget',
+    friendsPhoneWidgetUseCase,
+    height: 379,
+  ),
+  const CatalogEntry(
+    'Phone widgets',
+    'AllPhoneWidget',
+    allPhoneWidgetUseCase,
+    height: 408,
   ),
   CatalogEntry(
     'Tokens',

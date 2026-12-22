@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gn_domain/src/progress/lucky_play.dart';
+import 'package:gn_domain/src/seasons/season_month.dart';
 
 part 'progress.freezed.dart';
 
@@ -77,6 +78,41 @@ abstract class Progress with _$Progress {
   int get rewardDaysDone => claimedToday ? _lastRewardDay : rewardDay - 1;
 
   bool owns(String kind, String id) => owned.contains('$kind:$id');
+
+  /// When [today] is over, at midnight in Pakistan.
+  DateTime get dayEnds => DateTime.utc(
+    today.year,
+    today.month,
+    today.day + 1,
+  ).subtract(SeasonMonth.ahead);
+
+  /// This on the day of [time], when that is later than [today].
+  Progress at(DateTime time) => time.isBefore(dayEnds)
+      ? this
+      : inDays(time.difference(dayEnds).inDays + 1);
+
+  /// Missed days that streak freezes can cover at once.
+  static const mostFreezes = 3;
+
+  /// What the server will say [days] days from now, when nothing is claimed
+  /// or played until then: for what shows it without asking. Tomorrow's
+  /// challenges are not known, so there are none.
+  Progress inDays(int days) {
+    if (days <= 0) return this;
+    final missed = claimedToday ? days - 1 : freezesNeeded + days;
+    final isKept =
+        streak > 0 &&
+        (missed == 0 ||
+            missed <= mostFreezes && missed <= (items['freeze'] ?? 0));
+    return copyWith(
+      today: DateTime(today.year, today.month, today.day + days),
+      claimedToday: false,
+      streak: isKept ? streak : 0,
+      freezesNeeded: isKept ? missed : 0,
+      nextRewardDay: isKept ? streak % 7 + 1 : 1,
+      challenges: const [],
+    );
+  }
 }
 
 /// One of today's three challenges. The app has the words for each [id].
