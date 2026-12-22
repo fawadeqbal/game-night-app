@@ -18,3 +18,5 @@ env/*.json
 !env/*.example.json
 **/lib/l10n/gen/
 **/test/failures/
+# What tool/vercel_build.sh makes.
+/apps/game/web/out/
