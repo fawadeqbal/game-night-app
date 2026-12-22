@@ -68,6 +68,7 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="https" android:host="play.fawadiqbal.dev"/>
                 <data android:pathPrefix="/join/"/>
+                <data android:pathPrefix="/nearby/"/>
                 <data android:pathPrefix="/t/"/>
                 <data android:pathPrefix="/club/"/>
                 <data android:pathPrefix="/add/"/>
@@ -77,6 +78,10 @@
                 <data android:pathPrefix="/watch/"/>
             </intent-filter>
         </activity>
+        <!-- Gets the scanner for QR codes with the app, so it works offline. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode_ui" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

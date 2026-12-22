@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/sharing.dart';
@@ -31,6 +32,7 @@ final class Services {
     required this.voicePhone,
     required this.nearby,
     required this.proximity,
+    required this.scanner,
     required this.ongoing,
     required this.seasons,
     required this.tournaments,
@@ -74,6 +76,7 @@ final class Services {
 
   /// The friend whose phone is held next to this one.
   final ProximityFinder proximity;
+  final CodeScanner scanner;
   final OngoingRepository ongoing;
   final SeasonsRepository seasons;
   final TournamentsRepository tournaments;

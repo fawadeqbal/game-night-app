@@ -13,6 +13,7 @@ void main() {
     'https://play.fawadiqbal.dev/join/ABC123/': '/join/ABC123',
     'https://play.fawadiqbal.dev/join/ABC123/?place=2': '/join/ABC123-2',
     'https://play.fawadiqbal.dev/t/ABC123/': '/t/ABC123',
+    'https://play.fawadiqbal.dev/nearby/K7QX.lx2a9/': '/nearby/K7QX.lx2a9',
     '$site/#/join/ABC123': '/join/ABC123',
     '/invite': '/invite',
     '$site/club/WOLVES': '/cj/WOLVES',

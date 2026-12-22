@@ -10,6 +10,7 @@ class MainActivity : FlutterActivity() {
     private var close: CloseRadio? = null
     private var wifi: WifiRoute? = null
     private var sounds: Sounds? = null
+    private var scanner: CodeScanner? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +33,7 @@ class MainActivity : FlutterActivity() {
         radio = NearbyRadio(this, flutterEngine.dartExecutor.binaryMessenger)
         close = CloseRadio(this, flutterEngine.dartExecutor.binaryMessenger)
         wifi = WifiRoute(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
+        scanner = CodeScanner(this, flutterEngine.dartExecutor.binaryMessenger)
         sounds = Sounds(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
     }
 
@@ -44,6 +46,8 @@ class MainActivity : FlutterActivity() {
         wifi = null
         sounds?.stop()
         sounds = null
+        scanner?.stop()
+        scanner = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

@@ -71,4 +71,6 @@ flutter {
 dependencies {
     // Play nearby without any network, see NearbyRadio.kt.
     implementation("com.google.android.gms:play-services-nearby:19.3.0")
+    // Reads QR codes, see CodeScanner.kt.
+    implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
 }
