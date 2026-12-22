@@ -34,7 +34,7 @@ extension WalletWords on AppLocalizations {
           _ => whyBought(first),
         },
       ),
-      'item' => ('🧰', whyBought(_item(first) ?? first)),
+      'item' => ('🧰', whyBought(thing(first).$2)),
       'swap' => ('🔄', whySwap),
       'stake' => ('🪙', _of(whyStake, first)),
       'pot' => ('💰', _of(whyPot, first)),
@@ -75,13 +75,6 @@ extension WalletWords on AppLocalizations {
       ),
       _ => ('⚙️', whyOther),
     };
-  }
-
-  String? _item(String id) {
-    for (final item in LockerItem.values) {
-      if (item.id == id) return lockerItem(item).$2;
-    }
-    return null;
   }
 
   /// With the code of the room or tournament.

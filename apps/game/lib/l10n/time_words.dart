@@ -20,6 +20,19 @@ extension TimeWords on AppLocalizations {
       '${DateFormat.MMMEd(localeName).format(time.toLocal())}, '
       '${timeOfDay(time)}';
 
+  /// Such as "9h 59m", for something to wait for. Never less than a minute.
+  String waitFor(Duration left) => switch (left.inHours) {
+    >= Duration.hoursPerDay => timeDaysHours(
+      '${left.inDays}',
+      '${left.inHours % Duration.hoursPerDay}',
+    ),
+    > 0 => timeHoursMinutes(
+      '${left.inHours}',
+      '${left.inMinutes % Duration.minutesPerHour}',
+    ),
+    _ => timeMinutes('${left.inMinutes < 1 ? 1 : left.inMinutes}'),
+  };
+
   /// How many days ago [time] was, by the calendar: 0 is today.
   static int daysAgo(DateTime time, DateTime now) {
     DateTime day(DateTime at) => switch (at.toLocal()) {

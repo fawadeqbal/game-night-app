@@ -90,4 +90,36 @@ extension LookWords on AppLocalizations {
         LockerItem.freeze => ('🧊', itemFreeze, itemFreezeNote),
         LockerItem.reroll => ('🎲', itemReroll, itemRerollNote),
       };
+
+  (String emoji, String name, String note) box(BoxKind kind) => switch (kind) {
+    BoxKind.lucky => ('🎁', boxLucky, boxLuckyNote),
+    BoxKind.gold => ('🎁', boxGolden, boxGoldenNote),
+    BoxKind.diamond => ('🎁', boxDiamond, boxDiamondNote),
+  };
+
+  /// An item or a box by its id. One this version doesn't know is a present.
+  (String emoji, String name, String note) thing(String id) {
+    for (final item in LockerItem.values) {
+      if (item.id == id) return lockerItem(item);
+    }
+    for (final kind in BoxKind.values) {
+      if (kind.itemId == id) return box(kind);
+    }
+    return ('🎁', id, '');
+  }
+
+  String nameOfLook(LookId look) =>
+      switch (LookKind.values.asNameMap()[look.kind]) {
+        final kind? => lookName(kind, look.id),
+        null => look.id,
+      };
+
+  /// All of a reward, to read out.
+  String spokenPrize(Reward reward) => [
+    if (reward.money.coins > 0) '${reward.money.coins} $rewardCoins',
+    if (reward.money.gems > 0) '${reward.money.gems} $rewardGems',
+    for (final MapEntry(key: id, value: count) in reward.items.entries)
+      '$count ${thing(id).$2}',
+    if (reward.look case final look?) nameOfLook(look),
+  ].join(', ');
 }

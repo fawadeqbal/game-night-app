@@ -16,6 +16,7 @@ class LookTile extends StatelessWidget {
     this.tryLabel,
     this.onTry,
     this.isInUse = false,
+    this.isPopular = false,
     super.key,
   });
 
@@ -32,6 +33,9 @@ class LookTile extends StatelessWidget {
 
   /// Shows a ring around it.
   final bool isInUse;
+
+  /// `.pack.tagd`: a gold ring.
+  final bool isPopular;
 
   static const double _radius = 18;
   static const double _picture = 64;
@@ -54,7 +58,11 @@ class LookTile extends StatelessWidget {
         position: DecorationPosition.foreground,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(_radius),
-          border: isInUse ? Border.all(color: c.accent, width: 3) : null,
+          border: switch ((isInUse, isPopular)) {
+            (true, _) => Border.all(color: c.accent, width: 3),
+            (_, true) => Border.all(color: GameColors.gold, width: 3),
+            _ => null,
+          },
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(

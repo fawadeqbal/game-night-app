@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/refresh.dart';
@@ -7,6 +9,8 @@ import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/locker/balance.dart';
 import 'package:game_night/features/locker/locker_copies.dart';
 import 'package:game_night/features/locker/look_grid.dart';
+import 'package:game_night/features/store/box_offers.dart';
+import 'package:game_night/features/store/box_sheets.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/look_words.dart';
 import 'package:game_night/router/app_screen.dart';
@@ -35,6 +39,18 @@ class InventoryScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: Space.x14,
               children: [
+                FeltHeading(
+                  words.storeLuckyBoxes,
+                  icon: GameIcons.gift,
+                  trailing: FeltPill(
+                    label: words.invMoreShort,
+                    spokenLabel: words.invMore(words.storeLuckyBoxes),
+                    icon: const GameIcon(GameIcons.kindPlus),
+                    onPressed: () =>
+                        navigation.open(AppScreen.store.location('boxes')),
+                  ),
+                ),
+                _Boxes(progress.items),
                 _Heading(
                   icon: GameIcons.kindItems,
                   title: words.kindItems,
@@ -44,6 +60,48 @@ class InventoryScreen extends ConsumerWidget {
                 for (final kind in LookKind.values) _Kind(kind),
               ],
             ),
+    );
+  }
+}
+
+class _Boxes extends StatelessWidget {
+  const _Boxes(this.items);
+
+  final Map<String, int> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final words = AppLocalizations.of(context);
+    final mine = [
+      for (final kind in BoxKind.values)
+        if (items[kind.itemId] case final count? when count > 0) (kind, count),
+    ];
+    if (mine.isEmpty) {
+      return NavCard(
+        icon: GameIcons.gift,
+        title: words.invNoBoxes,
+        detail: words.invNoBoxesNote,
+        onPressed: () =>
+            AppNavigation.of(context).open(AppScreen.store.location('boxes')),
+      );
+    }
+    return TileGrid(
+      columns: lockerColumns(context),
+      children: [
+        for (final (kind, count) in mine)
+          BoxCard(
+            kind,
+            key: ValueKey(kind),
+            count: '×$count',
+            action: GameButton(
+              label: words.boxOpen,
+              spokenLabel: words.boxOpenOf(words.box(kind).$2),
+              kind: GameButtonKind.gold,
+              fullWidth: true,
+              onPressed: () => unawaited(showOpenBox(context, kind)),
+            ),
+          ),
+      ],
     );
   }
 }

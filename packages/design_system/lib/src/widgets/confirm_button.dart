@@ -15,6 +15,7 @@ class ConfirmButton extends StatefulWidget {
     this.icon,
     this.spokenLabel,
     this.isEnabled = true,
+    this.isTight = false,
     super.key,
   });
 
@@ -30,6 +31,9 @@ class ConfirmButton extends StatefulWidget {
   /// Read out instead of [label].
   final String? spokenLabel;
   final bool isEnabled;
+
+  /// See [GameButton.isTight].
+  final bool isTight;
 
   static const wait = Duration(seconds: 4);
 
@@ -68,6 +72,7 @@ class _ConfirmButtonState extends State<ConfirmButton> {
           : widget.kind,
       fullWidth: true,
       busyLabel: widget.busyLabel,
+      isTight: widget.isTight,
       icon: _isArmed ? null : widget.icon,
       spokenLabel: _isArmed ? null : widget.spokenLabel,
       onPressed: widget.isEnabled ? _onPressed : null,

@@ -5867,5 +5867,174 @@
   "whyInvited": "Welcome gift from your invite",
   "whyBox": "Opened a box",
   "whyCalendar": "Monthly calendar",
-  "whyFromTeam": "From the Game Night team"
+  "whyFromTeam": "From the Game Night team",
+  "storeDeals": "Deals",
+  "storeDailyDeals": "Daily deals",
+  "storeBoxes": "Boxes",
+  "storeLuckyBoxes": "Lucky boxes",
+  "storeBundles": "Bundles",
+  "storeLooks": "Looks",
+  "storeGift": "Free gift",
+  "storeGiftReady": "{coins} coins, free every few hours",
+  "@storeGiftReady": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "storeGiftNext": "Next gift in {time}",
+  "@storeGiftNext": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "storeClaim": "Claim",
+  "storeEndsIn": "Ends in {time}",
+  "@storeEndsIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "storeWithGems": "Paid with gems",
+  "storeWithCoins": "Paid with coins",
+  "storeLeftToday": "{left} left today",
+  "@storeLeftToday": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "storeTomorrow": "Tomorrow",
+  "storeBought": "Bought",
+  "storeWas": "Before {coins} coins",
+  "@storeWas": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "storeInside": "What's inside",
+  "storeInsideOf": "What's inside the {box}",
+  "@storeInsideOf": {
+    "placeholders": {
+      "box": {
+        "type": "String"
+      }
+    }
+  },
+  "storeInsideNote": "Every box gives one of these, picked by the server:",
+  "storeOpenYours": "Open yours",
+  "storeGemsNote": "Gems also come from activities, milestones, levels, Lucky dice and ranked seasons.",
+  "storePlayMoney": "Coins and gems are play money. Nothing in the shop costs real money, and nothing can be cashed out.",
+  "storeUseInLocker": "Bought. Put it on in the locker.",
+  "storePercentOff": "−{percent}%",
+  "@storePercentOff": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "timeDaysHours": "{days}d {hours}h",
+  "@timeDaysHours": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "timeHoursMinutes": "{hours}h {minutes}m",
+  "@timeHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timeMinutes": "{minutes}m",
+  "@timeMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "offerCoinsS": "Pile of coins",
+  "offerCoinsM": "Bag of coins",
+  "offerCoinsL": "Chest of coins",
+  "offerGemsS": "Handful of gems",
+  "offerGemsM": "Pouch of gems",
+  "offerGemsL": "Crate of gems",
+  "offerFiveBoxes": "5 Lucky boxes",
+  "offerFiveRerolls": "5 dice re-rolls",
+  "offerStarter": "Starter pack",
+  "offerPro": "Pro pack",
+  "tagPopular": "Popular",
+  "tagBestValue": "Best value",
+  "tagTwoADay": "2 a day",
+  "tagSaveFifth": "Save 20%",
+  "tagRareLooks": "Rare looks",
+  "tagOneTime": "One time only",
+  "tagOnceADay": "Once a day",
+  "boxLucky": "Lucky box",
+  "boxGolden": "Golden box",
+  "boxDiamond": "Diamond box",
+  "boxLuckyNote": "Coins, gems, an item or, now and then, a new look.",
+  "boxGoldenNote": "Bigger coin and gem prizes, 3 re-rolls or a new look.",
+  "boxDiamondNote": "The biggest prizes, with the best chance of a rare look.",
+  "boxOpen": "Open",
+  "boxOpenOf": "Open the {box}",
+  "@boxOpenOf": {
+    "placeholders": {
+      "box": {
+        "type": "String"
+      }
+    }
+  },
+  "boxOpening": "Opening your {box}…",
+  "@boxOpening": {
+    "placeholders": {
+      "box": {
+        "type": "String"
+      }
+    }
+  },
+  "boxAnother": "Open another ({count} left)",
+  "@boxAnother": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "boxNewLook": "A look you don't own yet",
+  "boxUseNow": "Use it now",
+  "boxOwnAll": "You own every look, so you get coins",
+  "boxBagFull": "Your bag of these is full, so you get coins",
+  "invNoBoxes": "No boxes yet",
+  "invNoBoxesNote": "Get them by inviting friends, finishing activities and milestones, or in the shop.",
+  "countOfThing": "{count} × {name}",
+  "@countOfThing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

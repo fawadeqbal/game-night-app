@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
-import 'package:gn_design_system/src/icons/game_icon.dart';
+import 'package:gn_design_system/src/economy/gift_box.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
@@ -161,59 +161,4 @@ class _HeroPainter extends CustomPainter {
   @override
   bool shouldRepaint(_HeroPainter old) =>
       old.colors.toString() != colors.toString() || old.radius != radius;
-}
-
-/// `boxSvg('box_gold')`: the golden present.
-class GiftBox extends StatelessWidget {
-  const GiftBox({required this.size, super.key});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) =>
-      CustomPaint(size: Size.square(size), painter: const _GiftPainter());
-}
-
-class _GiftPainter extends CustomPainter {
-  const _GiftPainter();
-
-  static const _light = Color(0xFFFCD34D);
-  static const _dark = Color(0xFFD97706);
-  static const _ribbon = Color(0xFFEF4444);
-  static final _bow = svgPath(
-    'M32 20c-4-9-15-9-13-2 1 3 8 3 13 2zM32 20c4-9 15-9 13-2-1 3-8 3-13 2z',
-  );
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 64);
-    void part(Rect box, double radius, {Color? edge}) {
-      final shape = RRect.fromRectAndRadius(box, Radius.circular(radius));
-      canvas.drawRRect(
-        shape,
-        Paint()
-          ..shader = ui.Gradient.linear(box.topCenter, box.bottomCenter, const [
-            _light,
-            _dark,
-          ]),
-      );
-      if (edge != null) canvas.drawRRect(shape, _line(edge));
-    }
-
-    final ribbon = Paint()..color = _ribbon;
-    part(const Rect.fromLTWH(10, 28, 44, 30), 4);
-    canvas.drawRect(const Rect.fromLTWH(29, 28, 6, 30), ribbon);
-    part(const Rect.fromLTWH(7, 20, 50, 11), 3, edge: const Color(0x1F000000));
-    canvas
-      ..drawRect(const Rect.fromLTWH(29, 20, 6, 11), ribbon)
-      ..drawPath(_bow, ribbon)
-      ..drawPath(_bow, _line(const Color(0x26000000)));
-  }
-
-  static Paint _line(Color color) => Paint()
-    ..style = PaintingStyle.stroke
-    ..color = color;
-
-  @override
-  bool shouldRepaint(_GiftPainter old) => false;
 }

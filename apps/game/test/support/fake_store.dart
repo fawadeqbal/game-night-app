@@ -6,6 +6,11 @@ import 'fake_kept.dart';
 
 final class FakeStore extends Fake implements StoreRepository {
   final keptPrices = FakeKept<PriceList>();
+  final keptStore = FakeKept<Store>();
+  final keptOdds = FakeKept<Map<BoxKind, List<BoxOdds>>>();
+
+  /// What the next box gives.
+  OpenedBox? box;
 
   /// Each call, such as `look dice gold gems`.
   final done = <String>[];
@@ -18,6 +23,31 @@ final class FakeStore extends Fake implements StoreRepository {
 
   @override
   Kept<PriceList> prices() => keptPrices;
+
+  @override
+  Kept<Store> store() => keptStore;
+
+  @override
+  Kept<Map<BoxKind, List<BoxOdds>>> boxOdds() => keptOdds;
+
+  @override
+  Future<Result<OpenedBox>> openBox(BoxKind kind) async {
+    done.add('open ${kind.name}');
+    final failure = this.failure;
+    this.failure = null;
+    return failure == null ? Ok(box!) : Err(failure);
+  }
+
+  @override
+  Future<Result<Progress>> buyOffer(String offerId) =>
+      _answer('offer $offerId');
+
+  @override
+  Future<Result<Progress>> buyDeal(LookId look) =>
+      _answer('deal ${look.kind} ${look.id}');
+
+  @override
+  Future<Result<Progress>> takeGift() => _answer('gift');
 
   Future<Result<Progress>> _answer(String call) async {
     done.add(call);
