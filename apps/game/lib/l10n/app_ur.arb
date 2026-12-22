@@ -1106,5 +1106,6 @@
   "youBreak": "آپ بریک کریں گے · آپ سفید کھیلیں گے",
   "someoneBreaks": "{name} بریک کریں گے · سفید کھیلیں گے",
   "youStartLight": "آپ ہلکی گوٹیوں سے پہلے کھیلیں گے",
-  "someoneStartsLight": "{name} ہلکی گوٹیوں سے پہلے کھیلیں گے"
+  "someoneStartsLight": "{name} ہلکی گوٹیوں سے پہلے کھیلیں گے",
+  "loading": "لوڈ ہو رہا ہے…"
 }

@@ -444,7 +444,7 @@ final class FakeServices {
     saved: Map.of(settings.values),
     connectivity: connectivity,
     clock: clock,
-    refresh: () async => refreshes++,
+    refresh: ({all = false}) async => refreshes++,
     keepAwake: ({required on}) async => isAwake = on,
   );
 }

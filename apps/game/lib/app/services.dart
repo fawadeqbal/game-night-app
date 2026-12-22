@@ -64,8 +64,9 @@ final class Services {
   final Connectivity connectivity;
   final Clock clock;
 
-  /// Renews what is old. For when the app comes to the front.
-  final Future<void> Function() refresh;
+  /// Renews what is old, for when the app comes to the front, or [all] when
+  /// the player asks.
+  final Future<void> Function({bool all}) refresh;
 
   /// Whether the phone's screen stays on by itself.
   final Future<void> Function({required bool on}) keepAwake;

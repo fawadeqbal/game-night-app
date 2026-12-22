@@ -79,6 +79,29 @@ void main() {
     expect(ran, hasLength(6));
   });
 
+  test('a player who asks gets everything, and waits for it', () async {
+    await open();
+    ran.clear();
+    final slow = Completer<Result<Object?>>();
+    ends['f'] = [() => slow.future];
+    var isDone = false;
+    unawaited(engine.syncAll().then((_) => isDone = true));
+    await settle();
+    expect(ran, hasLength(6));
+    expect(isDone, isFalse);
+    slow.complete(const Ok(null));
+    await settle();
+    expect(isDone, isTrue);
+  });
+
+  test('without a connection there is nothing to wait for', () async {
+    await open();
+    ran.clear();
+    app.network.isOnline = false;
+    await engine.syncAll();
+    expect(ran, isEmpty);
+  });
+
   test('news from the server renews what it is about', () async {
     await open();
     ran.clear();

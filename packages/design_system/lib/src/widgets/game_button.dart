@@ -1,11 +1,11 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
-import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
+import 'package:gn_design_system/src/widgets/rolling_dice.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The web's `.btn` family.
@@ -83,7 +83,7 @@ class GameButton extends StatelessWidget {
   /// A secondary button that matters as much as the main one.
   final bool large;
 
-  /// Set while the action runs: a spinner with these words, and no taps.
+  /// Set while the action runs: the dice with these words, and no taps.
   final String? busyLabel;
 
   bool get expand =>
@@ -156,7 +156,7 @@ class GameButton extends StatelessWidget {
                 spacing: Space.x8,
                 children: [
                   if (busyLabel != null)
-                    ButtonSpinner(color: ink)
+                    const RollingDice(size: RollingDice.small)
                   else if (icon != null)
                     IconTheme.merge(
                       data: IconThemeData(color: iconInk, size: iconSize),
@@ -190,22 +190,4 @@ class GameButton extends StatelessWidget {
       },
     );
   }
-}
-
-/// `.bspin`: the small ring that turns in a button at work.
-class ButtonSpinner extends StatelessWidget {
-  const ButtonSpinner({required this.color, super.key});
-
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: 20,
-    child: CircularProgressIndicator(
-      // Standing still with reduced motion.
-      value: Motion.of(context).isReduced ? .75 : null,
-      strokeWidth: 3,
-      color: color,
-    ),
-  );
 }

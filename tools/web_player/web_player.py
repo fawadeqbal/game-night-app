@@ -74,7 +74,10 @@ def join(page, code):
 
 
 def quick(page):
-    page.goto(f'{page.site}/index.html#/quick/double_six')
+    # The table it picks depends on the player's coins, so those come first. Without them it would wait at the free one.
+    page.goto(f'{page.site}/index.html')
+    page.wait_for_selector('#wal:not([hidden])')
+    page.evaluate("location.hash = '#/quick/double_six'")
     page.click('#qgo:not([disabled]):has-text("Play")')
 
 

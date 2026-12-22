@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/game_looks.dart';
+import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/quick/quick_search.dart';
@@ -87,6 +88,7 @@ class _QuickTablesScreenState extends ConsumerState<QuickTablesScreen> {
       title: words.titleQuick,
       onBack: AppNavigation.of(context).back,
       actions: const [WalletAction()],
+      onRefresh: () => refreshAll(ref, also: [tableTrafficProvider]),
       leastHeight: _leastHeight(context),
       dock: stakes.isEmpty
           ? null

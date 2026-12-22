@@ -137,6 +137,10 @@ class _TablesState extends ConsumerState<_Tables> {
     return GamePage(
       title: words.titleNearby,
       onBack: AppNavigation.of(context).back,
+      // Looks round from the start.
+      onRefresh: () async => ref
+        ..invalidate(nearbyAccessProvider)
+        ..invalidate(nearbyTablesProvider),
       dock: ActionDock(
         child: DockButton(
           label: words.nearbyOpen,
