@@ -35,10 +35,8 @@ class InventoryScreen extends ConsumerWidget {
       onRefresh: () => refreshAll(ref),
       child: progress == null
           ? const LoadingArea(height: 184)
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Space.x14,
-              children: [
+          : LongColumn.of(
+              [
                 FeltHeading(
                   words.storeLuckyBoxes,
                   icon: GameIcons.gift,
@@ -59,6 +57,8 @@ class InventoryScreen extends ConsumerWidget {
                 _Items(progress),
                 for (final kind in LookKind.values) _Kind(kind),
               ],
+              step: 5,
+              spacing: Space.x14,
             ),
     );
   }

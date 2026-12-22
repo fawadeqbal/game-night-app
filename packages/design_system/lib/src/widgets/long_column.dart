@@ -8,15 +8,32 @@ class LongColumn extends StatefulWidget {
     required this.count,
     required this.builder,
     this.spacing = 0,
+    this.step = usualStep,
     super.key,
   });
+
+  /// Of lines that are known already.
+  LongColumn.of(
+    List<Widget> children, {
+    double spacing = 0,
+    int step = usualStep,
+    Key? key,
+  }) : this(
+         count: children.length,
+         builder: (_, at) => children[at],
+         spacing: spacing,
+         step: step,
+         key: key,
+       );
 
   final int count;
   final IndexedWidgetBuilder builder;
   final double spacing;
 
   /// Made at a time.
-  static const step = 16;
+  final int step;
+
+  static const usualStep = 16;
 
   @override
   State<LongColumn> createState() => _LongColumnState();
@@ -26,7 +43,7 @@ class _LongColumnState extends State<LongColumn> {
   /// How far below the screen there is always something, in screens.
   static const _ahead = 1.0;
 
-  int _made = LongColumn.step;
+  late int _made = widget.step;
   ScrollPosition? _position;
 
   @override
@@ -51,7 +68,7 @@ class _LongColumnState extends State<LongColumn> {
       if (!position.hasContentDimensions) return;
       if (position.extentAfter > position.viewportDimension * _ahead) return;
     }
-    setState(() => _made += LongColumn.step);
+    setState(() => _made += widget.step);
     _lookSoon();
   }
 

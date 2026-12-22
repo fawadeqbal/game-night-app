@@ -40,8 +40,13 @@ void main() {
     );
     await tester.tap(find.byType(GameButton), warnIfMissed: false);
     expect(
-      tester.widget<Opacity>(find.byType(Opacity)).opacity,
-      DisabledLook.opacity,
+      tester.widget<ColorFiltered>(find.byType(ColorFiltered)).colorFilter,
+      ColorFilter.matrix(
+        DisabledLook.saturate(
+          DisabledLook.saturation,
+          opacity: DisabledLook.opacity,
+        ),
+      ),
     );
   });
 

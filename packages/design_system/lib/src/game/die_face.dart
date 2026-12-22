@@ -1,5 +1,6 @@
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
+import 'package:gn_design_system/src/widgets/kept_paint.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Which of the 3×3 cells hold a pip, for each value (the web's `PIPS`).
@@ -31,7 +32,8 @@ class DieFace extends StatelessWidget {
   final DiceSkin skin;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
+  Widget build(BuildContext context) => KeptPaint(
+    id: (DieFace, value, lucky, skin),
     size: Size.square(size),
     painter: DieFacePainter(value: value, lucky: lucky, skin: skin),
   );

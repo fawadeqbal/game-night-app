@@ -167,6 +167,7 @@ export 'src/widgets/gap_above.dart';
 export 'src/widgets/icon_buttons.dart';
 export 'src/widgets/inset_highlight.dart';
 export 'src/widgets/invite_parts.dart';
+export 'src/widgets/kept_paint.dart';
 export 'src/widgets/long_column.dart';
 export 'src/widgets/looping.dart';
 export 'src/widgets/menu_tiles.dart';

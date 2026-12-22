@@ -81,6 +81,8 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     theme: GameTheme.build(ref.watch(boardProvider), Brightness.light),
     darkTheme: GameTheme.build(ref.watch(boardProvider), Brightness.dark),
     themeMode: ref.watch(modeProvider),
+    // At once, as on the web. Fading would build the whole app a dozen times.
+    themeAnimationStyle: AnimationStyle.noAnimation,
     locale: ref.watch(languageProvider) ?? widget.locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,

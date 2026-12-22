@@ -4,6 +4,7 @@ import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/big_button.dart';
 import 'package:gn_design_system/src/widgets/chips.dart';
 import 'package:gn_design_system/src/widgets/inset_highlight.dart';
+import 'package:gn_design_system/src/widgets/long_column.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -179,25 +180,25 @@ class TileGrid extends StatelessWidget {
   final int columns;
   final double gap;
 
+  /// Made at a time.
+  static const _rows = 4;
+
   @override
-  Widget build(BuildContext context) {
-    final rows = <Widget>[];
-    for (var i = 0; i < children.length; i += columns) {
-      rows.add(
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: gap,
-            children: [
-              for (var k = i; k < i + columns; k++)
-                Expanded(
-                  child: k < children.length ? children[k] : const SizedBox(),
-                ),
-            ],
-          ),
-        ),
-      );
-    }
-    return Column(mainAxisSize: MainAxisSize.min, spacing: gap, children: rows);
-  }
+  Widget build(BuildContext context) => LongColumn(
+    count: (children.length / columns).ceil(),
+    step: _rows,
+    spacing: gap,
+    builder: (context, row) => IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: gap,
+        children: [
+          for (var k = row * columns; k < (row + 1) * columns; k++)
+            Expanded(
+              child: k < children.length ? children[k] : const SizedBox(),
+            ),
+        ],
+      ),
+    ),
+  );
 }
