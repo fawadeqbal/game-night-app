@@ -6879,5 +6879,13 @@
   "accountDeleteForever": "Delete my account",
   "accountDeleteTap": "Tap again to delete for good",
   "accountDeleteAsk": "More about this, or ask us to do it",
-  "accountDeleteDone": "Your account is deleted."
+  "accountDeleteDone": "Your account is deleted.",
+  "drawRefused": "{name} said no to a draw. Play on!",
+  "@drawRefused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

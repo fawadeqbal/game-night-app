@@ -308,6 +308,15 @@ void main() {
       await wait(tester, 300);
       expect(fakes.moves.asked, ['accept']);
     });
+
+    testWidgets('and hears it when the answer is no', (tester) async {
+      await open(tester, _game(moves: _opening, also: {'draw': 0}));
+      fakes.rooms.current = _game(moves: _opening);
+      await fakes.room.refresh();
+      await wait(tester, 600);
+      expect(find.text('Sara said no to a draw. Play on!'), findsOneWidget);
+      await wait(tester, 5000);
+    });
   });
 
   testWidgets('a screen reader can play it', (tester) async {

@@ -25,9 +25,6 @@ class ScreenBar extends StatelessWidget {
 
   static const double height = 56;
 
-  /// The web frosts what scrolls under it. Blurring that anew in every
-  /// picture is the dearest thing on a screen, and shows next to nothing.
-  static const _cover = .96;
   static const _line = Color(0x14FFFFFF);
   static const _pressed = Color(0x24FFFFFF);
   static const _titleShadow = Shadow(
@@ -58,7 +55,9 @@ class ScreenBar extends StatelessWidget {
         4,
       ),
       decoration: BoxDecoration(
-        color: c.felt.withValues(alpha: _cover),
+        // The web frosts what scrolls under it. Blurring that anew in every
+        // picture is the dearest thing on a screen, so nothing shows through.
+        color: c.felt,
         border: const Border(bottom: BorderSide(color: _line)),
       ),
       child: Row(

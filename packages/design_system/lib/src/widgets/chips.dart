@@ -28,8 +28,12 @@ class AmountChip extends StatelessWidget {
     required this.amount,
     this.kind = AmountChipKind.coins,
     this.isSmall = false,
+    this.spokenLabel,
     super.key,
   });
+
+  /// Read out, such as "120 coins". In English when it is left out.
+  final String? spokenLabel;
 
   final int amount;
   final AmountChipKind kind;
@@ -52,7 +56,7 @@ class AmountChip extends StatelessWidget {
     final gem =
         kind == AmountChipKind.gems || kind == AmountChipKind.gemsOnLight;
     return Semantics(
-      label: '$amount ${gem ? 'gems' : 'coins'}',
+      label: spokenLabel ?? '$amount ${gem ? 'gems' : 'coins'}',
       excludeSemantics: true,
       child: Container(
         padding: isSmall

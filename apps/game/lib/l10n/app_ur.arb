@@ -2324,5 +2324,6 @@
   "accountDeleteForever": "میرا اکاؤنٹ ڈیلیٹ کریں",
   "accountDeleteTap": "ہمیشہ کے لیے ڈیلیٹ کرنے کو دوبارہ دبائیں",
   "accountDeleteAsk": "مزید جانیں، یا ہم سے کہیں",
-  "accountDeleteDone": "آپ کا اکاؤنٹ ڈیلیٹ ہو گیا۔"
+  "accountDeleteDone": "آپ کا اکاؤنٹ ڈیلیٹ ہو گیا۔",
+  "drawRefused": "{name} نے ڈرا سے انکار کر دیا۔ کھیل جاری رکھیں!"
 }
