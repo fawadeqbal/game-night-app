@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:gn_data/src/nearby/local_network.dart';
 import 'package:gn_data/src/nearby/socket_line.dart';
+import 'package:gn_data/src/nearby/table_card.dart';
 import 'package:gn_domain/gn_domain.dart';
 
 /// A table on the local network. Whoever connects is told at once what table
@@ -63,7 +64,7 @@ final class WifiStand implements NearbyStand {
     if (_waiting.length >= _mostOpen) return socket.destroy();
     final line = SocketLine(socket);
     _waiting.add(line);
-    line.send(cardOf(_table));
+    line.send(TableCard.write(_table));
     final first = await line.first.timeout(_patience, onTimeout: () => null);
     _waiting.remove(line);
     if (first == null || !_isOpen) return line.close();
@@ -86,42 +87,4 @@ final class WifiStand implements NearbyStand {
     unawaited(_lines.close());
     await _takeDown?.call();
   }
-
-  static NearbyNote cardOf(NearbyTable table) => {
-    't': 'table',
-    'id': table.id,
-    'v': table.version,
-    'host': table.hostName,
-    'game': table.game.id,
-    'players': table.players,
-    'places': table.places,
-    'playing': table.isPlaying,
-  };
-
-  /// Null when it isn't one, or has a game this app doesn't know.
-  static NearbyTable? tableOf(NearbyNote? card) => switch (card) {
-    {
-      't': 'table',
-      'id': final String id,
-      'v': final int version,
-      'host': final String host,
-      'game': final String game,
-      'players': final int players,
-      'places': final int places,
-      'playing': final bool isPlaying,
-    } =>
-      switch (GameKind.fromId(game)) {
-        final kind? => NearbyTable(
-          id: id,
-          version: version,
-          hostName: host,
-          game: kind,
-          players: players,
-          places: places,
-          isPlaying: isPlaying,
-        ),
-        null => null,
-      },
-    _ => null,
-  };
 }
