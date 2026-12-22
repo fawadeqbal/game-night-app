@@ -68,13 +68,34 @@ void main() {
         'tournament': 'Cup',
         'round': 2,
         'rounds': 3,
+        'format': 'league',
       },
     }).game('g1');
     expect(card.value?.moves, hasLength(1));
     expect(card.value?.match?.tournament, 'Cup');
+    expect(card.value?.match?.format, TournamentFormat.league);
   });
 
   test("a game that can't be seen is nothing, not an error", () async {
     expect((await answering(null).game('g1')).value, isNull);
+  });
+
+  test('how a game was set up, also before the server said so', () async {
+    for (final (name, mode, stake, expected, coins) in [
+      ('Friday', 'ranked', 0, RecordMode.ranked, 0),
+      ('Quick match', 'coins', 500, RecordMode.coins, 500),
+      ('Quick match · 100 coins', null, 0, RecordMode.coins, 100),
+      ('Quick match', null, 0, RecordMode.friendly, 0),
+      ('Ranked match', null, 0, RecordMode.ranked, 0),
+      ('Friday', null, 0, null, 0),
+    ]) {
+      final game = (await answering({
+        ..._game,
+        'room_name': name,
+        'mode': mode,
+        'stake': stake,
+      }).game('g1')).value!;
+      expect((game.mode, game.stake), (expected, coins), reason: name);
+    }
   });
 }

@@ -51,6 +51,7 @@ export 'src/game/turn_pill.dart';
 export 'src/history/game_row.dart';
 export 'src/history/history_parts.dart';
 export 'src/history/score_card.dart';
+export 'src/history/score_table.dart';
 export 'src/home/card_parts.dart';
 export 'src/home/continue_card.dart';
 export 'src/home/dock_colors.dart';

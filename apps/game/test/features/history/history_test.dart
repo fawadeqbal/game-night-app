@@ -5,6 +5,7 @@ import 'package:gn_testing/gn_testing.dart';
 
 import '../../support/fake_services.dart';
 import '../../support/history_samples.dart';
+import '../../support/looks.dart';
 import '../../support/pump_app.dart';
 
 void main() {
@@ -90,4 +91,16 @@ void main() {
     await start(tester);
     expect(find.textContaining('No finished games yet'), findsOne);
   });
+
+  for (final locale in const [Locale('en'), Locale('ur')]) {
+    testWidgets('large text on a small phone, $locale', (tester) async {
+      Look.small.wear(tester, fakes);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final app = await pumpApp(tester, fakes, locale: locale);
+      await app.open('/history');
+      expect(tester.takeException(), isNull);
+      expect(find.byType(GameRow), findsWidgets);
+    });
+  }
 }

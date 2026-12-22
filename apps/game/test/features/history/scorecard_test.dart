@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -6,6 +7,7 @@ import 'package:gn_testing/gn_testing.dart';
 
 import '../../support/fake_services.dart';
 import '../../support/history_samples.dart';
+import '../../support/looks.dart';
 import '../../support/pump_app.dart';
 import '../../support/saved_games.dart';
 
@@ -139,8 +141,8 @@ void main() {
   });
 
   testWidgets('leads to the replay', (tester) async {
+    Look.base.wear(tester, fakes);
     final app = await start(tester, webGame(GameKind.kat));
-    await tester.ensureVisible(find.text('Watch the replay'));
     await tester.tap(find.text('Watch the replay'));
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 100));
@@ -183,4 +185,21 @@ void main() {
     await app.open('/game/other');
     expect(find.text('Try again'), findsOne);
   });
+
+  for (final locale in const [Locale('en'), Locale('ur')]) {
+    for (final game in GameKind.values) {
+      testWidgets('large text on a small phone, ${game.id} $locale', (
+        tester,
+      ) async {
+        Look.small.wear(tester, fakes);
+        tester.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        fakes.history.record = webGame(game);
+        final app = await pumpApp(tester, fakes, locale: locale);
+        await app.open('/game/a-game');
+        expect(tester.takeException(), isNull);
+        expect(find.byType(StatGrid), findsOne);
+      });
+    }
+  }
 }
