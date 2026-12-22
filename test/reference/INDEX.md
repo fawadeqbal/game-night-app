@@ -187,6 +187,21 @@ A Flutter screen is done when its golden matches the `base` shot (and the others
 | `searching` | Looking for a player | [base](base/modes/searching.png) · [dark](dark/modes/searching.png) · [small](small/modes/searching.png) · [large](large/modes/searching.png) · [royal](royal/modes/searching.png) · [arcade](arcade/modes/searching.png) |
 | `searching-longer` | Still looking, timer running | [base](base/modes/searching-longer.png) · [dark](dark/modes/searching-longer.png) · [small](small/modes/searching-longer.png) · [large](large/modes/searching-longer.png) · [royal](royal/modes/searching-longer.png) · [arcade](arcade/modes/searching-longer.png) |
 
+## replay
+
+| State | What it shows | Shots |
+|---|---|---|
+| `carrom-paused` | Replay of carrom, paused after some moves | [base](base/replay/carrom-paused.png) · [dark](dark/replay/carrom-paused.png) · [small](small/replay/carrom-paused.png) · [large](large/replay/carrom-paused.png) · [royal](royal/replay/carrom-paused.png) · [arcade](arcade/replay/carrom-paused.png) |
+| `clip-countdown` | Clip: counting down before it plays | [base](base/replay/clip-countdown.png) · [dark](dark/replay/clip-countdown.png) · [small](small/replay/clip-countdown.png) · [large](large/replay/clip-countdown.png) · [royal](royal/replay/clip-countdown.png) · [arcade](arcade/replay/clip-countdown.png) |
+| `clip-done` | Clip: over, stop the recording | [base](base/replay/clip-done.png) · [dark](dark/replay/clip-done.png) · [small](small/replay/clip-done.png) · [large](large/replay/clip-done.png) · [royal](royal/replay/clip-done.png) · [arcade](arcade/replay/clip-done.png) |
+| `clip-playing` | Clip: the first rolls, with nothing to press | [base](base/replay/clip-playing.png) · [dark](dark/replay/clip-playing.png) · [small](small/replay/clip-playing.png) · [large](large/replay/clip-playing.png) · [royal](royal/replay/clip-playing.png) · [arcade](arcade/replay/clip-playing.png) |
+| `clip-setup` | Share a clip: speed and how to record the screen | [base](base/replay/clip-setup.png) · [dark](dark/replay/clip-setup.png) · [small](small/replay/clip-setup.png) · [large](large/replay/clip-setup.png) · [royal](royal/replay/clip-setup.png) · [arcade](arcade/replay/clip-setup.png) |
+| `double-six-paused` | Replay of double_six, paused after some moves | [base](base/replay/double-six-paused.png) · [dark](dark/replay/double-six-paused.png) · [small](small/replay/double-six-paused.png) · [large](large/replay/double-six-paused.png) · [royal](royal/replay/double-six-paused.png) · [arcade](arcade/replay/double-six-paused.png) |
+| `kat-paused` | Replay of kat, paused after some moves | [base](base/replay/kat-paused.png) · [dark](dark/replay/kat-paused.png) · [small](small/replay/kat-paused.png) · [large](large/replay/kat-paused.png) · [royal](royal/replay/kat-paused.png) · [arcade](arcade/replay/kat-paused.png) |
+| `not-available` | A game that has no saved moves | [base](base/replay/not-available.png) · [dark](dark/replay/not-available.png) · [small](small/replay/not-available.png) · [large](large/replay/not-available.png) · [royal](royal/replay/not-available.png) · [arcade](arcade/replay/not-available.png) |
+| `over` | Replay, at its end | [base](base/replay/over.png) · [dark](dark/replay/over.png) · [small](small/replay/over.png) · [large](large/replay/over.png) · [royal](royal/replay/over.png) · [arcade](arcade/replay/over.png) |
+| `snakes-paused` | Replay of snakes, paused after some moves | [base](base/replay/snakes-paused.png) · [dark](dark/replay/snakes-paused.png) · [small](small/replay/snakes-paused.png) · [large](large/replay/snakes-paused.png) · [royal](royal/replay/snakes-paused.png) · [arcade](arcade/replay/snakes-paused.png) |
+
 ## room
 
 | State | What it shows | Shots |

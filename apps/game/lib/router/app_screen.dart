@@ -40,6 +40,7 @@ enum AppScreen {
   history('/history'),
   game('/game', argument: true),
   replay('/replay', argument: true),
+  clip('/clip', argument: true),
 
   // Competing.
   tournaments(

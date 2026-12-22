@@ -165,6 +165,12 @@ final class CarromEngine implements GameEngine<CarromState, CarromStroke> {
   Played<CarromState> play(CarromState state, CarromStroke move) {
     final problem = _problem(state, move);
     if (problem != null) throw IllegalMove(problem);
+    return record(state, move);
+  }
+
+  /// [move] as someone already played it, wherever the striker lay. The web
+  /// app and the server let it start on a piece.
+  Played<CarromState> record(CarromState state, CarromStroke move) {
     final CarromState(:game, turn: seat!, :order) = state;
     final isPass = move.shot == null;
     final (game: after, :verdict, :left) = isPass

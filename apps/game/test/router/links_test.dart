@@ -18,7 +18,7 @@ void main() {
     '/club/6f1c2a1e-0000-4000-8000-000000000000':
         '/club/6f1c2a1e-0000-4000-8000-000000000000',
     '/daily': '/activities/daily',
-    '/clip/42': '/replay/42',
+    '/clip/42': '/clip/42',
     '/quick/ranked': '/ranked',
     '/quick/ludo': '/quick/ludo',
     '/friends/extra': '/friends',

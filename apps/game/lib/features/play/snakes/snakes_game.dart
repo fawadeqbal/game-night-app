@@ -34,7 +34,7 @@ final class SnakesGame implements PlayGame {
   bool get isThrown => true;
 
   @override
-  Duration timeFor(RoomEvent move) =>
+  Duration timeFor(RoomEvent move, {bool isReplay = false}) =>
       SnakesWalk(SnakesRoll.fromMap(move.data)).total;
 
   @override

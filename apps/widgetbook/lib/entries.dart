@@ -10,6 +10,7 @@ import 'package:gn_widgetbook/use_cases/lobby.dart';
 import 'package:gn_widgetbook/use_cases/menu.dart';
 import 'package:gn_widgetbook/use_cases/play.dart';
 import 'package:gn_widgetbook/use_cases/radii.dart';
+import 'package:gn_widgetbook/use_cases/replay.dart';
 import 'package:gn_widgetbook/use_cases/results.dart';
 import 'package:gn_widgetbook/use_cases/settings.dart';
 import 'package:gn_widgetbook/use_cases/setup.dart';
@@ -79,6 +80,15 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Game', 'Kat board', katBoardUseCase, height: 420),
   const CatalogEntry('Game', 'Carrom board', carromBoardUseCase, height: 420),
   const CatalogEntry('Game', 'Carrom rail', carromRailUseCase, height: 120),
+  const CatalogEntry('Game', 'Replay bar', replayBarUseCase, height: 330),
+  const CatalogEntry('Game', 'Replay mark', replayMarkUseCase, height: 230),
+  const CatalogEntry('Game', 'Clip covers', clipCoversUseCase, height: 380),
+  const CatalogEntry(
+    'Setup',
+    'Numbered steps',
+    numberedStepsUseCase,
+    height: 280,
+  ),
   const CatalogEntry('Game', 'Round card', roundCardUseCase, height: 420),
   const CatalogEntry('Game', 'Game chip', gameChipUseCase, height: 160),
   const CatalogEntry('Game', 'HintPill', hintPillUseCase, height: 180),
