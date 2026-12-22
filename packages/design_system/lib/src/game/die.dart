@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:gn_design_system/src/game/die_face.dart';
 import 'package:gn_design_system/src/game/die_sheet.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
+import 'package:gn_design_system/src/looks/look_art.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -201,6 +202,8 @@ class _DieState extends State<Die> with TickerProviderStateMixin {
               final hop = _settle.isAnimating
                   ? _hop(_settle.value, motion.dieHopCurve)
                   : 0.0;
+              final isLit =
+                  widget.isLit ?? (!widget.rolling && widget.value == 6);
               return CustomPaint(
                 painter: DiePainter(
                   turn: dieTurn(x, y, z),
@@ -208,7 +211,13 @@ class _DieState extends State<Die> with TickerProviderStateMixin {
                   hop: hop,
                   below: widget.shadow,
                   skin: widget.skin,
-                  lucky: widget.isLit ?? (!widget.rolling && widget.value == 6),
+                  lucky: isLit,
+                  // It comes up once the die lies still.
+                  shine: !isLit
+                      ? 0
+                      : _settle.isAnimating
+                      ? ((_settle.value - .8) / .2).clamp(0, 1)
+                      : 1,
                 ),
               );
             },
@@ -221,14 +230,19 @@ class _DieState extends State<Die> with TickerProviderStateMixin {
 
 /// Paints the cube turned by [turn], [hop] px up, over its shadow.
 class DiePainter extends CustomPainter {
-  const DiePainter({
+  DiePainter({
     required this.turn,
     this.hop = 0,
     this.lucky = false,
     this.below = onFelt,
     this.skin = DiceSkin.classic,
     this.sharpness,
-  });
+    this.shine = 0,
+  }) : super(
+         repaint: skin.isPicture
+             ? Listenable.merge([skin.art, skin.shine])
+             : null,
+       );
 
   static const onFelt = (26.0, 18.0);
 
@@ -244,12 +258,30 @@ class DiePainter extends CustomPainter {
   /// that moves needs. Without it they are painted here.
   final double? sharpness;
 
+  /// How much of the light round a premium die there is, from 0 to 1.
+  final double shine;
+
+  /// How far that light reaches, for a die of 1.
+  static const _shineReach = 1.85;
+
   static const shadow = Color(0x59000000);
 
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.width;
     final h = s / 2;
+    if (shine > 0) {
+      if (skin.shine?.image case final light?) {
+        canvas.drawImageRect(
+          light,
+          wholeOf(light),
+          Rect.fromCircle(center: Offset(h, h + hop), radius: h * _shineReach),
+          Paint()
+            ..filterQuality = FilterQuality.medium
+            ..color = shadow.withValues(alpha: shine),
+        );
+      }
+    }
     final view = Matrix4.identity()
       ..translateByDouble(h, h + hop, 0, 1)
       ..multiply(turn);
@@ -317,5 +349,6 @@ class DiePainter extends CustomPainter {
       old.lucky != lucky ||
       old.skin != skin ||
       old.sharpness != sharpness ||
+      old.shine != shine ||
       old.below != below;
 }

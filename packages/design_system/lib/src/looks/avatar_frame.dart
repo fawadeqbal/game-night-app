@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/looks/look_art.dart';
 import 'package:gn_design_system/src/widgets/kept_paint.dart';
 import 'package:gn_design_system/src/widgets/looping.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,13 +38,17 @@ enum AvatarFrame {
     isAlive: true,
   ),
   loyal([Color(0xFF2EC4B6)]),
-  champion([Color(0xFFFFC94D)], outer: Color(0xFFC42A40));
+  champion([Color(0xFFFFC94D)], outer: Color(0xFFC42A40)),
+  onyx([Color(0xFFE7BB5C)], outer: Color(0xFF17151B), isPicture: true),
+  mughal([Color(0xFFF3EFE6)], outer: Color(0xFFD8A93A), isPicture: true),
+  truck([Color(0xFFFFC415)], outer: Color(0xFFC8142A), isPicture: true);
 
   const AvatarFrame(
     this._colors, {
     this.glow,
     this.outer,
     this.isAlive = false,
+    this.isPicture = false,
   });
 
   /// The one with [id]. None for one this version doesn't know.
@@ -58,6 +63,11 @@ enum AvatarFrame {
 
   /// Turns on a big avatar.
   final bool isAlive;
+
+  /// A premium one, which is a picture. Its colours show until it is read.
+  final bool isPicture;
+
+  LookArt? get art => isPicture ? LookArt.of(name, 'frame') : null;
 }
 
 /// Draws a [frame] around [child], outside of its box as the web does, so
@@ -97,7 +107,8 @@ class FramedAvatar extends StatelessWidget {
     // The glow stands still, also where the ring turns.
     return KeptPaint(
       id: (AvatarFrame, frame, isTurning ? null : gap),
-      reach: _reach,
+      reach: math.max(_reach, size * (_ArtFrame.share - 1) / 2 + 1),
+      art: frame.art,
       painter: isTurning
           ? _GlowPainter(frame)
           : _FramePainter(frame, gap: gap, hasGlow: true),
@@ -107,6 +118,11 @@ class FramedAvatar extends StatelessWidget {
 
   /// With room for the glow.
   static const double _reach = 24;
+}
+
+abstract final class _ArtFrame {
+  /// How much bigger a frame's picture is than the avatar in it.
+  static const share = 520 / 344;
 }
 
 /// Of the gap and of each ring. A little thinner around the smallest ones.
@@ -155,6 +171,15 @@ class _FramePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final radius = size.shortestSide / 2;
+    if (frame.art?.image case final art?) {
+      canvas.drawImageRect(
+        art,
+        wholeOf(art),
+        Rect.fromCircle(center: center, radius: radius * _ArtFrame.share),
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+      return;
+    }
     final width = _widthOf(radius);
     final ring = Rect.fromCircle(center: center, radius: radius + width * 2);
     if (hasGlow) _GlowPainter(frame).paint(canvas, size);

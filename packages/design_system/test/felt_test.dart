@@ -17,7 +17,8 @@ Future<Uint8List> _rgba(ui.Image image) async =>
     (await image.toByteData())!.buffer.asUint8List();
 
 void main() {
-  for (final board in Board.values) {
+  // The premium boards are only in this app.
+  for (final board in Board.values.where((board) => board.table == null)) {
     for (final mode in Brightness.values) {
       final name = '${board.name}_${mode.name}';
       testWidgets('$name felt matches the web', (tester) async {

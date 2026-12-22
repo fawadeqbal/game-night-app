@@ -207,7 +207,7 @@ final class CarromGameScreen implements PlayGame {
   Widget get backdrop => const CarromTable();
 
   @override
-  Color backdropColor(GameColors colors) => CarromColors.tableGap;
+  Color backdropColor(GameColors colors) => CarromTable.gapOn(colors);
 
   @override
   Widget? chip(PlayTable table) => CarromQueenChip(table);

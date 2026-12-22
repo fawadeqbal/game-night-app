@@ -21,6 +21,9 @@ Map<String, Map<String, int>> _web() {
   };
 }
 
+/// The premium boards are only in this app.
+final _boards = Board.values.where((board) => board.table == null);
+
 Map<String, int> _flutter(Board board, GameColors c) => {
   'felt': c.felt.toARGB32(),
   'felt2': c.felt2.toARGB32(),
@@ -59,10 +62,10 @@ void main() {
   final web = _web();
 
   test('the fixture covers all 12 boards in both modes', () {
-    expect(web.length, Board.values.length * 2);
+    expect(web.length, _boards.length * 2);
   });
 
-  for (final board in Board.values) {
+  for (final board in _boards) {
     for (final mode in Brightness.values) {
       final key = '${board.name}/${mode.name}';
       test('$key matches the web, token by token', () {

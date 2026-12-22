@@ -22,6 +22,8 @@ dev_dependencies:
   gn_testing: any
 
 flutter:
+  assets:
+    - assets/looks/
   fonts:
     - family: LilitaOne
       fonts:

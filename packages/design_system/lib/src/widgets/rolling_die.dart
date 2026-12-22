@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:gn_design_system/src/game/die_face.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/looks/worn_dice.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
@@ -44,7 +45,8 @@ class RollingDie extends StatelessWidget {
 }
 
 class _DiePainter extends CustomPainter {
-  _DiePainter(this.turn, this.skin) : super(repaint: turn);
+  _DiePainter(this.turn, this.skin)
+    : super(repaint: Listenable.merge([turn, skin.art]));
 
   final Animation<double> turn;
   final DiceSkin skin;
@@ -80,7 +82,12 @@ class _DiePainter extends CustomPainter {
       ..translate(die / 2, grid.height / 2 - up * _hop)
       ..drawRRect(shape.shift(shadow.offset), shadow.toPaint())
       ..rotate(round * 2 * math.pi)
-      ..clipRRect(shape)
+      ..clipRRect(shape);
+    if (skin.art?.image case final faces?) {
+      DieFacePainter.drawArt(canvas, faces, 5, box);
+      return;
+    }
+    canvas
       ..drawRect(box, skin.paintFor(box))
       ..drawPath(
         Path.combine(
