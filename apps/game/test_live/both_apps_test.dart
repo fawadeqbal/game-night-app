@@ -52,9 +52,11 @@ void main() {
     WidgetTester tester,
     Finder what, {
     int seconds = 30,
+    WebPlayer? from,
   }) async {
     for (var i = 0; i < seconds * 5; i++) {
       if (what.evaluate().isNotEmpty) return;
+      if (from?.problem case final problem?) fail('In the web app: $problem');
       await tester.pump(const Duration(milliseconds: 200));
     }
     final words = tester.widgetList<Text>(find.byType(Text));
@@ -105,7 +107,7 @@ void main() {
     web = await WebPlayer.join(sara, code);
     addTearDown(web.close);
     final go = find.text('Start game with 2 players');
-    await until(tester, go);
+    await until(tester, go, seconds: 60, from: web);
     await tester.tap(go);
     final mine = await play(tester, 'app-host-result');
     expectSame(mine, await web.ending);
