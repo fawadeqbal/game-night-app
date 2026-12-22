@@ -25,6 +25,24 @@ void accountContracts() {
     return result;
   }
 
+  test('a phone says what it is, but nobody reads it back', () async {
+    final database = LocalDatabase.inMemory();
+    addTearDown(database.close);
+    final devices = SupabaseDevicesRepository(
+      sara.backend,
+      SettingsStore(database),
+      () async => const DeviceFacts(
+        platform: DevicePlatform.android,
+        model: 'SM-A546E',
+        screen: (1080, 2340),
+        memory: 7500,
+      ),
+    );
+    expect(await devices.tell(), isA<Ok<void>>());
+    final seen = await sara.backend.rpc('admin_devices_list', decode: (v) => v);
+    expect(seen, isA<Err<Object?>>());
+  });
+
   test('whoever is online was here, so the clean-up keeps them', () async {
     Future<Object?> lastSeen() async => (await sara.backend.client
         .from('player_progress')
