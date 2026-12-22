@@ -1,0 +1,151 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/services.dart';
+import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/room/lobby_screen.dart';
+import 'package:game_night/features/room/room_news.dart';
+import 'package:game_night/features/room/room_session.dart';
+import 'package:game_night/features/shell/closed_screens.dart';
+import 'package:game_night/l10n/failure_words.dart';
+import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/router/app_screen.dart';
+import 'package:game_night/router/navigation.dart';
+import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
+
+/// A room from its lobby to its results. The room itself says which of them is
+/// on, so every player moves on together.
+class RoomScreen extends ConsumerStatefulWidget {
+  const RoomScreen(this.code, {super.key});
+
+  final String code;
+
+  @override
+  ConsumerState<RoomScreen> createState() => _RoomScreenState();
+}
+
+class _RoomScreenState extends ConsumerState<RoomScreen> {
+  late final StreamSubscription<RoomUpdate> _news;
+  final _reporter = RoomReporter();
+
+  @override
+  void initState() {
+    super.initState();
+    _news = ref.read(roomProvider(widget.code).notifier).updates.listen(_tell);
+    // Known by the time someone wants to add one.
+    ref.listenManual(botsProvider, (_, _) {});
+  }
+
+  void _tell(RoomUpdate update) {
+    final me = ref.read(accountProvider)?.id;
+    if (!mounted || me == null) return;
+    final text = _reporter.about(
+      update,
+      words: AppLocalizations.of(context),
+      userId: me,
+    );
+    if (text != null) ref.read(toastsProvider.notifier).show(text);
+  }
+
+  @override
+  void dispose() {
+    unawaited(_news.cancel());
+    super.dispose();
+  }
+
+  void _onEnd(RoomEnd? end) {
+    final navigation = AppNavigation.of(context);
+    switch (end) {
+      case RoomEnd.notJoined:
+        navigation.replace(AppScreen.join.location(widget.code));
+      case RoomEnd.left:
+        navigation.home();
+      default:
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = roomProvider(widget.code);
+    ref.listen(provider.select((room) => room.end), (_, end) => _onEnd(end));
+    final words = AppLocalizations.of(context);
+    final room = ref.watch(provider);
+    return switch (room) {
+      RoomView(end: RoomEnd.notJoined || RoomEnd.left) => _opening(words),
+      RoomView(:final end?) => _RoomEnded(widget.code, end),
+      RoomView(:final snapshot?) => _open(snapshot.room),
+      RoomView(:final failure?) => ClosedScreen(
+        bar: words.titleRoom,
+        title: words.roomNotOpened,
+        body: words.problem(failure),
+        buttons: [
+          GameButton(
+            label: words.tryAgain,
+            kind: GameButtonKind.gold,
+            onPressed: () => ref.read(provider.notifier).refresh(),
+          ),
+        ],
+      ),
+      _ => _opening(words),
+    };
+  }
+
+  /// Each part of a room takes its line here when it is built.
+  Widget _open(Room room) => switch (room.status) {
+    RoomStatus.lobby when room.kind == RoomKind.casual => LobbyScreen(
+      widget.code,
+    ),
+    _ => const NotReadyScreen(AppScreen.room),
+  };
+
+  Widget _opening(AppLocalizations words) => GamePage(
+    title: words.titleRoom,
+    onBack: AppNavigation.of(context).back,
+    centered: true,
+    child: LoadingDice(words.openingRoom(widget.code)),
+  );
+}
+
+class _RoomEnded extends StatelessWidget {
+  const _RoomEnded(this.code, this.end);
+
+  final String code;
+  final RoomEnd end;
+
+  @override
+  Widget build(BuildContext context) {
+    final words = AppLocalizations.of(context);
+    final navigation = AppNavigation.of(context);
+    return ClosedScreen(
+      bar: words.titleRoom,
+      title: words.roomClosed,
+      body: switch (end) {
+        RoomEnd.closedAfterGame => words.roomClosedAfterGame(code),
+        RoomEnd.removed => words.roomRemovedBody,
+        _ => words.roomClosedBody(code),
+      },
+      buttons: [
+        if (end == RoomEnd.closedAfterGame)
+          GameButton(
+            label: words.myGames,
+            kind: GameButtonKind.gold,
+            onPressed: () => navigation.open(AppScreen.history.path),
+          )
+        else
+          GameButton(
+            label: words.goHome,
+            kind: GameButtonKind.gold,
+            onPressed: navigation.home,
+          ),
+        GameButton(
+          label: words.titleNewRoom,
+          kind: GameButtonKind.secondary,
+          fullWidth: true,
+          onPressed: () => navigation.replace(AppScreen.play.path),
+        ),
+      ],
+    );
+  }
+}

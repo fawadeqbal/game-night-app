@@ -2,6 +2,7 @@ import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/src/game_kind.dart';
 import 'package:gn_domain/src/rooms/game_rules.dart';
 import 'package:gn_domain/src/rooms/room.dart';
+import 'package:gn_domain/src/rooms/room_bots.dart';
 import 'package:gn_domain/src/rooms/room_channel.dart';
 
 /// What the server answers when a phone says its board is ready.
@@ -48,6 +49,9 @@ abstract interface class RoomsRepository {
   });
 
   Future<Result<List<OpenRoom>>> open({GameKind? game});
+
+  /// The bots a host can add with [addBot].
+  Future<Result<RoomBots>> bots();
 
   // The host's choices, in the lobby.
   Future<Result<void>> rename(String roomId, String name);

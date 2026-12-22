@@ -125,3 +125,14 @@ Ongoing ongoingRoomFromRow(Json row) => Ongoing.room(
   status: _status(row),
   kind: _kind(row),
 );
+
+/// Without its [config] nobody can add a bot, but those in a room are known.
+RoomBots botsFromRows(List<Json> bots, Json? config) => RoomBots(
+  ids: {for (final bot in bots) bot.text('user_id')},
+  games: {
+    if (config != null && config.flag('enabled'))
+      for (final id in config['games']! as List<Object?>)
+        ?GameKind.fromId('$id'),
+  },
+  mostPerRoom: config?.integer('max_per_room') ?? 0,
+);

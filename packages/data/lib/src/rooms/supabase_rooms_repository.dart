@@ -106,6 +106,15 @@ final class SupabaseRoomsRepository implements RoomsRepository {
   );
 
   @override
+  Future<Result<RoomBots>> bots() => _backend.guard(() async {
+    final (bots, config) = await (
+      _backend.client.from('bot_settings').select('user_id'),
+      _backend.client.from('bot_config').select().maybeSingle(),
+    ).wait;
+    return botsFromRows(bots, config);
+  });
+
+  @override
   Future<Result<void>> rename(String roomId, String name) =>
       _run('room_rename', roomId, {'p_name': name});
 

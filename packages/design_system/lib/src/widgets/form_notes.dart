@@ -143,3 +143,39 @@ class SmallNote extends StatelessWidget {
         .copyWith(color: GameColors.of(context).muted),
   );
 }
+
+/// `.pubtag` and `.stnote`: something that is so, with an icon in front.
+class IconNote extends StatelessWidget {
+  const IconNote({required this.text, this.icon, super.key});
+
+  final Widget? icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = GameColors.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Space.x8,
+      children: [
+        if (icon case final icon?)
+          ExcludeSemantics(
+            child: IconTheme.merge(
+              data: IconThemeData(color: c.ink, size: 18),
+              child: icon,
+            ),
+          ),
+        Expanded(
+          child: Text(
+            text,
+            style: GameType.body(
+              FontSizes.body,
+              weight: GameFonts.extraBold,
+              height: 1.45,
+            ).copyWith(color: c.ink),
+          ),
+        ),
+      ],
+    );
+  }
+}

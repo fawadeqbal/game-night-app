@@ -70,6 +70,33 @@ void main() {
     });
   });
 
+  test('knows the bots and the games they play', () async {
+    Future<RoomBots?> bots({required bool enabled}) async => (await answering(
+      (table) => table == 'bot_config'
+          ? {
+              'enabled': enabled,
+              'games': ['double_six', 'chess'],
+              'max_per_room': 3,
+            }
+          : [
+              {'user_id': 'b1'},
+              {'user_id': 'b2'},
+            ],
+    ).bots()).value;
+
+    expect(
+      await bots(enabled: true),
+      const RoomBots(
+        ids: {'b1', 'b2'},
+        games: {GameKind.doubleSix},
+        mostPerRoom: 3,
+      ),
+    );
+    final off = await bots(enabled: false);
+    expect(off?.games, isEmpty);
+    expect(off?.isBot('b1'), isTrue);
+  });
+
   test('loads a room with its players and newest move', () async {
     final rooms = answering(
       (_) => [

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:game_night/app/services.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
+import 'package:game_night/bootstrap/phone_sharing.dart';
 import 'package:game_night/bootstrap/secure_session_store.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
@@ -28,6 +29,7 @@ Future<Services> liveServices(CrashReporter crash) async {
   final sync = PlayerSync(backend);
   final engine = sync.engine(auth, connectivity)..start();
   final clock = ServerClock(backend);
+  final rooms = SupabaseRoomsRepository(backend);
   return Services(
     auth: auth,
     config: SupabaseConfigRepository(backend),
@@ -39,13 +41,15 @@ Future<Services> liveServices(CrashReporter crash) async {
     rewards: SupabaseRewardsRepository(backend),
     online: SupabaseOnlineRepository(backend, clock),
     matchmaking: SupabaseMatchmakingRepository(backend),
-    rooms: SupabaseRoomsRepository(backend),
+    rooms: rooms,
+    roomChannels: SupabaseRoomChannels(backend, rooms),
     ongoing: SupabaseOngoingRepository(backend),
     outbox: sync.outbox,
     settings: settings,
     saved: await settings.all(),
     connectivity: connectivity,
     clock: clock,
+    sharing: const PhoneSharing(),
     keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
     refresh: () async {
       await (clock.sync(), engine.syncStale()).wait;
