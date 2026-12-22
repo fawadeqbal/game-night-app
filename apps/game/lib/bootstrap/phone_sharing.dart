@@ -30,12 +30,15 @@ final class PhoneSharing implements Sharing {
 
   /// This address opens the app where it is installed, and its page elsewhere.
   @override
-  Future<bool> whatsApp(String text) async {
+  Future<bool> whatsApp(String text) =>
+      _open(Uri.https('wa.me', '/', {'text': text}));
+
+  @override
+  Future<bool> page(Uri address) => _open(address);
+
+  Future<bool> _open(Uri address) async {
     try {
-      return await launchUrl(
-        Uri.https('wa.me', '/', {'text': text}),
-        mode: LaunchMode.externalApplication,
-      );
+      return await launchUrl(address, mode: LaunchMode.externalApplication);
     } on PlatformException {
       return false;
     }

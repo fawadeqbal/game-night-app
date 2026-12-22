@@ -62,6 +62,10 @@ final class FakeAuth extends Fake implements AuthRepository {
   }
 
   @override
+  Future<Result<void>> deleteAccount({String? photo}) =>
+      _answer('delete $photo', () => account.value = null);
+
+  @override
   Future<Result<void>> sendCode(String email) => _answer('code $email', () {});
 
   @override

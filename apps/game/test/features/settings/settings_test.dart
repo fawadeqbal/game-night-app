@@ -237,4 +237,44 @@ void main() {
     await tap(tester, choice('Graphics', 'Automatic'));
     expect(isLight(), isFalse);
   });
+
+  group('deleting the account', () {
+    testWidgets('says what goes, and asks twice', (tester) async {
+      await open(tester);
+      await tap(tester, find.text('Delete account'));
+      expect(find.textContaining('deleted for good'), findsOneWidget);
+      await tap(tester, find.text('Delete my account'));
+      expect(fakes.auth.calls, isEmpty);
+      await tap(tester, find.text('Tap again to delete for good'));
+      expect(fakes.auth.calls.single, startsWith('delete '));
+      expect(find.text('Delete your account?'), findsNothing);
+      expect(find.text('Your account is deleted.'), findsOneWidget);
+    });
+
+    testWidgets('a refusal keeps everything and says why', (tester) async {
+      await open(tester);
+      fakes.auth.failure = RuleFailure.fromMessage(
+        'You are still in a tournament.',
+      );
+      await tap(tester, find.text('Delete account'));
+      await tap(tester, find.text('Delete my account'));
+      await tap(tester, find.text('Tap again to delete for good'));
+      expect(find.text('You are still in a tournament.'), findsOneWidget);
+      expect(fakes.auth.current, isNotNull);
+    });
+
+    testWidgets('the page on the website is one tap away', (tester) async {
+      await open(tester);
+      await tap(tester, find.text('Delete account'));
+      await tap(tester, find.text('More about this, or ask us to do it'));
+      expect(fakes.sharing.done.single, endsWith('/delete-account/'));
+    });
+  });
+
+  testWidgets('a phone without a browser is told the address', (tester) async {
+    fakes.sharing.hasBrowser = false;
+    await open(tester);
+    await tap(tester, find.text('Privacy policy'));
+    expect(find.textContaining('play.fawadiqbal.dev/privacy/'), findsOneWidget);
+  });
 }
