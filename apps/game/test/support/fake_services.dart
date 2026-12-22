@@ -490,6 +490,7 @@ final class FakeServices {
 
   /// The phones around, and the lines between them.
   PretendAir nearby = PretendAir();
+  final bump = PretendBump();
   final sharing = FakeSharing();
   final photos = FakePhotos();
   final sounds = FakeSounds();
@@ -524,6 +525,7 @@ final class FakeServices {
     roomChannels: room,
     moves: moves,
     nearby: nearby,
+    proximity: bump,
     sharing: sharing,
     photos: photos,
     sounds: sounds,

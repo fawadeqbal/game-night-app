@@ -55,6 +55,9 @@ final class Motion {
   /// A swiped card settling in the middle: .3 s, ease-out.
   Duration get swipe => _d(300);
 
+  /// Two players sliding in from the sides until they touch: .5 s.
+  Duration get meet => _d(500);
+
   /// Breathing glows (the active seat's halo, the roll button): one
   /// breath in and out.
   Duration get seatHalo => hasExtras ? _d(1600) : Duration.zero;

@@ -1,8 +1,10 @@
 import CoreBluetooth
+import CoreMotion
 import Flutter
 
 /// Bluetooth for `phone_close_radio.dart`: this phone shows a code, sees the
-/// codes of others and how strong they are, and hands them a few bytes.
+/// codes of others and how strong they are, and hands them a few bytes. It also
+/// feels when the phone is knocked.
 ///
 /// It decides nothing. `CloseRadio.kt` does the same on Android, and the two
 /// understand each other: an iPhone can only show its code as a name.
@@ -25,6 +27,7 @@ final class CloseRadio: NSObject {
   private var hasDoor = false
   private var phones: [String: CBPeripheral] = [:]
   private var links: [UUID: Link] = [:]
+  private let knocks = Knocks()
 
   /// The way to another phone. Opens with the first bytes and stays.
   private final class Link {
@@ -114,6 +117,7 @@ final class CloseRadio: NSObject {
     wake()
     show()
     look()
+    knocks.start { [weak self] in self?.sink?(["what": "knocked"]) }
   }
 
   private func look() {
@@ -151,6 +155,7 @@ final class CloseRadio: NSObject {
 
   private func rest() {
     code = nil
+    knocks.stop()
     starting?(CloseRadio.failure("stopped"))
     starting = nil
     for phone in phones.values {
@@ -309,5 +314,39 @@ extension CloseRadio: CBPeripheralManagerDelegate {
       }
     }
     peripheral.respond(to: first, withResult: .success)
+  }
+}
+
+/// A knock is over in a moment: the push on the phone changes a lot from one
+/// look to the next. Walking and turning a phone change it slowly.
+private final class Knocks {
+  /// In g, as on Android.
+  private static let hard = 0.7
+  /// The same knock shakes the phone for a while.
+  private static let rest: TimeInterval = 0.7
+
+  private let motion = CMMotionManager()
+  private var last: CMAcceleration?
+  private var restUntil: TimeInterval = 0
+
+  func start(_ onKnock: @escaping () -> Void) {
+    guard motion.isAccelerometerAvailable, !motion.isAccelerometerActive else { return }
+    motion.accelerometerUpdateInterval = 0.01
+    motion.startAccelerometerUpdates(to: .main) { [weak self] look, _ in
+      guard let self, let look else { return }
+      let now = look.acceleration
+      defer { self.last = now }
+      guard let last = self.last, look.timestamp >= self.restUntil else { return }
+      let jump = max(abs(now.x - last.x), abs(now.y - last.y), abs(now.z - last.z))
+      guard jump >= Knocks.hard else { return }
+      self.restUntil = look.timestamp + Knocks.rest
+      onKnock()
+    }
+  }
+
+  func stop() {
+    motion.stopAccelerometerUpdates()
+    last = nil
+    restUntil = 0
   }
 }

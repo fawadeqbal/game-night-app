@@ -51,6 +51,10 @@ abstract interface class ProximityFinder {
   /// What phones say with [tell]. Only those that are close are heard.
   Stream<(ClosePhone, NearbyNote)> get notes;
 
+  /// Phones that were knocked against this one: both felt it at the same
+  /// moment. That finds the right one when several are close.
+  Stream<ClosePhone> get bumps;
+
   /// Whether it arrived.
   Future<bool> tell(ClosePhone phone, NearbyNote note);
 }

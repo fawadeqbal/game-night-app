@@ -101,7 +101,7 @@ final class _Phone {
     finder = BluetoothFinder(
       radio,
       clock: _Clock(air.time),
-      chance: Random(card.userId.length),
+      chance: Random(Object.hashAll(card.userId.codeUnits)),
     );
     listening = finder.around(card).listen((result) {
       switch (result) {
@@ -112,6 +112,7 @@ final class _Phone {
       }
     });
     finder.notes.listen((note) => heard.add((note.$1.card.name, note.$2)));
+    finder.bumps.listen((phone) => bumped.add(phone.card.userId));
   }
 
   final _Radio radio;
@@ -121,6 +122,9 @@ final class _Phone {
   List<ClosePhone>? phones;
   Failure? problem;
   final heard = <(String, NearbyNote)>[];
+  final bumped = <String>[];
+
+  void knock() => radio.events_.add(const CloseKnocked());
 
   Iterable<String> get names => phones!.map((phone) => phone.card.name);
 }
@@ -217,6 +221,47 @@ void main() {
       air.pass(_second * 2);
       expect(sara.heard.map((note) => note.$1), [_ali.name, _ali.name]);
       expect(sara.heard.map((note) => note.$2['say']), [long, 'two']);
+    });
+  });
+
+  test('two pairs that bump in one room each get the right partner', () {
+    inAir((air) {
+      final [ali, sara, omar, zoya] = [
+        for (final id in ['ali', 'sara', 'omar', 'zoya'])
+          _Phone(air, CloseCard(userId: id, name: id)),
+      ];
+      air.pass(_second * 3);
+      expect(ali.phones, hasLength(3));
+      ali.knock();
+      air.time.elapse(const Duration(milliseconds: 60));
+      sara.knock();
+      air.time.elapse(const Duration(milliseconds: 500));
+      omar.knock();
+      zoya.knock();
+      air.pass(_second);
+      expect(ali.bumped, ['sara']);
+      expect(sara.bumped, ['ali']);
+      expect(omar.bumped, ['zoya']);
+      expect(zoya.bumped, ['omar']);
+      // And again later.
+      air.pass(_second * 2);
+      sara.knock();
+      ali.knock();
+      air.pass(_second);
+      expect(ali.bumped, ['sara', 'sara']);
+    });
+  });
+
+  test('one knock alone is no bump', () {
+    inAir((air) {
+      final ali = _Phone(air, _ali);
+      final sara = _Phone(air, _sara);
+      air.pass(_second * 3);
+      ali.knock();
+      air.pass(_second);
+      sara.knock();
+      air.pass(_second);
+      expect(ali.bumped + sara.bumped, isEmpty);
     });
   });
 
