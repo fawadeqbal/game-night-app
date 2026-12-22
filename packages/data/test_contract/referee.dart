@@ -13,9 +13,12 @@ import 'harness.dart';
 void refereeContracts() {
   late List<Player> players;
 
+  /// The newest event the engine has followed.
+  var seen = 0;
+
   setUpAll(() async {
     players = await Future.wait([
-      for (final name in ['Ali', 'Sara', 'Omar']) Player.join(name),
+      for (final name in ['Ali', 'Sara', 'Omar', 'Zoya']) Player.join(name),
     ]);
   });
   tearDownAll(() => Future.wait([for (final one in players) one.dispose()]));
@@ -44,7 +47,7 @@ void refereeContracts() {
     }
     room = (await host.rooms.load(code)).value!;
     var state = engine.start(room.room.rules, count);
-    var seen = room.newestEvents.first;
+    seen = room.newestEvents.first;
     for (var rolls = 0; state.turn != null; rolls++) {
       expect(rolls, lessThan(3000));
       final onTurn = room.players.firstWhere((p) => p.seat == state.turn);
@@ -74,10 +77,10 @@ void refereeContracts() {
         if (key != 'results') expect(player.state[key], value, reason: key);
       }
     }
-    expect(
-      GameOutcome.ofRoom(room).sides.map((side) => side.place),
-      state.places!.values.toList()..sort(),
-    );
+    expect({
+      for (final side in GameOutcome.ofRoom(room).sides)
+        for (final player in side.players) player.seat: side.place,
+    }, state.places);
     (await host.rooms.close(id)).value;
   }
 
@@ -106,6 +109,24 @@ void refereeContracts() {
           engine
               .choose(state as KatState, random, level: BotLevel.easy)
               .toMap(),
+        ),
+      );
+    });
+  }
+
+  for (final count in [2, 4]) {
+    test('Carrom with $count players', () {
+      const engine = CarromEngine();
+      final random = Random(count);
+      return check(
+        engine,
+        GameRules.carrom(players: count, timer: 0),
+        count,
+        (moves, id, state) => moves.shootCarrom(
+          id,
+          engine
+              .choose(state as CarromState, random, level: BotLevel.hard)
+              .toShotMap(from: state.from == 0 ? 0 : seen),
         ),
       );
     });
