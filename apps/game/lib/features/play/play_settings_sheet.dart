@@ -8,12 +8,19 @@ import 'package:gn_design_system/gn_design_system.dart';
 Future<void> showPlaySettingsSheet(
   BuildContext context, {
   required VoidCallback onLeave,
-}) => showGameSheet(context, builder: (_) => _PlaySettings(onLeave));
+  bool hasTalk = true,
+}) => showGameSheet(
+  context,
+  builder: (_) => _PlaySettings(onLeave, hasTalk: hasTalk),
+);
 
 class _PlaySettings extends ConsumerWidget {
-  const _PlaySettings(this.onLeave);
+  const _PlaySettings(this.onLeave, {required this.hasTalk});
 
   final VoidCallback onLeave;
+
+  /// There are others to send emotes to.
+  final bool hasTalk;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -63,7 +70,7 @@ class _PlaySettings extends ConsumerWidget {
             vibrationProvider,
             tryIt: BuzzKind.heavy,
           ),
-          onOff(GameIcons.EMO_ICON, words.emotes, emotesProvider),
+          if (hasTalk) onOff(GameIcons.EMO_ICON, words.emotes, emotesProvider),
           GameButton(
             label: words.keepPlaying,
             kind: GameButtonKind.gold,

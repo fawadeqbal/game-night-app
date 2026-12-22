@@ -1,0 +1,200 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/feel.dart';
+import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/app/services.dart';
+import 'package:game_night/features/play/play_game.dart';
+import 'package:game_night/features/play/play_settings_sheet.dart';
+import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/l10n/rules_words.dart';
+import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
+
+/// The frame every game is played in, online or on this phone alone.
+class PlayFrame extends ConsumerWidget {
+  const PlayFrame({
+    required this.table,
+    required this.title,
+    required this.place,
+    required this.strip,
+    required this.onLeave,
+    required this.onScores,
+    this.hasTalk = true,
+    this.onSkip,
+    super.key,
+  });
+
+  final PlayTable table;
+  final String title;
+
+  /// After the rules, such as the room's code.
+  final String place;
+  final RoomStrip strip;
+
+  /// Asks before the player goes.
+  final VoidCallback onLeave;
+  final VoidCallback onScores;
+
+  /// There are others to chat with.
+  final bool hasTalk;
+
+  /// Ends the turn of someone who is away. Null when nobody has to.
+  final VoidCallback? onSkip;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    final room = table.view.room;
+    final game = playGames[room.game]!;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) => didPop ? null : onLeave(),
+      child: GameFrame(
+        bar: GameBar(
+          title: title,
+          subtitle: '${words.rulesLine(room.rules)} · $place',
+          leading: GameBarButton(
+            label: words.backToMenu,
+            icon: const GameIcon(GameIcons.GBACK, flips: true),
+            onPressed: onLeave,
+          ),
+          trailing: GameBarButton(
+            label: words.settings,
+            icon: const GameIcon(GameIcons.GEAR),
+            onPressed: () => unawaited(
+              showPlaySettingsSheet(
+                context,
+                onLeave: onLeave,
+                hasTalk: hasTalk,
+              ),
+            ),
+          ),
+        ),
+        chips: const _Wallet(),
+        players: PlayerStrip(
+          seats: [
+            for (final player in table.view.snapshot.players)
+              _seat(ref, game, player, words),
+          ],
+        ),
+        room: strip,
+        board: game.board(table),
+        hud: GameHud(
+          left: game.left(table),
+          center: game.center(table),
+          right: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (onSkip case final onSkip?)
+                GameBarButton(
+                  label: words.skipTurn,
+                  showLabel: true,
+                  inHud: true,
+                  onPressed: onSkip,
+                ),
+              GameBarButton(
+                label: words.scores,
+                icon: const GameIcon(GameIcons.trophy),
+                inHud: true,
+                onPressed: onScores,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  SeatInfo _seat(
+    WidgetRef ref,
+    PlayGame game,
+    RoomPlayer player,
+    AppLocalizations words,
+  ) {
+    final note = game.seat(table, player, words);
+    return SeatInfo(
+      name: table.isMe(player) ? words.you : player.name,
+      initialOf: player.name,
+      color: PlayerAvatar.seatColor(player.seat),
+      image: ref.watch(playerPhotoProvider(player.userId)),
+      line: note.line,
+      progress: note.progress,
+      me: table.isMe(player),
+      state: switch (note.look) {
+        SeatLook.waiting => SeatState.waiting,
+        SeatLook.active => SeatState.active,
+        SeatLook.done => SeatState.done,
+        SeatLook.out => SeatState.out,
+      },
+    );
+  }
+}
+
+class _Wallet extends ConsumerWidget {
+  const _Wallet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final balance = ref.watch(progressProvider).value?.value.balance;
+    if (balance == null) return const SizedBox.shrink();
+    return Row(
+      spacing: Space.x6,
+      children: [
+        AmountChip(amount: balance.coins, isSmall: true),
+        AmountChip(
+          amount: balance.gems,
+          kind: AmountChipKind.gems,
+          isSmall: true,
+        ),
+      ],
+    );
+  }
+}
+
+/// Turns the game's sound on and off without leaving the board.
+class SoundSwitch extends ConsumerWidget {
+  const SoundSwitch({this.showLabel = false, super.key});
+
+  final bool showLabel;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    final isOn = ref.watch(soundProvider);
+    return RoomStripButton(
+      icon: GameIcons.NOTE,
+      label: switch ((showLabel, isOn)) {
+        (true, true) => words.soundOn,
+        (true, false) => words.soundOff,
+        (false, true) => words.gameSoundOn,
+        (false, false) => words.gameSoundOff,
+      },
+      showLabel: showLabel,
+      isOff: !isOn,
+      onPressed: () => ref.read(soundProvider.notifier).choose(isOn: !isOn),
+    );
+  }
+}
+
+/// The same for its vibration.
+class VibrationSwitch extends ConsumerWidget {
+  const VibrationSwitch({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    final isOn = ref.watch(vibrationProvider);
+    return RoomStripButton(
+      icon: GameIcons.VIB,
+      label: isOn ? words.vibrationOn : words.vibrationOff,
+      showLabel: true,
+      isOff: !isOn,
+      onPressed: () {
+        ref.read(vibrationProvider.notifier).choose(isOn: !isOn);
+        ref.read(buzzProvider)(BuzzKind.heavy);
+      },
+    );
+  }
+}

@@ -1,3 +1,4 @@
+import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/results/results_session.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -52,6 +53,13 @@ extension ResultWords on AppLocalizations {
       ),
       OutcomeFor.watched => (ResultTone.watch, _watched(outcome)),
     };
+  }
+
+  /// On one phone every win is worth a cheer, whoever holds it.
+  (ResultTone, String) headlineOf(GameResult result) {
+    final (tone, words) = headline(result.outcome);
+    final isCheer = result.local == LocalMode.onePhone && !result.outcome.isTie;
+    return (isCheer ? ResultTone.win : tone, words);
   }
 
   String _watched(GameOutcome outcome) {

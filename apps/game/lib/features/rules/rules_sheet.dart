@@ -11,16 +11,23 @@ Future<void> showRulesSheet(
   BuildContext context, {
   required GameRules rules,
   required ValueChanged<GameRules> onSaved,
+  bool isOffline = false,
 }) => showGameSheet(
   context,
-  builder: (_) => _RulesSheet(rules: rules, onSaved: onSaved),
+  builder: (_) =>
+      _RulesSheet(rules: rules, onSaved: onSaved, isOffline: isOffline),
 );
 
 class _RulesSheet extends StatefulWidget {
-  const _RulesSheet({required this.rules, required this.onSaved});
+  const _RulesSheet({
+    required this.rules,
+    required this.onSaved,
+    required this.isOffline,
+  });
 
   final GameRules rules;
   final ValueChanged<GameRules> onSaved;
+  final bool isOffline;
 
   @override
   State<_RulesSheet> createState() => _RulesSheetState();
@@ -59,6 +66,7 @@ class _RulesSheetState extends State<_RulesSheet> {
           ),
           RulesEditor(
             rules: _rules,
+            isOffline: widget.isOffline,
             onChanged: (rules) => setState(() => _rules = rules),
           ),
         ],

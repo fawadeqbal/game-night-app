@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/app.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/local/local_session.dart';
 import 'package:game_night/router/app_router.dart';
 import 'package:game_night/router/navigation.dart';
 import 'package:gn_testing/gn_testing.dart';
@@ -15,13 +18,17 @@ Future<TestApp> pumpApp(
   WidgetTester tester,
   FakeServices fakes, {
   Locale locale = const Locale('en'),
+  Random? chance,
 }) async {
   // The dice on the title screen never stop rolling otherwise.
   tester.platformDispatcher.accessibilityFeaturesTestValue =
       const FakeAccessibilityFeatures(disableAnimations: true);
   addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
   final container = ProviderContainer(
-    overrides: [servicesProvider.overrideWithValue(fakes.services)],
+    overrides: [
+      servicesProvider.overrideWithValue(fakes.services),
+      if (chance != null) chanceProvider.overrideWithValue(chance),
+    ],
   );
   addTearDown(container.dispose);
   await tester.pumpWidget(

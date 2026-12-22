@@ -56,6 +56,14 @@ extension KatSizes on KatRules {
       : copyWith(pieces: pieces, fly: pieces != 6);
 }
 
+/// Without a server nobody has to be hurried and nothing can be bought.
+extension OfflineRules on GameRules {
+  GameRules get offline => switch (withTimer(0)) {
+    final DoubleSixRules rules => rules.copyWith(rerolls: 0),
+    final rules => rules,
+  };
+}
+
 /// Every game has a timer, whatever else it has.
 extension TimerRules on GameRules {
   GameRules withTimer(int seconds) => switch (this) {

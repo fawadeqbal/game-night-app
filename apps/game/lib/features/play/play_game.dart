@@ -13,6 +13,9 @@ import 'package:gn_game_engines/gn_game_engines.dart';
 ///
 /// To add a game: implement this in its own folder and add it to [playGames].
 abstract interface class PlayGame {
+  /// Its rules, for a game this phone is the referee of.
+  GameEngine<GameState, Object?> get engine;
+
   /// The kind of room event a move is.
   String get moveKind;
 
@@ -77,14 +80,21 @@ final class PlayTable {
     required this.userId,
     required this.clock,
     required this.onPlay,
+    this.isShared = false,
     this.onReroll,
     this.reroll,
   });
+
+  /// A game without a limit on the time.
+  static final noClock = ValueNotifier<TurnClock?>(null);
 
   final PlayView view;
 
   /// Who holds this phone.
   final String userId;
+
+  /// The phone goes round, so everyone is called by name.
+  final bool isShared;
 
   /// What is left of the turn. Null without a limit.
   final ValueListenable<TurnClock?> clock;
@@ -102,7 +112,9 @@ final class PlayTable {
   bool get canPlay => view.canPlay(userId);
   RoomPlayer? get onTurn => view.snapshot.turnPlayer;
 
-  bool isMe(RoomPlayer player) => player.userId == userId;
+  /// The words can say "you".
+  bool get isYou => isMyTurn && !isShared;
+  bool isMe(RoomPlayer player) => !isShared && player.userId == userId;
 }
 
 /// A ticket the player has, or gems.

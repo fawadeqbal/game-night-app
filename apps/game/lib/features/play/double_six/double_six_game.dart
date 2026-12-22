@@ -26,6 +26,9 @@ final class DoubleSixGame implements PlayGame {
       _engine.read(table.view.snapshot);
 
   @override
+  DoubleSixEngine get engine => _engine;
+
+  @override
   String get moveKind => 'roll';
 
   @override

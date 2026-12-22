@@ -198,7 +198,7 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
       final story = words.story(
         roll!,
         name: landed.data['name'] as String? ?? _table.onTurn!.name,
-        isMine: _table.isMyTurn,
+        isMine: _table.isYou,
         isAuto: landed.data['auto'] == true,
       );
       return BoardMessage(
@@ -220,7 +220,7 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
     final isMine = _table.isMyTurn;
     final isFirst =
         state.chain.isEmpty && state.seats.every((s) => s.results.isEmpty);
-    final turnOf = isMine ? words.yourTurn : words.turnOf(onTurn.name);
+    final turnOf = _table.isYou ? words.yourTurn : words.turnOf(onTurn.name);
     return TurnBanner(
       id: _turns,
       isMine: isMine,
@@ -230,7 +230,7 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
           ? words.superOver
           : turnOf,
       detail: isFirst
-          ? (isMine ? words.youGoFirst : words.goesFirst(onTurn.name))
+          ? (_table.isYou ? words.youGoFirst : words.goesFirst(onTurn.name))
           : state.superOver > 0
           ? turnOf
           : words
@@ -258,7 +258,9 @@ class _TurnRow extends StatelessWidget {
         children: [
           Flexible(
             child: table.isMyTurn
-                ? YourTurnPill(words.yourTurn)
+                ? YourTurnPill(
+                    table.isYou ? words.yourTurn : words.turnOf(onTurn.name),
+                  )
                 : PlayerPill(
                     words.isRolling(onTurn.name),
                     avatar: PlayerAvatar(

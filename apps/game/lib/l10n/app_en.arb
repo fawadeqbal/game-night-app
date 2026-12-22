@@ -1997,5 +1997,71 @@
         "type": "String"
       }
     }
-  }
+  },
+  "playOnOnePhone": "Play on one phone",
+  "pickPracticeNote": "Pick a game to practise",
+  "pickOnePhoneNote": "Pass one phone around. No internet needed.",
+  "pickPracticeNext": "{game} · Pick who you play",
+  "@pickPracticeNext": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "pickOnePhoneNext": "{game} · Add the players",
+  "@pickOnePhoneNext": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "against": "Against",
+  "computer": "Computer",
+  "coinsLabel": "Coins",
+  "noneOf": "None",
+  "onePhone": "One phone",
+  "internet": "Internet",
+  "notNeeded": "Not needed",
+  "computerPlayers": "Computer players",
+  "startPractice": "Start practice",
+  "practiceFun": "No coins · just for fun",
+  "howManyPlayers": "How many players?",
+  "playerNames": "Names",
+  "playerNumber": "Player {number}",
+  "@playerNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "startPlaying": "Start game",
+  "passOnTurn": "Pass the phone on each turn",
+  "practiceVsComputer": "Practice vs computer",
+  "practice": "Practice",
+  "leaveLocalNote": "This game isn't saved, so it ends here.",
+  "playersOnOnePhone": "{number} players, one phone",
+  "@playersOnOnePhone": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "computerCount": "{n, plural, one{1 computer player} other{{n} computer players}}",
+  "@computerCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceIsFree": "Practice games don't change your coins, level or ranking.",
+  "onePhoneIsFree": "Games on one phone don't change your coins, level or ranking.",
+  "changeRules": "Change rules",
+  "playFriends": "Play friends",
+  "vibrationOn": "Vibration on",
+  "vibrationOff": "Vibration off"
 }

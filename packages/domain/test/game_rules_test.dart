@@ -54,4 +54,14 @@ void main() {
     expect(room(const GameRules.carrom()).hasTeams, isFalse);
     expect(room(const GameRules.doubleSix()).hasTeams, isFalse);
   });
+
+  test('without a server there is no timer and nothing to buy', () {
+    expect(
+      const GameRules.doubleSix(results: 3, rerolls: 1).offline,
+      const GameRules.doubleSix(results: 3, timer: 0),
+    );
+    for (final game in GameKind.values) {
+      expect(RuleChoices.startOf(game).offline.timer, 0);
+    }
+  });
 }

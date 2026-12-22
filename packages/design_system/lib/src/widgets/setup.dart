@@ -19,7 +19,6 @@ class StepCard extends StatelessWidget {
   final String title;
   final List<Widget> children;
 
-  static const double _disc = 28;
   static const double _titleSize = 21;
 
   @override
@@ -44,25 +43,7 @@ class StepCard extends StatelessWidget {
           Row(
             spacing: Space.x10,
             children: [
-              ExcludeSemantics(
-                child: Container(
-                  width: _disc,
-                  height: _disc,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: GameColors.gold,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
-                    '$number',
-                    textScaler: TextScaler.noScaling,
-                    style: GameType.display(
-                      FontSizes.base,
-                      letterSpacing: 0,
-                    ).copyWith(color: GameColors.goldInk),
-                  ),
-                ),
-              ),
+              _NumberDisc(number),
               Expanded(
                 child: Semantics(
                   header: true,
@@ -343,4 +324,55 @@ class ModeTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A gold disc with a number, for the eye only.
+class _NumberDisc extends StatelessWidget {
+  const _NumberDisc(this.number, {this.size = 28, this.fontSize});
+
+  final int number;
+  final double size;
+  final double? fontSize;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: const BoxDecoration(
+        color: GameColors.gold,
+        shape: BoxShape.circle,
+      ),
+      child: Text(
+        '$number',
+        textScaler: TextScaler.noScaling,
+        style: GameType.display(
+          fontSize ?? FontSizes.base,
+          letterSpacing: 0,
+        ).copyWith(color: GameColors.goldInk),
+      ),
+    ),
+  );
+}
+
+/// `.ofname`: one of a few numbered things to fill in, such as the players on
+/// one phone.
+class NumberedRow extends StatelessWidget {
+  const NumberedRow({required this.number, required this.child, super.key});
+
+  final int number;
+  final Widget child;
+
+  static const double _disc = 36;
+  static const double _numberSize = 17;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    spacing: Space.x10,
+    children: [
+      _NumberDisc(number, size: _disc, fontSize: _numberSize),
+      Expanded(child: child),
+    ],
+  );
 }
