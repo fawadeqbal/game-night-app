@@ -66,6 +66,12 @@ class NeedsOnlineScreen extends StatelessWidget {
           fullWidth: true,
           onPressed: () => open(AppScreen.offline),
         ),
+        GameButton(
+          label: words.titleNearby,
+          kind: GameButtonKind.secondary,
+          fullWidth: true,
+          onPressed: () => open(AppScreen.nearby),
+        ),
       ],
     );
   }

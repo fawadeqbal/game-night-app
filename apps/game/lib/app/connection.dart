@@ -10,6 +10,13 @@ import 'package:gn_domain/gn_domain.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Whether what counts now is connected, and whether that is a line of its
+/// own.
+final _lineProvider = Provider<({bool isUp, bool isOwn})>((ref) {
+  final own = ref.watch(ownLineProvider);
+  return (isUp: own ?? ref.watch(isOnlineProvider), isOwn: own != null);
+});
+
 /// Says so while the phone is offline, and for a moment when it's back. The
 /// app moves down for it, so it never covers a button.
 class ConnectionHost extends ConsumerStatefulWidget {
@@ -35,10 +42,11 @@ class _ConnectionHostState extends ConsumerState<ConnectionHost> {
   @override
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
-    final isOnline = ref.watch(isOnlineProvider);
-    ref.listen(isOnlineProvider, (_, isOnline) {
+    final (isUp: isOnline, :isOwn) = ref.watch(_lineProvider);
+    ref.listen(_lineProvider, (before, line) {
       _hiding?.cancel();
-      _hiding = isOnline
+      // Another line that is up is no news.
+      _hiding = line.isUp && before?.isOwn == line.isOwn
           ? Timer(_backFor, () => setState(() => _hiding = null))
           : null;
     });
@@ -59,7 +67,12 @@ class _ConnectionHostState extends ConsumerState<ConnectionHost> {
                 alignment: Alignment.bottomCenter,
                 heightFactor: shown,
                 child: ConnectionBar(
-                  text: isOnline ? words.backOnline : words.reconnecting,
+                  text: switch ((isOnline, isOwn)) {
+                    (true, true) => words.nearbyBack,
+                    (true, false) => words.backOnline,
+                    (false, true) => words.nearbyLost,
+                    (false, false) => words.reconnecting,
+                  },
                   isBack: isOnline,
                 ),
               ),

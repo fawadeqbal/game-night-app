@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/services.dart';
+import 'package:game_night/app/live.dart';
 import 'package:game_night/l10n/failure_words.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_core/gn_core.dart';
@@ -23,7 +23,7 @@ mixin Submitting<W extends ConsumerStatefulWidget> on ConsumerState<W> {
   }) async {
     if (isBusy) return false;
     final words = AppLocalizations.of(context);
-    if (!ref.read(servicesProvider).connectivity.isOnline) {
+    if (!ref.read(canAskProvider)) {
       showProblem(words.problemOffline);
       return false;
     }

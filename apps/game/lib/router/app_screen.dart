@@ -36,6 +36,9 @@ enum AppScreen {
   cpu('/cpu', argument: true),
   offline('/offline', argument: true, signedOut: true),
 
+  /// Only in the app: a browser can't reach the phones around it.
+  nearby('/nearby', argument: true),
+
   // After a game.
   history('/history'),
   game('/game', argument: true),

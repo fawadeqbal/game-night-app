@@ -10,6 +10,7 @@ import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_view.dart';
+import 'package:game_night/features/room/room_line.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -74,13 +75,14 @@ final class PlaySession extends Notifier<PlayView?> {
 
   final _aim = ValueNotifier<Map<String, Object?>?>(null);
 
-  /// How another phone's player lines up their shot.
+  /// How another player lines up.
   ValueListenable<Map<String, Object?>?> get aim => _aim;
 
   /// Tells the other phones how this player does.
   void sendAim(Map<String, Object?> aim) => _room.send(RoomSignal.aim(aim));
 
-  Services get _services => ref.read(servicesProvider);
+  Clock get _clock => ref.read(servicesProvider).clock;
+  RoomLine get _line => ref.read(roomLineProvider(code));
   String? get _userId => ref.read(accountProvider)?.id;
   PlayGame? get _game => playGames[_latest?.room.game];
 
@@ -165,7 +167,7 @@ final class PlaySession extends Notifier<PlayView?> {
   /// Opened in the middle of a game: how many are used up is only in what
   /// happened before.
   Future<void> _countRerolls(Room room) async {
-    final result = await _services.rooms.events(room.id, after: 0);
+    final result = await _line.rooms.events(room.id, after: 0);
     if (!ref.mounted || _shown?.room.round != room.round) return;
     final used = [
       for (final event in result.valueOrNull ?? const <RoomEvent>[])
@@ -253,7 +255,7 @@ final class PlaySession extends Notifier<PlayView?> {
   /// Plays a move, if it is this player's turn. A tap at any other time does
   /// nothing at all.
   Future<void> play([Object? move]) => _ask(
-    (roomId) => _game!.send(_services.moves, roomId, seen: _newest, move: move),
+    (roomId) => _game!.send(_line.moves, roomId, seen: _newest, move: move),
   );
 
   /// Gives up, or asks for a draw or answers that. Nobody has to be on turn.
@@ -261,7 +263,7 @@ final class PlaySession extends Notifier<PlayView?> {
     final shown = _shown;
     final game = _game;
     if (shown == null || game is! SettledGame) return;
-    final result = await game.settle(_services.moves, shown.room.id, what);
+    final result = await game.settle(_line.moves, shown.room.id, what);
     if (!ref.mounted) return;
     if (result.failureOrNull case final failure?) {
       ref.read(toastsProvider.notifier).showFailure(failure);
@@ -273,7 +275,7 @@ final class PlaySession extends Notifier<PlayView?> {
   /// Answers with the roll that is gone.
   Future<int?> reroll() async {
     final data = await _ask(
-      (roomId) => _services.moves.rerollDoubleSix(roomId, seen: _newest),
+      (roomId) => _line.moves.rerollDoubleSix(roomId, seen: _newest),
     );
     return (data?['rerolled'] as num?)?.toInt();
   }
@@ -304,7 +306,7 @@ final class PlaySession extends Notifier<PlayView?> {
               id: id,
               kind: _game!.moveKind,
               round: shown.room.round,
-              at: _services.clock.now(),
+              at: _clock.now(),
               userId: userId,
               seat: player.seat,
               data: {'name': player.name, ...value},
@@ -339,7 +341,7 @@ final class PlaySession extends Notifier<PlayView?> {
         : isBot
         ? _botGrace + _spread ~/ 4
         : _othersGrace + _spread;
-    final wait = deadline.add(grace).difference(_services.clock.now());
+    final wait = deadline.add(grace).difference(_clock.now());
     // Asked for this turn already: not again with every reading of the room.
     final least = deadline == _askedFor ? _askAgain : Duration.zero;
     _late = Timer(wait < least ? least : wait, _playForLate);
@@ -355,7 +357,7 @@ final class PlaySession extends Notifier<PlayView?> {
       _isThrowing = _game?.isThrown ?? false;
       _tell();
     }
-    await _services.moves.playForLate(room.id);
+    await _line.moves.playForLate(room.id);
     if (!ref.mounted) return;
     // The move comes with the room, as another player's would.
     await _room.refresh();
@@ -377,7 +379,7 @@ final class PlaySession extends Notifier<PlayView?> {
     }
     if (_ready != null || _shown!.player(_userId ?? '') == null) return;
     Future<void> say() async {
-      final result = await _services.rooms.boardReady(room.id);
+      final result = await _line.rooms.boardReady(room.id);
       if (!ref.mounted) return;
       if (result.valueOrNull != BoardReady.wait) unawaited(_room.refresh());
     }
@@ -389,11 +391,8 @@ final class PlaySession extends Notifier<PlayView?> {
   /// The computer has been playing for them, and they are looking again.
   void _sayBack(RoomSnapshot snapshot) {
     final isAway = snapshot.player(_userId ?? '')?.isAway ?? false;
-    if (!isAway || !ref.read(isVisibleProvider)) {
-      _isBack = false;
-    } else if (!_isBack) {
-      _isBack = true;
-      unawaited(_services.rooms.imBack(snapshot.room.id));
-    }
+    final wasBack = _isBack;
+    _isBack = isAway && ref.read(isVisibleProvider);
+    if (_isBack && !wasBack) unawaited(_line.rooms.imBack(snapshot.room.id));
   }
 }

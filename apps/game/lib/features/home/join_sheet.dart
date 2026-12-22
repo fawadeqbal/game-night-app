@@ -62,6 +62,15 @@ class _JoinSheetState extends State<_JoinSheet> {
           ),
           const SizedBox(height: Space.x10),
           GameButton(
+            label: words.titleNearby,
+            kind: GameButtonKind.secondary,
+            fullWidth: true,
+            icon: const GameIcon(GameIcons.cupUsers),
+            onPressed: () =>
+                AppNavigation.of(context).open(AppScreen.nearby.path),
+          ),
+          const SizedBox(height: Space.x10),
+          GameButton(
             label: words.browseOpenRooms,
             kind: GameButtonKind.secondary,
             fullWidth: true,
