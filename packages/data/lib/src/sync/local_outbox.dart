@@ -8,7 +8,8 @@ import 'package:gn_data/src/sync/answer_rules.dart';
 import 'package:gn_data/src/sync/local_copies.dart';
 import 'package:gn_domain/gn_domain.dart' as domain;
 
-/// Sends the actions that `Backend.act` put in the outbox, oldest first.
+/// Sends the actions that `Backend.act` put in the outbox, oldest first. The
+/// server applies each id once, so sending one again is always safe.
 final class LocalOutbox implements domain.Outbox {
   LocalOutbox(this._backend);
 
@@ -43,10 +44,15 @@ final class LocalOutbox implements domain.Outbox {
   Future<Result<void>> _flush() async {
     for (var next = await _oldest(); next != null; next = await _oldest()) {
       final entry = next;
-      final result = await _backend.run(entry.action, entry.params);
+      final result = await _backend.run('act_once', {
+        'p_request_id': entry.requestId,
+        'p_action': entry.action,
+        'p_params': entry.params,
+      });
       switch (result) {
         case Ok():
           await _remove(entry);
+          _copies.changed(touches(entry.action));
         // Signed out by the server. Signing in again as the same player sends
         // the rest.
         case Err(failure: NetworkFailure() || AuthFailure()):
@@ -57,7 +63,7 @@ final class LocalOutbox implements domain.Outbox {
         case Err(:final failure):
           await _remove(entry);
           _refused.add(domain.RefusedAction(entry.action, failure));
-          _copies.changed(undoes(entry.action));
+          _copies.changed(touches(entry.action));
       }
     }
     return const Ok(null);

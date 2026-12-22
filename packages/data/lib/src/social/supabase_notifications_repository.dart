@@ -85,10 +85,17 @@ final class SupabaseNotificationsRepository implements NotificationsRepository {
     }, show: (copies) => copies.inbox.markRead(ids, read: read));
   }
 
-  /// By id, not "all": one that arrives before this is sent stays unread.
+  /// Up to the newest one here: one that arrives before this is sent stays
+  /// unread.
   @override
-  Future<void> markAllRead({NotificationCategory? category}) async =>
-      markRead(await _ids((n) => !n.read, category: category));
+  Future<void> markAllRead({NotificationCategory? category}) async {
+    final ids = await _ids((n) => !n.read, category: category);
+    if (ids.isEmpty) return;
+    await _backend.act('notif_read_upto', {
+      'p_upto': ids.first,
+      'p_cat': category?.name,
+    }, show: (copies) => copies.inbox.markRead(ids));
+  }
 
   // The web app's addresses start with '#'.
   @override

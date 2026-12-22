@@ -8,7 +8,6 @@ const _givesProgress = {
   'store_gift',
   'shop_buy',
   'shop_buy_gems',
-  'shop_equip',
   'item_buy',
   'item_use',
   'gems_to_coins',
@@ -21,10 +20,7 @@ Object? progressIn(String name, Object? answer) => switch (name) {
   _ => null,
 };
 
-const _friends = {'friends_list'};
 const _club = {'club_card'};
-const _inbox = {'notif_list'};
-const _invites = {'game_invites'};
 const _rewards = {'my_progress', 'stash_list', 'activity_list', 'inbox_counts'};
 const _tournaments = {'tournaments', 'my_progress'};
 
@@ -48,13 +44,6 @@ const outdates = <String, Set<String>>{
   'referral_redeem': _rewards,
   'store_buy': {'store'},
   'store_gift': {'store'},
-  'friend_request': _friends,
-  'friend_respond': _friends,
-  'friend_remove': _friends,
-  'invite_decline': _invites,
-  'invite_dismiss': _invites,
-  'notif_read': _inbox,
-  'notif_hide': _inbox,
   'club_create': {..._club, 'my_progress'},
   'club_join': _club,
   'club_leave': _club,
@@ -69,10 +58,15 @@ const outdates = <String, Set<String>>{
   'room_leave': {'my_progress'},
 };
 
-/// Copies to fetch again when the server refuses [action], because this phone
-/// had already changed them.
-Set<String> undoes(String action) => switch (action) {
+/// Copies to fetch again after the server applied or refused an [action] from
+/// the outbox.
+Set<String> touches(String action) => switch (action) {
   'shop_equip' => const {'my_progress'},
   'watch_setting' => const {'watch_setting'},
-  _ => outdates[action] ?? const {},
+  'friend_request' ||
+  'friend_respond' ||
+  'friend_remove' => const {'friends_list'},
+  'invite_decline' || 'invite_dismiss' => const {'game_invites'},
+  _ when action.startsWith('notif_') => const {'notif_list'},
+  _ => const {},
 };

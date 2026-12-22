@@ -35,15 +35,8 @@ void main() {
   late List<Map<String, Object?>> sent;
   late List<RefusedAction> refused;
 
-  /// The server takes note of [names] and answers with nothing.
-  void accept(List<String> names) {
-    for (final name in names) {
-      app.answers[name] = (params) {
-        sent.add({'': name, ...params});
-        return null;
-      };
-    }
-  }
+  /// What the server says to an action, by name. It takes the others.
+  late Map<String, Object?> says;
 
   setUp(() async {
     app = FakeApp();
@@ -54,6 +47,13 @@ void main() {
     inbox = SupabaseNotificationsRepository(app.backend);
     sent = [];
     refused = [];
+    says = {};
+    app.answers['act_once'] = (params) {
+      final action = params['p_action']! as String;
+      if (says.containsKey(action)) return says[action];
+      sent.add(params);
+      return true;
+    };
     outbox.refused.listen(refused.add);
     await app.signIn('me');
     app.answers['my_progress'] = (_) => progressAnswer(coins: 40);
@@ -76,26 +76,32 @@ void main() {
     expect(await outbox.watchWaiting().first, 1);
 
     app.network.isOnline = true;
-    app.answers['shop_equip'] = (params) {
-      sent.add(params);
-      return {
-        ...progressAnswer(coins: 40),
-        'equipped': {'dice': 'ruby'},
-      };
-    };
     expect((await outbox.flush()).isOk, isTrue);
-    expect(sent.single, containsPair('p_id', 'ruby'));
+    expect(sent.single['p_params'], {'p_kind': 'dice', 'p_id': 'ruby'});
     expect(await outbox.watchWaiting().first, 0);
     expect(await dice(), 'ruby');
   });
 
+  test('an action keeps its id when it is sent again', () async {
+    final ids = <Object?>[];
+    app.answers['act_once'] = (params) {
+      ids.add(params['p_request_id']);
+      // The answer gets lost the first time.
+      return ids.length == 1 ? const Refusal('gone', code: '503') : false;
+    };
+    await store.wear(const LookId('dice', 'ruby'));
+    expect((await outbox.flush()).isOk, isFalse);
+    expect((await outbox.flush()).isOk, isTrue);
+    expect(ids, hasLength(2));
+    expect(ids.toSet(), hasLength(1));
+  });
+
   test('actions are sent in the order they were made', () async {
-    accept(['friend_request', 'friend_remove']);
     await friends.request('a', name: 'Ali');
     await friends.remove('a');
     await friends.request('a', name: 'Ali');
     await outbox.flush();
-    expect(sent.map((s) => s['']), [
+    expect(sent.map((s) => s['p_action']), [
       'friend_request',
       'friend_remove',
       'friend_request',
@@ -103,9 +109,7 @@ void main() {
   });
 
   test('a refused action is told, undone, and lets the next one by', () async {
-    accept(['notif_read']);
-    app.answers['shop_equip'] = (_) =>
-        const Refusal("You haven't unlocked this yet");
+    says['shop_equip'] = const Refusal("You haven't unlocked this yet");
     final outdated = <String>[];
     app.copies.outdated.listen(outdated.add);
     await store.wear(const LookId('dice', 'ruby'));
@@ -119,8 +123,7 @@ void main() {
   });
 
   test('one that keeps failing goes after three tries', () async {
-    app.answers['shop_equip'] = (_) =>
-        const Refusal('column does not exist', code: '42703');
+    says['shop_equip'] = const Refusal('column does not exist', code: '42703');
     await store.wear(const LookId('dice', 'ruby'));
     expect((await outbox.flush()).isOk, isFalse);
     expect((await outbox.flush()).isOk, isFalse);
@@ -170,12 +173,11 @@ void main() {
       for (final n in await inbox.watch().first) n.id,
     ];
 
-    test('reading all names those on this phone, not later ones', () async {
-      accept(['notif_read']);
+    test('reading all stops at the newest on this phone', () async {
       await inbox.markAllRead();
       expect(await unread(), 0);
       await outbox.flush();
-      expect(sent.single['p_ids'], unorderedEquals([1, 2]));
+      expect(sent.single['p_params'], {'p_upto': 2, 'p_cat': null});
     });
 
     test('arriving somewhere reads what leads there', () async {
@@ -195,8 +197,6 @@ void main() {
   });
 
   test('the sync sends the outbox before it reads anything', () async {
-    accept(['shop_equip']);
-    app.answers['shop_equip'] = (_) => progressAnswer(coins: 40);
     final sync = PlayerSync(app.backend, clock: app.clock);
     final engine = sync.engine(app.auth, app.network);
     app.network.isOnline = false;
@@ -208,7 +208,7 @@ void main() {
     for (var n = 0; n < 100 && app.timesAsked('my_progress') == 0; n++) {
       await Future<void>.delayed(const Duration(milliseconds: 5));
     }
-    expect(app.asked.first, 'shop_equip');
+    expect(app.asked.first, 'act_once');
     expect(await outbox.watchWaiting().first, 0);
     await engine.stop();
   });
