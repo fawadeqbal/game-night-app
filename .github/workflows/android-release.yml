@@ -8,8 +8,8 @@ name: Release APK and iPhone file
 #   Pull request touching the Android build: signs with a throwaway key, only
 #   to prove that the release build and signing work. No secrets, no upload.
 # One-time setup of the secrets: docs/android-release.md
-# Beside it an iPhone file without a signature, which joins the release when it
-# is ready. How to install it: docs/iphone-file.md
+# With the iphone switch on, also an iPhone file without a signature, which joins
+# the release when it is ready. How to install it: docs/iphone-file.md
 
 on:
   workflow_dispatch:
@@ -20,6 +20,10 @@ on:
       notes:
         description: What is new, in Markdown. Empty lists the pull requests.
         type: string
+      iphone:
+        description: Also build the iPhone file and add it to the release.
+        type: boolean
+        default: false
   push:
     tags: ['v*']
   pull_request:
@@ -193,7 +197,7 @@ jobs:
   # no signature, and a tool such as Sideloadly signs it for one phone. A Mac can
   # take long to come free, so the APK never waits for this.
   iphone:
-    if: github.event_name != 'pull_request'
+    if: inputs.iphone
     runs-on: macos-latest
     timeout-minutes: 40
     steps:
