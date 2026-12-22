@@ -297,6 +297,20 @@ final class FakeOngoing implements OngoingRepository {
   }
 }
 
+final class FakeTournaments extends Fake implements TournamentsRepository {
+  TournamentPreview? found;
+
+  @override
+  Future<Result<TournamentPreview?>> preview(String code) async => Ok(found);
+}
+
+final class FakeClubs extends Fake implements ClubsRepository {
+  ClubPreview? found;
+
+  @override
+  Future<Result<ClubPreview?>> preview(String code) async => Ok(found);
+}
+
 final class FakeOutbox extends Fake implements Outbox {
   final _refusals = Watched<RefusedAction?>(null);
 
@@ -338,6 +352,8 @@ final class FakeServices {
   late final room = FakeRoomChannel(rooms);
   final sharing = FakeSharing();
   final ongoing = FakeOngoing();
+  final tournaments = FakeTournaments();
+  final clubs = FakeClubs();
   final outbox = FakeOutbox();
   final settings = FakeSettings();
   final connectivity = FakeConnectivity();
@@ -362,6 +378,8 @@ final class FakeServices {
     roomChannels: room,
     sharing: sharing,
     ongoing: ongoing,
+    tournaments: tournaments,
+    clubs: clubs,
     outbox: outbox,
     settings: settings,
     saved: Map.of(settings.values),

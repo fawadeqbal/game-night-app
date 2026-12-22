@@ -23,6 +23,8 @@ final class Services {
     required this.rooms,
     required this.roomChannels,
     required this.ongoing,
+    required this.tournaments,
+    required this.clubs,
     required this.outbox,
     required this.settings,
     required this.connectivity,
@@ -46,6 +48,8 @@ final class Services {
   final RoomsRepository rooms;
   final RoomChannels roomChannels;
   final OngoingRepository ongoing;
+  final TournamentsRepository tournaments;
+  final ClubsRepository clubs;
   final Outbox outbox;
   final LocalSettings settings;
 

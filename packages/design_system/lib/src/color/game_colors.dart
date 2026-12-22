@@ -157,6 +157,10 @@ final class GameColors extends ThemeExtension<GameColors> {
   static const gold = Color(0xFFFFC94D);
   static const goldInk = Color(0xFF2A1418);
   static const goldEdge = Color(0xFFB8862A);
+
+  /// WhatsApp's own green, and text on it.
+  static const whatsApp = Color(0xFF25D366);
+  static const whatsAppInk = Color(0xFF06301A);
   static const onFelt = Color(0xFFFFFFFF);
 
   /// How strong second lines on the felt are. Any less is hard to read on

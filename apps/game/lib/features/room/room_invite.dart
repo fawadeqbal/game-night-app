@@ -10,6 +10,26 @@ import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
+/// What a friend gets to read, with the link into the room.
+String _textFor(AppLocalizations words, Room room) => words.inviteText(
+  words.gameName(room.game),
+  InviteLink.room(room.code),
+  room.name,
+);
+
+/// Opens WhatsApp with an invite to [room], to pick who gets it.
+Future<void> inviteOnWhatsApp(
+  BuildContext context,
+  WidgetRef ref,
+  Room room,
+) async {
+  final words = AppLocalizations.of(context);
+  final toasts = ref.read(toastsProvider.notifier);
+  final sharing = ref.read(servicesProvider).sharing;
+  if (await sharing.whatsApp(_textFor(words, room))) return;
+  toasts.show(words.noWhatsApp, ToastKind.error);
+}
+
 /// The room's name and code, and every way to bring a friend in.
 class RoomInvite extends ConsumerWidget {
   const RoomInvite(this.lobby, {super.key});
@@ -25,7 +45,6 @@ class RoomInvite extends ConsumerWidget {
     final sharing = ref.watch(servicesProvider).sharing;
     final toasts = ref.read(toastsProvider.notifier);
     final link = InviteLink.room(_room.code);
-    final text = words.inviteText(words.gameName(_room.game), link, _room.name);
     final isGuest = ref.watch(accountProvider)?.isGuest ?? true;
 
     Future<void> copy(String text, String done) async {
@@ -79,7 +98,7 @@ class RoomInvite extends ConsumerWidget {
                   iconSize: 20,
                   onPressed: () => unawaited(
                     sharing.share(
-                      text,
+                      _textFor(words, _room),
                       title: _room.name,
                       from: _placeOf(context),
                     ),
@@ -95,10 +114,8 @@ class RoomInvite extends ConsumerWidget {
                 fullWidth: true,
                 icon: const GameIcon(GameIcons.whatsApp),
                 iconSize: 20,
-                onPressed: () async {
-                  if (await sharing.whatsApp(text)) return;
-                  toasts.show(words.noWhatsApp, ToastKind.error);
-                },
+                onPressed: () =>
+                    unawaited(inviteOnWhatsApp(context, ref, _room)),
               ),
             ),
           ],

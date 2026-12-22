@@ -70,6 +70,12 @@ final class FakeRooms extends Fake implements RoomsRepository {
   }
 
   @override
+  Future<Result<String>> join(String code) {
+    asked.add('join $code');
+    return _answer(code, choiceFailure);
+  }
+
+  @override
   Future<Result<RoomPreview?>> preview(String code) => _answer(found);
 
   @override

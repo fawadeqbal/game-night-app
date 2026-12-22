@@ -6,6 +6,7 @@ import 'package:game_night/features/auth/name_screen.dart';
 import 'package:game_night/features/auth/save_screen.dart';
 import 'package:game_night/features/auth/sign_in_screen.dart';
 import 'package:game_night/features/home/home_screen.dart';
+import 'package:game_night/features/join/join_screen.dart';
 import 'package:game_night/features/new_room/choose_game_screen.dart';
 import 'package:game_night/features/new_room/new_room_gate.dart';
 import 'package:game_night/features/room/room_screen.dart';
@@ -13,6 +14,7 @@ import 'package:game_night/features/settings/fair_dice_screen.dart';
 import 'package:game_night/features/settings/settings_screen.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
 import 'package:game_night/router/app_screen.dart';
+import 'package:gn_domain/gn_domain.dart';
 
 /// The screen at an address, or why it is closed for this player now.
 class GuardedScreen extends ConsumerStatefulWidget {
@@ -61,6 +63,10 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.fair => const FairDiceScreen(),
     AppScreen.play => const ChooseGameScreen(),
     AppScreen.newRoom => NewRoomGate(widget.argument),
+    AppScreen.join => switch (widget.argument) {
+      final code? => JoinScreen(JoinCode.of(code)),
+      null => NotReadyScreen(screen),
+    },
     AppScreen.room => switch (widget.argument) {
       final code? => RoomScreen(code.toUpperCase(), key: ValueKey(code)),
       null => NotReadyScreen(screen),
