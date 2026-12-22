@@ -42,3 +42,25 @@ final samplePrices = PriceList(
   coinsPerWin: 10,
   allChallengesGems: 2,
 );
+
+/// A few days of coins and gems, newest first.
+final sampleWallet = [
+  for (final (id, day, coins, gems, reason) in const [
+    (9, 22, 45, 0, 'pot:ABC234'),
+    (8, 22, -20, 0, 'stake:ABC234'),
+    (7, 22, -150, 0, 'buy:dice:ruby'),
+    (6, 21, 30, 2, 'challenge:win2'),
+    (5, 21, 300, -10, 'exchange'),
+    (4, 21, 0, 5, 'level:4'),
+    (3, 20, 200, 30, 'season:2026-11:gold'),
+    (2, 20, 100, 0, 'admin:Sorry for the wait'),
+    (1, 20, 20, 0, 'something new'),
+  ])
+    WalletEntry(
+      id: id,
+      at: DateTime(2026, 12, day, 9, id),
+      change: Money(coins: coins, gems: gems),
+      balance: const Money(coins: 460, gems: 45),
+      reason: reason,
+    ),
+];

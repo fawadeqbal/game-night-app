@@ -13,6 +13,7 @@ import 'package:game_night/features/friends/friends_screen.dart';
 import 'package:game_night/features/history/history_screen.dart';
 import 'package:game_night/features/history/scorecard_screen.dart';
 import 'package:game_night/features/home/home_screen.dart';
+import 'package:game_night/features/inventory/inventory_screen.dart';
 import 'package:game_night/features/join/join_screen.dart';
 import 'package:game_night/features/leaderboard/leaderboard_screen.dart';
 import 'package:game_night/features/local/local_gate.dart';
@@ -41,6 +42,7 @@ import 'package:game_night/features/tournaments/new_tournament_screen.dart';
 import 'package:game_night/features/tournaments/tournament_screen.dart';
 import 'package:game_night/features/tournaments/tournaments_screen.dart';
 import 'package:game_night/features/tournaments/watch_screen.dart';
+import 'package:game_night/features/wallet/wallet_screen.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -146,6 +148,8 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
       final id? => PlayerScreen(id, key: ValueKey(id)),
       null => const ProfileScreen(),
     },
+    AppScreen.inventory => const InventoryScreen(),
+    AppScreen.wallet => const WalletScreen(),
     AppScreen.shop => LockerScreen(widget.argument),
     AppScreen.game => switch (widget.argument) {
       final id? => ScorecardScreen(id, key: ValueKey(id)),

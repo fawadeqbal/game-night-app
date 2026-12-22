@@ -16,6 +16,8 @@ export 'src/color/glow.dart';
 export 'src/color/kat_colors.dart';
 export 'src/color/oklab.dart';
 export 'src/color/snakes_colors.dart';
+export 'src/economy/balance_card.dart';
+export 'src/economy/wallet_row.dart';
 export 'src/game/bar_figure.dart';
 export 'src/game/board_pop.dart';
 export 'src/game/board_shell.dart';

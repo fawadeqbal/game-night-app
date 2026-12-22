@@ -11,10 +11,14 @@ class FeltPill extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.spokenLabel,
     super.key,
   });
 
   final String label;
+
+  /// Read out instead of [label].
+  final String? spokenLabel;
   final Widget icon;
   final VoidCallback onPressed;
 
@@ -26,7 +30,7 @@ class FeltPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(Radii.pill);
     return Pressable(
-      label: label,
+      label: spokenLabel ?? label,
       onTap: onPressed,
       builder: (context, {required pressed}) => PressShift(
         pressed: pressed,

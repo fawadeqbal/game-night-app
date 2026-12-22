@@ -136,8 +136,23 @@ final class FakeConnectivity implements Connectivity {
 final class FakeProgress extends Fake implements ProgressRepository {
   final kept = FakeKept<Progress>();
 
+  /// The wallet kept on this phone, newest first.
+  final walletKept = Watched<List<WalletEntry>>(const []);
+
+  /// Each call, such as `top up`.
+  final done = <String>[];
+
   @override
   Kept<Progress> mine() => kept;
+
+  @override
+  Stream<List<WalletEntry>> watchWallet() => walletKept.watch();
+
+  @override
+  Future<Result<Progress>> claimTopUp() async {
+    done.add('top up');
+    return Ok(kept.value!);
+  }
 }
 
 final class FakeHistory extends Fake implements HistoryRepository {

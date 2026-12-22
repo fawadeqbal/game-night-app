@@ -8,9 +8,7 @@ import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/locker/balance.dart';
 import 'package:game_night/features/locker/buy_buttons.dart';
 import 'package:game_night/features/locker/locker_copies.dart';
-import 'package:game_night/features/locker/look_buttons.dart';
-import 'package:game_night/features/locker/look_picture.dart';
-import 'package:game_night/features/locker/try_sheet.dart';
+import 'package:game_night/features/locker/look_grid.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/look_words.dart';
 import 'package:game_night/router/app_screen.dart';
@@ -71,7 +69,7 @@ class _LockerScreenState extends ConsumerState<LockerScreen> {
             value: kind,
             onChanged: (kind) => setState(() => _kind = kind),
           ),
-          if (kind == null) const _Items() else _Looks(kind),
+          if (kind == null) const _Items() else _AllLooks(kind),
           FeltButtonRow([
             FeltButton(
               label: words.lockerInventory,
@@ -92,36 +90,17 @@ class _LockerScreenState extends ConsumerState<LockerScreen> {
   }
 }
 
-/// How many tiles fit next to each other.
-int lockerColumns(BuildContext context) => isLargeText(context) ? 1 : 2;
-
-class _Looks extends ConsumerWidget {
-  const _Looks(this.kind);
+class _AllLooks extends ConsumerWidget {
+  const _AllLooks(this.kind);
 
   final LookKind kind;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final words = AppLocalizations.of(context);
-    final looks = ref.watch(lockerProvider(kind));
-    if (looks == null) return const LoadingArea(height: 184);
-    return TileGrid(
-      columns: lockerColumns(context),
-      children: [
-        for (final item in looks)
-          LookTile(
-            key: ValueKey(item.look),
-            picture: LookPicture(kind, item.id),
-            name: words.lookName(kind, item.id),
-            note: lookNote(words, item),
-            isInUse: item.isInUse,
-            tryLabel: words.lookTry(words.lookName(kind, item.id)),
-            onTry: () => unawaited(showTrySheet(context, kind, item.id)),
-            actions: [LookButtons(item)],
-          ),
-      ],
-    );
-  }
+  Widget build(BuildContext context, WidgetRef ref) =>
+      switch (ref.watch(lockerProvider(kind))) {
+        null => const LoadingArea(height: 184),
+        final looks => LookGrid(looks),
+      };
 }
 
 class _Items extends ConsumerWidget {

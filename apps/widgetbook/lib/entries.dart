@@ -245,6 +245,9 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Looks', 'DiceSkins', diceSkinsUseCase, height: 490),
   const CatalogEntry('Looks', 'AvatarFrames', framesUseCase, height: 210),
   const CatalogEntry('Looks', 'BoardPicture', boardPictureUseCase, height: 180),
+  const CatalogEntry('Looks', 'BalanceCard', balanceCardUseCase, height: 180),
+  const CatalogEntry('Looks', 'WalletRow', walletRowUseCase, height: 170),
+  const CatalogEntry('Looks', 'FeltHeading', feltHeadingUseCase, height: 90),
   const CatalogEntry('Profile', 'ProfileHead', profileHeadUseCase, height: 350),
   const CatalogEntry(
     'Profile',

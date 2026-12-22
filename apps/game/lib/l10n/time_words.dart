@@ -49,6 +49,19 @@ extension TimeWords on AppLocalizations {
     };
   }
 
+  /// [all] by the [dayName] each was on, in the same order.
+  Map<String, List<T>> byDay<T>(
+    Iterable<T> all,
+    DateTime Function(T one) at,
+    DateTime now,
+  ) {
+    final days = <String, List<T>>{};
+    for (final one in all) {
+      (days[dayName(at(one), now)] ??= []).add(one);
+    }
+    return days;
+  }
+
   /// Under a [dayTitle]: "5 min ago", then the time, then the date.
   String since(DateTime time, DateTime now) {
     final minutes = now.difference(time).inMinutes;

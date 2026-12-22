@@ -42,6 +42,13 @@ final class FakeStore extends Fake implements StoreRepository {
   }) => _answer('item $itemId ${_paid(withGems)}');
 
   @override
+  Future<Result<Progress>> useItem(String itemId) => _answer('use $itemId');
+
+  @override
+  Future<Result<Progress>> swapGemsForCoins({int packs = 1}) =>
+      _answer('swap $packs');
+
+  @override
   Future<void> wear(LookId look) async =>
       done.add('wear ${look.kind} ${look.id}');
 }
