@@ -73,9 +73,11 @@ abstract class Room with _$Room {
   };
 
   /// When a finished room closes by itself. Null before the end.
-  DateTime? get closesAt => status != RoomStatus.finished
-      ? null
-      : updatedAt.add(_restOf(kind, isMatch: matchId != null));
+  DateTime? get closesAt =>
+      status != RoomStatus.finished ? null : updatedAt.add(rest);
+
+  /// How long a finished room stays open.
+  Duration get rest => _restOf(kind, isMatch: matchId != null);
 
   bool get hasTeams => rules.hasTeams;
 }

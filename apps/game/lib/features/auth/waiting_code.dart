@@ -17,14 +17,14 @@ final class WaitingCode {
   final DateTime sentAt;
 
   /// The mail server sends one a minute.
-  static const _pause = Duration(minutes: 1);
+  static const pause = Duration(minutes: 1);
 
   /// How long to wait before asking for another.
   Duration left(DateTime now) {
-    final left = sentAt.add(_pause).difference(now);
+    final left = sentAt.add(pause).difference(now);
     if (left <= Duration.zero) return Duration.zero;
     // A clock that was set back must not lock the button.
-    return left > _pause ? _pause : left;
+    return left > pause ? pause : left;
   }
 }
 

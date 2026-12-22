@@ -250,6 +250,31 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
+  testWidgets('the seconds change on time', (tester) async {
+    final room = _game();
+    await open(
+      tester,
+      room.copyWith(
+        room: room.room.copyWith(
+          turnDeadline: fakes.clock.now().add(
+            const Duration(milliseconds: 9300),
+          ),
+        ),
+      ),
+    );
+    Future<void> wait(int milliseconds) {
+      final time = Duration(milliseconds: milliseconds);
+      fakes.clock.advance(time);
+      return tester.pump(time);
+    }
+
+    expect(find.text('10'), findsOneWidget);
+    await wait(310);
+    expect(find.text('9'), findsOneWidget);
+    await wait(1000);
+    expect(find.text('8'), findsOneWidget);
+  });
+
   testWidgets('says the board is ready', (tester) async {
     final room = _game();
     await open(
