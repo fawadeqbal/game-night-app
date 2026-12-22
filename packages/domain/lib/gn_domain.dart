@@ -28,6 +28,7 @@ export 'src/rooms/ongoing.dart';
 export 'src/rooms/room.dart';
 export 'src/rooms/room_bots.dart';
 export 'src/rooms/room_channel.dart';
+export 'src/rooms/room_talk.dart';
 export 'src/rooms/rooms_repository.dart';
 export 'src/rooms/rule_choices.dart';
 export 'src/seasons/seasons.dart';

@@ -55,11 +55,13 @@ final class PlayerSync {
     final store = SupabaseStoreRepository(_backend);
     final rewards = SupabaseRewardsRepository(_backend);
     final profiles = SupabaseProfileRepository(_backend);
+    final config = SupabaseConfigRepository(_backend);
     final friends = SupabaseFriendsRepository(_backend);
     return [
       (name: LocalCopies.outboxJob, freshFor: Duration.zero, run: outbox.flush),
       job('my_progress', SupabaseProgressRepository(_backend).mine()),
-      job('app_config', SupabaseConfigRepository(_backend).current(), seldom),
+      job('app_config', config.current(), seldom),
+      job('emote_sets', config.emotes(), seldom),
       job('my_profile', profiles.mine()),
       (name: 'notif_list', freshFor: often, run: _inbox),
       job('game_invites', friends.invites()),

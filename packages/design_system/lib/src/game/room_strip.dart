@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/chips.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 
 /// `.rstrip`: the slim row between the players and the board. What has to do
@@ -14,7 +16,18 @@ class RoomStrip extends StatelessWidget {
     this.middle,
     this.end = const [],
     super.key,
-  });
+  }) : _isOnPage = false;
+
+  /// `.rstrip.page`: under the bar of the lobby and the results, where no
+  /// frame gives it a height.
+  const RoomStrip.page({
+    this.start = const [],
+    this.middle,
+    this.end = const [],
+    super.key,
+  }) : _isOnPage = true;
+
+  final bool _isOnPage;
 
   final List<Widget> start;
   final Widget? middle;
@@ -24,21 +37,26 @@ class RoomStrip extends StatelessWidget {
   static const double _reach = 5;
 
   @override
-  Widget build(BuildContext context) => Stack(
+  Widget build(BuildContext context) {
+    final strip = _strip(GameColors.of(context));
+    return _isOnPage ? SizedBox(height: HitTarget.button, child: strip) : strip;
+  }
+
+  Widget _strip(GameColors c) => Stack(
     clipBehavior: Clip.none,
     children: [
-      const Positioned.fill(
+      Positioned.fill(
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: _fill,
-            borderRadius: BorderRadius.all(Radius.circular(14)),
+            color: _isOnPage ? mixOklab(c.shade, c.felt, .92) : _fill,
+            borderRadius: BorderRadius.circular(_isOnPage ? 16 : 14),
           ),
         ),
       ),
       // The buttons' tap boxes reach past the strip.
       Positioned.fill(
-        left: -_reach,
-        right: -_reach,
+        left: _isOnPage ? 0 : -_reach,
+        right: _isOnPage ? 0 : -_reach,
         child: OverflowBox(
           maxHeight: HitTarget.button,
           child: Row(
@@ -62,9 +80,12 @@ class RoomStripButton extends StatelessWidget {
     required this.onPressed,
     this.showLabel = false,
     this.isOff = false,
+    this.count = 0,
     super.key,
   });
 
+  /// How many are waiting behind it, in its corner.
+  final int count;
   final GameIconData icon;
 
   /// Shown when [showLabel], and always read out.
@@ -86,41 +107,68 @@ class RoomStripButton extends StatelessWidget {
       height: HitTarget.button,
       constraints: const BoxConstraints(minWidth: HitTarget.button),
       alignment: Alignment.center,
-      child: Opacity(
-        opacity: isOff ? .75 : 1,
-        child: Container(
-          height: _side,
-          constraints: const BoxConstraints(minWidth: _side),
-          padding: showLabel
-              ? const EdgeInsetsDirectional.only(start: 9, end: 11)
-              : null,
-          decoration: BoxDecoration(
-            color: _fill,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: 6,
-            children: [
-              CustomPaint(
-                foregroundPainter: isOff ? const _OffPainter() : null,
-                child: GameIcon(icon, size: 18, color: GameColors.onFelt),
-              ),
-              if (showLabel)
-                Text(
-                  label,
-                  style: GameType.body(
-                    FontSizes.label,
-                    weight: GameFonts.extraBold,
-                  ).copyWith(color: GameColors.onFelt),
+      child: _Counted(
+        count: count,
+        child: Opacity(
+          opacity: isOff ? .75 : 1,
+          child: Container(
+            height: _side,
+            constraints: const BoxConstraints(minWidth: _side),
+            padding: showLabel
+                ? const EdgeInsetsDirectional.only(start: 9, end: 11)
+                : null,
+            decoration: BoxDecoration(
+              color: _fill,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 6,
+              children: [
+                CustomPaint(
+                  foregroundPainter: isOff ? const _OffPainter() : null,
+                  child: GameIcon(icon, size: 18, color: GameColors.onFelt),
                 ),
-            ],
+                if (showLabel)
+                  Text(
+                    label,
+                    style: GameType.body(
+                      FontSizes.label,
+                      weight: GameFonts.extraBold,
+                    ).copyWith(color: GameColors.onFelt),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
     ),
   );
+}
+
+class _Counted extends StatelessWidget {
+  const _Counted({required this.count, required this.child});
+
+  final int count;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => count == 0
+      ? child
+      : Stack(
+          clipBehavior: Clip.none,
+          children: [
+            child,
+            PositionedDirectional(
+              top: -4,
+              end: -4,
+              child: MediaQuery.withNoTextScaling(
+                child: CountBadge(count: count, size: 18),
+              ),
+            ),
+          ],
+        );
 }
 
 class _OffPainter extends CustomPainter {

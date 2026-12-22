@@ -63,6 +63,7 @@ class _PlaySettings extends ConsumerWidget {
             vibrationProvider,
             tryIt: BuzzKind.heavy,
           ),
+          onOff(GameIcons.EMO_ICON, words.emotes, emotesProvider),
           GameButton(
             label: words.keepPlaying,
             kind: GameButtonKind.gold,

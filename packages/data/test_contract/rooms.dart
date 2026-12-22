@@ -74,6 +74,19 @@ void roomContracts() {
 
     (await sara.rooms.say(id, RoomMessageKind.text, 'Salam')).value;
     expect((await ali.rooms.messages(id)).value.single.body, 'Salam');
+    (await sara.rooms.say(id, RoomMessageKind.sticker, Sticker.wow.name)).value;
+    expect(
+      (await sara.rooms.say(
+        id,
+        RoomMessageKind.sticker,
+        Sticker.boss.name,
+      )).failure,
+      isA<RuleFailure>(),
+      reason: 'a pack nobody gave them',
+    );
+    for (final emoji in ChatRules.emoji.take(4)) {
+      (await ali.rooms.say(id, RoomMessageKind.emote, emoji)).value;
+    }
 
     (await ali.rooms.kick(id, sara.id)).value;
     expect((await sara.rooms.load(code)).value, isNull);

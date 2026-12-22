@@ -9,6 +9,7 @@ import 'package:game_night/features/room/lobby_players.dart';
 import 'package:game_night/features/room/lobby_settings.dart';
 import 'package:game_night/features/room/room_invite.dart';
 import 'package:game_night/features/room/room_session.dart';
+import 'package:game_night/features/talk/talk_strip.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/navigation.dart';
@@ -44,8 +45,23 @@ class LobbyScreen extends ConsumerWidget {
         title: words.titleRoom,
         onBack: AppNavigation.of(context).back,
         dock: ActionDock(child: _Start(lobby)),
-        child: isWide
-            ? Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.x12,
+          children: [
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: Surfaces.sheetMaxWidth,
+                ),
+                child: RoomStrip.page(
+                  start: [ChatButton(code)],
+                  middle: TalkPops(code),
+                ),
+              ),
+            ),
+            if (isWide)
+              Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: _gap,
                 children: [
@@ -53,11 +69,14 @@ class LobbyScreen extends ConsumerWidget {
                   Expanded(flex: 5, child: settings),
                 ],
               )
-            : Column(
+            else
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: _gap,
                 children: [room, settings],
               ),
+          ],
+        ),
       ),
     );
   }
