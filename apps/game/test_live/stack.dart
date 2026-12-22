@@ -80,6 +80,7 @@ abstract final class LocalStack {
     connectivity: const _AlwaysOnline(),
     sharing: FakeSharing(),
     photos: FakePhotos(),
+    pictures: FakePictures(),
     sounds: FakeSounds(),
     voicePhone: FakeVoicePhone(),
     timeZone: () async => 'Asia/Karachi',

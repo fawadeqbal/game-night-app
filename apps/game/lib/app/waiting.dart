@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/kept_photo.dart';
 import 'package:game_night/app/services.dart';
 import 'package:gn_domain/gn_domain.dart';
 
@@ -144,7 +145,5 @@ final profileProvider = _copyProvider((s) => s.profile.mine());
 /// The player's own photo, or null.
 final myPhotoProvider = Provider<ImageProvider?>((ref) {
   final photo = ref.watch(profileProvider).value?.photo;
-  if (photo == null) return null;
-  final address = ref.watch(servicesProvider).profile.photoUrl(photo);
-  return NetworkImage('$address');
+  return photo == null ? null : keptPhoto(ref, photo);
 });

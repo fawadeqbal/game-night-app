@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/cues.dart';
+import 'package:game_night/app/kept_photo.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
@@ -14,6 +15,7 @@ import 'package:game_night/bootstrap/phone_local_network.dart';
 import 'package:game_night/bootstrap/phone_memory.dart';
 import 'package:game_night/bootstrap/phone_nearby_radio.dart';
 import 'package:game_night/bootstrap/phone_photo_picker.dart';
+import 'package:game_night/bootstrap/phone_picture_files.dart';
 import 'package:game_night/bootstrap/phone_sharing.dart';
 import 'package:game_night/bootstrap/phone_sounds.dart';
 import 'package:game_night/bootstrap/phone_voice.dart';
@@ -41,6 +43,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     sharing: const PhoneSharing(),
     sounds: PhoneSounds(),
     photos: PhonePhotoPicker(),
+    pictures: PhonePictureFiles(),
     isSmallPhone: isSmallPhone(),
     voicePhone: const PhoneVoice(),
     timeZone: () async => (await FlutterTimezone.getLocalTimezone()).identifier,
@@ -65,6 +68,7 @@ Future<Services> servicesOver(
   required Sharing sharing,
   required SoundPlayer sounds,
   required PhotoPicker photos,
+  required PictureFiles pictures,
   bool isSmallPhone = false,
   required VoicePhone voicePhone,
   required Future<String> Function() timeZone,
@@ -114,6 +118,7 @@ Future<Services> servicesOver(
     sharing: sharing,
     sounds: sounds,
     photos: photos,
+    pictures: pictures,
     isSmallPhone: isSmallPhone,
     timeZone: timeZone,
     keepAwake: keepAwake,

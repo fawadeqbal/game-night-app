@@ -29,6 +29,7 @@ dependencies:
   gn_nearby: any
   gn_voice: any
   go_router: ^18.2.1
+  http: ^1.7.0
   image: ^4.13.1
   image_picker: ^1.2.4
   intl: ^0.20.3
@@ -43,7 +44,6 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   gn_testing: any
-  http: ^1.7.0
 flutter:
   generate: true
   uses-material-design: true

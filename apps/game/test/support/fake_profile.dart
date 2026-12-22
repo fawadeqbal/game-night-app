@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/app/kept_photo.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -98,4 +99,15 @@ final class FakePhotos implements PhotoPicker {
   @override
   Future<Uint8List?> pick() async =>
       isBroken ? throw const FormatException() : picture;
+}
+
+/// The internet's pictures. There are none.
+final class FakePictures implements PictureFiles {
+  final asked = <Uri>[];
+
+  @override
+  Future<Uint8List> load(Uri address) async {
+    asked.add(address);
+    throw const FormatException('no picture');
+  }
 }

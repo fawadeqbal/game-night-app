@@ -56,6 +56,18 @@ void main() {
     expect(rowOf('Bilal'), findsOne);
   });
 
+  testWidgets('faces are remembered, and asked for once more', (tester) async {
+    final sara = sampleLeaders.firstWhere((line) => line.name == 'Sara').userId;
+    fakes.settings.values['photos'] = '{"$sara":"sara/1.webp"}';
+    fakes.profile.faces[sara] = 'sara/2.webp';
+    await start(tester);
+    expect(fakes.pictures.asked.map((address) => address.path).toSet(), {
+      '/sara/1.webp',
+      '/sara/2.webp',
+    });
+    expect(fakes.settings.values['photos'], '{"$sara":"sara/2.webp"}');
+  });
+
   testWidgets('ranked by something else', (tester) async {
     await start(tester);
     await tester.tap(find.bySemanticsLabel(RegExp('^Sort')));
