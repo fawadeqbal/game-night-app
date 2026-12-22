@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_testing/gn_testing.dart';
@@ -8,7 +10,7 @@ const _omar = PlayerFace(name: 'Omar', color: Color(0xFFFF8FA3));
 
 Widget _moment({
   VoidCallback? onAction,
-  String? busyLabel,
+  Future<bool> Function()? onCollect,
   int balance = 4200,
 }) => CelebrationMoment(
   headline: 'Champion!',
@@ -21,7 +23,8 @@ Widget _moment({
   balance: balance,
   action: 'Collect',
   onAction: onAction ?? () {},
-  busyLabel: busyLabel,
+  onCollect: onCollect,
+  busyLabel: 'Collecting…',
 );
 
 Future<void> _pump(WidgetTester tester, Widget child, {bool reduced = false}) =>
@@ -91,17 +94,36 @@ void main() {
   testWidgets('the button takes no second tap while it collects', (
     tester,
   ) async {
-    var taps = 0;
-    await _pump(tester, _moment(onAction: () => taps++), reduced: true);
-    await tester.tap(find.text('Collect'));
-    expect(taps, 1);
+    var asked = 0;
+    var isDone = false;
+    var answer = Completer<bool>();
     await _pump(
       tester,
-      _moment(onAction: () => taps++, busyLabel: 'Collecting…'),
+      _moment(
+        onAction: () => isDone = true,
+        onCollect: () {
+          asked++;
+          return answer.future;
+        },
+      ),
       reduced: true,
     );
+    await tester.tap(find.text('Collect'));
+    await tester.pump();
     await tester.tap(find.text('Collecting…'), warnIfMissed: false);
-    expect(taps, 1);
+    expect(asked, 1);
+
+    // It didn't work: the button is there again.
+    answer.complete(false);
+    answer = Completer();
+    await tester.pump();
+    await tester.pump();
+    expect(isDone, isFalse);
+    await tester.tap(find.text('Collect'));
+    answer.complete(true);
+    await tester.pump();
+    await tester.pump();
+    expect((asked, isDone), (2, true));
   });
 
   testWidgets('confetti lets taps through and comes to rest', (tester) async {

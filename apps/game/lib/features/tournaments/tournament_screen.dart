@@ -4,6 +4,7 @@ import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
+import 'package:game_night/features/tournaments/champion_news.dart';
 import 'package:game_night/features/tournaments/cup_invitation.dart';
 import 'package:game_night/features/tournaments/cup_news.dart';
 import 'package:game_night/features/tournaments/cup_parts.dart';
@@ -72,7 +73,11 @@ class TournamentScreen extends ConsumerWidget {
           ),
         ],
       ),
-      _ when cup != null => _CupPage(code, cup),
+      _ when cup != null => ChampionGate(
+        code: code,
+        isOver: cup.tournament.status == TournamentStatus.finished,
+        child: _CupPage(code, cup),
+      ),
       CupView(:final preview?) => CupInvitation(preview),
       CupView(:final failure?) => ClosedScreen(
         bar: words.titleTournament,

@@ -4549,5 +4549,60 @@
         "type": "String"
       }
     }
+  },
+  "championHeadline": "Champion!",
+  "runnerUpHeadline": "Runner-up!",
+  "rewardTitle": "title",
+  "collecting": "Collecting…",
+  "shareYourWin": "Share your win",
+  "championShare": "I won {name} on Game Night! {link}",
+  "@championShare": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "championTable": "Top of the table",
+  "championBeat": "You beat {name} in the final",
+  "@championBeat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "championBeatScore": "You beat {name} {score} in the final",
+  "@championBeatScore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "runnerUpLost": "{name} won the final",
+  "@runnerUpLost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "runnerUpLostScore": "{name} won the final {score}",
+  "@runnerUpLostScore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
   }
 }

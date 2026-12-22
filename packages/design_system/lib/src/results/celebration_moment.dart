@@ -45,6 +45,7 @@ class CelebrationMoment extends StatefulWidget {
     this.rewards = const [],
     this.balance,
     this.winnings,
+    this.onCollect,
     this.busyLabel,
     this.shareLabel,
     this.onShare,
@@ -76,7 +77,11 @@ class CelebrationMoment extends StatefulWidget {
   final String action;
   final VoidCallback onAction;
 
-  /// Set while the prizes are being collected.
+  /// Collects the prizes, before any coin flies. When it answers false the
+  /// button can be tried again.
+  final Future<bool> Function()? onCollect;
+
+  /// On the button while [onCollect] runs.
   final String? busyLabel;
   final String? shareLabel;
   final VoidCallback? onShare;
@@ -107,6 +112,8 @@ class _CelebrationMomentState extends State<CelebrationMoment>
   /// To see the new balance.
   static const _rest = Duration(milliseconds: 700);
   bool _started = false;
+  bool _isBusy = false;
+  bool _isCollected = false;
 
   static const _light = Color(0xE6522406);
   static const _dark = Color(0xF5080302);
@@ -134,9 +141,17 @@ class _CelebrationMomentState extends State<CelebrationMoment>
 
   void _done() => widget.onAction();
 
-  void _act() {
+  Future<void> _act() async {
+    if (_isBusy || _flying.isAnimating) return;
+    if (widget.onCollect case final collect? when !_isCollected) {
+      setState(() => _isBusy = true);
+      final isCollected = await collect();
+      if (!mounted) return;
+      setState(() => _isBusy = false);
+      if (!isCollected) return;
+      _isCollected = true;
+    }
     if (widget.winnings == null || widget.balance == null) return _done();
-    if (_flying.isAnimating) return;
     Motion.of(context).isReduced ? _done() : unawaited(_flying.forward());
   }
 
@@ -149,6 +164,14 @@ class _CelebrationMomentState extends State<CelebrationMoment>
   @override
   Widget build(BuildContext context) {
     final insets = MediaQuery.paddingOf(context);
+    // Large words would run into the balance.
+    final isLarge = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final padding =
+        insets +
+        const EdgeInsets.all(Space.x18) +
+        EdgeInsets.only(
+          top: isLarge && widget.balance != null ? HitTarget.button : 0,
+        );
     final page = Semantics(
       scopesRoute: true,
       namesRoute: true,
@@ -168,16 +191,22 @@ class _CelebrationMomentState extends State<CelebrationMoment>
             const MomentRays(),
             LayoutBuilder(
               builder: (context, box) => SingleChildScrollView(
-                padding: insets + const EdgeInsets.all(Space.x18),
+                padding: padding,
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
-                    minHeight: box.maxHeight - insets.vertical - 2 * Space.x18,
+                    minHeight: box.maxHeight - padding.vertical,
                   ),
                   child: Center(
                     child: MomentPop(
                       _entrance,
                       from: 0,
-                      child: _Words(widget, _entrance, art: _art, onAct: _act),
+                      child: _Words(
+                        widget,
+                        _entrance,
+                        art: _art,
+                        isBusy: _isBusy,
+                        onAct: () => unawaited(_act()),
+                      ),
                     ),
                   ),
                 ),
@@ -217,12 +246,14 @@ class _Words extends StatelessWidget {
     this.moment,
     this.entrance, {
     required this.art,
+    required this.isBusy,
     required this.onAct,
   });
 
   final CelebrationMoment moment;
   final Animation<double> entrance;
   final GlobalKey art;
+  final bool isBusy;
   final VoidCallback onAct;
 
   static const _gold = Color(0xFFFFD666);
@@ -233,11 +264,10 @@ class _Words extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final isBusy = moment.busyLabel != null;
     final button = GameButton(
       label: moment.action,
       kind: GameButtonKind.gold,
-      busyLabel: moment.busyLabel,
+      busyLabel: isBusy ? moment.busyLabel ?? moment.action : null,
       onPressed: isBusy ? null : onAct,
     );
     return ConstrainedBox(
@@ -271,18 +301,21 @@ class _Words extends StatelessWidget {
             child: ExcludeSemantics(key: art, child: moment.art),
           ),
           if (moment.winnings case final coins?)
-            CountUp(
-              coins,
-              format: (now) => '+${formatFull(now)}',
-              style:
-                  GameType.display(
-                    (width * .15).clamp(44.0, 64.0),
-                    letterSpacing: 0,
-                  ).copyWith(
-                    height: 1,
-                    color: GameColors.onFelt,
-                    shadows: [cssTextShadow(4, 0, GameColors.goldEdge)],
-                  ),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: CountUp(
+                coins,
+                format: (now) => '+${formatFull(now)}',
+                style:
+                    GameType.display(
+                      (width * .15).clamp(44.0, 64.0),
+                      letterSpacing: 0,
+                    ).copyWith(
+                      height: 1,
+                      color: GameColors.onFelt,
+                      shadows: [cssTextShadow(4, 0, GameColors.goldEdge)],
+                    ),
+              ),
             ),
           Text(
             moment.title,

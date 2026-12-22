@@ -10,6 +10,7 @@ import 'package:game_night/features/home/home_news.dart';
 import 'package:game_night/features/home/join_sheet.dart';
 import 'package:game_night/features/home/ongoing_cards.dart';
 import 'package:game_night/features/menu/menu_sheet.dart';
+import 'package:game_night/features/tournaments/champion_news.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
@@ -33,29 +34,31 @@ class HomeScreen extends ConsumerWidget {
         screen.width > screen.height &&
         screen.height <= Breakpoints.shortLandscape;
     return Scaffold(
-      body: PageBackdrop(
-        child: Column(
-          children: [
-            const _TopRow(),
-            Expanded(
-              child: SafeArea(
-                top: false,
-                minimum: const EdgeInsets.only(
-                  left: Space.x16,
-                  right: Space.x16,
-                  bottom: Space.x10,
-                ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: isWide ? _maxWidthWide : _maxWidth,
+      body: ChampionGate(
+        child: PageBackdrop(
+          child: Column(
+            children: [
+              const _TopRow(),
+              Expanded(
+                child: SafeArea(
+                  top: false,
+                  minimum: const EdgeInsets.only(
+                    left: Space.x16,
+                    right: Space.x16,
+                    bottom: Space.x10,
+                  ),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: isWide ? _maxWidthWide : _maxWidth,
+                      ),
+                      child: isWide ? const _WideBody() : const _TallBody(),
                     ),
-                    child: isWide ? const _WideBody() : const _TallBody(),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
