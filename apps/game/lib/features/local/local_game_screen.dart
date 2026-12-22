@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/life.dart';
-import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/local/leave_local_sheet.dart';
 import 'package:game_night/features/local/local_results.dart';
 import 'package:game_night/features/local/local_session.dart';
 import 'package:game_night/features/local/local_table.dart';
@@ -57,14 +57,9 @@ class LocalGameScreen extends ConsumerWidget {
     );
   }
 
-  /// Nothing is lost: the game waits where it is.
-  void _leave(BuildContext context, WidgetRef ref) {
-    final hasBegun = ref.read(localPlayProvider).last != null;
-    if (hasBegun) {
-      ref
-          .read(toastsProvider.notifier)
-          .show(AppLocalizations.of(context).gameKept);
-    }
-    AppNavigation.of(context).back();
-  }
+  /// Before the first move there is nothing to keep, and so nothing to ask.
+  void _leave(BuildContext context, WidgetRef ref) =>
+      ref.read(localPlayProvider).last == null
+      ? AppNavigation.of(context).back()
+      : unawaited(showLeaveLocalSheet(context));
 }

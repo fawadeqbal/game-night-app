@@ -82,6 +82,9 @@ final class LocalSession extends Notifier<PlayView> {
   /// What the player asked for while a move was being shown.
   Settling? _ending;
   int _moves = 0;
+
+  /// Nobody goes on with it: what was still coming is not kept either.
+  bool _isAbandoned = false;
   late DateTime _startedAt;
 
   /// How long it was played for before it was left the last time.
@@ -98,6 +101,7 @@ final class LocalSession extends Notifier<PlayView> {
   @override
   PlayView build() {
     _table = ref.watch(localTableProvider)!;
+    _isAbandoned = false;
     ref.onDispose(() => _coming?.cancel());
     final save = _saves.find(_table.mode, _table.rules.game);
     // A new game sits down to a new table, even with the same rules.
@@ -185,6 +189,13 @@ final class LocalSession extends Notifier<PlayView> {
     }
   }
 
+  /// Ends the game with no result, as if it was never begun.
+  void abandon() {
+    _isAbandoned = true;
+    _coming?.cancel();
+    _saves.drop(_table.mode, _table.rules.game);
+  }
+
   void _conclude(Settling what) {
     final game = _game;
     if (game is! SettledGame) return;
@@ -202,6 +213,7 @@ final class LocalSession extends Notifier<PlayView> {
   }
 
   void _show(Played<GameState> played) {
+    if (_isAbandoned) return;
     final before = state.snapshot;
     final player = before.turnPlayer!;
     final event = RoomEvent(

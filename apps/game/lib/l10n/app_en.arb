@@ -6720,5 +6720,9 @@
   "graphicsSmooth": "Smooth",
   "graphicsFull": "Full detail",
   "graphicsNote": "Smooth leaves out glows and glass, so the app runs well on older phones. Automatic chooses it when this phone needs it.",
-  "graphicsLowered": "Smooth is on now, because it suits this phone best."
+  "graphicsLowered": "Smooth is on now, because it suits this phone best.",
+  "leaveLocalNote": "Save it to carry on another time, or end it now.",
+  "saveAndLeave": "Save and leave",
+  "tapAgainEnd": "Tap again to end it",
+  "gameEnded": "The game is ended"
 }
