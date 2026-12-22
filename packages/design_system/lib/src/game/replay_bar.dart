@@ -68,7 +68,7 @@ class ReplayButton extends StatelessWidget {
   final bool isMain;
   final bool showLabel;
 
-  static const double height = 44;
+  static const double height = HitTarget.button;
   static const double _iconSize = 22;
   static const _plain = Color(0x24FFFFFF);
   static const _plainEdge = Color(0x2E000000);
@@ -152,6 +152,7 @@ class ReplayBar<T> extends StatelessWidget {
 
   /// Below this there is no room for the count.
   static const double _narrow = 320;
+  static const double _speedGap = 3;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -211,7 +212,7 @@ class ReplayBar<T> extends StatelessWidget {
   );
 
   Widget _speeds() => Container(
-    padding: const EdgeInsets.all(3),
+    padding: const EdgeInsets.symmetric(horizontal: _speedGap),
     decoration: BoxDecoration(
       color: const Color(0x40000000),
       borderRadius: BorderRadius.circular(Radii.button),
@@ -229,7 +230,13 @@ class ReplayBar<T> extends StatelessWidget {
                 label: name,
                 onTap: () => value == speed ? null : onSpeed(value),
                 builder: (context, {required pressed}) => Container(
-                  height: 38,
+                  // All of the bar's height takes the tap.
+                  margin: const EdgeInsets.symmetric(vertical: _speedGap),
+                  constraints: const BoxConstraints(
+                    minWidth: HitTarget.button + Space.x2,
+                    minHeight: ReplayButton.height - 2 * _speedGap,
+                    maxHeight: ReplayButton.height - 2 * _speedGap,
+                  ),
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: Space.x10),
                   decoration: BoxDecoration(
