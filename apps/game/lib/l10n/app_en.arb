@@ -1588,5 +1588,54 @@
         "type": "int"
       }
     }
-  }
+  },
+  "chat": "Chat",
+  "chatNew": "{n, plural, one{Chat, 1 new message} other{Chat, {n} new messages}}",
+  "@chatNew": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chatEmpty": "No messages yet. Say hi, or send an emoji.",
+  "chatHint": "Say something…",
+  "message": "Message",
+  "send": "Send",
+  "sendThis": "Send {what}",
+  "@sendThis": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "stickers": "Stickers",
+  "stickersLocked": "Unlock it in the locker",
+  "packParty": "Party pack",
+  "packRoyal": "Royal pack",
+  "quickEmotes": "Quick emotes",
+  "emotes": "Emotes",
+  "sendEmote": "Send an emote",
+  "emotesNote": "Everyone in the room sees it. Turn emotes off in the game settings.",
+  "emoteTooSoon": "One emote every 2 seconds",
+  "sayNice": "Nice roll!",
+  "sayGoodGame": "Good game",
+  "sayClose": "So close!",
+  "stickerGg": "GG",
+  "stickerLucky": "Lucky!",
+  "stickerTooGood": "Too good",
+  "stickerNextTime": "Next time",
+  "stickerHaha": "Haha",
+  "stickerOuch": "Ouch",
+  "stickerHurry": "Hurry up",
+  "stickerWow": "Wow",
+  "stickerParty": "Party time",
+  "stickerClutch": "Clutch!",
+  "stickerLuck": "Good luck",
+  "stickerOops": "Oops",
+  "stickerCrown": "Crown me",
+  "stickerBow": "Bow down",
+  "stickerBoss": "Like a boss",
+  "stickerFlawless": "Flawless"
 }

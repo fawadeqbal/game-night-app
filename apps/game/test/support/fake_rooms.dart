@@ -117,6 +117,15 @@ final class FakeRooms extends Fake implements RoomsRepository {
   Future<Result<List<RoomEvent>>> events(String roomId, {required int after}) =>
       _answer(const []);
 
+  /// The server takes no message for this reason.
+  Failure? sayFailure;
+
+  @override
+  Future<Result<void>> say(String roomId, RoomMessageKind kind, String body) {
+    asked.add('say ${kind.name} $body');
+    return _answer(null, sayFailure);
+  }
+
   @override
   Future<Result<void>> addBot(String roomId) => _change(
     'add bot',
@@ -186,6 +195,28 @@ final class FakeRoomChannel implements RoomChannels, RoomChannel {
   }
 
   void tell(RoomUpdate update) => _updates.add(update);
+
+  int _lastMessage = 0;
+
+  /// Someone writes in the chat.
+  void says(
+    RoomPlayer player,
+    String body, {
+    RoomMessageKind kind = RoomMessageKind.text,
+    bool isOld = false,
+  }) => tell(
+    RoomUpdate.said(
+      RoomMessage(
+        id: ++_lastMessage,
+        userId: player.userId,
+        name: player.name,
+        kind: kind,
+        body: body,
+        at: DateTime(2026, 12, 22),
+      ),
+      old: isOld,
+    ),
+  );
 
   @override
   Stream<RoomUpdate> get updates => _updates.stream;

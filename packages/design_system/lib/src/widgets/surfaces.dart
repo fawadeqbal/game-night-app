@@ -89,93 +89,108 @@ class GameSheet extends StatelessWidget {
                 ? const EdgeInsets.fromLTRB(16, 24, 16, 18)
                 : Surfaces.sheetPadding)
             .copyWith(top: isMenu ? 18 : null);
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxWidth: isMenu ? _menuMaxWidth : Surfaces.sheetMaxWidth,
-        // All the screen has but the margins around it.
-        maxHeight: height - 2 * Space.x10,
-      ),
-      // As wide as it may be (`width: min(520px, 100%)`).
-      child: SizedBox(
-        width: double.infinity,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: c.card,
-            borderRadius: BorderRadius.circular(Radii.sheet),
-            boxShadow: Shadows.sheet,
-          ),
-          child: Stack(
+    return SheetSurface(
+      maxWidth: isMenu ? _menuMaxWidth : Surfaces.sheetMaxWidth,
+      // All the screen has but the margins around it.
+      maxHeight: height - 2 * Space.x10,
+      child: Stack(
+        children: [
+          if (isMenu)
+            Positioned.fill(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(Radii.sheet),
+                child: CustomPaint(painter: _MenuLight(c.accent)),
+              ),
+            ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (isMenu)
-                Positioned.fill(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(Radii.sheet),
-                    child: CustomPaint(painter: _MenuLight(c.accent)),
-                  ),
-                ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Flexible(
-                    child: SingleChildScrollView(
-                      padding: dock == null
-                          ? padding
-                          : padding.copyWith(bottom: 0),
-                      child: DefaultTextStyle.merge(
-                        style: GameType.body(FontSizes.base)
-                            .copyWith(color: c.ink),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (title != null)
-                              Padding(
-                                padding: EdgeInsetsDirectional.only(
-                                  end: 40,
-                                  bottom: isMenu ? Space.x10 : Space.x6,
-                                ),
-                                child: ConstrainedBox(
-                                  constraints: BoxConstraints(
-                                    minHeight: isMenu ? HitTarget.link : 0,
-                                  ),
-                                  child: Align(
-                                    alignment: AlignmentDirectional.centerStart,
-                                    heightFactor: 1,
-                                    child: Text(
-                                      title!,
-                                      style: GameType.display(
-                                        isMenu ? FontSizes.h1L : titleSize,
-                                      ).copyWith(color: c.ink),
-                                    ),
-                                  ),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: dock == null ? padding : padding.copyWith(bottom: 0),
+                  child: DefaultTextStyle.merge(
+                    style: GameType.body(FontSizes.base).copyWith(color: c.ink),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (title != null)
+                          Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              end: 40,
+                              bottom: isMenu ? Space.x10 : Space.x6,
+                            ),
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                minHeight: isMenu ? HitTarget.link : 0,
+                              ),
+                              child: Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                heightFactor: 1,
+                                child: Text(
+                                  title!,
+                                  style: GameType.display(
+                                    isMenu ? FontSizes.h1L : titleSize,
+                                  ).copyWith(color: c.ink),
                                 ),
                               ),
-                            child,
-                          ],
-                        ),
-                      ),
+                            ),
+                          ),
+                        child,
+                      ],
                     ),
                   ),
-                  if (dock case final dock?)
-                    Padding(
-                      padding: padding.copyWith(top: Space.x10),
-                      child: dock,
-                    ),
-                ],
+                ),
               ),
-              if (onClose != null)
-                PositionedDirectional(
-                  top: Space.x10,
-                  end: Space.x10,
-                  child: _CloseButton(onTap: onClose!),
+              if (dock case final dock?)
+                Padding(
+                  padding: padding.copyWith(top: Space.x10),
+                  child: dock,
                 ),
             ],
           ),
-        ),
+          if (onClose != null)
+            PositionedDirectional(
+              top: Space.x10,
+              end: Space.x10,
+              child: SheetCloseButton(onTap: onClose!),
+            ),
+        ],
       ),
     );
   }
+}
+
+/// The card a sheet is on, whatever is in it.
+class SheetSurface extends StatelessWidget {
+  const SheetSurface({
+    required this.child,
+    required this.maxHeight,
+    this.maxWidth = Surfaces.sheetMaxWidth,
+    super.key,
+  });
+
+  final double maxWidth;
+  final double maxHeight;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: maxWidth, maxHeight: maxHeight),
+    // As wide as it may be (`width: min(520px, 100%)`).
+    child: SizedBox(
+      width: double.infinity,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: GameColors.of(context).card,
+          borderRadius: BorderRadius.circular(Radii.sheet),
+          boxShadow: Shadows.sheet,
+        ),
+        child: child,
+      ),
+    ),
+  );
 }
 
 class _MenuLight extends CustomPainter {
@@ -197,10 +212,18 @@ class _MenuLight extends CustomPainter {
   bool shouldRepaint(_MenuLight old) => old.accent != accent;
 }
 
-class _CloseButton extends StatelessWidget {
-  const _CloseButton({required this.onTap});
+/// The round × in a sheet's corner.
+class SheetCloseButton extends StatelessWidget {
+  const SheetCloseButton({
+    required this.onTap,
+    this.size = HitTarget.button,
+    super.key,
+  });
 
   final VoidCallback onTap;
+
+  /// Of the circle. The tap box stays as large as it must be.
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -209,14 +232,15 @@ class _CloseButton extends StatelessWidget {
       label: MaterialLocalizations.of(context).closeButtonLabel,
       onTap: onTap,
       builder: (context, {required pressed}) => Container(
-        width: HitTarget.button,
-        height: HitTarget.button,
+        width: size,
+        height: size,
+        margin: EdgeInsets.all((HitTarget.button - size) / 2),
         alignment: Alignment.center,
         decoration: BoxDecoration(color: c.line, shape: BoxShape.circle),
         child: Text(
           '×',
           style: GameType.body(
-            26,
+            size > 40 ? FontSizes.h1 : FontSizes.h2,
             weight: GameFonts.extraBold,
             height: 1,
           ).copyWith(color: c.ink),
@@ -226,12 +250,16 @@ class _CloseButton extends StatelessWidget {
   }
 }
 
+/// `.overlay.chato`: what is under the sheet stays in view.
+const _lightBarrier = Color(0x4D14060A);
+
 /// Opens [builder] as a [GameSheet] over a dimmed backdrop, sliding up
 /// 30 px and fading in over .25 s like the web (instant with reduced
 /// motion). Tapping the backdrop closes it.
 Future<T?> showGameSheet<T>(
   BuildContext context, {
   required WidgetBuilder builder,
+  bool isLight = false,
 }) {
   final motion = Motion.of(context);
   final shade = GameColors.of(context).shade;
@@ -239,7 +267,7 @@ Future<T?> showGameSheet<T>(
     context: context,
     barrierDismissible: true,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-    barrierColor: shade.withValues(alpha: .6),
+    barrierColor: isLight ? _lightBarrier : shade.withValues(alpha: .6),
     transitionDuration: motion.sheet,
     pageBuilder: (context, _, _) => SafeArea(
       child: Padding(

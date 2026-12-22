@@ -11,6 +11,7 @@ import 'package:gn_widgetbook/use_cases/results.dart';
 import 'package:gn_widgetbook/use_cases/settings.dart';
 import 'package:gn_widgetbook/use_cases/setup.dart';
 import 'package:gn_widgetbook/use_cases/surfaces.dart';
+import 'package:gn_widgetbook/use_cases/talk.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One state of one component. The Widgetbook shows it, and the golden test
@@ -80,6 +81,9 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Play', 'Roll story', rollStoryUseCase, height: 380),
   const CatalogEntry('Play', 'RoomStrip', roomStripUseCase, height: 180),
   const CatalogEntry('Play', 'ScoreCard', scoresUseCase, height: 460),
+  const CatalogEntry('Talk', 'TalkPop', talkPopsUseCase, height: 260),
+  const CatalogEntry('Talk', 'Stickers', stickersUseCase, height: 380),
+  CatalogEntry('Talk', 'Chat', (_) => const ChatUseCase(), height: 560),
   const CatalogEntry('Setup', 'ActionDock', actionDockUseCase, height: 300),
   for (final tone in ResultTone.values)
     CatalogEntry(

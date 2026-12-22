@@ -54,18 +54,18 @@ void main() {
     for (final look in Look.values) {
       testWidgets('alone (${look.name})', (tester) async {
         await open(tester, sampleLobby(), look: look);
-        await look.check(tester, 'room/lobby-alone', within: .4);
+        await look.check(tester, 'room/lobby-alone', within: .16);
       });
 
       testWidgets('two, as host (${look.name})', (tester) async {
         await open(tester, sampleLobby(players: _two), look: look);
-        await look.check(tester, 'room/lobby-two-host', within: .4);
+        await look.check(tester, 'room/lobby-two-host', within: .16);
       });
 
       testWidgets('two, as guest (${look.name})', (tester) async {
         fakes = FakeServices(account: _sara);
         await open(tester, sampleLobby(players: _two), look: look);
-        await look.check(tester, 'room/lobby-two-guest', within: .4);
+        await look.check(tester, 'room/lobby-two-guest', within: .16);
       });
 
       testWidgets('teams (${look.name})', (tester) async {

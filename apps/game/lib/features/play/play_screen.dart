@@ -13,6 +13,7 @@ import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_session.dart';
 import 'package:game_night/features/play/play_settings_sheet.dart';
 import 'package:game_night/features/play/scores_sheet.dart';
+import 'package:game_night/features/talk/talk_strip.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/rules_words.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -125,7 +126,11 @@ class _PlayFrame extends ConsumerWidget {
               _seat(ref, game, player, words),
           ],
         ),
-        room: const RoomStrip(end: [_SoundSwitch()]),
+        room: RoomStrip(
+          start: [ChatButton(code)],
+          middle: TalkPops(code),
+          end: [const _SoundSwitch(), EmoteButton(code)],
+        ),
         board: game.board(table),
         hud: GameHud(
           left: game.left(table),

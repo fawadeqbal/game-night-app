@@ -10,6 +10,24 @@ final class SupabaseConfigRepository implements ConfigRepository {
   @override
   Kept<AppConfig> current() =>
       _backend.kept('app_config', decode: (json) => _config(asJson(json)));
+
+  @override
+  Kept<List<QuickEmote>> emotes() => _backend.kept(
+    'emote_sets',
+    fetch: () => _backend.client
+        .from('emote_sets')
+        .select('id, kind, value')
+        .order('kind', ascending: true)
+        .order('sort', ascending: true),
+    decode: (json) => asList(
+      json,
+      (row) => QuickEmote(
+        row.text('id'),
+        row.text('value'),
+        isPhrase: row.text('kind') == 'phrase',
+      ),
+    ),
+  );
 }
 
 AppConfig _config(Json json) {

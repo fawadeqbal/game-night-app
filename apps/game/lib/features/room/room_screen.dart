@@ -11,6 +11,7 @@ import 'package:game_night/features/room/lobby_screen.dart';
 import 'package:game_night/features/room/room_news.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
+import 'package:game_night/features/talk/room_talk.dart';
 import 'package:game_night/l10n/failure_words.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
@@ -37,8 +38,11 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
   void initState() {
     super.initState();
     _news = ref.read(roomProvider(widget.code).notifier).updates.listen(_tell);
-    // Known by the time someone wants to add one.
-    ref.listenManual(botsProvider, (_, _) {});
+    // Known by the time someone wants to add one, and what was said stays
+    // from the lobby to the results.
+    ref
+      ..listenManual(botsProvider, (_, _) {})
+      ..listenManual(talkProvider(widget.code), (_, _) {});
   }
 
   void _tell(RoomUpdate update) {

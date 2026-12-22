@@ -171,6 +171,11 @@ void playerContracts() {
     final config = (await ali.config.current().load()).value;
     expect(config.games.keys, containsAll(GameKind.values));
     expect(config.tables, isNotEmpty);
+    final emotes = (await ali.config.emotes().load()).value;
+    expect(
+      emotes.map((emote) => emote.id),
+      containsAll(QuickEmote.builtIn.map((emote) => emote.id)),
+    );
     final clock = ServerClock(ali.backend);
     await clock.sync();
     expect(

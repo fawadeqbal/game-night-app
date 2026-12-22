@@ -39,6 +39,18 @@ A Flutter screen is done when its golden matches the `base` shot (and the others
 | `lobby-rules` | Carrom lobby: singles, rules | [base](base/carrom/lobby-rules.png) · [dark](dark/carrom/lobby-rules.png) · [small](small/carrom/lobby-rules.png) · [large](large/carrom/lobby-rules.png) · [royal](royal/carrom/lobby-rules.png) · [arcade](arcade/carrom/lobby-rules.png) |
 | `power-pull-back` | Pulling the power bar back before the shot | [base](base/carrom/power-pull-back.png) · [dark](dark/carrom/power-pull-back.png) · [small](small/carrom/power-pull-back.png) · [large](large/carrom/power-pull-back.png) · [royal](royal/carrom/power-pull-back.png) · [arcade](arcade/carrom/power-pull-back.png) |
 
+## chat
+
+| State | What it shows | Shots |
+|---|---|---|
+| `chat` | Room chat: texts, an emoji and a sticker | [base](base/chat/chat.png) · [dark](dark/chat/chat.png) · [small](small/chat/chat.png) · [large](large/chat/chat.png) · [royal](royal/chat/chat.png) · [arcade](arcade/chat/chat.png) |
+| `chat-empty` | Room chat with no messages yet | [base](base/chat/chat-empty.png) · [dark](dark/chat/chat-empty.png) · [small](small/chat/chat-empty.png) · [large](large/chat/chat-empty.png) · [royal](royal/chat/chat-empty.png) · [arcade](arcade/chat/chat-empty.png) |
+| `chat-stickers` | Room chat with the stickers open | [base](base/chat/chat-stickers.png) · [dark](dark/chat/chat-stickers.png) · [small](small/chat/chat-stickers.png) · [large](large/chat/chat-stickers.png) · [royal](royal/chat/chat-stickers.png) · [arcade](arcade/chat/chat-stickers.png) |
+| `emote-got` | Someone's emote in the room strip | [base](base/chat/emote-got.png) · [dark](dark/chat/emote-got.png) · [small](small/chat/emote-got.png) · [large](large/chat/emote-got.png) · [royal](royal/chat/emote-got.png) · [arcade](arcade/chat/emote-got.png) |
+| `emote-sent` | Your emote in the room strip | [base](base/chat/emote-sent.png) · [dark](dark/chat/emote-sent.png) · [small](small/chat/emote-sent.png) · [large](large/chat/emote-sent.png) · [royal](royal/chat/emote-sent.png) · [arcade](arcade/chat/emote-sent.png) |
+| `emotes` | Quick emotes during a game | [base](base/chat/emotes.png) · [dark](dark/chat/emotes.png) · [small](small/chat/emotes.png) · [large](large/chat/emotes.png) · [royal](royal/chat/emotes.png) · [arcade](arcade/chat/emotes.png) |
+| `lobby-new-message` | Lobby: a message in the strip, counted on the chat button | [base](base/chat/lobby-new-message.png) · [dark](dark/chat/lobby-new-message.png) · [small](small/chat/lobby-new-message.png) · [large](large/chat/lobby-new-message.png) · [royal](royal/chat/lobby-new-message.png) · [arcade](arcade/chat/lobby-new-message.png) |
+
 ## competitive
 
 | State | What it shows | Shots |

@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gn_domain/src/game_kind.dart';
 import 'package:gn_domain/src/kept.dart';
 import 'package:gn_domain/src/rooms/game_rules.dart';
+import 'package:gn_domain/src/rooms/room_talk.dart';
 
 part 'app_config.freezed.dart';
 
@@ -95,7 +96,9 @@ abstract class TableLook with _$TableLook {
   }) = _TableLook;
 }
 
-// ignore: one_member_abstracts, a repository like the others.
 abstract interface class ConfigRepository {
   Kept<AppConfig> current();
+
+  /// What players can send with one tap during a game.
+  Kept<List<QuickEmote>> emotes();
 }

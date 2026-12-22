@@ -149,6 +149,11 @@ final class FakeConfig implements ConfigRepository {
 
   @override
   Kept<AppConfig> current() => kept;
+
+  final keptEmotes = FakeKept<List<QuickEmote>>();
+
+  @override
+  Kept<List<QuickEmote>> emotes() => keptEmotes;
 }
 
 final class FakeConnectivity implements Connectivity {

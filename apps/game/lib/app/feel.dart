@@ -34,6 +34,11 @@ final tapSoundProvider = NotifierProvider<SwitchNotifier, bool>(
   () => SwitchNotifier('tap_sound', isOnFirst: false),
 );
 
+/// Whether the emoji and stickers of others show up during a game.
+final emotesProvider = NotifierProvider<SwitchNotifier, bool>(
+  () => SwitchNotifier('emotes'),
+);
+
 /// Whether the phone may buzz.
 final vibrationProvider = NotifierProvider<SwitchNotifier, bool>(
   () => SwitchNotifier('vibration'),
