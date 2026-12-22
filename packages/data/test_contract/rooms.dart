@@ -165,6 +165,16 @@ void roomContracts() {
     (await sara.rooms.forfeit(room.id)).value;
     (await ali.rooms.reopen(room.id)).value;
     expect((await roomOf(room.code)).status, RoomStatus.lobby);
+    Future<List<int>> earlier(int round) async => [
+      for (final game in (await ali.history.earlierIn(
+        room.id,
+        round: round,
+      )).value)
+        game.round,
+    ];
+    // Nobody played in the second one, so it doesn't count.
+    expect(await earlier(2), [1]);
+    expect(await earlier(0), isEmpty);
     (await ali.rooms.close(room.id)).value;
   });
 

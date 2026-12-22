@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/history/earlier_games.dart';
 import 'package:game_night/features/results/after_actions.dart';
 import 'package:game_night/features/results/everyone_played.dart';
 import 'package:game_night/features/results/game_hero.dart';
@@ -227,6 +228,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                 unawaited(ref.read(roomProvider(code).notifier).refresh()),
           ),
           LeaveRoom(result.room, others: others),
+          EarlierGames(code, result.room.id, upTo: result.room.round - 1),
         ],
       ],
     );

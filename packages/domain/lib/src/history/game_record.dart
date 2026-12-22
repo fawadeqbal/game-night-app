@@ -150,6 +150,14 @@ abstract interface class HistoryRepository {
   /// The game a room just finished.
   Future<Result<GameRecord?>> ofRoom(String roomId, {required int round});
 
+  /// The player's latest games in a room, up to [round], newest first and
+  /// without their moves.
+  Future<Result<List<GameRecord>>> earlierIn(
+    String roomId, {
+    required int round,
+    int limit = 5,
+  });
+
   /// Every roll the server made in the last [days], for all to check.
   Future<Result<DiceFairness>> diceFairness({GameKind? game, int days = 30});
 }

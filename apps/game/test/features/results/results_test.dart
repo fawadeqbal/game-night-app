@@ -6,6 +6,7 @@ import 'package:gn_testing/gn_testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/fake_services.dart';
+import '../../support/history_samples.dart';
 import '../../support/looks.dart';
 import '../../support/pump_app.dart';
 import '../../support/samples.dart';
@@ -435,6 +436,12 @@ void main() {
   testWidgets('says when the room closes', (tester) async {
     await finish(tester);
     expect(find.textContaining('closes in 15 min'), findsOneWidget);
+  });
+
+  testWidgets('shows the games before this one, not this one', (tester) async {
+    fakes.history.inRoom = [playedGame('g1')];
+    await finish(tester);
+    expect(find.text('Earlier games in this room'), findsNothing);
   });
 
   testWidgets('shares a picture with the link', (tester) async {
