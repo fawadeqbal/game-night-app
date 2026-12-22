@@ -2131,5 +2131,24 @@
         "type": "int"
       }
     }
+  },
+  "shareResult": "Share the result",
+  "sharePicture": "Share picture",
+  "playWithUs": "Play with us:",
+  "shareWinPlain": "{names} won on Game Night",
+  "@shareWinPlain": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "shareTiePlain": "{names} tied on Game Night",
+  "@shareTiePlain": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   }
 }

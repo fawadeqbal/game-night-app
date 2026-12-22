@@ -11,10 +11,22 @@ final class PhoneSharing implements Sharing {
       Clipboard.setData(ClipboardData(text: text));
 
   @override
-  Future<void> share(String text, {String? title, Rect? from}) =>
-      SharePlus.instance.share(
-        ShareParams(text: text, subject: title, sharePositionOrigin: from),
-      );
+  Future<void> share(
+    String text, {
+    String? title,
+    Uint8List? picture,
+    Rect? from,
+  }) => SharePlus.instance.share(
+    ShareParams(
+      text: text,
+      subject: title,
+      files: picture == null
+          ? null
+          : [XFile.fromData(picture, mimeType: 'image/png')],
+      fileNameOverrides: picture == null ? null : const ['game-night.png'],
+      sharePositionOrigin: from,
+    ),
+  );
 
   /// This address opens the app where it is installed, and its page elsewhere.
   @override

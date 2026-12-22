@@ -33,7 +33,9 @@ def path_of(kind, a):
     f = lambda k, d=0: float(a.get(k, d))
     n = number
     if kind == 'path':
-        return a['d']
+        d = a['d']
+        # A path may start with a relative move. After another shape it would start from there.
+        return 'M0 0' + d if d.startswith('m') else d
     if kind in ('circle', 'ellipse'):
         rx, ry = (f('r'), f('r')) if kind == 'circle' else (f('rx'), f('ry'))
         cx, cy = f('cx'), f('cy')

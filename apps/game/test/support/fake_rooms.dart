@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 import 'dart:ui' show Rect;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -280,12 +281,22 @@ final class FakeSharing implements Sharing {
   final done = <String>[];
   bool hasWhatsApp = true;
 
+  /// The picture that was last shared.
+  Uint8List? picture;
+
   @override
   Future<void> copy(String text) async => done.add('copy $text');
 
   @override
-  Future<void> share(String text, {String? title, Rect? from}) async =>
-      done.add('share $text');
+  Future<void> share(
+    String text, {
+    String? title,
+    Uint8List? picture,
+    Rect? from,
+  }) async {
+    done.add('share $text');
+    this.picture = picture;
+  }
 
   @override
   Future<bool> whatsApp(String text) async {

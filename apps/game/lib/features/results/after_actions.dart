@@ -3,10 +3,9 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
-import 'package:game_night/app/sharing.dart';
 import 'package:game_night/app/toasts.dart';
-import 'package:game_night/features/results/result_words.dart';
 import 'package:game_night/features/results/results_session.dart';
+import 'package:game_night/features/results/share_result.dart';
 import 'package:game_night/features/room/room_session.dart';
 import 'package:game_night/features/talk/room_talk.dart';
 import 'package:game_night/features/talk/talk_words.dart';
@@ -112,24 +111,8 @@ class AfterActions extends ConsumerWidget {
               onPressed: () =>
                   navigation.open(AppScreen.replay.location(record.id)),
             ),
-          Builder(
-            builder: (context) => FeltPill(
-              label: words.share,
-              icon: const GameIcon(GameIcons.resultShare),
-              onPressed: () => unawaited(
-                ref
-                    .read(servicesProvider)
-                    .sharing
-                    .share(
-                      '${words.shareTextOf(result)}\n'
-                      '${InviteLink.game(record.id)}',
-                      title: words.titleGame,
-                      from: placeOf(context),
-                    ),
-              ),
-            ),
-          ),
         ],
+        ShareResultPill(result),
       ],
     );
   }
@@ -142,6 +125,25 @@ class AfterActions extends ConsumerWidget {
                 .ask((rooms, id) => rooms.reopen(id)))
             .failureOrNull;
     if (failure != null) toasts.showFailure(failure);
+  }
+}
+
+/// Shares a picture of [result]. It never needs a connection.
+class ShareResultPill extends StatelessWidget {
+  const ShareResultPill(this.result, {super.key});
+
+  final GameResult result;
+
+  @override
+  Widget build(BuildContext context) {
+    final words = AppLocalizations.of(context);
+    return FeltPill(
+      label: words.share,
+      icon: const GameIcon(GameIcons.resultShare),
+      onPressed: () => unawaited(
+        showShareSheet(context, SharedGame.ofResult(result, words)),
+      ),
+    );
   }
 }
 

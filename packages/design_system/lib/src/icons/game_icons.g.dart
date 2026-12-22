@@ -50,7 +50,7 @@ abstract final class GameIcons {
     width: 2.2,
   );
   static const spkoff = GameIconData(
-    stroke: 'M4 9h4l5-4v14l-5-4H4z m17 9 5 6M22 9l-5 6',
+    stroke: 'M4 9h4l5-4v14l-5-4H4z M0 0m17 9 5 6M22 9l-5 6',
     width: 2.2,
   );
   static const hang = GameIconData(
@@ -59,12 +59,12 @@ abstract final class GameIcons {
   static const bolt = GameIconData(fill: 'M13.5 2 4 13.5h6.5L9 22l10-12h-6.6z');
   static const podium = GameIconData(
     stroke: 'M9 21V11h6v10M3 21v-6h6M15 21v-8h6v8M2 21h20',
-    fill: 'm12 3 .9 1.8 2 .3-1.4 1.4.3 2L12 7.6l-1.8.9.3-2L9.1 5.1l2-.3z',
+    fill: 'M0 0m12 3 .9 1.8 2 .3-1.4 1.4.3 2L12 7.6l-1.8.9.3-2L9.1 5.1l2-.3z',
     width: 2.2,
   );
   static const medal = GameIconData(
     stroke: 'M7 3h10l-3 6h-4z M6 15a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z',
-    fill: 'm12 12 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 14.3l2-.3z',
+    fill: 'M0 0m12 12 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 14.3l2-.3z',
     width: 2.2,
   );
   static const bot = GameIconData(
@@ -131,7 +131,7 @@ abstract final class GameIcons {
     width: 2.4,
   );
   static const resultShare = GameIconData(
-    stroke: 'M15.4 5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z M3.4 12a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z M15.4 19a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4',
+    stroke: 'M15.4 5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z M3.4 12a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z M15.4 19a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z M0 0m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4',
     width: 2.4,
   );
   static const resultCard = GameIconData(
@@ -139,7 +139,7 @@ abstract final class GameIcons {
     width: 2.4,
   );
   static const resultCheck = GameIconData(
-    stroke: 'm5 12.5 4.5 4.5L19 7.5',
+    stroke: 'M0 0m5 12.5 4.5 4.5L19 7.5',
     width: 3,
   );
   static const resultLobby = GameIconData(
