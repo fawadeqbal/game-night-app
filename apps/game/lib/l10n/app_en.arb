@@ -2041,7 +2041,6 @@
   "passOnTurn": "Pass the phone on each turn",
   "practiceVsComputer": "Practice vs computer",
   "practice": "Practice",
-  "leaveLocalNote": "This game isn't saved, so it ends here.",
   "playersOnOnePhone": "{number} players, one phone",
   "@playersOnOnePhone": {
     "placeholders": {
@@ -3054,5 +3053,16 @@
   "clipDone": "Stop the screen recording now",
   "clipDoneIphone": "Then share the video from your Photos.",
   "clipDoneAndroid": "Then share the video from your Gallery.",
-  "clipAgain": "Record again"
+  "clipAgain": "Record again",
+  "gameKept": "Your game is saved. Carry on whenever you like.",
+  "halfPlayed": "Not finished · {names}",
+  "@halfPlayed": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "carryOn": "Carry on",
+  "computerLevel": "How good is the computer?"
 }
