@@ -1,7 +1,10 @@
 import 'dart:math';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/features/local/local_table.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:gn_game_render/gn_game_render.dart';
 import 'package:gn_testing/gn_testing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -71,6 +74,12 @@ void main() {
     await tester.tap(find.byType(RollButton));
     await watch(tester);
   }
+
+  String? lineOf(WidgetTester tester, String name) => tester
+      .widgetList<PlayerSeat>(find.byType(PlayerSeat))
+      .firstWhere((seat) => seat.info.name == name)
+      .info
+      .line;
 
   /// One roll each.
   Future<void> shorten(WidgetTester tester) async {
@@ -245,16 +254,69 @@ void main() {
     expect(find.text('Off'), findsNothing);
   });
 
-  testWidgets('asks before a game is lost', (tester) async {
-    final app = await open(tester, '/cpu/double_six');
+  testWidgets('a game that is left waits, also when the app was closed', (
+    tester,
+  ) async {
+    final app = await open(tester, '/cpu/double_six', dice: [5, 4, 2, 1]);
     await tap(tester, 'START PRACTICE');
+    // Nothing was played, so there is nothing to keep.
     await app.back();
-    expect(find.text('Leave the game?'), findsOneWidget);
-    await tap(tester, 'Keep playing');
-    expect(app.path.last, '/cpu/play');
-    await app.back();
-    await tap(tester, 'Leave game');
     expect(app.path.last, '/cpu/double_six');
+    expect(find.text('Carry on'), findsNothing);
+
+    await tap(tester, 'START PRACTICE');
+    await roll(tester);
+    expect(lineOf(tester, 'You'), '9');
+    await app.back();
+    expect(find.textContaining('Not finished · Ali and'), findsOne);
+    expect(find.textContaining('Your game is saved'), findsOne);
+
+    // Another day.
+    await tester.pumpWidget(const SizedBox());
+    final next = FakeServices(account: ali)
+      ..settings.values.addAll(fakes.settings.values);
+    fakes = next;
+    final again = await open(tester, '/cpu', dice: [6, 5]);
+    await tap(tester, 'Carry on');
+    await watch(tester);
+    expect(again.path.last, '/cpu/play');
+    expect(lineOf(tester, 'You'), '9');
+    await roll(tester);
+    expect(lineOf(tester, 'You'), '20');
+  });
+
+  testWidgets('a computer whose turn it was goes on by itself', (tester) async {
+    final app = await open(tester, '/cpu/double_six', dice: [5, 4]);
+    await shorten(tester);
+    await tap(tester, 'START PRACTICE');
+    await tester.tap(find.byType(RollButton));
+    await tester.pump(const Duration(seconds: 1));
+    // While the dice still lie there.
+    await app.back();
+    await tap(tester, 'Carry on');
+    await watch(tester);
+    await watch(tester);
+    expect(find.text('REMATCH'), findsOne);
+    // And a game that is over is not kept.
+    await app.back();
+    expect(find.text('Carry on'), findsNothing);
+    expect(
+      fakes.settings.values.keys.where((name) => name.startsWith('local_game')),
+      isEmpty,
+    );
+  });
+
+  testWidgets('chooses how good the computer is', (tester) async {
+    await open(tester, '/cpu/double_six');
+    expect(find.text('How good is the computer?'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, '/cpu/kat');
+    await tap(tester, 'Hard');
+    await tap(tester, 'START PRACTICE');
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(KatBoardView)),
+    );
+    expect(container.read(localTableProvider)!.level, BotLevel.hard);
   });
 
   testWidgets('without a table the address asks for a game', (tester) async {

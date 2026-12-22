@@ -17,6 +17,7 @@ class PickGamePage extends StatefulWidget {
     required this.nextOf,
     required this.onNext,
     this.popular,
+    this.header,
     this.actions = const [],
     super.key,
   });
@@ -36,6 +37,9 @@ class PickGamePage extends StatefulWidget {
   final ValueChanged<GameKind> onNext;
   final GameKind? popular;
   final List<Widget> actions;
+
+  /// Above the deck, such as a game to go on with.
+  final Widget? header;
 
   /// The deck, its dots and the line above.
   static const double leastHeight = 320;
@@ -73,6 +77,7 @@ class _PickGamePageState extends State<PickGamePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          ?widget.header,
           FeltNote(games.isEmpty ? words.noGamesOpen : widget.note),
           if (games.isNotEmpty)
             Expanded(

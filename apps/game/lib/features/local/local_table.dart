@@ -31,6 +31,24 @@ final class LocalTable {
   final List<RoomPlayer> players;
   final BotLevel level;
 
+  /// Everyone sitting here before the first move of game number [round].
+  RoomSnapshot room({required int round, required DateTime at}) => RoomSnapshot(
+    room: Room(
+      id: 'local',
+      code: '',
+      game: rules.game,
+      name: '',
+      hostId: players.first.userId,
+      rules: rules,
+      status: RoomStatus.playing,
+      kind: RoomKind.casual,
+      round: round,
+      maxPlayers: players.length,
+      updatedAt: at,
+    ),
+    players: players,
+  );
+
   static const _bot = 'bot:';
 
   static bool isBot(String userId) => userId.startsWith(_bot);
