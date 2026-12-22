@@ -53,6 +53,9 @@ final class LocalSession extends Notifier<PlayView> {
 
   late LocalTable _table;
   Timer? _coming;
+
+  /// What the player asked for while a move was being shown.
+  Settling? _ending;
   int _moves = 0;
   late DateTime _startedAt;
 
@@ -73,6 +76,7 @@ final class LocalSession extends Notifier<PlayView> {
   /// The same players and rules once more.
   void playAgain() {
     _coming?.cancel();
+    _ending = null;
     state = _start(round: state.room.round + 1);
   }
 
@@ -129,11 +133,41 @@ final class LocalSession extends Notifier<PlayView> {
 
   void _play(Object? move) {
     final before = state.snapshot;
-    final player = before.turnPlayer!;
     final engine = _game.engine;
     final now = engine.read(before);
-    if (!engine.allows(now, move)) return;
-    final played = engine.play(now, move);
+    if (engine.allows(now, move)) _show(engine.play(now, move));
+  }
+
+  /// Ends the game by itself. Against the computer the player gives up,
+  /// whoever's turn it is; on one phone it is the player on turn.
+  void settle(Settling what) {
+    // First the move that is crossing the board gets there.
+    if (state.isShowing) {
+      _ending = what;
+    } else {
+      _conclude(what);
+    }
+  }
+
+  void _conclude(Settling what) {
+    final game = _game;
+    if (game is! SettledGame) return;
+    final snapshot = state.snapshot;
+    final player = _table.mode == LocalMode.computer
+        ? snapshot.players.first
+        : snapshot.turnPlayer;
+    _coming?.cancel();
+    _show(
+      game.conclude(
+        snapshot,
+        gaveUp: what == Settling.resign ? player?.seat : null,
+      ),
+    );
+  }
+
+  void _show(Played<GameState> played) {
+    final before = state.snapshot;
+    final player = before.turnPlayer!;
     final event = RoomEvent(
       id: ++_moves,
       kind: _game.moveKind,
@@ -149,7 +183,9 @@ final class LocalSession extends Notifier<PlayView> {
       isShowing: true,
       isLocked: true,
     );
-    final after = engine.write(played.state, before);
+    final after = _game.engine
+        .write(played.state, before)
+        .copyWith(lastMove: event);
     _coming = Timer(_game.timeFor(event), () => _settle(after, event));
   }
 
@@ -158,7 +194,10 @@ final class LocalSession extends Notifier<PlayView> {
     final before = state.room.turnSeat;
     state = PlayView(snapshot: after, last: event);
     final player = after.turnPlayer;
+    final ending = _ending;
+    _ending = null;
     if (player == null) return;
+    if (ending != null) return _conclude(ending);
     if (LocalTable.isBot(player.userId)) {
       final thought = _shortestThought + _chance.nextInt(_thoughtSpread);
       _coming = Timer(Duration(milliseconds: thought), _playForComputer);

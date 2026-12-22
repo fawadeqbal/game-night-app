@@ -14,6 +14,10 @@ final class FakeMoves extends Fake implements GameMoves {
   final FakeRooms _rooms;
   final FakeRoomChannel _channel;
   final dice = <Dice>[];
+  final katMoves = <KatMove>[];
+
+  /// What was asked besides moves.
+  final asked = <String>[];
   Failure? failure;
 
   /// Holds every answer until it is done.
@@ -38,10 +42,14 @@ final class FakeMoves extends Fake implements GameMoves {
   Map<String, Object?> _roll({bool isAuto = false}) {
     final now = _rooms.current!;
     final player = now.turnPlayer!;
-    final faces = dice.removeAt(0);
     final (event, after) = switch (now.room.game) {
-      GameKind.snakes => _play(const SnakesEngine(), now, faces.single),
-      _ => _play(const DoubleSixEngine(), now, faces),
+      GameKind.kat => _play(const KatEngine(), now, katMoves.removeAt(0)),
+      GameKind.snakes => _play(
+        const SnakesEngine(),
+        now,
+        dice.removeAt(0).single,
+      ),
+      _ => _play(const DoubleSixEngine(), now, dice.removeAt(0)),
     };
     final data = {...event, 'name': player.name, if (isAuto) 'auto': true};
     final id = ++_id;
@@ -61,12 +69,45 @@ final class FakeMoves extends Fake implements GameMoves {
   }
 
   /// The player on turn rolls [faces] on another phone.
-  Future<void> theirRoll(Dice faces, {bool isAuto = false}) async {
+  Future<void> theirRoll(Dice faces, {bool isAuto = false}) {
     dice.add(faces);
+    return _theirTurn(isAuto: isAuto);
+  }
+
+  Future<void> theirKat(KatMove move, {bool isAuto = false}) {
+    katMoves.add(move);
+    return _theirTurn(isAuto: isAuto);
+  }
+
+  Future<void> _theirTurn({required bool isAuto}) async {
     _roll(isAuto: isAuto);
     _channel.tell(RoomUpdate.happened(_rooms.current!.lastMove!));
     await _channel.refresh();
   }
+
+  @override
+  Future<Result<Map<String, Object?>>> moveKat(
+    String roomId,
+    Map<String, Object?> move,
+  ) {
+    katMoves.add(KatMove.fromMap(move));
+    return rollDoubleSix(roomId, seen: move['from'] as int?);
+  }
+
+  Future<Result<void>> _ask(String what) async {
+    asked.add(what);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> resignKat(String roomId) => _ask('resign');
+
+  @override
+  Future<Result<void>> offerKatDraw(String roomId) => _ask('offer');
+
+  @override
+  Future<Result<void>> answerKatDraw(String roomId, {required bool accept}) =>
+      _ask(accept ? 'accept' : 'refuse');
 
   @override
   Future<Result<Map<String, Object?>>> rollSnakes(String roomId, {int? seen}) =>
@@ -108,7 +149,7 @@ final class FakeMoves extends Fake implements GameMoves {
   @override
   Future<Result<void>> playForLate(String roomId) async {
     lateCalls++;
-    if (dice.isNotEmpty) {
+    if (dice.isNotEmpty || katMoves.isNotEmpty) {
       _roll(isAuto: true);
       _channel.tell(RoomUpdate.happened(_rooms.current!.lastMove!));
     }

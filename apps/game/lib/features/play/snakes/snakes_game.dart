@@ -113,6 +113,7 @@ final class SnakesGame implements PlayGame {
         if (player.seat == seat.seat)
           (
             player: player,
+            score: player.score,
             detail: detail(seat),
             parts: [
               if (seat.moves.isNotEmpty) ...[

@@ -2376,5 +2376,259 @@
   "howExact": "Roll too high and your pawn stays where it is.",
   "howAny": "Any roll that reaches 100 or goes past it wins.",
   "howRaceOnTitle": "Then race for 2nd",
-  "howRaceOn": "With three or more players, the rest play on for the next places until one is left."
+  "howRaceOn": "With three or more players, the rest play on for the next places until one is left.",
+  "katLight": "Light",
+  "katDark": "Dark",
+  "katLeft": "{n, plural, one{1 left} other{{n} left}}",
+  "@katLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "katToPlace": "Left to place",
+  "katOnBoard": "On the board",
+  "katPlaceTitle": "Place a piece",
+  "katPlaceHint": "Tap an empty point",
+  "katMoveTitle": "Move a piece",
+  "katMoveHint": "Tap one of yours",
+  "katPickTitle": "Pick a point",
+  "katPickHint": "Tap a glowing point",
+  "katFlyTitle": "Fly a piece",
+  "katFlyHint": "Jump to any empty point",
+  "katTakeTitle": "Take a piece",
+  "katTakeHint": "Tap a glowing piece",
+  "katTakeMore": "One more",
+  "katWait": "Waiting for their move",
+  "katFirst": "Place your first piece anywhere",
+  "katFirstSmall": "Place your first piece anywhere but the middle",
+  "katFirstWith": "{line} with {side}",
+  "@katFirstWith": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "katTurnPlace": "{side} to place",
+  "@katTurnPlace": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "katTurnMove": "{side} to move",
+  "@katTurnMove": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "katCanFly": "Only 3 left: your pieces can fly",
+  "katNotEmpty": "Place on an empty point",
+  "katNotMiddle": "The first piece can't go in the middle",
+  "katStuck": "That piece can't move. Try another",
+  "katOwnFirst": "Tap one of your own pieces first",
+  "katTooFar": "Move along a line to the next point",
+  "katFlyEmpty": "Pick an empty point",
+  "katNotThat": "Tap one of the glowing pieces",
+  "katClosed": "Kat! Tap a glowing piece to take it",
+  "katClosedTwo": "Two kats! Take one more piece",
+  "katNoneToTake": "Kat! But none of their pieces can be taken",
+  "katPop": "Kat!",
+  "katYouTook": "{n, plural, one{You took a piece} other{You took {n} pieces}}",
+  "@katYouTook": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "katTook": "{n, plural, one{{name} took a piece} other{{name} took {n} pieces}}",
+  "@katTook": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "katAutoYou": "Your time ran out, so a move was made for you",
+  "katAuto": "{name}'s time ran out, so a move was made for them",
+  "@katAuto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "katEndTwo": "Down to two pieces",
+  "katEndBlock": "No move left",
+  "katEndRow": "Three in a row",
+  "katEndFull": "The board filled up",
+  "katEndRep": "The same position three times",
+  "katEndQuiet": "Too many moves without a capture",
+  "katEndAgree": "Both players agreed to a draw",
+  "katEndResign": "{name} resigned",
+  "@katEndResign": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sentence": "{text}.",
+  "@sentence": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "katEndLoss": "You resigned",
+  "katDraw": "A draw",
+  "katWon": "Won",
+  "katLost": "Lost",
+  "katCount": "{board} on the board, {hand} to place",
+  "@katCount": {
+    "placeholders": {
+      "board": {
+        "type": "String"
+      },
+      "hand": {
+        "type": "String"
+      }
+    }
+  },
+  "katMoves": "{n, plural, one{1 move} other{{n} moves}}",
+  "@katMoves": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "katKats": "{n, plural, one{1 kat} other{{n} kats}}",
+  "@katKats": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "katTaken": "{n} taken",
+  "@katTaken": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "katPointEmpty": "{point}, empty",
+  "@katPointEmpty": {
+    "placeholders": {
+      "point": {
+        "type": "String"
+      }
+    }
+  },
+  "katPointPiece": "{point}, {side}",
+  "@katPointPiece": {
+    "placeholders": {
+      "point": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "endGame": "End the game",
+  "endGameNote": "Give up and {name} wins, or ask for a draw.",
+  "@endGameNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endGameGiveUp": "Give up and {name} wins.",
+  "@endGameGiveUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resign": "Resign",
+  "tapAgainResign": "Tap again to resign",
+  "offerDraw": "Offer a draw",
+  "agreeDraw": "Agree on a draw",
+  "drawOffered": "Draw offered",
+  "drawLater": "You can offer a draw after 10 moves.",
+  "drawAsked": "{name} offers a draw",
+  "@drawAsked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drawAccept": "Accept",
+  "drawRefuse": "No",
+  "howKatGoalTitle": "Leave them with two",
+  "howKatGoal": "Take the other player's pieces until they have only 2, or leave them with no move.",
+  "howKatRowTitle": "Three in a row wins",
+  "howKatRow": "Get your 3 pieces in a row: across, down or corner to corner.",
+  "howKatPlaceTitle": "Place your pieces",
+  "howKatPlace": "Light goes first. Take turns placing your {n} pieces on any empty point.",
+  "@howKatPlace": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "howKatPlaceSmall": "Take turns placing your 3 pieces. The very first can't go in the middle.",
+  "howKatTitle": "Three in a row is a kat",
+  "howKat": "Each new kat takes one of their pieces.",
+  "howKatDouble": "Each new kat takes one of their pieces, and two at once take two.",
+  "howTakeTitle": "What a kat may take",
+  "howTakeProtect": "Not a piece in a kat of their own, unless all of theirs are.",
+  "howTakeAlways": "Any of their pieces, even one in a kat.",
+  "howTakeStrict": "Never a piece in a kat. If all of theirs are, you take nothing.",
+  "howSlideTitle": "Then slide",
+  "howSlide": "Once all are placed, slide a piece along a line to the next empty point. Open a kat and close it again to take once more.",
+  "howSlideSmall": "Slide a piece along a line to the next empty point. If you can't move, you lose.",
+  "howFlyTitle": "Fly with three left",
+  "howFly": "With only 3 pieces left, yours may jump to any empty point.",
+  "howCornersTitle": "Corners count",
+  "howCorners": "You can move and make kats on the diagonal lines too.",
+  "howDrawTitle": "When it is a draw",
+  "howDraw": "The same position three times, or {n} moves in a row with no piece taken.",
+  "@howDraw": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "howDrawRep": "The same position three times.",
+  "howMoveClockTitle": "{n} seconds for each move",
+  "@howMoveClockTitle": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "howMoveClock": "When time runs out, a move is made for you."
 }

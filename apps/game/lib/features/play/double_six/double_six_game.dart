@@ -123,6 +123,7 @@ final class DoubleSixGame implements PlayGame {
       if (state.at(player.seat) case final seat?)
         (
           player: player,
+          score: player.score,
           detail: detail(seat),
           parts: [for (final result in seat.results) _part(result)],
         ),

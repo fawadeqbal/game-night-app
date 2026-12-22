@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -41,12 +43,10 @@ class _ScoresSheet extends ConsumerWidget {
       clock: PlayTable.noClock,
       onPlay: ([_]) {},
     );
+    final notes = game.scores(table, words);
     final full =
         game.goalOf(view.room.rules) ??
-        view.snapshot.players.fold<int>(
-          1,
-          (best, player) => player.score > best ? player.score : best,
-        );
+        notes.fold<int>(1, (best, note) => math.max(best, note.score));
     return GameSheet(
       title: words.scores,
       onClose: () => Navigator.of(context).pop(),
@@ -55,7 +55,7 @@ class _ScoresSheet extends ConsumerWidget {
         spacing: Space.x10,
         children: [
           Lead(words.rulesLine(view.room.rules)),
-          for (final (:player, :detail, :parts) in game.scores(table, words))
+          for (final (:player, :score, :detail, :parts) in notes)
             ScoreCard(
               avatar: PlayerAvatar(
                 userId: player.userId,
@@ -65,9 +65,9 @@ class _ScoresSheet extends ConsumerWidget {
               name: table.isMe(player)
                   ? words.nameYou(player.name)
                   : player.name,
-              score: player.score,
+              score: score,
               detail: detail,
-              share: player.score / full,
+              share: score / full,
               parts: parts,
               isOnTurn: view.isTurnOf(player.userId),
             ),

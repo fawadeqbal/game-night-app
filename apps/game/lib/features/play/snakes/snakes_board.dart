@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/features/play/board_size.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/snakes/snakes_game.dart';
 import 'package:game_night/features/play/snakes/snakes_layout.dart';
@@ -134,7 +135,7 @@ class _SnakesBoardAreaState extends ConsumerState<SnakesBoardArea>
             ],
           ),
         ),
-        const SizedBox(height: SnakesLayout.gap),
+        const SizedBox(height: BoardSize.gap),
         StatusPill(text, tone: tone),
         // The die stands out of the bar into this, and it rolls as well.
         Expanded(

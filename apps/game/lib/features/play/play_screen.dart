@@ -41,6 +41,9 @@ class PlayScreen extends ConsumerWidget {
             onPlay: ([move]) => unawaited(session.play(move)),
             onReroll: () => unawaited(_reroll(context, ref)),
             reroll: _rerollOf(ref, view.room),
+            onSettle: playGames[view.room.game] is SettledGame && view.isPlaying
+                ? (what) => unawaited(session.settle(what))
+                : null,
           );
           return PlayFrame(
             table: table,

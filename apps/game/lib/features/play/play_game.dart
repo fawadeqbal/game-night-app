@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:game_night/features/play/double_six/double_six_game.dart';
+import 'package:game_night/features/play/kat/kat_game.dart';
 import 'package:game_night/features/play/play_view.dart';
 import 'package:game_night/features/play/snakes/snakes_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -71,9 +72,24 @@ abstract interface class PlayGame {
   Widget? center(PlayTable table);
 }
 
+/// A game the players can end themselves, by giving up or agreeing to a draw.
+abstract interface class SettledGame implements PlayGame {
+  Future<Result<void>> settle(GameMoves moves, String roomId, Settling what);
+
+  /// The same on this phone: the player in seat [gaveUp] does, or without one
+  /// it is a draw.
+  Played<GameState> conclude(RoomSnapshot snapshot, {int? gaveUp});
+
+  /// Whether it has gone on for long enough to offer a draw.
+  bool canOfferDraw(PlayTable table);
+}
+
+enum Settling { resign, offerDraw, acceptDraw, refuseDraw }
+
 const playGames = <GameKind, PlayGame>{
   GameKind.doubleSix: DoubleSixGame(),
   GameKind.snakes: SnakesGame(),
+  GameKind.kat: KatGame(),
 };
 
 /// What a player's card says. The [marker] is what they play with, such as
@@ -90,6 +106,9 @@ enum SeatLook { waiting, active, done, out }
 /// A player in the list of scores.
 typedef ScoreNote = ({
   RoomPlayer player,
+
+  /// What counts in this game.
+  int score,
   String detail,
   List<(String, ScoreTone)> parts,
 });
@@ -106,6 +125,7 @@ final class PlayTable {
     this.isShared = false,
     this.onReroll,
     this.reroll,
+    this.onSettle,
   });
 
   /// A game without a limit on the time.
@@ -130,6 +150,17 @@ final class PlayTable {
 
   /// What that costs. Null when it can't be done now.
   final RerollPrice? reroll;
+
+  /// Ends the game without a last move. Null where that can't be done.
+  final void Function(Settling what)? onSettle;
+
+  /// This phone is the referee.
+  bool get isLocal => view.room.code.isEmpty;
+
+  /// Who offers a draw and waits for an answer.
+  RoomPlayer? get drawOfferedBy => view.snapshot.players
+      .where((player) => player.seat == view.room.state['draw'])
+      .firstOrNull;
 
   bool get isMyTurn => view.isTurnOf(userId);
   bool get canPlay => view.canPlay(userId);

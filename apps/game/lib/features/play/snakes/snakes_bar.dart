@@ -20,31 +20,10 @@ class SnakesSquare extends StatelessWidget {
     final player = mine ?? table.onTurn;
     if (player == null) return const SizedBox.shrink();
     final square = SnakesGame.stateOf(table).at(player.seat)?.square ?? 0;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          mine == null ? player.name : words.snkSquare,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: GameType.body(
-            FontSizes.small,
-            weight: GameFonts.extraBold,
-            height: 1.1,
-          ).copyWith(color: GameColors.onFelt.withValues(alpha: .8)),
-        ),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            square == 0 ? words.snkStart : '$square',
-            style: GameType.display(
-              FontSizes.h1,
-              letterSpacing: 0,
-            ).copyWith(height: 1.1, color: GameColors.onFelt),
-          ),
-        ),
-      ],
+    return BarFigure(
+      figure: square == 0 ? words.snkStart : '$square',
+      label: mine == null ? player.name : words.snkSquare,
+      isLabelFirst: true,
     );
   }
 }

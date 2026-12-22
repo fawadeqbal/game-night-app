@@ -1,42 +1,12 @@
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_game_render/src/base/css_gradients.dart';
 
 /// The boards that are plain wood; the others colour the frame and the table
 /// their own way.
 bool isWooden(Board board) => board == Board.classic || board == Board.wood;
-
-/// A CSS gradient line at [degrees] through [box]: where it starts and which
-/// way it goes, one pixel long.
-(Offset, Offset) _line(Rect box, double degrees) {
-  final turn = degrees * math.pi / 180;
-  final way = Offset(math.sin(turn), -math.cos(turn));
-  final length = box.width * way.dx.abs() + box.height * way.dy.abs();
-  return (box.center - way * (length / 2), way);
-}
-
-/// Hard bands that repeat across [box]: each colour with where it ends, in
-/// pixels.
-Shader _bands(Rect box, double degrees, List<(Color, double)> bands) {
-  final (from, way) = _line(box, degrees);
-  final whole = bands.last.$2;
-  return ui.Gradient.linear(
-    from,
-    from + way * whole,
-    [
-      for (final (color, _) in bands) ...[color, color],
-    ],
-    [
-      for (final (at, (_, end)) in bands.indexed) ...[
-        at == 0 ? 0 : bands[at - 1].$2 / whole,
-        end / whole,
-      ],
-    ],
-    TileMode.repeated,
-  );
-}
 
 /// The frame round the tiles. It is lit when it is your turn.
 class SnakesFrame extends StatelessWidget {
@@ -98,11 +68,11 @@ class _FramePainter extends CustomPainter {
       fill.color = rim;
     } else {
       const ends = [4.0, 7.0, 12.0, 14.0, 21.0];
-      fill.shader = _bands(box, 93, [
+      fill.shader = cssBands(box, 93, [
         for (final (at, color) in SnakesColors.frame.indexed) (color, ends[at]),
       ]);
     }
-    final (from, _) = _line(box, 140);
+    final (from, _) = cssLine(box, 140);
     final to = box.center * 2 - from;
     canvas
       ..drawRRect(shape, fill)
@@ -192,7 +162,7 @@ class _WoodPainter extends CustomPainter {
       ..drawRect(
         box,
         Paint()
-          ..shader = _bands(box, 88, const [
+          ..shader = cssBands(box, 88, const [
             (SnakesColors.none, 7),
             (SnakesColors.boardGap, 9),
             (SnakesColors.boardLight, 15),
@@ -200,22 +170,13 @@ class _WoodPainter extends CustomPainter {
             (SnakesColors.none, 27),
           ]),
       );
-    // Darker toward the corners.
-    canvas
-      ..save()
-      ..translate(box.center.dx, box.center.dy)
-      ..scale(size.width * 1.2, size.height * .9)
-      ..drawRect(
-        Rect.fromCircle(center: Offset.zero, radius: 1),
-        Paint()
-          ..shader = ui.Gradient.radial(
-            Offset.zero,
-            1,
-            const [SnakesColors.none, SnakesColors.tableEdge],
-            const [.55, 1],
-          ),
-      )
-      ..restore();
+    paintVignette(
+      canvas,
+      size,
+      radius: const Size(1.2, .9),
+      color: SnakesColors.tableEdge,
+      from: .55,
+    );
     paintGlow(
       canvas,
       size,
