@@ -6,11 +6,13 @@ import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_nearby/testing.dart';
 
+import 'fake_clubs.dart';
 import 'fake_kept.dart';
 import 'fake_moves.dart';
 import 'fake_rooms.dart';
 import 'fake_tournaments.dart';
 
+export 'fake_clubs.dart';
 export 'fake_kept.dart';
 export 'fake_rooms.dart';
 export 'fake_tournaments.dart';
@@ -353,13 +355,6 @@ final class FakeSeasons extends Fake implements SeasonsRepository {
     ended = const [];
     return Ok(told);
   }
-}
-
-final class FakeClubs extends Fake implements ClubsRepository {
-  ClubPreview? found;
-
-  @override
-  Future<Result<ClubPreview?>> preview(String code) async => Ok(found);
 }
 
 final class FakeOutbox extends Fake implements Outbox {

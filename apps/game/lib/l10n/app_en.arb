@@ -4604,5 +4604,182 @@
         "type": "String"
       }
     }
+  },
+  "emblemShield": "Shield",
+  "emblemCrown": "Crown",
+  "emblemStar": "Star",
+  "emblemFire": "Fire",
+  "emblemBolt": "Lightning",
+  "emblemRocket": "Rocket",
+  "emblemLion": "Lion",
+  "emblemEagle": "Eagle",
+  "clubIntroTitle": "Join a club or start one",
+  "clubIntroBody": "Every game you and your clubmates play earns the club points: 3 for a win, 1 for playing. Clubs are ranked each month, and owners can challenge other clubs.",
+  "clubStart": "Start a club",
+  "clubJoinCode": "Join with code",
+  "clubFind": "Find a club",
+  "clubFindHint": "Club name or tag",
+  "clubNoneFound": "No clubs found.",
+  "clubTop": "Top clubs · {month}",
+  "@clubTop": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "clubTopNone": "No club points yet this month. Play a game to put your club on the board.",
+  "clubMembers": "{n, plural, one{1 member} other{{n} members}}",
+  "@clubMembers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "clubPointsIn": "{n, plural, one{1 point} other{{n} points}} in {month}",
+  "@clubPointsIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "clubPlace": "#{place} this month",
+  "@clubPlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "clubWins": "{n, plural, one{1 club win} other{{n} club wins}}",
+  "@clubWins": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "clubEventOpen": "Sign-up is open",
+  "clubEventPlayed": "Being played",
+  "clubEventWon": "Won",
+  "clubEventLost": "Lost",
+  "clubEventDraw": "Draw",
+  "clubInvite": "Invite members",
+  "clubCode": "Club code",
+  "clubCodeSpoken": "Club code {code}. Copy it",
+  "@clubCodeSpoken": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "clubInviteText": "Join my club {name} [{tag}] on Game Night: {link}",
+  "@clubInviteText": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "clubMembersTitle": "Members",
+  "clubPointsMonth": "points this month",
+  "clubOwner": "Owner",
+  "clubManage": "Manage {name}",
+  "@clubManage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clubMakeOwner": "Make owner",
+  "clubMakeOwnerNote": "They run the club from then on. You stay a member.",
+  "clubTapOwner": "Tap again to hand it over",
+  "clubHandedOver": "{name} owns the club now",
+  "@clubHandedOver": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clubRemove": "Remove from the club",
+  "clubTapRemove": "Tap again to remove",
+  "clubMatches": "Club matches",
+  "clubNoMatches": "No club matches yet.",
+  "clubNoMatchesOwner": "No club matches yet. Find a club below and challenge it.",
+  "clubLeave": "Leave club",
+  "clubTapLeave": "Tap again to leave",
+  "clubTapClose": "Tap again to close the club",
+  "clubLeft": "You left the club",
+  "clubClosed": "Club closed",
+  "clubNotFound": "Club not found",
+  "clubMayHaveClosed": "It may have closed.",
+  "clubNoCode": "There's no club with the code {code}.",
+  "@clubNoCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "clubName": "Club name",
+  "clubNameHint": "Lahore Lions",
+  "clubTagLabel": "Tag (2 to 4 letters, next to members' names)",
+  "clubTagHint": "LHR",
+  "clubEmblem": "Emblem",
+  "clubCreate": "Create club",
+  "clubReady": "Your club is ready. Invite your friends!",
+  "clubChallenge": "Challenge {name}",
+  "@clubChallenge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clubChallengeNote": "Members of both clubs join with the code, up to 6 a side. Every player meets every player of the other club, and each win is 3 points for the club.",
+  "clubMatchCreate": "Create the match",
+  "clubMatchMade": "Club match created. Share the code with both clubs",
+  "clubInvited": "You're invited to join",
+  "clubInvitedNote": "{members}. Your games earn the club points every month.",
+  "@clubInvitedNote": {
+    "placeholders": {
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "clubInOne": "You're already in a club. Leave it first to join this one.",
+  "clubMine": "My club",
+  "clubJoin": "Join club",
+  "clubWelcome": "Welcome to {name}!",
+  "@clubWelcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clubManageOne": "Manage",
+  "pointsCount": "{n, plural, one{1 point} other{{n} points}}",
+  "@pointsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

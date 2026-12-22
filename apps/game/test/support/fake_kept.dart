@@ -35,6 +35,7 @@ final class FakeKept<T> implements Kept<T> {
   static Copy<T>? _at<T>(T? value) =>
       value == null ? null : Copy(value, at: DateTime(2026, 12, 22));
 
+  /// Null for no copy. What is known to be nothing comes from an [answer].
   T? get value => _copy.value?.value;
   set value(T? value) => _copy.value = _at(value);
 
@@ -45,7 +46,9 @@ final class FakeKept<T> implements Kept<T> {
   Future<Result<T>> load() async {
     loads++;
     final result = answer ?? const Err(NetworkFailure());
-    if (result case Ok(value: final answered)) value = answered;
+    if (result case Ok(value: final answered)) {
+      _copy.value = Copy(answered, at: DateTime(2026, 12, 22));
+    }
     return result;
   }
 }

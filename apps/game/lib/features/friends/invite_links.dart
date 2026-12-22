@@ -28,14 +28,14 @@ Future<void> copyText(WidgetRef ref, String text, String done) async {
   toasts.show(done, ToastKind.ok);
 }
 
-/// The link into a room or tournament, and who to send it to.
+/// The link into a room, tournament or club, and who to send it to.
 class InviteLinks extends ConsumerWidget {
   const InviteLinks({
     required this.code,
     required this.link,
     required this.title,
     required this.text,
-    required this.here,
+    this.here,
     super.key,
   });
 
@@ -48,8 +48,9 @@ class InviteLinks extends ConsumerWidget {
   /// What a friend gets to read, with the link in it.
   final String text;
 
-  /// The players who are in it already.
-  final Set<String> here;
+  /// The players who are in it already. Null when friends can't be invited
+  /// inside the game, such as to a club.
+  final Set<String>? here;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -110,7 +111,7 @@ class InviteLinks extends ConsumerWidget {
             ],
           ),
         // Guests have no friends list.
-        if (!isGuest) ...[
+        if (here case final here? when !isGuest) ...[
           const SizedBox(height: Space.x10),
           GameButton(
             label: words.inviteFriends,

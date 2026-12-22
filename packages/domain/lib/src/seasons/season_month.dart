@@ -11,6 +11,12 @@ final class SeasonMonth {
     return SeasonMonth(int.parse(year), int.parse(month));
   }
 
+  /// The one that runs at [time].
+  factory SeasonMonth.at(DateTime time) {
+    final there = time.toUtc().add(_ahead);
+    return SeasonMonth(there.year, there.month);
+  }
+
   static final _id = RegExp(r'^\d{4}-(0[1-9]|1[0-2])$');
 
   static bool isId(String text) => _id.hasMatch(text);

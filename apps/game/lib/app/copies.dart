@@ -15,12 +15,21 @@ import 'package:gn_domain/gn_domain.dart';
 /// or why there is none.
 @immutable
 final class CopyView<T> {
-  const CopyView({this.value, this.failure});
+  const CopyView({this.value, this.failure, bool? isKnown})
+    : isKnown = isKnown ?? value != null;
 
   final T? value;
 
+  /// Whether there was an answer. It may be that there is no [value], such as
+  /// for the club of someone who is in none.
+  final bool isKnown;
+
   /// Why the last ask didn't work. A [value] is still worth showing.
   final Failure? failure;
+
+  /// What was there stays.
+  CopyView<T> failed(Failure failure) =>
+      CopyView(value: value, failure: failure, isKnown: isKnown);
 }
 
 /// Something a screen keeps asking for while it is open. What was there stays
@@ -50,8 +59,8 @@ abstract class LiveNotifier<T> extends Notifier<CopyView<T>> {
     final result = await ask();
     if (!ref.mounted) return;
     state = switch (result) {
-      Ok(:final value) => CopyView(value: value),
-      Err(:final failure) => CopyView(value: state.value, failure: failure),
+      Ok(:final value) => CopyView(value: value, isKnown: true),
+      Err(:final failure) => state.failed(failure),
     };
     _next?.cancel();
     if (every case final every?) _next = Timer(every, refresh);
@@ -72,7 +81,7 @@ final class CopyNotifier<T> extends Notifier<CopyView<T>> {
     ref.watch(accountProvider.select((account) => account?.id));
     _kept = _of(ref.watch(servicesProvider));
     final copies = _kept.watch().listen((copy) {
-      if (copy != null) state = CopyView(value: copy.value);
+      if (copy != null) state = CopyView(value: copy.value, isKnown: true);
     });
     final first = Timer(Duration.zero, refresh);
     ref
@@ -88,7 +97,7 @@ final class CopyNotifier<T> extends Notifier<CopyView<T>> {
     final result = await _kept.load();
     if (!ref.mounted) return;
     if (result case Err(:final failure)) {
-      state = CopyView(value: state.value, failure: failure);
+      state = state.failed(failure);
     }
   }
 }
@@ -132,7 +141,7 @@ class CopyArea<T> extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final view = ref.watch(copy);
-    if (view.value case final value?) return builder(value);
+    if (view.isKnown) return builder(view.value as T);
     final failure = view.failure;
     if (failure == null) return LoadingArea(height: height);
     final words = AppLocalizations.of(context);
