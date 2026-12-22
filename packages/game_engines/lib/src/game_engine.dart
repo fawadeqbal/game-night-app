@@ -1,42 +1,105 @@
-import 'package:gn_domain/gn_domain.dart';
+import 'dart:math';
 
-/// The outcome of a finished game: the winner order, best first.
-/// Players who tie share a place, so a place is a list of player ids.
-typedef Placing = List<List<String>>;
+import 'package:gn_domain/gn_domain.dart';
 
 /// The rules of one game, in pure Dart.
 ///
-/// Online, the server is the authority and the engine is used to show and
-/// animate what the server decided. Offline and against the computer, the
-/// engine decides. Either way the same rules code runs, so both stay in step.
+/// Online, the server decides and the engine reads what it decided, so the
+/// screens show the same things for every game, whoever is the referee.
+/// Against the computer, on one phone and nearby, the engine decides. A replay
+/// plays the saved moves through it again. The stored forms are the server's,
+/// so one screen serves them all.
 ///
-/// To add a game: implement this interface in its own folder, then add it
-/// to [GameEngines]. Nothing else in the app needs to change.
-abstract interface class GameEngine<S, A> {
+/// To add a game: implement this in its own folder and add it to
+/// [GameEngines]. Nothing else that plays games needs to change.
+///
+/// [S] is a game in progress and [M] a move. A move holds everything that was
+/// down to chance too, such as the faces the dice landed on, so the same moves
+/// always give the same game.
+abstract interface class GameEngine<S extends GameState, M> {
   GameKind get kind;
 
-  /// The state at the start of a game for [playerIds], in turn order.
-  S initial(List<String> playerIds, {Map<String, Object?> rules = const {}});
+  /// A new game for [players] people, in seats 0 and up.
+  S start(GameRules rules, int players);
 
-  /// The actions the player whose turn it is may take now.
-  Iterable<A> legalActions(S state);
+  /// The game in [room], as the server or this phone saved it.
+  S read(RoomSnapshot room);
 
-  /// The state after [action]. Throws [ArgumentError] for an illegal action.
-  S apply(S state, A action);
+  /// [room] with [state] in it, as the server would save it.
+  RoomSnapshot write(S state, RoomSnapshot room);
 
-  /// The final placing, or null while the game is still on.
-  Placing? outcome(S state);
+  /// A move as a saved event has it, or null when [data] isn't one.
+  M? readMove(Map<String, Object?> data);
+
+  /// Whether the player whose turn it is may do [move].
+  bool allows(S state, M move);
+
+  /// The game after [move]. Throws an [IllegalMove] when it isn't allowed.
+  Played<S> play(S state, M move);
+
+  /// What the phone does for a player: a throw of the dice, or the computer's
+  /// move at [level].
+  M choose(S state, Random random, {BotLevel level = BotLevel.medium});
 }
 
-/// The registry of every game engine, looked up by [GameKind].
+/// A game in progress, or just over. Never changes; a move makes a new one.
+abstract interface class GameState {
+  /// Everyone in the game, in seat order.
+  List<SeatState> get seats;
+
+  /// Whose turn it is. Null once the game is over.
+  int? get turn;
+
+  /// The place of every seat once the game is over, best is 1. Seats that are
+  /// level share a place. Null while it goes on.
+  Map<int, int>? get places;
+}
+
+/// What every game keeps for a player.
+abstract interface class SeatState {
+  int get seat;
+  int get score;
+}
+
+/// A move that was played.
+final class Played<S extends GameState> {
+  const Played(this.state, this.event);
+
+  final S state;
+
+  /// What happened, as the server writes it in a `roll` event.
+  final Map<String, Object?> event;
+}
+
+/// How well the computer plays, in games where that makes a difference.
+enum BotLevel { easy, medium, hard }
+
+/// A move the rules don't allow, or one after the game was over.
+final class IllegalMove implements Exception {
+  const IllegalMove(this.why);
+
+  /// For developers, not for players.
+  final String why;
+
+  @override
+  String toString() => 'IllegalMove: $why';
+}
+
+/// Places by score, the highest first. Equal scores share a place.
+Map<int, int> placesByScore(Iterable<SeatState> seats) => {
+  for (final one in seats)
+    one.seat: 1 + seats.where((other) => other.score > one.score).length,
+};
+
+/// Every game this build can play, by [GameKind].
 final class GameEngines {
-  GameEngines(Iterable<GameEngine<Object?, Object?>> engines)
-    : _byKind = {for (final e in engines) e.kind: e};
+  GameEngines(Iterable<GameEngine<GameState, Object?>> engines)
+    : _byKind = {for (final engine in engines) engine.kind: engine};
 
-  final Map<GameKind, GameEngine<Object?, Object?>> _byKind;
+  final Map<GameKind, GameEngine<GameState, Object?>> _byKind;
 
-  /// The engine for [kind], or null if this build doesn't have it yet.
-  GameEngine<Object?, Object?>? operator [](GameKind kind) => _byKind[kind];
+  /// The engine for [kind], or null when this build doesn't have it yet.
+  GameEngine<GameState, Object?>? operator [](GameKind kind) => _byKind[kind];
 
   Iterable<GameKind> get kinds => _byKind.keys;
 }
