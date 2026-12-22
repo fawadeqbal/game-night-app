@@ -116,6 +116,9 @@ jobs:
 
       - name: Build
         working-directory: apps/game
+        env:
+          # See apps/game/android/app/build.gradle.kts.
+          ORG_GRADLE_PROJECT_directDownload: "true"
         run: |
           # The run number only goes up, so each APK installs over the last one.
           args=(--release --build-number "$GITHUB_RUN_NUMBER"
@@ -129,6 +132,7 @@ jobs:
           name=${RELEASE_TAG:-${GITHUB_REF_NAME//\//-}}
           cp build/app/outputs/flutter-apk/app-release.apk \
             "$RUNNER_TEMP/apk/game-night-$name-$GITHUB_RUN_NUMBER.apk"
+          du -h "$RUNNER_TEMP/apk"/*.apk
 
       - name: Check the APK is signed with the release key
         run: |
