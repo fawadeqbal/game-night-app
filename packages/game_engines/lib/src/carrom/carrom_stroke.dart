@@ -14,6 +14,7 @@ final class CarromStroke {
     required this.shot,
     required this.facts,
     required this.board,
+    this.from = 0,
   });
 
   /// [shot] by [seat] with [pieces] on the board, by the rules of [game].
@@ -23,6 +24,7 @@ final class CarromStroke {
     required List<CarromPiece> pieces,
     required int seat,
     required Iterable<int> seats,
+    int from = 0,
     CarromRun? run,
   }) {
     final done = run ?? CarromPhysics.run(pieces, shot);
@@ -37,6 +39,7 @@ final class CarromStroke {
       shot: shot,
       facts: facts,
       board: _settled(done.pieces, left),
+      from: from,
     );
   }
 
@@ -87,6 +90,10 @@ final class CarromStroke {
   /// Where the pieces lie after it, with those that came back.
   final List<CarromPiece> board;
 
+  /// The event that left the board as it was before, which the server wants to
+  /// know. 0 for a fresh rack.
+  final int from;
+
   static CarromFacts _factsOf(
     CarromRun run,
     List<CarromPiece> before,
@@ -114,9 +121,8 @@ final class CarromStroke {
     return CarromBoard.placeBack(stay, left.where((id) => !there.contains(id)));
   }
 
-  /// What the server's `carrom_shot` takes. [from] is the event that left the
-  /// board as it was.
-  Map<String, Object?> toShotMap({required int from}) => {
+  /// What the server's `carrom_shot` takes.
+  Map<String, Object?> toShotMap() => {
     ...shot!.toMap(),
     'p': facts.pocketed,
     'sk': facts.isStrikerIn,

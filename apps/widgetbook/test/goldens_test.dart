@@ -37,7 +37,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
     await loadFonts();
-    await WoodGrain.load();
+    await BoardGrain.tiles.load();
   });
 
   test('every golden has its own name', () {

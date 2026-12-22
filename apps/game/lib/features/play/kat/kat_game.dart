@@ -160,6 +160,12 @@ final class KatGame implements SettledGame {
   Color backdropColor(GameColors colors) => colors.felt;
 
   @override
+  Widget? chip(PlayTable table) => null;
+
+  @override
+  bool get boardToEdges => false;
+
+  @override
   Widget board(PlayTable table) => KatBoardArea(table);
 
   @override

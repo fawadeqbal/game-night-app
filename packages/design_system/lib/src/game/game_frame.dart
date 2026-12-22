@@ -21,6 +21,7 @@ class GameFrame extends StatelessWidget {
     this.chips,
     this.players,
     this.room,
+    this.boardToEdges = false,
     this.background = const PageBackdrop(),
     super.key,
   });
@@ -30,6 +31,9 @@ class GameFrame extends StatelessWidget {
   final Widget? players;
   final Widget? room;
   final Widget board;
+
+  /// The board takes the padding at the sides too, for what stands beside it.
+  final bool boardToEdges;
   final Widget hud;
 
   /// Behind everything; some games bring their own.
@@ -40,6 +44,7 @@ class GameFrame extends StatelessWidget {
     final media = MediaQuery.of(context);
     final m = FrameMetrics.of(context);
     final pad = media.padding;
+    final side = boardToEdges ? 0.0 : m.pad;
     Widget row(double height, Widget child, {double top = 0}) => Padding(
       padding: EdgeInsets.fromLTRB(m.pad, top, m.pad, m.rowGap),
       child: SizedBox(height: height, child: child),
@@ -66,9 +71,9 @@ class GameFrame extends StatelessWidget {
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
-                        m.pad,
+                        side,
                         0,
-                        m.pad,
+                        side,
                         FrameMetrics.underBoard,
                       ),
                       child: board,

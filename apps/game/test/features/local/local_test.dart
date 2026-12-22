@@ -29,7 +29,10 @@ class _Dice implements Random {
 }
 
 void main() {
-  setUpAll(loadFonts);
+  setUpAll(() async {
+    await loadFonts();
+    await BoardGrain.carrom.load();
+  });
 
   late FakeServices fakes;
   setUp(() {
@@ -164,6 +167,40 @@ void main() {
     expect(find.textContaining('You resigned.'), findsOneWidget);
     expect(find.text('Victory!'), findsNothing);
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('the computer lines up its shot and shoots', (tester) async {
+    await open(tester, '/cpu/carrom');
+    await tester.tap(find.byType(DockButton).last);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(seconds: 3));
+    final board = find.byType(CarromBoardView);
+    CarromBoardView view() => tester.widget(board);
+    // Too soft to pocket anything.
+    tester.widget<CarromPowerBar>(find.byType(CarromPowerBar)).onRelease!(.2);
+    await watch(tester);
+    for (var at = 0; at < 100 && view().showing == null; at++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(view().showing!.film.hasLead, isTrue);
+    // Then it is the player's turn again.
+    for (var at = 0; at < 20 && view().onTouch == null; at++) {
+      await watch(tester);
+    }
+    expect(view().onTouch, isNotNull);
+  });
+
+  testWidgets('the carrom board turns to whoever shoots', (tester) async {
+    await open(tester, '/offline/carrom');
+    await tester.tap(find.byType(DockButton).last);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(seconds: 3));
+    CarromBoardView view() => tester.widget(find.byType(CarromBoardView));
+    expect(view().side, 0);
+    tester.widget<CarromPowerBar>(find.byType(CarromPowerBar)).onRelease!(.2);
+    await watch(tester);
+    expect(view().side, 2);
+    expect(view().onTouch, isNotNull);
   });
 
   testWidgets('three friends pass the phone round', (tester) async {

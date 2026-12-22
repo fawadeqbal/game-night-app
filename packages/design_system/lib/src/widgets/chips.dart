@@ -82,6 +82,52 @@ class AmountChip extends StatelessWidget {
   }
 }
 
+/// `.gq`: something about the game in its row of chips, with a small [picture]
+/// of what it is about.
+class GameChip extends StatelessWidget {
+  const GameChip({
+    required this.text,
+    this.picture,
+    this.isUrgent = false,
+    super.key,
+  });
+
+  final String text;
+  final Widget? picture;
+
+  /// Something has to be done about it now.
+  final bool isUrgent;
+
+  static const _urgent = Color(0x8CC81E24);
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8),
+    decoration: BoxDecoration(
+      color: isUrgent ? _urgent : AmountChip._onFelt,
+      borderRadius: BorderRadius.circular(Radii.pill),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 5,
+      children: [
+        ?picture,
+        Flexible(
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: GameType.body(
+              FontSizes.small,
+              weight: GameFonts.black,
+            ).copyWith(color: GameColors.onFelt),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 /// The XP bar (`.xp`): a rounded track with a filled share that grows.
 class XpBar extends StatelessWidget {
   const XpBar({

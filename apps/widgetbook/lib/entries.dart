@@ -1,5 +1,6 @@
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_widgetbook/use_cases/buttons.dart';
+import 'package:gn_widgetbook/use_cases/carrom.dart';
 import 'package:gn_widgetbook/use_cases/celebrations.dart';
 import 'package:gn_widgetbook/use_cases/chips.dart';
 import 'package:gn_widgetbook/use_cases/game.dart';
@@ -76,6 +77,10 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Game', 'StatusPill', statusPillUseCase, height: 300),
   const CatalogEntry('Game', 'Snakes board', snakesBoardUseCase, height: 420),
   const CatalogEntry('Game', 'Kat board', katBoardUseCase, height: 420),
+  const CatalogEntry('Game', 'Carrom board', carromBoardUseCase, height: 420),
+  const CatalogEntry('Game', 'Carrom rail', carromRailUseCase, height: 120),
+  const CatalogEntry('Game', 'Round card', roundCardUseCase, height: 420),
+  const CatalogEntry('Game', 'Game chip', gameChipUseCase, height: 160),
   const CatalogEntry('Game', 'HintPill', hintPillUseCase, height: 180),
   const CatalogEntry('Game', 'QuestionBar', questionBarUseCase, height: 120),
   const CatalogEntry('Game', 'Game scenes', gameScenesUseCase, height: 560),

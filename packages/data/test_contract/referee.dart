@@ -122,12 +122,12 @@ void refereeContracts() {
         engine,
         GameRules.carrom(players: count, timer: 0),
         count,
-        (moves, id, state) => moves.shootCarrom(
-          id,
-          engine
+        (moves, id, state) => moves.shootCarrom(id, {
+          ...engine
               .choose(state as CarromState, random, level: BotLevel.hard)
-              .toShotMap(from: state.from == 0 ? 0 : seen),
-        ),
+              .toShotMap(),
+          'from': state.from == 0 ? 0 : seen,
+        }),
       );
     });
   }

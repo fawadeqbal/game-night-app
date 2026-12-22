@@ -149,6 +149,12 @@ final class SnakesGame implements PlayGame {
   Color backdropColor(GameColors colors) => SnakesTable.colorOn(colors);
 
   @override
+  Widget? chip(PlayTable table) => null;
+
+  @override
+  bool get boardToEdges => false;
+
+  @override
   Widget board(PlayTable table) => SnakesBoardArea(table);
 
   @override

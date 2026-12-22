@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:game_night/features/play/carrom/carrom_game.dart';
 import 'package:game_night/features/play/double_six/double_six_game.dart';
 import 'package:game_night/features/play/kat/kat_game.dart';
 import 'package:game_night/features/play/play_view.dart';
@@ -64,8 +65,14 @@ abstract interface class PlayGame {
   Widget get backdrop;
   Color backdropColor(GameColors colors);
 
+  /// Something about the game that has to be in sight, at the top.
+  Widget? chip(PlayTable table);
+
   /// Fills what is left of the screen.
   Widget board(PlayTable table);
+
+  /// Something beside the board needs the frame's side padding too.
+  bool get boardToEdges;
 
   /// The bottom bar: what the player has, and the one thing to do.
   Widget? left(PlayTable table);
@@ -90,6 +97,7 @@ const playGames = <GameKind, PlayGame>{
   GameKind.doubleSix: DoubleSixGame(),
   GameKind.snakes: SnakesGame(),
   GameKind.kat: KatGame(),
+  GameKind.carrom: CarromGameScreen(),
 };
 
 /// What a player's card says. The [marker] is what they play with, such as
@@ -126,10 +134,15 @@ final class PlayTable {
     this.onReroll,
     this.reroll,
     this.onSettle,
+    this.aim = noAim,
+    this.onAim,
   });
 
   /// A game without a limit on the time.
   static final noClock = ValueNotifier<TurnClock?>(null);
+
+  /// Nobody else aims.
+  static const noAim = AlwaysStoppedAnimation<Map<String, Object?>?>(null);
 
   final PlayView view;
 
@@ -153,6 +166,13 @@ final class PlayTable {
 
   /// Ends the game without a last move. Null where that can't be done.
   final void Function(Settling what)? onSettle;
+
+  /// How the player on turn lines up a shot on their own phone, a few times a
+  /// second.
+  final ValueListenable<Map<String, Object?>?> aim;
+
+  /// Tells the other phones the same. Null when there are none.
+  final void Function(Map<String, Object?> aim)? onAim;
 
   /// This phone is the referee.
   bool get isLocal => view.room.code.isEmpty;

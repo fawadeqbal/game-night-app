@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:collection';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/life.dart';
@@ -71,6 +72,14 @@ final class PlaySession extends Notifier<PlayView?> {
   Timer? _late;
   Timer? _ready;
 
+  final _aim = ValueNotifier<Map<String, Object?>?>(null);
+
+  /// How another phone's player lines up their shot.
+  ValueListenable<Map<String, Object?>?> get aim => _aim;
+
+  /// Tells the other phones how this player does.
+  void sendAim(Map<String, Object?> aim) => _room.send(RoomSignal.aim(aim));
+
   Services get _services => ref.read(servicesProvider);
   String? get _userId => ref.read(accountProvider)?.id;
   PlayGame? get _game => playGames[_latest?.room.game];
@@ -82,6 +91,7 @@ final class PlaySession extends Notifier<PlayView?> {
     )).updates.listen(_onUpdate);
     ref.onDispose(() {
       unawaited(updates.cancel());
+      _aim.dispose();
       for (final timer in [_showing, _spinning, _late, _ready]) {
         timer?.cancel();
       }
@@ -128,6 +138,8 @@ final class PlaySession extends Notifier<PlayView?> {
         _rerolls++;
       case RoomSignalled(signal: RollingSignal(:final seat, :final userId)):
         _onRolling(seat, userId);
+      case RoomSignalled(signal: AimSignal(:final aim)) when !_isShowing:
+        _aim.value = aim;
       default:
     }
   }
@@ -183,6 +195,7 @@ final class PlaySession extends Notifier<PlayView?> {
     final move = _last = _coming.removeFirst();
     _isShowing = true;
     _isThrowing = false;
+    _aim.value = null;
     _tell();
     _showing = Timer(_game!.timeFor(move), () {
       if (_coming.isNotEmpty) return _showNext();

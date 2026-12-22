@@ -5,13 +5,13 @@ import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_render/src/base/baked_paint.dart';
+import 'package:gn_game_render/src/base/board_grain.dart';
 import 'package:gn_game_render/src/snakes/art_painter.dart';
 import 'package:gn_game_render/src/snakes/board_geometry.dart';
 import 'package:gn_game_render/src/snakes/pawn_stand.dart';
 import 'package:gn_game_render/src/snakes/snakes_frame.dart';
 import 'package:gn_game_render/src/snakes/snakes_walk.dart';
 import 'package:gn_game_render/src/snakes/tiles_painter.dart';
-import 'package:gn_game_render/src/snakes/wood_grain.dart';
 
 /// A move on its way across the board: whose pawn walks, how, and how long it
 /// has been going.
@@ -62,11 +62,11 @@ class _SnakesBoardViewState extends State<SnakesBoardView>
   @override
   void initState() {
     super.initState();
-    if (WoodGrain.image == null) unawaited(_loadGrain());
+    if (BoardGrain.tiles.image == null) unawaited(_loadGrain());
   }
 
   Future<void> _loadGrain() async {
-    await WoodGrain.load();
+    await BoardGrain.tiles.load();
     if (mounted) setState(() {});
   }
 
@@ -122,7 +122,7 @@ class _SnakesBoardViewState extends State<SnakesBoardView>
               palette: board.snakes,
               start: widget.start,
               isWooden: isWooden(board),
-              grain: WoodGrain.image,
+              grain: BoardGrain.tiles.image,
             ),
           ),
           RepaintBoundary(child: _trail()),

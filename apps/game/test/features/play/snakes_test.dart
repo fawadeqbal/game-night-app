@@ -40,7 +40,7 @@ RoomSnapshot _game({
 void main() {
   setUpAll(() async {
     await loadFonts();
-    await WoodGrain.load();
+    await BoardGrain.tiles.load();
   });
 
   late FakeServices fakes;
