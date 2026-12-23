@@ -144,6 +144,7 @@ export 'src/talk/sticker_art.dart';
 export 'src/talk/talk_keys.dart';
 export 'src/talk/talk_pop.dart';
 export 'src/theme/game_theme.dart';
+export 'src/theme/page_motion.dart' show SteadyPage;
 export 'src/tokens/breakpoints.dart';
 export 'src/tokens/graphics.dart';
 export 'src/tokens/motion.dart';

@@ -88,7 +88,7 @@ class JoinScreen extends ConsumerWidget {
     final provider = _invitedProvider(code);
     ref.listen(provider, (_, invited) {
       if (invited.value case Ok(value: InvitedElsewhere(:final location))) {
-        AppNavigation.of(context).replace(location);
+        AppNavigation.of(context).replace(location, isSeamless: true);
       }
     });
     final words = AppLocalizations.of(context);

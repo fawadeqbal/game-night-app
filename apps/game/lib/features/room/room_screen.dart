@@ -102,7 +102,10 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
     final navigation = AppNavigation.of(context);
     switch (end) {
       case RoomEnd.notJoined:
-        navigation.replace(AppScreen.join.location(widget.code));
+        navigation.replace(
+          AppScreen.join.location(widget.code),
+          isSeamless: true,
+        );
       case RoomEnd.left:
         navigation.home();
       default:
