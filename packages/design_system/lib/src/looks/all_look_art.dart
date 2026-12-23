@@ -14,7 +14,7 @@ Future<void> loadAllLookArt() => Future.wait(
       table.carromArt,
       table.strikerArt,
     ],
-    for (final look in LudoLook.values) ...[look.board, look.pieces, look.die],
+    for (final look in LudoLook.values) ...[look.board, look.pieces],
     LudoLook.shadow,
   ].map((LookArt art) => art.load()),
 );

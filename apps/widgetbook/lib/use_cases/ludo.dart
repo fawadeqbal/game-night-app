@@ -49,18 +49,3 @@ Widget cornerSeatsUseCase(BuildContext context) => OnFelt(
       ),
   ],
 );
-
-/// The die of each table, and one in the air.
-Widget ludoDiceUseCase(BuildContext context) => OnFelt(
-  children: [
-    Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: Space.x18,
-      children: [
-        for (final (at, look) in LudoLook.values.indexed)
-          LudoDie(look: look, value: 6 - at, size: 62),
-      ],
-    ),
-    const LudoDie(look: LudoLook.classic, value: 1, size: 62, isRolling: true),
-  ],
-);

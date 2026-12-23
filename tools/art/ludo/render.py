@@ -3,12 +3,12 @@
     node tools/art/ludo/textures.js
     python tools/art/ludo/render.py <what> [<look>]
 
-<what> is board, pieces, shadow or die, and <look> classic, onyx, mughal or
+<what> is board, pieces or shadow, and <look> classic, onyx, mughal or
 truck. Needs `pip install bpy pillow`.
 
 They are pictures because wood, stone and brass in a soft light are far more
 than a phone can work out while a piece moves. The board is empty: the app puts
-the pieces, their shadows and the die on it.
+the pieces and their shadows on it.
 """
 
 import math
@@ -16,14 +16,14 @@ import os
 import sys
 
 import bpy
-from mathutils import Quaternion, Vector
+from mathutils import Vector
 from PIL import Image
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from board import COLOURS, TAU, board, die, pawn
+from board import COLOURS, TAU, board, pawn
 from materials import gloss, metal
 from shapes import obj, prism, rrect
 
@@ -39,12 +39,9 @@ TILT = math.radians(30)
 BOARD = (18, 17, -0.3)
 PIECE = (1.2, 1.5, 0.3)
 SHADOW = (2.4, 1.6, -0.3)
-DIE = (1.75, 1.75, 0)
 
 BIG = 1.18
 """How big a piece is next to a square."""
-
-TUMBLES = 12
 
 
 def area(loc, size, energy, colour, at=(0, 0, 0)):
@@ -160,33 +157,6 @@ def shoot_shadow():
     save(black, "classic_ludo_shadow", 60)
 
 
-def shoot_die(theme):
-    """The six numbers at rest, then the die as it turns through the air."""
-    area((-3, 3, 3.5), 1.6, 260, (1, 0.93, 0.84))
-    area((4, -2, 2.5), 3, 50, (0.85, 0.9, 1))
-    look(DIE, 120)
-    o = die(theme)
-    half = math.pi
-    tops = {
-        1: Quaternion(),
-        6: Quaternion((1, 0, 0), half),
-        2: Quaternion((1, 0, 0), -half / 2),
-        5: Quaternion((1, 0, 0), half / 2),
-        3: Quaternion((0, 1, 0), -half / 2),
-        4: Quaternion((0, 1, 0), half / 2),
-    }
-    lies = Quaternion((0, 0, 1), 0.3)
-    shots = []
-    for value in range(1, 7):
-        o.rotation_quaternion = lies @ tops[value]
-        shots.append(shoot(120))
-    axis = Vector((1, 0.45, 0.35)).normalized()
-    for at in range(TUMBLES):
-        o.rotation_quaternion = Quaternion(axis, at * TAU / TUMBLES) @ lies
-        shots.append(shoot(48))
-    save(row(shots), f"{theme}_ludo_die", 86)
-
-
 def main():
     what, theme = sys.argv[1], (sys.argv[2:] or [None])[0]
     world = bpy.data.worlds.new("world")
@@ -207,7 +177,7 @@ def main():
     render.image_settings.file_format = "PNG"
     render.image_settings.color_mode = "RGBA"
     SCENE.view_settings.view_transform = "Khronos PBR Neutral"
-    shots = {"board": shoot_board, "pieces": shoot_pieces, "die": shoot_die}
+    shots = {"board": shoot_board, "pieces": shoot_pieces}
     shoot_shadow() if what == "shadow" else shots[what](theme)
 
 

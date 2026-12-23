@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-/// What is drawn over the pictures of a Ludo board. The board itself, the
-/// pieces and the die are `tools/art/ludo`.
+/// What is drawn over the pictures of a Ludo board. The board itself and
+/// the pieces are `tools/art/ludo`.
 abstract final class LudoColors {
   /// The four corners, clockwise from the bottom left, bright enough to read
   /// on every table.

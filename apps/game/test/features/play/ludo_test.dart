@@ -191,6 +191,27 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    for (final skin in const [
+      DiceSkin.classic,
+      DiceSkin.ruby,
+      DiceSkin.onyx,
+      DiceSkin.mughal,
+    ]) {
+      testWidgets('the die is the one the player chose, ${skin.name}', (
+        tester,
+      ) async {
+        fakes.progress.kept.value = sampleProgress().copyWith(
+          equipped: {'dice': skin.name},
+        );
+        await join(tester, mine: [3, 10]);
+        final die = find.descendant(
+          of: find.byType(DieButton),
+          matching: find.byType(Die),
+        );
+        expect(tester.widget<Die>(die).skin, skin);
+      });
+    }
+
     testWidgets('teams sit at their corners there too', (tester) async {
       fakes.rooms.current = RoomSnapshot(
         room: sampleRoom(
