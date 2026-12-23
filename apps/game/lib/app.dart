@@ -108,18 +108,20 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     // a toast.
     builder: (context, screen) => Material(
       type: MaterialType.transparency,
-      child: WornDice(
-        skin: ref.watch(
-          playerDiceProvider(ref.watch(accountProvider)?.id ?? ''),
-        ),
-        child: GraphicsHost(
-          child: TapSoundHost(
-            child: ConnectionHost(
-              child: MaintenanceGate(
-                child: ToastHost(
-                  child: RewardPopHost(
-                    child: CallHost(
-                      child: BumpHost(child: HomeWidgetsHost(child: screen!)),
+      child: NavButtonGuard(
+        child: WornDice(
+          skin: ref.watch(
+            playerDiceProvider(ref.watch(accountProvider)?.id ?? ''),
+          ),
+          child: GraphicsHost(
+            child: TapSoundHost(
+              child: ConnectionHost(
+                child: MaintenanceGate(
+                  child: ToastHost(
+                    child: RewardPopHost(
+                      child: CallHost(
+                        child: BumpHost(child: HomeWidgetsHost(child: screen!)),
+                      ),
                     ),
                   ),
                 ),

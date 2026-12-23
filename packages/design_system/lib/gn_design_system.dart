@@ -186,6 +186,7 @@ export 'src/widgets/kept_paint.dart';
 export 'src/widgets/long_column.dart';
 export 'src/widgets/looping.dart';
 export 'src/widgets/menu_tiles.dart';
+export 'src/widgets/nav_button_guard.dart';
 export 'src/widgets/nav_card.dart';
 export 'src/widgets/notice_card.dart';
 export 'src/widgets/notice_row.dart';
