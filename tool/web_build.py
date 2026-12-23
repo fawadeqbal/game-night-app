@@ -85,6 +85,8 @@ def arrange(env: str) -> None:
     heavy = [f for f in sorted((OUT / files / "assets").rglob("*"))
              if f.suffix in {".webp", ".png", ".jpg", ".mp3", ".wav", ".ogg", ".m4a"} or f.name == worker.name]
     assert any("/looks/" in str(f) for f in heavy) and any("/sounds/" in str(f) for f in heavy)
+    pack = OUT / files / "heavy.bin"
+    pack.write_bytes(b"".join(f.read_bytes() for f in heavy))
     heavy = [[str(f.relative_to(OUT)), f.stat().st_size, hashlib.sha256(f.read_bytes()).hexdigest()[:12]]
              for f in heavy]
     server = json.loads((ROOT / env).read_text())["SUPABASE_URL"]
@@ -92,6 +94,7 @@ def arrange(env: str) -> None:
         text = target.read_text()
         text = text.replace("__FILES__", files).replace("__ENGINE__", engine).replace("__SERVER__", server)
         text = text.replace("__WARM__", json.dumps(warm)).replace("__HEAVY__", json.dumps(heavy))
+        text = text.replace("__PACK__", str(pack.relative_to(OUT)))
         target.write_text(text)
     print(f"{OUT.relative_to(ROOT)}: build {files}")
 
