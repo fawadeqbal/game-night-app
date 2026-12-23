@@ -149,38 +149,59 @@
       // Safari 26.2 can run the WebAssembly build too, but Flutter doesn't give
       // it to Safari yet. With ?engine=wasm it does, to try it on real iPhones.
       const isTrial = new URLSearchParams(location.search).get('engine') === 'wasm';
+      let isDrawn = false;
+      drawn.then(() => { isDrawn = true; });
+      // Every reload the page does by itself asks here first. Never more than 3
+      // in 10 minutes, whatever the reason, and nothing starts the count again:
+      // a page that reloads without end is worse than one that doesn't open.
+      const mayReload = () => {
+        try {
+          const now = Date.now(), name = 'game-night-reloads';
+          const past = JSON.parse(sessionStorage.getItem(name) ?? '[]').filter((time) => now - time < 600000);
+          if (past.length >= 3) return false;
+          sessionStorage.setItem(name, JSON.stringify([...past, now]));
+          return true;
+        } catch {
+          return false;
+        }
+      };
       // One of the files the game can't start without didn't come. That is often
       // over in a moment, so the page tries again by itself first.
+      let isTrying = false;
       const broken = async (error) => {
-        if (isBroken) return;
-        isBroken = true;
+        if (isTrying || isDrawn) return;
+        isTrying = true;
         console.error(error);
-        let tries = 3;
-        try {
-          tries = Number(sessionStorage.getItem('game-night-tries'));
-          sessionStorage.setItem('game-night-tries', tries + 1);
-        } catch {}
+        await wait(1500);
+        // Whatever was refused, as the browser may have kept that answer.
+        const refused = performance.getEntriesByType('resource').filter(({ name, responseStatus }) =>
+          /\/(v|engine|db)\//.test(name) && !(responseStatus < 400 && responseStatus > 0));
+        await Promise.race([wait(10000), Promise.all(refused.map(({ name }) => fetch(name, { cache: 'reload' }).catch(() => {})))]);
+        if (isDrawn) return;
+        if (mayReload()) return location.reload();
+        isBroken = true;
         opening.querySelector('div').hidden = true;
-        if (tries < 3) {
-          await wait(1500 * (tries + 1));
-          // Whatever was refused, as the browser may have kept that answer.
-          const refused = performance.getEntriesByType('resource').filter(({ name, responseStatus }) =>
-            /\/(v|engine|db)\//.test(name) && !(responseStatus < 400 && responseStatus > 0));
-          await Promise.race([wait(10000), Promise.all(refused.map(({ name }) => fetch(name, { cache: 'reload' }).catch(() => {})))]);
-          return location.reload();
-        }
-        try { sessionStorage.removeItem('game-night-tries'); } catch {}
         say('Game Night could not open. Check your connection and reload the page.');
       };
-      const onLost = ({ reason }) => broken(reason);
+      // Extensions and ad blockers cause errors here too, and those say nothing
+      // about the game. Only a file of the game counts, or a game that still
+      // isn't there long after.
+      const isOurs = (url) => [files, engine].some((folder) => url.startsWith(new URL(folder, document.baseURI).href));
+      const onLost = async ({ reason }) => {
+        const isRefused = () => performance.getEntriesByType('resource').some(({ name, responseStatus }) =>
+          responseStatus >= 400 && isOurs(name) && /\.(js|mjs|wasm)$/.test(name));
+        for (let i = 0; i < 40 && !isDrawn && !isRefused(); i++) await wait(500);
+        broken(reason);
+      };
       addEventListener('unhandledrejection', onLost);
       // Flutter says nothing when its script doesn't come.
-      const onError = ({ target }) => { if (target.tagName === 'SCRIPT') broken(new Error(`No ${target.src}`)); };
+      const onError = ({ target }) => {
+        if (target.tagName === 'SCRIPT' && isOurs(target.src)) broken(new Error(`No ${target.src}`));
+      };
       addEventListener('error', onError, true);
       drawn.then(() => {
         removeEventListener('unhandledrejection', onLost);
         removeEventListener('error', onError, true);
-        try { sessionStorage.removeItem('game-night-tries'); } catch {}
       });
       _flutter.loader.load({
         config: {
@@ -205,7 +226,7 @@
         let isOld = false, isTouched = false;
         const renew = () => {
           const screen = location.hash.split(/[/?]/)[1] ?? '';
-          if (isOld && !isTouched && !document.hidden && calm.includes(screen)) location.reload();
+          if (isOld && !isTouched && !document.hidden && calm.includes(screen) && mayReload()) location.reload();
         };
         workers.addEventListener('message', ({ data }) => {
           if (!data?.build) return;
