@@ -23,9 +23,9 @@ class SignInScreen extends ConsumerWidget {
     final words = AppLocalizations.of(context);
     final auth = ref.watch(servicesProvider).auth;
     final code = ref.watch(waitingCodeProvider);
-    return WelcomePage(
-      header: TitleScreen(line: words.tagline),
-      footer: words.credit,
+    return SignInPage(
+      line: words.tagline,
+      credit: words.credit,
       child: code != null && code.use == CodeUse.signIn
           ? CodeForm(
               email: code.email,
@@ -108,10 +108,7 @@ class _EmailFormState extends ConsumerState<_EmailForm>
               ),
               _ => (words.signInTitle, words.signInBody),
             };
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [CardTitle(title), Lead(body)],
-            );
+            return SignInHeading(title: title, body: body);
           },
         ),
         if (problem case final problem?) Notice(problem),
@@ -120,34 +117,41 @@ class _EmailFormState extends ConsumerState<_EmailForm>
           controller: _email,
           focusNode: _focus,
           hint: 'you@example.com',
+          leading: SignInIcons.mail,
+          isBare: true,
           keyboard: TextInputType.emailAddress,
           action: TextInputAction.send,
           autofill: const [AutofillHints.email],
           enabled: !isBusy,
           onSubmitted: _send,
         ),
+        const SizedBox(height: Space.x10),
         GameButton(
           label: words.sendCode,
           kind: GameButtonKind.gold,
           busyLabel: isBusy && !_isGuest ? words.sending : null,
           onPressed: isBusy ? null : _send,
         ),
-        OrLine(words.or),
-        GameButton(
-          label: words.playAsGuest,
-          kind: GameButtonKind.secondary,
-          fullWidth: true,
-          large: true,
-          busyLabel: isBusy && _isGuest ? words.starting : null,
-          onPressed: isBusy ? null : _playAsGuest,
-        ),
-        const SizedBox(height: Space.x6),
-        SmallNote(words.guestNote, textAlign: TextAlign.center),
-        const SizedBox(height: Space.x8),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: LinkButton(
-            words.playOffline,
+        // The gold button's edge comes under it.
+        const SizedBox(height: Space.x14),
+        ButtonPair(
+          GameButton(
+            label: words.playAsGuest,
+            kind: GameButtonKind.secondary,
+            icon: const GameIcon(GameIcons.menuUser),
+            iconSize: 20,
+            isTight: true,
+            fullWidth: true,
+            busyLabel: isBusy && _isGuest ? words.starting : null,
+            onPressed: isBusy ? null : _playAsGuest,
+          ),
+          GameButton(
+            label: words.playOffline,
+            kind: GameButtonKind.secondary,
+            icon: const GameIcon(SignInIcons.phone),
+            iconSize: 20,
+            isTight: true,
+            fullWidth: true,
             onPressed: () =>
                 AppNavigation.of(context).open(AppScreen.offline.path),
           ),

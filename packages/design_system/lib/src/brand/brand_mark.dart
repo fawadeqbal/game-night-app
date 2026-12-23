@@ -1,10 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
-import 'package:gn_design_system/src/tokens/spacing.dart';
-import 'package:gn_design_system/src/tokens/typography.dart';
 
 /// `img/brand/mark.svg`: the die in front of the moon.
 class BrandMark extends StatelessWidget {
@@ -15,45 +12,6 @@ class BrandMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       CustomPaint(size: Size.square(size), painter: const _MarkPainter());
-}
-
-/// `.brand`: the mark and, where there is room, the name.
-class BrandLine extends StatelessWidget {
-  const BrandLine({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    if (width <= 400) {
-      return Transform.translate(
-        offset: const Offset(-Space.x2, 0),
-        child: const Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: BrandMark(size: 34),
-        ),
-      );
-    }
-    return Row(
-      spacing: Space.x10,
-      children: [
-        const BrandMark(),
-        Flexible(
-          child: Text(
-            'Game Night',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textScaler: TextScaler.noScaling,
-            style: GameType.display((width * .034).clamp(24, 30)).copyWith(
-              color: GameColors.onFelt,
-              shadows: const [
-                Shadow(color: Color(0x33000000), offset: Offset(0, 3)),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
 }
 
 class _MarkPainter extends CustomPainter {

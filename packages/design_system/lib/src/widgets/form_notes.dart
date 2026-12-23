@@ -41,36 +41,6 @@ class Notice extends StatelessWidget {
   }
 }
 
-/// `.orl`: a word between two lines.
-class OrLine extends StatelessWidget {
-  const OrLine(this.word, {super.key});
-
-  final String word;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = GameColors.of(context);
-    final line = Expanded(child: Container(height: 1, color: c.line));
-    return Padding(
-      padding: const EdgeInsets.only(top: Space.x14, bottom: Space.x10),
-      child: Row(
-        spacing: Space.x10,
-        children: [
-          line,
-          Text(
-            word,
-            style: GameType.body(
-              FontSizes.label,
-              weight: GameFonts.extraBold,
-            ).copyWith(color: c.muted),
-          ),
-          line,
-        ],
-      ),
-    );
-  }
-}
-
 /// `.link`: a quiet button that looks like a link.
 class LinkButton extends StatelessWidget {
   const LinkButton(

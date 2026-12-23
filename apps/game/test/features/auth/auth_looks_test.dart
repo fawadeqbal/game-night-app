@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/router/app_screen.dart';
-import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_testing/gn_testing.dart';
 
@@ -12,27 +11,9 @@ import '../../support/samples.dart';
 
 const _newPlayer = Account(id: 'new', isGuest: false);
 
-/// Each shot of the web's sign-in, and how to get there.
+/// Each shot of the web's sign-in that the app looks like, and how to get
+/// there. The app has its own page for the email and the code.
 final _states = <String, (Account?, Future<void> Function(_Walk))>{
-  'email': (null, (_) async {}),
-  'email-invalid': (
-    null,
-    (walk) async {
-      await walk.type('not-an-email');
-      await walk.tap('Send me a code');
-      walk.leaveField();
-    },
-  ),
-  'code': (null, (walk) => walk.askForCode()),
-  'code-wrong': (
-    null,
-    (walk) async {
-      await walk.askForCode();
-      walk.fakes.auth.failure = const AuthFailure('', AuthProblem.codeRejected);
-      walk.fakes.clock.advance(const Duration(seconds: 1));
-      await walk.type('000000');
-    },
-  ),
   'guest-welcome': (
     null,
     (walk) async {
@@ -68,11 +49,6 @@ final class _Walk {
     await tester.pumpAndSettle();
   }
 
-  Future<void> askForCode() async {
-    await type('ali@example.com');
-    await tap('Send me a code');
-  }
-
   void leaveField() => FocusManager.instance.primaryFocus?.unfocus();
 }
 
@@ -97,7 +73,6 @@ void main() {
         await pumpApp(tester, fakes);
         await steps(_Walk(tester, fakes));
         await tester.pumpAndSettle();
-        // The dice lie another way each time they are shot.
         await look.check(
           tester,
           'auth/$name',
@@ -106,7 +81,7 @@ void main() {
             // to type in.
             'guest-welcome' => .1,
             'guest-save' => .07,
-            _ => account == null ? .05 : .02,
+            _ => .02,
           },
         );
       });
