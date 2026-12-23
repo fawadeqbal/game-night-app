@@ -108,6 +108,15 @@ void main() {
     expect(crash.reports, hasLength(1));
   });
 
+  test('does not ask again when Google Play services is stuck', () async {
+    firebase
+      ..isStuck = true
+      ..failures = 1;
+    final result = await (await open()).turnOn();
+    expect(result.failureOrNull?.message, 'register: no answer');
+    expect(firebase.isRegistered, isFalse);
+  });
+
   test('leads where the one that started the game says', () async {
     firebase.first = const RemoteMessage(data: {'url': '#/friends'});
     expect(await (await open()).opened.first, '#/friends');
@@ -135,6 +144,7 @@ final class _Firebase extends FirebaseMessagingPlatform {
   late AuthorizationStatus answer;
   late bool isOffline;
   late bool isRegistered;
+  late bool isStuck;
   late int asked;
 
   /// How many times it fails before it works.
@@ -144,7 +154,7 @@ final class _Firebase extends FirebaseMessagingPlatform {
   void reset() {
     status = AuthorizationStatus.notDetermined;
     answer = AuthorizationStatus.authorized;
-    isOffline = isRegistered = false;
+    isOffline = isRegistered = isStuck = false;
     asked = failures = 0;
     first = null;
   }
@@ -195,7 +205,8 @@ final class _Firebase extends FirebaseMessagingPlatform {
     if (isOffline || failures-- > 0) {
       throw PlatformException(
         code: 'register',
-        message: 'SERVICE_NOT_AVAILABLE',
+        message: isStuck ? 'no answer' : 'SERVICE_NOT_AVAILABLE',
+        details: isStuck,
       );
     }
     isRegistered = true;

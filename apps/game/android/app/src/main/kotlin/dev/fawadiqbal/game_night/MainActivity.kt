@@ -48,7 +48,7 @@ class MainActivity : FlutterActivity() {
         scanner = CodeScanner(this, flutterEngine.dartExecutor.binaryMessenger)
         sounds = Sounds(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         widgets = HomeWidgets(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
-        alerts = Alerts(flutterEngine.dartExecutor.binaryMessenger)
+        alerts = Alerts(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {

@@ -34,7 +34,8 @@ final class PhoneAlerts implements AlertPhone {
   /// The installation id Firebase sends to, for as long as it does.
   static const _kept = 'alerts_phone';
 
-  static const _patience = Duration(seconds: 15);
+  /// `Alerts.kt` gives up before.
+  static const _patience = Duration(seconds: 90);
   static const _native = MethodChannel('game_night/alerts');
 
   final LocalSettings _settings;
@@ -87,7 +88,9 @@ final class PhoneAlerts implements AlertPhone {
     for (final rest in _rests) {
       try {
         return await _registerOnce();
-      } on Object catch (error) {
+      } on PlatformException catch (error) {
+        final isStuck = error.details == true;
+        if (isStuck) rethrow;
         debugPrint('No notifications yet: $error');
         await Future<void>.delayed(rest);
       }
