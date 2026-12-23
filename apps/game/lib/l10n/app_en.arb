@@ -100,18 +100,16 @@
     }
   },
   "signInTitle": "Welcome",
-  "signInBody": "Enter your email. We'll send you a code to sign in. New here? This makes your account.",
+  "signInBody": "No password. We'll email you a code.",
   "signInToJoinTitle": "Join the game",
   "signInToJoinBody": "Enter your email or play as a guest to join your friend's room.",
   "signInInvitedTitle": "A friend invited you",
   "signInInvitedBody": "Enter your email to make your account. Your welcome gift of 500 coins, 10 gems and a Lucky box is waiting.",
   "email": "Email",
   "sendCode": "Send me a code",
-  "or": "or",
   "playAsGuest": "Play as guest",
-  "guestNote": "No email needed. You can save your progress any time.",
   "playOffline": "Play offline",
-  "tagline": "Dice games with friends, live on every phone.",
+  "tagline": "Board and dice games with friends",
   "credit": "Game Night by Fawad Iqbal",
   "playingAsGuest": "You're playing as {name}. Change the name in your profile.",
   "@playingAsGuest": {
@@ -122,7 +120,7 @@
     }
   },
   "checkEmail": "Check your email",
-  "codeSentTo": "We sent a 6-digit code to {email}.",
+  "codeSentTo": "Code sent to {email}",
   "@codeSentTo": {
     "placeholders": {
       "email": {
@@ -142,6 +140,7 @@
       }
     }
   },
+  "changeEmail": "Change",
   "useAnotherEmail": "Use another email",
   "noEmail": "No email? Look in spam or promotions.",
   "newCodeSent": "A new code is on its way.",

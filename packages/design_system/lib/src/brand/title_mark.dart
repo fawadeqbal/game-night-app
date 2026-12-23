@@ -12,12 +12,20 @@ import 'package:material_ui/material_ui.dart';
 /// `.logo`: the game's name as its title. The name stays as it is in every
 /// language.
 class GameLogo extends StatelessWidget {
-  const GameLogo({required this.size, this.isSmall = false, super.key});
+  const GameLogo({
+    required this.size,
+    this.isSmall = false,
+    this.isOneLine = false,
+    super.key,
+  });
 
   final double size;
 
   /// With the thinner shadow of the home screen.
   final bool isSmall;
+
+  /// Both words next to each other, where there is little height.
+  final bool isOneLine;
 
   static const _black = Color(0xFF000000);
 
@@ -45,31 +53,48 @@ class GameLogo extends StatelessWidget {
       excludeSemantics: true,
       child: Transform.rotate(
         angle: -3 * math.pi / 180,
-        child: IntrinsicWidth(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'Game',
-                textAlign: TextAlign.center,
-                textScaler: TextScaler.noScaling,
-                style: style,
-              ),
-              Padding(
-                padding: EdgeInsets.only(left: size * .6),
-                child: Text(
-                  'Night',
-                  textAlign: TextAlign.center,
-                  textScaler: TextScaler.noScaling,
-                  style: style.copyWith(color: GameColors.gold),
-                ),
-              ),
-            ],
-          ),
-        ),
+        child: isOneLine ? _oneLine(style) : _twoLines(style),
       ),
     );
   }
+
+  Widget _oneLine(TextStyle style) => Text.rich(
+    TextSpan(
+      text: 'Game ',
+      children: [
+        TextSpan(
+          text: 'Night',
+          style: style.copyWith(color: GameColors.gold),
+        ),
+      ],
+    ),
+    textDirection: TextDirection.ltr,
+    textScaler: TextScaler.noScaling,
+    style: style,
+  );
+
+  Widget _twoLines(TextStyle style) => IntrinsicWidth(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Game',
+          textAlign: TextAlign.center,
+          textScaler: TextScaler.noScaling,
+          style: style,
+        ),
+        Padding(
+          padding: EdgeInsets.only(left: size * .6),
+          child: Text(
+            'Night',
+            textAlign: TextAlign.center,
+            textScaler: TextScaler.noScaling,
+            style: style.copyWith(color: GameColors.gold),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// `.cube.idle` in `.dice2`: a die that turns slowly and bobs. It stands
@@ -148,47 +173,4 @@ class _IdleDieState extends State<IdleDie> with TickerProviderStateMixin {
       ),
     ),
   );
-}
-
-/// `.titlescr`: the name, two dice and a line under them.
-class TitleScreen extends StatelessWidget {
-  const TitleScreen({required this.line, super.key});
-
-  final String line;
-
-  @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    return Column(
-      children: [
-        GameLogo(size: (width * .1).clamp(44, 64)),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(14, 22, 14, 20),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              IdleDie(size: 64),
-              SizedBox(width: 22),
-              Padding(
-                padding: EdgeInsets.only(top: 12),
-                child: IdleDie(size: 64, isSecond: true),
-              ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Text(
-            line,
-            textAlign: TextAlign.center,
-            style: GameType.body(
-              FontSizes.base,
-              weight: GameFonts.extraBold,
-            ).copyWith(color: GameColors.onFelt.withValues(alpha: .9)),
-          ),
-        ),
-      ],
-    );
-  }
 }

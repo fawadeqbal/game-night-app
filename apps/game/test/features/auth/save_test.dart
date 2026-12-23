@@ -37,6 +37,7 @@ void main() {
     final app = await openSave(tester);
     await fill(tester, 'Ali', 'ali@example.com');
     await tester.enterText(find.byType(EditableText), '123456');
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     // The name was given already, so the last step does itself.
     expect(fakes.auth.calls, [

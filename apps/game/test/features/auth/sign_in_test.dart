@@ -33,6 +33,7 @@ void main() {
     await askForCode(tester);
     expect(find.text('Check your email'), findsOneWidget);
     await tester.enterText(find.byType(EditableText), '123456');
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     expect(fakes.auth.calls, [
       'code ali@example.com',
@@ -47,6 +48,7 @@ void main() {
     await askForCode(tester);
     fakes.auth.failure = const AuthFailure('', AuthProblem.codeRejected);
     await tester.enterText(find.byType(EditableText), '111111');
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     expect(find.textContaining('That code is wrong'), findsOneWidget);
     expect(
@@ -91,7 +93,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await pumpApp(tester, again);
     expect(find.text('Check your email'), findsOneWidget);
-    await tester.tap(find.text('Use another email'));
+    await tester.tap(find.text('Change'));
     await tester.pumpAndSettle();
     expect(find.text('Welcome'), findsOneWidget);
     expect(find.text('ali@example.com'), findsOneWidget);
@@ -127,7 +129,6 @@ void main() {
 
   testWidgets('offline games need no account', (tester) async {
     final app = await open(tester);
-    await tester.ensureVisible(find.text('Play offline'));
     await tester.tap(find.text('Play offline'));
     await tester.pumpAndSettle();
     expect(app.path.last, startsWith('/offline'));
@@ -139,10 +140,50 @@ void main() {
     final app = await open(tester);
     await app.link('/join/ABC234');
     expect(find.text('Join the game'), findsOneWidget);
-    await tester.ensureVisible(find.text('Play as guest'));
     await tester.tap(find.text('Play as guest'));
     await tester.pumpAndSettle();
     expect(app.path.last, '/join/ABC234');
     await tester.pump(const Duration(seconds: 6));
   });
+
+  // The height that stays when the phone's bars, the browser's and the
+  // keyboard have theirs.
+  for (final (name, size, typing) in const [
+    ('an iPhone', Size(390, 844), 336.0),
+    ('an iPhone in its browser', Size(390, 709), 290.0),
+    ('a small iPhone', Size(375, 667), 260.0),
+    ('a small iPhone in its browser', Size(375, 553), 200.0),
+    ('a small Android phone in its browser', Size(360, 560), 240.0),
+  ]) {
+    for (final language in ['en', 'ur']) {
+      testWidgets('all of it fits $name ($language)', (tester) async {
+        usePhone(tester, size);
+        await pumpApp(tester, fakes, locale: Locale(language));
+        double hidden() => tester
+            .state<ScrollableState>(find.byType(Scrollable).first)
+            .position
+            .maxScrollExtent;
+        expect(hidden(), 0);
+        await tester.enterText(find.byType(EditableText), 'ali@example.com');
+        await tester.testTextInput.receiveAction(TextInputAction.send);
+        await tester.pumpAndSettle();
+        expect(find.byType(CodeField), findsOneWidget);
+        expect(hidden(), 0);
+        tester.view.viewInsets = FakeViewPadding(
+          bottom: typing * tester.view.devicePixelRatio,
+        );
+        addTearDown(tester.view.resetViewInsets);
+        await tester.pumpAndSettle();
+        // Only the note under the buttons may be out of sight.
+        for (final button in [
+          find.byType(CodeField),
+          find.byType(ButtonPair),
+        ]) {
+          final box = tester.getRect(button);
+          expect(box.top, greaterThanOrEqualTo(0));
+          expect(box.bottom, lessThanOrEqualTo(size.height - typing));
+        }
+      });
+    }
+  }
 }
