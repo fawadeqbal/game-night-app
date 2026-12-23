@@ -9,6 +9,7 @@ import 'package:game_night/app/graphics.dart';
 import 'package:game_night/app/life.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/looks.dart';
+import 'package:game_night/app/page_edges.dart';
 import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/reward_pop.dart';
 import 'package:game_night/app/services.dart';
@@ -110,19 +111,23 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
     // a toast.
     builder: (context, screen) => Material(
       type: MaterialType.transparency,
-      child: NavButtonGuard(
-        child: WornDice(
-          skin: ref.watch(
-            playerDiceProvider(ref.watch(accountProvider)?.id ?? ''),
-          ),
-          child: GraphicsHost(
-            child: TapSoundHost(
-              child: ConnectionHost(
-                child: MaintenanceGate(
-                  child: ToastHost(
-                    child: RewardPopHost(
-                      child: CallHost(
-                        child: BumpHost(child: HomeWidgetsHost(child: screen!)),
+      child: PageEdges(
+        child: NavButtonGuard(
+          child: WornDice(
+            skin: ref.watch(
+              playerDiceProvider(ref.watch(accountProvider)?.id ?? ''),
+            ),
+            child: GraphicsHost(
+              child: TapSoundHost(
+                child: ConnectionHost(
+                  child: MaintenanceGate(
+                    child: ToastHost(
+                      child: RewardPopHost(
+                        child: CallHost(
+                          child: BumpHost(
+                            child: HomeWidgetsHost(child: screen!),
+                          ),
+                        ),
                       ),
                     ),
                   ),

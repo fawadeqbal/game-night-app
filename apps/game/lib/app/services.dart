@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show Color;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/alert_phone.dart';
@@ -55,6 +56,7 @@ final class Services {
     required this.pictures,
     required this.timeZone,
     this.homeWidgets = const NoHomeWidgets(),
+    this.paintEdges,
     this.saved = const {},
     this.isSmallPhone = false,
     this.isInBrowser = false,
@@ -107,6 +109,10 @@ final class Services {
   /// Renews what is old, for when the app comes to the front, or [all] when
   /// the player asks.
   final Future<void> Function({bool all}) refresh;
+
+  /// Gives what is around the app, such as the page it is on in a browser, the
+  /// colour of its screens. Null where nothing is around it.
+  final void Function(Color color)? paintEdges;
 
   /// Whether the phone's screen stays on by itself.
   final Future<void> Function({required bool on}) keepAwake;

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show Color;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/app/alert_phone.dart';
@@ -606,6 +607,9 @@ final class FakeServices {
   /// Whether the phone's screen was told to stay on.
   bool isAwake = false;
 
+  /// The colours that what is around the app got.
+  final edges = <Color>[];
+
   final homeWidgets = FakeHomeWidgets();
 
   late final services = Services(
@@ -649,5 +653,6 @@ final class FakeServices {
     clock: clock,
     refresh: ({all = false}) async => refreshes++,
     keepAwake: ({required on}) async => isAwake = on,
+    paintEdges: edges.add,
   );
 }
