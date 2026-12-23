@@ -83,15 +83,15 @@ void main() {
     usePhone(tester);
     final app = await pumpApp(tester, fakes);
     await goOffline(tester);
-    await tester.tap(find.text('Quick match'));
+    await tester.tap(find.text('Quick play'));
     await tester.pumpAndSettle();
-    expect(find.text('Quick match needs the internet'), findsOneWidget);
+    expect(find.text('Quick play needs the internet'), findsOneWidget);
     await goOnline(tester);
-    expect(find.text('Quick match needs the internet'), findsNothing);
+    expect(find.text('Quick play needs the internet'), findsNothing);
     expect(app.path.last, '/quick');
     // Open now, so it stays when the connection drops again.
     await goOffline(tester);
-    expect(find.text('Quick match needs the internet'), findsNothing);
+    expect(find.text('Quick play needs the internet'), findsNothing);
   });
 
   testWidgets('offers the games that work offline', (tester) async {

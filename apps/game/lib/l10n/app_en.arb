@@ -33,7 +33,7 @@
   "titleRooms": "Your rooms",
   "titleOpenRooms": "Open rooms",
   "titleWatch": "Watch",
-  "titleQuick": "Quick match",
+  "titleQuick": "Quick play",
   "titleRanked": "Ranked",
   "titleCpu": "Vs computer",
   "titleOffline": "Play offline",
@@ -63,7 +63,7 @@
   "goHome": "Go home",
   "notNow": "Not now",
   "createAccount": "Create my account",
-  "gateQuickMatch": "Save your progress to play Quick match for coins",
+  "gateQuickMatch": "Save your progress to use Quick play for coins",
   "gateRanked": "Save your progress to play ranked",
   "gateSeason": "Save your progress to join the ranked season",
   "gateTournaments": "Save your progress to play tournaments",
@@ -3458,7 +3458,7 @@
       }
     }
   },
-  "rankedHow": "Every Quick match coin table is ranked. A win is +25 points, a loss −15, a tie +5. Silver at 300, Gold at 700 and Diamond at 1200.",
+  "rankedHow": "Every Quick play coin table is ranked. A win is +25 points, a loss −15, a tie +5. Silver at 300, Gold at 700 and Diamond at 1200.",
   "seasonStandings": "Season standings",
   "seasonWhoLeads": "See who leads this month",
   "seasonYourPlace": "You're #{place} of {players} in {month}",

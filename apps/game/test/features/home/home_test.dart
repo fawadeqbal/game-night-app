@@ -166,6 +166,30 @@ void main() {
     }
   });
 
+  group('the biggest button', () {
+    Future<AppScreen> opens(WidgetTester tester, String title) async {
+      final app = await open(tester);
+      final biggest = find.byWidgetPredicate(
+        (widget) => widget is BigButton && widget.kind == BigButtonKind.play,
+      );
+      expect(tester.widget<BigButton>(biggest).title, title);
+      await tester.tap(biggest);
+      await tester.pumpAndSettle();
+      return AppScreen.values.singleWhere((s) => s.path == app.path.last);
+    }
+
+    testWidgets('is quick play', (tester) async {
+      expect(await opens(tester, 'Quick play'), AppScreen.quick);
+    });
+
+    testWidgets('makes a room for a guest, who has no quick play', (
+      tester,
+    ) async {
+      fakes = FakeServices(account: guest);
+      expect(await opens(tester, 'Play'), AppScreen.play);
+    });
+  });
+
   group('the friends card', () {
     Finder card(String text) => find.descendant(
       of: find.byType(FriendsCard),
@@ -305,7 +329,7 @@ void main() {
   ) async {
     fakes = FakeServices(account: guest);
     await open(tester);
-    expect(find.byType(LockMark), findsNWidgets(3));
+    expect(find.byType(LockMark), findsNWidgets(4));
     await tester.tap(find.bySemanticsLabel('Hide for now'));
     await tester.pumpAndSettle();
     expect(find.text('Save your progress'), findsNothing);

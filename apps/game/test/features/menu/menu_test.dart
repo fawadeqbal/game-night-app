@@ -211,7 +211,7 @@ void main() {
     fakes = FakeServices(account: guest);
     final app = await openMenu(tester);
     expect(tester.widget<MenuItem>(item('Ranked')).isLocked, isTrue);
-    expect(tester.widget<MenuItem>(item('Play')).isLocked, isFalse);
+    expect(tester.widget<MenuItem>(item('Create room')).isLocked, isFalse);
     await tap(tester, item('Ranked'));
     expect(app.path.last, AppScreen.ranked.path);
     expect(find.text('Create my account'), findsWidgets);
