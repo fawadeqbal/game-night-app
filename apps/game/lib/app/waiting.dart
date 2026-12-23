@@ -94,7 +94,8 @@ extension SomethingWaits on Waiting {
 StreamProvider<T?> _copyProvider<T>(Kept<T> Function(Services services) of) =>
     StreamProvider<T?>((ref) {
       ref.watch(accountProvider.select((account) => account?.id));
-      return of(ref.watch(servicesProvider)).watch().map((copy) => copy?.value);
+      return watchKept(of(ref.watch(servicesProvider)))
+          .map((copy) => copy?.value);
     });
 
 /// How many lines of the inbox are unread, by what they are about.

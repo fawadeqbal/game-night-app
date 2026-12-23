@@ -48,7 +48,6 @@ Future<Services> liveServices(CrashReporter crash) async {
     scanner: const _NoScanner(),
     keepAwake: _keepAwake,
   );
-  prepareEmoji();
   await prepareUrdu(language: services.saved['language']);
   return services;
 }

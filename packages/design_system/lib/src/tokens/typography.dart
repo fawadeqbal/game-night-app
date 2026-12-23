@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Font sizes in use on the web (DESIGN_TOKENS.md §3), smallest first.
@@ -29,6 +30,13 @@ abstract final class GameFonts {
   static const urdu = 'NotoNastaliqUrdu';
   static const package = 'gn_design_system';
 
+  /// For what the fonts of the design don't have. A phone brings its own small
+  /// pictures.
+  static const others = [
+    urdu,
+    if (kIsWeb) ...['NotoColorEmoji', 'NotoSymbols'],
+  ];
+
   /// Nunito weights the app ships (the web loads the same four).
   static const medium = FontWeight.w500;
   static const bold = FontWeight.w700;
@@ -44,7 +52,7 @@ abstract final class GameType {
   static TextStyle display(double size, {double letterSpacing = .01}) =>
       TextStyle(
         fontFamily: GameFonts.display,
-        fontFamilyFallback: const [GameFonts.urdu],
+        fontFamilyFallback: GameFonts.others,
         package: GameFonts.package,
         fontSize: size,
         fontWeight: FontWeight.w400,
@@ -61,7 +69,7 @@ abstract final class GameType {
     double height = 1.5,
   }) => TextStyle(
     fontFamily: GameFonts.body,
-    fontFamilyFallback: const [GameFonts.urdu],
+    fontFamilyFallback: GameFonts.others,
     package: GameFonts.package,
     fontSize: size,
     fontWeight: weight,

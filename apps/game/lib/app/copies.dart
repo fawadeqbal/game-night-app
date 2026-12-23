@@ -123,7 +123,11 @@ final class CopyNotifier<T> extends Notifier<CopyView<T>> with _Remembers<T> {
       ..listen(isOnlineProvider, (_, isOnline) {
         if (isOnline) unawaited(refresh());
       });
-    return start;
+    if (start.isKnown) return start;
+    return switch (_kept.atHand) {
+      final copy? => CopyView(value: copy.value, isKnown: true),
+      null => start,
+    };
   }
 
   Future<void> refresh() async {

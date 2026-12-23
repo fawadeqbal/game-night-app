@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/ahead.dart';
 import 'package:game_night/app/alerts.dart';
 import 'package:game_night/app/connection.dart';
 import 'package:game_night/app/cues.dart';
@@ -71,6 +72,7 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
       // Listening is what shows this player as online.
       ..listenManual(onlineProvider, (_, _) {})
       ..listenManual(tellDeviceProvider, (_, _) {})
+      ..listenManual(aheadProvider, (_, _) {})
       ..listenManual(keepAlertsProvider, (_, _) {})
       // Whoever is there has seen what leads there.
       ..listenManual(hereProvider, (_, here) {

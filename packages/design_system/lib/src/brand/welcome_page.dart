@@ -1,4 +1,5 @@
 import 'package:gn_design_system/src/board/page_backdrop.dart';
+import 'package:gn_design_system/src/theme/page_motion.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/widgets/screen_bar.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
@@ -17,19 +18,21 @@ class WelcomePage extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
       body: PageBackdrop(
-        child: SingleChildScrollView(
-          child: SafeArea(
-            minimum: const EdgeInsets.symmetric(horizontal: Space.x16),
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 40),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: height * .7),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: GamePage.narrow,
+        child: PageArrival(
+          child: SingleChildScrollView(
+            child: SafeArea(
+              minimum: const EdgeInsets.symmetric(horizontal: Space.x16),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 40),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: height * .7),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: GamePage.narrow,
+                      ),
+                      child: GameCard(child: child),
                     ),
-                    child: GameCard(child: child),
                   ),
                 ),
               ),

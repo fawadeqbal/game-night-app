@@ -1,14 +1,13 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:gn_design_system/src/board/page_backdrop.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// How one page follows another, on Android and in browsers. The page that
-/// leaves is gone before the next one shows, so their words never lie over
-/// each other. Both go the same short way, forward or back, over a felt that
-/// stays.
+/// How one page follows another, on Android and in browsers. The new page is
+/// there from the first picture on: its felt and its bar stand still, so the
+/// top of the screen never blinks, and only what is in a [PageArrival] glides
+/// in. A page that comes back is there at once as it was, and glides a little.
 class PageMotion extends PageTransitionsBuilder {
   const PageMotion();
 
@@ -54,27 +53,11 @@ class _MovingPage extends StatefulWidget {
 
 class _MovingPageState extends State<_MovingPage>
     with SingleTickerProviderStateMixin {
-  /// As a part of the page's width.
-  static const double _way = .08;
-
-  static const _fadeOut = Interval(0, .35);
-  static const _fadeIn = Interval(.25, .75, curve: Curves.easeOut);
-  static const _slide = Curves.easeOutCubic;
-
-  /// A page that leaves is one picture until it is gone, so however much is
-  /// on it, the phone is free for the page that comes.
-  final _picture = SnapshotController();
-
   /// Uncovers the page when all the ones on top went in one step, such as
   /// from a game back home. The navigator moves only the topmost then.
-  late final _uncover = AnimationController(vsync: this, value: 1);
-  final _covered = ProxyAnimation();
+  late final _uncover = AnimationController(vsync: this);
+  final _covered = ProxyAnimation(kAlwaysDismissedAnimation);
   bool _wasCovered = false;
-
-  late CurvedAnimation _fadeComing;
-  late CurvedAnimation _slideComing;
-  late CurvedAnimation _fadeCovered;
-  late CurvedAnimation _slideCovered;
 
   @override
   void initState() {
@@ -95,47 +78,19 @@ class _MovingPageState extends State<_MovingPage>
     _stop(widget);
     _covered.parent = null;
     _uncover.dispose();
-    _picture.dispose();
     super.dispose();
   }
 
-  // Going back is the same motion the other way round, not the same one played
-  // backwards: that would wait first and then jump.
   void _start() {
-    final _MovingPage(:coming, :covered) = widget;
-    _covered.parent = covered;
-    _fadeComing = CurvedAnimation(
-      parent: coming,
-      curve: _fadeIn,
-      reverseCurve: _fadeOut.flipped,
-    );
-    _slideComing = CurvedAnimation(
-      parent: coming,
-      curve: _slide,
-      reverseCurve: _slide.flipped,
-    );
-    _fadeCovered = CurvedAnimation(
-      parent: _covered,
-      curve: _fadeOut,
-      reverseCurve: _fadeIn.flipped,
-    );
-    _slideCovered = CurvedAnimation(
-      parent: _covered,
-      curve: _slide,
-      reverseCurve: _slide.flipped,
-    );
-    coming.addStatusListener(_changed);
-    covered.addStatusListener(_changed);
+    widget.coming.addStatusListener(_changed);
+    widget.covered.addStatusListener(_changed);
+    _covered.parent = widget.covered;
     _look();
   }
 
   void _stop(_MovingPage page) {
     page.coming.removeStatusListener(_changed);
     page.covered.removeStatusListener(_changed);
-    _fadeComing.dispose();
-    _slideComing.dispose();
-    _fadeCovered.dispose();
-    _slideCovered.dispose();
   }
 
   void _look() {
@@ -144,70 +99,94 @@ class _MovingPageState extends State<_MovingPage>
       _uncover.value = 1;
       _covered.parent = _uncover;
       unawaited(
-        _uncover
-            .animateBackWith(
-              SteadyMotion(from: 1, isForward: false, length: Motion.close),
-            )
-            .then((_) => setState(() => _covered.parent = widget.covered)),
+        _uncover.animateBackWith(
+          SteadyMotion(from: 1, isForward: false, length: Motion.close),
+        ),
       );
     } else if (!covered.isDismissed) {
       _uncover.stop();
       _covered.parent = covered;
     }
     _wasCovered = covered.isCompleted;
-    _picture.allowSnapshotting =
-        covered.status == AnimationStatus.forward ||
-        widget.coming.status == AnimationStatus.reverse;
   }
 
   void _changed(AnimationStatus status) => setState(_look);
 
+  /// The page that goes is gone at once. The one under a new page needs
+  /// nothing: the new one lies over all of it.
+  bool get _isGone => widget.coming.status == AnimationStatus.reverse;
+
+  @override
+  Widget build(BuildContext context) => Opacity(
+    opacity: _isGone ? 0 : 1,
+    child: _Motions(
+      coming: widget.coming,
+      covered: _covered,
+      child: widget.child,
+    ),
+  );
+}
+
+class _Motions extends InheritedWidget {
+  const _Motions({
+    required this.coming,
+    required this.covered,
+    required super.child,
+  });
+
+  final Animation<double> coming;
+  final Animation<double> covered;
+
+  @override
+  bool updateShouldNotify(_Motions old) =>
+      old.coming != coming || old.covered != covered;
+}
+
+/// The part of a page that glides in when the page opens. What is around it,
+/// such as the bar at the top, stands still.
+class PageArrival extends StatelessWidget {
+  const PageArrival({required this.child, super.key});
+
+  final Widget child;
+
+  /// As a part of the page's width.
+  static const double _way = .06;
+
+  static final _fade = Tween<double>(
+    begin: .3,
+    end: 1,
+  ).chain(CurveTween(curve: const Interval(0, .5)));
+  static final _comes = Tween(
+    begin: const Offset(_way, 0),
+    end: Offset.zero,
+  ).chain(CurveTween(curve: Curves.easeOutCubic));
+
+  /// Read from 1 back to 0.
+  static final _comesBack = Tween(
+    begin: Offset.zero,
+    end: const Offset(-_way, 0),
+  ).chain(CurveTween(curve: Curves.easeInCubic));
+
   @override
   Widget build(BuildContext context) {
+    final motions = context.dependOnInheritedWidgetOfExactType<_Motions>();
+    final coming = motions?.coming ?? kAlwaysCompleteAnimation;
+    final covered = motions?.covered ?? kAlwaysDismissedAnimation;
     final direction = Directionality.of(context);
-    Widget moving(
-      Animation<double> fade,
-      Animation<double> slide,
-      double from,
-      double to,
-      Widget child,
-    ) => FadeTransition(
-      opacity: fade,
-      child: SlideTransition(
-        position: slide.drive(
-          Tween(begin: Offset(from, 0), end: Offset(to, 0)),
-        ),
-        textDirection: direction,
-        child: child,
-      ),
-    );
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        // Under both pages, where there would be nothing.
-        if (_covered.isAnimating) const PageBackdrop(),
-        KeyedSubtree(
-          key: const ValueKey('page'),
-          child: moving(
-            _fadeComing,
-            _slideComing,
-            _way,
-            0,
-            moving(
-              ReverseAnimation(_fadeCovered),
-              _slideCovered,
-              0,
-              -_way,
-              SnapshotWidget(
-                controller: _picture,
-                mode: SnapshotMode.permissive,
-                autoresize: true,
-                child: widget.child,
-              ),
-            ),
+    // Moving it draws neither the bar nor what is on it again.
+    return RepaintBoundary(
+      child: FadeTransition(
+        opacity: coming.drive(_fade),
+        child: SlideTransition(
+          position: coming.drive(_comes),
+          textDirection: direction,
+          child: SlideTransition(
+            position: covered.drive(_comesBack),
+            textDirection: direction,
+            child: RepaintBoundary(child: child),
           ),
         ),
-      ],
+      ),
     );
   }
 }

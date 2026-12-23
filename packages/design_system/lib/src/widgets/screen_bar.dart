@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:gn_design_system/src/board/page_backdrop.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
+import 'package:gn_design_system/src/theme/page_motion.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
@@ -250,29 +251,37 @@ class GamePage extends StatelessWidget {
         child: Stack(
           children: [
             Positioned.fill(
-              child: dock == null
-                  ? content
-                  : Column(
-                      children: [
-                        Expanded(child: content),
-                        Padding(
-                          padding: EdgeInsets.only(
-                            left: padding.left - Space.x2,
-                            right: padding.right - Space.x2,
+              child: PageArrival(
+                child: dock == null
+                    ? content
+                    : Column(
+                        children: [
+                          Expanded(child: content),
+                          Padding(
+                            padding: EdgeInsets.only(
+                              left: padding.left - Space.x2,
+                              right: padding.right - Space.x2,
+                            ),
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(maxWidth: maxWidth),
+                              child: dock,
+                            ),
                           ),
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(maxWidth: maxWidth),
-                            child: dock,
-                          ),
-                        ),
-                      ],
-                    ),
+                        ],
+                      ),
+              ),
             ),
             PositionedDirectional(
               top: 0,
               start: 0,
               end: 0,
-              child: ScreenBar(title: title, onBack: onBack, actions: actions),
+              child: RepaintBoundary(
+                child: ScreenBar(
+                  title: title,
+                  onBack: onBack,
+                  actions: actions,
+                ),
+              ),
             ),
           ],
         ),

@@ -58,6 +58,32 @@ void main() {
     await seen;
   });
 
+  test('a document is at hand from the moment the app opens', () async {
+    final folder = Directory.systemTemp.createTempSync('at_hand');
+    addTearDown(() => folder.deleteSync(recursive: true));
+    final path = '${folder.path}/game.db';
+    final first = await LocalDatabase.open(path);
+    final before = DocumentStore(first, clock: clock);
+    expect(before.atHand('progress'), isNull);
+    await before.save('progress', {'coins': 5});
+    await before.save('club', {'name': 'Kings'});
+    await before.save('club', null);
+    await first.close();
+
+    final second = await LocalDatabase.open(path);
+    addTearDown(second.close);
+    final documents = DocumentStore(second, clock: clock);
+    expect(documents.atHand('progress')?.body, {'coins': 5});
+    expect(documents.atHand('club'), isNotNull);
+    expect(documents.atHand('club')?.body, isNull);
+    await documents.save('progress', {'coins': 9});
+    expect(documents.atHand('progress')?.body, {'coins': 9});
+    await documents.remove('club');
+    expect(documents.atHand('club'), isNull);
+    await second.forgetPlayer();
+    expect(documents.atHand('progress'), isNull);
+  });
+
   group('games', () {
     test('a list never loses a replay that is already here', () async {
       final games = GameStore(database, clock: clock);
