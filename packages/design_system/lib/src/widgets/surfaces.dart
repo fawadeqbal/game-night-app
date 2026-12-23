@@ -111,9 +111,18 @@ class GameSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Stays, so that nothing scrolls under the close button.
+              if (title case final title? when isMenu)
+                Padding(
+                  padding: padding.copyWith(bottom: 0),
+                  child: _Title(title, isMenu: true),
+                ),
               Flexible(
                 child: SingleChildScrollView(
-                  padding: dock == null ? padding : padding.copyWith(bottom: 0),
+                  padding: padding.copyWith(
+                    top: isMenu && title != null ? 0 : null,
+                    bottom: dock == null ? null : 0,
+                  ),
                   // Scrolling then moves what is drawn already.
                   child: RepaintBoundary(
                     child: DefaultTextStyle.merge(
@@ -123,28 +132,8 @@ class GameSheet extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          if (title != null)
-                            Padding(
-                              padding: EdgeInsetsDirectional.only(
-                                end: 40,
-                                bottom: isMenu ? Space.x10 : Space.x6,
-                              ),
-                              child: ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  minHeight: isMenu ? HitTarget.link : 0,
-                                ),
-                                child: Align(
-                                  alignment: AlignmentDirectional.centerStart,
-                                  heightFactor: 1,
-                                  child: Text(
-                                    title!,
-                                    style: GameType.display(
-                                      isMenu ? FontSizes.h1L : titleSize,
-                                    ).copyWith(color: c.ink),
-                                  ),
-                                ),
-                              ),
-                            ),
+                          if (title case final title? when !isMenu)
+                            _Title(title, isMenu: false),
                           child,
                         ],
                       ),
@@ -169,6 +158,33 @@ class GameSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+class _Title extends StatelessWidget {
+  const _Title(this.title, {required this.isMenu});
+
+  final String title;
+  final bool isMenu;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsetsDirectional.only(
+      end: 40,
+      bottom: isMenu ? Space.x10 : Space.x6,
+    ),
+    child: ConstrainedBox(
+      constraints: BoxConstraints(minHeight: isMenu ? HitTarget.link : 0),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        heightFactor: 1,
+        child: Text(
+          title,
+          style: GameType.display(isMenu ? FontSizes.h1L : GameSheet.titleSize)
+              .copyWith(color: GameColors.of(context).ink),
+        ),
+      ),
+    ),
+  );
 }
 
 /// The card a sheet is on, whatever is in it.

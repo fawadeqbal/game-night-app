@@ -18,7 +18,6 @@ class MenuItem extends StatelessWidget {
     required this.hue,
     required this.onPressed,
     this.count = 0,
-    this.hasNews = false,
     this.isLocked = false,
     super.key,
   });
@@ -30,9 +29,6 @@ class MenuItem extends StatelessWidget {
 
   /// How many things wait there.
   final int count;
-
-  /// A dot, when something waits that has no number.
-  final bool hasNews;
 
   /// Opens once the player has an account.
   final bool isLocked;
@@ -48,7 +44,7 @@ class MenuItem extends StatelessWidget {
     final edge = mixOklab(to, c.line, .22);
     final compact = isCompact(context);
     return Pressable(
-      label: label,
+      label: count > 0 && !isLocked ? '$label, $count' : label,
       onTap: onPressed,
       builder: (context, {required pressed}) => PressShift(
         pressed: pressed,
@@ -113,33 +109,13 @@ class MenuItem extends StatelessWidget {
                   top: Space.x4,
                   end: Space.x4,
                   child: CountBadge.alert(count: count),
-                )
-              else if (hasNews)
-                const PositionedDirectional(top: 7, end: 8, child: _News()),
+                ),
             ],
           ),
         ),
       ),
     );
   }
-}
-
-/// `.mi.can::after`.
-class _News extends StatelessWidget {
-  const _News();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 11,
-    height: 11,
-    decoration: BoxDecoration(
-      color: CountBadge.alertFill,
-      shape: BoxShape.circle,
-      boxShadow: [
-        BoxShadow(color: GameColors.of(context).card, spreadRadius: 2.5),
-      ],
-    ),
-  );
 }
 
 /// `.mic`: a white icon on a shiny tile.

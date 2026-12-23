@@ -601,6 +601,9 @@ final class FakeServices {
   final settings = FakeSettings();
   final connectivity = FakeConnectivity();
   final clock = FixedClock(DateTime(2026, 12, 22, 12));
+
+  /// Set it before the app starts.
+  bool isInBrowser = false;
   int refreshes = 0;
 
   /// Whether the phone's screen was told to stay on.
@@ -647,6 +650,7 @@ final class FakeServices {
     saved: Map.of(settings.values),
     connectivity: connectivity,
     clock: clock,
+    isInBrowser: isInBrowser,
     refresh: ({all = false}) async => refreshes++,
     keepAwake: ({required on}) async => isAwake = on,
   );

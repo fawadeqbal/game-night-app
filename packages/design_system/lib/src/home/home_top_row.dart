@@ -289,17 +289,18 @@ class BellButton extends StatelessWidget {
   );
 }
 
-/// `.tbtn.mnu`: opens the menu. The dot says something in it waits.
+/// `.tbtn.mnu`: opens the menu, with how many things in it wait.
 class MenuButton extends StatelessWidget {
   const MenuButton({
     required this.label,
     required this.onPressed,
-    this.hasNews = false,
+    this.count = 0,
     super.key,
   });
 
+  /// Read out, with the count.
   final String label;
-  final bool hasNews;
+  final int count;
   final VoidCallback onPressed;
 
   @override
@@ -316,11 +317,13 @@ class MenuButton extends StatelessWidget {
           painter: _BarsPainter(),
         ),
       ),
-      if (hasNews)
-        const PositionedDirectional(
-          top: Space.x4 + _reach,
-          end: Space.x4 + _reach,
-          child: IgnorePointer(child: RedDot()),
+      if (count > 0)
+        PositionedDirectional(
+          top: _reach + 2,
+          end: 2,
+          child: IgnorePointer(
+            child: ExcludeSemantics(child: CountBadge.bell(count: count)),
+          ),
         ),
     ],
   );

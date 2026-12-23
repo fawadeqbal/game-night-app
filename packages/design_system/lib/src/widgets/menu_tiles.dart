@@ -4,7 +4,6 @@ import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/big_button.dart';
-import 'package:gn_design_system/src/widgets/chips.dart';
 import 'package:gn_design_system/src/widgets/inset_highlight.dart';
 import 'package:gn_design_system/src/widgets/long_column.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
@@ -58,7 +57,7 @@ class MenuTile extends StatelessWidget {
   /// The home dock's darker, board-tinted tile.
   final bool dock;
 
-  /// A [CountBadge] or [RedDot], pinned top right of the icon.
+  /// A [CountBadge], pinned top right of the icon.
   final Widget? badge;
   final MenuTileSize size;
 
@@ -149,23 +148,20 @@ class MenuTile extends StatelessWidget {
 
   /// Over the icon's corner, measured from the middle of the tile as on the
   /// web.
-  Widget _dockBadge(Widget badge) {
-    final (top, reach) = badge is RedDot ? (5.0, 22.0) : (3.0, 26.0);
-    return Positioned(
-      top: top,
-      left: 0,
-      right: 0,
-      child: Center(
-        child: SizedBox(
-          width: reach * 2,
-          child: Align(
-            alignment: AlignmentDirectional.topEnd,
-            child: UnconstrainedBox(child: badge),
-          ),
+  Widget _dockBadge(Widget badge) => Positioned(
+    top: 3,
+    left: 0,
+    right: 0,
+    child: Center(
+      child: SizedBox(
+        width: 52,
+        child: Align(
+          alignment: AlignmentDirectional.topEnd,
+          child: UnconstrainedBox(child: badge),
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// `.tiles`: equal columns of [MenuTile]s, 10 px apart (3 in the menu,

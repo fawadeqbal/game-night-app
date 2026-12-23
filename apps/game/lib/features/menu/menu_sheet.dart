@@ -35,8 +35,7 @@ class _MenuSheet extends ConsumerWidget {
       hue: hue,
       icon: place.icon,
       label: place.label,
-      count: place.count,
-      hasNews: place.hasNews,
+      count: waiting.on(place.screen),
       isLocked: isGuest && place.screen.gate != null,
       onPressed: () => place.screen == AppScreen.join
           ? _join(context)
@@ -59,7 +58,6 @@ class _MenuSheet extends ConsumerWidget {
             AsOfNote(ref.watch(progressProvider).value),
           for (final group in menuGroups(
             words,
-            waiting,
             isInBrowser: ref.watch(servicesProvider).isInBrowser,
           ))
             MenuGroup(
