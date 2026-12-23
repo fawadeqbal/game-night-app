@@ -13,8 +13,8 @@ import java.util.concurrent.TimeoutException
 /**
  * Registers this phone for notifications and answers with its Firebase token.
  *
- * Not with `register()` and the installation id, which are meant to replace the token: version
- * 1.7.1 did, and on a real phone that never answered. The plugin leaves out why it failed.
+ * Not with `register()` and the installation id, which are meant to replace the token: with a wrong
+ * API key, as in version 1.7.1, that never answers, and the token says why. The plugin doesn't.
  */
 class Alerts(private val context: Context, messenger: BinaryMessenger) : MethodChannel.MethodCallHandler {
     private val channel = MethodChannel(messenger, "game_night/alerts")
