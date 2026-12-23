@@ -75,12 +75,26 @@ final class PlayersNotifier<T extends Object>
     Iterable<String> ids,
   )
   _load;
+
+  /// How long an answer is good enough when someone comes on a screen again.
+  /// Changes are told sooner by the phone they were made on, unless it runs
+  /// the web app, or there was no connection.
+  static const _freshFor = Duration(minutes: 1);
+
+  /// To ask for, with the next trip to the server.
   final _wanted = <String>{};
-  final _asked = <String>{};
+
+  /// On their way.
+  final _asking = <String>{};
+
+  /// When each was answered.
+  final _asked = <String, DateTime>{};
 
   @override
   Map<String, T?> build() {
     ref.watch(accountProvider.select((account) => account?.id));
+    final restyled = ref.watch(servicesProvider).online.restyled.listen(renew);
+    ref.onDispose(restyled.cancel);
     _asked.clear();
     return const {};
   }
@@ -88,33 +102,48 @@ final class PlayersNotifier<T extends Object>
   /// Asks for everyone on a new screen in one go. Computer players and friends
   /// on this phone have none to ask for.
   void want(String userId) {
-    if (isLocalId(userId)) return;
-    if (_asked.contains(userId) || !_wanted.add(userId)) return;
-    if (_wanted.length == 1) unawaited(Future.microtask(_ask));
+    if (isLocalId(userId) || _asking.contains(userId)) return;
+    if (_asked[userId] case final at? when _now.difference(at) < _freshFor) {
+      return;
+    }
+    _ask(userId);
   }
 
-  /// Asks again the next time they are on a screen: it is another one.
-  void forget(String userId) {
+  /// Asks again for someone who has just changed. What was known shows until
+  /// the answer is there. Nothing to do for someone who was on no screen yet.
+  void renew(String userId) {
+    if (!_asked.containsKey(userId) && !_asking.contains(userId)) return;
     _asked.remove(userId);
-    state = {...state}..remove(userId);
+    _ask(userId);
   }
 
   /// The server told about [ids].
   void learned(Set<String> ids) {}
 
-  Future<void> _ask() async {
+  DateTime get _now => ref.read(servicesProvider).clock.now();
+
+  void _ask(String userId) {
+    final isFirst = _wanted.isEmpty;
+    _wanted.add(userId);
+    if (isFirst && _asking.isEmpty) unawaited(Future.microtask(_go));
+  }
+
+  Future<void> _go() async {
     if (!ref.mounted) return;
     final ids = {..._wanted};
+    _wanted.clear();
+    _asking.addAll(ids);
     final result = await _load(ref.read(servicesProvider), ids);
     if (!ref.mounted) return;
-    _wanted.removeAll(ids);
+    _asking.clear();
     // A failure is asked again the next time they are on a screen.
     if (result case Ok(value: final found)) {
-      _asked.addAll(ids);
+      final now = _now;
+      _asked.addAll({for (final id in ids) id: now});
       state = {...state, for (final id in ids) id: found[id]};
       learned(ids);
     }
-    if (_wanted.isNotEmpty) unawaited(_ask());
+    if (_wanted.isNotEmpty) unawaited(_go());
   }
 }
 
@@ -158,6 +187,15 @@ final Provider<AvatarFrame> Function(String userId) playerFrameProvider =
               AvatarFrame.of(ref.watch(wornProvider((userId, LookKind.frame)))),
         )
         .call;
+
+/// The frame the player of this phone wears.
+final myFrameProvider = Provider.autoDispose<AvatarFrame>(
+  (ref) => ref.watch(
+    playerFrameProvider(
+      ref.watch(accountProvider.select((me) => me?.id)) ?? '',
+    ),
+  ),
+);
 
 final Provider<DiceSkin> Function(String userId) playerDiceProvider = Provider
     .autoDispose

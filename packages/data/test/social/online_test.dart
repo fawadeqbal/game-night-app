@@ -47,6 +47,59 @@ void main() {
     expect(online.players, {'a': const Doing(DoingWhat.menu)});
   });
 
+  test('finds who has just changed their looks', () {
+    final news = LooksNews();
+    List<String> of(Map<String, List<Map<String, Object?>>> phones) =>
+        news.of(phones, me: 'me', mine: 5);
+    expect(
+      of({
+        'a': [
+          {'at': 1},
+        ],
+        'b': [
+          {'looks': 'now'},
+        ],
+      }),
+      isEmpty,
+    );
+    final changed = {
+      'a': [
+        {'looks': 10},
+      ],
+    };
+    expect(of(changed), ['a']);
+    expect(of(changed), isEmpty);
+    // Their other phone, with a clock that is behind.
+    expect(
+      of({
+        'a': [
+          {'looks': 10},
+          {'looks': 7},
+        ],
+      }),
+      ['a'],
+    );
+    expect(of(changed), isEmpty);
+    // What this phone says itself is no news, but another of the player's is.
+    expect(
+      of({
+        'me': [
+          {'looks': 5},
+        ],
+      }),
+      isEmpty,
+    );
+    expect(
+      of({
+        'me': [
+          {'looks': 5},
+          {'looks': 6},
+        ],
+      }),
+      ['me'],
+    );
+  });
+
   test('being online counts as having been here, on every return', () async {
     final asked = <String>[];
     final backend = fakeBackend((request) async {

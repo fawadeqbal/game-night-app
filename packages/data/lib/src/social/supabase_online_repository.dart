@@ -48,6 +48,31 @@ final class SupabaseOnlineRepository implements OnlineRepository {
   @override
   Stream<Online?> watch() => _online.stream;
 
+  /// When the player last changed their looks on this phone. The others see
+  /// that it is new, and ask the server for what it is.
+  int? _restyledAt;
+  StreamSubscription<void>? _myLooks;
+  final _news = LooksNews();
+  final _restyled = StreamController<String>.broadcast();
+
+  @override
+  Stream<String> get restyled => _restyled.stream;
+
+  void _tellLooks() {
+    _restyledAt = _clock.now().millisecondsSinceEpoch;
+    if (_isUp) _track();
+  }
+
+  void _findRestyled(Map<String, List<Json>> phones) {
+    final me = _backend.playerId;
+    for (final id in _news.of(phones, me: me, mine: _restyledAt)) {
+      if (id == me) {
+        _backend.copies?.changed(const {'my_progress', 'my_profile'});
+      }
+      _restyled.add(id);
+    }
+  }
+
   @override
   void tell(Doing doing) {
     if (doing == _doing) return;
@@ -71,6 +96,7 @@ final class SupabaseOnlineRepository implements OnlineRepository {
         'g': ?_doing.game?.id,
         's': _doing.what.id,
         if (_doing.what == DoingWhat.lobby) 'pub': _doing.isPublic,
+        'looks': ?_restyledAt,
       }),
     );
   }
@@ -83,6 +109,7 @@ final class SupabaseOnlineRepository implements OnlineRepository {
   void _connect() {
     _isSeen = false;
     _tries = 0;
+    _myLooks = _backend.copies?.restyled.listen((_) => _tellLooks());
     _open();
   }
 
@@ -100,12 +127,12 @@ final class SupabaseOnlineRepository implements OnlineRepository {
           if (!identical(channel, _channel)) return;
           _hasHeard = true;
           _restIfWell();
-          _online.add(
-            onlineFrom({
-              for (final player in channel.presenceState())
-                player.key: [for (final p in player.presences) p.payload],
-            }),
-          );
+          final phones = {
+            for (final player in channel.presenceState())
+              player.key: [for (final p in player.presences) p.payload],
+          };
+          _online.add(onlineFrom(phones));
+          _findRestyled(phones);
         })
         .subscribe((status, _) {
           if (!identical(channel, _channel)) return;
@@ -168,7 +195,10 @@ final class SupabaseOnlineRepository implements OnlineRepository {
     if (seen is! Ok) _isSeen = false;
   }
 
-  void _disconnect() => unawaited(_leave());
+  void _disconnect() {
+    unawaited(_myLooks?.cancel());
+    unawaited(_leave());
+  }
 
   Future<void> _leave() async {
     final channel = _channel;
@@ -177,6 +207,31 @@ final class SupabaseOnlineRepository implements OnlineRepository {
     _retry?.cancel();
     _stopRefill();
     if (channel != null) await _backend.client.removeChannel(channel);
+  }
+}
+
+/// Finds who changed their looks, from the times that phones say they did.
+final class LooksNews {
+  final _seen = <String, Set<num>>{};
+
+  /// Whoever has a time that wasn't there before. [mine] is the one this phone
+  /// says itself, for [me].
+  List<String> of(Map<String, List<Json>> phones, {String? me, int? mine}) => [
+    for (final MapEntry(key: player, value: all) in phones.entries)
+      if ({
+            for (final phone in all)
+              if (phone['looks'] case final num at
+                  when player != me || at != mine)
+                at,
+          }
+          case final times when times.isNotEmpty)
+        if (!(_seen[player]?.containsAll(times) ?? false)) _see(player, times),
+  ];
+
+  String _see(String player, Set<num> times) {
+    // Only those that are there now, so it can't grow.
+    _seen[player] = times;
+    return player;
   }
 }
 

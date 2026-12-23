@@ -1,5 +1,6 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
+import 'package:gn_design_system/src/looks/avatar_frame.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/game_avatar.dart';
@@ -46,6 +47,7 @@ class ResultRow extends StatelessWidget {
     required this.color,
     required this.score,
     this.image,
+    this.frame = AvatarFrame.none,
     this.note,
     this.tag,
     this.extra,
@@ -59,6 +61,9 @@ class ResultRow extends StatelessWidget {
   final String name;
   final Color color;
   final ImageProvider? image;
+
+  /// The one they wear.
+  final AvatarFrame frame;
   final String score;
   final String? note;
 
@@ -107,12 +112,17 @@ class ResultRow extends StatelessWidget {
               ),
             ),
             ExcludeSemantics(
-              child: GameAvatar(
-                name: name,
-                color: color,
-                image: image,
+              child: RoomForFrame(
+                frame: frame,
                 size: 38,
-                fontSize: 17,
+                builder: (size) => GameAvatar(
+                  name: name,
+                  color: color,
+                  image: image,
+                  frame: frame,
+                  size: size,
+                  fontSize: 17,
+                ),
               ),
             ),
             Expanded(

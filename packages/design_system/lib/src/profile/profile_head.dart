@@ -52,8 +52,7 @@ class ProfileHead extends StatelessWidget {
   static const ring = AvatarRing(GameColors.gold, 5);
 
   /// [ring], unless the player wears a [frame] of their own.
-  static AvatarRing? ringFor(AvatarFrame frame) =>
-      frame == AvatarFrame.none ? ring : null;
+  static AvatarRing? ringFor(AvatarFrame frame) => ring.unless(frame);
   static const double _camera = 32;
 
   @override

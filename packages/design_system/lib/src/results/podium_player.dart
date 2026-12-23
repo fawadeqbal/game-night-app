@@ -1,13 +1,22 @@
+import 'package:gn_design_system/src/looks/avatar_frame.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A player as one of a side, such as the second of a team on the [Podium].
 @immutable
 final class PlayerFace {
-  const PlayerFace({required this.name, required this.color, this.image});
+  const PlayerFace({
+    required this.name,
+    required this.color,
+    this.image,
+    this.frame = AvatarFrame.none,
+  });
 
   final String name;
   final Color color;
   final ImageProvider? image;
+
+  /// The one they wear.
+  final AvatarFrame frame;
 }
 
 /// A player on the [Podium], in finishing order. A team of two shares one
@@ -22,6 +31,7 @@ final class PodiumPlayer {
     required this.score,
     required this.unit,
     this.image,
+    this.frame = AvatarFrame.none,
     this.partner,
     this.teamName,
     this.me = false,
@@ -33,6 +43,9 @@ final class PodiumPlayer {
   final String name;
   final Color color;
   final ImageProvider? image;
+
+  /// The one they wear, in place of the ring of their place.
+  final AvatarFrame frame;
   final PlayerFace? partner;
 
   /// Both names, such as "Fawad & Sara". Set with [partner].

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
 import 'package:game_night/app/toasts.dart';
@@ -53,6 +54,7 @@ class _ChampionMomentState extends ConsumerState<ChampionMoment> {
             name: player,
             color: PlayerAvatar.colorOf(me?.id ?? ''),
             image: ref.watch(playerPhotoProvider(me?.id ?? '')),
+            frame: ref.watch(myFrameProvider),
           ),
         ],
       ),

@@ -59,6 +59,10 @@ abstract interface class OnlineRepository {
   /// others while someone listens. Null while there is no connection.
   Stream<Online?> watch();
 
+  /// Players who have just changed what they wear or their photo. This player
+  /// too, when it was on another phone.
+  Stream<String> get restyled;
+
   /// Tells the others what this player is doing.
   void tell(Doing doing);
 }

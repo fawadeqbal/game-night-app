@@ -30,7 +30,8 @@ class TrophyArt extends StatelessWidget {
     image: winner.image,
     size: 56,
     fontSize: 24,
-    ring: AvatarRing.gold,
+    ring: AvatarRing.gold.unless(winner.frame),
+    frame: winner.frame,
   );
 
   static const _grey = ColorFilter.matrix([
