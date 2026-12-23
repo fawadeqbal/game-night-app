@@ -114,36 +114,40 @@ class GameSheet extends StatelessWidget {
               Flexible(
                 child: SingleChildScrollView(
                   padding: dock == null ? padding : padding.copyWith(bottom: 0),
-                  child: DefaultTextStyle.merge(
-                    style: GameType.body(FontSizes.base).copyWith(color: c.ink),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (title != null)
-                          Padding(
-                            padding: EdgeInsetsDirectional.only(
-                              end: 40,
-                              bottom: isMenu ? Space.x10 : Space.x6,
-                            ),
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(
-                                minHeight: isMenu ? HitTarget.link : 0,
+                  // Scrolling then moves what is drawn already.
+                  child: RepaintBoundary(
+                    child: DefaultTextStyle.merge(
+                      style: GameType.body(FontSizes.base)
+                          .copyWith(color: c.ink),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (title != null)
+                            Padding(
+                              padding: EdgeInsetsDirectional.only(
+                                end: 40,
+                                bottom: isMenu ? Space.x10 : Space.x6,
                               ),
-                              child: Align(
-                                alignment: AlignmentDirectional.centerStart,
-                                heightFactor: 1,
-                                child: Text(
-                                  title!,
-                                  style: GameType.display(
-                                    isMenu ? FontSizes.h1L : titleSize,
-                                  ).copyWith(color: c.ink),
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight: isMenu ? HitTarget.link : 0,
+                                ),
+                                child: Align(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  heightFactor: 1,
+                                  child: Text(
+                                    title!,
+                                    style: GameType.display(
+                                      isMenu ? FontSizes.h1L : titleSize,
+                                    ).copyWith(color: c.ink),
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        child,
-                      ],
+                          child,
+                        ],
+                      ),
                     ),
                   ),
                 ),

@@ -4,6 +4,7 @@ import 'package:gn_design_system/src/game/die.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/widgets/looping.dart';
+import 'package:gn_design_system/src/widgets/moving_paint.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 
 /// `.skdie`: the die itself is the button. It glows while it waits for a tap,
@@ -86,25 +87,23 @@ class DieButton extends StatelessWidget {
                 : Looping(
                     isExtra: true,
                     period: _breath,
-                    builder: (context, turn) => AnimatedBuilder(
+                    builder: (context, turn) => MovingPaint(
                       animation: turn,
-                      builder: (context, _) {
+                      painter: () {
                         final t = turn.value < .5
                             ? turn.value * 2
                             : 2 - turn.value * 2;
-                        return CustomPaint(
-                          painter: OutsideShadows(
-                            radius: size * .28,
-                            shadows: [
-                              cssShadow(
-                                0,
-                                0,
-                                18 + 10 * t,
-                                GameColors.gold.withValues(alpha: .35 + .3 * t),
-                                spread: 4 * t,
-                              ),
-                            ],
-                          ),
+                        return OutsideShadows(
+                          radius: size * .28,
+                          shadows: [
+                            cssShadow(
+                              0,
+                              0,
+                              18 + 10 * t,
+                              GameColors.gold.withValues(alpha: .35 + .3 * t),
+                              spread: 4 * t,
+                            ),
+                          ],
                         );
                       },
                     ),

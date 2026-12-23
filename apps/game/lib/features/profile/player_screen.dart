@@ -60,8 +60,7 @@ class PlayerScreen extends ConsumerWidget {
       child: CopyArea(
         profile,
         icon: GameIcons.menuUser,
-        builder: (player) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        builder: (player) => LongColumn.page(
           spacing: Space.x14,
           children: [
             _Head(player!),

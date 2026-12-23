@@ -46,8 +46,7 @@ class ProfileScreen extends ConsumerWidget {
         ref.read(profile.notifier).refresh(),
         ref.read(playerStandingProvider(id).notifier).refresh(),
       ]),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: LongColumn.page(
         spacing: Space.x14,
         children: [
           _Head(id: id, name: account?.name ?? ''),
@@ -58,8 +57,7 @@ class ProfileScreen extends ConsumerWidget {
             icon: GameIcons.menuUser,
             builder: (player) => player == null
                 ? const SizedBox.shrink()
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                : LongColumn.page(
                     spacing: Space.x14,
                     children: [
                       ProfileStats(

@@ -24,6 +24,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/looks/
+    - assets/sign_in/
   fonts:
     - family: LilitaOne
       fonts:

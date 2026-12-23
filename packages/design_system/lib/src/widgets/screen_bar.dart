@@ -222,7 +222,8 @@ class GamePage extends StatelessWidget {
             alignment: centered ? Alignment.center : Alignment.topCenter,
             child: ConstrainedBox(
               constraints: BoxConstraints(maxWidth: maxWidth),
-              child: child,
+              // Scrolling then moves what is drawn already.
+              child: RepaintBoundary(child: child),
             ),
           ),
         );

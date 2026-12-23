@@ -29,6 +29,7 @@ class GameField extends StatelessWidget {
     this.isCode = false,
     this.isBare = false,
     this.icon,
+    this.leading,
     super.key,
   });
 
@@ -46,6 +47,9 @@ class GameField extends StatelessWidget {
 
   /// At the end of the line.
   final GameIconData? icon;
+
+  /// At the start of it, saying what goes in without a label above.
+  final GameIconData? leading;
   final bool autofocus;
   final bool enabled;
   final int? maxLength;
@@ -111,6 +115,7 @@ class GameField extends StatelessWidget {
                 hintStyle: style.copyWith(color: isCode ? c.line : _hint),
                 padding: (HitTarget.input - FontSizes.base * 1.5) / 2,
                 icon: icon,
+                leading: leading,
               ),
             ),
           ),
@@ -126,6 +131,7 @@ InputDecoration _box(
   required double padding,
   String? hint,
   GameIconData? icon,
+  GameIconData? leading,
 }) {
   OutlineInputBorder edge(Color color) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(Radii.input),
@@ -145,6 +151,16 @@ InputDecoration _box(
             padding: const EdgeInsetsDirectional.only(end: Space.x14),
             child: GameIcon(icon, size: 20, color: c.muted),
           ),
+    prefixIcon: leading == null
+        ? null
+        : Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: Space.x14,
+              end: Space.x8,
+            ),
+            child: GameIcon(leading, size: 20, color: c.muted),
+          ),
+    prefixIconConstraints: const BoxConstraints(),
     suffixIconConstraints: const BoxConstraints(),
     filled: false,
     fillColor: _clear,
@@ -152,113 +168,4 @@ InputDecoration _box(
     disabledBorder: edge(c.line),
     focusedBorder: edge(c.accent),
   );
-}
-
-/// `.in.code`: the digits of an emailed code. One field, so what the keyboard
-/// offers and a paste both fill it at once.
-class CodeField extends StatefulWidget {
-  const CodeField({
-    required this.label,
-    required this.controller,
-    required this.onComplete,
-    this.length = 6,
-    this.focusNode,
-    this.enabled = true,
-    super.key,
-  });
-
-  /// Read out by screen readers.
-  final String label;
-  final TextEditingController controller;
-
-  /// A whole code is there: typed, pasted or put in by the keyboard.
-  final VoidCallback onComplete;
-  final int length;
-  final FocusNode? focusNode;
-  final bool enabled;
-
-  @override
-  State<CodeField> createState() => _CodeFieldState();
-}
-
-class _CodeFieldState extends State<CodeField> {
-  int _last = 0;
-
-  void _changed(String code) {
-    final isAtOnce = code.length - _last >= CodeDigits.shortest;
-    _last = code.length;
-    if (code.length == widget.length || isAtOnce) widget.onComplete();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final c = GameColors.of(context);
-    final style = GameType.body(FontSizes.h1L, weight: GameFonts.black)
-        .copyWith(
-          letterSpacing: FontSizes.h1L * .42,
-          fontFeatures: const [FontFeature.tabularFigures()],
-        );
-    return Padding(
-      padding: const EdgeInsets.only(top: Space.x2, bottom: Space.x14),
-      child: Semantics(
-        label: widget.label,
-        child: ValueListenableBuilder(
-          valueListenable: widget.controller,
-          // A caret between the dots only gets in their way.
-          builder: (context, typed, _) => TextField(
-            showCursor: typed.text.isNotEmpty,
-            controller: widget.controller,
-            focusNode: widget.focusNode,
-            autofocus: true,
-            readOnly: !widget.enabled,
-            keyboardType: TextInputType.number,
-            textInputAction: TextInputAction.go,
-            textAlign: TextAlign.center,
-            autofillHints: const [AutofillHints.oneTimeCode],
-            inputFormatters: const [CodeDigits()],
-            onChanged: _changed,
-            onSubmitted: (_) => widget.onComplete(),
-            cursorColor: c.accent,
-            style: style.copyWith(color: c.ink),
-            decoration: _box(
-              c,
-              hint: '•' * widget.length,
-              hintStyle: style.copyWith(color: c.line),
-              padding: Space.x12,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Keeps the digits of what was typed. From a whole message it takes the code.
-class CodeDigits extends TextInputFormatter {
-  const CodeDigits();
-
-  static const shortest = 6;
-  static const longest = 10;
-  static final _code = RegExp(r'\b\d{6,10}\b');
-
-  static String of(String text) {
-    final whole = _code.firstMatch(text)?[0];
-    if (whole != null) return whole;
-    final digits = text.replaceAll(RegExp(r'\D'), '');
-    return digits.length > longest ? digits.substring(0, longest) : digits;
-  }
-
-  @override
-  TextEditingValue formatEditUpdate(
-    TextEditingValue oldValue,
-    TextEditingValue newValue,
-  ) {
-    final digits = of(newValue.text);
-    return digits == newValue.text
-        ? newValue
-        : TextEditingValue(
-            text: digits,
-            selection: TextSelection.collapsed(offset: digits.length),
-          );
-  }
 }

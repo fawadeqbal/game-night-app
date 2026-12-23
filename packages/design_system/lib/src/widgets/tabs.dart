@@ -155,25 +155,27 @@ class _ScrollPillsState<T> extends State<ScrollPills<T>> {
   Widget build(BuildContext context) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
     clipBehavior: Clip.none,
-    child: Row(
-      spacing: Space.x6,
-      children: [
-        for (final MapEntry(:key, value: name) in widget.options.entries)
-          IntrinsicWidth(
-            key: key == widget.value ? _on : null,
-            child: _Tab(
-              name,
-              isOn: key == widget.value,
-              onTap: () => key == widget.value ? null : widget.onChanged(key),
-              height: 38,
-              radius: Radii.pill,
-              size: FontSizes.bodyL,
-              side: Space.x14,
-              count: widget.counts[key] ?? 0,
-              fill: const Color(0x1FFFFFFF),
+    child: RepaintBoundary(
+      child: Row(
+        spacing: Space.x6,
+        children: [
+          for (final MapEntry(:key, value: name) in widget.options.entries)
+            IntrinsicWidth(
+              key: key == widget.value ? _on : null,
+              child: _Tab(
+                name,
+                isOn: key == widget.value,
+                onTap: () => key == widget.value ? null : widget.onChanged(key),
+                height: 38,
+                radius: Radii.pill,
+                size: FontSizes.bodyL,
+                side: Space.x14,
+                count: widget.counts[key] ?? 0,
+                fill: const Color(0x1FFFFFFF),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     ),
   );
 }

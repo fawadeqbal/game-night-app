@@ -93,8 +93,15 @@ class _CodeFormState extends ConsumerState<CodeForm> with Submitting<CodeForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        CardTitle(words.checkEmail),
-        Lead.strong(words.codeSentTo(widget.email), strong: widget.email),
+        SignInHeading(
+          title: words.checkEmail,
+          body: words.codeSentTo(widget.email),
+          strong: widget.email,
+          action: LinkButton(
+            words.changeEmail,
+            onPressed: isBusy ? null : _waiting.clear,
+          ),
+        ),
         if (problem case final problem?)
           Notice(problem)
         else if (_isNewSent)
@@ -112,29 +119,26 @@ class _CodeFormState extends ConsumerState<CodeForm> with Submitting<CodeForm> {
           busyLabel: isChecking ? words.checking : null,
           onPressed: _check,
         ),
-        const SizedBox(height: Space.x10),
-        GameButton(
-          label: words.pasteCode,
-          kind: GameButtonKind.secondary,
-          fullWidth: true,
-          onPressed: isBusy ? null : _paste,
-        ),
-        const SizedBox(height: Space.x4),
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          spacing: Space.x4,
-          children: [
-            _NewCodeButton(
+        // The gold button's edge comes under it.
+        const SizedBox(height: Space.x14),
+        ButtonPair(
+          GameButton(
+            label: words.pasteCode,
+            kind: GameButtonKind.secondary,
+            icon: const GameIcon(SignInIcons.paste),
+            iconSize: 20,
+            isTight: true,
+            fullWidth: true,
+            onPressed: isBusy ? null : _paste,
+          ),
+          Center(
+            child: _NewCodeButton(
               isSending: _isResending && isBusy,
               onPressed: isBusy ? null : _sendNew,
             ),
-            LinkButton(
-              words.useAnotherEmail,
-              onPressed: isBusy ? null : _waiting.clear,
-            ),
-          ],
+          ),
         ),
-        const SizedBox(height: Space.x4),
+        const SizedBox(height: Space.x8),
         SmallNote(words.noEmail, textAlign: TextAlign.center),
       ],
     );

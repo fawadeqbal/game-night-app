@@ -59,43 +59,45 @@ class _BracketState extends State<Bracket> {
       controller: scroll,
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: Space.x16),
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: _gap,
-          children: [
-            for (final (at, round) in widget.rounds.indexed)
+      child: RepaintBoundary(
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: _gap,
+            children: [
+              for (final (at, round) in widget.rounds.indexed)
+                SizedBox(
+                  width: width,
+                  child: _Column(
+                    title: round.title,
+                    isNow: at == widget.now,
+                    children: [
+                      for (final (slot, match) in round.matches.indexed)
+                        _slot(
+                          c,
+                          match,
+                          comesFrom: at > 0,
+                          turns: round.matches.length == 1
+                              ? 0
+                              : slot.isEven
+                              ? 1
+                              : -1,
+                        ),
+                    ],
+                  ),
+                ),
               SizedBox(
-                width: width,
+                width: _last,
                 child: _Column(
-                  title: round.title,
-                  isNow: at == widget.now,
+                  title: widget.championTitle,
+                  isNow: false,
                   children: [
-                    for (final (slot, match) in round.matches.indexed)
-                      _slot(
-                        c,
-                        match,
-                        comesFrom: at > 0,
-                        turns: round.matches.length == 1
-                            ? 0
-                            : slot.isEven
-                            ? 1
-                            : -1,
-                      ),
+                    _slot(c, _Champion(widget.champion), comesFrom: true),
                   ],
                 ),
               ),
-            SizedBox(
-              width: _last,
-              child: _Column(
-                title: widget.championTitle,
-                isNow: false,
-                children: [
-                  _slot(c, _Champion(widget.champion), comesFrom: true),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
