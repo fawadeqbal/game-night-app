@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_core_platform_interface/test.dart';
 import 'package:firebase_messaging_platform_interface/firebase_messaging_platform_interface.dart';
@@ -13,6 +11,7 @@ import 'package:gn_domain/gn_domain.dart';
 void main() {
   late _Firebase firebase;
   late _Settings settings;
+  late RecordingCrashReporter crash;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -24,10 +23,15 @@ void main() {
   setUp(() {
     firebase.reset();
     settings = _Settings();
+    crash = RecordingCrashReporter();
   });
   tearDown(() => debugDefaultTargetPlatformOverride = null);
 
-  Future<AlertPhone> open() => PhoneAlerts.open(settings);
+  Future<AlertPhone> open() => PhoneAlerts.open(
+    settings,
+    crash,
+    rests: const [Duration.zero, Duration.zero],
+  );
 
   test('asks, and says where Firebase finds this phone', () async {
     final phone = await open();
@@ -79,9 +83,20 @@ void main() {
     expect(settings.values, isEmpty);
   });
 
-  test('turning on without a connection is an error', () async {
+  test('tries again when Google Play services fails at first', () async {
+    firebase.failures = 2;
+    final result = await (await open()).turnOn();
+    expect((result as Ok<AlertAddress?>).value, isNotNull);
+    expect(crash.reports, isEmpty);
+  });
+
+  test('is an error that is reported when it keeps failing', () async {
     firebase.isOffline = true;
-    expect(await (await open()).turnOn(), isA<Err<AlertAddress?>>());
+    final phone = await open();
+    expect(await phone.turnOn(), isA<Err<AlertAddress?>>());
+    expect(phone.access, AlertAccess.allowed);
+    expect(await phone.address(), isNull);
+    expect(crash.reports, hasLength(1));
   });
 
   test('leads where the one that started the game says', () async {
@@ -107,19 +122,21 @@ final class _Settings extends Fake implements LocalSettings {
 }
 
 final class _Firebase extends FirebaseMessagingPlatform {
-  final _registered = StreamController<String>.broadcast();
   late AuthorizationStatus status;
   late AuthorizationStatus answer;
   late bool isOffline;
   late bool isRegistered;
   late int asked;
+
+  /// How many times it fails before it works.
+  late int failures;
   RemoteMessage? first;
 
   void reset() {
     status = AuthorizationStatus.notDetermined;
     answer = AuthorizationStatus.authorized;
     isOffline = isRegistered = false;
-    asked = 0;
+    asked = failures = 0;
     first = null;
   }
 
@@ -164,20 +181,17 @@ final class _Firebase extends FirebaseMessagingPlatform {
   }
 
   @override
-  Stream<String> get onRegistered => _registered.stream;
-
-  @override
-  Future<void> register({
+  Future<String?> getToken({
     String? vapidKey,
     String? serviceWorkerScriptPath,
   }) async {
-    if (isOffline) throw Exception('No connection');
+    if (isOffline || failures-- > 0) throw Exception('No connection');
     isRegistered = true;
-    _registered.add('phone-1');
+    return 'phone-1';
   }
 
   @override
-  Future<void> unregister() async {
+  Future<void> deleteToken() async {
     if (isOffline) throw Exception('No connection');
     isRegistered = false;
   }

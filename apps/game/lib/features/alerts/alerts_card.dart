@@ -8,11 +8,24 @@ import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 
 /// The same offer at the top of the inbox, for whoever opens the bell.
-class AlertsCard extends ConsumerWidget {
+class AlertsCard extends ConsumerStatefulWidget {
   const AlertsCard({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AlertsCard> createState() => _AlertsCardState();
+}
+
+class _AlertsCardState extends ConsumerState<AlertsCard> {
+  bool _isBusy = false;
+
+  Future<void> _turnOn() async {
+    setState(() => _isBusy = true);
+    await turnOnAlerts(ref, AppLocalizations.of(context));
+    if (mounted) setState(() => _isBusy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final state = ref.watch(alertsProvider);
     final words = AppLocalizations.of(context);
     final canTurnOn = state == AlertState.off;
@@ -26,8 +39,12 @@ class AlertsCard extends ConsumerWidget {
         AlertState.blocked => words.alertsBlockedIn(ref),
         _ => words.alertsCard,
       },
-      action: canTurnOn ? words.alertsTurnOnShort : null,
-      onAction: canTurnOn ? () => unawaited(turnOnAlerts(ref, words)) : null,
+      action: switch (canTurnOn) {
+        true when _isBusy => words.alertsTurningOn,
+        true => words.alertsTurnOnShort,
+        false => null,
+      },
+      onAction: canTurnOn && !_isBusy ? () => unawaited(_turnOn()) : null,
       hideLabel: words.hideThis,
       onHide: ref.read(alertsProvider.notifier).hideCard,
     );

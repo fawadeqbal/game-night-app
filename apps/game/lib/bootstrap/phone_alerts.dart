@@ -10,29 +10,39 @@ import 'package:gn_domain/gn_domain.dart';
 /// Notifications on an Android phone, through Firebase Cloud Messaging.
 /// Android shows them itself while the game is closed.
 final class PhoneAlerts implements AlertPhone {
-  PhoneAlerts._(this._settings, this._id);
+  PhoneAlerts._(this._settings, this._crash, this._rests, this._token);
 
   /// [NoAlerts] in a build without Firebase settings, and on an iPhone until
   /// Apple's key is there.
-  static Future<AlertPhone> open(LocalSettings settings) async {
+  static Future<AlertPhone> open(
+    LocalSettings settings,
+    CrashReporter crash, {
+    List<Duration> rests = const [Duration(seconds: 1), Duration(seconds: 3)],
+  }) async {
     final hasFirebase =
         defaultTargetPlatform == TargetPlatform.android &&
         Firebase.apps.isNotEmpty;
     if (!hasFirebase) return const NoAlerts();
-    final alerts = PhoneAlerts._(settings, (await settings.all())[_kept]);
+    final token = (await settings.all())[_kept];
+    final alerts = PhoneAlerts._(settings, crash, rests, token);
     await alerts.look();
     return alerts;
   }
 
-  /// The id Firebase sends to, for as long as it does.
+  /// The token Firebase sends to, for as long as it does.
   static const _kept = 'alerts_phone';
 
-  /// `send-push` knows a phone by this start. The rest is its id.
+  /// `send-push` knows a phone by this start. The rest is its
+  /// token.
   static const _place = 'https://fcm.googleapis.com/v1/phones/';
   static const _patience = Duration(seconds: 15);
 
   final LocalSettings _settings;
-  String? _id;
+  final CrashReporter _crash;
+
+  /// How long to wait before each new try.
+  final List<Duration> _rests;
+  String? _token;
 
   FirebaseMessaging get _firebase => FirebaseMessaging.instance;
 
@@ -64,37 +74,57 @@ final class PhoneAlerts implements AlertPhone {
         _allow(await _firebase.requestPermission());
       }
       if (access != AlertAccess.allowed) return const Ok(null);
-      final registered = _firebase.onRegistered.first.timeout(_patience);
-      // It may fail first, and then nobody waits for the other any more.
-      registered.ignore();
-      await _firebase.register();
-      await _keep(await registered);
+      await _keep(await _askForToken());
       return Ok(await address());
-    } on Object catch (error) {
+    } on Object catch (error, stack) {
+      unawaited(_crash.record(error, stack));
       return Err(UnexpectedFailure('No notifications here: $error'));
     }
   }
 
+  /// Google Play services fails now and then, and does it a moment later.
+  Future<String> _askForToken() async {
+    for (final rest in _rests) {
+      try {
+        return await _newToken();
+      } on Object catch (error) {
+        debugPrint('No notifications yet: $error');
+        await Future<void>.delayed(rest);
+      }
+    }
+    return _newToken();
+  }
+
+  /// Not `register()`, which is meant to replace it: some Android phones never
+  /// finish that, or get nothing sent to the id it gives
+  /// (firebase-android-sdk issue 8874).
+  Future<String> _newToken() async {
+    // ignore: deprecated_member_use
+    final token = await _firebase.getToken().timeout(_patience);
+    return token ?? (throw StateError('Firebase gave no token'));
+  }
+
   @override
-  Future<AlertAddress?> address() async => _id == null
+  Future<AlertAddress?> address() async => _token == null
       ? null
-      : AlertAddress(endpoint: '$_place$_id', publicKey: '', secret: '');
+      : AlertAddress(endpoint: '$_place$_token', publicKey: '', secret: '');
 
   /// Without a connection it fails and the id stays, so the next start tries
   /// again.
   @override
   Future<void> turnOff() async {
     try {
-      await _firebase.unregister();
+      // ignore: deprecated_member_use
+      await _firebase.deleteToken();
       await _keep(null);
     } on Object catch (error) {
       debugPrint('Notifications not stopped: $error');
     }
   }
 
-  Future<void> _keep(String? id) {
-    _id = id;
-    return _settings.set(_kept, id);
+  Future<void> _keep(String? token) {
+    _token = token;
+    return _settings.set(_kept, token);
   }
 
   @override

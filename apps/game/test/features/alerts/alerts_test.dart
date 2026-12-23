@@ -156,6 +156,28 @@ void main() {
       expect(find.text('Never miss your turn'), findsNothing);
     });
 
+    testWidgets('says when the phone could not set them up', (tester) async {
+      final google = Completer<void>();
+      fakes.alertPhone
+        ..wait = google.future
+        ..failure = const UnexpectedFailure('SERVICE_NOT_AVAILABLE');
+      await start(tester, '/notifications');
+      await tester.tap(find.text('Turn on'));
+      await tester.pump();
+      expect(find.text('Turning on…'), findsOne);
+
+      google.complete();
+      await tester.pumpAndSettle();
+      expect(find.textContaining('could not set up'), findsOne);
+      expect(find.text('Turn on'), findsOne);
+      expect(fakes.alerts.told, isEmpty);
+
+      fakes.alertPhone.failure = null;
+      await tester.tap(find.text('Turn on'));
+      await tester.pumpAndSettle();
+      expect(fakes.alerts.told, ['save']);
+    });
+
     testWidgets('leaves it when hidden, in Urdu too', (tester) async {
       await start(tester, '/notifications', locale: const Locale('ur'));
       expect(find.byType(NewsCard), findsOne);

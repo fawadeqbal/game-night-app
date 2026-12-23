@@ -53,7 +53,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     scanner: const PhoneCodeScanner(),
     keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
     homeWidgets: const PhoneHomeWidgets(),
-    alertPhone: await PhoneAlerts.open(SettingsStore(database)),
+    alertPhone: await PhoneAlerts.open(SettingsStore(database), crash),
   );
 }
 
