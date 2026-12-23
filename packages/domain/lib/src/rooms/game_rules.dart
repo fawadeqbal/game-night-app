@@ -60,6 +60,15 @@ sealed class GameRules with _$GameRules {
     @Default(20) int timer,
   }) = CarromRules;
 
+  const factory GameRules.ludo({
+    /// 4 players in two teams, partners across from each other.
+    @Default(false) bool teams,
+
+    /// Pieces each: 4, or 2 for a quick game.
+    @Default(4) int pieces,
+    @Default(15) int timer,
+  }) = LudoRules;
+
   const GameRules._();
 
   /// The server's defaults for [game].
@@ -68,6 +77,7 @@ sealed class GameRules with _$GameRules {
     GameKind.snakes => const GameRules.snakes(),
     GameKind.kat => const GameRules.kat(),
     GameKind.carrom => const GameRules.carrom(),
+    GameKind.ludo => const GameRules.ludo(),
   };
 
   /// Reads the stored form. A missing or unknown value takes the default, so
@@ -103,6 +113,11 @@ sealed class GameRules with _$GameRules {
         target: number('to', 0),
         timer: number('timer', 20),
       ),
+      GameKind.ludo => GameRules.ludo(
+        teams: flag('teams', fallback: false),
+        pieces: number('pieces', 4) == 2 ? 2 : 4,
+        timer: number('timer', 15),
+      ),
     };
   }
 
@@ -115,6 +130,7 @@ sealed class GameRules with _$GameRules {
     SnakesRules() => GameKind.snakes,
     KatRules() => GameKind.kat,
     CarromRules() => GameKind.carrom,
+    LudoRules() => GameKind.ludo,
   };
 
   Map<String, Object?> toMap() => switch (this) {
@@ -150,11 +166,17 @@ sealed class GameRules with _$GameRules {
       'to': target,
       'timer': timer,
     },
+    LudoRules(:final teams, :final pieces) => {
+      'teams': teams,
+      'pieces': pieces,
+      'timer': timer,
+    },
   };
 
-  /// Partners sit opposite in 4-player Carrom.
+  /// Partners sit opposite in 4-player Carrom and in Ludo for teams.
   bool get hasTeams => switch (this) {
     CarromRules(:final players) => players == 4,
+    LudoRules(:final teams) => teams,
     _ => false,
   };
 }

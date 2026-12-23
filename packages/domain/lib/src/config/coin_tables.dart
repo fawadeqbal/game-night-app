@@ -13,7 +13,8 @@ extension CoinTables on AppConfig {
   static const topTier = 12;
 
   bool isOn(GameKind game, PlayMode mode) =>
-      games[game]?.modes.contains(mode) ?? true;
+      games[game]?.modes.contains(mode) ??
+      (game.isOnline || mode == PlayMode.cpu);
 
   /// The games that can be played that way, in the app's order.
   List<GameKind> gamesFor(PlayMode mode) => [

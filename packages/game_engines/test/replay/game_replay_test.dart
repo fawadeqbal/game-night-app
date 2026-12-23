@@ -83,7 +83,7 @@ Map<int, int> _scores(RoomSnapshot snapshot) => {
 };
 
 void main() {
-  for (final game in GameKind.values) {
+  for (final game in GameKind.values.where((game) => game.isOnline)) {
     test('${game.id}: ends as it was saved', () {
       final record = _webGame(game);
       final replay = _replay(record)!;

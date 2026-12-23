@@ -23,13 +23,15 @@ enum OutcomeFor {
 final class GameOutcome {
   GameOutcome._({required this.hasTeams, required this.sides, this._userId});
 
-  /// [players] with the place each came in. [userId] is who is looking.
+  /// [players] with the place each came in. [userId] is who is looking, and
+  /// [rules] say whether a game that can be for teams was.
   factory GameOutcome.of(
     GameKind game,
     List<OutcomePlayer> players, {
     String? userId,
+    GameRules? rules,
   }) {
-    final hasTeams = teamsIn(game, players.length);
+    final hasTeams = teamsIn(game, players.length, rules);
     final groups = hasTeams
         ? _teams(players)
         : [
@@ -69,39 +71,50 @@ final class GameOutcome {
       for (final player in everyone)
         if (!player.forfeited) player,
     ];
-    return GameOutcome.of(snapshot.room.game, [
-      for (final player in everyone)
-        OutcomePlayer(
-          userId: player.userId,
-          name: player.name,
-          seat: player.seat,
-          score: player.score,
-          hasLeft: player.forfeited,
-          place: player.forfeited
-              ? playing.length + 1
-              : 1 + playing.where((p) => _isAbove(p, player)).length,
-        ),
-    ], userId: userId);
-  }
-
-  /// A game from history.
-  factory GameOutcome.ofRecord(GameRecord record, {String? userId}) =>
-      GameOutcome.of(record.game, [
-        for (final player in record.players)
+    return GameOutcome.of(
+      snapshot.room.game,
+      [
+        for (final player in everyone)
           OutcomePlayer(
             userId: player.userId,
             name: player.name,
             seat: player.seat,
             score: player.score,
-            hasLeft: player.hasLeft,
-            place: player.rank,
+            hasLeft: player.forfeited,
+            place: player.forfeited
+                ? playing.length + 1
+                : 1 + playing.where((p) => _isAbove(p, player)).length,
           ),
-      ], userId: userId);
+      ],
+      userId: userId,
+      rules: snapshot.room.rules,
+    );
+  }
+
+  /// A game from history.
+  factory GameOutcome.ofRecord(GameRecord record, {String? userId}) =>
+      GameOutcome.of(
+        record.game,
+        [
+          for (final player in record.players)
+            OutcomePlayer(
+              userId: player.userId,
+              name: player.name,
+              seat: player.seat,
+              score: player.score,
+              hasLeft: player.hasLeft,
+              place: player.rank,
+            ),
+        ],
+        userId: userId,
+        rules: record.rules,
+      );
 
   /// Whether [players] people at [game] are two teams. Three can only be a
   /// doubles game that someone left: it starts with two or four.
-  static bool teamsIn(GameKind game, int players) =>
-      game == GameKind.carrom && players >= 3;
+  static bool teamsIn(GameKind game, int players, [GameRules? rules]) =>
+      players >= 3 &&
+      (game == GameKind.carrom || (rules is LudoRules && rules.teams));
 
   /// The same, as someone who didn't play sees it.
   late final GameOutcome told = GameOutcome._(hasTeams: hasTeams, sides: sides);
@@ -148,7 +161,7 @@ final class GameOutcome {
   /// Won because everyone else left, with nobody to beat.
   bool get isWalkover => sidesLeft == 1 && sides.length > 1;
 
-  /// In Snakes the order in which players finished counts first, then how far
+  /// Snakes and Ludo give everyone a place: who finished first, then how far
   /// they came. Everywhere else it is the score.
   static bool _isAbove(RoomPlayer other, RoomPlayer player) {
     final placeOfOther = (other.state['place'] as num?)?.toInt();
