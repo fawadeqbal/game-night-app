@@ -5,6 +5,7 @@ import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
+import 'package:gn_design_system/src/widgets/swipe_actions.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What a room is doing.
@@ -36,6 +37,7 @@ class RoomRow extends StatelessWidget {
       RoomMood.finished => (c.line, c.muted),
     };
     final isLarge = isLargeText(context);
+    final radius = SwipeActions.radiusOf(context, Radii.button);
     final about = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: TallScript.gap(context, Space.x4),
@@ -85,7 +87,7 @@ class RoomRow extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: pressed ? c.line : c.soft,
-          borderRadius: BorderRadius.circular(Radii.button),
+          borderRadius: BorderRadius.circular(radius),
         ),
         child: isLarge
             ? Column(

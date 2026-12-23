@@ -8,6 +8,7 @@ import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
+import 'package:gn_design_system/src/widgets/swipe_actions.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How far a tournament is, by its colour.
@@ -155,6 +156,7 @@ class TournamentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
     final isLarge = isLargeText(context);
+    final radius = SwipeActions.radiusOf(context, _radius);
     final edge = switch (mood) {
       CupMood.signUp => c.accent,
       CupMood.live => c.bad,
@@ -166,11 +168,12 @@ class TournamentCard extends StatelessWidget {
       onTap: onPressed,
       builder: (context, {required pressed}) => DecoratedBox(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(_radius),
-          boxShadow: Shadows.soft,
+          borderRadius: BorderRadius.circular(radius),
+          // It would fall on the buttons behind a swiped card.
+          boxShadow: radius == 0 ? null : Shadows.soft,
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(_radius),
+          borderRadius: BorderRadius.circular(radius),
           child: Container(
             foregroundDecoration: BoxDecoration(
               border: BorderDirectional(
