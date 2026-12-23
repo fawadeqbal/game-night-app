@@ -37,9 +37,10 @@ final class SyncEngine {
   }) : _jobs = {for (final job in jobs) job.name: job},
        marks = SyncMarks(_copies.database, clock: _clock);
 
-  /// Requests at the same time, so opening the app leaves room for the ones a
-  /// screen makes.
-  static const _atOnce = 4;
+  /// Jobs at the same time. Enough for all of them: those that are asked for
+  /// together share one trip to the server (`SharedTrip`), so opening the app
+  /// makes a handful of requests.
+  static const _atOnce = 24;
 
   /// Copies nobody renewed for this long go, such as a leaderboard that was
   /// opened once.
@@ -105,15 +106,21 @@ final class SyncEngine {
   Future<void> _findStale() async {
     final player = _player;
     if (player == null) return;
+    final ages = await marks.ages();
     final stale = [
       for (final job in _jobs.values)
-        if (!await marks.isFresh(job.name, job.freshFor)) job.name,
+        if (!_isFresh(ages[job.name], job.freshFor)) job.name,
     ];
     if (_stopped || player != _player) return;
     // One that is running now is about to be fresh.
     _waiting.addAll(stale.where((name) => !_running.contains(name)));
     _next();
   }
+
+  /// A copy from the future is not fresh: then the phone's clock was wrong at
+  /// some point.
+  static bool _isFresh(Duration? age, Duration freshFor) =>
+      age != null && !age.isNegative && age < freshFor;
 
   /// Renews every copy, old or not, and waits for the answers. For a player
   /// who asks. Without a connection there is nothing to wait for.
@@ -150,15 +157,16 @@ final class SyncEngine {
     await _checking;
     await _quiet();
     await marks.claimFor(id);
-    await _copies.documents.removeOlderThan(
-      _clock.now().subtract(_forgottenAfter),
-    );
     if (id == null || _stopped) return;
     _player = id;
     for (final (:listen, :jobs) in _signals) {
       _live.add(listen().listen((_) => jobs.forEach(request)));
     }
     await syncStale();
+    // After the questions have left, so they don't wait for it.
+    await _copies.documents.removeOlderThan(
+      _clock.now().subtract(_forgottenAfter),
+    );
   }
 
   Future<void> _quiet() async {

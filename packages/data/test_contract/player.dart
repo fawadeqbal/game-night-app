@@ -17,6 +17,18 @@ void playerContracts() {
   });
   tearDownAll(() => Future.wait([ali.dispose(), sara.dispose()]));
 
+  test('copies asked for together come in one trip', () async {
+    final alone = (await ali.progress.mine().load()).value;
+    final (progress, stash, prices) = await (
+      ali.progress.mine().load(),
+      ali.rewards.stash().load(),
+      ali.store.prices().load(),
+    ).wait;
+    expect(progress.value.balance.coins, alone.balance.coins);
+    expect(stash.isOk, isTrue);
+    expect(prices.isOk, isTrue);
+  });
+
   test('profile, looks and standing', () async {
     final mine = (await ali.profiles.mine().load()).value;
     expect(mine.userId, ali.id);

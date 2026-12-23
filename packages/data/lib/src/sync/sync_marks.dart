@@ -29,13 +29,12 @@ final class SyncMarks {
         .insert(mark, onConflict: DoUpdate((_) => mark));
   }
 
-  /// Whether [name] was copied less than [age] ago. Not when that lies in the
-  /// future: then the phone's clock was wrong at some point.
-  Future<bool> isFresh(String name, Duration age) async {
-    final mark = await read(name);
-    if (mark == null) return false;
-    final since = _clock.now().toUtc().difference(mark.syncedAt);
-    return !since.isNegative && since < age;
+  /// How long ago each kind of data was copied, by name. One question for all,
+  /// because in a browser every question to the database takes a while.
+  Future<Map<String, Duration>> ages() async {
+    final marks = await _database.select(_database.syncState).get();
+    final now = _clock.now().toUtc();
+    return {for (final mark in marks) mark.name: now.difference(mark.syncedAt)};
   }
 
   /// Makes the database [playerId]'s. Whatever another player left is wiped

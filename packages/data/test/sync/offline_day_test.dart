@@ -29,6 +29,11 @@ final class _Server {
 
   Object? answer(String name, Map<String, Object?> sent) {
     switch (name) {
+      case 'read_many':
+        return {
+          for (final name in (sent['p_names']! as List).cast<String>())
+            name: {'ok': answer(name, const {})},
+        };
       case 'my_progress':
         return {
           ...progressAnswer(coins: 40),

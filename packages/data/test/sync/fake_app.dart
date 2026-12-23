@@ -51,6 +51,7 @@ final class FakeApp {
       return http.Response('', 204, request: request);
     }
     final name = request.url.pathSegments.last;
+    if (name == 'read_many') return _answerMany(request);
     asked.add(name);
     final sent = {
       ...request.url.queryParameters,
@@ -64,6 +65,25 @@ final class FakeApp {
     return said is Refusal
         ? json(request, {'message': said.message, 'code': said.code}, 400)
         : json(request, said);
+  }
+
+  /// Many questions in one trip. [asked] has each of them.
+  Future<http.Response> _answerMany(http.Request request) async {
+    final names = (bodyOf(request)['p_names']! as List).cast<String>();
+    asked.addAll(names);
+    await Future<void>.delayed(Duration.zero);
+    return json(request, {
+      for (final name in names)
+        name: switch (answers[name]?.call(const {})) {
+          Refusal(:final message, :final code) => {
+            'error': {'message': message, 'code': code},
+          },
+          null => {
+            'error': {'message': 'not here', 'code': '404'},
+          },
+          final said => {'ok': said},
+        },
+    });
   }
 
   Future<void> dispose() async {

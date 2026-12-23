@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/src/backend_config.dart';
 import 'package:gn_data/src/remote/failures.dart';
+import 'package:gn_data/src/remote/shared_trip.dart';
 import 'package:gn_data/src/sync/kept_answer.dart';
 import 'package:gn_data/src/sync/local_copies.dart';
 import 'package:gn_domain/gn_domain.dart' show Kept;
@@ -50,6 +51,11 @@ final class Backend {
   /// How long to wait before saying the connection is too slow. The same 12
   /// seconds as the web app.
   final Duration timeout;
+
+  late final _trip = SharedTrip(
+    (names) => client.rpc<Object?>('read_many', params: {'p_names': names}),
+    alone: (name) => _call(name, const {}),
+  );
 
   /// Calls the database function [name] and reads its answer with [decode].
   ///
@@ -99,7 +105,13 @@ final class Backend {
       name,
       sent,
       decode: decode,
-      fetch: fetch ?? () => _call(name, sent),
+      // Only copies travel together: they change nothing on the server that a
+      // player waits for, and many are renewed at once.
+      fetch:
+          fetch ??
+          () => sent.isEmpty && SharedTrip.carries(name)
+              ? _trip.ask(name)
+              : _call(name, sent),
     );
   }
 
