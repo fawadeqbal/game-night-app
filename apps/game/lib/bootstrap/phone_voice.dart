@@ -5,9 +5,18 @@ import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_voice/gn_voice.dart';
 
+/// Somebody's voice, coming out of the speaker.
+abstract interface class VoiceSound {
+  void close();
+}
+
 /// Voice over WebRTC, as in the web app.
 final class PhoneVoice implements VoicePhone {
-  const PhoneVoice();
+  const PhoneVoice({this._play});
+
+  /// A phone plays what comes in by itself. A browser stays silent until this
+  /// plays it.
+  final VoiceSound Function(MediaStreamTrack track)? _play;
 
   /// The phone asks the player the first time.
   @override
@@ -33,7 +42,8 @@ final class PhoneVoice implements VoicePhone {
   }
 
   @override
-  VoiceLink connect(List<VoiceServer> servers) => PhoneLink(servers);
+  VoiceLink connect(List<VoiceServer> servers) =>
+      PhoneLink(servers, play: _play);
 
   /// On the loudspeaker, or on Bluetooth when a headset is there. What the
   /// player listens to elsewhere gets quieter and doesn't stop.
@@ -94,18 +104,21 @@ final class PhoneMic implements VoiceMic {
 }
 
 final class PhoneLink implements VoiceLink {
-  PhoneLink(List<VoiceServer> servers) : _settings = _settingsFor(servers) {
+  PhoneLink(List<VoiceServer> servers, {this._play})
+    : _settings = _settingsFor(servers) {
     _connection = _connect();
     // Whoever uses it hears of the failure; without a user there is none.
     _connection.ignore();
   }
 
+  final VoiceSound Function(MediaStreamTrack track)? _play;
   Map<String, Object?> _settings;
   late final Future<RTCPeerConnection> _connection;
   final _states = StreamController<LinkState>.broadcast();
   final _candidates = StreamController<Map<String, Object?>>.broadcast();
   RTCRtpTransceiver? _line;
   MediaStreamTrack? _theirs;
+  VoiceSound? _sound;
   PhoneMic? _mic;
   bool _isHeard = true;
   bool _isClosed = false;
@@ -144,8 +157,11 @@ final class PhoneLink implements VoiceLink {
         );
       }
       ..onTrack = (event) {
+        if (_isClosed) return;
         _theirs = event.track;
         event.track.enabled = _isHeard;
+        _sound?.close();
+        _sound = _play?.call(event.track);
       };
   }
 
@@ -264,6 +280,7 @@ final class PhoneLink implements VoiceLink {
   Future<void> close() async {
     if (_isClosed) return;
     _isClosed = true;
+    _sound?.close();
     await _quietly(() async {
       final connection = await _connection;
       await connection.close();
