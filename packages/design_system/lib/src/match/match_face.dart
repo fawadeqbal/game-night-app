@@ -151,7 +151,10 @@ class LevelChip extends StatelessWidget {
           child: Text(
             label,
             maxLines: 1,
-            style: GameType.body(FontSizes.small, weight: GameFonts.black),
+            style: GameType.body(
+              FontSizes.small,
+              weight: GameFonts.black,
+            ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
         ),
       ],

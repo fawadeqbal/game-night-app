@@ -55,7 +55,12 @@ class SearchScreen extends ConsumerWidget {
               centered: true,
               // Always in reach, however small the phone or large the text.
               dock: ActionDock(
-                note: isLong ? words.nobodyFree : null,
+                // The card's own line may be behind the taller dock.
+                note: !isLong
+                    ? null
+                    : ref.watch(isOnlineProvider)
+                    ? words.nobodyFree
+                    : words.waitingForInternet,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   spacing: Space.x10,
@@ -78,7 +83,11 @@ class SearchScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              child: MeetingCard(search.table, status: _Status(elapsed)),
+              child: MeetingCard(
+                search.table,
+                status: const _Status(),
+                waited: elapsed,
+              ),
             );
           },
         ),
@@ -90,22 +99,17 @@ class SearchScreen extends ConsumerWidget {
   static const _patience = Duration(seconds: 30);
 }
 
-/// "Looking for a player · 0:12", or that the internet is gone.
+/// "Looking for a player", or that the internet is gone.
 class _Status extends ConsumerWidget {
-  const _Status(this.elapsed);
-
-  final Duration elapsed;
+  const _Status();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
-    final seconds = '${elapsed.inSeconds % 60}'.padLeft(2, '0');
     return Text(
       ref.watch(isOnlineProvider)
-          ? '${words.lookingForPlayer} · ${elapsed.inMinutes}:$seconds'
+          ? words.lookingForPlayer
           : words.waitingForInternet,
-      // Every second would be too much to hear.
-      semanticsLabel: words.lookingForPlayer,
     );
   }
 }
