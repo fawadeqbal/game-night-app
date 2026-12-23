@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
@@ -159,18 +161,30 @@ class PlayerChip extends StatelessWidget {
         ).copyWith(color: GameColors.onFelt),
       ),
       if (levelLabel case final level?)
-        Row(
-          spacing: Space.x6,
-          children: [
-            LevelTag(level, isSmall: true),
-            Expanded(
-              child: XpBar(
-                progress: progress,
-                height: 5,
-                maxWidth: double.infinity,
+        // Next to a full wallet and the bell, there may not be room for all of
+        // the level.
+        LayoutBuilder(
+          builder: (context, room) => Row(
+            spacing: Space.x6,
+            children: [
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: math.max(0, room.maxWidth - Space.x6),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: LevelTag(level, isSmall: true),
+                ),
               ),
-            ),
-          ],
+              Expanded(
+                child: XpBar(
+                  progress: progress,
+                  height: 5,
+                  maxWidth: double.infinity,
+                ),
+              ),
+            ],
+          ),
         ),
     ],
   );

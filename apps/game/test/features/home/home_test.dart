@@ -109,19 +109,25 @@ void main() {
       handle.dispose();
     });
 
-    for (final language in ['en', 'ur']) {
-      testWidgets('fits a tiny phone with a rich player ($language)', (
+    for (final (language, width) in [
+      ('en', 320.0),
+      ('ur', 320.0),
+      ('en', 341.0),
+      ('ur', 341.0),
+      ('en', 360.0),
+    ]) {
+      testWidgets('fits next to a rich player ($language, $width)', (
         tester,
       ) async {
         fakes.progress.kept.value = sampleProgress(
-          coins: 1245000,
-          gems: 3600,
-          level: 24,
+          coins: 124500000,
+          gems: 36900,
+          level: 124,
         );
         fakes.notifications.byCategory.value = const {
           NotificationCategory.news: 120,
         };
-        usePhone(tester, const Size(320, 640));
+        usePhone(tester, Size(width, 640));
         await pumpApp(tester, fakes, locale: Locale(language));
         expect(tester.takeException(), isNull);
         expect(tester.getSize(find.byType(PlayerChip)).width, greaterThan(40));
