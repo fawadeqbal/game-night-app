@@ -32,7 +32,8 @@ final class SupabaseConfigRepository implements ConfigRepository {
 
 AppConfig _config(Json json) {
   final closed = asJsonOrNull(json['maintenance']);
-  final games = asJson(json['games']);
+  // Older apps show every game in `games`, so it holds only those they know.
+  final games = {...asJson(json['games']), ...?asJsonOrNull(json['newGames'])};
   return AppConfig(
     // The team gets in while the game is closed.
     maintenance: closed == null || json['staff'] == true

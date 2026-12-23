@@ -1,33 +1,28 @@
-"""The Ludo board, a piece and a die, as real things in Blender.
+"""The Ludo board and its pieces, as real things in Blender.
 
 One unit is a square of the board. The middle is 0, 0 and y goes away from
-whoever plays.
+whoever plays. LudoPlan in game_render has the same measures.
 """
 
-import math
 import random
 
-import bmesh
 from materials import *
-from mathutils import Vector
 from shapes import *
 
-COLOURS = {
-    "classic": ["#0c8a47", "#ffb705", "#1168c4", "#cf1a30"],
-    "onyx": ["#0b5a3a", "#b8780f", "#143f93", "#8e1226"],
-    "mughal": ["#136b43", "#d08c14", "#1b3fa6", "#ae1a20"],
-    "truck": ["#0c8f45", "#ffae00", "#0b5db8", "#dc1626"],
-}
+COLOURS = ["#10924a", "#ffb000", "#1c6fe0", "#de2a3c"]
+IVORY = "#fff9ec"
 
-F = 0.95  # how wide the frame is
-H = 7.5 + F  # from the middle to its edge
-TOP = 0.16  # how high the squares, the yards and the frame are
-YT = 0.24
-FT = 0.52
+SQUARES = 7.5  # from the middle to the end of the squares
+HALF = 8.15  # and to the end of the frame
+TOP = 0.12  # how high the squares are, the yards and the frame
+YARD_TOP = 0.18
+FRAME_TOP = 0.36
+TRAY = 0.09
+HOLLOW = 1.02  # from the middle of a yard to its places
 
 # The squares of one corner's quarter of the way round, on a grid of 15 by 15
 # from the top left. LudoTrack in game_engines counts them the same.
-Q = [
+QUARTER = [
     (6, 13),
     (6, 12),
     (6, 11),
@@ -42,428 +37,151 @@ Q = [
     (0, 7),
     (0, 6),
 ]
+YARDS = [(-4.5, -4.5), (-4.5, 4.5), (4.5, 4.5), (4.5, -4.5)]
 
 
-def rot(p, k):
-    """A square, [k] quarters further round."""
-    for _ in range(k):
-        p = (14 - p[1], p[0])
-    return p
+def place(square, corner):
+    """The middle of a square of the first corner, seen from [corner]."""
+    for _ in range(corner):
+        square = (14 - square[1], square[0])
+    return square[0] - 7, 7 - square[1]
 
 
-def sq(k, p):
-    """The square of a piece of corner [k] on step [p]."""
+def pale(colour, over):
+    """[colour] thinned out over the colour of the squares."""
+    parts = [(int(colour[i : i + 2], 16), int(over[i : i + 2], 16)) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(a * 0.42 + b * 0.58):02x}" for a, b in parts)
+
+
+def looks(theme):
+    """What the squares, the frame and the stars are made of, and the colour
+    of the squares."""
+    if theme == "onyx":
+        slate = [("#6b6872", 0.9, 0.01), ("#8a6526", 0.6, 0.006)]
+        black = [("#d79a36", 0.55, 0.012), ("#6b6872", 0.9, 0.012)]
+        return (
+            marble("slate", "#2a2731", "#3b3744", slate, scale=0.8),
+            [marble("black", "#060608", "#1b1920", black, gold=True)] * 2,
+            metal(),
+            "#322e3a",
+        )
+    if theme == "mughal":
+        veins = [("#b9b4aa", 0.7, 0.014), ("#d5caae", 1.2, 0.014)]
+        return (
+            marble("white", "#e9e4d9", "#fdfbf5", veins, scale=0.6),
+            [gloss("shell", "#efe4cc", 0.18)] * 2,
+            metal(),
+            "#f6f1e6",
+        )
+    if theme == "truck":
+        return (
+            gloss("cream", "#fff0cb", 0.25, coat=0.5),
+            [gloss("teal", "#0e8fa0", 0.16)] * 2,
+            gloss("orange", "#e2741c", 0.2),
+            "#fff0cb",
+        )
+    maple = ("#e6cfa6", "#f1dfbd", "#f9edd4")
+    walnut = ("#3a1a0b", "#6b3717", "#945428")
     return (
-        rot((7, 13 - (p - 51)), k)
-        if p > 50
-        else rot(Q[(k * 13 + p) % 13], (k * 13 + p) % 52 // 13)
+        wood("maple", maple, 1.2, 0.4, 0.4, bump=0.04),
+        [
+            wood(f"walnut{a}", walnut, 0.8, 0.7, 0.34, along=a, bump=0.1)
+            for a in "XY"
+        ],
+        gloss("ochre", "#b98a3c", 0.3),
+        "#f1dfbd",
     )
 
 
-def W(c):
-    """Where a square is."""
-    return (c[0] - 7, 7 - c[1])
-
-
-YARD = [(-4.5, -4.5), (-4.5, 4.5), (4.5, 4.5), (4.5, -4.5)]
-
-
-def sock(k, i):
-    """Where piece [i] of corner [k] waits in its yard."""
-    return (
-        YARD[k][0] + (1.02 if i % 2 else -1.02),
-        YARD[k][1] + (-1.02 if i > 1 else 1.02),
-    )
+def frame(theme, sides):
+    a, b = HALF, SQUARES + 0.03
+    side = [(-a, -a), (a, -a), (b, -b), (-b, -b)]
+    for i in range(4):
+        shape = prism(turn(side, i * TAU / 4), -0.4, FRAME_TOP)
+        obj("frame", shape, sides[i % 2], bevel=0.1, seg=5)
+    if theme != "classic":
+        middle = (a + b) / 2
+        outer, inner = rrect(middle + 0.045, 0.1), rrect(middle - 0.045, 0.1)
+        shape = ringmesh(outer, inner, FRAME_TOP - 0.03, FRAME_TOP + 0.01)
+        obj("line", shape, metal("line"))
 
 
 def board(theme):
-    brass = metal()
-    ivory = gloss("ivory", "#fbf0d8", 0.2)
-    if theme == "classic":
-        maple = wood("maple", ("#d2ae7c", "#ead0a2", "#f8e8c8"), 1.4, 0.35, 0.42)
-        walnut = {
-            a: wood(
-                "walnut" + a,
-                ("#2a1207", "#54290f", "#7d451f"),
-                0.9,
-                0.7,
-                0.34,
-                along=a,
-                bump=0.2,
-            )
-            for a in "XY"
-        }
-        tilem = floor = maple
-        base = wood("base", ("#2a1207", "#3d1d0c", "#54290f"))
-        mark = brass
-        colm = [
-            wood(f"lac{k}", ("#888888",) * 3, 1.2, 1, 0.3, paint=c)
-            for k, c in enumerate(COLOURS[theme])
-        ]
-        yardm = colm
-    elif theme == "onyx":
-        blk = marble(
-            "blk",
-            "#060608",
-            "#1b1920",
-            [("#d79a36", 0.55, 0.012), ("#6b6872", 0.9, 0.012)],
-            gold=True,
-            scale=0.8,
-        )
-        tilem = marble(
-            "cham",
-            "#cdb996",
-            "#ecdfc6",
-            [("#a87a2c", 0.8, 0.014), ("#8c7758", 1.3, 0.02)],
-            scale=0.8,
-        )
-        floor = blk
-        base = brass
-        mark = brass
-        colm = [
-            marble(
-                f"jewel{k}",
-                c,
-                c,
-                [("#e0b050", 0.6, 0.008), ("#ffffff", 0.5, 0.004)],
-                gold=True,
-                scale=0.8,
-            )
-            for k, c in enumerate(COLOURS[theme])
-        ]
-        yardm = colm
-    elif theme == "mughal":
-        tilem = floor = marble(
-            "mak",
-            "#dcd7cc",
-            "#fdfbf5",
-            [("#9d988f", 0.7, 0.02), ("#c5b99c", 1.2, 0.02)],
-            scale=0.6,
-        )
-        base = brass
-        mark = brass
-        colm = [gloss(f"enam{k}", c, 0.18) for k, c in enumerate(COLOURS[theme])]
-        yardm = [
-            image(f"y{k}", f"mughal_yard{k}", 5.88, YARD[k], 0.3, 1, True)
-            for k in range(4)
-        ]
-    else:
-        tilem = floor = gloss("cream", "#ffedbd", 0.25)
-        base = gloss("pinkbase", "#a80f49", 0.3)
-        mark = brass
-        colm = [gloss(f"enam{k}", c, 0.18) for k, c in enumerate(COLOURS[theme])]
-        yardm = [
-            image(f"y{k}", f"truck_yard{k}", 5.88, YARD[k], 0.3, 1) for k in range(4)
-        ]
+    tile, sides, star, ground = looks(theme)
+    ivory = gloss("ivory", IVORY, 0.3, coat=0.4)
+    paints = [gloss(f"paint{k}", c, 0.22, coat=0.6) for k, c in enumerate(COLOURS)]
+    dark = gloss("dark", "#21140b", 0.5, coat=0)
+    obj("base", prism(rrect(7.6, 0.1), -0.3, 0.02), dark)
+    frame(theme, sides)
 
-    obj("base", prism(rrect(7.6, 0.1), -0.35, 0.02), base)
-    if theme == "classic":  # four mitred boards
-        a, b = H, 7.54
-        for i in range(4):
-            pts = turn([(-a, -a), (a, -a), (b, -b), (-b, -b)], i * TAU / 4)
-            obj("frame", prism(pts, -0.45, FT), walnut["XY"[i % 2]], bevel=0.09, seg=5)
-        obj(
-            "line",
-            ringmesh(
-                rrect(7.54 + F * 0.5 + 0.03, 0.28),
-                rrect(7.54 + F * 0.5 - 0.03, 0.22),
-                FT - 0.03,
-                FT + 0.008,
-            ),
-            brass,
-        )
-    else:
-        obj(
-            "frame",
-            ringmesh(rrect(H, 0.5), rrect(7.54, 0.05), -0.45, FT),
-            image(
-                "fr", theme + "_frame", 2 * H, rough=0.28, coat=1, gold=theme != "truck"
-            ),
-            bevel=0.07,
-            seg=5,
-        )
-        if theme != "truck":
-            obj(
-                "lip",
-                ringmesh(rrect(7.6, 0.08), rrect(7.52, 0.05), 0, FT + 0.025),
-                brass,
-                bevel=0.02,
-            )
-
-    def tile(c, m):
-        return obj(
-            "tile",
-            prism(rrect(0.473, 0.07, 5), 0, TOP),
-            m,
-            (*W(c), 0),
-            bevel=0.028,
-            seg=3,
-        )
+    def square(at, material):
+        shape = prism(rrect(0.475, 0.07, 5), 0, TOP)
+        obj("square", shape, material, (*at, 0), bevel=0.025)
 
     random.seed(4)
-    for k in range(4):
-        for i, q in enumerate(Q):
-            tile(rot(q, k), colm[k] if i == 0 else tilem)
-        for p in range(51, 56):
-            tile(sq(k, p), colm[k])
-        x, y = W(rot(Q[8], k))
-        inlay(starp(0.34), x, y, TOP, mark)
-        x, y = W(rot(Q[0], k))
-        inlay(starp(0.32), x, y, TOP, ivory)
-        x, y = W(rot((7, 14), k))
-        inlay(
-            turn(
-                [
-                    (-0.07, -0.28),
-                    (0.07, -0.28),
-                    (0.07, 0.02),
-                    (0.24, 0.02),
-                    (0, 0.3),
-                    (-0.24, 0.02),
-                    (-0.07, 0.02),
-                ],
-                -k * TAU / 4,
-            ),
-            x,
-            y,
-            TOP,
-            colm[k],
-        )
-        # yard: a thick slab with a round tray let into it
-        X, Y = YARD[k]
-        s = obj(
-            "yard",
-            prism(rrect(2.965, 0.22), 0, YT),
-            yardm[k],
-            (X, Y, 0),
-            bevel=0.05,
-            seg=4,
-        )
-        c = prism(circ(2.12, 128, X, Y), 0.06, 1)
-        cut(s, c, None)
-        s.modifiers["c"].object.location = (0, 0, 0)
-        f = obj(
-            "tray",
-            prism(circ(2.118, 128), 0, 0.12),
-            floor,
-            (X, Y, 0),
-            bevel=0.012,
-            seg=2,
-        )
-        f.modifiers.clear()
-        for i in range(4):
-            a, b = sock(k, i)
-            cut(f, prism(circ(0.5, 64, a, b), 0.07, 1))
-        b = f.modifiers.new("b", "BEVEL")
-        b.width = 0.02
-        b.segments = 3
-        b.limit_method = "ANGLE"
-        b.angle_limit = 0.7
-        for i in range(4):
-            a, b = sock(k, i)
-            obj("disc", prism(circ(0.495, 64), 0.0, 0.072), colm[k], (a, b, 0))
-        if theme == "onyx":
-            obj(
-                "line",
-                ringmesh(rrect(2.76, 0.14), rrect(2.7, 0.1), YT - 0.03, YT + 0.008),
-                brass,
-                (X, Y, 0),
-            )
-            for e in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-                inlay(circ(0.24, 4), X + e[0] * 2.24, Y + e[1] * 2.24, YT, brass, 0.03)
-        obj(
-            "rim",
-            ringmesh(circ(2.19, 128), circ(2.1, 128), YT - 0.03, YT + 0.03),
-            brass,
-            (X, Y, 0),
-            bevel=0.018,
-            seg=3,
-        )
-        for e in emblem(k, 0.4):
-            inlay(e, X, Y, 0.12, colm[k], 0.02)
-        # home
-        t = turn(
-            [(-0.02, -0.05), (-1.4, -1.43), (1.4, -1.43), (0.02, -0.05)], -k * TAU / 4
-        )
-        obj("home", prism(t, 0, TOP), colm[k], bevel=0.03)
-    for a in (1, -1):
-        obj(
-            "div",
-            prism(
-                turn(
-                    [(-2.02, -0.025), (2.02, -0.025), (2.02, 0.025), (-2.02, 0.025)],
-                    a * TAU / 8,
-                ),
-                0,
-                TOP + 0.012,
-            ),
-            brass,
-        )
-    obj(
-        "hb",
-        ringmesh(rrect(1.475, 0.05), rrect(1.425, 0.03), 0, TOP + 0.02),
-        brass,
-        bevel=0.01,
-    )
-    obj(
-        "medal",
-        lathe(
-            [(0, 0.3), (0.46, 0.3), (0.5, 0.33), (0.56, 0.33), (0.6, 0.28), (0.62, 0)]
-        ),
-        brass,
-        bevel=0.0,
-        smooth=False,
-    ).modifiers.new("b", "BEVEL").width = 0.015
-    obj("mface", prism(circ(0.45), 0.2, 0.306), floor)
-    inlay(
-        [
-            (-0.28, 0.12),
-            (-0.13, 0),
-            (0, 0.25),
-            (0.13, 0),
-            (0.28, 0.12),
-            (0.21, -0.2),
-            (-0.21, -0.2),
-        ],
-        0,
-        0,
-        0.306,
-        brass,
-        0.04,
-    )
+    for k, paint in enumerate(paints):
+        for i, at in enumerate(QUARTER):
+            square(place(at, k), paint if i == 0 else tile)
+        for row in range(9, 14):
+            square(place((7, row), k), paint)
+        inlay(starp(0.33), *place(QUARTER[8], k), TOP, star, 0.006)
+        inlay(starp(0.32), *place(QUARTER[0], k), TOP, ivory, 0.006)
+        arrow = [
+            (-0.08, -0.28),
+            (0.08, -0.28),
+            (0.08, 0),
+            (0.25, 0),
+            (0, 0.3),
+            (-0.25, 0),
+            (-0.08, 0),
+        ]
+        arrow = turn(arrow, -k * TAU / 4)
+        inlay(arrow, *place((7, 14), k), TOP, paint, 0.006)
+        yard(k, paint, tile, gloss(f"pale{k}", pale(COLOURS[k], ground), 0.3))
+        home = [(0, -0.04), (-1.42, -1.46), (1.42, -1.46)]
+        obj("home", prism(turn(home, -k * TAU / 4), 0, TOP), paint, bevel=0.03)
+    obj("middle", prism(circ(0.5), 0, 0.17), tile, bevel=0.03)
+    inlay(starp(0.34), 0, 0, 0.17, star, 0.006)
 
 
-def arc(cz, r, a0, a1, n):
-    return [
-        (
-            r * math.cos(a0 + (a1 - a0) * i / n),
-            cz + r * math.sin(a0 + (a1 - a0) * i / n),
-        )
-        for i in range(n + 1)
-    ]
+def yard(k, paint, tile, place_paint):
+    """A thick painted frame round a tray with four places."""
+    x, y = YARDS[k]
+    outer, inner = rrect(2.965, 0.2, 12), rrect(2.07, 0.55, 12)
+    shape = ringmesh(outer, inner, 0, YARD_TOP)
+    obj("yard", shape, paint, (x, y, 0), bevel=0.045, seg=4)
+    obj("tray", prism(rrect(2.2, 0.55, 12), 0, TRAY), tile, (x, y, 0))
+    for dx in (-HOLLOW, HOLLOW):
+        for dy in (-HOLLOW, HOLLOW):
+            at = (x + dx, y + dy, TRAY)
+            obj("place", prism(circ(0.64), -0.02, 0.004), place_paint, at)
+            ring = ringmesh(circ(0.68), circ(0.62), -0.02, 0.014)
+            obj("ring", ring, paint, at, bevel=0.008)
+    for shape in emblem(k, 0.33):
+        inlay(shape, x, y, TRAY, paint, 0.008)
 
 
-PROF = (
-    [
+def piece(k):
+    """A turned counter with an ivory ring and the sign of its corner."""
+    body = gloss(f"piece{k}", COLOURS[k], 0.08)
+    ivory = gloss(f"ivory{k}", IVORY, 0.25)
+    side = [
         (0, 0),
-        (0.36, 0),
-        (0.385, 0.02),
-        (0.39, 0.06),
-        (0.385, 0.1),
-        (0.35, 0.135),
-        (0.315, 0.15),
-        (0.3, 0.175),
-        (0.27, 0.24),
-        (0.225, 0.34),
-        (0.185, 0.46),
-        (0.16, 0.58),
-        (0.15, 0.66),
-        (0.2, 0.69),
-        (0.215, 0.71),
-        (0.2, 0.735),
-        (0.14, 0.755),
+        (0.4, 0),
+        (0.435, 0.03),
+        (0.45, 0.1),
+        (0.44, 0.18),
+        (0.41, 0.235),
+        (0.375, 0.255),
+        (0.35, 0.24),
+        (0.29, 0.24),
+        (0.27, 0.262),
+        (0.2, 0.275),
+        (0, 0.28),
     ]
-    + arc(0.96, 0.235, -1.0, math.pi / 2, 18)[1:-1]
-    + [(0, 1.195)]
-)
-
-
-def pawn(mat, brass, x, y, z, s=1.0):
-    o = obj("pawn", lathe(PROF), mat, (x, y, z), smooth=True)
-    o.scale = (s,) * 3
-    r = obj(
-        "band",
-        lathe(
-            [(0.3, 0.158), (0.33, 0.158), (0.335, 0.168), (0.33, 0.178), (0.28, 0.178)]
-        ),
-        brass,
-        (x, y, z),
-        smooth=True,
-    )
-    r.scale = (s,) * 3
-    return o, r
-
-
-def die(theme):
-    b = bmesh.new()
-    bmesh.ops.create_cube(b, size=1)
-    m = {
-        "mughal": marble(
-            "dmak",
-            "#dcd7cc",
-            "#fdfbf5",
-            [("#9d988f", 0.7, 0.02), ("#c5b99c", 1.2, 0.02)],
-            scale=0.6,
-        )
-        if theme == "mughal"
-        else None,
-        "onyx": marble(
-            "dblk",
-            "#060608",
-            "#1b1920",
-            [("#d79a36", 0.9, 0.012)],
-            gold=True,
-            scale=0.9,
-        )
-        if theme == "onyx"
-        else None,
-    }.get(theme) or gloss(
-        "die", "#fff8e8" if theme == "classic" else "#ffbe1a", 0.12, 0.15
-    )
-    pm = {
-        "classic": gloss("pip", "#150d0e", 0.2),
-        "onyx": metal("pip"),
-        "mughal": gloss("pip", "#1b3fa6", 0.2),
-        "truck": gloss("pip", "#c4122a", 0.2),
-    }[theme]
-    o = obj("die", b, m, (0, 0, 0), bevel=0.13, seg=8)
-    # which number is on top; the others follow a real die
-    faces = {
-        1: (0, 0, 1),
-        6: (0, 0, -1),
-        2: (0, -1, 0),
-        5: (0, 1, 0),
-        3: (1, 0, 0),
-        4: (-1, 0, 0),
-    }
-    P = {
-        1: [(0, 0)],
-        2: [(-1, -1), (1, 1)],
-        3: [(-1, -1), (0, 0), (1, 1)],
-        4: [(-1, -1), (1, -1), (-1, 1), (1, 1)],
-        5: [(-1, -1), (1, -1), (-1, 1), (1, 1), (0, 0)],
-        6: [(-1, -1), (-1, 0), (-1, 1), (1, -1), (1, 0), (1, 1)],
-    }
-    cb = bmesh.new()
-    cups = bmesh.new()
-    for f, n in faces.items():
-        n = Vector(n)
-        u = n.orthogonal().normalized()
-        w = n.cross(u)
-        for a, b2 in P[f]:
-            c = n * 0.56 + (u * a + w * b2) * 0.235
-            for q, rr in ((cb, 0.115), (cups, 0.1135)):
-                g = bmesh.ops.create_uvsphere(
-                    q, u_segments=32, v_segments=16, radius=rr
-                )
-                [setattr(vv, "co", vv.co + c) for vv in g["verts"]]
-                if q is cups:
-                    vs = set(g["verts"])
-                    es = {e for vv in vs for e in vv.link_edges}
-                    fs = {ff for vv in vs for ff in vv.link_faces}
-                    bmesh.ops.bisect_plane(
-                        cups,
-                        geom=list(vs | es | fs),
-                        plane_co=n * 0.497,
-                        plane_no=n,
-                        clear_outer=True,
-                    )
-    cut(o, cb)
-    o.modifiers.move(0, 1)  # after the rounding
-    k = o.modifiers["c"].object
-    k.parent = o
-    k.location = (0, 0, 0)
-    pobj = obj("pips", cups, pm, smooth=True)
-    pobj.parent = o
-    o.rotation_mode = "QUATERNION"
-    return o
+    ring = [(0.29, 0.2), (0.352, 0.2), (0.352, 0.252), (0.29, 0.252), (0.29, 0.2)]
+    return [
+        obj("piece", lathe(side), body, smooth=True),
+        obj("ring", lathe(ring), ivory),
+        *(inlay(shape, 0, 0, 0.275, ivory, 0.012) for shape in emblem(k, 0.2)),
+    ]

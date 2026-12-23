@@ -122,10 +122,12 @@ class _StartState extends ConsumerState<_Start> with Submitting {
       LobbyStart.singles => words.startSingles,
       LobbyStart.singlesNotDoubles => words.startSinglesOfTwo,
       LobbyStart.doubles => words.startDoubles,
+      LobbyStart.teams => words.startTeams,
       LobbyStart.needsTwo => words.needsSecondPlayer(
         words.gameName(lobby.room.game),
       ),
       LobbyStart.needsFour => words.needsFourPlayers,
+      LobbyStart.teamsNeedFour => words.teamsNeedFourPlayers,
     };
     if (!start.isReady) return WaitingStrip(label);
     return GameButton(

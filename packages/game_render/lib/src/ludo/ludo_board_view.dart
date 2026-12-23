@@ -23,13 +23,10 @@ class LudoBoardView extends StatelessWidget {
   });
 
   /// Its width by its height.
-  static final double aspect = LudoPlan.board.size.aspectRatio;
+  static const double aspect = 1;
 
   /// A finger this near to a piece, in squares, means that piece.
   static const _reach = 1.35;
-
-  /// From the foot of a piece to its middle, where a finger goes.
-  static const _middle = Offset(0, -.35);
 
   static const _beat = Duration(milliseconds: 1300);
 
@@ -79,10 +76,7 @@ class LudoBoardView extends StatelessWidget {
   Map<int, Offset> _touch(Map<LudoPieceId, LudoSpot> spots, double unit) => {
     for (final piece in state.choices)
       piece:
-          (LudoPlan.of(spots[(seat: state.mover!.seat, piece: piece)]!) +
-              _middle -
-              LudoPlan.board.topLeft) *
-          unit,
+          LudoPlan.of(spots[(seat: state.mover!.seat, piece: piece)]!) * unit,
   };
 
   void _onTapUp(TapUpDetails details, Map<int, Offset> touch, double unit) {
@@ -100,7 +94,7 @@ class LudoBoardView extends StatelessWidget {
     aspectRatio: aspect,
     child: LayoutBuilder(
       builder: (context, box) {
-        final unit = box.maxWidth / LudoPlan.board.width;
+        final unit = box.maxWidth / (2 * LudoPlan.half);
         final spots = LudoPlan.spotsOf(state.seats);
         final marks = _marksOf(spots);
         final canTap = onTap != null && showing == null;

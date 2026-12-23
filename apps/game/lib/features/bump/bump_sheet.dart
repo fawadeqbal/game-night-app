@@ -54,7 +54,7 @@ class _BumpSheetState extends ConsumerState<BumpSheet> {
     final close = ref.read(bumpProvider.notifier).close;
     final games = [
       for (final game in ref.watch(configProvider).gamesFor(PlayMode.room))
-        if (playGames.containsKey(game)) game,
+        if (playGames.containsKey(game) && game.isNearby) game,
     ];
     final game =
         [

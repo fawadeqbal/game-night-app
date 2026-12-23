@@ -17,6 +17,9 @@ final class FakeMoves extends Fake implements GameMoves {
   final katMoves = <KatMove>[];
   final strokes = <CarromStroke>[];
 
+  /// The Ludo pieces asked for. A die is only thrown when there is none.
+  final pieces = <int>[];
+
   /// What was asked besides moves.
   final asked = <String>[];
   Failure? failure;
@@ -51,6 +54,13 @@ final class FakeMoves extends Fake implements GameMoves {
         now,
         dice.removeAt(0).single,
       ),
+      GameKind.ludo => _play(
+        const LudoEngine(),
+        now,
+        pieces.isEmpty
+            ? LudoRoll(dice.removeAt(0).single)
+            : LudoPick(pieces.removeAt(0)),
+      ),
       _ => _play(const DoubleSixEngine(), now, dice.removeAt(0)),
     };
     final data = {...event, 'name': player.name, if (isAuto) 'auto': true};
@@ -74,6 +84,12 @@ final class FakeMoves extends Fake implements GameMoves {
   Future<void> theirRoll(Dice faces, {bool isAuto = false}) {
     dice.add(faces);
     return _theirTurn(isAuto: isAuto);
+  }
+
+  /// Moves a Ludo piece with the die they rolled.
+  Future<void> theirPiece(int piece) {
+    pieces.add(piece);
+    return _theirTurn(isAuto: false);
   }
 
   Future<void> theirKat(KatMove move, {bool isAuto = false}) {
@@ -135,6 +151,20 @@ final class FakeMoves extends Fake implements GameMoves {
   @override
   Future<Result<Map<String, Object?>>> rollSnakes(String roomId, {int? seen}) =>
       rollDoubleSix(roomId, seen: seen);
+
+  @override
+  Future<Result<Map<String, Object?>>> rollLudo(String roomId, {int? seen}) =>
+      rollDoubleSix(roomId, seen: seen);
+
+  @override
+  Future<Result<Map<String, Object?>>> moveLudo(
+    String roomId,
+    int piece, {
+    int? seen,
+  }) {
+    if (failure == null) pieces.add(piece);
+    return rollDoubleSix(roomId, seen: seen);
+  }
 
   @override
   Future<Result<Map<String, Object?>>> rollDoubleSix(

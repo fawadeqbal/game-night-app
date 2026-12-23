@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-/// What is drawn over the pictures of a Ludo board. The board itself, the
-/// pieces and the die are `tools/art/ludo`.
+/// What is drawn over the pictures of a Ludo board. The board itself and
+/// the pieces are `tools/art/ludo`.
 abstract final class LudoColors {
   /// The four corners, clockwise from the bottom left, bright enough to read
   /// on every table.
@@ -12,16 +12,12 @@ abstract final class LudoColors {
     Color(0xFFFF5A66),
   ];
 
-  /// Round a piece that can go, and round the yard of who is on turn.
-  static const chosen = Color(0xFFFFC94D);
-  static const chosenGlow = Color(0x66FFC94D);
+  /// Round the yard of who is on turn.
+  static const turn = Color(0xFFFFFFFF);
 
   /// Round a piece that would be sent back.
   static const danger = Color(0xFFFF3B4E);
   static const dangerGlow = Color(0x66FF3B4E);
-
-  /// The way there.
-  static const way = Color(0xE6FFF6DC);
 
   /// A place in a player's card for a piece that isn't home yet.
   static const waiting = Color(0x33FFFFFF);

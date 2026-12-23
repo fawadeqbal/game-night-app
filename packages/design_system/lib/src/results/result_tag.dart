@@ -147,13 +147,15 @@ class ResultChip extends StatelessWidget {
                 child: icon!,
               ),
             ),
-          Text(
-            label,
-            style: GameType.body(
-              13,
-              weight: GameFonts.extraBold,
-              height: 1.2,
-            ).copyWith(color: GameColors.onFelt),
+          Flexible(
+            child: Text(
+              label,
+              style: GameType.body(
+                13,
+                weight: GameFonts.extraBold,
+                height: 1.2,
+              ).copyWith(color: GameColors.onFelt),
+            ),
           ),
         ],
       ),

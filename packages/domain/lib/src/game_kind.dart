@@ -4,15 +4,22 @@ enum GameKind {
   snakes('snakes'),
   carrom('carrom'),
   kat('kat'),
-  ludo('ludo', isOnline: false);
+  ludo('ludo', isNew: true, isNearby: false);
 
-  const GameKind(this.id, {this.isOnline = true});
+  const GameKind(this.id, {this.isNew = false, this.isNearby = true});
 
   final String id;
 
-  /// Whether the server knows it. Without that it is played on this phone
-  /// only.
-  final bool isOnline;
+  /// Whether it is on only where the server says so. The others are on until
+  /// the server turns them off.
+  final bool isNew;
+
+  /// Whether phones close by can play it with each other, without the server.
+  final bool isNearby;
+
+  /// What the server is told about this app. It keeps the games an app doesn't
+  /// name away from it.
+  static final List<String> ids = [for (final kind in values) kind.id];
 
   /// Looks up a game by its backend id. Returns null for an unknown id, so a
   /// newer server never crashes an older app.

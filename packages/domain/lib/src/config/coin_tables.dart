@@ -14,7 +14,7 @@ extension CoinTables on AppConfig {
 
   bool isOn(GameKind game, PlayMode mode) =>
       games[game]?.modes.contains(mode) ??
-      (game.isOnline || mode == PlayMode.cpu);
+      (!game.isNew || mode == PlayMode.cpu);
 
   /// The games that can be played that way, in the app's order.
   List<GameKind> gamesFor(PlayMode mode) => [

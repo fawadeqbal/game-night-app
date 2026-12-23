@@ -287,6 +287,18 @@ void main() {
           },
           'chess': <String, Object?>{},
         },
+        'newGames': {
+          'ludo': {
+            'free': false,
+            'modes': {'cpu': true, 'room': true, 'quick': true},
+            'quick': {'teams': false, 'pieces': 2, 'timer': 20},
+            'tfees': <int>[],
+            'tfree': false,
+            'ranked': {'teams': false, 'pieces': 2, 'timer': 20},
+            'tables': [100],
+            'tsplit': 70,
+          },
+        },
         'looks': [
           {
             'c1': '#4cc27a',
@@ -302,7 +314,11 @@ void main() {
     expect(config.has('chat'), isTrue);
     expect(config.has('clubs'), isFalse);
     expect(config.has('something new'), isTrue);
-    expect(config.games.keys, [GameKind.carrom]);
+    expect(config.games.keys, [GameKind.carrom, GameKind.ludo]);
+    expect(
+      config.games[GameKind.ludo]?.quickRules,
+      const GameRules.ludo(pieces: 2, timer: 20),
+    );
     expect(config.games[GameKind.carrom]?.modes, {PlayMode.cpu, PlayMode.room});
     expect(config.tables.single.light, 0xFF4CC27A);
     expect(config.text['en'], {'home.title': 'Hello'});

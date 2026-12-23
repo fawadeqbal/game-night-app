@@ -132,6 +132,32 @@ void refereeContracts() {
     });
   }
 
+  for (final (count, pieces, teams) in const [
+    (2, 4, false),
+    (3, 2, false),
+    (4, 2, false),
+    (4, 4, true),
+  ]) {
+    test('Ludo with $count players${teams ? ' in teams' : ''}, '
+        '$pieces pieces', () {
+      const engine = LudoEngine();
+      final random = Random(count + pieces);
+      return check(
+        engine,
+        GameRules.ludo(teams: teams, pieces: pieces, timer: 0),
+        count,
+        (moves, id, state) => switch (engine.choose(
+          state as LudoState,
+          random,
+          level: BotLevel.easy,
+        )) {
+          LudoPick(:final piece) => moves.moveLudo(id, piece, seen: seen),
+          LudoRoll() => moves.rollLudo(id, seen: seen),
+        },
+      );
+    });
+  }
+
   for (final dice in [1, 2]) {
     test('Double Six with $dice dice', () {
       return check(

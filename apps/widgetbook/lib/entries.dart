@@ -95,7 +95,6 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Game', 'Carrom rail', carromRailUseCase, height: 120),
   const CatalogEntry('Game', 'Ludo board', ludoBoardUseCase, height: 420),
   const CatalogEntry('Game', 'Corner seats', cornerSeatsUseCase, height: 300),
-  const CatalogEntry('Game', 'Ludo dice', ludoDiceUseCase, height: 260),
   const CatalogEntry('Game', 'Replay bar', replayBarUseCase, height: 330),
   const CatalogEntry('Game', 'Replay mark', replayMarkUseCase, height: 230),
   const CatalogEntry('Game', 'Clip covers', clipCoversUseCase, height: 380),

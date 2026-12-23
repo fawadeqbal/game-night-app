@@ -63,11 +63,25 @@ final class Backend {
       for (final MapEntry(:key, :value) in params.entries) key: ?value,
     };
     final asked = copies?.asking(name, sent, playerId);
-    final Object? json = await client.rpc<Object?>(name, params: sent);
+    final json = await _call(name, sent);
     final value = decode(json);
     if (asked != null) unawaited(copies!.answered(asked, json, playerId));
     return value;
   });
+
+  /// A server that hasn't had Ludo's update (0083) refuses [_games], so it is
+  /// asked again without them. It has no game that this app can't show.
+  Future<Object?> _call(String name, Map<String, Object> sent) async {
+    try {
+      return await client.rpc<Object?>(name, params: sent);
+    } on PostgrestException catch (error) {
+      if (error.code != _noSuchFunction || !sent.containsKey(_games)) rethrow;
+      return client.rpc<Object?>(name, params: {...sent}..remove(_games));
+    }
+  }
+
+  static const _games = 'p_games';
+  static const _noSuchFunction = 'PGRST202';
 
   /// The same as [rpc], for an answer the phone keeps a copy of. A [fetch]
   /// asks in another way than calling the function [name].
@@ -85,7 +99,7 @@ final class Backend {
       name,
       sent,
       decode: decode,
-      fetch: fetch ?? () => client.rpc<Object?>(name, params: sent),
+      fetch: fetch ?? () => _call(name, sent),
     );
   }
 

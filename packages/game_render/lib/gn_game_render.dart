@@ -22,7 +22,6 @@ export 'src/kat/kat_painters.dart' show KatMarks;
 export 'src/kat/kat_pictures.dart';
 export 'src/kat/kat_table.dart';
 export 'src/ludo/ludo_board_view.dart';
-export 'src/ludo/ludo_die.dart';
 export 'src/ludo/ludo_film.dart';
 export 'src/ludo/ludo_pictures.dart';
 export 'src/ludo/ludo_plan.dart' show LudoPieceId, LudoSpot;

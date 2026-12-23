@@ -13,13 +13,21 @@ enum LobbyStart {
   singlesNotDoubles,
   doubles,
 
+  teams,
+
   /// The game needs a second player.
   needsTwo,
 
   /// Doubles with three players.
-  needsFour;
+  needsFour,
 
-  bool get isReady => this != needsTwo && this != needsFour;
+  /// Teams with two or three players.
+  teamsNeedFour;
+
+  bool get isReady => switch (this) {
+    needsTwo || needsFour || teamsNeedFour => false,
+    _ => true,
+  };
 }
 
 /// A room before its game, as one player sees it.
@@ -69,7 +77,12 @@ final class Lobby {
       < 2 => LobbyStart.needsTwo,
       _ => LobbyStart.needsFour,
     },
-    KatRules() when players.length < 2 => LobbyStart.needsTwo,
+    LudoRules(teams: true) => switch (players.length) {
+      teamPlaces => LobbyStart.teams,
+      < 2 => LobbyStart.needsTwo,
+      _ => LobbyStart.teamsNeedFour,
+    },
+    KatRules() || LudoRules() when players.length < 2 => LobbyStart.needsTwo,
     _ => players.length < 2 ? LobbyStart.solo : LobbyStart.together,
   };
 

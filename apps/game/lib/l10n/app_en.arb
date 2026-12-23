@@ -1038,6 +1038,7 @@
   "startSingles": "Start singles",
   "startSinglesOfTwo": "Start singles (2 players)",
   "startDoubles": "Start doubles",
+  "startTeams": "Start the team game",
   "needsSecondPlayer": "{game} needs a second player",
   "@needsSecondPlayer": {
     "placeholders": {
@@ -1047,6 +1048,7 @@
     }
   },
   "needsFourPlayers": "Doubles needs 4 players",
+  "teamsNeedFourPlayers": "Teams need 4 players",
   "waitingForHost": "Waiting for {name} to start",
   "@waitingForHost": {
     "placeholders": {

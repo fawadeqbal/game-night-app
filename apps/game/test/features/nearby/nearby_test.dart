@@ -126,7 +126,7 @@ void main() {
     });
   }
 
-  for (final game in GameKind.values.where((game) => game.isOnline)) {
+  for (final game in GameKind.values.where((game) => game.isNearby)) {
     testWidgets('opens a table and plays ${game.id} to its end', (
       tester,
     ) async {

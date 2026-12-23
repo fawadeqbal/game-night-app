@@ -6,37 +6,37 @@ import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:gn_game_render/src/ludo/ludo_plan.dart';
 
-/// The pictures of a piece and of its shadow, in squares, measured from where
-/// its foot stands.
-const _pieceBox = Rect.fromLTWH(-.6, -1.05, 1.2, 1.5);
-const _shadowBox = Rect.fromLTWH(-1.2, -.5, 2.4, 1.6);
+/// From the middle of a piece to the end of its picture, and to its edge.
+const _pictureHalf = .7;
+const _pieceHalf = .45;
 
 final _smooth = Paint()..filterQuality = FilterQuality.medium;
 
-/// Draws a piece of [corner] with its foot on [foot]. [unit] is the size of a
-/// square.
+Paint _fill(Color color) => Paint()..color = color;
+
+Paint _pen(Color color, double width) => Paint()
+  ..color = color
+  ..style = PaintingStyle.stroke
+  ..strokeWidth = width;
+
+/// Draws a piece of [corner], where a square of the canvas is 1.
 void paintLudoPiece(
   Canvas canvas,
   ui.Image pieces,
   int corner,
-  Offset foot,
-  double unit,
+  Offset middle,
+  double scale,
 ) {
   final width = pieces.width / LudoTrack.corners;
   canvas.drawImageRect(
     pieces,
     Rect.fromLTWH(width * corner, 0, width, pieces.height.toDouble()),
-    Rect.fromLTWH(
-      foot.dx + _pieceBox.left * unit,
-      foot.dy + _pieceBox.top * unit,
-      _pieceBox.width * unit,
-      _pieceBox.height * unit,
-    ),
+    Rect.fromCircle(center: middle, radius: _pictureHalf * scale),
     _smooth,
   );
 }
 
-/// The empty board. It may draw its shadow outside of its box.
+/// The empty board. It draws its shadow outside of its box.
 class LudoBoardPainter extends CustomPainter {
   LudoBoardPainter(this.look) : super(repaint: look.board);
 
@@ -44,15 +44,17 @@ class LudoBoardPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final image = look.board.image;
-    if (image == null) return;
-    final unit = size.width / LudoPlan.board.width;
-    canvas.drawImageRect(
-      image,
-      wholeOf(image),
-      -LudoPlan.board.topLeft * unit & LudoPlan.picture * unit,
-      _smooth,
-    );
+    if (look.board.image case final image?) {
+      canvas.drawImageRect(
+        image,
+        wholeOf(image),
+        Rect.fromCircle(
+          center: size.center(Offset.zero),
+          radius: size.width / 2 * LudoPlan.pictureHalf / LudoPlan.half,
+        ),
+        _smooth,
+      );
+    }
   }
 
   @override
@@ -91,7 +93,12 @@ class LudoPiecesPainter extends CustomPainter {
     required this.beat,
     Listenable? time,
   }) : super(
-         repaint: Listenable.merge([time, beat, look.pieces, LudoLook.shadow]),
+         repaint: Listenable.merge([
+           time,
+           beat,
+           LudoLook.pieces,
+           LudoLook.shadow,
+         ]),
        );
 
   final LudoLook look;
@@ -106,130 +113,91 @@ class LudoPiecesPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final unit = size.width / LudoPlan.board.width;
-    canvas.translate(-LudoPlan.board.left * unit, -LudoPlan.board.top * unit);
-    final spots = spotsNow();
+    canvas.scale(size.width / (2 * LudoPlan.half));
     final glow = (1 - math.cos(beat.value * 2 * math.pi)) / 2;
-    if (marks.lit case final corner?) _yard(canvas, corner, unit, glow);
+    if (marks.lit case final corner?) _yard(canvas, corner, glow);
     for (final way in marks.ways) {
-      _dot(canvas, way, unit);
+      canvas.drawCircle(LudoPlan.of(way), .13, _fill(look.ink));
     }
-    // The nearest is drawn last, and one in the air over all of them.
-    final order = spots.entries.toList()
+    // One in the air is drawn over all the others, and one that can go over
+    // those it shares a square with.
+    int layerOf(MapEntry<LudoPieceId, LudoSpot> piece) => piece.value.z > 0
+        ? 2
+        : marks.chosen.contains(piece.key)
+        ? 1
+        : 0;
+    final order = spotsNow().entries.toList()
       ..sort((a, b) {
-        final byHeight = (a.value.z > 1 ? 1 : 0) - (b.value.z > 1 ? 1 : 0);
-        return byHeight != 0 ? byHeight : b.value.y.compareTo(a.value.y);
+        final byLayer = layerOf(a) - layerOf(b);
+        return byLayer != 0 ? byLayer : b.value.y.compareTo(a.value.y);
       });
-    if (LudoLook.shadow.image case final shadow?) {
-      for (final MapEntry(value: spot) in order) {
-        _shadow(canvas, shadow, spot, unit);
-      }
-    }
     for (final MapEntry(key: id, value: spot) in order) {
+      final at = LudoPlan.of(spot);
+      var scale = LudoPlan.scaleOf(spot);
       if (marks.chosen.contains(id)) {
-        _ring(
-          canvas,
-          spot,
-          unit,
-          glow,
-          LudoColors.chosen,
-          LudoColors.chosenGlow,
-        );
+        scale *= 1 + .07 * glow;
+        _dashes(canvas, at, scale);
       } else if (marks.targets.contains(id)) {
-        _ring(
-          canvas,
-          spot,
-          unit,
-          glow,
-          LudoColors.danger,
-          LudoColors.dangerGlow,
-        );
+        _danger(canvas, at, scale, glow);
       }
-    }
-    if (look.pieces.image case final pieces?) {
-      for (final MapEntry(key: id, value: spot) in order) {
-        paintLudoPiece(
-          canvas,
-          pieces,
-          corners[id.seat]!,
-          LudoPlan.of(spot) * unit,
-          unit * spot.scale,
-        );
+      if (LudoLook.shadow.image case final shadow?) {
+        _shadow(canvas, shadow, spot);
+      }
+      if (LudoLook.pieces.image case final pieces?) {
+        paintLudoPiece(canvas, pieces, corners[id.seat]!, at, scale);
       }
     }
   }
 
   /// It stays on the board under a piece that hops, and fades.
-  void _shadow(Canvas canvas, ui.Image shadow, LudoSpot spot, double unit) {
-    final lift = math.max<double>(0, spot.z - .16);
-    final foot = LudoPlan.at(spot.x, spot.y, spot.z - lift) * unit;
-    final scale = unit * spot.scale;
+  void _shadow(Canvas canvas, ui.Image shadow, LudoSpot spot) {
     // The lamp stands on the left, behind the board.
-    final away = const Offset(.5, .3) * (lift * unit);
+    final away = const Offset(.4, .45) * spot.z;
     canvas.drawImageRect(
       shadow,
       wholeOf(shadow),
-      Rect.fromLTWH(
-        foot.dx + away.dx + _shadowBox.left * scale,
-        foot.dy + away.dy + _shadowBox.top * scale,
-        _shadowBox.width * scale,
-        _shadowBox.height * scale,
+      Rect.fromCircle(
+        center: LudoPlan.of(spot.onBoard) + away,
+        radius: _pictureHalf * spot.scale,
       ),
       Paint()
         ..filterQuality = FilterQuality.medium
-        ..color = _smooth.color.withValues(alpha: 1 / (1 + lift)),
+        ..color = _smooth.color.withValues(alpha: 1 / (1 + spot.z)),
     );
   }
 
-  void _ring(
-    Canvas canvas,
-    LudoSpot spot,
-    double unit,
-    double glow,
-    Color color,
-    Color halo,
-  ) {
-    final radius = (.5 + .06 * glow) * unit * spot.scale;
-    final box = Rect.fromCenter(
-      center: LudoPlan.of(spot) * unit,
-      width: radius * 2,
-      height: radius * 2 * LudoPlan.flat,
-    );
-    canvas
-      ..drawOval(box.inflate((.12 + .1 * glow) * unit), Paint()..color = halo)
-      ..drawOval(
-        box,
-        Paint()
-          ..color = color
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = .13 * unit,
-      );
+  static const _ring = _pieceHalf + .1;
+
+  /// Turns round a piece that can go.
+  void _dashes(Canvas canvas, Offset at, double scale) {
+    const count = 7;
+    const step = 2 * math.pi / count;
+    final box = Rect.fromCircle(center: at, radius: _ring * scale);
+    final pen = _pen(look.ink, .1 * scale)..strokeCap = StrokeCap.round;
+    canvas.drawCircle(at, (_ring + .07) * scale, _fill(look.ground));
+    for (var dash = 0; dash < count; dash++) {
+      canvas.drawArc(box, (dash + beat.value) * step, step * .5, false, pen);
+    }
   }
 
-  void _dot(Canvas canvas, LudoSpot spot, double unit) => canvas.drawOval(
-    Rect.fromCenter(
-      center: LudoPlan.of(spot) * unit,
-      width: .3 * unit,
-      height: .3 * unit * LudoPlan.flat,
-    ),
-    Paint()..color = LudoColors.way,
-  );
+  void _danger(Canvas canvas, Offset at, double scale, double glow) => canvas
+    ..drawCircle(
+      at,
+      (_ring + .08 + .12 * glow) * scale,
+      _fill(LudoColors.dangerGlow),
+    )
+    ..drawCircle(at, _ring * scale, _pen(LudoColors.danger, .12 * scale));
 
-  void _yard(Canvas canvas, int corner, double unit, double glow) {
+  void _yard(Canvas canvas, int corner, double glow) {
     final (x, y) = LudoPlan.yardOf(corner);
-    const half = 2.85;
-    final box = Rect.fromPoints(
-      LudoPlan.at(x - half, y + half, LudoPlan.yardTop) * unit,
-      LudoPlan.at(x + half, y - half, LudoPlan.yardTop) * unit,
+    final middle = LudoPlan.of((x: x, y: y, z: 0, scale: 1));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCircle(center: middle, radius: 2.5),
+        const Radius.circular(.7),
+      ),
+      _pen(LudoColors.turn.withValues(alpha: .55 + .45 * glow), .2),
     );
-    final edge = RRect.fromRectAndRadius(box, Radius.circular(.16 * unit));
-    Paint pen(Color color, double width) => Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = width * unit;
-    canvas
-      ..drawRRect(edge, pen(LudoColors.chosenGlow, .3 + .2 * glow))
-      ..drawRRect(edge, pen(LudoColors.chosen, .15));
   }
 
   @override

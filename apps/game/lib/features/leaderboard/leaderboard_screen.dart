@@ -95,8 +95,7 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
         children: [
           ScrollPills<GameKind?>(
             options: {
-              for (final game in GameKind.values)
-                if (game.isOnline) game: words.gameShort(game),
+              for (final game in GameKind.values) game: words.gameShort(game),
               null: words.titleRanked,
             },
             value: game,

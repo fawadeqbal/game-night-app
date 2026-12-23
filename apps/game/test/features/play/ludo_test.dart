@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/features/local/local_session.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
@@ -15,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../support/fake_services.dart';
 import '../../support/looks.dart';
 import '../../support/pump_app.dart';
+import '../../support/samples.dart';
 
 /// Dice that land on what the test says, in turn, and then on ones.
 class _Dice implements Random {
@@ -136,6 +138,123 @@ void main() {
     expect(find.byType(CornerSeat), findsNWidgets(4));
     expect(find.byType(PlayerStrip), findsNothing);
     expect(tester.getSize(find.byType(LudoBoardView)).width, greaterThan(300));
+  });
+
+  group('online', () {
+    late FakeServices fakes;
+    setUp(() => fakes = FakeServices(account: ali));
+
+    /// With two pieces each, where [mine] and [theirs] are.
+    Future<void> join(
+      WidgetTester tester, {
+      List<int> mine = const [-1, -1],
+      List<int> theirs = const [-1, -1],
+    }) async {
+      fakes.rooms.current = RoomSnapshot(
+        room: sampleRoom(
+          status: RoomStatus.playing,
+          rules: const GameRules.ludo(pieces: 2),
+        ).copyWith(round: 1, turnSeat: 0),
+        players: [
+          aliInRoom.copyWith(state: {'corner': 0, 'pos': mine}),
+          saraInRoom.copyWith(state: {'corner': 2, 'pos': theirs}),
+        ],
+      );
+      Look.base.wear(tester, fakes);
+      final app = await pumpApp(tester, fakes);
+      app.navigation.open('/room/${fakes.rooms.current!.room.code}');
+      await watch(tester);
+    }
+
+    List<int> piecesOf(int seat) => [
+      ...const LudoEngine().read(fakes.rooms.current!).seats[seat].pieces,
+    ];
+
+    testWidgets('the die and the piece both go to the server', (tester) async {
+      await join(tester, mine: [3, 10]);
+      fakes.moves.dice.add([5]);
+      await roll(tester);
+      expect(said('tap a piece'), findsOne);
+      expect(piecesOf(0), [3, 10]);
+      await tester.tap(find.bySemanticsLabel(RegExp('Piece 2, ')));
+      await watch(tester);
+      expect(piecesOf(0), [3, 15]);
+      expect(fakes.moves.seen, [null, 101]);
+      expect(fakes.rooms.current!.room.turnSeat, 1);
+
+      // And now a friend on another phone.
+      await fakes.moves.theirRoll([6]);
+      await watch(tester);
+      await fakes.moves.theirPiece(0);
+      await watch(tester);
+      expect(piecesOf(1), [0, -1]);
+      expect(tester.takeException(), isNull);
+    });
+
+    for (final skin in const [
+      DiceSkin.classic,
+      DiceSkin.ruby,
+      DiceSkin.onyx,
+      DiceSkin.mughal,
+    ]) {
+      testWidgets('the die is the one the player chose, ${skin.name}', (
+        tester,
+      ) async {
+        fakes.progress.kept.value = sampleProgress().copyWith(
+          equipped: {'dice': skin.name},
+        );
+        await join(tester, mine: [3, 10]);
+        final die = find.descendant(
+          of: find.byType(DieButton),
+          matching: find.byType(Die),
+        );
+        expect(tester.widget<Die>(die).skin, skin);
+      });
+    }
+
+    testWidgets('teams sit at their corners there too', (tester) async {
+      fakes.rooms.current = RoomSnapshot(
+        room: sampleRoom(
+          status: RoomStatus.playing,
+          rules: const GameRules.ludo(teams: true),
+          stake: 100,
+        ).copyWith(round: 1, turnSeat: 0, pot: 400),
+        players: [
+          for (final (at, id) in ['ali', 'sara', 'omar', 'zoya'].indexed)
+            RoomPlayer(
+              userId: id,
+              name: id,
+              seat: at,
+              state: {
+                'corner': at,
+                'pos': const [-1, -1, -1, -1],
+              },
+            ),
+        ],
+      );
+      Look.base.wear(tester, fakes);
+      final app = await pumpApp(tester, fakes);
+      app.navigation.open('/room/${fakes.rooms.current!.room.code}');
+      await watch(tester);
+      expect(find.byType(CornerSeat), findsNWidgets(4));
+      expect(find.text('Your team'), findsOne);
+    });
+
+    testWidgets('a piece that goes by itself is not sent all the time', (
+      tester,
+    ) async {
+      await join(tester, mine: [3, -1]);
+      fakes.moves.dice.add([5]);
+      await tester.tap(find.byType(DieButton));
+      await tester.pump();
+      await tester.pump();
+      fakes.moves.failure = const NetworkFailure();
+      await watch(tester, 8);
+      expect(fakes.moves.seen.length, inInclusiveRange(2, 3));
+      fakes.moves.failure = null;
+      await watch(tester, 10);
+      expect(piecesOf(0), [8, -1]);
+    });
   });
 
   test('the rules say what is played', () {

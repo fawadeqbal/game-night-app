@@ -8,7 +8,6 @@ import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
-import 'package:gn_game_render/gn_game_render.dart';
 
 /// How many of your pieces are home, or on a phone that goes round, of the
 /// player on turn.
@@ -94,7 +93,6 @@ class _LudoDieButtonState extends ConsumerState<LudoDieButton> {
         (view.isThrowing ? null : _threwIt) ?? onTurn?.userId ?? '',
       ),
     );
-    final look = LudoLook.ofDice(skin);
     return SizedBox.square(
       dimension: LudoLayout.smallestDie,
       child: OverflowBox(
@@ -117,15 +115,6 @@ class _LudoDieButtonState extends ConsumerState<LudoDieButton> {
             isRolling: view.isThrowing,
             isMine: table.isMyTurn,
             skin: skin,
-            picture: look == null
-                ? null
-                : LudoDie(
-                    look: look,
-                    value: _face,
-                    size: size,
-                    throwId: _throwId,
-                    isRolling: view.isThrowing,
-                  ),
             onPressed: table.canPlay && state.die == null ? table.onPlay : null,
           ),
         ),

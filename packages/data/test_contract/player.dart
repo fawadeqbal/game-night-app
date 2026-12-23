@@ -188,10 +188,7 @@ void playerContracts() {
 
   test("app settings, and the server's clock", () async {
     final config = (await ali.config.current().load()).value;
-    expect(
-      config.games.keys,
-      containsAll(GameKind.values.where((game) => game.isOnline)),
-    );
+    expect(config.games.keys, containsAll(GameKind.values));
     expect(config.tables, isNotEmpty);
     final emotes = (await ali.config.emotes().load()).value;
     expect(
