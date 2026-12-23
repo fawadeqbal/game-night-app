@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/glow.dart';
 import 'package:gn_design_system/src/game/art_canvas.dart';
+import 'package:gn_design_system/src/game/ludo_art.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/looks/worn_dice.dart';
 
@@ -10,7 +11,8 @@ enum GameLook {
   doubleSix(Color(0xFFE0564B), Color(0xFF5C1119)),
   snakes(Color(0xFF5CBF74), Color(0xFF164A2A), isFlat: true),
   carrom(Color(0xFFE2AD62), Color(0xFF6A3A12), isFlat: true),
-  kat(Color(0xFF6F9BE0), Color(0xFF1B2C63), isFlat: true);
+  kat(Color(0xFF6F9BE0), Color(0xFF1B2C63), isFlat: true),
+  ludo(Color(0xFFF08A3C), Color(0xFF7A2A12), isFlat: true);
 
   const GameLook(this.light, this.dark, {this.isFlat = false});
 
@@ -137,6 +139,8 @@ class _ArtPainter extends CustomPainter {
         _carrom(canvas);
       case GameLook.kat:
         _kat(canvas);
+      case GameLook.ludo:
+        paintLudoArt(canvas, ground: _ground);
     }
     canvas.restore();
   }
@@ -162,7 +166,7 @@ class _ArtPainter extends CustomPainter {
             ..placed(turn: 12, around: _right, () => box(74, 20, 64, 64, 14));
         case GameLook.snakes:
           box(20, 8, 110, 88, 8);
-        case GameLook.carrom || GameLook.kat:
+        case GameLook.carrom || GameLook.kat || GameLook.ludo:
           box(29, 6, 92, 92, 9);
       }
     });

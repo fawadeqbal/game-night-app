@@ -95,7 +95,7 @@ List<WidgetMoment> _play(
             play: words.titleQuick,
             location: AppScreen.quick.path,
             games: [
-              for (final game in GameKind.values)
+              for (final game in GameKind.values.where((g) => g.isOnline))
                 (
                   look: game.look,
                   name: words.gameShort(game),

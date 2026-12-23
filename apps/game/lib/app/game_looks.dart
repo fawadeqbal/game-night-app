@@ -8,6 +8,7 @@ extension GameLooks on GameKind {
     GameKind.snakes => GameLook.snakes,
     GameKind.carrom => GameLook.carrom,
     GameKind.kat => GameLook.kat,
+    GameKind.ludo => GameLook.ludo,
   };
 
   /// More than two can put coins in, so the pot may grow past twice the entry.

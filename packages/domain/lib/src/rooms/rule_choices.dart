@@ -9,11 +9,14 @@ abstract final class RuleChoices {
     GameKind.snakes => const GameRules.snakes(level: SnakesLevel.medium),
     GameKind.kat => const GameRules.kat(),
     GameKind.carrom => const GameRules.carrom(),
+    GameKind.ludo => const GameRules.ludo(),
   };
 
   /// Seconds for a turn. 0 is no timer.
   static List<int> timersOf(GameKind game) => switch (game) {
-    GameKind.doubleSix || GameKind.snakes => const [0, 10, 15, 20, 30],
+    GameKind.doubleSix ||
+    GameKind.snakes ||
+    GameKind.ludo => const [0, 10, 15, 20, 30],
     GameKind.kat => const [0, 20, 30, 45, 60],
     GameKind.carrom => const [0, 15, 20, 30],
   };
@@ -26,6 +29,8 @@ abstract final class RuleChoices {
 
   static const katPieces = [9, 12, 6, 3];
   static const katQuietLimits = [0, 30, 50, 100];
+
+  static const ludoPieces = [4, 2];
 
   static const carromPlayers = [2, 4];
   static const carromTargets = [0, 12, 25];
@@ -74,5 +79,6 @@ extension TimerRules on GameRules {
     final SnakesRules rules => rules.copyWith(timer: seconds),
     final KatRules rules => rules.copyWith(timer: seconds),
     final CarromRules rules => rules.copyWith(timer: seconds),
+    final LudoRules rules => rules.copyWith(timer: seconds),
   };
 }

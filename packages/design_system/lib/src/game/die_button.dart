@@ -17,6 +17,7 @@ class DieButton extends StatelessWidget {
     this.isRolling = false,
     this.isMine = false,
     this.skin = DiceSkin.classic,
+    this.picture,
     this.onPressed,
     super.key,
   });
@@ -35,6 +36,9 @@ class DieButton extends StatelessWidget {
 
   /// Of the player who throws.
   final DiceSkin skin;
+
+  /// A die that lies on the table by itself, in place of one in a well.
+  final Widget? picture;
   final VoidCallback? onPressed;
 
   static const _breath = Duration(milliseconds: 1800);
@@ -44,34 +48,36 @@ class DieButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isLive = onPressed != null;
-    final well = DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * .28),
-        gradient: const RadialGradient(
-          center: Alignment(0, -.24),
-          radius: .8,
-          colors: _fill,
-        ),
-        border: Border.all(color: _edge, width: 2),
-      ),
-      child: SizedBox.square(
-        dimension: size,
-        child: Center(
-          child: Opacity(
-            opacity: isMine && !isLive ? .88 : 1,
-            child: Die(
-              value: value,
-              size: size * .74,
-              throwId: throwId,
-              rolling: isRolling,
-              isLit: false,
-              shadow: const (10, 8),
-              skin: skin,
+    final well =
+        picture ??
+        DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(size * .28),
+            gradient: const RadialGradient(
+              center: Alignment(0, -.24),
+              radius: .8,
+              colors: _fill,
+            ),
+            border: Border.all(color: _edge, width: 2),
+          ),
+          child: SizedBox.square(
+            dimension: size,
+            child: Center(
+              child: Opacity(
+                opacity: isMine && !isLive ? .88 : 1,
+                child: Die(
+                  value: value,
+                  size: size * .74,
+                  throwId: throwId,
+                  rolling: isRolling,
+                  isLit: false,
+                  shadow: const (10, 8),
+                  skin: skin,
+                ),
+              ),
             ),
           ),
-        ),
-      ),
-    );
+        );
     // The glow is apart from the die, which keeps rolling as it comes and goes.
     return Pressable(
       label: label,

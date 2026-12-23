@@ -7,6 +7,7 @@ extension GameNames on AppLocalizations {
     GameKind.snakes => gameSnakes,
     GameKind.carrom => gameCarrom,
     GameKind.kat => gameKat,
+    GameKind.ludo => gameLudo,
   };
 
   /// For a tab.
@@ -15,6 +16,7 @@ extension GameNames on AppLocalizations {
     GameKind.snakes => shortSnakes,
     GameKind.carrom => gameCarrom,
     GameKind.kat => gameKat,
+    GameKind.ludo => gameLudo,
   };
 
   /// The game in a few words.
@@ -23,6 +25,7 @@ extension GameNames on AppLocalizations {
     GameKind.snakes => tagSnakes,
     GameKind.carrom => tagCarrom,
     GameKind.kat => tagKat,
+    GameKind.ludo => tagLudo,
   };
 
   /// The game in a sentence or two.
@@ -31,5 +34,6 @@ extension GameNames on AppLocalizations {
     GameKind.snakes => aboutSnakes,
     GameKind.carrom => aboutCarrom,
     GameKind.kat => aboutKat,
+    GameKind.ludo => aboutLudo,
   };
 }

@@ -28,6 +28,11 @@ extension RulesWords on AppLocalizations {
       target == 0 ? sumOneBoard : sumTo('$target'),
       if (timer > 0) sumShots('$timer'),
     ],
+    LudoRules(:final teams, :final pieces, :final timer) => [
+      teams ? sumLudoTeams : sumLudoSolo,
+      if (pieces == 2) sumLudoQuick,
+      if (timer > 0) sumTurns('$timer'),
+    ],
     KatRules() => [
       morris('${rules.pieces}'),
       if (!rules.isSmallest) ...[

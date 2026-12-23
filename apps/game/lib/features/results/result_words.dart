@@ -28,8 +28,11 @@ extension ResultWords on AppLocalizations {
     _ => placeOther('$place'),
   };
 
-  String unitOf(GameKind game) =>
-      game == GameKind.snakes ? unitSquare : unitPoints;
+  String unitOf(GameKind game) => switch (game) {
+    GameKind.snakes => unitSquare,
+    GameKind.ludo => unitHome,
+    _ => unitPoints,
+  };
 
   /// Partners, short: "Ali & Sara".
   String sideName(OutcomeSide side) =>
@@ -107,6 +110,7 @@ extension ResultWords on AppLocalizations {
     if (outcome.isTie) {
       return outcome.hasTeams ? whyTieTeams('$top') : whyTie(names, '$top');
     }
+    if (game == GameKind.ludo) return whyLudo;
     if (outcome.hasTeams) return whyTeam(top, names);
     return game == GameKind.snakes ? whySquare(names) : whyTop('$top');
   }

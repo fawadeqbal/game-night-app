@@ -195,7 +195,9 @@ final class PlaySession extends Notifier<PlayView?> {
     final move = _last = _coming.removeFirst();
     _isShowing = true;
     // The computer's, and one whose spin never got here.
-    if (_game!.isThrown && !_isThrowing) ref.read(cueProvider)(Cue.otherRoll);
+    if (_game!.isThrow(_shown!) && !_isThrowing) {
+      ref.read(cueProvider)(Cue.otherRoll);
+    }
     _isThrowing = false;
     _aim.value = null;
     _tell();
@@ -289,7 +291,7 @@ final class PlaySession extends Notifier<PlayView?> {
     final player = shown.turnPlayer!;
     _late?.cancel();
     _isAsking = true;
-    _isThrowing = _game!.isThrown;
+    _isThrowing = _game!.isThrow(shown);
     _tell();
     ref.read(cueProvider)(_isThrowing ? Cue.roll : Cue.send);
     if (_isThrowing) {
@@ -354,7 +356,7 @@ final class PlaySession extends Notifier<PlayView?> {
     final isMine = _view.isTurnOf(_userId ?? '');
     if (isMine) {
       _isAsking = true;
-      _isThrowing = _game?.isThrown ?? false;
+      _isThrowing = _game?.isThrow(_shown!) ?? false;
       _tell();
     }
     await _line.moves.playForLate(room.id);

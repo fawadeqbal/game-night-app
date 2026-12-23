@@ -65,7 +65,7 @@ void main() {
       final view = container.read(playProvider(code));
       if (view != null && view.canPlay(ali.id)) {
         final game = playGames[view.room.game]!;
-        final move = game.isThrown
+        final move = game.isThrow(view.snapshot)
             ? null
             : game.engine.choose(game.engine.read(view.snapshot), chance);
         await tester.runAsync(() async {});
@@ -126,7 +126,7 @@ void main() {
     });
   }
 
-  for (final game in GameKind.values) {
+  for (final game in GameKind.values.where((game) => game.isOnline)) {
     testWidgets('opens a table and plays ${game.id} to its end', (
       tester,
     ) async {

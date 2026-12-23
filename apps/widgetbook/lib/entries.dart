@@ -10,6 +10,7 @@ import 'package:gn_widgetbook/use_cases/home.dart';
 import 'package:gn_widgetbook/use_cases/kat.dart';
 import 'package:gn_widgetbook/use_cases/lobby.dart';
 import 'package:gn_widgetbook/use_cases/looks.dart';
+import 'package:gn_widgetbook/use_cases/ludo.dart';
 import 'package:gn_widgetbook/use_cases/match.dart';
 import 'package:gn_widgetbook/use_cases/menu.dart';
 import 'package:gn_widgetbook/use_cases/notices.dart';
@@ -92,6 +93,9 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Game', 'Kat board', katBoardUseCase, height: 420),
   const CatalogEntry('Game', 'Carrom board', carromBoardUseCase, height: 420),
   const CatalogEntry('Game', 'Carrom rail', carromRailUseCase, height: 120),
+  const CatalogEntry('Game', 'Ludo board', ludoBoardUseCase, height: 420),
+  const CatalogEntry('Game', 'Corner seats', cornerSeatsUseCase, height: 300),
+  const CatalogEntry('Game', 'Ludo dice', ludoDiceUseCase, height: 260),
   const CatalogEntry('Game', 'Replay bar', replayBarUseCase, height: 330),
   const CatalogEntry('Game', 'Replay mark', replayMarkUseCase, height: 230),
   const CatalogEntry('Game', 'Clip covers', clipCoversUseCase, height: 380),
@@ -105,7 +109,7 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Game', 'Game chip', gameChipUseCase, height: 160),
   const CatalogEntry('Game', 'HintPill', hintPillUseCase, height: 180),
   const CatalogEntry('Game', 'QuestionBar', questionBarUseCase, height: 120),
-  const CatalogEntry('Game', 'Game scenes', gameScenesUseCase, height: 560),
+  const CatalogEntry('Game', 'Game scenes', gameScenesUseCase, height: 680),
   const CatalogEntry('Setup', 'New room steps', setupUseCase, height: 460),
   const CatalogEntry('Setup', 'Rules of a game', ruleStepsUseCase, height: 420),
   const CatalogEntry(

@@ -31,6 +31,7 @@ class RulesEditor extends StatelessWidget {
         final SnakesRules rules => _snakes(words, rules),
         final CarromRules rules => _carrom(words, rules),
         final KatRules rules => _kat(words, rules),
+        final LudoRules rules => _ludo(words, rules),
       },
     );
   }
@@ -188,6 +189,33 @@ class RulesEditor extends StatelessWidget {
         words.ruleShotTime,
         rules.timer == 0 ? words.noCountdown : words.shotTimeOn,
       ),
+  ];
+
+  List<Widget> _ludo(AppLocalizations words, LudoRules rules) => [
+    LabeledField(
+      isLarge: true,
+      label: words.rulePlayers,
+      note: rules.teams ? words.ludoTeamsNote : words.ludoSoloNote,
+      child: SegmentedChoice(
+        options: {false: words.ludoSolo, true: words.ludoTeams},
+        value: rules.teams,
+        onChanged: (teams) => onChanged(rules.copyWith(teams: teams)),
+      ),
+    ),
+    LabeledField(
+      isLarge: true,
+      label: words.ruleLength,
+      note: rules.pieces == 2 ? words.ludoQuickNote : words.ludoFullNote,
+      child: SegmentedChoice(
+        options: {
+          for (final n in RuleChoices.ludoPieces)
+            n: n == 2 ? words.ludoQuick : words.ludoFull,
+        },
+        value: rules.pieces,
+        onChanged: (n) => onChanged(rules.copyWith(pieces: n)),
+      ),
+    ),
+    if (!isOffline) _timer(words, words.ruleTurnTimer),
   ];
 
   List<Widget> _kat(AppLocalizations words, KatRules rules) => [

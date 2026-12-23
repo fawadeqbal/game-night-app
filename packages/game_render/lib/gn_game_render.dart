@@ -2,9 +2,9 @@
 /// in `gn_game_engines`, the words and taps in the app.
 library;
 
-export 'package:gn_domain/gn_domain.dart' show SnakesLevel;
+export 'package:gn_domain/gn_domain.dart' show LudoRules, SnakesLevel;
 export 'package:gn_game_engines/gn_game_engines.dart'
-    show CarromBoard, CarromColor, KatBoard, KatSide;
+    show CarromBoard, CarromColor, KatBoard, KatSide, LudoSeat, LudoState;
 
 export 'src/base/board_grain.dart';
 export 'src/carrom/carrom_board_view.dart';
@@ -21,6 +21,12 @@ export 'src/kat/kat_film.dart';
 export 'src/kat/kat_painters.dart' show KatMarks;
 export 'src/kat/kat_pictures.dart';
 export 'src/kat/kat_table.dart';
+export 'src/ludo/ludo_board_view.dart';
+export 'src/ludo/ludo_die.dart';
+export 'src/ludo/ludo_film.dart';
+export 'src/ludo/ludo_pictures.dart';
+export 'src/ludo/ludo_plan.dart' show LudoPieceId, LudoSpot;
+export 'src/ludo/ludo_table.dart';
 export 'src/snakes/pawn.dart' show PawnBadge;
 export 'src/snakes/pawn_stand.dart' show SnakesPawn;
 export 'src/snakes/pictures.dart';

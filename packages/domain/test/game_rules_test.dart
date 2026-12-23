@@ -20,6 +20,7 @@ void main() {
         timer: 60,
       ),
       GameRules.carrom(players: 4, target: 29, timer: 10),
+      GameRules.ludo(teams: true, pieces: 2, timer: 30),
     ];
     for (final rules in [...GameKind.values.map(GameRules.of), ...changed]) {
       expect(GameRules.fromMap(rules.game, rules.toMap()), rules);
@@ -36,7 +37,7 @@ void main() {
     );
   });
 
-  test('only 4-player Carrom has teams', () {
+  test('only 4-player Carrom and Ludo for teams have teams', () {
     Room room(GameRules rules) => Room(
       id: 'r',
       code: 'ABC123',
@@ -53,6 +54,8 @@ void main() {
     expect(room(const GameRules.carrom(players: 4)).hasTeams, isTrue);
     expect(room(const GameRules.carrom()).hasTeams, isFalse);
     expect(room(const GameRules.doubleSix()).hasTeams, isFalse);
+    expect(room(const GameRules.ludo(teams: true)).hasTeams, isTrue);
+    expect(room(const GameRules.ludo()).hasTeams, isFalse);
   });
 
   test('without a server there is no timer and nothing to buy', () {

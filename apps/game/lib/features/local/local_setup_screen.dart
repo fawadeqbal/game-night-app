@@ -79,6 +79,7 @@ class LocalSetupScreen extends ConsumerWidget {
                 number: 2,
                 title: isPractice ? words.stepSettings : words.rulePlayers,
                 children: [
+                  if (rules case final LudoRules rules) _Sides(rules),
                   if (isPractice) _Computers(rules) else _Friends(rules),
                   ChosenRow.setting(
                     picture: const GameIcon(GameIcons.swipeRules),
@@ -99,6 +100,31 @@ class LocalSetupScreen extends ConsumerWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Whether everyone plays for themselves in Ludo or two against two. It
+/// decides who is needed, so it isn't kept with the other rules.
+class _Sides extends ConsumerWidget {
+  const _Sides(this.rules);
+
+  final LudoRules rules;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    return LabeledField(
+      isLarge: true,
+      label: words.ludoSides,
+      note: rules.teams ? words.ludoTeamsNote : words.ludoSoloNote,
+      child: SegmentedChoice(
+        options: {false: words.ludoSolo, true: words.ludoTeams},
+        value: rules.teams,
+        onChanged: (teams) => ref
+            .read(localSetupProvider.notifier)
+            .setRules(rules.copyWith(teams: teams)),
       ),
     );
   }

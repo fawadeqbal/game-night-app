@@ -33,7 +33,7 @@ void roomContracts() {
       snapshot.turnPlayer!.userId == ali.id ? ali : sara;
 
   test('every game keeps the rules it was made with', () async {
-    for (final game in GameKind.values) {
+    for (final game in GameKind.values.where((game) => game.isOnline)) {
       final rules = GameRules.of(game);
       final code = (await ali.rooms.create(rules, name: game.id)).value;
       final room = await roomOf(code);

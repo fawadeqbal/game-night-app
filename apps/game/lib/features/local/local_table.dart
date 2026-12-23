@@ -67,6 +67,8 @@ final class LocalTable {
     DoubleSixRules() || SnakesRules() => (least: 2, most: 4),
     KatRules() => (least: 2, most: 2),
     CarromRules(:final players) => (least: players, most: players),
+    LudoRules(:final teams) =>
+      teams ? (least: 4, most: 4) : (least: 2, most: 4),
   };
 
   /// The seats of [count] computer players, after the one of the player.
