@@ -57,8 +57,6 @@ void main() {
 
   for (final MapEntry(key: name, value: (account, steps)) in _states.entries) {
     for (final look in Look.values) {
-      // The web leaves the logo out and the bottom empty here. The app doesn't.
-      if (name == 'guest-welcome' && look == Look.small) continue;
       testWidgets('$name looks like the web (${look.name})', (tester) async {
         final fakes = FakeServices(account: account);
         fakes.progress.kept.value = sampleProgress();
@@ -73,13 +71,17 @@ void main() {
         await pumpApp(tester, fakes);
         await steps(_Walk(tester, fakes));
         await tester.pumpAndSettle();
+        // This is home, which has gone its own way with the friends card.
+        if (name == 'guest-welcome') {
+          return expectLater(
+            find.byType(ScreenShot),
+            matchesGoldenFile('goldens/${look.name}_$name.png'),
+          );
+        }
         await look.check(
           tester,
           'auth/$name',
           within: switch (name) {
-            // The guest has another number, and the web's first field is ready
-            // to type in.
-            'guest-welcome' => .1,
             'guest-save' => .07,
             _ => .02,
           },

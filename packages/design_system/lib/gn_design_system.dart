@@ -77,6 +77,7 @@ export 'src/history/score_table.dart';
 export 'src/home/card_parts.dart';
 export 'src/home/continue_card.dart';
 export 'src/home/dock_colors.dart';
+export 'src/home/friends_card.dart';
 export 'src/home/home_cards.dart';
 export 'src/home/home_metrics.dart';
 export 'src/home/home_scene.dart';

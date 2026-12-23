@@ -4,24 +4,38 @@ import 'package:material_ui/material_ui.dart';
 
 void _nothing() {}
 
-Widget homeCardsUseCase(BuildContext context) => const OnFelt(
+Widget homeCardsUseCase(BuildContext context) => OnFelt(
   children: [
-    SaveBanner(
+    const SaveBanner(
       title: 'Save your progress',
       action: 'Save',
       hideLabel: 'Hide',
       onPressed: _nothing,
       onHide: _nothing,
     ),
-    NewsCard(
+    const NewsCard(
       title: 'New game: Carrom',
       body: 'Play it with 2 or 4 friends.',
       hideLabel: 'Hide',
       onHide: _nothing,
     ),
-    InviteBanner(
+    const InviteBanner(
       title: 'Invite friends, you both win',
       action: 'Invite',
+      onPressed: _nothing,
+    ),
+    FriendsCard(
+      title: 'Friends',
+      detail: '2 online now',
+      isLive: true,
+      faces: [
+        for (final (i, name) in ['Sara', 'Bilal'].indexed)
+          GameAvatar(
+            name: name,
+            color: GameAvatar.colors[i],
+            size: FriendsCard.faceSize,
+          ),
+      ],
       onPressed: _nothing,
     ),
   ],

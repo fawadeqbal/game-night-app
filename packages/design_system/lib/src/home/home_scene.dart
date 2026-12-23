@@ -20,8 +20,8 @@ class HomeScene extends StatelessWidget {
   /// For the sound and buzz of a roll.
   final VoidCallback? onRoll;
 
-  /// Under this there is no point in showing it.
-  static const double _least = 70;
+  /// Under this the dice are too small to see and to tap.
+  static const double _least = 110;
 
   @override
   Widget build(BuildContext context) {
