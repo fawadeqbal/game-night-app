@@ -1,4 +1,5 @@
-"""Draws the app's icons and start screens for Android and iOS from the web app's logo, `img/brand/icon.svg`.
+"""Draws the app's icons and start screens, and the small icon of its notifications,
+from the web app's logo, `img/brand/icon.svg`.
 
     python3 tools/app_icons/app_icons.py <ludo-game>
 
@@ -56,6 +57,11 @@ def single_colour(mark):
     return solid.replace('<mask', masks + '<mask', 1)
 
 
+def small(themed):
+    """For the top of the phone, 24 wide: only the die and the moon, right up to the edges."""
+    return re.sub(r'viewBox="[^"]+"', 'viewBox="84 58 382 382"', re.sub(r'<path[^>]*/>', '', themed))
+
+
 def main():
     web = Path(sys.argv[1])
     icon, square, mark = layers(web)
@@ -81,6 +87,8 @@ def main():
             for part, svg in {'foreground': mark, 'monochrome': themed}.items():
                 draw(svg, round(108 * scale), RES / f'mipmap-{name}/ic_launcher_{part}.png', inner=72 / 108)
             draw(mark, round(192 * scale), RES / f'drawable-{name}/launch_mark.png')
+            draw(small(themed), round(24 * scale), RES / f'drawable-{name}/ic_notification.png')
+        draw(small(themed), 96, ROOT / 'web/icons/badge-96.png')
 
         folder = ASSETS / 'AppIcon.appiconset'
         for image in json.loads((folder / 'Contents.json').read_text())['images']:
