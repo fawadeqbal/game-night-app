@@ -91,6 +91,7 @@ export 'src/looks/look_art.dart';
 export 'src/looks/look_pictures.dart';
 export 'src/looks/look_tile.dart';
 export 'src/looks/ludo_look.dart';
+export 'src/looks/read_picture.dart';
 export 'src/looks/table_look.dart';
 export 'src/looks/table_look_painter.dart';
 export 'src/looks/title_tag.dart';

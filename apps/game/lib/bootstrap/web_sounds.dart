@@ -49,7 +49,8 @@ final class WebSounds implements SoundPlayer {
       );
       return await _audio.decodeAudioData(own.buffer.toJS).toDart;
     } on Object {
-      // Then this one is silent.
+      // Then this one is silent, and read again the next time.
+      _sounds.remove(file)?.ignore();
       return null;
     }
   }
