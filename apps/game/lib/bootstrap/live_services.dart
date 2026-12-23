@@ -1,3 +1,5 @@
+import 'dart:ui' show Color;
+
 import 'package:game_night/app/alert_phone.dart';
 import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/cues.dart';
@@ -34,6 +36,7 @@ Future<Services> servicesOver(
   required CodeScanner scanner,
   required Future<void> Function({required bool on}) keepAwake,
   HomeWidgets homeWidgets = const NoHomeWidgets(),
+  void Function(Color color)? paintEdges,
 }) async {
   final backend = Backend.connect(config, copies: LocalCopies(database));
   final alerts = SupabaseAlertsRepository(backend);
@@ -90,6 +93,7 @@ Future<Services> servicesOver(
     timeZone: timeZone,
     keepAwake: keepAwake,
     homeWidgets: homeWidgets,
+    paintEdges: paintEdges,
     refresh: ({all = false}) async {
       final copies = all ? engine.syncAll() : engine.syncStale();
       await (clock.sync(), copies).wait;

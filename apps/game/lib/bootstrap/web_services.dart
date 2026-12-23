@@ -1,3 +1,6 @@
+import 'dart:js_interop';
+import 'dart:ui' show Color;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:game_night/app/code_scanner.dart';
@@ -52,6 +55,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     proximity: const _NothingClose(),
     scanner: const _NoScanner(),
     keepAwake: _keepAwake,
+    paintEdges: _paintEdges,
   );
   await prepareUrdu(language: services.saved['language']);
   return services;
@@ -77,6 +81,16 @@ Future<LocalDatabase> _openDatabase(CrashReporter crash) async {
     return LocalDatabase.inMemory();
   }
 }
+
+/// An iPhone shows the page above and below the app. `index.html` has the
+/// function, because it uses the colour before the app is there.
+void _paintEdges(Color color) {
+  final rgb = color.toARGB32() & 0xffffff;
+  _paintPage('#${rgb.toRadixString(16).padLeft(6, '0')}');
+}
+
+@JS('paintPage')
+external void _paintPage(String color);
 
 /// Not every browser can, and some refuse when the battery is low.
 Future<void> _keepAwake({required bool on}) async {

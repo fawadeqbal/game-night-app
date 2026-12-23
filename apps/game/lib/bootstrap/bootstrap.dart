@@ -17,12 +17,15 @@ import 'package:material_ui/material_ui.dart';
 /// Starts the app inside a guarded zone, so no error goes unreported.
 ///
 /// Every entry point calls this. [app] shows once the crash reporter and the
-/// services are ready; until then the dice roll on the [StartScreen].
+/// services are ready; until then the dice roll on the [StartScreen], or in a
+/// browser the page shows its own.
 void bootstrap(Widget app) {
   CrashReporter crash = LogCrashReporter(debugPrint);
   runZonedGuarded(() {
     WidgetsFlutterBinding.ensureInitialized();
-    runApp(const StartScreen());
+    // The page has a start screen of its own, in the colour of the player's
+    // theme, which isn't known here yet. It stays until the app draws.
+    if (!kIsWeb) runApp(const StartScreen());
     unawaited(() async {
       crash = await _crashReporter();
       installErrorHandlers(crash);
