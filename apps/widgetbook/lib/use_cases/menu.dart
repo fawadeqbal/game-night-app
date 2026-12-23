@@ -43,7 +43,7 @@ Widget menuUseCase(BuildContext context) => Padding(
                 icon: GameIcons.ecoicCart,
                 label: 'Shop',
                 hue: hue,
-                hasNews: true,
+                count: 1,
                 onPressed: _nothing,
               ),
               MenuItem(

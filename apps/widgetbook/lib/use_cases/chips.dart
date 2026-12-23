@@ -50,7 +50,6 @@ Widget avatarsUseCase(BuildContext context) => OnFelt(
         ),
         const CountBadge(count: 3),
         const CountBadge(count: 120),
-        const RedDot(),
       ],
     ),
   ],

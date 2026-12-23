@@ -131,6 +131,7 @@ class _TopRow extends ConsumerWidget {
     final name = ref.watch(accountProvider.select((a) => a?.name)) ?? '';
     final progress = ref.watch(progressProvider).value?.value;
     final unread = ref.watch(waitingProvider.select((w) => w.unread));
+    final inMenu = ref.watch(waitingInMenuProvider);
     return HomeTopRow(
       player: PlayerChip(
         name: name,
@@ -156,8 +157,8 @@ class _TopRow extends ConsumerWidget {
         onPressed: () => open(AppScreen.notifications),
       ),
       menu: MenuButton(
-        label: words.menu,
-        hasNews: ref.watch(waitingProvider.select((w) => w.isAnything)),
+        label: words.menuLabel(inMenu),
+        count: inMenu,
         onPressed: () => unawaited(showMenuSheet(context)),
       ),
     );
@@ -341,8 +342,6 @@ class _Dock extends ConsumerWidget {
       String label,
       GameIconData icon,
       Color color, {
-      int count = 0,
-      bool hasDot = false,
       bool needsAccount = false,
     }) => MenuTile(
       icon: GameIcon(icon),
@@ -351,11 +350,10 @@ class _Dock extends ConsumerWidget {
       dock: true,
       size: metrics.dock,
       isLocked: needsAccount && (isGuest ?? false),
-      badge: count > 0
-          ? CountBadge(count: count, size: 18, hasRing: true)
-          : hasDot
-          ? const RedDot()
-          : null,
+      badge: switch (waiting.on(screen)) {
+        0 => null,
+        final count => CountBadge(count: count, size: 18, hasRing: true),
+      },
       onPressed: () => AppNavigation.of(context).open(screen.path),
     );
 
@@ -374,22 +372,18 @@ class _Dock extends ConsumerWidget {
           words.titleActivities,
           GameIcons.ecoicGoals,
           mint,
-          count: waiting.activities,
-          hasDot: waiting.isDailyReady,
         ),
         tile(
           AppScreen.stash,
           words.titleStash,
           GameIcons.ecoicChest,
           DockColors.of(context).chest,
-          count: waiting.stash,
         ),
         tile(
           AppScreen.friends,
           words.titleFriends,
           GameIcons.friends,
           mint,
-          count: waiting.friendRequests,
           needsAccount: true,
         ),
       ],

@@ -234,20 +234,3 @@ class LevelTag extends StatelessWidget {
     ),
   );
 }
-
-/// The red "something new" dot (`.tbtn.mnu .dot`): 10 px with a 2 px ring
-/// of the felt so it stands off whatever it sits on.
-class RedDot extends StatelessWidget {
-  const RedDot({super.key});
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 14,
-    height: 14,
-    decoration: BoxDecoration(
-      color: GameColors.redDot,
-      shape: BoxShape.circle,
-      border: Border.all(color: GameColors.of(context).felt, width: 2),
-    ),
-  );
-}

@@ -332,6 +332,15 @@
   },
   "watch": "Watch",
   "titleRules": "How to play",
+  "menuLabel": "{count, plural, =0{Menu} other{Menu, {count} waiting}}",
+  "@menuLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "menuCompete": "Compete",
   "menuRewards": "Rewards",
   "menuYou": "You",
   "menuRooms": "Rooms",
