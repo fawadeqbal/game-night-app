@@ -51,62 +51,64 @@ class ScoreTable extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, box) => SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minWidth: box.maxWidth),
-            child: Table(
-              defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-              defaultColumnWidth: const MaxColumnWidth(
-                FixedColumnWidth(_column),
-                IntrinsicColumnWidth(flex: 1),
-              ),
-              columnWidths: const {0: IntrinsicColumnWidth()},
-              children: [
-                TableRow(
-                  decoration: line,
-                  children: [
-                    name(corner),
-                    for (final (avatar, name) in players)
-                      center(
-                        Column(
-                          spacing: Space.x4,
-                          children: [
-                            ExcludeSemantics(child: avatar),
-                            ConstrainedBox(
-                              constraints: const BoxConstraints(
-                                maxWidth: _widestName,
-                              ),
-                              child: Text(
-                                name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                  ],
+          child: RepaintBoundary(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minWidth: box.maxWidth),
+              child: Table(
+                defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+                defaultColumnWidth: const MaxColumnWidth(
+                  FixedColumnWidth(_column),
+                  IntrinsicColumnWidth(flex: 1),
                 ),
-                for (final (label, cells) in rows)
+                columnWidths: const {0: IntrinsicColumnWidth()},
+                children: [
                   TableRow(
                     decoration: line,
                     children: [
-                      name(label),
-                      for (final (text, tone) in cells)
-                        center(_Cell(text, tone)),
-                    ],
-                  ),
-                for (final (label, cells) in totals)
-                  TableRow(
-                    decoration: line,
-                    children: [
-                      name(label),
-                      for (final text in cells)
+                      name(corner),
+                      for (final (avatar, name) in players)
                         center(
-                          Text(text, style: GameType.display(FontSizes.h2)),
+                          Column(
+                            spacing: Space.x4,
+                            children: [
+                              ExcludeSemantics(child: avatar),
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: _widestName,
+                                ),
+                                child: Text(
+                                  name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                     ],
                   ),
-              ],
+                  for (final (label, cells) in rows)
+                    TableRow(
+                      decoration: line,
+                      children: [
+                        name(label),
+                        for (final (text, tone) in cells)
+                          center(_Cell(text, tone)),
+                      ],
+                    ),
+                  for (final (label, cells) in totals)
+                    TableRow(
+                      decoration: line,
+                      children: [
+                        name(label),
+                        for (final text in cells)
+                          center(
+                            Text(text, style: GameType.display(FontSizes.h2)),
+                          ),
+                      ],
+                    ),
+                ],
+              ),
             ),
           ),
         ),

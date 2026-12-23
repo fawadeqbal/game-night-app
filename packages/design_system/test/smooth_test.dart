@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,13 +9,16 @@ Widget _app(Widget child, {bool isLight = false}) => MaterialApp(
   home: Graphics(isLight: isLight, child: child),
 );
 
-DiePainter _die(WidgetTester tester) => tester
-    .widgetList<CustomPaint>(
-      find.descendant(of: find.byType(Die), matching: find.byType(CustomPaint)),
-    )
-    .map((paint) => paint.painter)
-    .whereType<DiePainter>()
-    .single;
+DiePainter _die(WidgetTester tester) =>
+    tester
+            .widget<MovingPaint>(
+              find.descendant(
+                of: find.byType(Die),
+                matching: find.byType(MovingPaint),
+              ),
+            )
+            .painter()!
+        as DiePainter;
 
 /// How far two turns are apart, over all numbers of the matrix.
 double _apart(Matrix4 a, Matrix4 b) =>
@@ -119,4 +124,92 @@ void main() {
     }
     expect(find.text('Line 199'), findsOneWidget);
   });
+
+  testWidgets('scrolling a page draws nothing on it again', (tester) async {
+    var drawn = 0;
+    await tester.pumpWidget(
+      _app(
+        GamePage(
+          title: 'Page',
+          onBack: () {},
+          child: SizedBox(
+            height: 3000,
+            child: CustomPaint(painter: _Counting(() => drawn++)),
+          ),
+        ),
+      ),
+    );
+    final before = drawn;
+    await tester.drag(find.byType(GamePage), const Offset(0, -400));
+    await tester.pumpAndSettle();
+    expect(drawn, before);
+  });
+
+  testWidgets('a page opens with what is seen, and has the rest right after', (
+    tester,
+  ) async {
+    final navigator = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: navigator,
+        theme: GameTheme.build(Board.classic, Brightness.light),
+        home: const SizedBox(),
+      ),
+    );
+    unawaited(
+      navigator.currentState!.push(
+        MaterialPageRoute<void>(
+          builder: (_) => SingleChildScrollView(
+            child: LongColumn.page(
+              children: [
+                for (var at = 0; at < 30; at++)
+                  SizedBox(height: 200, child: Text('Part $at')),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    for (var at = 0; at < 6; at++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(find.text('Part 2'), findsOneWidget);
+    expect(find.text('Part 10'), findsNothing);
+    await tester.pumpAndSettle();
+    expect(find.text('Part 29'), findsOneWidget);
+  });
+
+  testWidgets('dice that turn by themselves draw nothing around them again', (
+    tester,
+  ) async {
+    var drawn = 0;
+    await tester.pumpWidget(
+      _app(
+        LayoutBuilder(
+          builder: (_, _) => CustomPaint(
+            painter: _Counting(() => drawn++),
+            child: const Center(child: IdleDie(size: 60)),
+          ),
+        ),
+      ),
+    );
+    final before = drawn;
+    for (var at = 0; at < 5; at++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(drawn, before);
+  });
+}
+
+class _Counting extends CustomPainter {
+  const _Counting(this.onPaint);
+
+  final VoidCallback onPaint;
+
+  @override
+  void paint(Canvas canvas, Size size) => onPaint();
+
+  @override
+  bool shouldRepaint(_Counting old) => false;
 }

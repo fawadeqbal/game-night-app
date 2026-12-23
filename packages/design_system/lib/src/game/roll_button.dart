@@ -5,6 +5,7 @@ import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/inset_highlight.dart';
+import 'package:gn_design_system/src/widgets/moving_paint.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -132,30 +133,27 @@ class _RollButtonState extends State<RollButton>
             ),
           ),
         );
-        final look = AnimatedBuilder(
+        final look = MovingPaint(
           animation: _halo,
           child: button,
-          builder: (context, child) {
+          painter: () {
             final v = _halo.value;
             final t = Curves.easeInOut.transform(v < .5 ? v * 2 : 2 - v * 2);
             // ::after: `0 0 0 8px rgba(255,201,77,.2)` on an 18 px box.
-            return CustomPaint(
-              foregroundPainter: t == 0
-                  ? null
-                  : OutsideShadows(
-                      radius: 18,
-                      shadows: [
-                        cssShadow(
-                          0,
-                          0,
-                          0,
-                          RollButton.halo.withValues(alpha: .2 * t),
-                          spread: 8,
-                        ),
-                      ],
-                    ),
-              child: child,
-            );
+            return t == 0
+                ? null
+                : OutsideShadows(
+                    radius: 18,
+                    shadows: [
+                      cssShadow(
+                        0,
+                        0,
+                        0,
+                        RollButton.halo.withValues(alpha: .2 * t),
+                        spread: 8,
+                      ),
+                    ],
+                  );
           },
         );
         if (enabled) return look;

@@ -30,8 +30,7 @@ class RankedScreen extends ConsumerWidget {
           ref.read(rankedProvider.notifier).refresh(),
           ref.read(seasonRulesProvider.notifier).refresh(),
         ]),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: LongColumn.page(
           spacing: Space.x14,
           children: [
             CopyArea(rankedProvider, icon: GameIcons.medal, builder: _Rank.new),

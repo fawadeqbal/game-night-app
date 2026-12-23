@@ -44,8 +44,14 @@
         line.hidden = false;
       };
       addEventListener('flutter-first-frame', () => opening.remove(), { once: true });
+      // Safari 26.2 can run the WebAssembly build too, but Flutter doesn't give
+      // it to Safari yet. With ?engine=wasm it does, to try it on real iPhones.
+      const isTrial = new URLSearchParams(location.search).get('engine') === 'wasm';
       _flutter.loader.load({
-        config: { entrypointBaseUrl: files, assetBase: files, canvasKitBaseUrl: engine },
+        config: {
+          entrypointBaseUrl: files, assetBase: files, canvasKitBaseUrl: engine,
+          wasmAllowList: { blink: true, webkit: isTrial },
+        },
       }).catch((error) => {
         console.error(error);
         say('Game Night could not open. Check your connection and reload the page.');

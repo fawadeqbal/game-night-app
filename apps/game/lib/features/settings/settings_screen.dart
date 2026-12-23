@@ -33,8 +33,7 @@ class SettingsScreen extends ConsumerWidget {
       title: words.settings,
       onBack: AppNavigation.of(context).back,
       maxWidth: GamePage.mid,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: LongColumn.page(
         spacing: Space.x14,
         children: [
           const AccountCard(),

@@ -83,8 +83,7 @@ class _SeasonScreenState extends ConsumerState<SeasonScreen> {
         child: CopyArea(
           rankedProvider,
           icon: GameIcons.podium,
-          builder: (ranked) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          builder: (ranked) => LongColumn.page(
             spacing: Space.x14,
             children: [
               _Header(ranked),

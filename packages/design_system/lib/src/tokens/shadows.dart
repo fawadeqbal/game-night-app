@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/tokens/kept_paths.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A CSS `box-shadow` as a Flutter [BoxShadow] that draws the same blur.
@@ -111,10 +112,13 @@ class OutsideShadows extends CustomPainter {
     canvas
       ..save()
       ..clipPath(
-        Path.combine(
-          PathOperation.difference,
-          Path()..addRect((Offset.zero & size).inflate(200)),
-          Path()..addRRect(box),
+        KeptPaths.of(
+          (OutsideShadows, box),
+          () => Path.combine(
+            PathOperation.difference,
+            Path()..addRect((Offset.zero & size).inflate(200)),
+            Path()..addRRect(box),
+          ),
         ),
       );
     for (final s in shadows) {

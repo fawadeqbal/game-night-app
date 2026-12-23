@@ -51,8 +51,7 @@ class _ActivitiesScreenState extends ConsumerState<ActivitiesScreen> {
         refreshAll(ref),
         ref.read(activitiesProvider.notifier).refresh(),
       ]),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: LongColumn.page(
         spacing: Space.x14,
         children: [
           GameTabs<ActivityKind>(
@@ -100,8 +99,7 @@ class _Rows extends StatelessWidget {
       ActivityKind.milestone => FeltTag(words.actForGood),
     };
     final isLarge = isLargeText(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return LongColumn.page(
       spacing: Space.x10,
       children: [
         FeltHeading(switch (kind) {

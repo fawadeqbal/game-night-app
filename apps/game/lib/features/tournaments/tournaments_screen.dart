@@ -39,8 +39,7 @@ class TournamentsScreen extends ConsumerWidget {
         ref.read(openCupsProvider.notifier).refresh(),
         ref.read(weeklyCupsProvider.notifier).refresh(),
       ]),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: LongColumn.page(
         spacing: Space.x14,
         children: [
           FeltButtonRow([
@@ -118,8 +117,7 @@ class _CupsState extends ConsumerState<_Cups> {
     bool isAt(TournamentSummary cup, TournamentStatus status) =>
         cup.tournament.status == status;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return LongColumn.page(
       spacing: Space.x12,
       children: [
         if (next != null)

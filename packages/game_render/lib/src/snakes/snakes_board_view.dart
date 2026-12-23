@@ -126,7 +126,7 @@ class _SnakesBoardViewState extends State<SnakesBoardView>
           ),
           RepaintBoundary(child: _trail()),
           BakedPaint(ArtPainter(widget.level)),
-          _Pawns(widget.pawns, widget.walk),
+          RepaintBoundary(child: _Pawns(widget.pawns, widget.walk)),
         ],
       ),
     );

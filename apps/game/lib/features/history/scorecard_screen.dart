@@ -52,8 +52,7 @@ class ScorecardScreen extends StatelessWidget {
                   showShareSheet(context, SharedGame.ofRecord(record, words)),
             ),
           ],
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: LongColumn.page(
             spacing: Space.x16,
             children: [
               _RecordHero(record),

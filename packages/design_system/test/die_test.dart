@@ -63,13 +63,13 @@ void main() {
 
   DiePainter painter(WidgetTester tester) =>
       tester
-              .widget<CustomPaint>(
+              .widget<MovingPaint>(
                 find.descendant(
                   of: find.byType(Die),
-                  matching: find.byType(CustomPaint),
+                  matching: find.byType(MovingPaint),
                 ),
               )
-              .painter!
+              .painter()!
           as DiePainter;
 
   testWidgets('a new value hops and turns to it over 1.05 s', (tester) async {
