@@ -13,6 +13,10 @@ final class AvatarRing {
 
   final Color color;
   final double width;
+
+  /// This ring, unless the player wears a [frame] of their own.
+  AvatarRing? unless(AvatarFrame frame) =>
+      frame == AvatarFrame.none ? this : null;
 }
 
 /// A player's avatar (`.av`): a coloured circle with their initial in

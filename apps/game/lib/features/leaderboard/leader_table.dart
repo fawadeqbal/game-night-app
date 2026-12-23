@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/features/profile/open_player.dart';
 import 'package:game_night/features/results/result_words.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -57,6 +58,7 @@ class LeaderTable extends ConsumerWidget {
                   name: line.name,
                   color: PlayerAvatar.colorOf(line.userId),
                   image: ref.watch(playerPhotoProvider(line.userId)),
+                  frame: ref.watch(playerFrameProvider(line.userId)),
                   place: line.place,
                   placeLabel: words.place(line.place),
                   score: line.value,

@@ -4,7 +4,6 @@ import 'package:drift/drift.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/src/local/local_database.dart';
 import 'package:gn_data/src/remote/backend.dart';
-import 'package:gn_data/src/sync/answer_rules.dart';
 import 'package:gn_data/src/sync/local_copies.dart';
 import 'package:gn_domain/gn_domain.dart' as domain;
 
@@ -52,7 +51,7 @@ final class LocalOutbox implements domain.Outbox {
       switch (result) {
         case Ok():
           await _remove(entry);
-          _copies.changed(touches(entry.action));
+          _copies.settled(entry.action, isDone: true);
         // Signed out by the server. Signing in again as the same player sends
         // the rest.
         case Err(failure: NetworkFailure() || AuthFailure()):
@@ -63,7 +62,7 @@ final class LocalOutbox implements domain.Outbox {
         case Err(:final failure):
           await _remove(entry);
           _refused.add(domain.RefusedAction(entry.action, failure));
-          _copies.changed(touches(entry.action));
+          _copies.settled(entry.action, isDone: false);
       }
     }
     return const Ok(null);

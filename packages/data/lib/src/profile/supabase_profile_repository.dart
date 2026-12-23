@@ -115,7 +115,11 @@ final class SupabaseProfileRepository implements ProfileRepository {
         params: {'p_path': path},
       ),
     );
-    if (result.isOk) _backend.copies?.changed(const {'my_profile'});
+    if (result.isOk) {
+      _backend.copies
+        ?..changed(const {'my_profile'})
+        ..restyle();
+    }
     return result;
   }
 

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/looks/avatar_frame.dart';
 import 'package:gn_design_system/src/results/crown.dart';
 import 'package:gn_design_system/src/results/podium_player.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -244,15 +245,22 @@ class _Faces extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = isFirst ? 64.0 : 50.0;
-    Widget face(String name, Color color, ImageProvider? image) => GameAvatar(
+    final ring = isFirst ? AvatarRing.gold : const AvatarRing(_Stand.ring, 4);
+    Widget face(
+      String name,
+      Color color,
+      ImageProvider? image,
+      AvatarFrame frame,
+    ) => GameAvatar(
       name: name,
       color: color,
       image: image,
       size: size,
       fontSize: isFirst ? 28 : 22,
-      ring: isFirst ? AvatarRing.gold : const AvatarRing(_Stand.ring, 4),
+      ring: ring.unless(frame),
+      frame: frame,
     );
-    final first = face(player.name, player.color, player.image);
+    final first = face(player.name, player.color, player.image, player.frame);
     final partner = player.partner;
     if (partner == null) return first;
     return SizedBox(
@@ -263,7 +271,12 @@ class _Faces extends StatelessWidget {
           PositionedDirectional(start: 0, child: first),
           PositionedDirectional(
             end: 0,
-            child: face(partner.name, partner.color, partner.image),
+            child: face(
+              partner.name,
+              partner.color,
+              partner.image,
+              partner.frame,
+            ),
           ),
         ],
       ),
@@ -317,12 +330,17 @@ class _Rest extends StatelessWidget {
                         ),
                       ),
                     ),
-                    GameAvatar(
-                      name: p.name,
-                      color: p.color,
-                      image: p.image,
+                    RoomForFrame(
+                      frame: p.frame,
                       size: 32,
-                      fontSize: 15,
+                      builder: (size) => GameAvatar(
+                        name: p.name,
+                        color: p.color,
+                        image: p.image,
+                        frame: p.frame,
+                        size: size,
+                        fontSize: 15,
+                      ),
                     ),
                     Expanded(
                       child: Text(

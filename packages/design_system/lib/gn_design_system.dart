@@ -83,6 +83,7 @@ export 'src/home/home_scene.dart';
 export 'src/home/home_top_row.dart';
 export 'src/home/invite_banner.dart';
 export 'src/home/live_strip.dart';
+export 'src/home/player_chip.dart';
 export 'src/icons/game_icon.dart';
 export 'src/looks/all_look_art.dart';
 export 'src/looks/avatar_frame.dart';

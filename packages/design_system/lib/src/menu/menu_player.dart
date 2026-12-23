@@ -2,6 +2,7 @@ import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/glow.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
+import 'package:gn_design_system/src/looks/avatar_frame.dart';
 import 'package:gn_design_system/src/menu/menu_item.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
@@ -23,6 +24,7 @@ class MenuPlayer extends StatelessWidget {
     this.levelLabel,
     this.progress = 0,
     this.image,
+    this.frame = AvatarFrame.none,
     this.coins,
     this.gems,
     super.key,
@@ -39,6 +41,9 @@ class MenuPlayer extends StatelessWidget {
   /// Into the level, 0 to 1.
   final double progress;
   final ImageProvider? image;
+
+  /// The one they wear, in place of the gold ring.
+  final AvatarFrame frame;
   final int? coins;
   final int? gems;
   final VoidCallback onPressed;
@@ -84,13 +89,18 @@ class MenuPlayer extends StatelessWidget {
               child: Row(
                 spacing: Space.x10,
                 children: [
-                  GameAvatar(
-                    name: name,
-                    color: GameAvatar.colors.first,
+                  RoomForFrame(
+                    frame: frame,
                     size: compact ? 40 : 48,
-                    fontSize: FontSizes.h2,
-                    ring: const AvatarRing(GameColors.gold, 3),
-                    image: image,
+                    builder: (size) => GameAvatar(
+                      name: name,
+                      color: GameAvatar.colors.first,
+                      size: size,
+                      fontSize: FontSizes.h2,
+                      ring: const AvatarRing(GameColors.gold, 3).unless(frame),
+                      frame: frame,
+                      image: image,
+                    ),
                   ),
                   Expanded(child: _who()),
                   if (coins case final coins?)

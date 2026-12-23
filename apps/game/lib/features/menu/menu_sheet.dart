@@ -5,6 +5,7 @@ import 'package:game_night/app/connection.dart';
 import 'package:game_night/app/feel.dart';
 import 'package:game_night/app/live.dart';
 import 'package:game_night/app/looks.dart';
+import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
 import 'package:game_night/features/home/join_sheet.dart';
@@ -102,6 +103,7 @@ class _Player extends ConsumerWidget {
       levelLabel: level,
       progress: (progress?.intoLevel ?? 0) / 100,
       image: ref.watch(myPhotoProvider),
+      frame: ref.watch(myFrameProvider),
       coins: money?.coins,
       gems: money?.gems,
       onPressed: () => AppNavigation.of(context).open(AppScreen.profile.path),

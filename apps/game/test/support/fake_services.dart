@@ -419,6 +419,12 @@ final class FakeOnline implements OnlineRepository {
     };
   });
 
+  /// Who changed their looks.
+  final looks = Watched<String>('');
+
+  @override
+  Stream<String> get restyled => looks.watch();
+
   @override
   void tell(Doing doing) => this.doing = doing;
 }

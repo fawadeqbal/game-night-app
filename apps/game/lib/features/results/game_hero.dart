@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/game_looks.dart';
 import 'package:game_night/app/player_avatar.dart';
+import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/local/local_table.dart';
 import 'package:game_night/features/results/result_words.dart';
@@ -17,6 +18,9 @@ Color seatColorOf(OutcomePlayer player) => PlayerAvatar.seatColor(player.seat);
 
 ImageProvider? photoOf(WidgetRef ref, OutcomePlayer player) =>
     ref.watch(playerPhotoProvider(player.userId));
+
+AvatarFrame frameOf(WidgetRef ref, OutcomePlayer player) =>
+    ref.watch(playerFrameProvider(player.userId));
 
 /// The banner of a finished game, whatever game it was.
 class GameHero extends ConsumerStatefulWidget {
@@ -138,12 +142,14 @@ PodiumPlayer standOf(
     name: first.name,
     color: seatColorOf(first),
     image: photoOf(ref, first),
+    frame: frameOf(ref, first),
     partner: partner == null
         ? null
         : PlayerFace(
             name: partner.name,
             color: seatColorOf(partner),
             image: photoOf(ref, partner),
+            frame: frameOf(ref, partner),
           ),
     teamName: partner == null ? null : words.sideName(side),
     place: side.place,

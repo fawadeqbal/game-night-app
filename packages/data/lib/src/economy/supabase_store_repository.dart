@@ -3,6 +3,7 @@ import 'package:gn_data/src/economy/reward_mappers.dart';
 import 'package:gn_data/src/progress/supabase_progress_repository.dart';
 import 'package:gn_data/src/remote/backend.dart';
 import 'package:gn_data/src/remote/json.dart';
+import 'package:gn_data/src/sync/answer_rules.dart';
 import 'package:gn_domain/gn_domain.dart';
 
 final class SupabaseStoreRepository implements StoreRepository {
@@ -128,13 +129,10 @@ final class SupabaseStoreRepository implements StoreRepository {
   Future<void> wear(LookId look) => _backend.act(
     'shop_equip',
     _lookParams(look),
-    show: (copies) => copies.edit('my_progress', (body) {
-      final progress = asJson(body);
-      return {
-        ...progress,
-        'equipped': {...asJson(progress['equipped']), look.kind: look.id},
-      };
-    }),
+    show: (copies) => copies.edit(
+      'my_progress',
+      (body) => wearing(asJson(body), look.kind, look.id),
+    ),
   );
 
   @override
