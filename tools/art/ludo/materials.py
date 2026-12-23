@@ -1,12 +1,6 @@
 """What the Ludo board and its pieces are made of."""
 
-import os
-
 import bpy
-import numpy as np
-from PIL import Image
-
-TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build")
 
 
 def lin(h, a=1):
@@ -160,11 +154,6 @@ def gloss(name, c, rough=0.16, sss=0.0, coat=1):
     return m.m
 
 
-def glow(name, c, k):
-    m = N(name)
-    return m.set(Base__Color=lin(c), Emission__Color=lin(c), Emission__Strength=k).m
-
-
 def marble(name, a, b, vein, veins2=None, gold=False, scale=1.0, rnd=True, tint=None):
     m = N(name)
     v = m.coord((scale,) * 3, rnd)
@@ -201,37 +190,3 @@ def marble(name, a, b, vein, veins2=None, gold=False, scale=1.0, rnd=True, tint=
     return m.set(
         Roughness=0.22, Coat__Weight=0.6, Coat__Roughness=0.05, Subsurface__Weight=0
     ).m
-
-
-def gold_in(file):
-    """Where a picture is painted gold it shines like metal: white in here."""
-    path = f"{TEX}/{file}_gold.png"
-    with Image.open(f"{TEX}/{file}.png") as picture:
-        r, g, b = (np.asarray(c, int) for c in picture.convert("RGB").split())
-    is_gold = (r > 150) & (r - b > 70) & (g - b > 30) & (abs(r - g - 52) < 38)
-    Image.fromarray((is_gold * 255).astype("uint8")).save(path)
-    return path
-
-
-def image(name, file, size, center=(0, 0), rough=0.3, coat=0.8, gold=False):
-    # a flat picture laid over [size] units round [center], from above
-    m = N(name)
-    v = m.coord((1 / size, 1 / size, 1), rnd=False, world=True)
-    mp = m.n("Mapping")
-    mp.inputs["Location"].default_value = (
-        0.5 - center[0] / size,
-        0.5 - center[1] / size,
-        0,
-    )
-    m.l(v, mp.inputs[0])
-    t = m.n("TexImage", _extension="EXTEND", _interpolation="Cubic")
-    t.image = bpy.data.images.load(f"{TEX}/{file}.png")
-    m.l(mp.outputs[0], t.inputs[0])
-    m.l(t.outputs[0], m.b.inputs["Base Color"])
-    if gold:
-        g = m.n("TexImage", _extension="EXTEND")
-        g.image = bpy.data.images.load(gold_in(file))
-        g.image.colorspace_settings.name = "Non-Color"
-        m.l(mp.outputs[0], g.inputs[0])
-        m.l(g.outputs[0], m.b.inputs["Metallic"])
-    return m.set(Roughness=rough, Coat__Weight=coat, Coat__Roughness=0.08).m

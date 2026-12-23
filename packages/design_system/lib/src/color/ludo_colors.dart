@@ -12,16 +12,12 @@ abstract final class LudoColors {
     Color(0xFFFF5A66),
   ];
 
-  /// Round a piece that can go, and round the yard of who is on turn.
-  static const chosen = Color(0xFFFFC94D);
-  static const chosenGlow = Color(0x66FFC94D);
+  /// Round the yard of who is on turn.
+  static const turn = Color(0xFFFFFFFF);
 
   /// Round a piece that would be sent back.
   static const danger = Color(0xFFFF3B4E);
   static const dangerGlow = Color(0x66FF3B4E);
-
-  /// The way there.
-  static const way = Color(0xE6FFF6DC);
 
   /// A place in a player's card for a piece that isn't home yet.
   static const waiting = Color(0x33FFFFFF);

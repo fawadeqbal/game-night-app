@@ -5,34 +5,31 @@ import 'package:gn_game_engines/gn_game_engines.dart';
 /// away from the player and [z] up. A piece there is [scale] times its size.
 typedef LudoSpot = ({double x, double y, double z, double scale});
 
+extension LudoLanding on LudoSpot {
+  /// The same place, not in the air.
+  LudoSpot get onBoard => (x: x, y: y, z: 0, scale: scale);
+}
+
 /// A piece: whose it is, and which.
 typedef LudoPieceId = ({int seat, int piece});
 
-/// Where everything is on a Ludo board. The pictures of the board are made by
-/// the same measures, in `tools/art/ludo`.
+/// Where everything is on a Ludo board, seen from straight above. The pictures
+/// of the board are made by the same measures, in `tools/art/ludo`.
 abstract final class LudoPlan {
-  /// What the picture of the board shows, in squares, and the part of it that
-  /// is the board without its shadow.
-  static const picture = Size(18, 17);
-  static const board = Rect.fromLTRB(.55, .62, 17.45, 15.74);
+  /// From the middle to the end of the board, and to the end of its picture,
+  /// which has its shadow too.
+  static const double half = 8.15;
+  static const double pictureHalf = 8.75;
 
-  /// The camera looks down at 30 degrees, with parallel lines.
-  static const _away = .8660254;
-  static const _up = .5;
+  /// How far up a piece in the air looks, and how much bigger.
+  static const _up = .4;
+  static const _nearer = .2;
 
-  /// How flat a circle on the board looks.
-  static const double flat = _away;
+  static double scaleOf(LudoSpot spot) => spot.scale * (1 + spot.z * _nearer);
 
-  /// How high the squares lie, and the hollows of the yards.
-  static const _onSquare = .16;
-  static const _inYard = .072;
-  static const double yardTop = .275;
-
-  /// Where a spot is in the picture.
-  static Offset at(double x, double y, double z) =>
-      Offset(x + 9, 8.2 - y * _away - z * _up);
-
-  static Offset of(LudoSpot spot) => at(spot.x, spot.y, spot.z);
+  /// Where a spot is, from the top left of the board.
+  static Offset of(LudoSpot spot) =>
+      Offset(half + spot.x, half - spot.y - spot.z * _up);
 
   /// The first corner's quarter of the way round, on a grid of 15 by 15 from
   /// the top left.
@@ -43,7 +40,7 @@ abstract final class LudoPlan {
 
   static const _yard = 4.5;
 
-  /// From the middle of a yard to its hollows.
+  /// From the middle of a yard to its places.
   static const _hollow = 1.02;
 
   /// The same place seen from another [corner], clockwise.
@@ -64,7 +61,7 @@ abstract final class LudoPlan {
         ? ((7, 13 - (step - LudoTrack.lastOnTrack - 1)), corner)
         : (_quarter[square % 13], square ~/ 13);
     final (x, y) = _turned(column - 7, 7.0 - row, from);
-    return (x: x, y: y, z: _onSquare, scale: 1);
+    return (x: x, y: y, z: 0, scale: 1);
   }
 
   static LudoSpot _inYardOf(int corner, int piece, int pieces) {
@@ -74,14 +71,14 @@ abstract final class LudoPlan {
     return (
       x: x + (at.isOdd ? _hollow : -_hollow),
       y: y + (at > 1 ? -_hollow : _hollow),
-      z: _inYard,
-      scale: 1,
+      z: 0,
+      scale: 1.25,
     );
   }
 
   static LudoSpot _homeOf(int corner, int at, int count) {
-    final (x, y) = _turned((at - (count - 1) / 2) * .62, -1.08, corner);
-    return (x: x, y: y, z: _onSquare, scale: .72);
+    final (x, y) = _turned((at - (count - 1) / 2) * .5, -1.13, corner);
+    return (x: x, y: y, z: 0, scale: .6);
   }
 
   /// How pieces on the same square stand, and how small.

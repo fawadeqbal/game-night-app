@@ -4,49 +4,31 @@ import 'package:gn_game_render/src/ludo/ludo_painters.dart';
 
 /// A piece of [corner] on its own, such as on its player's card.
 class LudoPiece extends StatelessWidget {
-  const LudoPiece(
-    this.corner, {
-    this.look = LudoLook.classic,
-    this.size = 20,
-    super.key,
-  });
+  const LudoPiece(this.corner, {this.size = 20, super.key});
 
   final int corner;
-  final LudoLook look;
-
-  /// How high it is.
   final double size;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    size: Size(size * .8, size),
-    painter: _PiecePainter(look, corner),
-  );
+  Widget build(BuildContext context) =>
+      CustomPaint(size: Size.square(size), painter: _PiecePainter(corner));
 }
 
 class _PiecePainter extends CustomPainter {
-  _PiecePainter(this.look, this.corner) : super(repaint: look.pieces);
+  _PiecePainter(this.corner) : super(repaint: LudoLook.pieces);
 
-  final LudoLook look;
   final int corner;
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (look.pieces.image case final pieces?) {
-      final unit = size.height / 1.5;
-      paintLudoPiece(
-        canvas,
-        pieces,
-        corner,
-        Offset(size.width / 2, 1.05 * unit),
-        unit,
-      );
+    if (LudoLook.pieces.image case final pieces?) {
+      canvas.scale(size.width);
+      paintLudoPiece(canvas, pieces, corner, const Offset(.5, .5), 1);
     }
   }
 
   @override
-  bool shouldRepaint(_PiecePainter old) =>
-      old.look != look || old.corner != corner;
+  bool shouldRepaint(_PiecePainter old) => old.corner != corner;
 }
 
 /// The whole board, small, for the rules.
@@ -57,7 +39,7 @@ class LudoPicture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-    size: Size(width, width * .9),
+    size: Size.square(width),
     painter: LudoBoardPainter(LudoLook.classic),
   );
 }
