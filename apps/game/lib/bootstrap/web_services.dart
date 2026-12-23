@@ -9,13 +9,13 @@ import 'package:game_night/bootstrap/live_services.dart';
 import 'package:game_night/bootstrap/old_web_app.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
 import 'package:game_night/bootstrap/phone_sharing.dart';
-import 'package:game_night/bootstrap/phone_voice.dart';
 import 'package:game_night/bootstrap/web_alerts.dart';
 import 'package:game_night/bootstrap/web_fonts.dart';
 import 'package:game_night/bootstrap/web_photo_picker.dart';
 import 'package:game_night/bootstrap/web_picture_files.dart';
 import 'package:game_night/bootstrap/web_session_store.dart';
 import 'package:game_night/bootstrap/web_sounds.dart';
+import 'package:game_night/bootstrap/web_voice.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -51,7 +51,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     // don't tell how long a picture took. The player can still choose all.
     isSmallPhone: defaultTargetPlatform == TargetPlatform.android,
     alertPhone: await WebAlerts.open(settings, crash),
-    voicePhone: const PhoneVoice(),
+    voicePhone: const WebVoice(),
     timeZone: () async => (await FlutterTimezone.getLocalTimezone()).identifier,
     facts: null,
     nearby: EveryWay(const []),

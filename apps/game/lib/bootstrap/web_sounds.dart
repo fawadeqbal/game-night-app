@@ -3,30 +3,18 @@ import 'dart:js_interop';
 
 import 'package:flutter/services.dart';
 import 'package:game_night/app/cues.dart';
+import 'package:game_night/bootstrap/web_touches.dart';
 import 'package:web/web.dart' as web;
 
 /// Short sounds through Web Audio, which starts them without a delay.
 final class WebSounds implements SoundPlayer {
-  /// Browsers stay silent until the first touch, so nothing is made before.
+  /// Browsers stay silent until the first touch, so nothing is made before. An
+  /// iPhone also stops it later, for a call or when voice takes the microphone.
   WebSounds() {
-    late final JSFunction wake;
-    wake = ((web.Event _) {
-      if (_audio.state == 'running') {
-        for (final touch in _touches) {
-          web.document.removeEventListener(touch, wake, _early);
-        }
-      } else {
-        _audio.resume();
-      }
-    }).toJS;
-    for (final touch in _touches) {
-      web.document.addEventListener(touch, wake, _early);
-    }
+    onEveryTouch(() {
+      if (_audio.state != 'running') _audio.resume().toDart.ignore();
+    });
   }
-
-  /// Safari on an iPhone counts the end of a touch only.
-  static const _touches = ['pointerdown', 'touchend', 'click', 'keydown'];
-  static final JSBoolean _early = true.toJS;
 
   /// A sound that took longer to get ready would come at the wrong moment.
   static const _tooLate = Duration(milliseconds: 300);
