@@ -39,6 +39,12 @@ flutter:
           weight: 800
         - asset: fonts/Nunito-900.ttf
           weight: 900
+    - family: NotoColorEmoji
+      fonts:
+        - asset: fonts/NotoColorEmoji-Game.ttf
+    - family: NotoSymbols
+      fonts:
+        - asset: fonts/NotoSymbols-Game.ttf
     - family: NotoNastaliqUrdu
       fonts:
         - asset: fonts/NotoNastaliqUrdu-400.ttf

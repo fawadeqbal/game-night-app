@@ -1,5 +1,6 @@
 import 'package:gn_design_system/src/board/page_backdrop.dart';
 import 'package:gn_design_system/src/match/lit_card.dart';
+import 'package:gn_design_system/src/theme/page_motion.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,14 +18,16 @@ class StepPage extends StatelessWidget {
       backgroundColor: const Color(0x00000000),
       body: SafeArea(
         minimum: const EdgeInsets.all(Space.x14),
-        child: Center(
-          child: SingleChildScrollView(
-            child: AnimatedSwitcher(
-              duration: Motion.of(context).glow,
-              child: SizedBox(
-                key: child.key,
-                width: LitCard.maxWidth,
-                child: child,
+        child: PageArrival(
+          child: Center(
+            child: SingleChildScrollView(
+              child: AnimatedSwitcher(
+                duration: Motion.of(context).glow,
+                child: SizedBox(
+                  key: child.key,
+                  width: LitCard.maxWidth,
+                  child: child,
+                ),
               ),
             ),
           ),

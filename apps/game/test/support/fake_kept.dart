@@ -40,6 +40,9 @@ final class FakeKept<T> implements Kept<T> {
   set value(T? value) => _copy.value = _at(value);
 
   @override
+  Copy<T>? get atHand => _copy.value;
+
+  @override
   Stream<Copy<T>?> watch() => _copy.watch();
 
   @override

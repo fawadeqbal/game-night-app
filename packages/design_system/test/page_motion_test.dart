@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_design_system/src/theme/page_motion.dart';
@@ -8,13 +10,14 @@ const _frame = Duration(milliseconds: 16);
 void main() {
   /// How much of the page with [word] shows, from 0 to 1.
   double shown(WidgetTester tester, String word) => tester
-      .widgetList<FadeTransition>(
-        find.ancestor(
-          of: find.text(word),
-          matching: find.byType(FadeTransition),
-        ),
+      .widgetList<Opacity>(
+        find.ancestor(of: find.text(word), matching: find.byType(Opacity)),
       )
-      .fold(1, (all, fade) => all * fade.opacity.value);
+      .fold(1, (all, fade) => all * fade.opacity);
+
+  /// How far what glides in the page with [word] is from its place.
+  double away(WidgetTester tester, String word) =>
+      tester.getTopLeft(find.text(word)).dx;
 
   Future<NavigatorState> open(
     WidgetTester tester, {
@@ -24,7 +27,11 @@ void main() {
     var pages = const <Page<void>>[
       SteadyPage(
         key: ValueKey(1),
-        child: Scaffold(body: Text('One')),
+        child: Scaffold(
+          body: PageArrival(
+            child: Align(alignment: Alignment.topLeft, child: Text('One')),
+          ),
+        ),
       ),
     ];
     late StateSetter change;
@@ -51,7 +58,11 @@ void main() {
         ...pages,
         const SteadyPage(
           key: ValueKey(2),
-          child: Scaffold(body: Text('Two')),
+          child: Scaffold(
+            body: PageArrival(
+              child: Align(alignment: Alignment.topLeft, child: Text('Two')),
+            ),
+          ),
         ),
       ],
     );
@@ -59,45 +70,52 @@ void main() {
     return navigator.currentState!;
   }
 
-  testWidgets('two pages never show through each other', (tester) async {
-    final navigator = await open(tester);
-    Future<void> watch() async {
-      for (var i = 0; i < 30; i++) {
-        final one = find.text('One').evaluate().isEmpty
-            ? 0.0
-            : shown(tester, 'One');
-        final two = find.text('Two').evaluate().isEmpty
-            ? 0.0
-            : shown(tester, 'Two');
-        expect(one < .35 || two < .35, isTrue, reason: '$one and $two');
-        await tester.pump(_frame);
-      }
+  testWidgets('the bar stands still while the page glides in', (tester) async {
+    final navigator = GlobalKey<NavigatorState>();
+    Widget page(String word) =>
+        GamePage(title: 'Title $word', onBack: () {}, child: Text(word));
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: navigator,
+        theme: GameTheme.build(Board.classic, Brightness.light),
+        home: page('one'),
+      ),
+    );
+    final bar = tester.getTopLeft(find.text('Title one'));
+    final rest = tester.getTopLeft(find.text('one'));
+    unawaited(
+      navigator.currentState!.push(
+        SteadyPage(child: page('two')).createRoute(navigator.currentContext!),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(_frame);
+    var glided = false;
+    while (tester.binding.hasScheduledFrame) {
+      expect(tester.getTopLeft(find.text('Title two')), bar);
+      expect(shown(tester, 'Title two'), 1);
+      glided |= tester.getTopLeft(find.text('two')).dx > rest.dx;
+      await tester.pump(_frame);
     }
+    expect(glided, isTrue);
+    expect(tester.getTopLeft(find.text('two')), rest);
+  });
 
-    await watch();
-    expect(shown(tester, 'Two'), 1);
+  testWidgets('going back shows the last page at once', (tester) async {
+    final navigator = await open(tester);
+    await tester.pumpAndSettle();
     navigator.pop();
     await tester.pump();
-    await watch();
+    await tester.pump(_frame);
+    expect(shown(tester, 'Two'), 0);
     expect(shown(tester, 'One'), 1);
+    expect(away(tester, 'One'), lessThan(0));
+    await tester.pumpAndSettle();
+    expect(away(tester, 'One'), 0);
     expect(find.text('Two'), findsNothing);
   });
 
-  testWidgets('going back begins at once', (tester) async {
-    final navigator = await open(tester);
-    await tester.pumpAndSettle();
-    navigator.pop();
-    await tester.pump();
-    for (var i = 0; i < 5; i++) {
-      await tester.pump(_frame);
-    }
-    expect(shown(tester, 'Two'), lessThan(.2));
-    await tester.pumpAndSettle();
-  });
-
-  testWidgets('a page uncovers slowly when two on top go at once', (
-    tester,
-  ) async {
+  testWidgets('a page glides back when two on top go at once', (tester) async {
     final pages = ValueNotifier(1);
     addTearDown(pages.dispose);
     await tester.pumpWidget(
@@ -111,7 +129,14 @@ void main() {
               for (var i = 1; i <= count; i++)
                 SteadyPage(
                   key: ValueKey(i),
-                  child: Scaffold(body: Text('Page $i')),
+                  child: Scaffold(
+                    body: PageArrival(
+                      child: Align(
+                        alignment: Alignment.topLeft,
+                        child: Text('Page $i'),
+                      ),
+                    ),
+                  ),
                 ),
             ],
           ),
@@ -126,19 +151,19 @@ void main() {
     await tester.pump();
     await tester.pump(_frame);
     await tester.pump(_frame);
-    expect(shown(tester, 'Page 1'), 0);
-    expect(shown(tester, 'Page 3'), greaterThan(.5));
-    await tester.pumpAndSettle();
     expect(shown(tester, 'Page 1'), 1);
+    expect(away(tester, 'Page 1'), lessThan(0));
+    await tester.pumpAndSettle();
+    expect(away(tester, 'Page 1'), 0);
     expect(find.text('Page 3'), findsNothing);
   });
 
   testWidgets('a page that takes long to build misses nothing', (tester) async {
     await open(tester);
     await tester.pump(const Duration(milliseconds: 250));
-    expect(shown(tester, 'Two'), lessThan(.1));
+    expect(away(tester, 'Two'), greaterThan(20));
     await tester.pumpAndSettle();
-    expect(shown(tester, 'Two'), 1);
+    expect(away(tester, 'Two'), 0);
   });
 
   testWidgets('the iPhone keeps its swipe from the edge', (tester) async {

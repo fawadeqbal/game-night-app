@@ -1,20 +1,40 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 
 /// Gets the Urdu letters, which `tool/web_build.py` keeps out of what a page
 /// loads first because they are the biggest files of all.
 ///
-/// Whoever reads Urdu waits for them. For others they come a little later:
-/// a friend's name can be in Urdu too.
+/// Whoever reads Urdu waits for them. For others they come a little later: a
+/// friend's name can be in Urdu too. All text is measured again then, so they
+/// wait for a moment in which no finger is on the screen.
 Future<void> prepareUrdu({required String? language}) async {
   const later = Duration(seconds: 4);
   final spoken = language ?? PlatformDispatcher.instance.locale.languageCode;
   if (spoken == 'ur') return _load();
-  Timer(later, () => unawaited(_load()));
+  Timer(later, () => _whenQuiet(() => unawaited(_load())));
+}
+
+/// Calls [then] once nothing was touched for a while.
+void _whenQuiet(VoidCallback then) {
+  const quiet = Duration(seconds: 2);
+  final touches = GestureBinding.instance.pointerRouter;
+  late Timer timer;
+  late void Function(PointerEvent) touched;
+  void done() {
+    touches.removeGlobalRoute(touched);
+    then();
+  }
+
+  touched = (_) {
+    timer.cancel();
+    timer = Timer(quiet, done);
+  };
+  timer = Timer(quiet, done);
+  touches.addGlobalRoute(touched);
 }
 
 Future<void> _load() async {
@@ -31,26 +51,4 @@ Future<void> _load() async {
     // The browser's own Urdu letters do until the next time.
     debugPrint('No Urdu letters: $error');
   }
-}
-
-/// The small pictures in the game's own words and prices. The rest of them
-/// come when someone uses one in a chat.
-const _pictures =
-    '⏰☕⚓⚔⚙⚠⚡✅✓✨➕⭐🌆🌋🌹🍀🎁🎉🎟🎮🎯🎰🎲🏅🏆🏛🏮🏰🐉🐍👏👑👾💌💎💠💥💯'
-    '💰📅📣📦🔄🔊🔔🔥😂😎😡😤😭😮🙇🙈🙏🚀🛍🛒🛠🛡🤝🤣🤩🥇🥈🥉🦁🦅🧊🧰🪙🪜';
-
-/// Gets [_pictures] while the player looks at the first page. A browser has
-/// them in pieces, and with each piece that comes everything on the screen is
-/// measured again, so they had better not come while a page opens.
-void prepareEmoji() {
-  const later = Duration(milliseconds: 1500);
-  Timer(later, () {
-    // Measuring them is what makes the engine ask for them.
-    TextPainter(
-        text: const TextSpan(text: _pictures),
-        textDirection: TextDirection.ltr,
-      )
-      ..layout()
-      ..dispose();
-  });
 }

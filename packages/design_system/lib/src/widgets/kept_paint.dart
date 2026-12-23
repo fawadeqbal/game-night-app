@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/looks/look_art.dart';
 
@@ -55,7 +57,7 @@ class _KeptPainter extends CustomPainter {
     required this.reach,
     required this.sharpness,
     this.art,
-  }) : super(repaint: art);
+  }) : super(repaint: Listenable.merge([art, KeptPictures.instance]));
 
   final Object id;
   final CustomPainter painter;
@@ -65,18 +67,12 @@ class _KeptPainter extends CustomPainter {
   /// Pixels to the point.
   final double sharpness;
 
-  /// About two lockers full.
-  static const _most = 96;
-  static final _kept = <Object, ui.Image>{};
-
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final key = (id, size, reach, sharpness, art?.isLoaded);
-    // Taken out and put back: the one that wasn't used for longest is first.
-    final image = _kept.remove(key) ?? _draw(size);
-    _kept[key] = image;
-    if (_kept.length > _most) _kept.remove(_kept.keys.first)!.dispose();
+    final image = KeptPictures.instance.of(key, () => _draw(size));
+    if (image == null) return painter.paint(canvas, size);
     canvas.drawImageRect(
       image,
       Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
@@ -104,4 +100,61 @@ class _KeptPainter extends CustomPainter {
   @override
   bool shouldRepaint(_KeptPainter old) =>
       old.id != id || old.reach != reach || old.sharpness != sharpness;
+}
+
+/// The pictures of every [KeptPaint].
+///
+/// To make one, most phones and browsers need no time. The engine that Safari
+/// and Firefox get reads each back from the graphics chip and stands still
+/// meanwhile, so a page full of them would open late. There they are made one
+/// by one once the page is open, and until then each is drawn as it is.
+final class KeptPictures extends ChangeNotifier {
+  @visibleForTesting
+  KeptPictures({required this.isSlow});
+
+  static final instance = KeptPictures(
+    isSlow: kIsWeb && !const bool.fromEnvironment('dart.tool.dart2wasm'),
+  );
+
+  final bool isSlow;
+
+  /// About two lockers full.
+  static const _most = 96;
+
+  /// Longer than a page takes to open.
+  static const _wait = Duration(milliseconds: 600);
+  static const _pause = Duration(milliseconds: 40);
+
+  final _kept = <Object, ui.Image>{};
+  final _wanted = <Object, ui.Image Function()>{};
+  Timer? _next;
+
+  /// The picture called [key], or null when it comes later.
+  ui.Image? of(Object key, ui.Image Function() draw) {
+    // Taken out and put back: the one that wasn't used for longest is first.
+    final image = _kept.remove(key);
+    if (image != null) return _kept[key] = image;
+    if (!isSlow) return _keep(key, draw());
+    _wanted[key] = draw;
+    _next?.cancel();
+    _next = Timer(_wait, _make);
+    return null;
+  }
+
+  ui.Image _keep(Object key, ui.Image image) {
+    _kept[key] = image;
+    if (_kept.length > _most) _kept.remove(_kept.keys.first)!.dispose();
+    return image;
+  }
+
+  void _make() {
+    final key = _wanted.keys.first;
+    _keep(key, _wanted.remove(key)!());
+    if (_wanted.isNotEmpty) {
+      _next = Timer(_pause, _make);
+    } else {
+      _next = null;
+      notifyListeners();
+    }
+  }
 }

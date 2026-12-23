@@ -38,7 +38,7 @@ class HomeScreen extends ConsumerWidget {
         child: PageBackdrop(
           child: Column(
             children: [
-              const _TopRow(),
+              const RepaintBoundary(child: _TopRow()),
               Expanded(
                 child: SafeArea(
                   top: false,
@@ -52,7 +52,9 @@ class HomeScreen extends ConsumerWidget {
                       constraints: BoxConstraints(
                         maxWidth: isWide ? _maxWidthWide : _maxWidth,
                       ),
-                      child: isWide ? const _WideBody() : const _TallBody(),
+                      child: PageArrival(
+                        child: isWide ? const _WideBody() : const _TallBody(),
+                      ),
                     ),
                   ),
                 ),

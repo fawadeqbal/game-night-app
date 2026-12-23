@@ -66,7 +66,15 @@ class _LongColumnState extends State<LongColumn> {
   /// How far below the screen there is always something, in screens.
   static const _ahead = 1.0;
 
-  late int _made = widget.isWhole ? math.max(2, widget.step) : widget.step;
+  /// Parts of a page that about fill a phone, so none is seen to come later.
+  static const _first = 4;
+
+  late int _made = widget.isWhole ? math.max(_begin, widget.step) : widget.step;
+
+  /// A page inside a part of another begins with one: the parts above it fill
+  /// the phone already.
+  int get _begin =>
+      context.findAncestorStateOfType<_LongColumnState>() == null ? _first : 1;
   ScrollPosition? _position;
 
   /// How the page they are on comes in.
