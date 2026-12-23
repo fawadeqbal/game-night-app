@@ -10,6 +10,9 @@ const PATIENCE = 2500;
 const root = new URL('./', self.location).href;
 const isForGood = (url) => ['v/', 'engine/', 'db/'].some((folder) => url.startsWith(root + folder));
 
+// The admin panel and the files of the old web app share the address with the game.
+const isGame = (url) => [root, root + 'index.html'].includes(url.split(/[?#]/)[0]);
+
 self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', (event) => event.waitUntil((async () => {
@@ -33,10 +36,15 @@ async function tidy() {
   }
 }
 
+// The web app that was at this address before kept its files under these names.
+self.addEventListener('activate', (event) => event.waitUntil((async () => {
+  for (const name of await caches.keys()) if (/^gn-v\d+$/.test(name)) await caches.delete(name);
+})()));
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || request.headers.has('range')) return;
-  if (request.mode === 'navigate' && request.url.startsWith(root)) {
+  if (request.mode === 'navigate' && isGame(request.url)) {
     event.respondWith(page(request));
   } else if (isForGood(request.url)) {
     event.respondWith(file(request));
@@ -69,7 +77,8 @@ self.addEventListener('push', (event) => event.waitUntil((async () => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const { go } = event.notification.data;
+  // One from the old web app has its whole address.
+  const { url = '', go = url.slice(url.indexOf('#')) || '#/' } = event.notification.data ?? {};
   event.waitUntil((async () => {
     const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const page = open.find((one) => one.url.startsWith(root));

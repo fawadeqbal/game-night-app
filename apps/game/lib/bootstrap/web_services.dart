@@ -3,6 +3,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/bootstrap/live_services.dart';
+import 'package:game_night/bootstrap/old_web_app.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
 import 'package:game_night/bootstrap/phone_sharing.dart';
 import 'package:game_night/bootstrap/phone_voice.dart';
@@ -18,6 +19,7 @@ import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_nearby/gn_nearby.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
+import 'package:web/web.dart' as web;
 
 /// Everything a browser brings to the app. It can't find phones nearby or
 /// scan codes, so the screens leave those out.
@@ -29,17 +31,20 @@ Future<Services> liveServices(CrashReporter crash) async {
     _openDatabase(crash),
     PhoneConnectivity.create(),
   ).wait;
+  final settings = SettingsStore(database);
+  await _moveIn(settings, crash);
+  final config = BackendConfig.fromEnvironment();
   final services = await servicesOver(
-    BackendConfig.fromEnvironment(),
+    config,
     database: database,
-    sessions: const WebSessionStore(),
+    sessions: WebSessionStore(config),
     connectivity: connectivity,
     sharing: const PhoneSharing(),
     sounds: WebSounds(),
     photos: WebPhotoPicker(),
     pictures: WebPictureFiles(),
     isInBrowser: true,
-    alertPhone: await WebAlerts.open(SettingsStore(database), crash),
+    alertPhone: await WebAlerts.open(settings, crash),
     voicePhone: const PhoneVoice(),
     timeZone: () async => (await FlutterTimezone.getLocalTimezone()).identifier,
     facts: null,
@@ -50,6 +55,16 @@ Future<Services> liveServices(CrashReporter crash) async {
   );
   await prepareUrdu(language: services.saved['language']);
   return services;
+}
+
+/// The app also opens without the choices made in the web app before it.
+Future<void> _moveIn(LocalSettings settings, CrashReporter crash) async {
+  try {
+    await OldWebApp((key) => web.window.localStorage.getItem(key))
+        .moveInto(settings);
+  } on Object catch (error, stack) {
+    await crash.record(error, stack);
+  }
 }
 
 /// A browser that keeps nothing, such as in a private window, still gets to

@@ -33,13 +33,15 @@ tool/local_supabase.sh                 # local backend for the dev flavor
 cd apps/game && flutter run --dart-define-from-file=../../env/dev.json
 ```
 
-The app also builds for a browser, as a test on an address of its own:
+The app also builds for a browser, where it is the game at gamenight.fawadiqbal.dev:
 
 ```
 python3 tool/web_build.py --env env/prod.json   # apps/game/build/web, ready to put online
 ```
 
-A browser can't find phones nearby or scan codes, so those are left out there. Vercel builds the test from `main` with `tool/vercel_build.sh`. Anywhere else, serve the folder with the headers in its `vercel.json`: they let Chrome draw on a thread of its own and keep files for good.
+A browser can't find phones nearby or scan codes, so those are left out there. Vercel builds it from `main` with `tool/vercel_build.sh` (project `game-night-web-test`, also at https://game-night-web-test.vercel.app). Anywhere else, serve the folder with the headers in its `vercel.json`: they let Chrome draw on a thread of its own and keep files for good.
+
+The web app that was at the address before is the Vercel project `game-night-classic`, built from `main` of ludo-game. What this app has no file for comes from there (`rewrites` in `vercel.json`): the admin panel at `/admin/`, the logo in sign-in emails and the offline page. Players keep their sign-in, settings and notifications (`old_web_app.dart`). To go back, move the domain to `game-night-classic` in Vercel.
 
 Never commit keys: `env/*.json` is git-ignored.
 

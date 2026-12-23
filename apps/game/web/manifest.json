@@ -1,5 +1,6 @@
 {
-  "name": "Game Night (test)",
+  "id": "./",
+  "name": "Game Night",
   "short_name": "Game Night",
   "description": "Play dice games with friends online.",
   "start_url": "./",
