@@ -255,8 +255,9 @@ class GamePage extends StatelessWidget {
                       children: [
                         Expanded(child: content),
                         Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: padding.left - Space.x2,
+                          padding: EdgeInsets.only(
+                            left: padding.left - Space.x2,
+                            right: padding.right - Space.x2,
                           ),
                           child: ConstrainedBox(
                             constraints: BoxConstraints(maxWidth: maxWidth),
