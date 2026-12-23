@@ -1,4 +1,6 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/services.dart';
 import 'package:game_night/features/auth/perks.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/screen_names.dart';
@@ -41,13 +43,13 @@ class GuestGateScreen extends StatelessWidget {
 
 /// Something that needs a connection, opened without one, and the games that
 /// don't. The screen opens by itself once the phone is back online.
-class NeedsOnlineScreen extends StatelessWidget {
+class NeedsOnlineScreen extends ConsumerWidget {
   const NeedsOnlineScreen(this.screen, {super.key});
 
   final AppScreen screen;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
     void open(AppScreen screen) => AppNavigation.of(context).open(screen.path);
     return ClosedScreen(
@@ -66,12 +68,13 @@ class NeedsOnlineScreen extends StatelessWidget {
           fullWidth: true,
           onPressed: () => open(AppScreen.offline),
         ),
-        GameButton(
-          label: words.titleNearby,
-          kind: GameButtonKind.secondary,
-          fullWidth: true,
-          onPressed: () => open(AppScreen.nearby),
-        ),
+        if (!ref.watch(servicesProvider).isInBrowser)
+          GameButton(
+            label: words.titleNearby,
+            kind: GameButtonKind.secondary,
+            fullWidth: true,
+            onPressed: () => open(AppScreen.nearby),
+          ),
       ],
     );
   }

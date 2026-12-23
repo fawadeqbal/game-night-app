@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/submitting.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/alerts/alerts_sheet.dart';
 import 'package:game_night/features/tournaments/cup_session.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -33,12 +34,14 @@ class _CupInvitationState extends ConsumerState<CupInvitation> with Submitting {
   Future<void> _join() async {
     final words = AppLocalizations.of(context);
     final toasts = ref.read(toastsProvider.notifier);
+    final navigator = Navigator.of(context);
     final isIn = await submit(ref.read(cupProvider(_cup.code).notifier).join);
     if (!isIn) return;
     toasts.show(
       _cup.fee > 0 ? words.cupPaid(_number(_cup.fee)) : words.cupYoureIn,
       ToastKind.ok,
     );
+    offerAlerts(navigator, isForMatch: true);
   }
 
   static String _number(int coins) =>

@@ -1,0 +1,89 @@
+// Keeps the app in the browser, so it opens without a connection.
+// `tool/web_build.py` fills in the two folders of this build. Their files never
+// change, so what is kept is never asked for again.
+const FILES = '__FILES__';
+const ENGINE = '__ENGINE__';
+const KEPT = 'game-night-files';
+const PAGE = 'game-night-page';
+const PATIENCE = 2500;
+
+const root = new URL('./', self.location).href;
+const isForGood = (url) => ['v/', 'engine/', 'db/'].some((folder) => url.startsWith(root + folder));
+
+self.addEventListener('install', () => self.skipWaiting());
+
+self.addEventListener('activate', (event) => event.waitUntil((async () => {
+  // The build before this one may still be open in another tab, but it has
+  // loaded all it needs to go on.
+  const kept = await caches.open(KEPT);
+  for (const request of await kept.keys()) {
+    const isCurrent = [FILES, ENGINE, 'db/'].some((folder) => request.url.startsWith(root + folder));
+    if (!isCurrent) await kept.delete(request);
+  }
+  await self.clients.claim();
+})()));
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET' || request.headers.has('range')) return;
+  if (request.mode === 'navigate' && request.url.startsWith(root)) {
+    event.respondWith(page(request));
+  } else if (isForGood(request.url)) {
+    event.respondWith(file(request));
+  }
+});
+
+// What `send-push` of the server sends: a title, a body, an address in the game
+// and a tag, so a newer one takes the place of the last about the same thing.
+self.addEventListener('push', (event) => event.waitUntil((async () => {
+  let said = {};
+  try { said = event.data.json(); } catch { /* Something must show anyway. */ }
+  const tag = said.tag || 'gn';
+  const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  // Whoever has the game open sees that it is their turn.
+  if (tag.startsWith('turn:') && open.some((page) => page.visibilityState === 'visible')) return;
+  await self.registration.showNotification(said.title || 'Game Night', {
+    body: said.body || '',
+    tag,
+    renotify: true,
+    icon: 'icons/icon-192.png',
+    data: { go: said.url || '#/' },
+  });
+})()));
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const { go } = event.notification.data;
+  event.waitUntil((async () => {
+    const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const page = open.find((one) => one.url.startsWith(root));
+    if (!page) return self.clients.openWindow(new URL(go, root).href);
+    page.postMessage({ go });
+    return page.focus();
+  })());
+});
+
+async function file(request) {
+  const kept = await caches.open(KEPT);
+  const found = await kept.match(request.url);
+  if (found) return found;
+  const answer = await fetch(request);
+  if (answer.status === 200) {
+    // A full disk must not stop the game.
+    kept.put(request.url, answer.clone()).catch(() => {});
+  }
+  return answer;
+}
+
+// The newest page, or the last one when the connection is slow or gone.
+async function page(request) {
+  const pages = await caches.open(PAGE);
+  const last = await pages.match(root);
+  const fresh = fetch(request).then((answer) => {
+    if (answer.ok) pages.put(root, answer.clone()).catch(() => {});
+    return answer;
+  });
+  if (!last) return fresh;
+  const slow = new Promise((done) => setTimeout(done, PATIENCE, last.clone()));
+  return Promise.race([fresh.catch(() => last), slow]);
+}

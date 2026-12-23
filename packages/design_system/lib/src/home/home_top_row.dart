@@ -1,10 +1,14 @@
+import 'dart:math' as math;
+
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/icons/game_icon.dart';
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/chips.dart';
+import 'package:gn_design_system/src/widgets/count_badge.dart';
 import 'package:gn_design_system/src/widgets/currency_icons.dart';
 import 'package:gn_design_system/src/widgets/game_avatar.dart';
 import 'package:gn_design_system/src/widgets/inset_highlight.dart';
@@ -20,11 +24,13 @@ class HomeTopRow extends StatelessWidget {
     required this.player,
     required this.menu,
     this.wallet,
+    this.bell,
     super.key,
   });
 
   final Widget player;
   final Widget? wallet;
+  final Widget? bell;
   final Widget menu;
 
   @override
@@ -52,6 +58,10 @@ class HomeTopRow extends StatelessWidget {
             if (wallet != null) ...[
               wallet!,
               SizedBox(width: (isPhone ? Space.x6 : Space.x8) - _reach),
+            ],
+            if (bell != null) ...[
+              bell!,
+              SizedBox(width: (isPhone ? Space.x6 : Space.x8) - 2 * _reach),
             ],
             menu,
           ],
@@ -151,18 +161,30 @@ class PlayerChip extends StatelessWidget {
         ).copyWith(color: GameColors.onFelt),
       ),
       if (levelLabel case final level?)
-        Row(
-          spacing: Space.x6,
-          children: [
-            LevelTag(level, isSmall: true),
-            Expanded(
-              child: XpBar(
-                progress: progress,
-                height: 5,
-                maxWidth: double.infinity,
+        // Next to a full wallet and the bell, there may not be room for all of
+        // the level.
+        LayoutBuilder(
+          builder: (context, room) => Row(
+            spacing: Space.x6,
+            children: [
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: math.max(0, room.maxWidth - Space.x6),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: LevelTag(level, isSmall: true),
+                ),
               ),
-            ),
-          ],
+              Expanded(
+                child: XpBar(
+                  progress: progress,
+                  height: 5,
+                  maxWidth: double.infinity,
+                ),
+              ),
+            ],
+          ),
         ),
     ],
   );
@@ -224,6 +246,47 @@ class WalletButton extends StatelessWidget {
       ),
     );
   }
+}
+
+/// `.tbtn.bell`: the way to the inbox, with how many lines are unread.
+class BellButton extends StatelessWidget {
+  const BellButton({
+    required this.label,
+    required this.count,
+    required this.onPressed,
+    super.key,
+  });
+
+  /// Read out, with the count.
+  final String label;
+  final int count;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      _TopButton(
+        label: label,
+        onPressed: onPressed,
+        depth: .4,
+        padding: Space.x10,
+        sideReach: _reach,
+        child: const GameIcon(
+          GameIcons.bell,
+          size: 22,
+          color: GameColors.onFelt,
+        ),
+      ),
+      if (count > 0)
+        PositionedDirectional(
+          top: _reach + 2,
+          end: 2,
+          child: IgnorePointer(
+            child: ExcludeSemantics(child: CountBadge.bell(count: count)),
+          ),
+        ),
+    ],
+  );
 }
 
 /// `.tbtn.mnu`: opens the menu. The dot says something in it waits.

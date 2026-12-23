@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/app/alert_phone.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -217,6 +218,42 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  });
+
+  group('notifications', () {
+    final offer = find.text('Never miss your turn');
+
+    testWidgets('are offered once the results were read', (tester) async {
+      fakes.alertPhone.access = AlertAccess.askable;
+      await finish(tester);
+      expect(offer, findsNothing);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pump(const Duration(seconds: 1));
+      expect(offer, findsOne);
+      await tester.tap(find.text('Not now'));
+      await tester.pump(const Duration(seconds: 1));
+      expect(offer, findsNothing);
+      expect(fakes.alertPhone.asked, 0);
+      expect(fakes.settings.values['alerts_offers'], startsWith('1 '));
+    });
+
+    testWidgets('are not again within three days', (tester) async {
+      fakes.alertPhone.access = AlertAccess.askable;
+      final yesterday = now().subtract(const Duration(days: 1));
+      fakes.settings.values['alerts_offers'] =
+          '1 ${yesterday.millisecondsSinceEpoch}';
+      await finish(tester);
+      await tester.pump(const Duration(seconds: 6));
+      expect(offer, findsNothing);
+    });
+
+    testWidgets('are not once switched off', (tester) async {
+      fakes.alertPhone.access = AlertAccess.askable;
+      fakes.settings.values['alerts_for'] = 'off';
+      await finish(tester);
+      await tester.pump(const Duration(seconds: 6));
+      expect(offer, findsNothing);
+    });
   });
 
   group('the result', () {

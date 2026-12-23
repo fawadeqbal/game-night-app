@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <title>Game Night</title>
+  <meta name="description" content="Play dice games with friends online.">
+  <!-- The app keeps clear of notches itself, with SafeArea. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Only a test. The website people should find is the other one. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#9b1b2e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Game Night">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <!-- The first question to the server then goes out a few round trips sooner. -->
+  <link rel="preconnect" href="__SERVER__" crossorigin>
+  <style>
+    html, body { height: 100%; margin: 0; background: #9b1b2e; overscroll-behavior: none; }
+    #opening { position: fixed; inset: 0; display: grid; place-items: center; }
+    #opening img { width: 112px; height: 112px; animation: breathe 1.4s ease-in-out infinite alternate; }
+    #opening p { position: absolute; top: calc(50% + 80px); margin: 0 24px; color: #fff; font: 600 16px/1.5 system-ui, sans-serif; text-align: center; }
+    @keyframes breathe { to { transform: scale(1.08); } }
+    @media (prefers-reduced-motion: reduce) { #opening img { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="opening"><img src="icons/favicon.svg" alt="Game Night"><p role="status" hidden></p></div>
+  <script>
+    {{flutter_js}}
+    {{flutter_build_config}}
+    (() => {
+      // `tool/web_build.py` puts every build in a folder of its own, so files
+      // can stay in the browser for good, and fills these in.
+      const files = '__FILES__', engine = '__ENGINE__', warm = __WARM__;
+      const opening = document.getElementById('opening');
+      const say = (text) => {
+        const line = opening.querySelector('p');
+        line.textContent = text;
+        line.hidden = false;
+      };
+      addEventListener('flutter-first-frame', () => opening.remove(), { once: true });
+      _flutter.loader.load({
+        config: { entrypointBaseUrl: files, assetBase: files, canvasKitBaseUrl: engine },
+      }).catch((error) => {
+        console.error(error);
+        say('Game Night could not open. Check your connection and reload the page.');
+      });
+      // What the app asks for once it runs. Getting it now saves a wait then.
+      // Flutter gives Chrome and Edge the WebAssembly build, after a small file
+      // that comes with it.
+      const isChrome = navigator.vendor === 'Google Inc.' || navigator.userAgent.includes('Edg/');
+      if (isChrome && _flutter.supportsDart2Wasm) fetch(files + 'main.dart.wasm').catch(() => {});
+      for (const file of warm) fetch(file, { priority: file.startsWith('db/') ? 'low' : 'auto' }).catch(() => {});
+      // Opens the app without a connection, and at once the next time.
+      if ('serviceWorker' in navigator) {
+        addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+      }
+    })();
+  </script>
+</body>
+</html>

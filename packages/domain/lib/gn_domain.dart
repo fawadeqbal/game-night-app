@@ -5,6 +5,7 @@ export 'src/account/account.dart';
 export 'src/account/auth_repository.dart';
 export 'src/account/help_page.dart';
 export 'src/account/player_name.dart';
+export 'src/alerts/alerts_repository.dart';
 export 'src/config/app_config.dart';
 export 'src/config/coin_tables.dart';
 export 'src/devices/device_facts.dart';

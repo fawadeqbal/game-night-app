@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -12,6 +13,22 @@ val keyProperties =
         val file = rootProject.file("key.properties")
         if (file.exists()) file.inputStream().use { load(it) }
     }
+// The settings of env/*.json, as Flutter hands them over.
+val buildSettings =
+    (project.findProperty("dart-defines") as String?).orEmpty().split(",").filter { it.isNotEmpty() }
+        .map { String(Base64.getDecoder().decode(it)).split("=", limit = 2) }
+        .associate { (name, value) -> name to value }
+
+// What google-services.json would say. Android starts Firebase with it when a
+// notification comes in while the game is closed.
+val firebaseSettings =
+    mapOf(
+        "google_app_id" to "FIREBASE_ANDROID_APP_ID",
+        "google_api_key" to "FIREBASE_API_KEY",
+        "gcm_defaultSenderId" to "FIREBASE_SENDER_ID",
+        "project_id" to "FIREBASE_PROJECT_ID",
+    ).mapValues { (_, name) -> buildSettings[name].orEmpty() }
+val hasFirebase = firebaseSettings.values.all { it.isNotEmpty() }
 val hasReleaseKey = keyProperties.getProperty("storeFile") != null
 
 // For an APK that people download by themselves. A store sends each phone only
@@ -28,7 +45,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    buildFeatures {
+        resValues = true
+    }
+
     defaultConfig {
+        if (hasFirebase) firebaseSettings.forEach { (name, value) -> resValue("string", name, value) }
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "dev.fawadiqbal.game_night"
         // You can update the following values to match your application needs.

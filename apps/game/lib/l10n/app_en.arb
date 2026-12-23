@@ -6961,6 +6961,34 @@
   "qrNearbyNote": "Your friend taps Scan a QR code in Play nearby and points at it. No internet needed.",
   "nearbyFinding": "Looking for that table…",
   "earlierInRoom": "Earlier games in this room",
+  "alertsTurnOn": "Turn on notifications",
+  "alertsTurnOnShort": "Turn on",
+  "alertsTurningOn": "Turning on…",
+  "alertsNeverMiss": "Never miss your turn",
+  "alertsMatchReady": "Know when your match is ready",
+  "alertsLead": "Your phone tells you these, even when the game is closed:",
+  "alertsTurn": "It's your turn in a game",
+  "alertsInvite": "A friend invites you to play",
+  "alertsMatch": "Your tournament match is ready",
+  "alertsLater": "You can change this any time in Settings.",
+  "alertsOn": "Notifications are on. We'll tell you when it's your turn.",
+  "alertsOff": "Notifications are off.",
+  "alertsStayOff": "Notifications stay off. You can turn them on later in Settings.",
+  "alertsBlocked": "Notifications are blocked for Game Night. Allow them for this site in your browser's settings.",
+  "alertsBlockedPhone": "Notifications are blocked for Game Night. Allow them in your phone's settings.",
+  "bellLabel": "{count, plural, =0{Notifications} other{Notifications, {count} unread}}",
+  "@bellLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alertsNote": "Your turn, invites and tournament matches, even when the game is closed. Signing out stops them on this device.",
+  "alertsCard": "Get these on your phone too, even when the game is closed.",
+  "alertsInstallTitle": "Get notifications on your iPhone",
+  "alertsInstall": "iPhone sends notifications to installed apps only. Tap Share, then Add to Home Screen. Open Game Night from there, sign in, and turn on notifications in Settings.",
+  "alertsGotIt": "Got it",
   "widgetDayStreak": "{n, plural, one{day streak} other{day streak}}",
   "@widgetDayStreak": {
     "placeholders": {

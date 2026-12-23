@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/app/alert_phone.dart';
 import 'package:game_night/app/code_scanner.dart';
 import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/home_widgets.dart';
@@ -27,6 +28,8 @@ final class Services {
     required this.store,
     required this.online,
     required this.devices,
+    required this.alerts,
+    required this.alertPhone,
     required this.matchmaking,
     required this.rooms,
     required this.roomChannels,
@@ -54,6 +57,7 @@ final class Services {
     this.homeWidgets = const NoHomeWidgets(),
     this.saved = const {},
     this.isSmallPhone = false,
+    this.isInBrowser = false,
     this.clock = const SystemClock(),
   });
 
@@ -68,6 +72,10 @@ final class Services {
   final StoreRepository store;
   final OnlineRepository online;
   final DevicesRepository devices;
+  final AlertsRepository alerts;
+
+  /// Notifications while the game is closed, as this phone allows them.
+  final AlertPhone alertPhone;
   final MatchmakingRepository matchmaking;
   final RoomsRepository rooms;
   final RoomChannels roomChannels;
@@ -106,6 +114,10 @@ final class Services {
 
   /// With little memory: it starts with less to draw.
   final bool isSmallPhone;
+
+  /// Without what only an installed app can do: finding phones nearby and
+  /// scanning codes.
+  final bool isInBrowser;
   final SoundPlayer sounds;
   final PhotoPicker photos;
   final PictureFiles pictures;

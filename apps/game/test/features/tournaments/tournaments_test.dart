@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/app/alert_phone.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -90,6 +91,28 @@ void main() {
       await tester.pumpAndSettle();
       expect(fakes.tournaments.asked, ['join CUP234']);
       expect(app.path.last, '/t/CUP234');
+    });
+
+    testWidgets('offers notifications over the one just joined', (
+      tester,
+    ) async {
+      fakes.alertPhone.access = AlertAccess.askable;
+      fakes.tournaments.public.value = [
+        cupInList(
+          sampleCup(hostId: 'sara', name: 'Open cup'),
+          joined: false,
+          hostName: 'Sara',
+        ),
+      ];
+      final app = await start(tester, '/tournaments');
+      await tester.tap(find.text('Join'));
+      await tester.pumpAndSettle();
+      expect(app.path.last, '/t/CUP234');
+      expect(find.text('Know when your match is ready'), findsOne);
+      await tester.tap(find.text('Turn on notifications'));
+      await tester.pumpAndSettle();
+      expect(fakes.alerts.told, ['save']);
+      expect(find.text('Know when your match is ready'), findsNothing);
     });
 
     testWidgets('shows one that costs coins before joining', (tester) async {

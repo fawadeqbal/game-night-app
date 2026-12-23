@@ -185,17 +185,17 @@ void main() {
     tearDown(() => folder.deleteSync(recursive: true));
 
     test('keeps what was saved', () async {
-      final first = await LocalDatabase.open(file);
+      final first = await LocalDatabase.open(file.path);
       await SettingsStore(first).set('board', 'emerald');
       await first.close();
-      final second = await LocalDatabase.open(file);
+      final second = await LocalDatabase.open(file.path);
       expect(await SettingsStore(second).all(), {'board': 'emerald'});
       await second.close();
     });
 
     test('starts again when it is damaged', () async {
       file.writeAsStringSync('not a database ' * 500);
-      final opened = await LocalDatabase.open(file);
+      final opened = await LocalDatabase.open(file.path);
       await SettingsStore(opened).set('board', 'emerald');
       expect(await SettingsStore(opened).all(), hasLength(1));
       await opened.close();

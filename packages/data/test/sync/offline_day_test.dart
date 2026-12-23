@@ -66,7 +66,7 @@ final class _Run {
   }) async {
     final run = _Run._(
       server,
-      await LocalDatabase.open(file),
+      await LocalDatabase.open(file.path),
       sessions,
       FakeConnectivity()..isOnline = online,
     );

@@ -6,6 +6,7 @@ import 'package:game_night/app/game_looks.dart';
 import 'package:game_night/app/leaving.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/alerts/alerts_sheet.dart';
 import 'package:game_night/features/tournaments/cup_parts.dart';
 import 'package:game_night/features/tournaments/tournament_copies.dart';
 import 'package:game_night/l10n/game_names.dart';
@@ -206,6 +207,7 @@ class _JoinCupState extends ConsumerState<_JoinCup> {
     setState(() => _isBusy = true);
     final toasts = ref.read(toastsProvider.notifier);
     final open = ref.read(openCupsProvider.notifier);
+    final navigator = Navigator.of(context);
     final result = await ref
         .read(servicesProvider)
         .tournaments
@@ -218,6 +220,10 @@ class _JoinCupState extends ConsumerState<_JoinCup> {
       return unawaited(open.refresh());
     }
     widget.onOpen();
+    // Over the tournament, which opens first.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => offerAlerts(navigator, isForMatch: true),
+    );
   }
 
   @override

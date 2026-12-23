@@ -1,5 +1,7 @@
 package dev.fawadiqbal.game_night
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.os.Build
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
@@ -16,6 +18,14 @@ class MainActivity : FlutterActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         useSmoothestScreen()
+        nameNotifications()
+    }
+
+    /** What the phone's settings call them. Made again at each start, for another language. */
+    private fun nameNotifications() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val game = NotificationChannel("game", getString(R.string.channel_game), NotificationManager.IMPORTANCE_HIGH)
+        getSystemService(NotificationManager::class.java).createNotificationChannel(game)
     }
 
     /** Some phones keep apps at 60 pictures a second on a screen that can show 90 or 120, unless asked. */

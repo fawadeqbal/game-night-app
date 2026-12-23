@@ -1,0 +1,187 @@
+import 'dart:async';
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_core_platform_interface/test.dart';
+import 'package:firebase_messaging_platform_interface/firebase_messaging_platform_interface.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/app/alert_phone.dart';
+import 'package:game_night/bootstrap/phone_alerts.dart';
+import 'package:gn_core/gn_core.dart';
+import 'package:gn_domain/gn_domain.dart';
+
+void main() {
+  late _Firebase firebase;
+  late _Settings settings;
+
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    setupFirebaseCoreMocks();
+    await Firebase.initializeApp();
+    // The app keeps the first one it gets.
+    FirebaseMessagingPlatform.instance = firebase = _Firebase();
+  });
+  setUp(() {
+    firebase.reset();
+    settings = _Settings();
+  });
+  tearDown(() => debugDefaultTargetPlatformOverride = null);
+
+  Future<AlertPhone> open() => PhoneAlerts.open(settings);
+
+  test('asks, and says where Firebase finds this phone', () async {
+    final phone = await open();
+    expect(phone.access, AlertAccess.askable);
+    expect(await phone.address(), isNull);
+    expect(firebase.asked, 0);
+
+    final result = await phone.turnOn();
+    final address = (result as Ok<AlertAddress?>).value!;
+    expect(firebase.asked, 1);
+    expect(phone.access, AlertAccess.allowed);
+    expect(address.endpoint, 'https://fcm.googleapis.com/v1/phones/phone-1');
+    expect(address.publicKey, isEmpty);
+    expect((await (await open()).address())?.endpoint, address.endpoint);
+  });
+
+  for (final (answer, access) in [
+    (AuthorizationStatus.denied, AlertAccess.askable),
+    (AuthorizationStatus.deniedPermanently, AlertAccess.blocked),
+  ]) {
+    test('registers nothing after a no (${answer.name})', () async {
+      firebase.answer = answer;
+      final phone = await open();
+      expect((await phone.turnOn() as Ok<AlertAddress?>).value, isNull);
+      expect(phone.access, access);
+      expect(firebase.isRegistered, isFalse);
+    });
+  }
+
+  test('sees what was changed in the settings of the phone', () async {
+    final phone = await open();
+    firebase.status = AuthorizationStatus.authorized;
+    await phone.look();
+    expect(phone.access, AlertAccess.allowed);
+  });
+
+  test('turning off without a connection is finished later', () async {
+    final phone = await open();
+    await phone.turnOn();
+    firebase.isOffline = true;
+    await phone.turnOff();
+    expect(await phone.address(), isNotNull);
+
+    firebase.isOffline = false;
+    final later = await open();
+    await later.turnOff();
+    expect(firebase.isRegistered, isFalse);
+    expect(await later.address(), isNull);
+    expect(settings.values, isEmpty);
+  });
+
+  test('turning on without a connection is an error', () async {
+    firebase.isOffline = true;
+    expect(await (await open()).turnOn(), isA<Err<AlertAddress?>>());
+  });
+
+  test('leads where the one that started the game says', () async {
+    firebase.first = const RemoteMessage(data: {'url': '#/friends'});
+    expect(await (await open()).opened.first, '#/friends');
+  });
+
+  test('is not there yet on an iPhone', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    expect((await open()).access, AlertAccess.missing);
+  });
+}
+
+final class _Settings extends Fake implements LocalSettings {
+  final values = <String, String>{};
+
+  @override
+  Future<Map<String, String>> all() async => values;
+
+  @override
+  Future<void> set(String name, String? value) async =>
+      value == null ? values.remove(name) : values[name] = value;
+}
+
+final class _Firebase extends FirebaseMessagingPlatform {
+  final _registered = StreamController<String>.broadcast();
+  late AuthorizationStatus status;
+  late AuthorizationStatus answer;
+  late bool isOffline;
+  late bool isRegistered;
+  late int asked;
+  RemoteMessage? first;
+
+  void reset() {
+    status = AuthorizationStatus.notDetermined;
+    answer = AuthorizationStatus.authorized;
+    isOffline = isRegistered = false;
+    asked = 0;
+    first = null;
+  }
+
+  NotificationSettings get _settings => NotificationSettings(
+    alert: AppleNotificationSetting.notSupported,
+    announcement: AppleNotificationSetting.notSupported,
+    authorizationStatus: status,
+    badge: AppleNotificationSetting.notSupported,
+    carPlay: AppleNotificationSetting.notSupported,
+    lockScreen: AppleNotificationSetting.notSupported,
+    notificationCenter: AppleNotificationSetting.notSupported,
+    showPreviews: AppleShowPreviewSetting.notSupported,
+    timeSensitive: AppleNotificationSetting.notSupported,
+    criticalAlert: AppleNotificationSetting.notSupported,
+    sound: AppleNotificationSetting.notSupported,
+    providesAppNotificationSettings: AppleNotificationSetting.notSupported,
+  );
+
+  @override
+  FirebaseMessagingPlatform delegateFor({required FirebaseApp app}) => this;
+
+  @override
+  FirebaseMessagingPlatform setInitialValues({bool? isAutoInitEnabled}) => this;
+
+  @override
+  Future<NotificationSettings> getNotificationSettings() async => _settings;
+
+  @override
+  Future<NotificationSettings> requestPermission({
+    bool alert = true,
+    bool announcement = false,
+    bool badge = true,
+    bool carPlay = false,
+    bool criticalAlert = false,
+    bool provisional = false,
+    bool sound = true,
+    bool providesAppNotificationSettings = false,
+  }) async {
+    asked++;
+    status = answer;
+    return _settings;
+  }
+
+  @override
+  Stream<String> get onRegistered => _registered.stream;
+
+  @override
+  Future<void> register({
+    String? vapidKey,
+    String? serviceWorkerScriptPath,
+  }) async {
+    if (isOffline) throw Exception('No connection');
+    isRegistered = true;
+    _registered.add('phone-1');
+  }
+
+  @override
+  Future<void> unregister() async {
+    if (isOffline) throw Exception('No connection');
+    isRegistered = false;
+  }
+
+  @override
+  Future<RemoteMessage?> getInitialMessage() async => first;
+}

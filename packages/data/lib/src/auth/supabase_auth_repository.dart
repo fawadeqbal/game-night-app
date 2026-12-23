@@ -18,6 +18,7 @@ final class SupabaseAuthRepository implements AuthRepository {
     this._backend,
     this._store, {
     this._clock = const SystemClock(),
+    this._beforeSignOut,
     Random? random,
   }) : _random = random ?? Random() {
     _events = _auth.onAuthStateChange.listen(
@@ -31,6 +32,10 @@ final class SupabaseAuthRepository implements AuthRepository {
   final Backend _backend;
   final SessionStore _store;
   final Clock _clock;
+
+  /// What needs the player to be signed in still, such as telling the server
+  /// to send nothing here any more. It must end by itself, even offline.
+  final Future<void> Function()? _beforeSignOut;
   final Random _random;
   final _changes = StreamController<Account?>.broadcast();
   late final StreamSubscription<AuthState> _events;
@@ -120,6 +125,7 @@ final class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<void> signOut() async {
+    if (_current != null) await _beforeSignOut?.call();
     // The local session goes first and the server is told after, so a missing
     // connection can't keep someone signed in.
     await _backend.guard(_auth.signOut);

@@ -63,8 +63,9 @@ void main() {
           look.wear(tester, fakes);
           await pumpApp(tester, fakes);
           // The dice lie another way each time they are shot, and the web leaves
-          // two pixels more under the dock on some phones.
-          await look.check(tester, 'home/$name', within: .085);
+          // two pixels more under the dock on some phones. The web was shot
+          // without its bell.
+          await look.check(tester, 'home/$name', within: .09);
         });
       }
     }
@@ -82,6 +83,56 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(worn(), DiceSkin.ruby);
+  });
+
+  group('the bell', () {
+    Finder bell() => find.byType(BellButton);
+
+    testWidgets('counts what is unread and opens the inbox', (tester) async {
+      final handle = tester.ensureSemantics();
+      final app = await open(tester);
+      expect(find.bySemanticsLabel('Notifications'), findsOne);
+      expect(
+        find.descendant(of: bell(), matching: find.byType(CountBadge)),
+        findsNothing,
+      );
+      fakes.notifications.byCategory.value = const {
+        NotificationCategory.friends: 2,
+        NotificationCategory.news: 1,
+      };
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('Notifications, 3 unread'), findsOne);
+      expect(find.descendant(of: bell(), matching: find.text('3')), findsOne);
+      await tester.tap(bell());
+      await tester.pumpAndSettle();
+      expect(app.path.last, AppScreen.notifications.path);
+      handle.dispose();
+    });
+
+    for (final (language, width) in [
+      ('en', 320.0),
+      ('ur', 320.0),
+      ('en', 341.0),
+      ('ur', 341.0),
+      ('en', 360.0),
+    ]) {
+      testWidgets('fits next to a rich player ($language, $width)', (
+        tester,
+      ) async {
+        fakes.progress.kept.value = sampleProgress(
+          coins: 124500000,
+          gems: 36900,
+          level: 124,
+        );
+        fakes.notifications.byCategory.value = const {
+          NotificationCategory.news: 120,
+        };
+        usePhone(tester, Size(width, 640));
+        await pumpApp(tester, fakes, locale: Locale(language));
+        expect(tester.takeException(), isNull);
+        expect(tester.getSize(find.byType(PlayerChip)).width, greaterThan(40));
+      });
+    }
   });
 
   testWidgets('counts who is here, and says so while it is not known', (

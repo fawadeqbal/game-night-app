@@ -12,13 +12,18 @@ import 'package:go_router/go_router.dart';
 /// outside opens with home under it and Back always has somewhere to go.
 final routerProvider = Provider<GoRouter>((ref) {
   final pending = ref.watch(pendingLinkProvider);
+  final isInBrowser = ref.watch(servicesProvider).isInBrowser;
   final account = ValueNotifier(ref.read(accountProvider));
   ref.listen(accountProvider, (_, next) => account.value = next);
   final router = GoRouter(
     refreshListenable: account,
     redirect: (context, state) {
       final asked = state.uri.toString();
-      final location = locationFromLink(state.uri);
+      final wanted = locationFromLink(state.uri);
+      // A browser can't reach the phones around it.
+      final location = isInBrowser && AppScreen.at(wanted) == AppScreen.nearby
+          ? AppScreen.home.path
+          : wanted;
       final guarded = redirectFor(
         location,
         account: account.value,

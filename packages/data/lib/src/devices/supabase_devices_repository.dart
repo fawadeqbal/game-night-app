@@ -8,7 +8,9 @@ final class SupabaseDevicesRepository implements DevicesRepository {
 
   final Backend _backend;
   final LocalSettings _settings;
-  final Future<DeviceFacts> Function() _facts;
+
+  /// Null where there is no phone to tell of, such as in a browser.
+  final Future<DeviceFacts> Function()? _facts;
 
   /// A random name for this install. It goes when the app is deleted.
   static const _install = 'install_id';
@@ -18,10 +20,13 @@ final class SupabaseDevicesRepository implements DevicesRepository {
   @override
   Future<Result<void>> tell() async {
     final player = _backend.playerId;
-    if (player == null || player == _toldFor) return const Ok(null);
+    final ask = _facts;
+    if (ask == null || player == null || player == _toldFor) {
+      return const Ok(null);
+    }
     _toldFor = player;
     final result = await _backend.guard(() async {
-      final facts = await _facts();
+      final facts = await ask();
       await _backend.client.rpc<void>(
         'device_seen',
         params: {'p_install': await _installId(), 'p': _json(facts)},

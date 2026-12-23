@@ -8,7 +8,8 @@ import 'package:game_night/app/services.dart';
 import 'package:game_night/bootstrap/crashlytics_reporter.dart';
 import 'package:game_night/bootstrap/error_handlers.dart';
 import 'package:game_night/bootstrap/firebase_settings.dart';
-import 'package:game_night/bootstrap/live_services.dart';
+import 'package:game_night/bootstrap/phone_services.dart'
+    if (dart.library.js_interop) 'package:game_night/bootstrap/web_services.dart';
 import 'package:game_night/features/shell/start_screen.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:material_ui/material_ui.dart';
