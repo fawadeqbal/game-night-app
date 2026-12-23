@@ -4,15 +4,14 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const work = process.argv[2];
-const picture = (name, type = 'png') =>
-  `data:image/${type === 'svg' ? 'svg+xml' : type};base64,` +
-  fs.readFileSync(path.join(work, `${name}.${type}`)).toString('base64');
+const picture = (name) =>
+  'data:image/png;base64,' + fs.readFileSync(path.join(work, `${name}.png`)).toString('base64');
 
 // Shares of the picture's width: how wide, and where the middle is.
 const boards = [
   { url: picture('snakes'), size: 0.4, x: 0.262, y: 0.31, turn: -13 },
   { url: picture('carrom'), size: 0.4, x: 0.738, y: 0.31, turn: 13 },
-  { url: picture('ludo', 'svg'), size: 0.47, x: 0.5, y: 0.268, turn: -3 },
+  { url: picture('ludo'), size: 0.47, x: 0.5, y: 0.268, turn: -3 },
 ];
 
 (async () => {
