@@ -161,6 +161,23 @@ void main() {
     expect(bodyOf(sent.single)['p_status'], ['lobby', 'playing']);
   });
 
+  test('a server from before Ludo is asked without the games', () async {
+    sent = [];
+    final rooms = SupabaseRoomsRepository(
+      fakeBackend((request) async {
+        sent.add(request);
+        return bodyOf(request).containsKey('p_games')
+            ? json(request, {'code': 'PGRST202', 'message': 'No function'}, 404)
+            : json(request, 'ABC123');
+      }),
+    );
+    expect((await rooms.join('abc123')).value, 'ABC123');
+    expect(sent.map(bodyOf), [
+      {'p_code': 'abc123', 'p_games': GameKind.ids},
+      {'p_code': 'abc123'},
+    ]);
+  });
+
   test('reads what the server says about a loading board', () async {
     const answers = {
       'go': BoardReady.go,
