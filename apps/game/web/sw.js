@@ -33,11 +33,15 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-// What `send-push` of the server sends: a title, a body, an address in the game
-// and a tag, so a newer one takes the place of the last about the same thing.
+// What Firebase brings from `send-push` of the server: a title, a body, an address
+// in the game and a tag, so a newer one takes the place of the last about the
+// same thing.
 self.addEventListener('push', (event) => event.waitUntil((async () => {
   let said = {};
-  try { said = event.data.json(); } catch { /* Something must show anyway. */ }
+  try {
+    const { notification, data } = event.data.json();
+    said = { ...notification, ...data };
+  } catch { /* Something must show anyway. */ }
   const tag = said.tag || 'gn';
   const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
   // Whoever has the game open sees that it is their turn.

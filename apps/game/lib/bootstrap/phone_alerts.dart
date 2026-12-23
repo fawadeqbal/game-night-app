@@ -3,14 +3,16 @@ import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:game_night/app/alert_phone.dart';
+import 'package:game_night/bootstrap/firebase_settings.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
 
 /// Notifications on an Android phone, through Firebase Cloud Messaging.
 /// Android shows them itself while the game is closed.
 final class PhoneAlerts implements AlertPhone {
-  PhoneAlerts._(this._settings, this._crash, this._rests, this._token);
+  PhoneAlerts._(this._settings, this._crash, this._rests, this._id);
 
   /// [NoAlerts] in a build without Firebase settings, and on an iPhone until
   /// Apple's key is there.
@@ -23,26 +25,24 @@ final class PhoneAlerts implements AlertPhone {
         defaultTargetPlatform == TargetPlatform.android &&
         Firebase.apps.isNotEmpty;
     if (!hasFirebase) return const NoAlerts();
-    final token = (await settings.all())[_kept];
-    final alerts = PhoneAlerts._(settings, crash, rests, token);
+    final id = (await settings.all())[_kept];
+    final alerts = PhoneAlerts._(settings, crash, rests, id);
     await alerts.look();
     return alerts;
   }
 
-  /// The token Firebase sends to, for as long as it does.
+  /// The installation id Firebase sends to, for as long as it does.
   static const _kept = 'alerts_phone';
 
-  /// `send-push` knows a phone by this start. The rest is its
-  /// token.
-  static const _place = 'https://fcm.googleapis.com/v1/phones/';
   static const _patience = Duration(seconds: 15);
+  static const _native = MethodChannel('game_night/alerts');
 
   final LocalSettings _settings;
   final CrashReporter _crash;
 
   /// How long to wait before each new try.
   final List<Duration> _rests;
-  String? _token;
+  String? _id;
 
   FirebaseMessaging get _firebase => FirebaseMessaging.instance;
 
@@ -74,58 +74,63 @@ final class PhoneAlerts implements AlertPhone {
         _allow(await _firebase.requestPermission());
       }
       if (access != AlertAccess.allowed) return const Ok(null);
-      await _keep(await _askForToken());
+      await _keep(await _register());
       return Ok(await address());
     } on Object catch (error, stack) {
       unawaited(_crash.record(error, stack));
-      return Err(UnexpectedFailure('No notifications here: $error'));
+      return Err(UnexpectedFailure(_reasonOf(error)));
     }
   }
 
   /// Google Play services fails now and then, and does it a moment later.
-  Future<String> _askForToken() async {
+  Future<String> _register() async {
     for (final rest in _rests) {
       try {
-        return await _newToken();
+        return await _registerOnce();
       } on Object catch (error) {
         debugPrint('No notifications yet: $error');
         await Future<void>.delayed(rest);
       }
     }
-    return _newToken();
+    return _registerOnce();
   }
 
-  /// Not `register()`, which is meant to replace it: some Android phones never
-  /// finish that, or get nothing sent to the id it gives
-  /// (firebase-android-sdk issue 8874).
-  Future<String> _newToken() async {
-    // ignore: deprecated_member_use
-    final token = await _firebase.getToken().timeout(_patience);
-    return token ?? (throw StateError('Firebase gave no token'));
+  /// `Alerts.kt` does it, and says why when it can't.
+  Future<String> _registerOnce() async {
+    final id = await _native
+        .invokeMethod<String>('register')
+        .timeout(_patience);
+    return id ?? (throw StateError('Firebase gave no id'));
   }
 
   @override
-  Future<AlertAddress?> address() async => _token == null
+  Future<AlertAddress?> address() async => _id == null
       ? null
-      : AlertAddress(endpoint: '$_place$_token', publicKey: '', secret: '');
+      : AlertAddress(endpoint: '$phonePlace$_id', publicKey: '', secret: '');
 
   /// Without a connection it fails and the id stays, so the next start tries
   /// again.
   @override
   Future<void> turnOff() async {
     try {
-      // ignore: deprecated_member_use
-      await _firebase.deleteToken();
+      await _firebase.unregister();
       await _keep(null);
     } on Object catch (error) {
       debugPrint('Notifications not stopped: $error');
     }
   }
 
-  Future<void> _keep(String? token) {
-    _token = token;
-    return _settings.set(_kept, token);
+  Future<void> _keep(String? id) {
+    _id = id;
+    return _settings.set(_kept, id);
   }
+
+  /// Short enough to read out to whoever looks for the fault.
+  static String _reasonOf(Object error) => switch (error) {
+    PlatformException(:final code, :final message) => '$code: $message',
+    TimeoutException() => 'register: no answer',
+    _ => '$error',
+  };
 
   @override
   Stream<String> get opened async* {

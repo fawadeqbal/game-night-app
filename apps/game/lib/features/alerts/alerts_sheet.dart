@@ -44,8 +44,11 @@ Future<void> turnOnAlerts(WidgetRef ref, AppLocalizations words) async {
   final isInBrowser = ref.read(servicesProvider).isInBrowser;
   final result = await app.read(alertsProvider.notifier).turnOn();
   switch (result) {
-    case Err(failure: UnexpectedFailure()) when !isInBrowser:
-      return toasts.show(words.alertsFailedPhone, ToastKind.error);
+    case Err(failure: UnexpectedFailure(:final message)):
+      final text = isInBrowser
+          ? words.alertsFailedBrowser(message)
+          : words.alertsFailedPhone(message);
+      return toasts.show(text, ToastKind.error);
     case Err(:final failure):
       return toasts.showFailure(failure);
     case Ok():
