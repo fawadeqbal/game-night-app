@@ -28,7 +28,8 @@ final class Alerts extends Notifier<AlertState> {
 
   bool _hasOffered = false;
 
-  bool _isTurningOn = false;
+  /// While the player waits for it.
+  Future<Result<void>>? _turningOn;
 
   /// Whose address the server has had since the app opened.
   String? _savedFor;
@@ -62,12 +63,13 @@ final class Alerts extends Notifier<AlertState> {
 
   /// Call it straight from a tap: a browser only asks the player then. The
   /// answer may still be no, which [state] tells.
-  Future<Result<void>> turnOn() async {
+  Future<Result<void>> turnOn() =>
+      _turningOn ??= _turnOn().whenComplete(() => _turningOn = null);
+
+  Future<Result<void>> _turnOn() async {
     final player = ref.read(accountProvider)?.id;
     if (player == null) return const Ok(null);
-    _isTurningOn = true;
     final result = await _register();
-    _isTurningOn = false;
     if (!ref.mounted) return result;
     if (result case Ok(value: true)) _keep.set(_owner, player);
     ref.invalidateSelf();
@@ -89,7 +91,7 @@ final class Alerts extends Notifier<AlertState> {
   /// Stops what still comes in for nobody: the server ended the session, or
   /// signing out had no connection.
   Future<void> tidy() async {
-    if (_isTurningOn) return;
+    if (_turningOn != null) return;
     final phone = _services.alertPhone;
     if (await phone.address() == null) return;
     // The server has to hear of this phone again once they are back on.

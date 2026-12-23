@@ -41,8 +41,15 @@ Future<void> turnOnAlerts(WidgetRef ref, AppLocalizations words) async {
   final toasts = ref.read(toastsProvider.notifier);
   final app = ProviderScope.containerOf(ref.context, listen: false);
   final blocked = words.alertsBlockedIn(ref);
+  final isInBrowser = ref.read(servicesProvider).isInBrowser;
   final result = await app.read(alertsProvider.notifier).turnOn();
-  if (result case Err(:final failure)) return toasts.showFailure(failure);
+  switch (result) {
+    case Err(failure: UnexpectedFailure()) when !isInBrowser:
+      return toasts.show(words.alertsFailedPhone, ToastKind.error);
+    case Err(:final failure):
+      return toasts.showFailure(failure);
+    case Ok():
+  }
   switch (app.read(alertsProvider)) {
     case AlertState.on:
       toasts.show(words.alertsOn, ToastKind.ok);

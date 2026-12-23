@@ -167,6 +167,9 @@ final class FakeAlertPhone implements AlertPhone {
 
   /// Why the browser can't, though it is allowed to.
   Failure? failure;
+
+  /// Google answers once this completes.
+  Future<void>? wait;
   AlertAddress? held;
   int asked = 0;
   final tapped = Watched<String?>(null);
@@ -183,6 +186,7 @@ final class FakeAlertPhone implements AlertPhone {
       asked++;
       access = answer;
     }
+    await wait;
     if (failure case final failure?) return Err(failure);
     return Ok(held = access == AlertAccess.allowed ? place : null);
   }
