@@ -19,6 +19,15 @@ abstract interface class GameMoves {
 
   Future<Result<Map<String, Object?>>> rollSnakes(String roomId, {int? seen});
 
+  Future<Result<Map<String, Object?>>> rollLudo(String roomId, {int? seen});
+
+  /// Plays the die that was rolled with [piece].
+  Future<Result<Map<String, Object?>>> moveLudo(
+    String roomId,
+    int piece, {
+    int? seen,
+  });
+
   Future<Result<Map<String, Object?>>> moveKat(
     String roomId,
     Map<String, Object?> move,

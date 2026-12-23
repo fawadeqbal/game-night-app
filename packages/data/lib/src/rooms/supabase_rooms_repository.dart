@@ -24,7 +24,7 @@ final class SupabaseRoomsRepository implements RoomsRepository {
   @override
   Future<Result<String>> join(String code) => _backend.rpc(
     'room_join',
-    params: {'p_code': code},
+    params: {'p_code': code, 'p_games': GameKind.ids},
     decode: (json) => json! as String,
   );
 
@@ -94,6 +94,7 @@ final class SupabaseRoomsRepository implements RoomsRepository {
     params: {
       'p_status': [for (final s in statuses) s.name],
       'p_limit': limit,
+      'p_games': GameKind.ids,
     },
     decode: (json) => asList(json, summaryFromRow, where: knowsGame),
   );
@@ -101,7 +102,7 @@ final class SupabaseRoomsRepository implements RoomsRepository {
   @override
   Future<Result<List<OpenRoom>>> open({GameKind? game}) => _backend.rpc(
     'public_rooms',
-    params: {'p_game': game?.id},
+    params: {'p_game': game?.id, 'p_games': GameKind.ids},
     decode: (json) => asList(json, openRoomFromRow, where: knowsGame),
   );
 

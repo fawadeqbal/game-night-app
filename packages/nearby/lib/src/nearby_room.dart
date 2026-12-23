@@ -155,6 +155,19 @@ final class NearbyMoves implements GameMoves {
       _play(NearbyAsk.roll, {'seen': seen});
 
   @override
+  Future<Result<Map<String, Object?>>> rollLudo(
+    String roomId, {
+    int? seen,
+  }) async => NearbyRooms._onlyOnline;
+
+  @override
+  Future<Result<Map<String, Object?>>> moveLudo(
+    String roomId,
+    int piece, {
+    int? seen,
+  }) async => NearbyRooms._onlyOnline;
+
+  @override
   Future<Result<Map<String, Object?>>> moveKat(
     String roomId,
     Map<String, Object?> move,

@@ -35,6 +35,9 @@ class _LudoBoardAreaState extends ConsumerState<LudoBoardArea>
     with SingleTickerProviderStateMixin {
   /// To see what was rolled, before the only piece that can go does.
   static const _look = Duration(milliseconds: 350);
+
+  /// Before the same piece is sent again, when it didn't get there.
+  static const _again = Duration(seconds: 3);
   static const _hopVolume = .35;
 
   late final _time = AnimationController(vsync: this)..addListener(_onTime);
@@ -45,6 +48,9 @@ class _LudoBoardAreaState extends ConsumerState<LudoBoardArea>
   /// The last one, with the move it was for. It fades while the game goes on.
   ({int id, PopText pop})? _pop;
   Timer? _going;
+
+  /// The roll after which a piece went by itself.
+  int? _wentAfter;
 
   PlayTable get _table => widget.table;
 
@@ -100,9 +106,11 @@ class _LudoBoardAreaState extends ConsumerState<LudoBoardArea>
       _going = null;
       return;
     }
-    _going ??= Timer(_look, () {
+    final roll = _table.view.last?.id;
+    _going ??= Timer(roll != null && roll == _wentAfter ? _again : _look, () {
       _going = null;
       if (_onlyChoice case final piece? when mounted) {
+        _wentAfter = _table.view.last?.id;
         _table.onPlay(LudoPick(piece));
       }
     });

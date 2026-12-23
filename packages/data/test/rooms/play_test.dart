@@ -53,6 +53,22 @@ void main() {
     expect(bodyOf(sent), {'p_room': 'r1', 'p_seen': 41});
   });
 
+  test('Ludo sends the die and the piece as two moves', () async {
+    final moves = SupabaseGameMoves(
+      answering({
+        'dice': [4],
+      }),
+    );
+    expect((await moves.rollLudo('r1', seen: 41)).value, {
+      'dice': [4],
+    });
+    expect(sent.url.pathSegments.last, 'ludo_roll');
+    expect(bodyOf(sent), {'p_room': 'r1', 'p_seen': 41});
+    await moves.moveLudo('r1', 2, seen: 42);
+    expect(sent.url.pathSegments.last, 'ludo_pick');
+    expect(bodyOf(sent), {'p_room': 'r1', 'p_piece': 2, 'p_seen': 42});
+  });
+
   test('answers a draw offer', () async {
     await SupabaseGameMoves(answering(null)).answerKatDraw('r1', accept: false);
     expect(bodyOf(sent), {'p_room': 'r1', 'p_act': 'decline'});

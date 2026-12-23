@@ -95,6 +95,7 @@ void main() {
       '/new/snakes',
       '/new/carrom',
       '/new/kat',
+      '/new/ludo',
     ]);
     for (final (:place, location: _) in play.links) {
       expect(place.left, greaterThan(0));

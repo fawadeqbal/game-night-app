@@ -33,7 +33,7 @@ void roomContracts() {
       snapshot.turnPlayer!.userId == ali.id ? ali : sara;
 
   test('every game keeps the rules it was made with', () async {
-    for (final game in GameKind.values.where((game) => game.isOnline)) {
+    for (final game in GameKind.values) {
       final rules = GameRules.of(game);
       final code = (await ali.rooms.create(rules, name: game.id)).value;
       final room = await roomOf(code);
@@ -117,6 +117,58 @@ void roomContracts() {
     (await ali.rooms.shuffleTeams(id)).value;
     expect(await seatOf(ali), lessThan(4));
     (await ali.rooms.close(id)).value;
+  });
+
+  test('an app without Ludo is not let into a room with it', () async {
+    const rules = GameRules.ludo(teams: true, pieces: 2);
+    final code = (await ali.rooms.create(rules)).value;
+    final id = (await roomOf(code)).id;
+    final old = await sara.backend.run('room_join', {'p_code': code});
+    expect(
+      (old.failureOrNull! as RuleFailure).message,
+      contains('Update the app to join'),
+    );
+    expect(
+      (await ali.rooms.mine()).value.map((room) => room.code),
+      contains(code),
+    );
+    final seen = await ali.backend.rpc(
+      'my_rooms',
+      decode: (json) => '$json'.contains(code),
+    );
+    expect(seen.value, isFalse);
+
+    (await sara.rooms.join(code)).value;
+    (await sara.rooms.takeSeat(id, 2)).value;
+    expect(
+      (await ali.rooms.load(code)).value!.players.map((player) => player.seat),
+      [0, 2],
+    );
+    expect((await ali.rooms.start(id)).failureOrNull, isA<RuleFailure>());
+    (await ali.rooms.close(id)).value;
+  });
+
+  test('Ludo: a late phone is refused, give up, rematch', () async {
+    final room = await playing(const GameRules.ludo(timer: 0));
+    final snapshot = (await ali.rooms.load(room.code)).value!;
+    final first = atTurn(room, snapshot);
+    final roll = (await first.moves.rollLudo(room.id)).value;
+    expect(roll['dice'], [inInclusiveRange(1, 6)]);
+    final late = await first.moves.rollLudo(room.id, seen: 1);
+    expect(late.failureOrNull, isA<RuleFailure>());
+    (await sara.rooms.forfeit(room.id)).value;
+
+    final record = (await ali.history.ofRoom(room.id, round: 1)).value!;
+    expect(record.player(ali.id)?.rank, 1);
+    expect((await ali.rooms.rematch(room.id)).value, isFalse);
+    expect((await sara.rooms.rematch(room.id)).value, isTrue);
+    // The next game is opened by the other player.
+    expect(
+      (await ali.rooms.load(room.code)).value!.turnPlayer!.userId,
+      isNot(first.id),
+    );
+    (await sara.rooms.forfeit(room.id)).value;
+    (await ali.rooms.close(room.id)).value;
   });
 
   test('Double Six: roll, then a stale phone is refused', () async {
@@ -230,22 +282,27 @@ void roomContracts() {
     (await ali.rooms.close(id)).value;
   });
 
-  test('quick match brings two searching players together', () async {
-    await Future.wait([ali.give(coins: 500), sara.give(coins: 500)]);
-    final code = (await ali.matchmaking.find(GameKind.kat, stake: 50)).value;
-    final id = (await roomOf(code)).id;
-    expect((await ali.matchmaking.keepWaiting(id)).value, isTrue);
-    expect(
-      (await ali.matchmaking.traffic()).value
-          .singleWhere((t) => t.game == GameKind.kat)
-          .searching,
-      greaterThan(0),
-    );
-    (await ali.matchmaking.tables(GameKind.kat)).value;
-    expect((await sara.matchmaking.find(GameKind.kat, stake: 50)).value, code);
-    expect((await roomOf(code)).status, RoomStatus.playing);
-    (await sara.rooms.leave(id)).value;
-  });
+  for (final game in [GameKind.kat, GameKind.ludo]) {
+    test('quick match of ${game.id} brings two players together', () async {
+      await Future.wait([ali.give(coins: 500), sara.give(coins: 500)]);
+      final stake = (await ali.config.current().load()).value
+          .stakesOf(game)
+          .first;
+      final code = (await ali.matchmaking.find(game, stake: stake)).value;
+      final id = (await roomOf(code)).id;
+      expect((await ali.matchmaking.keepWaiting(id)).value, isTrue);
+      expect(
+        (await ali.matchmaking.traffic()).value
+            .singleWhere((t) => t.game == game)
+            .searching,
+        greaterThan(0),
+      );
+      (await ali.matchmaking.tables(game)).value;
+      expect((await sara.matchmaking.find(game, stake: stake)).value, code);
+      expect((await roomOf(code)).status, RoomStatus.playing);
+      (await sara.rooms.leave(id)).value;
+    });
+  }
 
   test('there are servers for voice', () async {
     final servers = await SupabaseVoiceServersRepository(ali.backend).all();

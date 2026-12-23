@@ -63,8 +63,7 @@ class _FairDiceScreenState extends ConsumerState<FairDiceScreen> {
           GameTabs(
             tabs: {
               _all: words.allGames,
-              for (final game in GameKind.values)
-                if (game.isOnline) game.id: words.gameName(game),
+              for (final game in GameKind.values) game.id: words.gameName(game),
             },
             value: _asked.game?.id ?? _all,
             onChanged: (id) => setState(

@@ -146,6 +146,7 @@ final class SupabaseFriendsRepository implements FriendsRepository {
   @override
   Kept<List<LiveGame>> gamesToWatch() => _backend.kept(
     'room_watch_list',
+    params: {'p_games': GameKind.ids},
     decode: (json) => asList(
       json,
       (row) => LiveGame(

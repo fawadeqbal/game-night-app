@@ -60,6 +60,21 @@ void main() {
     const kat = GameRules.kat();
     expect(lobby(people(1), rules: kat).start, LobbyStart.needsTwo);
     expect(lobby(people(2), rules: kat).start, LobbyStart.together);
+    const ludo = GameRules.ludo();
+    expect(
+      [for (var n = 1; n <= 3; n++) lobby(people(n), rules: ludo).start],
+      [LobbyStart.needsTwo, LobbyStart.together, LobbyStart.together],
+    );
+    const teams = GameRules.ludo(teams: true);
+    expect(
+      [for (var n = 1; n <= 4; n++) lobby(people(n), rules: teams).start],
+      [
+        LobbyStart.needsTwo,
+        LobbyStart.teamsNeedFour,
+        LobbyStart.teamsNeedFour,
+        LobbyStart.teams,
+      ],
+    );
     expect(lobby(people(1)).start, LobbyStart.solo);
     expect(lobby(people(5)).start, LobbyStart.together);
   });

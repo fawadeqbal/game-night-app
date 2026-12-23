@@ -46,7 +46,10 @@ final class LudoGame implements PlayGame {
     String roomId, {
     int? seen,
     Object? move,
-  }) => throw UnsupportedError('Ludo is only played on this phone');
+  }) => switch (move) {
+    LudoPick(:final piece) => moves.moveLudo(roomId, piece, seen: seen),
+    _ => moves.rollLudo(roomId, seen: seen),
+  };
 
   @override
   SeatNote seat(PlayTable table, RoomPlayer player, AppLocalizations words) {

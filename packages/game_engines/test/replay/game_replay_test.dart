@@ -11,12 +11,14 @@ const _engines = <GameKind, GameEngine<GameState, Object?>>{
   GameKind.snakes: SnakesEngine(),
   GameKind.kat: KatEngine(),
   GameKind.carrom: CarromEngine(),
+  GameKind.ludo: LudoEngine(),
 };
 
 typedef _Json = Map<String, Object?>;
 
 /// Games as the web app's stand-in for the server saved them
-/// (`tools/ref_shots/scenarios/replay.py`).
+/// (`tools/ref_shots/scenarios/replay.py`). The web has no Ludo, so that one is
+/// from the server itself.
 final _games =
     (jsonDecode(File('test/replay/web_games.json').readAsStringSync()) as _Json)
         .map(
@@ -83,7 +85,7 @@ Map<int, int> _scores(RoomSnapshot snapshot) => {
 };
 
 void main() {
-  for (final game in GameKind.values.where((game) => game.isOnline)) {
+  for (final game in GameKind.values) {
     test('${game.id}: ends as it was saved', () {
       final record = _webGame(game);
       final replay = _replay(record)!;
@@ -109,7 +111,9 @@ void main() {
     test('${game.id}: from before moves were saved', () {
       final record = _webGame(game, hasMoves: false);
       final replay = _replay(record);
-      if (game == GameKind.carrom) return expect(replay, isNull);
+      if (game case GameKind.carrom || GameKind.ludo) {
+        return expect(replay, isNull);
+      }
       final saved = _replay(_webGame(game))!;
       expect(
         [for (final step in replay!.steps) step.event.seat],
