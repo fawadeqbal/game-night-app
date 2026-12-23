@@ -7,6 +7,7 @@ import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_testing/gn_testing.dart';
 
 import '../../support/fake_services.dart';
+import '../../support/friend_samples.dart';
 import '../../support/looks.dart';
 import '../../support/pump_app.dart';
 import '../../support/samples.dart';
@@ -42,7 +43,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  group('looks like the web', () {
+  // Home has gone its own way with the friends card, so it is compared with
+  // itself. After a change on purpose: flutter test --update-goldens.
+  group('looks as designed', () {
     for (final look in Look.values) {
       for (final (name, progress, activities) in [
         ('new-player', sampleProgress(coins: 0, level: 1), 0),
@@ -57,15 +60,22 @@ void main() {
           fakes.notifications.counts.value = WaitingCounts(
             activities: activities,
           );
-          fakes.online.everyone.value = const Online({
-            'ali': Doing(DoingWhat.menu),
+          fakes.friends.people.value = [
+            if (activities > 0) ...[sara, bilal, zara],
+          ];
+          fakes.online.everyone.value = Online({
+            for (final id in [
+              'ali',
+              if (activities > 0) ...['sara', 'bilal'],
+            ])
+              id: const Doing(DoingWhat.menu),
           });
           look.wear(tester, fakes);
           await pumpApp(tester, fakes);
-          // The dice lie another way each time they are shot, and the web leaves
-          // two pixels more under the dock on some phones. The web was shot
-          // without its bell.
-          await look.check(tester, 'home/$name', within: .09);
+          await expectLater(
+            find.byType(ScreenShot),
+            matchesGoldenFile('goldens/${look.name}_$name.png'),
+          );
         });
       }
     }
@@ -133,6 +143,53 @@ void main() {
         expect(tester.getSize(find.byType(PlayerChip)).width, greaterThan(40));
       });
     }
+  });
+
+  group('the friends card', () {
+    Finder card(String text) => find.descendant(
+      of: find.byType(FriendsCard),
+      matching: find.text(text),
+    );
+    Finder faces() => find.descendant(
+      of: find.byType(FriendsCard),
+      matching: find.byType(GameAvatar),
+    );
+
+    testWidgets('counts friends online, not everyone', (tester) async {
+      fakes.friends.people.value = [sara, bilal, zara];
+      final app = await open(tester);
+      expect(card('2 friends'), findsOne);
+      expect(faces(), findsNothing);
+      fakes.online.everyone.value = const Online({
+        'ali': Doing(DoingWhat.menu),
+        'sara': Doing(DoingWhat.play, game: GameKind.carrom),
+        'zara': Doing(DoingWhat.menu),
+        'omar': Doing(DoingWhat.menu),
+      });
+      await tester.pumpAndSettle();
+      expect(card('1 online now'), findsOne);
+      expect(faces(), findsOne);
+      fakes.connectivity.online.value = false;
+      await tester.pumpAndSettle();
+      expect(card('2 friends'), findsOne);
+      await tester.tap(find.byType(FriendsCard));
+      await tester.pumpAndSettle();
+      expect(app.path.last, AppScreen.friends.path);
+    });
+
+    testWidgets('says what to do without friends', (tester) async {
+      await open(tester);
+      expect(card('See who is online'), findsOne);
+      fakes.friends.people.value = const [];
+      await tester.pumpAndSettle();
+      expect(card('Add friends and play together'), findsOne);
+    });
+
+    testWidgets('counts requests', (tester) async {
+      fakes.friends.people.value = const [zara];
+      await open(tester);
+      expect(card('1'), findsOne);
+    });
   });
 
   testWidgets('counts who is here, and says so while it is not known', (

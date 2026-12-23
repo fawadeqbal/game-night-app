@@ -6,6 +6,7 @@ import 'package:game_night/app/live.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
+import 'package:game_night/features/home/home_friends.dart';
 import 'package:game_night/features/home/home_news.dart';
 import 'package:game_night/features/home/join_sheet.dart';
 import 'package:game_night/features/home/ongoing_cards.dart';
@@ -180,6 +181,7 @@ class _Sections extends StatelessWidget {
         OngoingCards(),
         _PlayButtons(),
         _Invite(),
+        HomeFriends(),
         _Dock(),
       ])
         // A tap on one draws only that one.
@@ -334,22 +336,19 @@ class _Dock extends ConsumerWidget {
     final words = AppLocalizations.of(context);
     final metrics = HomeMetrics.of(context);
     final waiting = ref.watch(waitingProvider);
-    final isGuest = ref.watch(accountProvider.select((a) => a?.isGuest));
     final mint = DockColors.of(context).mint;
 
     Widget tile(
       AppScreen screen,
       String label,
       GameIconData icon,
-      Color color, {
-      bool needsAccount = false,
-    }) => MenuTile(
+      Color color,
+    ) => MenuTile(
       icon: GameIcon(icon),
       iconColor: color,
       label: label,
       dock: true,
       size: metrics.dock,
-      isLocked: needsAccount && (isGuest ?? false),
       badge: switch (waiting.on(screen)) {
         0 => null,
         final count => CountBadge(count: count, size: 18, hasRing: true),
@@ -358,7 +357,6 @@ class _Dock extends ConsumerWidget {
     );
 
     return TileGrid(
-      columns: 4,
       gap: metrics.gap,
       children: [
         tile(
@@ -378,13 +376,6 @@ class _Dock extends ConsumerWidget {
           words.titleStash,
           GameIcons.ecoicChest,
           DockColors.of(context).chest,
-        ),
-        tile(
-          AppScreen.friends,
-          words.titleFriends,
-          GameIcons.friends,
-          mint,
-          needsAccount: true,
         ),
       ],
     );

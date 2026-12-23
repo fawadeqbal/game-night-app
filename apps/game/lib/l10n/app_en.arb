@@ -924,6 +924,24 @@
   },
   "invited": "Invited ✓",
   "joinedAlready": "Joined",
+  "friendsOnline": "{n} online now",
+  "@friendsOnline": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "friendsCount": "{n, plural, one{1 friend} other{{n} friends}}",
+  "@friendsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "friendsAdd": "Add friends and play together",
+  "friendsSee": "See who is online",
   "friendsLoading": "Loading your friends…",
   "noFriendsYet": "No friends yet. Add players from the Friends screen, or send the invite link instead.",
   "findMoreFriends": "Find more friends",
