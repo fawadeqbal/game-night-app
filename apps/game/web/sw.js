@@ -92,7 +92,9 @@ async function file(request) {
   const kept = await caches.open(KEPT);
   const found = await kept.match(request.url);
   if (found) return found;
-  const answer = await fetch(request);
+  let answer = await fetch(request);
+  // Refused for a moment, or an answer like that which the browser kept.
+  if (!answer.ok) answer = await fetch(request.url, { cache: 'reload' });
   if (answer.status === 200) {
     // A full disk must not stop the game.
     kept.put(request.url, answer.clone()).catch(() => {});

@@ -37,7 +37,7 @@
     (() => {
       // `tool/web_build.py` puts every build in a folder of its own, so files
       // can stay in the browser for good, and fills these in.
-      const files = '__FILES__', engine = '__ENGINE__', warm = __WARM__, heavy = __HEAVY__;
+      const files = '__FILES__', engine = '__ENGINE__', warm = __WARM__, heavy = __HEAVY__, pack = '__PACK__';
       const opening = document.getElementById('opening');
       const say = (text) => {
         const line = opening.querySelector('p');
@@ -51,34 +51,41 @@
       const patience = 15000;
       const wait = (time) => new Promise((done) => setTimeout(done, time));
       const total = heavy.reduce((sum, [, bytes]) => sum + bytes, 0);
-      let here = 0, isLoading = false;
+      let here = 0, isLoading = false, isBroken = false;
       const came = (bytes) => {
         here += bytes;
-        if (!isLoading) return;
+        if (!isLoading || isBroken) return;
         const part = Math.min(here / total, 1);
         opening.querySelector('i').style.transform = `translateX(${part * 100 - 100}%)`;
         say(`Downloading pictures and sounds: ${Math.floor(part * 100)}%`);
       };
-      const download = async (url, kept) => {
+      // The bytes of a file, or null when it keeps failing. The game then asks
+      // for it again when it needs it.
+      const download = async (file) => {
         for (let attempt = 1; attempt <= 4; attempt++) {
           let got = 0;
           try {
-            const answer = await fetch(url, { priority: 'low' });
-            if (!answer.ok) throw new Error(`${answer.status} ${url}`);
-            const keeping = kept?.put(url, answer.clone()).catch(() => {});
-            const reader = answer.body.getReader();
+            // A refusal can be kept by the browser like the file itself.
+            const answer = await fetch(file, { priority: 'low', cache: attempt > 1 ? 'reload' : 'default' });
+            if (!answer.ok) throw new Error(`${answer.status} ${file}`);
+            const reader = answer.body.getReader(), parts = [];
             for (let next; !(next = await reader.read()).done;) {
+              parts.push(next.value);
               got += next.value.length;
               came(next.value.length);
             }
-            return await keeping;
+            return await new Blob(parts).arrayBuffer();
           } catch {
-            // The game asks for it again when it needs it.
             came(-got);
             if (attempt < 4) await wait(attempt * 1000);
           }
         }
+        return null;
       };
+      const types = { webp: 'image/webp', wav: 'audio/wav', js: 'text/javascript' };
+      const keep = (kept, file, bytes) => kept?.put(new URL(file, document.baseURI).href, new Response(bytes, {
+        headers: { 'Content-Type': types[file.split('.').pop()] ?? 'application/octet-stream' },
+      })).catch(() => {});
       const downloadAll = async () => {
         // Neither is there in some private windows.
         const kept = await globalThis.caches?.open('game-night-files').catch(() => null);
@@ -89,7 +96,7 @@
           const url = new URL(file, document.baseURI).href;
           if (!had.has(url)) {
             const old = had.has(known[print]) && await kept.match(known[print]);
-            if (!old) return missing.push(url);
+            if (!old) return missing.push(file);
             await kept.put(url, old).catch(() => {});
           }
           came(bytes);
@@ -98,8 +105,24 @@
           isLoading = true;
           opening.querySelector('div').hidden = false;
           came(0);
-          const next = async () => { for (let url; (url = missing.shift());) await download(url, kept); };
-          await Promise.all([next(), next(), next(), next()]);
+          if (kept && missing.length > 6) {
+            // All of them in one file, one after the other: a server that gets
+            // too many questions at once starts to refuse them.
+            here = 0;
+            const all = await download(pack);
+            let from = 0;
+            if (all?.byteLength === total) {
+              await Promise.all(heavy.map(([file, bytes]) => keep(kept, file, all.slice(from, from += bytes))));
+            }
+          } else {
+            const next = async () => {
+              for (let file; (file = missing.shift());) {
+                const bytes = await download(file);
+                if (bytes) await keep(kept, file, bytes);
+              }
+            };
+            await Promise.all([next(), next()]);
+          }
         }
         try {
           localStorage.setItem('game-night-prints', JSON.stringify(
@@ -113,15 +136,45 @@
       // Safari 26.2 can run the WebAssembly build too, but Flutter doesn't give
       // it to Safari yet. With ?engine=wasm it does, to try it on real iPhones.
       const isTrial = new URLSearchParams(location.search).get('engine') === 'wasm';
+      // One of the files the game can't start without didn't come. That is often
+      // over in a moment, so the page tries again by itself first.
+      const broken = async (error) => {
+        if (isBroken) return;
+        isBroken = true;
+        console.error(error);
+        let tries = 3;
+        try {
+          tries = Number(sessionStorage.getItem('game-night-tries'));
+          sessionStorage.setItem('game-night-tries', tries + 1);
+        } catch {}
+        opening.querySelector('div').hidden = true;
+        if (tries < 3) {
+          await wait(1500 * (tries + 1));
+          // Whatever was refused, as the browser may have kept that answer.
+          const refused = performance.getEntriesByType('resource').filter(({ name, responseStatus }) =>
+            /\/(v|engine|db)\//.test(name) && !(responseStatus < 400 && responseStatus > 0));
+          await Promise.race([wait(10000), Promise.all(refused.map(({ name }) => fetch(name, { cache: 'reload' }).catch(() => {})))]);
+          return location.reload();
+        }
+        try { sessionStorage.removeItem('game-night-tries'); } catch {}
+        say('Game Night could not open. Check your connection and reload the page.');
+      };
+      const onLost = ({ reason }) => broken(reason);
+      addEventListener('unhandledrejection', onLost);
+      // Flutter says nothing when its script doesn't come.
+      const onError = ({ target }) => { if (target.tagName === 'SCRIPT') broken(new Error(`No ${target.src}`)); };
+      addEventListener('error', onError, true);
+      drawn.then(() => {
+        removeEventListener('unhandledrejection', onLost);
+        removeEventListener('error', onError, true);
+        try { sessionStorage.removeItem('game-night-tries'); } catch {}
+      });
       _flutter.loader.load({
         config: {
           entrypointBaseUrl: files, assetBase: files, canvasKitBaseUrl: engine,
           wasmAllowList: { blink: true, webkit: isTrial },
         },
-      }).catch((error) => {
-        console.error(error);
-        say('Game Night could not open. Check your connection and reload the page.');
-      });
+      }).catch(broken);
       // What the app asks for once it runs. Getting it now saves a wait then.
       // Flutter gives Chrome and Edge the WebAssembly build, after a small file
       // that comes with it.
