@@ -13,15 +13,25 @@ const isForGood = (url) => ['v/', 'engine/', 'db/'].some((folder) => url.startsW
 self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', (event) => event.waitUntil((async () => {
-  // The build before this one may still be open in another tab, but it has
-  // loaded all it needs to go on.
+  await self.clients.claim();
+  // A page of an older build then knows that there is a new one.
+  for (const page of await self.clients.matchAll({ type: 'window' })) page.postMessage({ build: FILES });
+})()));
+
+// The files of an older build stay until a page of this one is open and has all
+// it needs: a page that is still open may want them, and the server has only
+// the newest build.
+self.addEventListener('message', (event) => {
+  if (event.data?.opened === FILES) event.waitUntil(tidy());
+});
+
+async function tidy() {
   const kept = await caches.open(KEPT);
   for (const request of await kept.keys()) {
     const isCurrent = [FILES, ENGINE, 'db/'].some((folder) => request.url.startsWith(root + folder));
     if (!isCurrent) await kept.delete(request);
   }
-  await self.clients.claim();
-})()));
+}
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;

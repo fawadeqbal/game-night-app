@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
+import 'package:gn_design_system/src/looks/read_picture.dart';
 
 /// One picture of a premium look, such as the dice of Royal Onyx. Made by
 /// `tools/art/premium_looks`.
@@ -33,16 +33,19 @@ final class LookArt extends ChangeNotifier {
   Future<void> load() => _loading ??= _read();
 
   Future<void> _read() async {
-    final buffer = await rootBundle.loadBuffer(
-      'packages/gn_design_system/assets/looks/$_name.webp',
-    );
-    final codec = await ui.instantiateImageCodecFromBuffer(buffer);
-    _image = (await codec.getNextFrame()).image;
-    codec.dispose();
+    try {
+      _image = await readPicture(
+        'packages/gn_design_system/assets/looks/$_name.webp',
+      );
+    } on Object {
+      // Whoever wants to draw it next starts it again.
+      _loading = null;
+      rethrow;
+    }
     notifyListeners();
   }
 }
 
 /// All of [image], as the source of a `drawImageRect`.
-Rect wholeOf(ui.Image image) =>
-    Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble());
+ui.Rect wholeOf(ui.Image image) =>
+    ui.Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble());

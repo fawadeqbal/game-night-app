@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/services.dart';
+import 'package:gn_design_system/gn_design_system.dart';
 
 /// The grain of a wooden board. Each is read once and kept.
 final class BoardGrain {
@@ -23,11 +23,12 @@ final class BoardGrain {
   Future<void> load() => _loading ??= _read();
 
   Future<void> _read() async {
-    final buffer = await rootBundle.loadBuffer(
-      'packages/gn_game_render/assets/$_name.webp',
-    );
-    final codec = await ui.instantiateImageCodecFromBuffer(buffer);
-    _image = (await codec.getNextFrame()).image;
-    codec.dispose();
+    try {
+      _image = await readPicture('packages/gn_game_render/assets/$_name.webp');
+    } on Object {
+      // The next board starts it again.
+      _loading = null;
+      rethrow;
+    }
   }
 }

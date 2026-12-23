@@ -21,29 +21,97 @@
   <link rel="preconnect" href="__SERVER__" crossorigin>
   <style>
     html, body { height: 100%; margin: 0; background: #9b1b2e; overscroll-behavior: none; }
-    #opening { position: fixed; inset: 0; display: grid; place-items: center; }
+    #opening { position: fixed; inset: 0; z-index: 1; display: grid; place-items: center; background: #9b1b2e; }
     #opening img { width: 112px; height: 112px; animation: breathe 1.4s ease-in-out infinite alternate; }
     #opening p { position: absolute; top: calc(50% + 80px); margin: 0 24px; color: #fff; font: 600 16px/1.5 system-ui, sans-serif; text-align: center; }
+    #opening div { position: absolute; top: calc(50% + 116px); width: 200px; height: 8px; border-radius: 4px; background: #0004; overflow: hidden; }
+    #opening div[hidden] { display: none; }
+    #opening i { display: block; height: 100%; border-radius: 4px; background: #fff; transform: translateX(-100%); transition: transform .2s; }
     @keyframes breathe { to { transform: scale(1.08); } }
     @media (prefers-reduced-motion: reduce) { #opening img { animation: none; } }
   </style>
 </head>
 <body>
-  <div id="opening"><img src="icons/favicon.svg" alt="Game Night"><p role="status" hidden></p></div>
+  <div id="opening"><img src="icons/favicon.svg" alt="Game Night"><p role="status" hidden></p><div hidden><i></i></div></div>
   <script>
     {{flutter_js}}
     {{flutter_build_config}}
     (() => {
       // `tool/web_build.py` puts every build in a folder of its own, so files
       // can stay in the browser for good, and fills these in.
-      const files = '__FILES__', engine = '__ENGINE__', warm = __WARM__;
+      const files = '__FILES__', engine = '__ENGINE__', warm = __WARM__, heavy = __HEAVY__;
       const opening = document.getElementById('opening');
       const say = (text) => {
         const line = opening.querySelector('p');
         line.textContent = text;
         line.hidden = false;
       };
-      addEventListener('flutter-first-frame', () => opening.remove(), { once: true });
+
+      // Pictures and sounds, in the browser before the game needs them. The
+      // first visit waits for them, with a bar. Each is [address, bytes, print],
+      // and the print tells which of the last build's files are still good.
+      const patience = 15000;
+      const wait = (time) => new Promise((done) => setTimeout(done, time));
+      const total = heavy.reduce((sum, [, bytes]) => sum + bytes, 0);
+      let here = 0, isLoading = false;
+      const came = (bytes) => {
+        here += bytes;
+        if (!isLoading) return;
+        const part = Math.min(here / total, 1);
+        opening.querySelector('i').style.transform = `translateX(${part * 100 - 100}%)`;
+        say(`Downloading pictures and sounds: ${Math.floor(part * 100)}%`);
+      };
+      const download = async (url, kept) => {
+        for (let attempt = 1; attempt <= 4; attempt++) {
+          let got = 0;
+          try {
+            const answer = await fetch(url, { priority: 'low' });
+            if (!answer.ok) throw new Error(`${answer.status} ${url}`);
+            const keeping = kept?.put(url, answer.clone()).catch(() => {});
+            const reader = answer.body.getReader();
+            for (let next; !(next = await reader.read()).done;) {
+              got += next.value.length;
+              came(next.value.length);
+            }
+            return await keeping;
+          } catch {
+            // The game asks for it again when it needs it.
+            came(-got);
+            if (attempt < 4) await wait(attempt * 1000);
+          }
+        }
+      };
+      const downloadAll = async () => {
+        // Neither is there in some private windows.
+        const kept = await globalThis.caches?.open('game-night-files').catch(() => null);
+        let known = {};
+        try { known = JSON.parse(localStorage.getItem('game-night-prints')) ?? {}; } catch {}
+        const missing = [], had = new Set((await kept?.keys() ?? []).map((request) => request.url));
+        await Promise.all(heavy.map(async ([file, bytes, print]) => {
+          const url = new URL(file, document.baseURI).href;
+          if (!had.has(url)) {
+            const old = had.has(known[print]) && await kept.match(known[print]);
+            if (!old) return missing.push(url);
+            await kept.put(url, old).catch(() => {});
+          }
+          came(bytes);
+        }));
+        if (missing.length) {
+          isLoading = true;
+          opening.querySelector('div').hidden = false;
+          came(0);
+          const next = async () => { for (let url; (url = missing.shift());) await download(url, kept); };
+          await Promise.all([next(), next(), next(), next()]);
+        }
+        try {
+          localStorage.setItem('game-night-prints', JSON.stringify(
+            Object.fromEntries(heavy.map(([file, , print]) => [print, new URL(file, document.baseURI).href]))));
+        } catch {}
+      };
+      const downloaded = downloadAll().catch((error) => console.error(error));
+      const drawn = new Promise((done) => addEventListener('flutter-first-frame', done, { once: true }));
+      drawn.then(() => Promise.race([downloaded, wait(patience)])).then(() => opening.remove());
+
       // Safari 26.2 can run the WebAssembly build too, but Flutter doesn't give
       // it to Safari yet. With ?engine=wasm it does, to try it on real iPhones.
       const isTrial = new URLSearchParams(location.search).get('engine') === 'wasm';
@@ -64,7 +132,33 @@
       for (const file of warm) fetch(file, { priority: file.startsWith('db/') ? 'low' : 'auto' }).catch(() => {});
       // Opens the app without a connection, and at once the next time.
       if ('serviceWorker' in navigator) {
-        addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+        const workers = navigator.serviceWorker;
+        // Then the files of older builds can go.
+        const tidy = () => downloaded.then(() => workers.controller?.postMessage({ opened: files }));
+        // A newer build takes over when somebody comes back to a page on which
+        // nothing gets lost. One that was open for days would stay old.
+        const calm = ['', 'play', 'shop', 'store', 'inventory', 'stash', 'profile', 'activities', 'leaderboard'];
+        let isOld = false, isTouched = false;
+        const renew = () => {
+          const screen = location.hash.split(/[/?]/)[1] ?? '';
+          if (isOld && !isTouched && !document.hidden && calm.includes(screen)) location.reload();
+        };
+        workers.addEventListener('message', ({ data }) => {
+          if (!data?.build) return;
+          isOld = data.build !== files;
+          renew();
+        });
+        workers.addEventListener('controllerchange', tidy);
+        for (const touch of ['pointerdown', 'keydown']) addEventListener(touch, () => { isTouched = true; }, true);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            isTouched = false;
+          } else {
+            renew();
+            workers.getRegistration().then((worker) => worker?.update()).catch(() => {});
+          }
+        });
+        addEventListener('load', () => workers.register('sw.js').then(tidy).catch(() => {}));
       }
     })();
   </script>
