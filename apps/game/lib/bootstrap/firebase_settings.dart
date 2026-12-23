@@ -2,7 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 /// `send-push` knows what Firebase sends to by this start. The rest is the
-/// installation id.
+/// installation id of a browser, or the token of a phone.
 const phonePlace = 'https://fcm.googleapis.com/v1/phones/';
 
 /// Firebase settings from `--dart-define` (see `env/README.md`), so no

@@ -101,7 +101,7 @@ void main() {
     final phone = await open();
     expect(
       (await phone.turnOn()).failureOrNull?.message,
-      'register: SERVICE_NOT_AVAILABLE',
+      'token: SERVICE_NOT_AVAILABLE',
     );
     expect(phone.access, AlertAccess.allowed);
     expect(await phone.address(), isNull);
@@ -113,7 +113,7 @@ void main() {
       ..isStuck = true
       ..failures = 1;
     final result = await (await open()).turnOn();
-    expect(result.failureOrNull?.message, 'register: no answer');
+    expect(result.failureOrNull?.message, 'token: no answer');
     expect(firebase.isRegistered, isFalse);
   });
 
@@ -204,7 +204,7 @@ final class _Firebase extends FirebaseMessagingPlatform {
     expect(call.method, 'register');
     if (isOffline || failures-- > 0) {
       throw PlatformException(
-        code: 'register',
+        code: 'token',
         message: isStuck ? 'no answer' : 'SERVICE_NOT_AVAILABLE',
         details: isStuck,
       );
@@ -214,7 +214,7 @@ final class _Firebase extends FirebaseMessagingPlatform {
   }
 
   @override
-  Future<void> unregister() async {
+  Future<void> deleteToken({String? senderId}) async {
     if (isOffline) throw Exception('No connection');
     isRegistered = false;
   }
