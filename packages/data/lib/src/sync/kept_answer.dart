@@ -39,6 +39,10 @@ final class KeptAnswer<T> implements Kept<T> {
   }
 
   @override
+  Copy<T>? get atHand =>
+      _read(_backend.copies?.documents.atHand(copyName(name, params)));
+
+  @override
   Stream<Copy<T>?> watch() => switch (_backend.copies) {
     null => throw StateError('This backend keeps no copies'),
     final copies =>

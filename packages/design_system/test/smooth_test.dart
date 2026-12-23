@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -178,6 +179,54 @@ void main() {
     expect(find.text('Part 10'), findsNothing);
     await tester.pumpAndSettle();
     expect(find.text('Part 29'), findsOneWidget);
+  });
+
+  testWidgets('a page inside a part of another begins with one part', (
+    tester,
+  ) async {
+    Widget part(String name) => SizedBox(height: 100, child: Text(name));
+    await tester.pumpWidget(
+      _app(
+        SingleChildScrollView(
+          child: LongColumn.page(
+            children: [
+              part('Outer 0'),
+              LongColumn.page(
+                children: [for (var at = 0; at < 6; at++) part('Inner $at')],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Inner 0'), findsOneWidget);
+    expect(find.text('Inner 1'), findsNothing);
+    await tester.pumpAndSettle();
+    expect(find.text('Inner 5'), findsOneWidget);
+  });
+
+  testWidgets('where pictures are slow to make, they come after the page', (
+    tester,
+  ) async {
+    ui.Image draw() {
+      final recorder = ui.PictureRecorder();
+      Canvas(recorder).drawPaint(Paint());
+      return recorder.endRecording().toImageSync(1, 1);
+    }
+
+    final kept = KeptPictures(isSlow: true);
+    var told = 0;
+    kept.addListener(() => told++);
+    expect(kept.of('a', draw), isNull);
+    expect(kept.of('b', draw), isNull);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(told, 0);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(told, 1);
+    expect(kept.of('a', draw), isNotNull);
+    expect(kept.of('b', draw), isNotNull);
+    expect(KeptPictures(isSlow: false).of('a', draw), isNotNull);
   });
 
   testWidgets('dice that turn by themselves draw nothing around them again', (

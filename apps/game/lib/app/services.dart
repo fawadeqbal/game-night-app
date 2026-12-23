@@ -157,11 +157,12 @@ final class ConfigNotifier extends Notifier<AppConfig> {
   @override
   AppConfig build() {
     final config = ref.watch(servicesProvider).config;
-    final changes = config.current().watch().listen((copy) {
+    final kept = config.current();
+    final changes = kept.watch().listen((copy) {
       if (copy != null) state = copy.value;
     });
     ref.onDispose(changes.cancel);
-    return const AppConfig();
+    return kept.atHand?.value ?? const AppConfig();
   }
 }
 
@@ -186,8 +187,16 @@ final class SettingsNotifier extends Notifier<Map<String, String>> {
   }
 }
 
+/// Follows [kept] from what is at hand, so whoever listens has a value in their
+/// first picture.
+Stream<Copy<T>?> watchKept<T>(Kept<T> kept) => Stream.multi((listener) {
+  if (kept.atHand case final copy?) listener.addSync(copy);
+  final changes = kept.watch().listen(listener.add, onError: listener.addError);
+  listener.onCancel = changes.cancel;
+});
+
 /// What the player has earned, as this phone knows it. Null until it does.
 final progressProvider = StreamProvider<Copy<Progress>?>((ref) {
   ref.watch(accountProvider.select((account) => account?.id));
-  return ref.watch(servicesProvider).progress.mine().watch();
+  return watchKept(ref.watch(servicesProvider).progress.mine());
 });

@@ -35,13 +35,24 @@ final class LocalDatabase extends _$LocalDatabase {
   static Future<LocalDatabase> open(String path) async {
     final database = LocalDatabase(await Storage.open(path));
     try {
-      await database.customSelect('SELECT count(*) FROM documents').get();
+      await database._readAhead();
       return database;
     } on Object catch (error) {
       if (!_isDamaged(error)) rethrow;
       await database.close();
       await Storage.delete(path);
       return LocalDatabase(await Storage.open(path));
+    }
+  }
+
+  /// The documents as they were last read or saved, by name.
+  final documentsAtHand = <String, SavedDocument>{};
+
+  /// One question for all of them, where every screen would ask for its own and
+  /// wait. In a browser that takes a while each time.
+  Future<void> _readAhead() async {
+    for (final document in await select(documents).get()) {
+      documentsAtHand[document.name] = document;
     }
   }
 
@@ -79,9 +90,14 @@ final class LocalDatabase extends _$LocalDatabase {
 
   /// Forgets the player, when they sign out. The settings stay: they belong to
   /// the phone and say nothing about who used it.
-  Future<void> forgetPlayer() => transaction(() async {
-    for (final table in [..._copies, outbox]) {
-      await delete(table).go();
-    }
-  });
+  Future<void> forgetPlayer() async {
+    documentsAtHand.clear();
+    await transaction(() async {
+      for (final table in [..._copies, outbox]) {
+        await delete(table).go();
+      }
+    });
+    // Something may have been on its way into the database just before.
+    documentsAtHand.clear();
+  }
 }
