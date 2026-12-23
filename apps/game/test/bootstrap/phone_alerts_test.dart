@@ -101,11 +101,20 @@ void main() {
     final phone = await open();
     expect(
       (await phone.turnOn()).failureOrNull?.message,
-      'register: SERVICE_NOT_AVAILABLE',
+      'token: SERVICE_NOT_AVAILABLE',
     );
     expect(phone.access, AlertAccess.allowed);
     expect(await phone.address(), isNull);
     expect(crash.reports, hasLength(1));
+  });
+
+  test('does not ask again when Google Play services is stuck', () async {
+    firebase
+      ..isStuck = true
+      ..failures = 1;
+    final result = await (await open()).turnOn();
+    expect(result.failureOrNull?.message, 'token: no answer');
+    expect(firebase.isRegistered, isFalse);
   });
 
   test('leads where the one that started the game says', () async {
@@ -135,6 +144,7 @@ final class _Firebase extends FirebaseMessagingPlatform {
   late AuthorizationStatus answer;
   late bool isOffline;
   late bool isRegistered;
+  late bool isStuck;
   late int asked;
 
   /// How many times it fails before it works.
@@ -144,7 +154,7 @@ final class _Firebase extends FirebaseMessagingPlatform {
   void reset() {
     status = AuthorizationStatus.notDetermined;
     answer = AuthorizationStatus.authorized;
-    isOffline = isRegistered = false;
+    isOffline = isRegistered = isStuck = false;
     asked = failures = 0;
     first = null;
   }
@@ -194,8 +204,9 @@ final class _Firebase extends FirebaseMessagingPlatform {
     expect(call.method, 'register');
     if (isOffline || failures-- > 0) {
       throw PlatformException(
-        code: 'register',
-        message: 'SERVICE_NOT_AVAILABLE',
+        code: 'token',
+        message: isStuck ? 'no answer' : 'SERVICE_NOT_AVAILABLE',
+        details: isStuck,
       );
     }
     isRegistered = true;
@@ -203,7 +214,7 @@ final class _Firebase extends FirebaseMessagingPlatform {
   }
 
   @override
-  Future<void> unregister() async {
+  Future<void> deleteToken({String? senderId}) async {
     if (isOffline) throw Exception('No connection');
     isRegistered = false;
   }

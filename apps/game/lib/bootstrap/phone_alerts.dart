@@ -12,7 +12,7 @@ import 'package:gn_domain/gn_domain.dart';
 /// Notifications on an Android phone, through Firebase Cloud Messaging.
 /// Android shows them itself while the game is closed.
 final class PhoneAlerts implements AlertPhone {
-  PhoneAlerts._(this._settings, this._crash, this._rests, this._id);
+  PhoneAlerts._(this._settings, this._crash, this._rests, this._token);
 
   /// [NoAlerts] in a build without Firebase settings, and on an iPhone until
   /// Apple's key is there.
@@ -25,16 +25,17 @@ final class PhoneAlerts implements AlertPhone {
         defaultTargetPlatform == TargetPlatform.android &&
         Firebase.apps.isNotEmpty;
     if (!hasFirebase) return const NoAlerts();
-    final id = (await settings.all())[_kept];
-    final alerts = PhoneAlerts._(settings, crash, rests, id);
+    final token = (await settings.all())[_kept];
+    final alerts = PhoneAlerts._(settings, crash, rests, token);
     await alerts.look();
     return alerts;
   }
 
-  /// The installation id Firebase sends to, for as long as it does.
-  static const _kept = 'alerts_phone';
+  /// The token Firebase sends to, for as long as it does.
+  static const _kept = 'alerts_token';
 
-  static const _patience = Duration(seconds: 15);
+  /// `Alerts.kt` gives up before.
+  static const _patience = Duration(seconds: 40);
   static const _native = MethodChannel('game_night/alerts');
 
   final LocalSettings _settings;
@@ -42,7 +43,7 @@ final class PhoneAlerts implements AlertPhone {
 
   /// How long to wait before each new try.
   final List<Duration> _rests;
-  String? _id;
+  String? _token;
 
   FirebaseMessaging get _firebase => FirebaseMessaging.instance;
 
@@ -87,7 +88,9 @@ final class PhoneAlerts implements AlertPhone {
     for (final rest in _rests) {
       try {
         return await _registerOnce();
-      } on Object catch (error) {
+      } on PlatformException catch (error) {
+        final isStuck = error.details == true;
+        if (isStuck) rethrow;
         debugPrint('No notifications yet: $error');
         await Future<void>.delayed(rest);
       }
@@ -97,38 +100,39 @@ final class PhoneAlerts implements AlertPhone {
 
   /// `Alerts.kt` does it, and says why when it can't.
   Future<String> _registerOnce() async {
-    final id = await _native
+    final token = await _native
         .invokeMethod<String>('register')
         .timeout(_patience);
-    return id ?? (throw StateError('Firebase gave no id'));
+    return token ?? (throw StateError('Firebase gave no token'));
   }
 
   @override
-  Future<AlertAddress?> address() async => _id == null
+  Future<AlertAddress?> address() async => _token == null
       ? null
-      : AlertAddress(endpoint: '$phonePlace$_id', publicKey: '', secret: '');
+      : AlertAddress(endpoint: '$phonePlace$_token', publicKey: '', secret: '');
 
-  /// Without a connection it fails and the id stays, so the next start tries
+  /// Without a connection it fails and the token stays, so the next start tries
   /// again.
   @override
   Future<void> turnOff() async {
     try {
-      await _firebase.unregister();
+      // ignore: deprecated_member_use, `Alerts.kt` says why
+      await _firebase.deleteToken();
       await _keep(null);
     } on Object catch (error) {
       debugPrint('Notifications not stopped: $error');
     }
   }
 
-  Future<void> _keep(String? id) {
-    _id = id;
-    return _settings.set(_kept, id);
+  Future<void> _keep(String? token) {
+    _token = token;
+    return _settings.set(_kept, token);
   }
 
   /// Short enough to read out to whoever looks for the fault.
   static String _reasonOf(Object error) => switch (error) {
     PlatformException(:final code, :final message) => '$code: $message',
-    TimeoutException() => 'register: no answer',
+    TimeoutException() => 'token: no answer',
     _ => '$error',
   };
 

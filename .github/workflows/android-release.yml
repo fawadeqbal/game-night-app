@@ -112,7 +112,7 @@ jobs:
           PROD_ENV_JSON: ${{ github.event_name != 'pull_request' && secrets.PROD_ENV_JSON || '' }}
         run: |
           if [ -n "$PROD_ENV_JSON" ]; then
-            printf '%s' "$PROD_ENV_JSON" > env/prod.json
+            python3 tool/prod_env.py env/prod.json
           else
             echo "::warning::No PROD_ENV_JSON secret, so this APK is built with env/prod.example.json and cannot reach the live backend."
             cp env/prod.example.json env/prod.json
@@ -210,7 +210,7 @@ jobs:
             echo "::error::Add the PROD_ENV_JSON secret first. See docs/android-release.md."
             exit 1
           fi
-          printf '%s' "$PROD_ENV_JSON" > env/prod.json
+          python3 tool/prod_env.py env/prod.json
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3

@@ -1,18 +1,22 @@
 package dev.fawadiqbal.game_night
 
-import com.google.android.gms.tasks.Task
-import com.google.firebase.installations.FirebaseInstallations
+import android.content.Context
+import android.content.pm.PackageManager
+import com.google.android.gms.tasks.Tasks
 import com.google.firebase.messaging.FirebaseMessaging
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 
 /**
- * Registers this phone for notifications and answers with its Firebase installation id.
+ * Registers this phone for notifications and answers with its Firebase token.
  *
- * The plugin tells the id in an event that may never come, and leaves out why it failed.
+ * Not with `register()` and the installation id, which are meant to replace the token: with a wrong
+ * API key, as in version 1.7.1, that never answers, and the token says why. The plugin doesn't.
  */
-class Alerts(messenger: BinaryMessenger) : MethodChannel.MethodCallHandler {
+class Alerts(private val context: Context, messenger: BinaryMessenger) : MethodChannel.MethodCallHandler {
     private val channel = MethodChannel(messenger, "game_night/alerts")
 
     init {
@@ -22,27 +26,37 @@ class Alerts(messenger: BinaryMessenger) : MethodChannel.MethodCallHandler {
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         if (call.method != "register") return result.notImplemented()
         try {
-            FirebaseMessaging.getInstance().register().addOnCompleteListener { registered ->
-                if (!registered.isSuccessful) return@addOnCompleteListener refuse(result, "register", registered)
-                FirebaseInstallations.getInstance().id.addOnCompleteListener { found ->
-                    if (found.isSuccessful) result.success(found.result) else refuse(result, "id", found)
-                }
+            @Suppress("DEPRECATION")
+            val token = FirebaseMessaging.getInstance().token
+            Tasks.withTimeout(token, PATIENCE, TimeUnit.SECONDS).addOnCompleteListener { done ->
+                if (done.isSuccessful) result.success(done.result) else result.refuse("token", done.exception)
             }
         } catch (error: RuntimeException) {
-            result.error("start", reasonOf(error), null)
+            result.refuse("start", error)
         }
     }
 
     fun stop() = channel.setMethodCallHandler(null)
 
-    private fun refuse(result: MethodChannel.Result, step: String, task: Task<*>) =
-        result.error(step, reasonOf(task.exception), null)
+    /** The last part is if it got no answer. Trying again then only waits for the same thing. */
+    private fun MethodChannel.Result.refuse(step: String, cause: Throwable?) {
+        val isStuck = cause is TimeoutException
+        val reason = if (isStuck) "no answer" else reasonOf(cause)
+        error(step, "$reason, Play services ${playServices()}", isStuck)
+    }
 
     /** The deepest one says what went wrong. Those above it only say that something did. */
     private fun reasonOf(error: Throwable?): String =
         generateSequence(error) { it.cause }.take(DEEPEST).mapNotNull { it.message }.lastOrNull() ?: "unknown"
 
+    private fun playServices(): String = try {
+        context.packageManager.getPackageInfo("com.google.android.gms", 0).versionName ?: "unknown"
+    } catch (_: PackageManager.NameNotFoundException) {
+        "missing"
+    }
+
     private companion object {
         const val DEEPEST = 6
+        const val PATIENCE = 30L
     }
 }

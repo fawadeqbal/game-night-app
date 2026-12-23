@@ -1,6 +1,6 @@
 # Build settings per flavor
 
-Copy an example and fill it in. The real files (`env/dev.json`, `env/prod.json`) are git-ignored and never committed.
+Copy an example and fill it in. The real files (`env/dev.json`, `env/prod.json`) are git-ignored and never committed. Only the Firebase settings of the live game are, in `env/firebase.prod.json`: every copy of the app and the web game carries them. A release takes them from there, whatever `PROD_ENV_JSON` says (`tool/prod_env.py`).
 
 ```sh
 cp env/dev.example.json env/dev.json
