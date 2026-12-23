@@ -47,6 +47,9 @@ Future<Services> liveServices(CrashReporter crash) async {
     photos: WebPhotoPicker(),
     pictures: WebPictureFiles(),
     isInBrowser: true,
+    // Its browsers draw much slower than the app does on the same phone, and
+    // don't tell how long a picture took. The player can still choose all.
+    isSmallPhone: defaultTargetPlatform == TargetPlatform.android,
     alertPhone: await WebAlerts.open(settings, crash),
     voicePhone: const PhoneVoice(),
     timeZone: () async => (await FlutterTimezone.getLocalTimezone()).identifier,

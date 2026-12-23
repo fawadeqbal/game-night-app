@@ -143,7 +143,7 @@ class _DayState extends State<_Day> with SingleTickerProviderStateMixin {
   );
 
   void _run() {
-    if (widget.isNext && !Motion.of(context).isReduced) {
+    if (widget.isNext && Motion.of(context).hasExtras) {
       _pulse.repeat(reverse: true);
     } else {
       _pulse
