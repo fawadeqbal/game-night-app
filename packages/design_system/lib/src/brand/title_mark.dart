@@ -7,6 +7,7 @@ import 'package:gn_design_system/src/looks/worn_dice.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/moving_paint.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.logo`: the game's name as its title. The name stays as it is in every
@@ -127,27 +128,22 @@ class _IdleDieState extends State<IdleDie> with TickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) => RepaintBoundary(
-    child: SizedBox.square(
+  Widget build(BuildContext context) {
+    final sharpness = MediaQuery.devicePixelRatioOf(context);
+    final skin = WornDice.of(context);
+    return SizedBox.square(
       dimension: widget.size,
-      child: AnimatedBuilder(
-        animation: Listenable.merge([_turn, _bob]),
-        builder: (context, _) => Transform.translate(
-          offset: Offset(0, _height),
-          child: CustomPaint(
-            painter: DiePainter(
-              sharpness: MediaQuery.devicePixelRatioOf(context),
-              skin: WornDice.of(context),
-              turn: dieTurn(
-                -22,
-                360 * (widget.isSecond ? -1 : 1) * _turn.value,
-              ),
-            ),
-          ),
+      child: MovingPaint(
+        animation: Listenable.merge([_turn, _bob, ...skin.pictures]),
+        painter: () => DiePainter(
+          sharpness: sharpness,
+          skin: skin,
+          lift: _height,
+          turn: dieTurn(-22, 360 * (widget.isSecond ? -1 : 1) * _turn.value),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// `.titlescr`: the name, two dice and a line under them.

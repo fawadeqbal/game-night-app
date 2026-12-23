@@ -109,6 +109,9 @@ enum DiceSkin {
   /// The light round a die that shines.
   LookArt? get shine => isPicture ? LookArt.of(name, 'shine') : null;
 
+  /// All it is drawn from that has to be loaded first.
+  List<LookArt> get pictures => [?art, ?shine];
+
   /// The paint of a face that fills [box].
   Paint paintFor(Rect box) => _fill.paintFor(box);
 }

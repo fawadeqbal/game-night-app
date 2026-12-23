@@ -80,9 +80,11 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
         storeProvider,
         icon: GameIcons.ecoicCart,
         builder: (store) {
+          final isAsked = _asked != null;
           _showAsked();
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          return LongColumn.page(
+            // A link to one part needs all of them there.
+            isWaiting: !isAsked,
             spacing: Space.x14,
             children: [
               ScrollPills<StorePart?>(
@@ -97,7 +99,10 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
               FreeGift(store),
               for (final part in StorePart.values)
                 if (part == StorePart.deals || _has(store, part))
-                  KeyedSubtree(key: _parts[part], child: _Part(part, store)),
+                  KeyedSubtree(
+                    key: _parts[part],
+                    child: _Part(part, store, isWaiting: !isAsked),
+                  ),
               NavCard(
                 icon: GameIcons.kindDice,
                 title: words.storeLooks,
@@ -126,10 +131,11 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
 }
 
 class _Part extends StatelessWidget {
-  const _Part(this.part, this.store);
+  const _Part(this.part, this.store, {required this.isWaiting});
 
   final StorePart part;
   final Store store;
+  final bool isWaiting;
 
   @override
   Widget build(BuildContext context) {
@@ -143,8 +149,8 @@ class _Part extends StatelessWidget {
       icon: const GameIcon(GameIcons.kindItems),
       onPressed: () => AppNavigation.of(context).open(AppScreen.inventory.path),
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return LongColumn.page(
+      isWaiting: isWaiting,
       spacing: Space.x14,
       children: switch (part) {
         StorePart.deals => [

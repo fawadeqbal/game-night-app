@@ -38,8 +38,7 @@ class StashScreen extends ConsumerWidget {
       child: CopyArea<Stash>(
         stashProvider,
         icon: GameIcons.ecoicChest,
-        builder: (stash) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        builder: (stash) => LongColumn.page(
           spacing: Space.x12,
           children: [
             _Summary(stash),

@@ -179,7 +179,10 @@ class _Sections extends StatelessWidget {
         _Invite(),
         _Dock(),
       ])
-        GapAbove(HomeMetrics.of(context).gap, child: section),
+        // A tap on one draws only that one.
+        RepaintBoundary(
+          child: GapAbove(HomeMetrics.of(context).gap, child: section),
+        ),
     ],
   );
 }

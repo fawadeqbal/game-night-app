@@ -5,6 +5,7 @@ import 'package:gn_design_system/src/game/player_seat.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/widgets/game_avatar.dart';
+import 'package:gn_design_system/src/widgets/moving_paint.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.ring`: the avatar in a conic progress ring (3 px padding), with the
@@ -101,31 +102,28 @@ class _SeatRingState extends State<SeatRing>
         children: [
           if (_active)
             // `0 0 12px 3px rgba(255,201,77,.85)`, breathing (50% opacity 1).
-            AnimatedBuilder(
+            MovingPaint(
               animation: _halo,
               child: ring,
-              builder: (context, child) {
+              painter: () {
                 final v = _halo.value;
                 final t = Curves.easeInOut.transform(
                   v < .5 ? v * 2 : 2 - v * 2,
                 );
-                return CustomPaint(
-                  foregroundPainter: t == 0
-                      ? null
-                      : OutsideShadows(
-                          radius: s / 2,
-                          shadows: [
-                            cssShadow(
-                              0,
-                              0,
-                              12,
-                              SeatRing.halo.withValues(alpha: .85 * t),
-                              spread: 3,
-                            ),
-                          ],
-                        ),
-                  child: child,
-                );
+                return t == 0
+                    ? null
+                    : OutsideShadows(
+                        radius: s / 2,
+                        shadows: [
+                          cssShadow(
+                            0,
+                            0,
+                            12,
+                            SeatRing.halo.withValues(alpha: .85 * t),
+                            spread: 3,
+                          ),
+                        ],
+                      );
               },
             )
           else

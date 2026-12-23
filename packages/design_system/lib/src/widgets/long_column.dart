@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 /// A column that can be long, inside a page that scrolls. It begins with a
@@ -9,6 +11,7 @@ class LongColumn extends StatefulWidget {
     required this.builder,
     this.spacing = 0,
     this.step = usualStep,
+    this.isWhole = false,
     super.key,
   });
 
@@ -26,12 +29,32 @@ class LongColumn extends StatefulWidget {
          key: key,
        );
 
+  /// The parts of a page. It opens with those that are seen, so opening is
+  /// quick, and has all of them once it stands still. Unless [isWaiting] it has
+  /// them at once.
+  LongColumn.page({
+    required List<Widget> children,
+    double spacing = 0,
+    bool isWaiting = true,
+    Key? key,
+  }) : this(
+         count: children.length,
+         builder: (_, at) => children[at],
+         spacing: spacing,
+         step: isWaiting ? 1 : children.length,
+         isWhole: true,
+         key: key,
+       );
+
   final int count;
   final IndexedWidgetBuilder builder;
   final double spacing;
 
   /// Made at a time.
   final int step;
+
+  /// Goes on until all are made, also far below the screen.
+  final bool isWhole;
 
   static const usualStep = 16;
 
@@ -43,8 +66,11 @@ class _LongColumnState extends State<LongColumn> {
   /// How far below the screen there is always something, in screens.
   static const _ahead = 1.0;
 
-  late int _made = widget.step;
+  late int _made = widget.isWhole ? math.max(2, widget.step) : widget.step;
   ScrollPosition? _position;
+
+  /// How the page they are on comes in.
+  Animation<double>? _coming;
 
   @override
   void didChangeDependencies() {
@@ -54,7 +80,16 @@ class _LongColumnState extends State<LongColumn> {
       _position?.removeListener(_look);
       _position = position?..addListener(_look);
     }
+    final coming = widget.isWhole ? ModalRoute.of(context)?.animation : null;
+    if (coming != _coming) {
+      _coming?.removeStatusListener(_arrived);
+      _coming = coming?..addStatusListener(_arrived);
+    }
     _lookSoon();
+  }
+
+  void _arrived(AnimationStatus status) {
+    if (status.isCompleted) _look();
   }
 
   void _lookSoon() => WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -66,7 +101,11 @@ class _LongColumnState extends State<LongColumn> {
     final position = _position;
     if (position != null) {
       if (!position.hasContentDimensions) return;
-      if (position.extentAfter > position.viewportDimension * _ahead) return;
+      final isMoving = _coming?.isAnimating ?? false;
+      final ahead = widget.isWhole
+          ? (isMoving ? 0 : double.infinity)
+          : position.viewportDimension * _ahead;
+      if (position.extentAfter > ahead) return;
     }
     setState(() => _made += widget.step);
     _lookSoon();
@@ -75,6 +114,7 @@ class _LongColumnState extends State<LongColumn> {
   @override
   void dispose() {
     _position?.removeListener(_look);
+    _coming?.removeStatusListener(_arrived);
     super.dispose();
   }
 
@@ -84,7 +124,8 @@ class _LongColumnState extends State<LongColumn> {
     spacing: widget.spacing,
     children: [
       for (var at = 0; at < widget.count && at < _made; at++)
-        widget.builder(context, at),
+        // Each is drawn by itself, so a tap or a clock in one draws only that.
+        RepaintBoundary(child: widget.builder(context, at)),
     ],
   );
 }

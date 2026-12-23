@@ -46,8 +46,7 @@ class FriendsScreen extends ConsumerWidget {
         ref.read(_playedWithProvider.notifier).refresh(),
         ref.read(liveGamesProvider.notifier).refresh(),
       ]),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: LongColumn.page(
         spacing: Space.x14,
         children: [
           GameCard(

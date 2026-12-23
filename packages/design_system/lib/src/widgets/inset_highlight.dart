@@ -1,3 +1,4 @@
+import 'package:gn_design_system/src/tokens/kept_paths.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// CSS `inset 0 Ypx 0 color` on a rounded box: a band [depth] px tall
@@ -24,10 +25,13 @@ class InsetHighlight extends CustomPainter {
       Offset.zero & size,
       Radius.circular(radius),
     ).deflate(inset);
-    final band = Path.combine(
-      PathOperation.difference,
-      Path()..addRRect(box),
-      Path()..addRRect(box.shift(Offset(0, depth))),
+    final band = KeptPaths.of(
+      (InsetHighlight, box, depth),
+      () => Path.combine(
+        PathOperation.difference,
+        Path()..addRRect(box),
+        Path()..addRRect(box.shift(Offset(0, depth))),
+      ),
     );
     canvas.drawPath(band, Paint()..color = color);
   }

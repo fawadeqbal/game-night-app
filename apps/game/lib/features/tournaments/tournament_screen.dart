@@ -124,8 +124,7 @@ class _CupPage extends ConsumerWidget {
       actions: [HowToButton(rules)],
       dock: isSignUp ? ActionDock(child: CupStart(code, cup)) : null,
       onRefresh: ref.read(cupProvider(code).notifier).refresh,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: LongColumn.page(
         spacing: Space.x16,
         children: [
           TournamentHero(

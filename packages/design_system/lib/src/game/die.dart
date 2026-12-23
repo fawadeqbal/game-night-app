@@ -5,6 +5,7 @@ import 'package:gn_design_system/src/game/die_sheet.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/looks/look_art.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
+import 'package:gn_design_system/src/widgets/moving_paint.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The die's turn for each value, in degrees about X then Y (the web's
@@ -189,39 +190,40 @@ class _DieState extends State<Die> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final motion = Motion.of(context);
+    final sharpness = MediaQuery.devicePixelRatioOf(context);
     return Semantics(
       label: widget.rolling ? null : '${widget.value}',
       image: true,
       child: SizedBox.square(
         dimension: widget.size,
-        child: RepaintBoundary(
-          child: AnimatedBuilder(
-            animation: Listenable.merge([_settle, _tumble]),
-            builder: (context, _) {
-              final (x, y, z) = _current(isTumbling: widget.rolling);
-              final hop = _settle.isAnimating
-                  ? _hop(_settle.value, motion.dieHopCurve)
-                  : 0.0;
-              final isLit =
-                  widget.isLit ?? (!widget.rolling && widget.value == 6);
-              return CustomPaint(
-                painter: DiePainter(
-                  turn: dieTurn(x, y, z),
-                  sharpness: MediaQuery.devicePixelRatioOf(context),
-                  hop: hop,
-                  below: widget.shadow,
-                  skin: widget.skin,
-                  lucky: isLit,
-                  // It comes up once the die lies still.
-                  shine: !isLit
-                      ? 0
-                      : _settle.isAnimating
-                      ? ((_settle.value - .8) / .2).clamp(0, 1)
-                      : 1,
-                ),
-              );
-            },
-          ),
+        child: MovingPaint(
+          animation: Listenable.merge([
+            _settle,
+            _tumble,
+            ...widget.skin.pictures,
+          ]),
+          painter: () {
+            final (x, y, z) = _current(isTumbling: widget.rolling);
+            final hop = _settle.isAnimating
+                ? _hop(_settle.value, motion.dieHopCurve)
+                : 0.0;
+            final isLit =
+                widget.isLit ?? (!widget.rolling && widget.value == 6);
+            return DiePainter(
+              turn: dieTurn(x, y, z),
+              sharpness: sharpness,
+              hop: hop,
+              below: widget.shadow,
+              skin: widget.skin,
+              lucky: isLit,
+              // It comes up once the die lies still.
+              shine: !isLit
+                  ? 0
+                  : _settle.isAnimating
+                  ? ((_settle.value - .8) / .2).clamp(0, 1)
+                  : 1,
+            );
+          },
         ),
       ),
     );
@@ -233,21 +235,21 @@ class DiePainter extends CustomPainter {
   DiePainter({
     required this.turn,
     this.hop = 0,
+    this.lift = 0,
     this.lucky = false,
     this.below = onFelt,
     this.skin = DiceSkin.classic,
     this.sharpness,
     this.shine = 0,
-  }) : super(
-         repaint: skin.isPicture
-             ? Listenable.merge([skin.art, skin.shine])
-             : null,
-       );
+  }) : super(repaint: skin.isPicture ? Listenable.merge(skin.pictures) : null);
 
   static const onFelt = (26.0, 18.0);
 
   final Matrix4 turn;
   final double hop;
+
+  /// Moves the die and its shadow together, down the screen.
+  final double lift;
   final bool lucky;
 
   /// How far under the die its shadow reaches, and how high it is.
@@ -268,6 +270,15 @@ class DiePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (lift == 0) return _paint(canvas, size);
+    canvas
+      ..save()
+      ..translate(0, lift);
+    _paint(canvas, size);
+    canvas.restore();
+  }
+
+  void _paint(Canvas canvas, Size size) {
     final s = size.width;
     final h = s / 2;
     if (shine > 0) {
@@ -346,6 +357,7 @@ class DiePainter extends CustomPainter {
   bool shouldRepaint(DiePainter old) =>
       old.turn != turn ||
       old.hop != hop ||
+      old.lift != lift ||
       old.lucky != lucky ||
       old.skin != skin ||
       old.sharpness != sharpness ||
