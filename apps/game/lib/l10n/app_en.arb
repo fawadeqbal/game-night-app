@@ -6977,7 +6977,22 @@
   "alertsStayOff": "Notifications stay off. You can turn them on later in Settings.",
   "alertsBlocked": "Notifications are blocked for Game Night. Allow them for this site in your browser's settings.",
   "alertsBlockedPhone": "Notifications are blocked for Game Night. Allow them in your phone's settings.",
-  "alertsFailedPhone": "Your phone could not set up notifications. Check your internet, update Google Play services, then try again.",
+  "alertsFailedPhone": "Your phone could not set up notifications. Check your internet, update Google Play services, then try again. ({reason})",
+  "@alertsFailedPhone": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsFailedBrowser": "Your browser could not set up notifications. Check your internet, then try again. ({reason})",
+  "@alertsFailedBrowser": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "bellLabel": "{count, plural, =0{Notifications} other{Notifications, {count} unread}}",
   "@bellLabel": {
     "placeholders": {

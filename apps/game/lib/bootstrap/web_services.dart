@@ -39,7 +39,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     photos: WebPhotoPicker(),
     pictures: WebPictureFiles(),
     isInBrowser: true,
-    alertPhone: WebAlerts(),
+    alertPhone: await WebAlerts.open(SettingsStore(database), crash),
     voicePhone: const PhoneVoice(),
     timeZone: () async => (await FlutterTimezone.getLocalTimezone()).identifier,
     facts: null,

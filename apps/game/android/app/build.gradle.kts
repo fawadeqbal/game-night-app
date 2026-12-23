@@ -110,4 +110,8 @@ dependencies {
     implementation("com.google.android.gms:play-services-nearby:19.3.0")
     // Reads QR codes, see CodeScanner.kt.
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
+    // Notifications, see Alerts.kt. The same versions as the plugin has.
+    implementation(platform("com.google.firebase:firebase-bom:${project(":firebase_core").property("FirebaseSDKVersion")}"))
+    implementation("com.google.firebase:firebase-messaging")
+    implementation("com.google.firebase:firebase-installations")
 }

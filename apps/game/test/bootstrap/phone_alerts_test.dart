@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_core_platform_interface/test.dart';
 import 'package:firebase_messaging_platform_interface/firebase_messaging_platform_interface.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_night/app/alert_phone.dart';
 import 'package:game_night/bootstrap/phone_alerts.dart';
@@ -19,6 +20,11 @@ void main() {
     await Firebase.initializeApp();
     // The app keeps the first one it gets.
     FirebaseMessagingPlatform.instance = firebase = _Firebase();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('game_night/alerts'),
+          firebase.answerNative,
+        );
   });
   setUp(() {
     firebase.reset();
@@ -93,7 +99,10 @@ void main() {
   test('is an error that is reported when it keeps failing', () async {
     firebase.isOffline = true;
     final phone = await open();
-    expect(await phone.turnOn(), isA<Err<AlertAddress?>>());
+    expect(
+      (await phone.turnOn()).failureOrNull?.message,
+      'register: SERVICE_NOT_AVAILABLE',
+    );
     expect(phone.access, AlertAccess.allowed);
     expect(await phone.address(), isNull);
     expect(crash.reports, hasLength(1));
@@ -180,18 +189,21 @@ final class _Firebase extends FirebaseMessagingPlatform {
     return _settings;
   }
 
-  @override
-  Future<String?> getToken({
-    String? vapidKey,
-    String? serviceWorkerScriptPath,
-  }) async {
-    if (isOffline || failures-- > 0) throw Exception('No connection');
+  /// What `Alerts.kt` does.
+  Future<String> answerNative(MethodCall call) async {
+    expect(call.method, 'register');
+    if (isOffline || failures-- > 0) {
+      throw PlatformException(
+        code: 'register',
+        message: 'SERVICE_NOT_AVAILABLE',
+      );
+    }
     isRegistered = true;
     return 'phone-1';
   }
 
   @override
-  Future<void> deleteToken() async {
+  Future<void> unregister() async {
     if (isOffline) throw Exception('No connection');
     isRegistered = false;
   }

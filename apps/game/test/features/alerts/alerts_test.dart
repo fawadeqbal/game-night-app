@@ -169,6 +169,7 @@ void main() {
       google.complete();
       await tester.pumpAndSettle();
       expect(find.textContaining('could not set up'), findsOne);
+      expect(find.textContaining('SERVICE_NOT_AVAILABLE'), findsOne);
       expect(find.text('Turn on'), findsOne);
       expect(fakes.alerts.told, isEmpty);
 
