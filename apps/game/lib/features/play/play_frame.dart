@@ -4,11 +4,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/feel.dart';
-import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/services.dart';
-import 'package:game_night/app/talking.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/features/play/play_game.dart';
+import 'package:game_night/features/play/play_seats.dart';
 import 'package:game_night/features/play/play_settings_sheet.dart';
 import 'package:game_night/features/play/settle_sheet.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -96,12 +95,10 @@ class PlayFrame extends ConsumerWidget {
                 game.chip(table),
                 pot: room.matchId == null && !table.isReplay ? room.pot : 0,
               ),
-        players: PlayerStrip(
-          seats: [
-            for (final player in table.view.snapshot.players)
-              _seat(ref, game, player, words, gap: gap),
-          ],
-        ),
+        players: game.players(context, table, [
+          for (final player in table.view.snapshot.players)
+            seatInfoOf(ref, table, player, words, gap: gap),
+        ]),
         room: isBare ? const SizedBox.shrink() : strip,
         board: _Board(table, game),
         boardToEdges: game.boardToEdges,
@@ -139,36 +136,6 @@ class PlayFrame extends ConsumerWidget {
                 ),
               ),
       ),
-    );
-  }
-
-  SeatInfo _seat(
-    WidgetRef ref,
-    PlayGame game,
-    RoomPlayer player,
-    AppLocalizations words, {
-    required Color gap,
-  }) {
-    final note = game.seat(table, player, words);
-    return SeatInfo(
-      name: table.isMe(player) ? words.you : player.name,
-      initialOf: player.name,
-      color: PlayerAvatar.seatColor(player.seat),
-      image: ref.watch(playerPhotoProvider(player.userId)),
-      isTalking: ref.watch(
-        talkingProvider.select((talking) => talking.contains(player.userId)),
-      ),
-      line: note.line,
-      progress: note.progress,
-      marker: note.marker,
-      gap: gap,
-      me: table.isMe(player),
-      state: switch (note.look) {
-        SeatLook.waiting => SeatState.waiting,
-        SeatLook.active => SeatState.active,
-        SeatLook.done => SeatState.done,
-        SeatLook.out => SeatState.out,
-      },
     );
   }
 }

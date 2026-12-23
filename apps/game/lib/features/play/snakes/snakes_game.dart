@@ -11,7 +11,7 @@ import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/rules_words.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart'
-    show GameColors, RuleStep, ScoreTone;
+    show GameColors, PlayerStrip, RuleStep, ScoreTone, SeatInfo;
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:gn_game_render/gn_game_render.dart';
@@ -33,6 +33,9 @@ final class SnakesGame implements PlayGame {
 
   @override
   bool get isThrown => true;
+
+  @override
+  bool isThrow(RoomSnapshot snapshot) => isThrown;
 
   @override
   Duration timeFor(RoomEvent move, {bool isReplay = false}) =>
@@ -161,6 +164,10 @@ final class SnakesGame implements PlayGame {
 
   @override
   Widget? chip(PlayTable table) => null;
+
+  @override
+  Widget players(BuildContext context, PlayTable table, List<SeatInfo> seats) =>
+      PlayerStrip(seats: seats);
 
   @override
   bool get boardToEdges => false;

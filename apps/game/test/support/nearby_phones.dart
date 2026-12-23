@@ -108,6 +108,7 @@ final class NearbyFriends {
         '',
         (choose()! as CarromStroke).toShotMap(),
       ),
+      GameKind.ludo => throw UnsupportedError('Not on nearby phones yet'),
     });
   }
 

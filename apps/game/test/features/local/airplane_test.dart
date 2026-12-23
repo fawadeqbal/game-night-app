@@ -57,7 +57,7 @@ void main() {
               container()
                   .read(localPlayProvider.notifier)
                   .play(
-                    playGames[game]!.isThrown
+                    playGames[game]!.isThrow(view.snapshot)
                         ? null
                         : engine.choose(engine.read(view.snapshot), chance),
                   );

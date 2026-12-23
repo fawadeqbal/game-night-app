@@ -61,6 +61,7 @@ final class NearbyReferee {
     DoubleSixRules() || SnakesRules() => 8,
     KatRules() => 2,
     CarromRules(:final players) => players,
+    LudoRules() => 4,
   };
 
   final RefereeTable _table;

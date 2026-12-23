@@ -40,6 +40,7 @@ final class SeatInfo {
     this.image,
     this.initialOf,
     this.isTalking = false,
+    this.partner,
   });
 
   final String name;
@@ -73,6 +74,9 @@ final class SeatInfo {
 
   /// In voice, now.
   final bool isTalking;
+
+  /// Who shares this card with them, for a team on one card.
+  final SeatInfo? partner;
 }
 
 /// The players' row (`.gs.gf .strip`): two cards with VS between them, or
@@ -154,6 +158,26 @@ class PlayerSeat extends StatelessWidget {
   static const edge = Color(0x17FFFFFF);
   static const activeGlow = Color(0x40FFC94D);
 
+  /// Two rings that overlap, in widths of one.
+  static const _pairWidth = 1.66;
+
+  /// How big each of the two is, so that their name still fits.
+  static const _pairRing = .82;
+
+  Widget _pair(SeatInfo partner, double size) => SizedBox(
+    width: size * _pairWidth,
+    height: size,
+    child: Stack(
+      children: [
+        PositionedDirectional(
+          end: 0,
+          child: SeatRing(info: partner, size: size),
+        ),
+        SeatRing(info: info, size: size),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
@@ -217,7 +241,10 @@ class PlayerSeat extends StatelessWidget {
         ],
       ),
     );
-    final avatar = SeatRing(info: info, size: ring);
+    final avatar = switch (info.partner) {
+      null => SeatRing(info: info, size: ring),
+      final partner => _pair(partner, ring * _pairRing),
+    };
     return Semantics(
       label: [info.name, ?info.line].join(', '),
       selected: active,

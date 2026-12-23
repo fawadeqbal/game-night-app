@@ -1785,6 +1785,7 @@
   },
   "unitPoints": "points",
   "unitSquare": "square",
+  "unitHome": "home",
   "unitLeft": "left",
   "unitGone": "gone",
   "rewards": "Rewards",
@@ -7104,5 +7105,199 @@
         "type": "int"
       }
     }
-  }
+  },
+  "gameLudo": "Ludo",
+  "tagLudo": "Send them back, get home first",
+  "aboutLudo": "Roll a 6 to come out, race round the board and send others back. For 2 to 4, or two against two.",
+  "sumLudoSolo": "Solo",
+  "sumLudoTeams": "Teams, 2 v 2",
+  "sumLudoQuick": "Quick, 2 pieces",
+  "ludoSides": "Solo or teams?",
+  "ludoSolo": "Solo",
+  "ludoTeams": "Teams",
+  "ludoSoloNote": "Everyone for themselves. The first with every piece home wins.",
+  "ludoTeamsNote": "Two against two. Partners sit opposite and win together.",
+  "ludoFull": "Full game",
+  "ludoQuick": "Quick game",
+  "ludoFullNote": "4 pieces each.",
+  "ludoQuickNote": "2 pieces each, in about half the time.",
+  "ludoHomeOf": "{n} of {all} home",
+  "@ludoHomeOf": {
+    "placeholders": {
+      "all": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoHomeShort": "{n}/{all} home",
+  "@ludoHomeShort": {
+    "placeholders": {
+      "all": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoPiecesHome": "Pieces home",
+  "ludoYourTeam": "Your team",
+  "ludoPartner": "Partner",
+  "ludoRace": "First home wins",
+  "ludoTapPiece": "You rolled *{n}* · tap a piece",
+  "@ludoTapPiece": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoTapPieceOf": "{name} rolled *{n}* · tap a piece",
+  "@ludoTapPieceOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoNoMove": "You rolled *{n}* · no piece can go",
+  "@ludoNoMove": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoNoMoveOf": "{name} rolled *{n}* · no piece can go",
+  "@ludoNoMoveOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoRollAgain": "*Roll again!* Tap the die",
+  "ludoRollAgainOf": "{name} rolls again",
+  "@ludoRollAgainOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoForPartner": "Your pieces are home. Now roll for {name}",
+  "@ludoForPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoSentBack": "You sent {names} back! Roll again",
+  "@ludoSentBack": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoSentYouBack": "{name} sent you back!",
+  "@ludoSentYouBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoSentBackOf": "{name} sent {names} back!",
+  "@ludoSentBackOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoGotHome": "A piece is home! Roll again",
+  "ludoGotHomeOf": "{name} has a piece home!",
+  "@ludoGotHomeOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoAllHome": "Every piece is home! You win",
+  "ludoAllHomeOf": "Every piece is home for {name}!",
+  "@ludoAllHomeOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoPopBack": "Sent back!",
+  "ludoPopHome": "Home!",
+  "ludoPieceYard": "Piece {n}, waiting to come out",
+  "@ludoPieceYard": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoPieceAway": "{steps, plural, =1{Piece {n}, 1 square from home} other{Piece {n}, {steps} squares from home}}",
+  "@ludoPieceAway": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "ludoCaptures": "{n} sent back",
+  "@ludoCaptures": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoLost": "{n} lost",
+  "@ludoLost": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ludoStatCaptures": "Sent back",
+  "ludoStatLost": "Lost",
+  "whyLudo": "First with every piece home.",
+  "howLudoOutTitle": "A 6 to come out",
+  "howLudoOut": "Your pieces wait in your corner. Roll a 6 to bring one out, then race it round the board.",
+  "howLudoAgainTitle": "Roll again",
+  "howLudoAgain": "You roll again after a 6, after sending someone back and when a piece gets home. The third 6 in a row doesn't count and ends your turn.",
+  "howLudoBackTitle": "Send them back",
+  "howLudoBack": "Land on someone else's piece and it goes back to its corner. Nobody can block the way.",
+  "howLudoSafeTitle": "Stars are safe",
+  "howLudoSafe": "Nobody is sent back from the 8 squares with a star.",
+  "howLudoHomeTitle": "Get home",
+  "howLudoHome": "Go up your own colour to the middle. The last roll must be exact.",
+  "howLudoTeam": "You sit opposite your partner and never send each other back. When all your pieces are home, you roll for your partner. You win when all your pieces and theirs are home.",
+  "howLudoWinTitle": "First home wins",
+  "howLudoWin": "The first player with every piece home wins, and the game is over."
 }

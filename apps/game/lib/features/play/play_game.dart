@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:game_night/features/play/carrom/carrom_game.dart';
 import 'package:game_night/features/play/double_six/double_six_game.dart';
 import 'package:game_night/features/play/kat/kat_game.dart';
+import 'package:game_night/features/play/ludo/ludo_game.dart';
 import 'package:game_night/features/play/play_view.dart';
 import 'package:game_night/features/play/snakes/snakes_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -22,8 +23,12 @@ abstract interface class PlayGame {
   /// The kind of room event a move is.
   String get moveKind;
 
-  /// The dice are in the air as soon as a move is asked for.
+  /// Every move is a throw of the dice, so nobody plays better than others.
   bool get isThrown;
+
+  /// The next move in [snapshot] is a throw. The dice are in the air as soon
+  /// as it is asked for.
+  bool isThrow(RoomSnapshot snapshot);
 
   /// How long the board takes to show [move]. A replay may show more of it.
   Duration timeFor(RoomEvent move, {bool isReplay});
@@ -82,6 +87,9 @@ abstract interface class PlayGame {
   /// Fills what is left of the screen.
   Widget board(PlayTable table);
 
+  /// The row of players over the board. Null when they all sit round it.
+  Widget? players(BuildContext context, PlayTable table, List<SeatInfo> seats);
+
   /// Something beside the board needs the frame's side padding too.
   bool get boardToEdges;
 
@@ -109,6 +117,7 @@ const playGames = <GameKind, PlayGame>{
   GameKind.snakes: SnakesGame(),
   GameKind.kat: KatGame(),
   GameKind.carrom: CarromGameScreen(),
+  GameKind.ludo: LudoGame(),
 };
 
 /// What a player's card says. The [marker] is what they play with, such as

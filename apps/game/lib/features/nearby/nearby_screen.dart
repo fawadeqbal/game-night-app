@@ -356,7 +356,7 @@ class _OpenTableState extends ConsumerState<_OpenTable> {
       note: words.nearbyPick,
       games: [
         for (final game in ref.watch(configProvider).gamesFor(PlayMode.cpu))
-          if (playGames.containsKey(game)) game,
+          if (playGames.containsKey(game) && game.isOnline) game,
       ],
       initial: ref.read(newRoomProvider).game,
       numbersOf: (_) => (

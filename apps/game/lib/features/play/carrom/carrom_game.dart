@@ -52,6 +52,9 @@ final class CarromGameScreen implements PlayGame {
   bool get isThrown => false;
 
   @override
+  bool isThrow(RoomSnapshot snapshot) => isThrown;
+
+  @override
   Duration timeFor(RoomEvent move, {bool isReplay = false}) =>
       filmOf(
         move,
@@ -211,6 +214,10 @@ final class CarromGameScreen implements PlayGame {
 
   @override
   Widget? chip(PlayTable table) => CarromQueenChip(table);
+
+  @override
+  Widget players(BuildContext context, PlayTable table, List<SeatInfo> seats) =>
+      PlayerStrip(seats: seats);
 
   @override
   bool get boardToEdges => true;

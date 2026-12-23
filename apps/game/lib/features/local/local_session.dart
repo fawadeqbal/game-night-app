@@ -101,7 +101,9 @@ final class LocalSession extends Notifier<PlayView> {
     _before = took;
     _moves = snapshot.lastMove?.id ?? 0;
     final player = snapshot.turnPlayer;
-    if (player != null && LocalTable.isBot(player.userId)) _letComputerPlay();
+    if (player != null && LocalTable.isBot(player.userId)) {
+      _letComputerPlay(snapshot);
+    }
     return PlayView(snapshot: snapshot, last: snapshot.lastMove);
   }
 
@@ -122,7 +124,7 @@ final class LocalSession extends Notifier<PlayView> {
       engine.start(rules, players.length, round: round),
       empty,
     );
-    if (LocalTable.isBot(first.turnPlayer!.userId)) _letComputerPlay();
+    if (LocalTable.isBot(first.turnPlayer!.userId)) _letComputerPlay(first);
     return PlayView(snapshot: first);
   }
 
@@ -242,17 +244,20 @@ final class LocalSession extends Notifier<PlayView> {
     if (player == null) return;
     if (ending != null) return _conclude(ending);
     if (LocalTable.isBot(player.userId)) {
-      _letComputerPlay();
+      _letComputerPlay(after, isStill: player.seat == before);
     } else if (player.seat != before) {
       ref.read(cueProvider)(Cue.turn);
     }
   }
 
-  void _letComputerPlay() {
-    final thought = _shortestThought + _chance.nextInt(_thoughtSpread);
+  /// [isStill] for a player who goes on, and needs less time to think.
+  void _letComputerPlay(RoomSnapshot now, {bool isStill = false}) {
+    final thought =
+        (_shortestThought + _chance.nextInt(_thoughtSpread)) ~/
+        (isStill ? 2 : 1);
     _coming = Timer(
       Duration(milliseconds: thought),
-      _game.isThrown
+      _game.isThrow(now)
           ? () => _throw(_computerSpin)
           : () => unawaited(_playForComputer()),
     );

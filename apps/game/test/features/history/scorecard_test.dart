@@ -187,7 +187,7 @@ void main() {
   });
 
   for (final locale in const [Locale('en'), Locale('ur')]) {
-    for (final game in GameKind.values) {
+    for (final game in GameKind.values.where((game) => game.isOnline)) {
       testWidgets('large text on a small phone, ${game.id} $locale', (
         tester,
       ) async {
