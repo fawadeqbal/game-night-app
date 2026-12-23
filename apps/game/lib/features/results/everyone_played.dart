@@ -83,6 +83,7 @@ class GameResultRow extends ConsumerWidget {
       name: player.name,
       color: seatColorOf(player),
       image: photoOf(ref, player),
+      frame: frameOf(ref, player),
       score: '${player.score}',
       note: note.isEmpty ? null : note,
       tag: isMe

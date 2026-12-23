@@ -85,6 +85,27 @@ void main() {
     expect(worn(), DiceSkin.ruby);
   });
 
+  testWidgets('a frame shows at the top and in the menu, at once', (
+    tester,
+  ) async {
+    Set<AvatarFrame> worn() => {
+      for (final face in tester.widgetList<GameAvatar>(find.byType(GameAvatar)))
+        if (face.name == ali.name) face.frame,
+    };
+    fakes.progress.kept.value = sampleProgress();
+    await open(tester);
+    expect(worn(), {AvatarFrame.none});
+    fakes.progress.kept.value = sampleProgress().copyWith(
+      equipped: const {'frame': 'fire'},
+    );
+    await tester.pumpAndSettle();
+    expect(worn(), {AvatarFrame.fire});
+    await tester.tap(find.byType(MenuButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(MenuPlayer), findsOne);
+    expect(worn(), {AvatarFrame.fire});
+  });
+
   group('the bell', () {
     Finder bell() => find.byType(BellButton);
 

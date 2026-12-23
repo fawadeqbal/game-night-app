@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/src/local/document_store.dart';
 import 'package:gn_data/src/local/game_store.dart';
@@ -40,11 +41,18 @@ final class LocalCopies {
   final InboxStore inbox;
 
   final _outdated = StreamController<String>.broadcast();
+  final _restyled = StreamController<void>.broadcast();
   final _newest = <String, int>{};
   var _order = 0;
 
   /// Names of copies that no longer match the server, for the sync to renew.
   Stream<String> get outdated => _outdated.stream;
+
+  /// The server has a new look or photo of the player, so others can see it.
+  Stream<void> get restyled => _restyled.stream;
+
+  /// Says that the server has a new look or photo of the player.
+  void restyle() => _restyled.add(null);
 
   /// Notes that a question is being asked, by [player].
   Asked asking(String name, Map<String, Object?> params, String? player) =>
@@ -84,6 +92,17 @@ final class LocalCopies {
 
   /// Says that [names] changed on the server.
   void changed(Iterable<String> names) => names.forEach(_outdated.add);
+
+  /// Takes in that the server did an [action] from the outbox, or refused it.
+  /// An answer that is on its way may be from before it.
+  void settled(String action, {required bool isDone}) {
+    final names = touches(action);
+    for (final name in names) {
+      _newest[name] = ++_order;
+    }
+    changed(names);
+    if (isDone && changesLooks.contains(action)) restyle();
+  }
 
   /// Runs [save] unless someone else, or nobody, is signed in by now. What the
   /// last player asked for must not land in the next one's database.
@@ -155,8 +174,28 @@ final class LocalCopies {
       return;
     }
     _newest[name] = asked.order;
-    await documents.save(name, answer);
+    await documents.save(
+      name,
+      name == 'my_progress' ? await _withWaitingLooks(answer) : answer,
+    );
   }
 
-  Future<void> dispose() => _outdated.close();
+  /// The server doesn't know yet what the player put on while the connection
+  /// was bad, and its answer must not take that off again.
+  Future<Object?> _withWaitingLooks(Object? progress) async {
+    final waiting =
+        await (database.select(database.outbox)
+              ..where((entry) => entry.action.equals('shop_equip'))
+              ..orderBy([(entry) => OrderingTerm.asc(entry.id)]))
+            .get();
+    return waiting.isEmpty
+        ? progress
+        : waiting.fold<Json>(
+            asJson(progress),
+            (worn, entry) =>
+                wearing(worn, entry.params['p_kind'], entry.params['p_id']),
+          );
+  }
+
+  Future<void> dispose() => Future.wait([_outdated.close(), _restyled.close()]);
 }

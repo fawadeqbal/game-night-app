@@ -92,7 +92,7 @@ class MyAvatar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final account = ref.watch(accountProvider);
-    final own = ref.watch(playerFrameProvider(account?.id ?? ''));
+    final own = ref.watch(myFrameProvider);
     final worn = frame ?? own;
     return GameAvatar(
       name: account?.name ?? '',

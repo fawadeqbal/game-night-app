@@ -140,6 +140,40 @@ void main() {
     expect(await dice(), 'ruby');
   });
 
+  test('an answer from before the server knew does not take it off', () async {
+    app.network.isOnline = false;
+    await store.wear(const LookId('dice', 'ruby'));
+    await outbox.flush();
+
+    // The connection is back, and something else asks first.
+    app.network.isOnline = true;
+    await progress.mine().load();
+    expect(await dice(), 'ruby');
+
+    // One that left before the action, and comes after it.
+    final slow = app.copies.asking('my_progress', const {}, 'me');
+    await outbox.flush();
+    await app.copies.keep(slow, progressAnswer(coins: 40), 'me');
+    expect(await dice(), 'ruby');
+  });
+
+  test('others are told of a look once the server has it', () async {
+    var told = 0;
+    app.copies.restyled.listen((_) => told++);
+    await store.wear(const LookId('dice', 'ruby'));
+    await pumpEventQueue();
+    expect(told, 0);
+    await outbox.flush();
+    await pumpEventQueue();
+    expect(told, 1);
+
+    says['shop_equip'] = const Refusal("You haven't unlocked this yet");
+    await store.wear(const LookId('dice', 'gold'));
+    await outbox.flush();
+    await pumpEventQueue();
+    expect(told, 1);
+  });
+
   test('friends change at once', () async {
     app.answers['friends_list'] = (_) => [
       _friend('ali', 'received'),

@@ -73,7 +73,7 @@ class _PhotoSheetState extends ConsumerState<_PhotoSheet>
   ) async {
     final me = ref.read(accountProvider)?.id ?? '';
     if (!await submit(ask) || !mounted) return;
-    ref.read(photosProvider.notifier).forget(me);
+    ref.read(photosProvider.notifier).renew(me);
     ref.read(toastsProvider.notifier).show(done, ToastKind.ok);
     Navigator.of(context).pop();
   }

@@ -120,6 +120,33 @@ class FramedAvatar extends StatelessWidget {
   static const double _reach = 24;
 }
 
+/// An avatar where only its ring has room: with a [frame] it is a little
+/// smaller, so that what is next to it stays clear and nothing moves.
+class RoomForFrame extends StatelessWidget {
+  const RoomForFrame({
+    required this.frame,
+    required this.size,
+    required this.builder,
+    super.key,
+  });
+
+  final AvatarFrame frame;
+
+  /// Of the avatar without a frame.
+  final double size;
+  final Widget Function(double size) builder;
+
+  static const double _less = 6;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: Center(
+      child: builder(frame == AvatarFrame.none ? size : size - _less),
+    ),
+  );
+}
+
 abstract final class _ArtFrame {
   /// How much bigger a frame's picture is than the avatar in it.
   static const share = 520 / 344;

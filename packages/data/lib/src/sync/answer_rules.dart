@@ -61,6 +61,15 @@ const outdates = <String, Set<String>>{
   'room_leave': {'my_progress'},
 };
 
+/// Actions that change how the player looks to others.
+const changesLooks = {'shop_equip'};
+
+/// The [progress] of a player who puts on the look [id] of a [kind].
+Json wearing(Json progress, Object? kind, Object? id) => {
+  ...progress,
+  'equipped': {...asJson(progress['equipped']), '$kind': id},
+};
+
 /// Copies to fetch again after the server applied or refused an [action] from
 /// the outbox.
 Set<String> touches(String action) => switch (action) {
