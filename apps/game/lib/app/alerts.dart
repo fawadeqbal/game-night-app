@@ -28,6 +28,8 @@ final class Alerts extends Notifier<AlertState> {
 
   bool _hasOffered = false;
 
+  bool _isTurningOn = false;
+
   /// Whose address the server has had since the app opened.
   String? _savedFor;
 
@@ -39,8 +41,10 @@ final class Alerts extends Notifier<AlertState> {
     final player = ref.watch(accountProvider.select((account) => account?.id));
     if (player != _savedFor) _savedFor = null;
     final owner = ref.watch(settingsProvider.select((all) => all[_owner]));
-    // The player may have been to the browser's settings meanwhile.
-    ref.watch(isVisibleProvider);
+    // The player may have been to the phone's settings meanwhile.
+    ref.listen(isVisibleProvider, (_, isVisible) {
+      if (isVisible) unawaited(_look());
+    });
     return switch (ref.watch(servicesProvider).alertPhone.access) {
       AlertAccess.missing => AlertState.missing,
       AlertAccess.needsInstall => AlertState.needsInstall,
@@ -51,12 +55,19 @@ final class Alerts extends Notifier<AlertState> {
     };
   }
 
+  Future<void> _look() async {
+    await _services.alertPhone.look();
+    if (ref.mounted) ref.invalidateSelf();
+  }
+
   /// Call it straight from a tap: a browser only asks the player then. The
   /// answer may still be no, which [state] tells.
   Future<Result<void>> turnOn() async {
     final player = ref.read(accountProvider)?.id;
     if (player == null) return const Ok(null);
+    _isTurningOn = true;
     final result = await _register();
+    _isTurningOn = false;
     if (!ref.mounted) return result;
     if (result case Ok(value: true)) _keep.set(_owner, player);
     ref.invalidateSelf();
@@ -73,6 +84,17 @@ final class Alerts extends Notifier<AlertState> {
   /// now and then.
   Future<void> renew() async {
     if (_savedFor == null) await _register();
+  }
+
+  /// Stops what still comes in for nobody: the server ended the session, or
+  /// signing out had no connection.
+  Future<void> tidy() async {
+    if (_isTurningOn) return;
+    final phone = _services.alertPhone;
+    if (await phone.address() == null) return;
+    // The server has to hear of this phone again once they are back on.
+    _savedFor = null;
+    await phone.turnOff();
   }
 
   /// Whether the player allowed it and the server knows.
@@ -147,13 +169,9 @@ final hasAlertsCardProvider = Provider<bool>((ref) {
 
 /// Keeps the server's list right while it is listened to.
 final keepAlertsProvider = Provider<void>((ref) {
-  ref.listen(accountProvider.select((account) => account?.id), (before, now) {
-    // Signed out by the server, such as from another phone. Signing out here
-    // has done this already.
-    if (before == null || before == now) return;
-    unawaited(ref.read(servicesProvider).alertPhone.turnOff());
-  });
+  ref.watch(accountProvider.select((account) => account?.id));
   final isOn = ref.watch(alertsProvider) == AlertState.on;
-  if (!isOn || !ref.watch(isOnlineProvider)) return;
-  unawaited(ref.read(alertsProvider.notifier).renew());
+  if (!ref.watch(isOnlineProvider)) return;
+  final alerts = ref.read(alertsProvider.notifier);
+  unawaited(isOn ? alerts.renew() : alerts.tidy());
 });

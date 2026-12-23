@@ -32,6 +32,10 @@ final class WebAlerts implements AlertPhone {
     };
   }
 
+  /// [access] always asks the browser itself.
+  @override
+  Future<void> look() async {}
+
   /// An iPad says it is a Mac, but no Mac has a touch screen.
   static bool get _isApple {
     final navigator = web.window.navigator;

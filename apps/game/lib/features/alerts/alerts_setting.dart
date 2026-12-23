@@ -34,7 +34,7 @@ class AlertsSetting extends ConsumerWidget {
       value: state == AlertState.on,
       options: {true: words.on, false: words.off},
       note: switch (state) {
-        AlertState.blocked => words.alertsBlocked,
+        AlertState.blocked => words.alertsBlockedIn(ref),
         AlertState.needsInstall => words.alertsInstall,
         _ => words.alertsNote,
       },

@@ -23,6 +23,9 @@ enum AlertAccess {
 abstract interface class AlertPhone {
   AlertAccess get access;
 
+  /// Finds out about [access] again, after the player was somewhere else.
+  Future<void> look();
+
   /// Asks the player if it must, which browsers allow only as the answer to a
   /// tap. Null when they say no.
   Future<Result<AlertAddress?>> turnOn();
@@ -57,6 +60,8 @@ final class NoAlerts implements AlertPhone {
 
   @override
   AlertAccess get access => AlertAccess.missing;
+  @override
+  Future<void> look() async {}
   @override
   Future<Result<AlertAddress?>> turnOn() async => const Ok(null);
   @override

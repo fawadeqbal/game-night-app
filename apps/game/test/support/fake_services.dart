@@ -159,6 +159,9 @@ final class FakeAlertPhone implements AlertPhone {
   @override
   AlertAccess access = AlertAccess.missing;
 
+  @override
+  Future<void> look() async {}
+
   /// What the player says when the browser asks.
   AlertAccess answer = AlertAccess.allowed;
 

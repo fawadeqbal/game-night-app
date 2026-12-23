@@ -12,27 +12,39 @@ class CountBadge extends StatelessWidget {
     this.hasRing = false,
     super.key,
   }) : _isAlert = false,
-       _isLive = false;
+       _isLive = false,
+       _isOnFelt = true;
 
   /// White on red with a ring of the card, for the menu (`.mi .badge`).
   const CountBadge.alert({required this.count, super.key})
     : size = 21,
       hasRing = true,
       _isAlert = true,
-      _isLive = false;
+      _isLive = false,
+      _isOnFelt = false;
+
+  /// White on red with a thin ring of the felt, for the bell (`.nbadge`).
+  const CountBadge.bell({required this.count, super.key})
+    : size = 19,
+      hasRing = true,
+      _isAlert = true,
+      _isLive = false,
+      _isOnFelt = true;
 
   /// Green, for what is open right now (`.ocount`).
   const CountBadge.live({required this.count, super.key})
     : size = 18,
       hasRing = false,
       _isAlert = false,
-      _isLive = true;
+      _isLive = true,
+      _isOnFelt = true;
 
   static const alertFill = Color(0xFFFF3B4F);
 
   final int count;
   final bool _isAlert;
   final bool _isLive;
+  final bool _isOnFelt;
 
   static const _liveFill = Color(0xFF31C46C);
   static const _liveInk = Color(0xFF06301A);
@@ -47,7 +59,13 @@ class CountBadge extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     height: _isAlert ? size : null,
     constraints: BoxConstraints(minWidth: size, minHeight: size),
-    padding: EdgeInsets.symmetric(horizontal: size > 18 ? 6 : 3),
+    padding: EdgeInsets.symmetric(
+      horizontal: size > 19
+          ? 6
+          : size > 18
+          ? 5
+          : 3,
+    ),
     decoration: BoxDecoration(
       color: _isAlert
           ? alertFill
@@ -57,12 +75,16 @@ class CountBadge extends StatelessWidget {
       borderRadius: BorderRadius.circular(Radii.pill),
       boxShadow: hasRing
           ? [
-              if (_isAlert) cssShadow(0, 2, 4, const Color(0x33000000)),
+              if (!_isOnFelt) cssShadow(0, 2, 4, const Color(0x33000000)),
               BoxShadow(
-                color: _isAlert
-                    ? GameColors.of(context).card
-                    : GameColors.of(context).felt,
-                spreadRadius: _isAlert ? 2.5 : 3,
+                color: _isOnFelt
+                    ? GameColors.of(context).felt
+                    : GameColors.of(context).card,
+                spreadRadius: !_isAlert
+                    ? 3
+                    : _isOnFelt
+                    ? 2
+                    : 2.5,
               ),
             ]
           : null,
@@ -75,9 +97,9 @@ class CountBadge extends StatelessWidget {
         count > 99 ? '99+' : '$count',
         style:
             GameType.body(
-              _isAlert
+              !_isOnFelt
                   ? FontSizes.chip
-                  : size > 18
+                  : size > 19
                   ? FontSizes.label
                   : FontSizes.caption,
               weight: GameFonts.black,

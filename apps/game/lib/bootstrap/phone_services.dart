@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/bootstrap/live_services.dart';
+import 'package:game_night/bootstrap/phone_alerts.dart';
 import 'package:game_night/bootstrap/phone_close_radio.dart';
 import 'package:game_night/bootstrap/phone_code_scanner.dart';
 import 'package:game_night/bootstrap/phone_connectivity.dart';
@@ -52,6 +53,7 @@ Future<Services> liveServices(CrashReporter crash) async {
     scanner: const PhoneCodeScanner(),
     keepAwake: ({required on}) => WakelockPlus.toggle(enable: on),
     homeWidgets: const PhoneHomeWidgets(),
+    alertPhone: await PhoneAlerts.open(SettingsStore(database)),
   );
 }
 

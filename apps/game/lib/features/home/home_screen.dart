@@ -128,6 +128,7 @@ class _TopRow extends ConsumerWidget {
     void open(AppScreen screen) => AppNavigation.of(context).open(screen.path);
     final name = ref.watch(accountProvider.select((a) => a?.name)) ?? '';
     final progress = ref.watch(progressProvider).value?.value;
+    final unread = ref.watch(waitingProvider.select((w) => w.unread));
     return HomeTopRow(
       player: PlayerChip(
         name: name,
@@ -147,6 +148,11 @@ class _TopRow extends ConsumerWidget {
               ),
               onPressed: () => open(AppScreen.wallet),
             ),
+      bell: BellButton(
+        label: words.bellLabel(unread),
+        count: unread,
+        onPressed: () => open(AppScreen.notifications),
+      ),
       menu: MenuButton(
         label: words.menu,
         hasNews: ref.watch(waitingProvider.select((w) => w.isAnything)),

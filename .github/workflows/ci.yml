@@ -70,7 +70,22 @@ jobs:
         working-directory: apps/game
         run: |
           flutter pub get
-          flutter build apk --debug --dart-define-from-file=../../env/dev.example.json
+          # Made-up Firebase settings, so that the build takes them in as a release does.
+          python3 -c "
+          import json
+          env = json.load(open('../../env/dev.example.json'))
+          env |= {
+              'FIREBASE_API_KEY': 'none',
+              'FIREBASE_PROJECT_ID': 'game-night-ci',
+              'FIREBASE_SENDER_ID': '1',
+              'FIREBASE_ANDROID_APP_ID': '1:1:android:1',
+          }
+          json.dump(env, open('../../env/ci.json', 'w'))"
+          flutter build apk --debug --dart-define-from-file=../../env/ci.json
+          # Android finds these by name when a notification comes in.
+          $(ls -d $ANDROID_HOME/build-tools/* | tail -1)/aapt2 dump resources build/app/outputs/flutter-apk/app-debug.apk > resources.txt
+          grep -q string/google_app_id resources.txt
+          grep -q string/channel_game resources.txt
 
   web:
     needs: check

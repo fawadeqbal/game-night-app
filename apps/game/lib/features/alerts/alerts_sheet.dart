@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/alerts.dart';
+import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_core/gn_core.dart';
@@ -24,6 +25,14 @@ void offerAlerts(NavigatorState navigator, {bool isForMatch = false}) {
   unawaited(showAlertsSheet(navigator.context, isForMatch: isForMatch));
 }
 
+extension AlertWords on AppLocalizations {
+  /// Where to allow them again.
+  String alertsBlockedIn(WidgetRef ref) =>
+      ref.read(servicesProvider).isInBrowser
+      ? alertsBlocked
+      : alertsBlockedPhone;
+}
+
 Future<void> showAlertsSheet(BuildContext context, {bool isForMatch = false}) =>
     showGameSheet(context, builder: (_) => _AlertsSheet(isForMatch));
 
@@ -31,13 +40,14 @@ Future<void> showAlertsSheet(BuildContext context, {bool isForMatch = false}) =>
 Future<void> turnOnAlerts(WidgetRef ref, AppLocalizations words) async {
   final toasts = ref.read(toastsProvider.notifier);
   final app = ProviderScope.containerOf(ref.context, listen: false);
+  final blocked = words.alertsBlockedIn(ref);
   final result = await app.read(alertsProvider.notifier).turnOn();
   if (result case Err(:final failure)) return toasts.showFailure(failure);
   switch (app.read(alertsProvider)) {
     case AlertState.on:
       toasts.show(words.alertsOn, ToastKind.ok);
     case AlertState.blocked:
-      toasts.show(words.alertsBlocked);
+      toasts.show(blocked);
     case _:
       toasts.show(words.alertsStayOff);
   }

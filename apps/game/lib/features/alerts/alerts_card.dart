@@ -23,7 +23,7 @@ class AlertsCard extends ConsumerWidget {
       },
       body: switch (state) {
         AlertState.needsInstall => words.alertsInstall,
-        AlertState.blocked => words.alertsBlocked,
+        AlertState.blocked => words.alertsBlockedIn(ref),
         _ => words.alertsCard,
       },
       action: canTurnOn ? words.alertsTurnOnShort : null,

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Crashlytics stops the app at the start without the id its Gradle plugin adds, and the
+         plugin wants a google-services.json. The code isn't obfuscated, so reports need no id. -->
+    <bool name="com.crashlytics.RequireBuildId">false</bool>
+</resources>
