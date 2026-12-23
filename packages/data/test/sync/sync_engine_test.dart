@@ -66,6 +66,15 @@ void main() {
     expect(ran, ['a', 'b', 'c', 'd', 'e', 'f']);
   });
 
+  test('a copy from the future is renewed', () async {
+    await open();
+    ran.clear();
+    app.clock.advance(const Duration(days: -1));
+    await engine.syncStale();
+    await settle();
+    expect(ran, hasLength(6));
+  });
+
   test('coming back renews only what is old', () async {
     await open();
     ran.clear();
