@@ -42,7 +42,6 @@ Future<int?> chooseTable(
   bool isFee = false,
 }) => Navigator.of(context).push<int>(
   MaterialPageRoute(
-    fullscreenDialog: true,
     builder: (_) => _ChooseTable(
       game: game,
       stakes: stakes,

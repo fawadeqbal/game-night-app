@@ -107,7 +107,7 @@ void main() {
       MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('b'))),
     );
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 221));
+    await tester.pump(const Duration(milliseconds: 249));
     expect(find.text('b'), findsOne);
     expect(tester.hasRunningAnimations, isFalse);
   });

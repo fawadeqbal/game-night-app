@@ -181,7 +181,7 @@ class _RoomSearchState extends ConsumerState<RoomSearch> {
         return navigation.replace(AppScreen.quick.location(room.game.id));
       }
       if (now?.code case final code? when code != room.code) {
-        navigation.replace(AppScreen.room.location(code));
+        navigation.replace(AppScreen.room.location(code), isSeamless: true);
       }
     });
     return SearchScreen(
