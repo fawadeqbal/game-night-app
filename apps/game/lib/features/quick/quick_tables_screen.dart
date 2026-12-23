@@ -61,7 +61,8 @@ class _QuickTablesScreenState extends ConsumerState<QuickTablesScreen> {
   Widget build(BuildContext context) {
     ref.listen(quickSearchProvider, (_, search) {
       if (search case Search(isFound: true, :final code?)) {
-        AppNavigation.of(context).replace(AppScreen.room.location(code));
+        AppNavigation.of(context)
+            .replace(AppScreen.room.location(code), isSeamless: true);
       }
     });
     final search = ref.watch(quickSearchProvider);
