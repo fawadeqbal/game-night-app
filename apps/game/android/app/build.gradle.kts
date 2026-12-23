@@ -105,13 +105,16 @@ flutter {
     source = "../.."
 }
 
+// The plugins' own, so that the app never has two.
+val firebaseVersion = rootProject.project(":firebase_core").property("FirebaseSDKVersion")
+
 dependencies {
     // Play nearby without any network, see NearbyRadio.kt.
     implementation("com.google.android.gms:play-services-nearby:19.3.0")
     // Reads QR codes, see CodeScanner.kt.
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
-    // Notifications, see Alerts.kt. The same versions as the plugin has.
-    implementation(platform("com.google.firebase:firebase-bom:${project(":firebase_core").property("FirebaseSDKVersion")}"))
+    // Notifications, see Alerts.kt.
+    implementation(platform("com.google.firebase:firebase-bom:$firebaseVersion"))
     implementation("com.google.firebase:firebase-messaging")
     implementation("com.google.firebase:firebase-installations")
 }
