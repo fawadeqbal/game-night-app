@@ -51,6 +51,8 @@ self.addEventListener('push', (event) => event.waitUntil((async () => {
     tag,
     renotify: true,
     icon: 'icons/icon-192.png',
+    // Android colours it in itself: a picture with a background would be a white square.
+    badge: 'icons/badge-96.png',
     data: { go: said.url || '#/' },
   });
 })()));
