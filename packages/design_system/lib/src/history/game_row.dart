@@ -6,6 +6,7 @@ import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
+import 'package:gn_design_system/src/widgets/swipe_actions.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.gitem.mh`: a finished game in a list, with its result as a coloured end.
@@ -55,6 +56,10 @@ class GameRow extends StatelessWidget {
 
   static const double _end = 62;
   static const double _height = 74;
+
+  /// Room for one avatar of 30 with the widest frame around it. The game's
+  /// picture is centred over it, so the words of every row start at one line.
+  static const double _face = 46;
   static const _winLight = Color(0xFF157A3C);
   static const _winDark = Color(0xFF5AD68C);
 
@@ -101,9 +106,12 @@ class GameRow extends StatelessWidget {
       spacing: Space.x4,
       children: [
         Row(
-          spacing: Space.x6,
+          spacing: Space.x8,
           children: [
-            GameArt(art, width: 26),
+            SizedBox(
+              width: _face,
+              child: Center(child: GameArt(art, width: 26)),
+            ),
             Expanded(
               child: Text(
                 game,
@@ -120,36 +128,37 @@ class GameRow extends StatelessWidget {
         Row(
           spacing: Space.x8,
           children: [
-            if (avatars.isNotEmpty)
-              Row(
-                mainAxisSize: MainAxisSize.min,
+            SizedBox.square(dimension: _face, child: _Faces(avatars)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Space.x4,
                 children: [
-                  for (final (at, avatar) in avatars.indexed)
-                    at == 0 ? avatar : Align(widthFactor: .72, child: avatar),
+                  Text(
+                    opponents,
+                    maxLines: isLarge ? 2 : 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GameType.body(
+                      FontSizes.base,
+                      weight: GameFonts.black,
+                    ).copyWith(color: c.ink),
+                  ),
+                  ?tag,
+                  if (isLarge) scores,
                 ],
               ),
-            Expanded(
-              child: Text(
-                opponents,
-                maxLines: isLarge ? 2 : 1,
-                overflow: TextOverflow.ellipsis,
-                style: GameType.body(
-                  FontSizes.base,
-                  weight: GameFonts.black,
-                ).copyWith(color: c.ink),
-              ),
             ),
+            if (!isLarge) scores,
           ],
         ),
-        ?tag,
-        if (isLarge) scores,
       ],
     );
+    final radius = SwipeActions.radiusOf(context, Radii.button);
     return Pressable(
       label: spokenLabel,
       onTap: onPressed,
       builder: (context, {required pressed}) => ClipRRect(
-        borderRadius: BorderRadius.circular(Radii.button),
+        borderRadius: BorderRadius.circular(radius),
         child: ColoredBox(
           color: pressed ? c.line : c.soft,
           child: IntrinsicHeight(
@@ -161,17 +170,13 @@ class GameRow extends StatelessWidget {
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: _height),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: Space.x10,
-                        vertical: Space.x8,
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        Space.x6,
+                        Space.x8,
+                        Space.x10,
+                        Space.x8,
                       ),
-                      child: Row(
-                        spacing: Space.x10,
-                        children: [
-                          Expanded(child: about),
-                          if (!isLarge) scores,
-                        ],
-                      ),
+                      child: about,
                     ),
                   ),
                 ),
@@ -180,6 +185,35 @@ class GameRow extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Whom it was against. Several share the room of one.
+class _Faces extends StatelessWidget {
+  const _Faces(this.avatars);
+
+  final List<Widget> avatars;
+
+  /// How big each is, and where, for two and for three.
+  static const _two = (23.0, [Offset(4, 4), Offset(19, 19)]);
+  static const _three = (20.0, [Offset(13, 4), Offset(4, 21), Offset(22, 21)]);
+
+  @override
+  Widget build(BuildContext context) {
+    if (avatars.length < 2) return Center(child: avatars.firstOrNull);
+    final (size, places) = avatars.length == 2 ? _two : _three;
+    return Stack(
+      children: [
+        for (final (at, place) in places.indexed)
+          PositionedDirectional(
+            start: place.dx,
+            top: place.dy,
+            width: size,
+            height: size,
+            child: FittedBox(child: avatars[at]),
+          ),
+      ],
     );
   }
 }

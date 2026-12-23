@@ -88,6 +88,40 @@ void main() {
     expect(done, ['Delete']);
   });
 
+  testWidgets('a swiped row meets the buttons in a straight line', (
+    tester,
+  ) async {
+    BorderRadiusGeometry? corners() {
+      final row = tester.widget<Container>(
+        find
+            .descendant(
+              of: find.byType(RoomRow),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      return (row.decoration! as BoxDecoration).borderRadius;
+    }
+
+    await pump(tester);
+    expect(corners(), BorderRadius.circular(Radii.button));
+    await swipe(tester, 60);
+    expect(corners(), BorderRadius.zero);
+    // No line of the page shows between the two.
+    final button = tester.getRect(
+      find
+          .ancestor(of: find.text('Invite'), matching: find.byType(ColoredBox))
+          .first,
+    );
+    expect(
+      button.right,
+      greaterThanOrEqualTo(tester.getRect(find.byType(RoomRow)).left),
+    );
+    await tester.tapAt(tester.getCenter(find.byType(SwipeActions)));
+    await tester.pumpAndSettle();
+    expect(corners(), BorderRadius.circular(Radii.button));
+  });
+
   testWidgets('sides swap in Urdu', (tester) async {
     await pump(tester, direction: TextDirection.rtl);
     await swipe(tester, -60);

@@ -79,7 +79,11 @@ void main() {
 
   testWidgets('a swipe shares the scorecard', (tester) async {
     await start(tester);
-    await tester.ensureVisible(find.text('Hina'));
+    // In the middle, clear of the bar at the top.
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Hina')),
+      alignment: .5,
+    );
     await tester.pumpAndSettle();
     await tester.drag(find.text('Hina'), const Offset(-700, 0));
     await tester.pumpAndSettle();

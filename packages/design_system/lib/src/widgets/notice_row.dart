@@ -5,6 +5,7 @@ import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 import 'package:gn_design_system/src/widgets/surfaces.dart';
+import 'package:gn_design_system/src/widgets/swipe_actions.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What a [NoticeRow] is about, with the colour and the icon of `.nic`.
@@ -53,6 +54,7 @@ class NoticeRow extends StatelessWidget {
     final c = GameColors.of(context);
     final isUnread = unreadLabel != null;
     final isLarge = isLargeText(context);
+    final radius = SwipeActions.radiusOf(context, Radii.button);
     final time = Text(
       when,
       style: GameType.body(
@@ -78,9 +80,9 @@ class NoticeRow extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: pressed ? c.line : c.soft,
-          borderRadius: BorderRadius.circular(Radii.button),
+          borderRadius: BorderRadius.circular(radius),
         ),
-        foregroundDecoration: isUnread ? const _GoldEdge(_edge) : null,
+        foregroundDecoration: isUnread ? _GoldEdge(_edge, radius) : null,
         child: Row(
           spacing: Space.x12,
           children: [
@@ -136,27 +138,26 @@ class NoticeRow extends StatelessWidget {
 
 /// `inset 3px 0 0 var(--gold)`: gold along the side where a line begins.
 class _GoldEdge extends Decoration {
-  const _GoldEdge(this.width);
+  const _GoldEdge(this.width, this.radius);
 
   final double width;
+  final double radius;
 
   @override
   BoxPainter createBoxPainter([VoidCallback? onChanged]) =>
-      _GoldEdgePainter(width);
+      _GoldEdgePainter(width, radius);
 }
 
 class _GoldEdgePainter extends BoxPainter {
-  _GoldEdgePainter(this.width);
+  _GoldEdgePainter(this.width, this.radius);
 
   final double width;
+  final double radius;
 
   @override
   void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
     final box = offset & configuration.size!;
-    final row = RRect.fromRectAndRadius(
-      box,
-      const Radius.circular(Radii.button),
-    );
+    final row = RRect.fromRectAndRadius(box, Radius.circular(radius));
     final isRtl = configuration.textDirection == TextDirection.rtl;
     canvas.drawPath(
       Path.combine(

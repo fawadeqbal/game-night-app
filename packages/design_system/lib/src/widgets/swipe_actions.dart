@@ -58,6 +58,14 @@ class SwipeActions extends StatefulWidget {
   final double radius;
   final Widget child;
 
+  /// The corners of a row with [radius]. Square while it is swiped, so that it
+  /// meets the buttons in a straight line; the ends stay round, as the whole is
+  /// cut to that shape. Every row that goes in here asks for its corners.
+  static double radiusOf(BuildContext context, double radius) =>
+      (context.dependOnInheritedWidgetOfExactType<_OpenRow>()?.isOpen ?? false)
+      ? 0
+      : radius;
+
   @override
   State<SwipeActions> createState() => _SwipeActionsState();
 }
@@ -183,7 +191,10 @@ class _SwipeActionsState extends State<SwipeActions>
                         // The first tap on an open row only closes it.
                         child: GestureDetector(
                           onTap: _isOpen ? _close : null,
-                          child: AbsorbPointer(absorbing: _isOpen, child: row),
+                          child: AbsorbPointer(
+                            absorbing: _isOpen,
+                            child: _OpenRow(isOpen: _isOpen, child: row!),
+                          ),
                         ),
                       ),
                     ],
@@ -212,7 +223,8 @@ class _SwipeActionsState extends State<SwipeActions>
       end: isStart ? null : 0,
       top: 0,
       bottom: 0,
-      width: at.abs(),
+      // A little under the row, or a line shows between them on the way.
+      width: at.abs() + 1,
       child: ExcludeSemantics(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -221,6 +233,16 @@ class _SwipeActionsState extends State<SwipeActions>
       ),
     );
   }
+}
+
+/// Tells the row whether it is swiped.
+class _OpenRow extends InheritedWidget {
+  const _OpenRow({required this.isOpen, required super.child});
+
+  final bool isOpen;
+
+  @override
+  bool updateShouldNotify(_OpenRow old) => isOpen != old.isOpen;
 }
 
 class _ActionButton extends StatelessWidget {
