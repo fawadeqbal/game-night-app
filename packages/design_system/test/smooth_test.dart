@@ -181,6 +181,28 @@ void main() {
     expect(find.text('Part 29'), findsOneWidget);
   });
 
+  testWidgets('where less is drawn, what waits for the player stands still', (
+    tester,
+  ) async {
+    Widget waiting({required bool isLight}) => _app(
+      const SingleChildScrollView(
+        child: Column(
+          children: [
+            IdleDie(size: 60),
+            DailyCard(title: 'Day', detail: '', done: 2, action: SizedBox()),
+          ],
+        ),
+      ),
+      isLight: isLight,
+    );
+    await tester.pumpWidget(waiting(isLight: false));
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.hasRunningAnimations, isTrue);
+    await tester.pumpWidget(waiting(isLight: true));
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.hasRunningAnimations, isFalse);
+  });
+
   testWidgets('a page inside a part of another begins with one part', (
     tester,
   ) async {

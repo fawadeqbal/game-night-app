@@ -167,7 +167,7 @@ class _BoxStageState extends State<BoxStage> with TickerProviderStateMixin {
       }
     } else {
       _lid.value = 0;
-      if (isStill) {
+      if (!Motion.of(context).hasExtras) {
         _float.stop();
       } else if (!_float.isAnimating) {
         _float.repeat(reverse: true);

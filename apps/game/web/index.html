@@ -148,7 +148,16 @@
 
       // Safari 26.2 can run the WebAssembly build too, but Flutter doesn't give
       // it to Safari yet. With ?engine=wasm it does, to try it on real iPhones.
-      const isTrial = new URLSearchParams(location.search).get('engine') === 'wasm';
+      // With ?engine=js Chrome draws the way iPhones do, straight to the screen,
+      // to try that on real Android phones.
+      const trial = new URLSearchParams(location.search).get('engine');
+      const isDirect = trial === 'js';
+      // Chrome on Android copies every picture of the whole screen before it
+      // shows, so what is too fine to see costs a lot there.
+      const dots = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio');
+      if (/Android/.test(navigator.userAgent) && dots?.get) {
+        Object.defineProperty(window, 'devicePixelRatio', { ...dots, get: () => Math.min(dots.get.call(window), 2) });
+      }
       let isDrawn = false;
       drawn.then(() => { isDrawn = true; });
       // Every reload the page does by itself asks here first. Never more than 3
@@ -206,14 +215,15 @@
       _flutter.loader.load({
         config: {
           entrypointBaseUrl: files, assetBase: files, canvasKitBaseUrl: engine,
-          wasmAllowList: { blink: true, webkit: isTrial },
+          wasmAllowList: { blink: true, webkit: trial === 'wasm' },
+          ...(isDirect && { renderer: 'canvaskit', canvasKitForceMultiSurfaceRasterizer: true }),
         },
       }).catch(broken);
       // What the app asks for once it runs. Getting it now saves a wait then.
       // Flutter gives Chrome and Edge the WebAssembly build, after a small file
       // that comes with it.
       const isChrome = navigator.vendor === 'Google Inc.' || navigator.userAgent.includes('Edg/');
-      if (isChrome && _flutter.supportsDart2Wasm) fetch(files + 'main.dart.wasm').catch(() => {});
+      if (isChrome && !isDirect && _flutter.supportsDart2Wasm) fetch(files + 'main.dart.wasm').catch(() => {});
       for (const file of warm) fetch(file, { priority: file.startsWith('db/') ? 'low' : 'auto' }).catch(() => {});
       // Opens the app without a connection, and at once the next time.
       if ('serviceWorker' in navigator) {
