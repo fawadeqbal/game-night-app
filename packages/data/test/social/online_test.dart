@@ -1,11 +1,17 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:gn_core/gn_core.dart';
+import 'package:gn_data/gn_data.dart';
 import 'package:gn_data/src/social/supabase_online_repository.dart';
 import 'package:gn_domain/gn_domain.dart';
+import 'package:http/testing.dart';
+import 'package:supabase/supabase.dart';
 import 'package:test/test.dart';
 
 import '../helpers.dart';
+import 'fake_line.dart';
 
 void main() {
   test('counts who is online, playing and searching, for each game', () {
@@ -58,5 +64,152 @@ void main() {
       await watching.cancel();
     }
     await backend.client.dispose();
+  });
+
+  group('the live line', () {
+    late FakeLine line;
+    late SupabaseOnlineRepository online;
+    late List<Online?> heard;
+    late StreamSubscription<Online?> watching;
+
+    void watch() => watching = online.watch().listen(heard.add);
+
+    /// A signed-in player's phone.
+    SupabaseClient signIn() {
+      final client = SupabaseClient(
+        'http://test.local',
+        'key',
+        httpClient: MockClient((request) async => json(request, true)),
+        realtimeClientOptions: RealtimeClientOptions(transport: line.connect),
+        authOptions: const AuthClientOptions(
+          authFlowType: AuthFlowType.implicit,
+          autoRefreshToken: false,
+        ),
+      );
+      unawaited(
+        client.auth.recoverSession(jsonEncode(sessionOf(userWithId('ali')))),
+      );
+      online = SupabaseOnlineRepository(Backend(client), const SystemClock());
+      heard = [];
+      return client;
+    }
+
+    /// Runs [body] while the player watches who is online.
+    void live(void Function(FakeAsync time) body) => fakeAsync((time) {
+      signIn();
+      time.flushMicrotasks();
+      watch();
+      time.elapse(const Duration(milliseconds: 100));
+      body(time);
+      unawaited(watching.cancel());
+      time.elapse(const Duration(minutes: 2));
+    });
+
+    void expectSara() => expect(heard.last?.players.keys, ['sara']);
+
+    setUp(() => line = FakeLine());
+
+    test('stays on one channel while all is well', () {
+      live((time) {
+        time.elapse(const Duration(minutes: 5));
+        expectSara();
+        expect(line.joins, 1);
+        expect(line.said, ['menu']);
+      });
+    });
+
+    test('comes back after the server refused to let it in', () {
+      line.refuses = true;
+      live((time) {
+        time.elapse(const Duration(seconds: 5));
+        expect(heard.last, isNull);
+        line.refuses = false;
+        time.elapse(const Duration(seconds: 10));
+        expectSara();
+      });
+    });
+
+    test('comes back after the server closed the channel', () {
+      live((time) {
+        line.closeChannel();
+        time.elapse(const Duration(milliseconds: 500));
+        expect(heard.last, isNull);
+        time.elapse(const Duration(seconds: 2));
+        expectSara();
+        expect(line.said, ['menu', 'menu']);
+      });
+    });
+
+    // In real time: the library waits for something that a fake clock never
+    // gives it.
+    test('comes back after the connection dropped', () async {
+      final client = signIn();
+      await pumpEventQueue();
+      watch();
+      await pumpEventQueue();
+      expectSara();
+      line.drop();
+      await pumpEventQueue();
+      expect(heard.last, isNull);
+      await online
+          .watch()
+          .firstWhere((online) => online != null)
+          .timeout(const Duration(seconds: 10));
+      expectSara();
+      await watching.cancel();
+      await client.dispose();
+    });
+
+    test('asks again when nobody says who is there', () {
+      line.isSilent = true;
+      live((time) {
+        expect(heard, isEmpty);
+        line.isSilent = false;
+        time.elapse(const Duration(seconds: 13));
+        expectSara();
+      });
+    });
+
+    test('comes back while the old connection is still closing', () {
+      line.closing = const Duration(seconds: 3);
+      live((time) {
+        unawaited(watching.cancel());
+        // The library hangs up 50 seconds after the last channel.
+        time.elapse(const Duration(seconds: 51));
+        heard.clear();
+        watch();
+        time.elapse(const Duration(seconds: 30));
+        expectSara();
+      });
+    });
+
+    test('stops trying when nobody watches', () {
+      line.refuses = true;
+      live((time) {
+        unawaited(watching.cancel());
+        time.elapse(const Duration(seconds: 1));
+        final joins = line.joins;
+        time.elapse(const Duration(minutes: 5));
+        expect(line.joins, joins);
+      });
+    });
+
+    test('never says more than the server allows, and ends on the last', () {
+      live((time) {
+        for (var i = 0; i < 5; i++) {
+          online
+            ..tell(const Doing(DoingWhat.lobby))
+            ..tell(const Doing(DoingWhat.play));
+        }
+        time.flushMicrotasks();
+        expect(line.said, hasLength(4));
+        online.tell(const Doing(DoingWhat.search));
+        time.elapse(const Duration(seconds: 8));
+        expect(line.said, hasLength(5));
+        expect(line.said.last, 'search');
+        time.elapse(const Duration(minutes: 1));
+        expect(line.said, hasLength(5));
+      });
+    });
   });
 }

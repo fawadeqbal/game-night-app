@@ -25,4 +25,6 @@ dev_dependencies:
   gn_game_engines: any
   gn_nearby: any
   json_serializable: ^6.15.2
+  stream_channel: ^2.1.4
   test: any
+  web_socket_channel: ^3.0.3

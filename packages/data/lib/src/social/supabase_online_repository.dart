@@ -8,16 +8,37 @@ import 'package:supabase/supabase.dart';
 
 /// Who is online, over the presence channel the web app uses, so both apps see
 /// each other.
+///
+/// The library doesn't join again after the server refuses or closes a channel,
+/// such as for an expired sign-in, so this opens a new one until it has heard
+/// who is there.
 final class SupabaseOnlineRepository implements OnlineRepository {
   SupabaseOnlineRepository(this._backend, this._clock);
+
+  /// The library gives a join ten seconds.
+  static const _patience = Duration(seconds: 12);
+  static const _longestWait = Duration(seconds: 30);
+
+  /// The server closes the channel of a phone that says more than 5 things at
+  /// once, or more than one every 6 seconds after that. This stays below it.
+  static const _mostAtOnce = 4;
+  static const _sayAgainAfter = Duration(seconds: 7);
 
   final Backend _backend;
   final Clock _clock;
 
   RealtimeChannel? _channel;
   bool _isUp = false;
+  bool _hasHeard = false;
   bool _isSeen = false;
   Doing _doing = const Doing(DoingWhat.menu);
+
+  Timer? _retry;
+  int _tries = 0;
+
+  int _sayings = _mostAtOnce;
+  bool _isUnsaid = false;
+  Timer? _refill;
 
   late final _online = StreamController<Online?>.broadcast(
     onListen: _connect,
@@ -34,40 +55,108 @@ final class SupabaseOnlineRepository implements OnlineRepository {
     if (_isUp) _track();
   }
 
-  void _track() => unawaited(
-    _channel?.track({
-      'at': _clock.now().millisecondsSinceEpoch,
-      'g': ?_doing.game?.id,
-      's': _doing.what.id,
-      if (_doing.what == DoingWhat.lobby) 'pub': _doing.isPublic,
-    }),
-  );
+  /// Says what the player does now, or as soon as the server allows it.
+  void _track() {
+    _isUnsaid = _sayings == 0;
+    if (_isUnsaid) return;
+    _sayings--;
+    _refill ??= Timer.periodic(_sayAgainAfter, (_) {
+      _sayings++;
+      if (_isUnsaid) _track();
+      if (_sayings == _mostAtOnce) _stopRefill();
+    });
+    unawaited(
+      _channel?.track({
+        'at': _clock.now().millisecondsSinceEpoch,
+        'g': ?_doing.game?.id,
+        's': _doing.what.id,
+        if (_doing.what == DoingWhat.lobby) 'pub': _doing.isPublic,
+      }),
+    );
+  }
+
+  void _stopRefill() {
+    _refill?.cancel();
+    _refill = null;
+  }
 
   void _connect() {
-    final me = _backend.playerId;
-    if (me == null) return;
     _isSeen = false;
+    _tries = 0;
+    _open();
+  }
+
+  void _open() {
+    final me = _backend.playerId;
+    if (me == null) return _retryIn(_nextWait());
     unawaited(_beSeen());
     final channel = _channel = _backend.client.channel(
       'online',
       opts: RealtimeChannelConfig(key: me),
     );
+    _retryIn(_patience);
     channel
-        .onPresenceSync(
-          (_) => _online.add(
+        .onPresenceSync((_) {
+          if (!identical(channel, _channel)) return;
+          _hasHeard = true;
+          _restIfWell();
+          _online.add(
             onlineFrom({
               for (final player in channel.presenceState())
                 player.key: [for (final p in player.presences) p.payload],
             }),
-          ),
-        )
+          );
+        })
         .subscribe((status, _) {
           if (!identical(channel, _channel)) return;
-          _isUp = status == RealtimeSubscribeStatus.subscribed;
-          _isUp ? _track() : _online.add(null);
-          // The first try may have been without a connection.
-          if (_isUp) unawaited(_beSeen());
+          status == RealtimeSubscribeStatus.subscribed ? _onUp() : _onDown();
         });
+  }
+
+  void _onUp() {
+    _isUp = true;
+    // The server counts from zero for every join.
+    _stopRefill();
+    _sayings = _mostAtOnce;
+    _track();
+    // The first try may have been without a connection.
+    unawaited(_beSeen());
+    _retryIn(_patience);
+    _restIfWell();
+  }
+
+  void _onDown() {
+    _isUp = _hasHeard = false;
+    _online.add(null);
+    _retryIn(_nextWait());
+  }
+
+  void _restIfWell() {
+    if (!_isUp || !_hasHeard) return;
+    _retry?.cancel();
+    _tries = 0;
+  }
+
+  /// 1, 2, 4, 8 and 16 seconds, then always the longest.
+  Duration _nextWait() =>
+      _tries < 5 ? Duration(seconds: 1 << _tries) : _longestWait;
+
+  void _retryIn(Duration wait) {
+    _retry?.cancel();
+    _retry = Timer(wait, () => unawaited(_again()));
+  }
+
+  Future<void> _again() async {
+    // While the library is still connecting, a new channel would only wait in
+    // the same line. It gives up on its own only when it is disconnected.
+    final line = _backend.client.realtime.connectionState;
+    if (_channel != null && line != 'open' && line != 'disconnected') {
+      return _retryIn(_nextWait());
+    }
+    _tries++;
+    // The old one first, so that the server never has two of them.
+    await _leave();
+    if (_online.hasListener && _channel == null) _open();
   }
 
   /// Tells the server the player was here today. Without it a guest looks gone
@@ -79,11 +168,15 @@ final class SupabaseOnlineRepository implements OnlineRepository {
     if (seen is! Ok) _isSeen = false;
   }
 
-  void _disconnect() {
+  void _disconnect() => unawaited(_leave());
+
+  Future<void> _leave() async {
     final channel = _channel;
     _channel = null;
-    _isUp = false;
-    if (channel != null) unawaited(_backend.client.removeChannel(channel));
+    _isUp = _hasHeard = _isUnsaid = false;
+    _retry?.cancel();
+    _stopRefill();
+    if (channel != null) await _backend.client.removeChannel(channel);
   }
 }
 
