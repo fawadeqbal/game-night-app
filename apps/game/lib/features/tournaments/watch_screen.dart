@@ -38,7 +38,8 @@ class _WatchScreenState extends ConsumerState<WatchScreen> {
     final room = await cups.openRoom(widget.matchId);
     if (room case Ok(value: final code?)) {
       if (mounted) {
-        AppNavigation.of(context).replace(AppScreen.room.location(code));
+        AppNavigation.of(context)
+            .replace(AppScreen.room.location(code), isSeamless: true);
       }
       return;
     }

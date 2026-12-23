@@ -15,4 +15,5 @@
     <string name="widget_all">Game Night, big</string>
     <string name="widget_all_note">Streak, challenges and Play in one</string>
     <string name="widget_open_once">Open Game Night once to fill this in</string>
+    <string name="channel_game">Turns, invites and tournaments</string>
 </resources>

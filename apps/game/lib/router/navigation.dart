@@ -37,14 +37,19 @@ final class AppNavigation {
   }
 
   /// Swaps this screen for [location]: a step that is done, or an address that
-  /// turned out to be another screen.
-  void replace(String location) {
+  /// turned out to be another screen. When the new one looks the same at first,
+  /// [isSeamless] leaves out the motion between them.
+  void replace(String location, {bool isSeamless = false}) {
     _closeSheets();
     final key = AppScreen.keyOf(location);
     final onPath = path
         .take(path.length - 1)
         .any((l) => AppScreen.keyOf(l) == key);
-    onPath ? open(location) : _show(location);
+    if (onPath) return open(location);
+    if (isSeamless || key == AppScreen.keyOf(path.last)) return _show(location);
+    location == AppScreen.home.path
+        ? _router.go(location)
+        : unawaited(_router.pushReplacement<void>(location));
   }
 
   /// One step back. A screen that was opened by a link goes home.
@@ -59,6 +64,7 @@ final class AppNavigation {
     _router.go(AppScreen.home.path);
   }
 
+  /// Changes the address of the page that is open, without a new page.
   void _show(String location) => location == AppScreen.home.path
       ? _router.go(location)
       : unawaited(_router.replace<void>(location));

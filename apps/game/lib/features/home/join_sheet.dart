@@ -1,4 +1,6 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/code_letters.dart';
+import 'package:game_night/app/services.dart';
 import 'package:game_night/features/friends/qr.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/router/app_screen.dart';
@@ -11,14 +13,14 @@ import 'package:material_ui/material_ui.dart';
 Future<void> showJoinSheet(BuildContext context) =>
     showGameSheet(context, builder: (_) => const _JoinSheet());
 
-class _JoinSheet extends StatefulWidget {
+class _JoinSheet extends ConsumerStatefulWidget {
   const _JoinSheet();
 
   @override
-  State<_JoinSheet> createState() => _JoinSheetState();
+  ConsumerState<_JoinSheet> createState() => _JoinSheetState();
 }
 
-class _JoinSheetState extends State<_JoinSheet> {
+class _JoinSheetState extends ConsumerState<_JoinSheet> {
   final _code = TextEditingController();
   bool _isWrong = false;
 
@@ -62,17 +64,19 @@ class _JoinSheetState extends State<_JoinSheet> {
             onPressed: _join,
           ),
           const SizedBox(height: Space.x10),
-          const ScanButton(),
-          const SizedBox(height: Space.x10),
-          GameButton(
-            label: words.titleNearby,
-            kind: GameButtonKind.secondary,
-            fullWidth: true,
-            icon: const GameIcon(GameIcons.cupUsers),
-            onPressed: () =>
-                AppNavigation.of(context).open(AppScreen.nearby.path),
-          ),
-          const SizedBox(height: Space.x10),
+          if (!ref.watch(servicesProvider).isInBrowser) ...[
+            const ScanButton(),
+            const SizedBox(height: Space.x10),
+            GameButton(
+              label: words.titleNearby,
+              kind: GameButtonKind.secondary,
+              fullWidth: true,
+              icon: const GameIcon(GameIcons.cupUsers),
+              onPressed: () =>
+                  AppNavigation.of(context).open(AppScreen.nearby.path),
+            ),
+            const SizedBox(height: Space.x10),
+          ],
           GameButton(
             label: words.browseOpenRooms,
             kind: GameButtonKind.secondary,

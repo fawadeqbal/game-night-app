@@ -66,13 +66,18 @@ void main() {
   late MemorySessionStore store;
   late SupabaseAuthRepository auth;
 
+  /// Who was signed in still, each time someone signed out.
+  late List<String?> leaving;
+
   SupabaseAuthRepository open() => SupabaseAuthRepository(
     fakeBackend(server.call),
     store,
     clock: FixedClock(DateTime.utc(2026, 12, 21)),
+    beforeSignOut: () async => leaving.add(auth.current?.id),
   );
 
   setUp(() {
+    leaving = [];
     server = FakeAuth();
     store = MemorySessionStore();
     auth = open();
@@ -139,10 +144,14 @@ void main() {
     final sub = auth.watch().listen(seen.add);
     await pumpEventQueue();
     server.offline = true;
+    final id = auth.current!.id;
     await auth.signOut();
     await pumpEventQueue();
+    expect(leaving, [id]);
     expect(auth.current, isNull);
     expect(store.value, isNull);
+    await auth.signOut();
+    expect(leaving, hasLength(1), reason: 'nobody was signed in');
     expect(seen.last, isNull);
     await sub.cancel();
   });

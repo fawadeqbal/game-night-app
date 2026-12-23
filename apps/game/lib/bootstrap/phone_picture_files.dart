@@ -69,14 +69,21 @@ final class PhonePictureFiles implements PictureFiles {
     }
   }
 
-  /// Beside the app, because it asks about every file.
+  /// Beside the app, because it asks about every file. Pictures come in
+  /// meanwhile, and one that was half there a moment ago has another name now.
   static Future<void> _tidy(Directory folder) => Isolate.run(() {
     final files = [
       for (final file in folder.listSync().whereType<File>())
-        (file, file.lastModifiedSync()),
+        if (file.statSync() case FileStat(:final type, :final modified)
+            when type != FileSystemEntityType.notFound)
+          (file, modified),
     ]..sort((a, b) => b.$2.compareTo(a.$2));
     for (final (file, _) in files.skip(most)) {
-      file.deleteSync();
+      try {
+        file.deleteSync();
+      } on FileSystemException {
+        // Gone by itself.
+      }
     }
   });
 }

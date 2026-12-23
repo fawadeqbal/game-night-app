@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
+import 'package:game_night/features/alerts/alerts_sheet.dart';
 import 'package:game_night/features/history/earlier_games.dart';
 import 'package:game_night/features/results/after_actions.dart';
 import 'package:game_night/features/results/everyone_played.dart';
@@ -48,6 +49,11 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
 
   Timer? _read;
 
+  /// Notifications are offered once the results have had their time.
+  static const _enjoying = Duration(milliseconds: 4500);
+
+  Timer? _offer;
+
   /// What there is to celebrate, one after the other: the pot first.
   final _moments = Queue<WidgetBuilder>();
   bool _isShowing = false;
@@ -75,7 +81,15 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
     }
     if (result == null || !result.isNew) return;
     ref.read(cueProvider)(result.outcome.iWon ? Cue.win : Cue.over);
+    if (result.outcome.mine != null) _offerAlerts();
   }
+
+  void _offerAlerts() => _offer = Timer(_enjoying, () {
+    // After the celebrations, not between them.
+    if (_isShowing || (_read?.isActive ?? false)) return _offerAlerts();
+    final isHere = ModalRoute.of(context)?.isCurrent ?? false;
+    if (isHere) offerAlerts(Navigator.of(context));
+  });
 
   bool _askedPrize = false;
 
@@ -158,6 +172,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
   @override
   void dispose() {
     _read?.cancel();
+    _offer?.cancel();
     super.dispose();
   }
 

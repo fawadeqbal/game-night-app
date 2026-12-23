@@ -14,6 +14,7 @@ dependencies:
   gn_domain: any
   http: ^1.7.0
   json_annotation: ^4.12.0
+  sqlite3: ^3.9.3
   supabase: ^2.16.6
   uuid: ^4.7.0
 

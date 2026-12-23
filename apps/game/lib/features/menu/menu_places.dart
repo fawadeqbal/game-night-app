@@ -27,7 +27,11 @@ final class MenuPlace {
 typedef MenuSection = ({String title, MenuHue hue, List<MenuPlace> places});
 
 /// What the menu holds, in order. A new screen gets its line here.
-List<MenuSection> menuGroups(AppLocalizations words, Waiting waiting) => [
+List<MenuSection> menuGroups(
+  AppLocalizations words,
+  Waiting waiting, {
+  bool isInBrowser = false,
+}) => [
   (
     title: words.play,
     hue: MenuHue.play,
@@ -44,7 +48,8 @@ List<MenuSection> menuGroups(AppLocalizations words, Waiting waiting) => [
       ),
       MenuPlace(AppScreen.cpu, words.titleCpu, GameIcons.bot),
       MenuPlace(AppScreen.offline, words.offline, GameIcons.table),
-      MenuPlace(AppScreen.nearby, words.titleNearby, GameIcons.cupUsers),
+      if (!isInBrowser)
+        MenuPlace(AppScreen.nearby, words.titleNearby, GameIcons.cupUsers),
       MenuPlace(AppScreen.join, words.join, GameIcons.join),
       MenuPlace(
         AppScreen.rooms,

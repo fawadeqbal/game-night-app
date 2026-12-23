@@ -1,8 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoPageTransitionsBuilder;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:gn_design_system/src/color/board_palette.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
-import 'package:gn_design_system/src/theme/quick_page_transitions.dart';
+import 'package:gn_design_system/src/theme/page_motion.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,11 +32,14 @@ abstract final class GameTheme {
       fontFamily: GameFonts.body,
       package: GameFonts.package,
       textTheme: GameType.textTheme(colors.ink),
-      pageTransitionsTheme: const PageTransitionsTheme(
+      pageTransitionsTheme: PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: QuickPageTransitions(),
-          // With the swipe from the edge.
-          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          for (final platform in TargetPlatform.values)
+            // The iPhone app has the swipe from the edge. In a browser that
+            // swipe is the browser's own.
+            platform: platform == TargetPlatform.iOS && !kIsWeb
+                ? const CupertinoPageTransitionsBuilder()
+                : const PageMotion(),
         },
       ),
       extensions: [colors],

@@ -13,11 +13,11 @@ class StartScreen extends StatelessWidget {
     theme: GameTheme.build(Board.classic, Brightness.light),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: Builder(
-      builder: (context) {
-        final words = AppLocalizations.of(context);
-        return StartPage(loading: words.loading, credit: words.credit);
-      },
-    ),
+    // Not `home`, which would tell a browser that it shows the first page, and
+    // then the link that opened it is lost.
+    builder: (context, _) {
+      final words = AppLocalizations.of(context);
+      return StartPage(loading: words.loading, credit: words.credit);
+    },
   );
 }
