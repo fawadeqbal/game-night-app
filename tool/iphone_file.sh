@@ -28,6 +28,11 @@ cp -R build/ios/iphoneos/Runner.app "$stage/Payload/"
 # picture, and the app is the same.
 app="$stage/Payload/Runner.app"
 for part in "$app"/Frameworks/*; do
+  # An Intel Mac wraps code for one processor as if it were for several.
+  code=$part/$(basename "$part" .framework)
+  if lipo -info "$code" | grep -q '^Architectures in the fat file'; then
+    lipo "$code" -thin arm64 -output "$code"
+  fi
   codesign --force --sign - "$part"
 done
 codesign --force --sign - --entitlements ios/HomeWidgets/HomeWidgets.entitlements \
