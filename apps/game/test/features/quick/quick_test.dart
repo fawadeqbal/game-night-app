@@ -68,7 +68,7 @@ void main() {
     return app;
   }
 
-  final looking = find.textContaining('Looking for a player');
+  final looking = find.text('Looking for a player');
 
   group('the tables', () {
     for (final look in Look.values) {
@@ -152,11 +152,25 @@ void main() {
       await search(tester);
       fakes.clock.advance(const Duration(seconds: 72));
       await tester.pump(const Duration(seconds: 1));
-      expect(find.text('Looking for a player · 1:12'), findsOne);
+      expect(looking, findsOne);
+      expect(find.text('1:12'), findsOne);
       expect(fakes.matchmaking.kept, 0);
       await tester.pump(const Duration(seconds: 20));
       expect(fakes.matchmaking.kept, 1);
       expect(fakes.isAwake, isTrue);
+    });
+
+    testWidgets('shows the time above the buttons of a small phone', (
+      tester,
+    ) async {
+      await search(tester, look: Look.small);
+      fakes.clock.advance(const Duration(seconds: 40));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('Play the computer'), findsOne);
+      final time = tester.getRect(find.text('0:40'));
+      final dock = tester.getRect(find.byType(ActionDock));
+      expect(time.bottom, lessThan(dock.top));
     });
 
     testWidgets('goes on into the match once someone sits down', (
