@@ -37,9 +37,10 @@ final class SyncEngine {
   }) : _jobs = {for (final job in jobs) job.name: job},
        marks = SyncMarks(_copies.database, clock: _clock);
 
-  /// Requests at the same time, so opening the app leaves room for the ones a
-  /// screen makes.
-  static const _atOnce = 4;
+  /// Jobs at the same time. Enough for all of them: those that are asked for
+  /// together share one trip to the server (`SharedTrip`), so opening the app
+  /// makes a handful of requests.
+  static const _atOnce = 24;
 
   /// Copies nobody renewed for this long go, such as a leaderboard that was
   /// opened once.

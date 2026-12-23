@@ -136,13 +136,13 @@ void main() {
     expect(ran, ['a', 'a']);
   });
 
-  test('no more than four at once', () async {
+  test('all start together, so they can share a trip', () async {
     final slow = Completer<Result<Object?>>();
     for (final name in 'abcdef'.split('')) {
       ends[name] = [() => slow.future];
     }
     await open();
-    expect(ran, ['a', 'b', 'c', 'd']);
+    expect(ran, hasLength(6));
     slow.complete(const Ok(null));
     await settle();
     expect(ran, hasLength(6));
