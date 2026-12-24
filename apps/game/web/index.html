@@ -104,12 +104,16 @@
         const kept = await globalThis.caches?.open('game-night-files').catch(() => null);
         let known = {};
         try { known = JSON.parse(localStorage.getItem('game-night-prints')) ?? {}; } catch {}
+        let size = 0;
         const missing = [], had = new Set((await kept?.keys() ?? []).map((request) => request.url));
         await Promise.all(heavy.map(async ([file, bytes, print]) => {
           const url = new URL(file, document.baseURI).href;
           if (!had.has(url)) {
             const old = had.has(known[print]) && await kept.match(known[print]);
-            if (!old) return missing.push(file);
+            if (!old) {
+              size += bytes;
+              return missing.push(file);
+            }
             await kept.put(url, old).catch(() => {});
           }
           came(bytes);
@@ -118,7 +122,7 @@
           isLoading = true;
           opening.querySelector('div').hidden = false;
           came(0);
-          if (kept && missing.length > 6) {
+          if (kept && size > total / 2) {
             // All of them in one file, one after the other: a server that gets
             // too many questions at once starts to refuse them.
             here = 0;
@@ -142,6 +146,10 @@
             Object.fromEntries(heavy.map(([file, , print]) => [print, new URL(file, document.baseURI).href]))));
         } catch {}
       };
+      // Without the bar a slow start would look like one that is stuck.
+      wait(4000).then(() => {
+        if (!isLoading && !isBroken) say('Opening the game. This can take a moment.');
+      });
       const downloaded = downloadAll().catch((error) => console.error(error));
       const drawn = new Promise((done) => addEventListener('flutter-first-frame', done, { once: true }));
       drawn.then(() => Promise.race([downloaded, wait(patience)])).then(() => opening.remove());
@@ -187,6 +195,8 @@
           /\/(v|engine|db)\//.test(name) && !(responseStatus < 400 && responseStatus > 0));
         await Promise.race([wait(10000), Promise.all(refused.map(({ name }) => fetch(name, { cache: 'reload' }).catch(() => {})))]);
         if (isDrawn) return;
+        // The next page then comes from the server.
+        await globalThis.caches?.delete('game-night-page').catch(() => {});
         if (mayReload()) return location.reload();
         isBroken = true;
         opening.querySelector('div').hidden = true;
@@ -228,10 +238,14 @@
       // Opens the app without a connection, and at once the next time.
       if ('serviceWorker' in navigator) {
         const workers = navigator.serviceWorker;
-        // Then the files of older builds can go.
-        const tidy = () => downloaded.then(() => workers.controller?.postMessage({ opened: files }));
-        // A newer build takes over when somebody comes back to a page on which
-        // nothing gets lost. One that was open for days would stay old.
+        // Then the files of older builds can go, and those of this one are kept.
+        const tidy = () => Promise.all([downloaded, drawn]).then(() => workers.controller?.postMessage({
+          opened: files,
+          used: performance.getEntriesByType('resource').map(({ name }) => name).filter((name) => !name.endsWith(pack)),
+        }));
+        // A newer build opens the next time. It also takes over when somebody
+        // comes back to a page on which nothing gets lost. One that was open for
+        // days would stay old.
         const calm = ['', 'play', 'shop', 'store', 'inventory', 'stash', 'profile', 'activities', 'leaderboard'];
         let isOld = false, isTouched = false;
         const renew = () => {
@@ -239,9 +253,7 @@
           if (isOld && !isTouched && !document.hidden && calm.includes(screen) && mayReload()) location.reload();
         };
         workers.addEventListener('message', ({ data }) => {
-          if (!data?.build) return;
-          isOld = data.build !== files;
-          renew();
+          if (data?.build) isOld = data.build !== files;
         });
         workers.addEventListener('controllerchange', tidy);
         for (const touch of ['pointerdown', 'keydown']) addEventListener(touch, () => { isTouched = true; }, true);

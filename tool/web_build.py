@@ -89,11 +89,16 @@ def arrange(env: str) -> None:
     pack.write_bytes(b"".join(f.read_bytes() for f in heavy))
     heavy = [[str(f.relative_to(OUT)), f.stat().st_size, hashlib.sha256(f.read_bytes()).hexdigest()[:12]]
              for f in heavy]
+    # The next build's worker downloads only what isn't the same in it.
+    prints = {str(f.relative_to(OUT / files)): hashlib.sha256(f.read_bytes()).hexdigest()[:12]
+              for f in sorted((OUT / files).rglob("*")) if f.is_file() and f != pack}
+    needed = [name.removeprefix(files) for name in [*warm, *(file for file, _, _ in heavy)] if name.startswith(files)]
     server = json.loads((ROOT / env).read_text())["SUPABASE_URL"]
     for target in [page, OUT / "sw.js"]:
         text = target.read_text()
         text = text.replace("__FILES__", files).replace("__ENGINE__", engine).replace("__SERVER__", server)
         text = text.replace("__WARM__", json.dumps(warm)).replace("__HEAVY__", json.dumps(heavy))
+        text = text.replace("__PRINTS__", json.dumps(prints)).replace("__NEEDED__", json.dumps(needed))
         text = text.replace("__PACK__", str(pack.relative_to(OUT)))
         target.write_text(text)
     print(f"{OUT.relative_to(ROOT)}: build {files}")
