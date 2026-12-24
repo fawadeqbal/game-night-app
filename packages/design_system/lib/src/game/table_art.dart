@@ -4,7 +4,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/game/art_canvas.dart';
 import 'package:gn_design_system/src/game/game_art.dart';
-import 'package:gn_design_system/src/icons/game_icon.dart';
 
 const _clear = Color(0x00000000);
 const _black = Color(0xFF000000);
@@ -37,129 +36,6 @@ Shader _down(Rect box, List<Color> colors, [List<double>? stops]) =>
       colors: colors,
       stops: stops,
     ).createShader(box);
-
-/// A wooden table with a game on it, under a lamp (`gameScene`).
-class GameScene extends StatelessWidget {
-  const GameScene(this.look, {super.key});
-
-  final GameLook look;
-
-  static const _aspect = 240 / 150;
-  static const _perspective = 420.0;
-  static const _tilt = 34.0;
-
-  @override
-  Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: _aspect,
-    child: LayoutBuilder(
-      builder: (context, box) {
-        final width = box.maxWidth;
-        final height = box.maxHeight;
-        final art = GameArt(
-          look,
-          shadow: const Shadow(
-            offset: Offset(0, 8),
-            blurRadius: 6,
-            color: Color(0x80000000),
-          ),
-        );
-        return RepaintBoundary(
-          child: CustomPaint(
-            painter: _WoodTablePainter(look.light, look.dark),
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Positioned(
-                  left: width * .21,
-                  width: width * .58,
-                  top: height * (look.isFlat ? .04 : -.02),
-                  child: look.isFlat
-                      ? Transform(
-                          alignment: const Alignment(0, .6),
-                          transform: Matrix4.identity()
-                            ..setEntry(3, 2, -1 / _perspective)
-                            ..rotateX(_tilt * math.pi / 180),
-                          child: art,
-                        )
-                      : art,
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    ),
-  );
-}
-
-class _WoodTablePainter extends CustomPainter {
-  const _WoodTablePainter(this.light, this.dark);
-
-  final Color light;
-  final Color dark;
-
-  static const _wood = [
-    Color(0xFFD9A066),
-    Color(0xFF8E5527),
-    Color(0xFF4A250F),
-  ];
-  static const _edge = [Color(0xFF6B3815), Color(0xFF2C1408)];
-  static const _lamp = Color(0xFFFFF6D8);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    void lit(String path, Shader Function(Rect box) shader) {
-      final shape = svgPath(path);
-      canvas.drawPath(shape, Paint()..shader = shader(shape.getBounds()));
-    }
-
-    const felt = 'M50 37H190L220 110H20Z';
-    const light = Rect.fromLTRB(28, 38, 212, 106);
-    canvas
-      ..save()
-      ..scale(size.width / 240)
-      ..oval(120, 140, 116, 9, const Color(0x66000000))
-      ..stroke('M30 128v10M210 128v10', _edge.last, 7, cap: StrokeCap.round);
-    lit('M40 30H200L236 116H4Z', (b) => _down(b, _wood, const [0, .55, 1]));
-    lit('M4 116H236V128H4Z', (b) => _down(b, _edge));
-    canvas.stroke('M4 116H236', const Color(0x80F2C58E), 1.2);
-    lit(
-      felt,
-      (b) => _glow(
-        b,
-        const Offset(.5, .3),
-        .8,
-        [this.light, dark, _black.withValues(alpha: .6)],
-        const [0, .7, 1],
-      ),
-    );
-    canvas
-      ..stroke(felt, const Color(0x73000000), 2)
-      ..drawPath(
-        dashed(svgPath('M57 42H183L210 105H30Z'), 3, 4),
-        Paint()
-          ..color = const Color(0x24FFFFFF)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.1,
-      )
-      ..drawOval(
-        light,
-        Paint()
-          ..shader = _glow(
-            light,
-            const Offset(.5, .45),
-            .5,
-            [_lamp.withValues(alpha: .34), _lamp.withValues(alpha: 0)],
-            const [0, 1],
-          ),
-      )
-      ..restore();
-  }
-
-  @override
-  bool shouldRepaint(_WoodTablePainter old) =>
-      old.light != light || old.dark != dark;
-}
 
 /// A round table with chairs, in the colours of one coin table (`tableArt`).
 /// The higher its [tier], the finer the rim and the more coins on it.

@@ -25,6 +25,7 @@ flutter:
   assets:
     - assets/looks/
     - assets/sign_in/
+    - assets/tables/
   fonts:
     - family: LilitaOne
       fonts:

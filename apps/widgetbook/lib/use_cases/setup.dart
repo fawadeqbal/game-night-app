@@ -128,13 +128,6 @@ Widget ruleChoicesUseCase(BuildContext context) => OnFelt(
 /// Every game on its table.
 Widget gameScenesUseCase(BuildContext context) => OnFelt(
   children: [
-    GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      childAspectRatio: 1.6,
-      physics: const NeverScrollableScrollPhysics(),
-      children: [for (final look in GameLook.values) GameScene(look)],
-    ),
     Row(
       children: [
         for (final tier in [0, 5, 12])

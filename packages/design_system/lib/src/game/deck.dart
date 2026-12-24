@@ -15,7 +15,6 @@ class CardDeck extends StatelessWidget {
     this.onChanged,
     this.onTap,
     this.isGames = false,
-    this.hasStatus = false,
     super.key,
   });
 
@@ -33,9 +32,6 @@ class CardDeck extends StatelessWidget {
   /// Games to pick, not tables.
   final bool isGames;
 
-  /// Some card has a line under its numbers.
-  final bool hasStatus;
-
   static const double _dots = 16;
   static const _around = SwipePager.above + SwipePager.below + _dots;
   static const double _least = 180;
@@ -43,19 +39,21 @@ class CardDeck extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final text = MediaQuery.textScalerOf(context);
-    double heightFor(double width) =>
-        TableCard.heightFor(width, text, isGame: isGames, hasStatus: hasStatus);
     return LayoutBuilder(
       builder: (context, box) {
         final wide = width >= Breakpoints.tablet;
         final most = wide
             ? math.min(width * .6, isGames ? 460.0 : 440.0)
             : math.min(width * .84, isGames ? 360.0 : 350.0);
-        // What is left of the height for the picture, at its 16 by 10.
-        final spare = box.maxHeight - _around - heightFor(0);
-        final card = math.max(_least, math.min(most, spare * 1.6));
-        final height = math.min(heightFor(card) + _around, box.maxHeight);
+        final spare = box.maxHeight - _around;
+        final card = math.max(
+          _least,
+          math.min(most, spare * TableCard.size.aspectRatio),
+        );
+        final height = math.min(
+          TableCard.heightFor(card) + _around,
+          box.maxHeight,
+        );
         return Center(
           child: SizedBox(
             height: height,

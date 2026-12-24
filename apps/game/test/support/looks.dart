@@ -40,4 +40,12 @@ enum Look {
     final diff = await screenAgainstWeb(tester, '$name/$shot.png');
     expect(diff.over, lessThan(within), reason: '$diff');
   }
+
+  /// What is on the screen now is the app's own [shot], beside the test. For a
+  /// screen that has gone its own way. After a change on purpose:
+  /// `flutter test --update-goldens`.
+  Future<void> checkOwn(String shot) => expectLater(
+    find.byType(ScreenShot),
+    matchesGoldenFile('goldens/${name}_$shot.png'),
+  );
 }

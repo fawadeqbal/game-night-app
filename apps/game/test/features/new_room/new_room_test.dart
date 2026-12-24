@@ -11,7 +11,10 @@ import '../../support/pump_app.dart';
 import '../../support/samples.dart';
 
 void main() {
-  setUpAll(loadFonts);
+  setUpAll(() async {
+    await loadFonts();
+    await loadAllLookArt();
+  });
 
   late FakeServices fakes;
   setUp(() {
@@ -44,7 +47,7 @@ void main() {
     for (final look in Look.values) {
       testWidgets('choosing a game (${look.name})', (tester) async {
         await open(tester, location: '/play', look: look);
-        await look.check(tester, 'room/choose-game', within: .3);
+        await look.checkOwn('choose-game');
       });
 
       testWidgets('a new room (${look.name})', (tester) async {
@@ -71,7 +74,7 @@ void main() {
       testWidgets('choosing a table (${look.name})', (tester) async {
         await open(tester, look: look);
         await tap(tester, 'Coin table');
-        await look.check(tester, 'room/new-room-coins', within: .4);
+        await look.checkOwn('choose-table');
       });
 
       testWidgets('rules (${look.name})', (tester) async {

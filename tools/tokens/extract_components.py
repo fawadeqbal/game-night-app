@@ -72,17 +72,6 @@ SQ22 = SQUARE.replace('<svg', '<svg width="22" height="22"')
 DICE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>'
 
 
-def table(cls='', extra='', lock=''):
-    """A table slide (`.tsl`) with a plain 90 px block for its art. The deck
-    sets the scale and opacity from js, so they are off here."""
-    return (f'<button type="button" class="tsl {cls}" style="--t1:#56a57c;--t2:#1f5239;width:260px;transform:none;opacity:1">'
-            '<span class="tshd"><span class="tsnm"><b>Garden table</b><small>A calm start</small></span></span>'
-            f'<span class="tstb"><span style="display:block;height:90px;background:#3c7a5a"></span>{lock}</span>'
-            f'<span class="tsnums"><span><small>Entry</small><b>{COIN}100</b></span><i></i><span><small>Prize</small><b>{COIN}200</b></span></span>'
-            f'<span class="tsst"><span class="tsneed">12 playing</span></span>{extra}</button>')
-
-
-LOCK = '<span class="tslock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>'
 CROWN = '<svg class="crown" viewBox="0 0 84 60" aria-hidden="true"><path d="M8 50 4 14l20 16L42 4l18 26 20-16-4 36z" fill="#ffc94d" stroke="#b8862a" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="48" width="68" height="9" rx="3" fill="#e0a92c"/><circle cx="42" cy="34" r="6" fill="#c42a40"/><circle cx="22" cy="40" r="4" fill="#2ec4b6"/><circle cx="62" cy="40" r="4" fill="#2ec4b6"/></svg>'
 
 
@@ -154,10 +143,6 @@ SAMPLES = {
     'shell_myturn': (frame('<div class="darea" style="padding:0"><div class="felt myturn" style="flex:none;height:120px"></div></div>'), 340, 200, TALL),
     'roll': (frame(f'<div class="dctl" style="place-items:start"><div class="rring"><button class="rollb" type="button">{DICE}<span>Roll</span></button></div></div>'), 340, 130, TALL),
     'roll_off': (frame(f'<div class="dctl" style="place-items:start"><div class="rring"><button class="rollb" type="button" disabled>{DICE}<span>Roll</span></button></div></div>'), 340, 130, TALL),
-    'table': (table(), 340, 300, TALL),
-    'table_on': (table('on', '<span class="tspop">Popular</span>'), 340, 300, TALL),
-    'table_grand': (table('ttx'), 340, 300, TALL),
-    'table_locked': (table('tlk', lock=LOCK), 340, 300, TALL),
     'hero_win': (hero('win', 'Victory!', 'Top score of 48.', stand(2, '2nd', *SARA, 36) + stand(1, '1st', *FAWAD, 48, 'me') + stand(3, '3rd', *OMAR, 30), 3, TAG_GOLD, SCREST, FACTS), 340, 580, TALL),
     'hero_lose': (hero('lose', 'Defeat', 'Top score of 48.', stand(2, '2nd', *FAWAD, 36, 'me') + stand(1, '1st', *SARA, 48), 2, TAG), 340, 480, TALL),
     'hero_tie': (hero('tie', 'Draw!', 'Same score.', stand(1, '1st', *FAWAD, 36, 'me') + stand(1, '1st', *SARA, 36), 2, TAG), 340, 480, TALL),

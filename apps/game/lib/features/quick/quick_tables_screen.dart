@@ -139,7 +139,7 @@ class _QuickTablesScreenState extends ConsumerState<QuickTablesScreen> {
                 game: _game,
                 stakes: stakes,
                 coins: coins,
-                initial: initial,
+                initial: stake,
                 pot: const TablePot(players: 2, canGrow: false),
                 potLabel: words.prize,
                 traffic: ref.watch(tableTrafficProvider(_game)),

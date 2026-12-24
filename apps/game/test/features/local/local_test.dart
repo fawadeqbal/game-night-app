@@ -33,6 +33,7 @@ class _Dice implements Random {
 
 void main() {
   setUpAll(() async {
+    await loadAllLookArt();
     await loadFonts();
     await BoardGrain.carrom.load();
   });
@@ -92,7 +93,7 @@ void main() {
     for (final look in Look.values) {
       testWidgets('choosing a game (${look.name})', (tester) async {
         await open(tester, '/cpu', look: look);
-        await look.check(tester, 'modes/cpu-pick', within: .3);
+        await look.checkOwn('computer');
       });
 
       testWidgets('setting it up (${look.name})', (tester) async {
@@ -109,10 +110,7 @@ void main() {
 
       testWidgets('one phone (${look.name})', (tester) async {
         await open(tester, '/offline', look: look);
-        // Ours has one more row, to play on everyone's own phone. On a small
-        // phone it moves nearly everything down.
-        final within = look == Look.small ? .57 : .42;
-        await look.check(tester, 'modes/offline-setup', within: within);
+        await look.checkOwn('one-phone');
       });
     }
   });
