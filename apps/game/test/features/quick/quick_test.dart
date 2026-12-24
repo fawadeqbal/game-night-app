@@ -75,17 +75,13 @@ void main() {
 
   group('the tables', () {
     // Their cards have pictures of their own, so they are compared with
-    // themselves. After a change on purpose: flutter test --update-goldens.
+    // themselves.
     for (final look in Look.values) {
       testWidgets('look as designed (${look.name})', (tester) async {
-        Future<void> check(String name) => expectLater(
-          find.byType(ScreenShot),
-          matchesGoldenFile('goldens/${look.name}_$name.png'),
-        );
         final app = await start(tester, at: '/quick', look: look);
-        await check('games');
+        await look.checkOwn('games');
         await app.open('/quick/double_six');
-        await check('tables');
+        await look.checkOwn('tables');
       });
     }
 
