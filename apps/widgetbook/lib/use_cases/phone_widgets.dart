@@ -99,7 +99,7 @@ const _games = [
 
 const _pick = PlayPhoneWidget.wide(
   title: 'Pick a game',
-  play: 'Quick match',
+  play: 'Quick play',
   location: '/',
   games: _games,
 );

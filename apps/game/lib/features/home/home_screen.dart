@@ -252,23 +252,30 @@ class _PlayButtons extends ConsumerWidget {
     Widget pair(Widget first, Widget second) =>
         Row(spacing: metrics.gap, children: [first, second]);
 
+    // The biggest button is one that works: a guest can't play for coins yet.
+    final quick = (words.titleQuick, GameIcons.bolt, AppScreen.quick);
+    final (big, small) = isGuest ?? false
+        ? ((words.play, GameIcons.play, AppScreen.play), quick)
+        : (quick, (words.createRoom, GameIcons.kindPlus, AppScreen.play));
+
     return Column(
       spacing: metrics.gap,
       children: [
         BigButton(
           kind: BigButtonKind.play,
-          title: words.play,
-          icon: const GameIcon(GameIcons.play),
+          title: big.$1,
+          icon: GameIcon(big.$2),
           size: metrics.play,
           centered: true,
-          onPressed: () => open(AppScreen.play),
+          onPressed: () => open(big.$3),
         ),
         pair(
           button(
             BigButtonKind.quick,
-            words.titleQuick,
-            GameIcons.bolt,
-            () => open(AppScreen.quick),
+            small.$1,
+            small.$2,
+            () => open(small.$3),
+            needsAccount: small.$3.gate != null,
           ),
           button(
             BigButtonKind.ranked,

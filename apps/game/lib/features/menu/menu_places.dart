@@ -23,8 +23,8 @@ List<MenuSection> menuGroups(
     title: words.play,
     hue: MenuHue.play,
     places: [
-      MenuPlace(AppScreen.play, words.play, GameIcons.play),
       MenuPlace(AppScreen.quick, words.titleQuick, GameIcons.bolt),
+      MenuPlace(AppScreen.play, words.createRoom, GameIcons.kindPlus),
       MenuPlace(AppScreen.cpu, words.titleCpu, GameIcons.bot),
       MenuPlace(AppScreen.offline, words.offline, GameIcons.table),
       MenuPlace(AppScreen.rooms, words.menuRooms, GameIcons.rooms),
