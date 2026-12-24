@@ -174,7 +174,7 @@ class CoinTableDeck extends ConsumerWidget {
   /// Who is at each table now, where that matters.
   final Map<int, TableTraffic> traffic;
 
-  static const double _coin = 17;
+  static const double _coin = 21;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -187,9 +187,10 @@ class CoinTableDeck extends ConsumerWidget {
       children: [
         Expanded(
           child: CardDeck(
+            // Other tables may come from the server.
+            key: ValueKey(stakes.join(' ')),
             count: stakes.length,
             initial: stakes.indexOf(initial),
-            hasStatus: next != null || traffic.isNotEmpty,
             onChanged: (i) => onChanged(stakes[i]),
             onTap: (_) => onTap(),
             cardBuilder: (context, i, {required current}) =>
@@ -257,28 +258,24 @@ class CoinTableDeck extends ConsumerWidget {
     return TableCard(
       name: stake == 0 ? words.freeTable : look.name,
       tagline: stake == 0 ? words.justForFun : look.tagline,
-      emblem: Text(look.icon, style: GameType.body(FontSizes.h2, height: 1)),
       light: Color(look.light),
       dark: Color(look.dark),
-      art: CoinTableArt(
-        light: Color(look.light),
-        dark: Color(look.dark),
-        tier: tier,
-        game: game.look,
+      scene: stake == 0
+          ? TableScene.free
+          : TableScene.ofTable(
+              look.name,
+              tier: tier,
+              topTier: CoinTables.topTier,
+            ),
+      entry: TableNumber(
+        words.entry,
+        stake == 0
+            ? Text(words.free)
+            : CoinText(CoinText.amount(stake), coinSize: _coin),
       ),
-      numbers: (
-        TableNumber(
-          words.entry,
-          stake == 0
-              ? Text(words.free)
-              : CoinText(CoinText.amount(stake), coinSize: _coin),
-        ),
-        TableNumber(
-          potLabel,
-          stake == 0
-              ? Text(words.nothing)
-              : CoinText(pot.of(stake), coinSize: _coin),
-        ),
+      prize: TableNumber(
+        potLabel,
+        Text(stake == 0 ? words.nothing : CoinText.plain(pot.of(stake))),
       ),
       current: isCurrent,
       grand: tier >= CoinTableArt.grandTier,

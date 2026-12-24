@@ -1,77 +1,96 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_design_system/src/game/table_card_parts.dart';
 import 'package:gn_testing/gn_testing.dart';
 import 'package:material_ui/material_ui.dart';
 
-Widget _coins(String text) => Row(
-  mainAxisSize: MainAxisSize.min,
-  spacing: 4,
-  children: [const CoinIcon(size: 17), Text(text)],
-);
-
-Widget _table({
-  bool current = false,
-  bool grand = false,
-  bool locked = false,
-  String? ribbon,
-}) => SizedBox(
-  width: 260,
-  child: TableCard(
-    name: 'Garden table',
-    tagline: 'A calm start',
-    light: const Color(0xFF56A57C),
-    dark: const Color(0xFF1F5239),
-    art: Container(height: 90, color: const Color(0xFF3C7A5A)),
-    numbers: (
-      TableNumber('Entry', _coins('100')),
-      TableNumber('Prize', _coins('200')),
-    ),
-    status: const Text('12 playing'),
-    current: current,
-    grand: grand,
-    locked: locked,
-    ribbon: ribbon,
-  ),
-);
-
-/// The table samples in tools/tokens/extract_components.py.
-final _samples = <String, Widget>{
-  'table': _table(),
-  'table_on': _table(current: true, ribbon: 'Popular'),
-  'table_grand': _table(grand: true),
-  'table_locked': _table(locked: true),
-};
-
-const _sets = [
-  (Board.classic, Brightness.light),
-  (Board.arcade, Brightness.dark),
-  (Board.ocean, Brightness.dark),
-];
+Widget _table({String prize = '200', Widget? status, bool locked = false}) =>
+    TableCard(
+      name: 'Harbour Club',
+      tagline: 'Your first real stakes',
+      scene: TableScene.harbour,
+      light: const Color(0xFF3FC1A8),
+      dark: const Color(0xFF146E66),
+      entry: TableNumber('Entry', CoinText(CoinText.amount(100))),
+      prize: TableNumber('Prize', Text(prize)),
+      status: status,
+      locked: locked,
+      ribbon: 'Popular',
+    );
 
 void main() {
-  setUpAll(loadGameFonts);
+  setUpAll(() async {
+    await loadGameFonts();
+    await loadAllLookArt();
+  });
 
-  for (final MapEntry(key: name, value: widget) in _samples.entries) {
-    for (final (board, mode) in _sets) {
-      testWidgets('$name on ${board.name} ${mode.name} matches the web', (
+  group('TableCard', () {
+    Future<void> pump(
+      WidgetTester tester,
+      Widget card, {
+      double width = 340,
+      double text = 1,
+    }) => tester.pumpWidget(
+      MaterialApp(
+        theme: GameTheme.build(Board.classic, Brightness.light),
+        home: MediaQuery(
+          data: MediaQueryData(textScaler: TextScaler.linear(text)),
+          child: Center(
+            child: SizedBox(width: width, child: card),
+          ),
+        ),
+      ),
+    );
+
+    for (final (width, text) in [(340.0, 1.0), (180.0, 1.0), (340.0, 2.0)]) {
+      testWidgets('has the prize in its middle at $width, text x$text', (
         tester,
       ) async {
-        final diff = await diffAgainstWeb(
+        await pump(
           tester,
-          child: widget,
-          board: board,
-          mode: mode,
-          size: const Size(340, 300),
-          viewHeight: 780,
-          reference:
-              'test/fixtures/components/${name}__${board.name}_${mode.name}.png',
+          _table(prize: '2,000', status: const Text('12 playing')),
+          width: width,
+          text: text,
         );
-        expect(diff.over, lessThan(.025), reason: '$diff');
-        expect(diff.mean, lessThan(4), reason: '$diff');
+        final card = tester.getRect(find.byType(TableCard));
+        final prize = tester.getRect(find.text('2,000'));
+        expect(card.height, closeTo(TableCard.heightFor(width), .01));
+        expect(prize.center.dx, closeTo(card.center.dx, 1));
+        expect(prize.center.dy, closeTo(card.center.dy, card.height * .12));
+        expect(find.text('12 playing'), findsOne);
+        expect(tester.takeException(), isNull);
       });
     }
-  }
+
+    testWidgets('shows a lock only on a table that is not open', (
+      tester,
+    ) async {
+      await pump(tester, _table());
+      expect(find.byType(TableLock), findsNothing);
+      await pump(tester, _table(locked: true));
+      expect(find.byType(TableLock), findsOne);
+    });
+
+    test('every scene has its picture', () {
+      for (final scene in TableScene.values) {
+        final image = scene.art.image!;
+        expect(
+          image.width / image.height,
+          closeTo(TableCard.size.aspectRatio, .01),
+          reason: scene.name,
+        );
+      }
+    });
+
+    test('a table has the scene of its name, or one as grand', () {
+      TableScene of(String name, int tier) =>
+          TableScene.ofTable(name, tier: tier, topTier: 12);
+      expect(of('Royal Court', 0), TableScene.royal);
+      expect(of('Somewhere new', 0), TableScene.cafe);
+      expect(of('Somewhere new', 12), TableScene.emperor);
+    });
+  });
 
   group('SwipePager', () {
     final changes = <int>[];
@@ -86,6 +105,7 @@ void main() {
       TextDirection direction = TextDirection.ltr,
       bool reduced = false,
       double width = 390,
+      int initial = 0,
     }) => tester.pumpWidget(
       MaterialApp(
         theme: GameTheme.build(Board.classic, Brightness.light),
@@ -100,6 +120,7 @@ void main() {
                 child: SwipePager(
                   count: 4,
                   itemWidth: 280,
+                  initial: initial,
                   onChanged: changes.add,
                   onTap: taps.add,
                   itemBuilder: (context, i, {required current}) => Container(
@@ -162,16 +183,34 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    test('the middle card is flat, neighbours are smaller and dimmer', () {
+    testWidgets('it goes to a first card known only later', (tester) async {
+      await pump(tester);
+      await pump(tester, initial: 2);
+      await tester.pumpAndSettle();
+      expect(find.text('on 2'), findsOneWidget);
+      expect(
+        tester.getCenter(find.text('on 2')).dx,
+        closeTo(tester.getCenter(find.byType(PageView)).dx, 140),
+      );
+    });
+
+    testWidgets('it stays where the player went', (tester) async {
+      await pump(tester);
+      await tester.fling(find.byType(PageView), const Offset(-200, 0), 900);
+      await tester.pumpAndSettle();
+      await pump(tester, initial: 3);
+      await tester.pumpAndSettle();
+      expect(find.text('on 1'), findsOneWidget);
+    });
+
+    test('the middle card is flat, neighbours are smaller', () {
       final middle = SlideLook.at(0, 280);
-      expect(middle.opacity, 1);
       for (final x in [-140.0, 0.0, 140.0]) {
         final at = MatrixUtils.transformPoint(middle.transform, Offset(x, 50));
         expect((at - Offset(x, 50)).distance, closeTo(0, 1e-9));
       }
       final next = SlideLook.at(280, 280);
-      expect(next.opacity, closeTo(.58, 1e-9));
-      expect(next.transform.getMaxScaleOnAxis(), lessThan(1));
+      expect(next.transform.entry(0, 0), closeTo(.9, 1e-9));
     });
   });
 }

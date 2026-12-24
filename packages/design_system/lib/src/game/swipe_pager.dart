@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
@@ -8,7 +7,7 @@ import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Cards you swipe through (`.tdeck`), with dots under them. The one in
-/// the middle stands up; its neighbours lean in, smaller and dimmer.
+/// the middle is the biggest; its neighbours are a little smaller.
 ///
 /// Swipe, tap a neighbour, or use the arrow keys to move.
 class SwipePager extends StatefulWidget {
@@ -70,6 +69,22 @@ class _SwipePagerState extends State<SwipePager> {
       initialPage: _current,
       viewportFraction: fraction,
     );
+  }
+
+  @override
+  void didUpdateWidget(SwipePager old) {
+    super.didUpdateWidget(old);
+    // Its first card may be known only later, such as when the coins of the
+    // player arrive. It goes there unless they went somewhere themselves.
+    final initial = widget.initial;
+    if (initial == old.initial || _current != old.initial) return;
+    _current = initial;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final controller = _controller;
+      if (mounted && controller != null && controller.hasClients) {
+        controller.jumpToPage(initial);
+      }
+    });
   }
 
   @override
@@ -156,30 +171,29 @@ class _SwipePagerState extends State<SwipePager> {
             : controller.initialPage.toDouble();
         final pitch = widget.itemWidth + SwipePager.gap;
         final from = (rtl ? page - i : i - page) * pitch;
-        final look = SlideLook.at(from, widget.itemWidth);
-        return Opacity(
-          opacity: look.opacity,
-          child: Transform(
-            alignment: Alignment.center,
-            transform: look.transform,
-            child: child,
-          ),
+        return Transform(
+          alignment: Alignment.center,
+          transform: SlideLook.at(from, widget.itemWidth).transform,
+          child: child,
         );
       },
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.only(
-            top: SwipePager.above,
-            bottom: SwipePager.below,
-          ),
-          child: SizedBox(
-            width: widget.itemWidth,
-            child: Semantics(
-              button: true,
-              selected: current,
-              child: GestureDetector(
-                onTap: () => current ? widget.onTap?.call(i) : _goTo(i),
-                child: widget.itemBuilder(context, i, current: current),
+      // Inside what moves, so that a swipe doesn't paint the card again.
+      child: RepaintBoundary(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.only(
+              top: SwipePager.above,
+              bottom: SwipePager.below,
+            ),
+            child: SizedBox(
+              width: widget.itemWidth,
+              child: Semantics(
+                button: true,
+                selected: current,
+                child: GestureDetector(
+                  onTap: () => current ? widget.onTap?.call(i) : _goTo(i),
+                  child: widget.itemBuilder(context, i, current: current),
+                ),
               ),
             ),
           ),
@@ -189,32 +203,27 @@ class _SwipePagerState extends State<SwipePager> {
   }
 }
 
-/// How a card looks at a distance from the middle of the deck: the closer,
-/// the straighter, bigger and brighter (`look()` in the web's tableDeck).
+/// How a card looks at a distance from the middle of the deck: the closer, the
+/// bigger. It stays flat and solid, because a card that turns or fades has to
+/// be put together anew for every step of a swipe.
 @immutable
 final class SlideLook {
-  const SlideLook._(this.transform, this.opacity);
+  const SlideLook._(this.transform);
 
   /// A card [width] wide whose middle is [from] px right of the deck's.
   factory SlideLook.at(double from, double width) {
-    final d = (from / width).clamp(-2.0, 2.0);
-    final a = math.min(1, d.abs());
-    // It turns about the edge nearest the middle.
-    final hinge = d < 0 ? width / 2 : -width / 2;
-    // The deck's 900 px perspective is centred on the deck, not the card.
-    final transform = Matrix4.translationValues(-from, 0, 0)
-      ..multiply(Matrix4.identity()..setEntry(3, 2, -1 / perspective))
-      ..multiply(Matrix4.translationValues(from + hinge, 0, 0))
-      ..rotateY(-d * 20 * math.pi / 180)
-      ..multiply(Matrix4.diagonal3Values(1 - a * .14, 1 - a * .14, 1))
-      ..multiply(Matrix4.translationValues(-hinge, 0, 0));
-    return SlideLook._(transform, 1 - a * .42);
+    final d = (from / width).clamp(-1.0, 1.0);
+    final scale = 1 - d.abs() * _shrink;
+    return SlideLook._(
+      // It stays as near to the one in the middle as a card of full size.
+      Matrix4.translationValues(-d * width * _shrink / 2, 0, 0)
+        ..multiply(Matrix4.diagonal3Values(scale, scale, 1)),
+    );
   }
 
-  static const double perspective = 900;
+  static const double _shrink = .1;
 
   final Matrix4 transform;
-  final double opacity;
 }
 
 /// `.tddots`: a dot per card, the current one long and gold.

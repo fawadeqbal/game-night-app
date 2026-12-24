@@ -12,7 +12,10 @@ import '../../support/pump_app.dart';
 import '../../support/samples.dart';
 
 void main() {
-  setUpAll(loadFonts);
+  setUpAll(() async {
+    await loadFonts();
+    await loadAllLookArt();
+  });
 
   late FakeServices fakes;
 
@@ -71,19 +74,33 @@ void main() {
   final looking = find.text('Looking for a player');
 
   group('the tables', () {
+    // Their cards have pictures of their own, so they are compared with
+    // themselves. After a change on purpose: flutter test --update-goldens.
     for (final look in Look.values) {
-      testWidgets('look like the web (${look.name})', (tester) async {
-        final app = await start(tester, at: '/quick', look: look);
-        await look.check(tester, 'modes/quick-pick', within: .18);
-        await app.open('/quick/double_six');
-        // The smallest phones also show the rules and the next table to win.
-        await look.check(
-          tester,
-          'modes/quick-setup',
-          within: look == Look.small ? .35 : .22,
+      testWidgets('look as designed (${look.name})', (tester) async {
+        Future<void> check(String name) => expectLater(
+          find.byType(ScreenShot),
+          matchesGoldenFile('goldens/${look.name}_$name.png'),
         );
+        final app = await start(tester, at: '/quick', look: look);
+        await check('games');
+        await app.open('/quick/double_six');
+        await check('tables');
       });
     }
+
+    testWidgets('go to the right one once the coins are known', (tester) async {
+      final progress = fakes.progress.kept.value;
+      fakes.progress.kept.value = null;
+      await start(tester);
+      fakes.progress.kept.value = progress;
+      await tester.pumpAndSettle();
+      final deck = tester.getRect(find.byType(CardDeck));
+      final card = tester.getRect(find.text('Skyline Terrace'));
+      expect(card.center.dx, closeTo(deck.center.dx, 1));
+      await tap(tester, find.text('PLAY'));
+      expect(fakes.matchmaking.finds, ['double_six 5000']);
+    });
 
     testWidgets('come after the game', (tester) async {
       fakes.matchmaking.games = const [

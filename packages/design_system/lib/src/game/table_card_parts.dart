@@ -1,7 +1,7 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
-import 'package:gn_design_system/src/color/glow.dart';
-import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/game/table_card.dart';
+import 'package:gn_design_system/src/looks/look_art.dart';
+import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:material_ui/material_ui.dart';
@@ -99,79 +99,219 @@ class TableRibbon extends StatelessWidget {
   );
 }
 
-/// The card's three backgrounds, top to bottom in CSS order: a light glow
-/// in the middle, a warm one at the top, and the dark gradient.
-class TableBackdrop extends CustomPainter {
-  const TableBackdrop({required this.light, required this.dark});
+/// The picture of a card with round corners, or its colours until that is read.
+class ScenePainter extends CustomPainter {
+  ScenePainter(
+    this.art, {
+    required this.light,
+    required this.dark,
+    required this.isDimmed,
+  }) : super(repaint: art);
 
+  final LookArt art;
   final Color light;
   final Color dark;
 
-  static const warm = Color(0x29FFECBE);
+  /// Over a table that isn't open yet.
+  final bool isDimmed;
+
+  static const _dim = Color(0x80080610);
 
   @override
   void paint(Canvas canvas, Size size) {
     final box = Offset.zero & size;
-    canvas.drawRect(
+    final shape = RRect.fromRectAndRadius(
       box,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            mixOklab(dark, TableCard.ink, .52),
-            mixOklab(dark, TableCard.deep, .26),
-          ],
-        ).createShader(box),
+      const Radius.circular(TableCard.radius),
     );
-    // radial-gradient(70% 30% at 50% 0%, rgba(255,236,190,.16),
-    // transparent 80%)
-    paintGlow(
-      canvas,
-      size,
-      center: const Offset(.5, 0),
-      radius: const Size(.7, .3),
-      color: warm,
-      reach: .8,
-    );
-    // radial-gradient(90% 55% at 50% 50%, color-mix(t1 34%, transparent),
-    // transparent 72%)
-    paintGlow(
-      canvas,
-      size,
-      center: const Offset(.5, .5),
-      radius: const Size(.9, .55),
-      color: mixOklab(light, TableCard.clear, .34),
-      reach: .72,
-    );
+    final image = art.image;
+    // The picture fills the shape, which costs less than a clip.
+    final fill = image == null
+        ? LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [light, dark],
+          ).createShader(box)
+        : ImageShader(
+            image,
+            TileMode.clamp,
+            TileMode.clamp,
+            Matrix4.diagonal3Values(
+              size.width / image.width,
+              size.height / image.height,
+              1,
+            ).storage,
+            filterQuality: FilterQuality.medium,
+          );
+    canvas.drawRRect(shape, Paint()..shader = fill);
+    if (isDimmed) canvas.drawRRect(shape, Paint()..color = _dim);
   }
 
   @override
-  bool shouldRepaint(TableBackdrop old) =>
-      old.light != light || old.dark != dark;
+  bool shouldRepaint(ScenePainter old) =>
+      old.art != art ||
+      old.light != light ||
+      old.dark != dark ||
+      old.isDimmed != isDimmed;
 }
 
-/// The inset rim, `inset 0 0 0 Wpx colour`.
-class TableRim extends CustomPainter {
-  const TableRim(this.color, this.width);
+/// The line just inside a card's edge.
+class CardRim extends CustomPainter {
+  const CardRim(this.color, this.width);
 
   final Color color;
   final double width;
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        (Offset.zero & size).deflate(width / 2),
-        Radius.circular(TableCard.radius - width / 2),
-      ),
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = width,
-    );
-  }
+  static const plain = Color(0x40FFFFFF);
 
   @override
-  bool shouldRepaint(TableRim old) => old.color != color || old.width != width;
+  void paint(Canvas canvas, Size size) => canvas.drawRRect(
+    RRect.fromRectAndRadius(
+      (Offset.zero & size).deflate(width / 2),
+      Radius.circular(TableCard.radius - width / 2),
+    ),
+    Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width,
+  );
+
+  @override
+  bool shouldRepaint(CardRim old) => old.color != color || old.width != width;
+}
+
+/// A shadow without a blur, which would be drawn anew with every step of a
+/// swipe.
+const _shade = Shadow(offset: Offset(0, 2), color: Color(0x80000000));
+
+/// The name of a card and the line under it.
+class CardName extends StatelessWidget {
+  const CardName(this.name, {this.tagline, super.key});
+
+  final String name;
+  final String? tagline;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    spacing: TallScript.gap(context, 2),
+    children: [
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          name,
+          style: GameType.display(FontSizes.h1L, letterSpacing: 0).copyWith(
+            height: 1.1,
+            color: GameColors.onFelt,
+            shadows: const [_shade],
+          ),
+        ),
+      ),
+      if (tagline case final tagline?)
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            tagline,
+            style: GameType.body(
+              FontSizes.body,
+              weight: GameFonts.extraBold,
+              height: 1.15,
+            ).copyWith(color: GameColors.onFelt),
+          ),
+        ),
+    ],
+  );
+}
+
+/// What a table is played for, large on the table.
+class CardPrize extends StatelessWidget {
+  const CardPrize(this.prize, {super.key});
+
+  final TableNumber prize;
+
+  static const _label = Color(0xFFFFE7A3);
+  static const _depth = Shadow(offset: Offset(0, 4), color: Color(0x99000000));
+  static const double _size = 72;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      Text(
+        prize.label.toUpperCase(),
+        maxLines: 1,
+        style: GameType.body(
+          FontSizes.body,
+          weight: GameFonts.black,
+          height: 1.1,
+        ).copyWith(letterSpacing: 2.4, color: _label, shadows: const [_shade]),
+      ),
+      Flexible(
+        child: FittedBox(
+          child: DefaultTextStyle.merge(
+            style: GameType.display(_size, letterSpacing: 0).copyWith(
+              height: 1.05,
+              color: GameColors.onFelt,
+              shadows: const [_depth],
+            ),
+            child: prize.value,
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+/// One or two facts side by side in a dark pill.
+class CardFacts extends StatelessWidget {
+  const CardFacts(this.facts, {super.key});
+
+  final List<TableNumber> facts;
+
+  static const _fill = Color(0xFF15101F);
+  static const _edge = Color(0x59FFE7A3);
+  static const _quiet = Color(0xD9FFFFFF);
+  static const _line = Color(0x4DFFFFFF);
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
+      decoration: BoxDecoration(
+        color: _fill,
+        borderRadius: BorderRadius.circular(Radii.pill),
+        border: Border.all(color: _edge, width: 1.5),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 8,
+        children: [
+          for (final (i, fact) in facts.indexed) ...[
+            if (i > 0)
+              Container(
+                width: 1.5,
+                height: 20,
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                color: _line,
+              ),
+            Text(
+              fact.label,
+              style: GameType.body(
+                FontSizes.bodyL,
+                weight: GameFonts.extraBold,
+                height: 1.1,
+              ).copyWith(color: _quiet),
+            ),
+            DefaultTextStyle.merge(
+              style: GameType.display(
+                FontSizes.h2,
+                letterSpacing: 0,
+              ).copyWith(height: 1.1, color: GameColors.onFelt),
+              child: fact.value,
+            ),
+          ],
+        ],
+      ),
+    ),
+  );
 }

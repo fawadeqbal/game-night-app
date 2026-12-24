@@ -103,7 +103,7 @@ class _PickGamePageState extends State<PickGamePage> {
                       tagline: words.gameTag(games[at]),
                       light: games[at].look.light,
                       dark: games[at].look.dark,
-                      art: GameScene(games[at].look),
+                      scene: TableScene.ofGame(games[at].look),
                       numbers: widget.numbersOf(games[at]),
                       current: current,
                       ribbon: games[at] == widget.popular
