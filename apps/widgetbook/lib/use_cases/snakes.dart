@@ -18,7 +18,6 @@ Widget dieButtonUseCase(BuildContext context) => OnFelt(
         label: 'Roll the die',
         value: 5,
         size: 92,
-        isMine: true,
         onPressed: () {},
       ),
     ),
@@ -26,7 +25,7 @@ Widget dieButtonUseCase(BuildContext context) => OnFelt(
       mainAxisSize: MainAxisSize.min,
       spacing: Space.x18,
       children: [
-        DieButton(label: 'Roll the die', value: 6, size: 62, isMine: true),
+        DieButton(label: 'Roll the die', value: 6, size: 62),
         DieButton(label: 'Sara is rolling', value: 2, size: 62),
       ],
     ),

@@ -21,14 +21,24 @@ enum SnakesStage {
 }
 
 /// Where a pawn is on the board. [lift] is how high it is, in shares of its
-/// own height.
-typedef PawnSpot = ({Offset at, double lift});
+/// own height, and [size] how big, next to one that is alone on its square.
+typedef PawnSpot = ({Offset at, double lift, double size});
 
 /// One move from the throw until the board is ready for the next one.
 final class SnakesWalk {
-  SnakesWalk(SnakesRoll roll) : move = roll.move, _isHome = roll.place != null;
+  SnakesWalk(SnakesRoll roll, this.level)
+    : move = roll.move,
+      _isHome = roll.place != null;
+
+  /// How long the board is busy with [roll]. That is the same on every level.
+  static Duration timeOf(SnakesRoll roll) =>
+      SnakesWalk(roll, SnakesLevel.easy).total;
 
   final SnakesMove move;
+
+  /// Of the board it goes over. The same snake winds another way on another
+  /// level.
+  final SnakesLevel level;
   final bool _isHome;
 
   /// From the throw until the die lies still.
@@ -76,9 +86,7 @@ final class SnakesWalk {
 
   /// The snake that bit, if one did.
   late final SnakeShape? _snake = move.via == SnakesVia.snake
-      ? SnakesLevel.values
-            .expand(snakesOf)
-            .firstWhere((snake) => snake.head == move.land)
+      ? snakesOf(level).firstWhere((snake) => snake.head == move.land)
       : null;
 
   SnakesStage stageAt(Duration time) => time < landing
@@ -89,7 +97,31 @@ final class SnakesWalk {
       ? SnakesStage.carried
       : SnakesStage.done;
 
-  PawnSpot spotAt(Duration time) {
+  /// The last part of a slide or a climb, in which it steps to its own place
+  /// if others are on the square.
+  static const _stepAside = .15;
+
+  /// How far it is off the square it came from, 0 to 1. The others there move
+  /// up as it goes.
+  double leftAt(Duration time) =>
+      trail.isEmpty ? 0 : _share(time - landing, _firstHop).clamp(0, 1);
+
+  /// How far it is onto the square where it stays, 0 to 1. Whoever is there
+  /// makes room as it comes.
+  double joinedAt(Duration time) {
+    if (trail.isEmpty) return 0;
+    final step = switch (move.via) {
+      null => trail.length == 1 ? _firstHop : _hop,
+      SnakesVia.ladder => _climb * _stepAside,
+      SnakesVia.snake => _slide * _stepAside,
+    };
+    return Curves.easeOut.transform(
+      _share(time - (_arrived - step), step).clamp(0, 1),
+    );
+  }
+
+  /// Where it would be if it were alone.
+  ({Offset at, double lift}) spotAt(Duration time) {
     switch (stageAt(time)) {
       case SnakesStage.rolling:
         return (at: _squares.first, lift: 0);
@@ -109,7 +141,7 @@ final class SnakesWalk {
         if (carried <= Duration.zero) return (at: _squares.last, lift: 0);
         if (_snake case final snake?) {
           final part = _ease(_share(carried, _slide));
-          return (at: snake.at(part), lift: .1);
+          return (at: snake.at(part), lift: 0);
         }
         final part = _ease(_share(carried, _climb));
         return (

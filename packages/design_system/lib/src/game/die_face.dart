@@ -54,6 +54,9 @@ class DieFacePainter extends CustomPainter {
   final bool lucky;
   final DiceSkin skin;
 
+  /// The radius of its corners, for a face of 1.
+  static const round = .18;
+
   static const luckyFill = Color(0xFFFFF4C9);
   static const onePip = Color(0xFFC42A40);
   static const _rim = Color(0x1F000000);
@@ -85,7 +88,7 @@ class DieFacePainter extends CustomPainter {
     final s = size.width;
     final box = RRect.fromRectAndRadius(
       Offset.zero & size,
-      Radius.circular(s * .18),
+      Radius.circular(s * round),
     );
     if (skin.art?.image case final faces?) {
       drawArt(canvas, faces, value, Offset.zero & size);

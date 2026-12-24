@@ -7,8 +7,8 @@ import 'package:gn_design_system/src/widgets/looping.dart';
 import 'package:gn_design_system/src/widgets/moving_paint.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 
-/// `.skdie`: the die itself is the button. It glows while it waits for a tap,
-/// and dims when it doesn't answer one.
+/// `.skdie`: the die itself is the button. It glows while it waits for a tap.
+/// The die is as solid when it doesn't: one that fades looks like glass.
 class DieButton extends StatelessWidget {
   const DieButton({
     required this.label,
@@ -16,7 +16,6 @@ class DieButton extends StatelessWidget {
     required this.size,
     this.throwId,
     this.isRolling = false,
-    this.isMine = false,
     this.skin = DiceSkin.classic,
     this.onPressed,
     super.key,
@@ -30,9 +29,6 @@ class DieButton extends StatelessWidget {
   /// Which throw [value] is from.
   final Object? throwId;
   final bool isRolling;
-
-  /// It is this player's to roll, now or as soon as the last roll is done.
-  final bool isMine;
 
   /// Of the player who throws.
   final DiceSkin skin;
@@ -59,17 +55,14 @@ class DieButton extends StatelessWidget {
       child: SizedBox.square(
         dimension: size,
         child: Center(
-          child: Opacity(
-            opacity: isMine && !isLive ? .88 : 1,
-            child: Die(
-              value: value,
-              size: size * .74,
-              throwId: throwId,
-              rolling: isRolling,
-              isLit: false,
-              shadow: const (10, 8),
-              skin: skin,
-            ),
+          child: Die(
+            value: value,
+            size: size * .74,
+            throwId: throwId,
+            rolling: isRolling,
+            isLit: false,
+            shadow: const (10, 8),
+            skin: skin,
           ),
         ),
       ),

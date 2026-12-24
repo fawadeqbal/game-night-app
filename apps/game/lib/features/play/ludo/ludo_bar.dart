@@ -113,7 +113,6 @@ class _LudoDieButtonState extends ConsumerState<LudoDieButton> {
             size: size,
             throwId: _throwId,
             isRolling: view.isThrowing,
-            isMine: table.isMyTurn,
             skin: skin,
             onPressed: table.canPlay && state.die == null ? table.onPlay : null,
           ),

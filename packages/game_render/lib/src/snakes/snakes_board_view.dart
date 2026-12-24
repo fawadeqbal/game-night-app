@@ -159,27 +159,86 @@ class _Pawns extends StatelessWidget {
   static const _width = .082;
   static final _shape = PawnStand.size.height / PawnStand.size.width;
 
-  @override
-  Widget build(BuildContext context) {
-    final walking = walk?.seat;
-    final spots = <int, Offset>{};
+  /// Everyone's place, if [walker] stood on [square]. Your own pawn is at the
+  /// back of its square: there its tag hangs over nobody.
+  Map<int, PawnPlace> _placesWith(int? walker, int? square) {
     final onSquare = <int, List<SnakesPawn>>{};
     for (final pawn in pawns) {
-      if (pawn.seat != walking) (onSquare[pawn.square] ??= []).add(pawn);
+      final at = pawn.seat == walker ? square : pawn.square;
+      if (at == null) continue;
+      final group = onSquare[at] ??= [];
+      pawn.isMine ? group.insert(0, pawn) : group.add(pawn);
     }
-    for (final MapEntry(key: square, value: group) in onSquare.entries) {
-      final places = spread(group.length);
-      for (final (at, pawn) in group.indexed) {
-        spots[pawn.seat] = centreOf(square) + places[at];
-      }
-    }
-    // The nearest is drawn over the ones behind it. On the same square your own
-    // is in front, and before that whoever is on turn. Whoever walks is on top
-    // of all.
-    double depth(SnakesPawn pawn) =>
-        (spots[pawn.seat]?.dy ?? boardUnits * 2) +
-        (pawn.isMine ? 12 : 0) +
-        (pawn.isOnTurn ? 24 : 0);
+    return {
+      for (final group in onSquare.values)
+        for (final (at, place) in spread(group.length).indexed)
+          group[at].seat: place,
+    };
+  }
+
+  /// Where each pawn is at any moment of [walk]. The one that walks starts from
+  /// its place among the others and ends in one, and they close up behind it
+  /// and make room for it.
+  Map<int, PawnSpot Function(Duration)> _onTheWay(PawnWalk walk) {
+    final (:seat, walk: way, time: _) = walk;
+    final before = _placesWith(seat, way.move.from);
+    final between = _placesWith(seat, null);
+    final after = _placesWith(seat, way.move.to);
+    const alone = (at: Offset.zero, size: 1.0);
+    return {
+      for (final pawn in pawns)
+        pawn.seat: (time) {
+          final left = way.leftAt(time);
+          final joined = way.joinedAt(time);
+          final from = before[pawn.seat]!;
+          final middle = between[pawn.seat] ?? alone;
+          final to = after[pawn.seat]!;
+          final spot = pawn.seat == seat
+              ? way.spotAt(time)
+              : (at: centreOf(pawn.square), lift: 0.0);
+          return (
+            at:
+                spot.at +
+                from.at * (1 - left) +
+                middle.at * (left - joined) +
+                to.at * joined,
+            lift: spot.lift,
+            size:
+                from.size * (1 - left) +
+                middle.size * (left - joined) +
+                to.size * joined,
+          );
+        },
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final walk = this.walk;
+    final onTheWay = walk == null ? null : _onTheWay(walk);
+    final places = _placesWith(null, null);
+    final spots = {
+      for (final pawn in pawns)
+        pawn.seat: (
+          at: centreOf(pawn.square) + places[pawn.seat]!.at,
+          lift: 0.0,
+          size: places[pawn.seat]!.size,
+        ),
+    };
+    final now = walk == null
+        ? Duration.zero
+        : walk.walk.total * walk.time.value;
+    final isUnderWay = switch (walk?.walk.stageAt(now)) {
+      SnakesStage.walking || SnakesStage.carried => true,
+      _ => false,
+    };
+    // The nearest is drawn over the ones behind it, and whoever is under way
+    // over everyone. Of those side by side your own comes first, so that its
+    // ring lies under the others.
+    double depth(SnakesPawn pawn) => isUnderWay && pawn.seat == walk!.seat
+        ? boardUnits * 2
+        : (onTheWay?[pawn.seat]!(now) ?? spots[pawn.seat]!).at.dy -
+              (pawn.isMine ? .5 : 0);
     final ordered = [...pawns]..sort((a, b) => depth(a).compareTo(depth(b)));
     return LayoutBuilder(
       builder: (context, box) {
@@ -188,12 +247,18 @@ class _Pawns extends StatelessWidget {
         final pawnSize = Size(width, width * _shape);
 
         Widget stand(SnakesPawn pawn, PawnSpot spot) {
-          final foot = spot.at * (size / boardUnits);
-          return Transform.translate(
-            offset: foot - Offset(width / 2, pawnSize.height * .9),
+          final foot = Offset(width / 2, pawnSize.height * .9);
+          final at = spot.at * (size / boardUnits);
+          return Transform(
+            transform: Matrix4.translationValues(at.dx, at.dy, 0)
+              ..scaleByDouble(spot.size, spot.size, 1, 1)
+              ..translateByDouble(-foot.dx, -foot.dy, 0, 1),
             child: PawnStand(
               pawn,
               lift: spot.lift,
+              scale: spot.size,
+              // Names side by side would cover each other.
+              hasTag: spot.size > .9 || pawn.isMine || pawn.isOnTurn,
               boardSize: size,
               isTagBelow: spot.at.dy < 130,
             ),
@@ -211,8 +276,9 @@ class _Pawns extends StatelessWidget {
                 width: pawnSize.width,
                 height: pawnSize.height,
                 child: _Mover(
-                  rest: spots[pawn.seat],
-                  walk: pawn.seat == walking ? walk : null,
+                  rest: spots[pawn.seat]!,
+                  walk: walk,
+                  onTheWay: onTheWay?[pawn.seat],
                   builder: (spot) => stand(pawn, spot),
                 ),
               ),
@@ -224,13 +290,20 @@ class _Pawns extends StatelessWidget {
 }
 
 /// Puts a pawn where it stands, and lets it glide there when that changes.
-/// On a [walk] it goes its own way.
+/// During a [walk] it is wherever [onTheWay] has it.
 class _Mover extends StatefulWidget {
-  const _Mover({required this.rest, required this.walk, required this.builder});
+  const _Mover({
+    required this.rest,
+    required this.walk,
+    required this.onTheWay,
+    required this.builder,
+  });
 
-  /// Null on a [walk].
-  final Offset? rest;
+  final PawnSpot rest;
   final PawnWalk? walk;
+
+  /// Null without a [walk].
+  final PawnSpot Function(Duration)? onTheWay;
   final Widget Function(PawnSpot spot) builder;
 
   @override
@@ -239,33 +312,37 @@ class _Mover extends StatefulWidget {
 
 class _MoverState extends State<_Mover> with SingleTickerProviderStateMixin {
   late final _glide = AnimationController(vsync: this, value: 1);
-  late Offset _from = _now;
-  late Offset _to = _now;
+  late PawnSpot _from = widget.rest;
+  late PawnSpot _to = widget.rest;
 
-  PawnSpot _walked(PawnWalk walk) =>
-      walk.walk.spotAt(walk.walk.total * walk.time.value);
-
-  Offset get _now => switch (widget) {
-    _Mover(:final walk?) => _walked(walk).at,
-    _ => widget.rest!,
+  static PawnSpot? _walked(_Mover widget) => switch (widget) {
+    _Mover(:final walk?, :final onTheWay?) => onTheWay(
+      walk.walk.total * walk.time.value,
+    ),
+    _ => null,
   };
 
-  Offset get _gliding =>
-      Offset.lerp(_from, _to, Curves.ease.transform(_glide.value))!;
+  PawnSpot get _gliding {
+    final part = Curves.ease.transform(_glide.value);
+    return (
+      at: Offset.lerp(_from.at, _to.at, part)!,
+      lift: 0,
+      size: _from.size + (_to.size - _from.size) * part,
+    );
+  }
 
   @override
   void didUpdateWidget(_Mover old) {
     super.didUpdateWidget(old);
     if (widget.walk != null) return;
-    final rest = widget.rest!;
-    if (old.walk case final walk?) {
-      _from = _walked(walk).at;
-    } else if (rest != _to) {
-      _from = _gliding;
-    } else {
+    final walked = _walked(old);
+    if (walked == null && widget.rest == _to) return;
+    _from = walked ?? _gliding;
+    _to = widget.rest;
+    if ((_from.at - _to.at).distance < .5 && _from.size == _to.size) {
+      _glide.value = 1;
       return;
     }
-    _to = rest;
     _glide.duration = Motion.of(context).turn;
     unawaited(_glide.forward(from: 0));
   }
@@ -279,9 +356,6 @@ class _MoverState extends State<_Mover> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: widget.walk?.time ?? _glide,
-    builder: (context, _) => widget.builder(switch (widget.walk) {
-      final walk? => _walked(walk),
-      null => (at: _gliding, lift: 0),
-    }),
+    builder: (context, _) => widget.builder(_walked(widget) ?? _gliding),
   );
 }

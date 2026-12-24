@@ -21,22 +21,40 @@ Offset centreOf(int square) {
   );
 }
 
-/// How far each of [count] pawns on one square stands from its middle, so
-/// that all of them can be seen.
-List<Offset> spread(int count) => switch (count) {
-  <= 1 => const [Offset.zero],
-  <= 3 => [
-    for (var at = 0; at < count; at++)
-      Offset((at - (count - 1) / 2) * 27, at.isOdd ? 6 : 0),
-  ],
-  _ => [
-    for (var at = 0; at < count; at++)
-      Offset(
-        math.cos(-math.pi / 2 + at / count * 2 * math.pi) * 20,
-        math.sin(-math.pi / 2 + at / count * 2 * math.pi) * 16,
-      ),
-  ],
-};
+/// Where a pawn stands on its square, from the middle, and how big it is there.
+typedef PawnPlace = ({Offset at, double size});
+
+/// A place for each of [count] pawns on one square, the ones at the back first.
+/// They make themselves smaller, so that nobody's base stands on another's and
+/// every head can be seen.
+List<PawnPlace> spread(int count) {
+  if (count <= 1) return const [(at: Offset.zero, size: 1)];
+  final columns = count <= 4 ? 2 : 3;
+  final rows = (count / columns).ceil();
+  final size = switch ((columns, rows)) {
+    (2, 1) => .78,
+    (2, _) => .66,
+    (_, 2) => .52,
+    _ => .46,
+  };
+  final apart = _base * size;
+  final deep = 48 * size;
+  final inBack = count - (rows - 1) * columns;
+  return [
+    for (var row = 0; row < rows; row++)
+      for (var at = 0; at < (row == 0 ? inBack : columns); at++)
+        (
+          at: Offset(
+            (at - ((row == 0 ? inBack : columns) - 1) / 2) * apart,
+            (row - (rows - 1) / 2) * deep,
+          ),
+          size: size,
+        ),
+  ];
+}
+
+/// How wide a pawn's base is, with a little room.
+const double _base = 64;
 
 /// The snakes of a level, the highest head first.
 List<SnakeShape> snakesOf(SnakesLevel level) {
@@ -115,14 +133,25 @@ final class SnakeShape {
   /// The way the head looks, in radians.
   double get gaze => (spine[0] - spine[4]).direction;
 
-  /// A point [t] of the way down the snake, 0 to 1.
+  /// How long the body is from the head to each point of [spine].
+  late final List<double> _reach = () {
+    final all = [0.0];
+    for (var at = 1; at <= _steps; at++) {
+      all.add(all.last + (spine[at] - spine[at - 1]).distance);
+    }
+    return all;
+  }();
+
+  /// A point [t] of the way down the snake, 0 to 1, measured along its body:
+  /// whoever slides over it goes as fast through the bends as between them.
   Offset at(double t) {
-    final far = t.clamp(0.0, 1.0) * _steps;
-    final low = far.floor();
+    final far = t.clamp(0.0, 1.0) * _reach.last;
+    final next = _reach.indexWhere((reach) => reach >= far).clamp(1, _steps);
+    final from = _reach[next - 1];
     return Offset.lerp(
-      spine[low],
-      spine[math.min(_steps, low + 1)],
-      far - low,
+      spine[next - 1],
+      spine[next],
+      (far - from) / (_reach[next] - from),
     )!;
   }
 

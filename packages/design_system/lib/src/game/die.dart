@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:gn_design_system/src/game/die_body.dart';
 import 'package:gn_design_system/src/game/die_face.dart';
 import 'package:gn_design_system/src/game/die_sheet.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
@@ -305,11 +306,30 @@ class DiePainter extends CustomPainter {
       ),
       null => null,
     };
-    for (final MapEntry(key: value, value: (fx, fy)) in _faceTurns.entries) {
-      final m = view.clone()
-        ..multiply(dieTurn(fx, fy))
-        ..translateByDouble(-h, -h, h, 1);
-      if (!_facesViewer(m, s)) continue;
+    // `.dwrap::after`: an 18 px ellipse 26 px under the die, 8% in. The web
+    // paints it over the cube, which then looks see-through where it leans
+    // into it.
+    final (reach, height) = below;
+    canvas.drawOval(
+      Rect.fromLTRB(s * .08, s + reach - height, s * .92, s + reach),
+      Paint()..color = shadow,
+    );
+    final sides = [
+      for (final MapEntry(key: value, value: (fx, fy)) in _faceTurns.entries)
+        (
+          value,
+          view.clone()
+            ..multiply(dieTurn(fx, fy))
+            ..translateByDouble(-h, -h, h, 1),
+        ),
+    ].where((side) => _facesViewer(side.$2, s)).toList();
+    if (sides.length > 1) {
+      canvas.drawPath(
+        dieBody([for (final (_, m) in sides) m], s),
+        Paint()..color = skin.body,
+      );
+    }
+    for (final (value, m) in sides) {
       canvas
         ..save()
         ..transform(m.storage);
@@ -324,14 +344,6 @@ class DiePainter extends CustomPainter {
       }
       canvas.restore();
     }
-    // `.dwrap::after`: an 18 px ellipse 26 px under the die, 8% in. The
-    // web paints it after the cube, so it also darkens the die's lower
-    // edge when the die leans back; kept for a like-for-like look.
-    final (reach, height) = below;
-    canvas.drawOval(
-      Rect.fromLTRB(s * .08, s + reach - height, s * .92, s + reach),
-      Paint()..color = shadow,
-    );
   }
 
   /// Back faces are hidden (`backface-visibility: hidden`): a face shows

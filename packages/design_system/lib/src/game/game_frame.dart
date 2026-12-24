@@ -117,36 +117,42 @@ class GameHud extends StatelessWidget {
     final m = FrameMetrics.of(context);
     final bottom = FrameMetrics.hudBottom(media);
     final c = GameColors.of(context);
-    return Container(
-      height: m.hud + bottom,
-      padding: EdgeInsets.fromLTRB(
-        math.max(m.pad, media.padding.left),
-        8,
-        // The button's tap box reaches past what is drawn.
-        math.max(m.pad, media.padding.right) -
-            (_whole == null ? (HitTarget.button - m.hudButton) / 2 : 0),
-        bottom,
-      ),
+    return DecoratedBox(
       decoration: BoxDecoration(
         // color-mix(in srgb, shade 70%, transparent)
         color: c.shade.withValues(alpha: c.shade.a * .7),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(radius)),
         boxShadow: [lift],
       ),
-      foregroundDecoration: const InsetShine(
-        radius: radius,
-        color: shine,
-        topOnly: true,
+      child: Container(
+        height: m.hud + bottom,
+        padding: EdgeInsets.fromLTRB(
+          math.max(m.pad, media.padding.left),
+          8,
+          // The button's tap box reaches past what is drawn.
+          math.max(m.pad, media.padding.right) -
+              (_whole == null ? (HitTarget.button - m.hudButton) / 2 : 0),
+          bottom,
+        ),
+        // Under what is in the bar: a die that stands out of it would have the
+        // line across its face, and look like glass.
+        decoration: const InsetShine(
+          radius: radius,
+          color: shine,
+          topOnly: true,
+        ),
+        // The middle stays in the middle, unless the sides need the room.
+        child:
+            _whole ??
+            NavigationToolbar(
+              leading: left == null
+                  ? null
+                  : Center(widthFactor: 1, child: left),
+              middle: center,
+              trailing: right,
+              middleSpacing: 8,
+            ),
       ),
-      // The middle stays in the middle, unless the sides need the room.
-      child:
-          _whole ??
-          NavigationToolbar(
-            leading: left == null ? null : Center(widthFactor: 1, child: left),
-            middle: center,
-            trailing: right,
-            middleSpacing: 8,
-          ),
     );
   }
 }
