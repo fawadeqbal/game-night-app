@@ -36,6 +36,8 @@ class PawnStand extends StatelessWidget {
     required this.lift,
     required this.boardSize,
     required this.isTagBelow,
+    this.scale = 1,
+    this.hasTag = true,
     super.key,
   });
 
@@ -43,6 +45,10 @@ class PawnStand extends StatelessWidget {
 
   /// In shares of its height.
   final double lift;
+
+  /// How much smaller it is drawn. Its tag stays as big as it was.
+  final double scale;
+  final bool hasTag;
   final double boardSize;
 
   /// On the top row the tag hangs under it, so it stays on the board.
@@ -56,6 +62,8 @@ class PawnStand extends StatelessWidget {
     final body = _Pawn(
       pawn: pawn,
       lift: lift,
+      scale: scale,
+      hasTag: hasTag,
       boardSize: boardSize,
       isTagBelow: isTagBelow,
       beat: 0,
@@ -68,6 +76,8 @@ class PawnStand extends StatelessWidget {
         builder: (context, _) => _Pawn(
           pawn: pawn,
           lift: lift,
+          scale: scale,
+          hasTag: hasTag,
           boardSize: boardSize,
           isTagBelow: isTagBelow,
           beat: (1 - math.cos(turn.value * 2 * math.pi)) / 2,
@@ -81,6 +91,8 @@ class _Pawn extends StatelessWidget {
   const _Pawn({
     required this.pawn,
     required this.lift,
+    required this.scale,
+    required this.hasTag,
     required this.boardSize,
     required this.isTagBelow,
     required this.beat,
@@ -88,6 +100,8 @@ class _Pawn extends StatelessWidget {
 
   final SnakesPawn pawn;
   final double lift;
+  final double scale;
+  final bool hasTag;
   final double boardSize;
   final bool isTagBelow;
 
@@ -118,22 +132,28 @@ class _Pawn extends StatelessWidget {
                 clipBehavior: Clip.none,
                 children: [
                   Positioned.fill(child: BakedPaint(PawnPainter(pawn.color))),
-                  if (pawn.tag case final tag?)
+                  if (pawn.tag case final tag? when hasTag)
                     Positioned(
                       left: -height,
                       right: -height,
                       top: isTagBelow ? height * 1.04 : null,
                       bottom: isTagBelow ? null : height * .97,
                       child: Center(
-                        child: Transform.translate(
-                          offset: Offset(0, -2.5 * beat),
-                          child: _Tag(
-                            tag,
-                            color: pawn.color,
-                            size: pawn.isMine
-                                ? (boardSize * .028).clamp(10, 16)
-                                : (boardSize * .026).clamp(9, 15),
-                            isBelow: isTagBelow,
+                        child: Transform.scale(
+                          scale: 1 / scale,
+                          alignment: isTagBelow
+                              ? Alignment.topCenter
+                              : Alignment.bottomCenter,
+                          child: Transform.translate(
+                            offset: Offset(0, -2.5 * beat),
+                            child: _Tag(
+                              tag,
+                              color: pawn.color,
+                              size: pawn.isMine
+                                  ? (boardSize * .028).clamp(10, 16)
+                                  : (boardSize * .026).clamp(9, 15),
+                              isBelow: isTagBelow,
+                            ),
                           ),
                         ),
                       ),

@@ -112,12 +112,18 @@ enum DiceSkin {
   /// All it is drawn from that has to be loaded first.
   List<LookArt> get pictures => [?art, ?shine];
 
+  /// The die itself, where its faces round off: a shade under them.
+  Color get body => Color.lerp(_fill.middle, const Color(0xFF000000), .14)!;
+
   /// The paint of a face that fills [box].
   Paint paintFor(Rect box) => _fill.paintFor(box);
 }
 
 sealed class _Fill {
   const _Fill();
+
+  /// The colour it comes to.
+  Color get middle;
 
   Paint paintFor(Rect box);
 }
@@ -126,6 +132,9 @@ final class _Plain extends _Fill {
   const _Plain(this.color);
 
   final Color color;
+
+  @override
+  Color get middle => color;
 
   @override
   Paint paintFor(Rect box) => Paint()..color = color;
@@ -138,6 +147,9 @@ final class _Slant extends _Fill {
   final double degrees;
   final List<Color> colors;
   final List<double> stops;
+
+  @override
+  Color get middle => colors[1];
 
   @override
   Paint paintFor(Rect box) {
@@ -164,6 +176,9 @@ final class _Round extends _Fill {
   final List<double> stops;
 
   @override
+  Color get middle => colors[1];
+
+  @override
   Paint paintFor(Rect box) {
     final from = center.withinRect(box);
     final reach = [
@@ -183,6 +198,9 @@ final class _Grain extends _Fill {
   static const _light = Color(0xFFC9925A);
   static const _dark = Color(0xFFB98049);
   static const _warm = Color(0xFFD3A06A);
+
+  @override
+  Color get middle => _dark;
 
   @override
   Paint paintFor(Rect box) {

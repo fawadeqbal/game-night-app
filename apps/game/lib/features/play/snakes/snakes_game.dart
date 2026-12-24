@@ -39,7 +39,7 @@ final class SnakesGame implements PlayGame {
 
   @override
   Duration timeFor(RoomEvent move, {bool isReplay = false}) =>
-      SnakesWalk(SnakesRoll.fromMap(move.data)).total;
+      SnakesWalk.timeOf(SnakesRoll.fromMap(move.data));
 
   @override
   Future<Result<Map<String, Object?>>> send(

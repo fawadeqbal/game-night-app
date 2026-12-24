@@ -57,7 +57,7 @@ class _SnakesBoardAreaState extends ConsumerState<SnakesBoardArea>
   void _cross() {
     final event = _table.view.last!;
     final roll = SnakesRoll.fromMap(event.data);
-    final walk = SnakesWalk(roll);
+    final walk = SnakesWalk(roll, SnakesGame.stateOf(_table).rules.level);
     _crossing = (event: event, roll: roll, walk: walk);
     _stage = SnakesStage.rolling;
     if (Motion.of(context).isReduced) {

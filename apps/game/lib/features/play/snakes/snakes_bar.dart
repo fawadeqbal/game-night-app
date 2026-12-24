@@ -68,7 +68,6 @@ class SnakesDie extends ConsumerWidget {
             size: size,
             throwId: last?.id,
             isRolling: table.view.isThrowing,
-            isMine: table.isMyTurn,
             skin: ref.watch(
               playerDiceProvider(
                 (table.view.isThrowing ? null : last?.userId) ??

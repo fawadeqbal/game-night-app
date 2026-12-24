@@ -1,3 +1,7 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_testing/gn_testing.dart';
@@ -107,5 +111,96 @@ void main() {
     await tester.pump();
     expect(painter(tester).turn.storage, _near(dieTurn(720, 180 + 1080)));
     expect(painter(tester).lucky, isTrue);
+  });
+
+  testWidgets('nothing shows through a die, however it lies', (tester) async {
+    const table = Color(0xFF00FF00);
+    for (final skin in DiceSkin.values) {
+      for (final (x, y) in const [
+        (-35.0, 45.0),
+        (-22.0, 30.0),
+        (150.0, 200.0),
+      ]) {
+        final recorder = ui.PictureRecorder();
+        final canvas = Canvas(recorder)
+          ..drawColor(table, BlendMode.src)
+          ..translate(54, 54);
+        DiePainter(
+          turn: dieTurn(x, y),
+          skin: skin,
+          sharpness: 1,
+        ).paint(canvas, const Size.square(92));
+        final image = recorder.endRecording().toImageSync(200, 200);
+        final data = (await tester.runAsync(image.toByteData))!;
+        // Out from the middle to where the die surely ends.
+        for (var turn = 0; turn < 360; turn += 5) {
+          for (var far = 0.0; far < 46; far += 1) {
+            final at =
+                const Offset(100, 100) +
+                Offset.fromDirection(turn * math.pi / 180, far);
+            final pixel = (at.dy.round() * 200 + at.dx.round()) * 4;
+            final isTable =
+                data.getUint8(pixel) < 60 &&
+                data.getUint8(pixel + 1) > 200 &&
+                data.getUint8(pixel + 2) < 60;
+            expect(isTable, isFalse, reason: '${skin.name} at $at');
+          }
+        }
+        image.dispose();
+      }
+    }
+  });
+
+  testWidgets('the die that is a button never fades', (tester) async {
+    for (final onPressed in [null, () {}]) {
+      await _pump(
+        tester,
+        DieButton(label: 'Roll', value: 4, size: 92, onPressed: onPressed),
+      );
+      expect(
+        find.ancestor(of: find.byType(Die), matching: find.byType(Opacity)),
+        findsNothing,
+      );
+    }
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the line along the bar runs under the die', (tester) async {
+    const die = Color(0xFF203040);
+    final key = GlobalKey();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: GameTheme.build(Board.classic, Brightness.light),
+        home: Align(
+          alignment: Alignment.bottomCenter,
+          child: RepaintBoundary(
+            key: key,
+            child: const GameHud(
+              center: SizedBox.square(
+                dimension: 40,
+                child: OverflowBox(
+                  maxHeight: 200,
+                  child: ColoredBox(color: die, child: SizedBox.expand()),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final box =
+        key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final (image, data) = (await tester.runAsync(() async {
+      final image = await box.toImage();
+      return (image, (await image.toByteData())!);
+    }))!;
+    for (var y = 0; y < 4; y++) {
+      final pixel = (y * image.width + image.width ~/ 2) * 4;
+      expect(
+        [for (var at = 0; at < 3; at++) data.getUint8(pixel + at)],
+        [0x20, 0x30, 0x40],
+      );
+    }
+    image.dispose();
   });
 }
