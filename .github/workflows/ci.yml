@@ -2,6 +2,7 @@ name: Scratch
 on:
   push:
     branches: ['scratch/**']
+    paths: ['apps/**', 'packages/**']
 permissions:
   contents: write
 concurrency:
