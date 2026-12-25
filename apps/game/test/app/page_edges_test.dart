@@ -17,14 +17,14 @@ void main() {
     await pumpApp(tester, fakes);
     Color felt(Board board, Brightness mode) =>
         GameColors.resolve(board, mode).felt;
-    expect(fakes.edges, [felt(Board.classic, Brightness.light)]);
+    expect(fakes.edges, [felt(Board.midnight, Brightness.light)]);
 
     final ref = ProviderScope.containerOf(
       tester.element(find.byType(GameNightApp)),
     );
     ref.read(modeProvider.notifier).choose(ThemeMode.dark);
     await tester.pumpAndSettle();
-    expect(fakes.edges.last, felt(Board.classic, Brightness.dark));
+    expect(fakes.edges.last, felt(Board.midnight, Brightness.dark));
 
     ref.read(settingsProvider.notifier).set('board', 'onyx');
     await tester.pumpAndSettle();

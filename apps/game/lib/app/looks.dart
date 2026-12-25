@@ -50,7 +50,7 @@ final class BoardNotifier extends Notifier<Board> {
       );
     }
     final id = worn ?? ref.watch(settingsProvider.select((s) => s[_setting]));
-    return Board.values.asNameMap()[id] ?? Board.classic;
+    return Board.values.asNameMap()[id] ?? Board.standard;
   }
 }
 

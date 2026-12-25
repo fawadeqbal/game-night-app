@@ -357,6 +357,10 @@ enum Board {
   /// How a premium board's tables are drawn. Null for the web's boards.
   final TableLook? table;
 
+  /// What a new player wears, and the app before it knows its player. The
+  /// server gives new players the same one.
+  static const Board standard = midnight;
+
   /// The board with this id, or [classic] (the web's default) when unknown.
   static Board fromId(String? id) =>
       values.firstWhere((b) => b.name == id, orElse: () => classic);
