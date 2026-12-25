@@ -41,9 +41,14 @@ final class DieSheet {
         _paint(skin, size, side, lucky: lucky, isSquare: isSquare);
     _kept[key] = sheet;
     if (_kept.length > _most) {
-      _kept.remove(_kept.keys.first)!._image.dispose();
+      _kept.remove(_kept.keys.first)!._dispose();
     }
     return sheet;
+  }
+
+  void _dispose() {
+    shader.dispose();
+    _image.dispose();
   }
 
   static DieSheet _paint(
@@ -76,18 +81,30 @@ final class DieSheet {
     return DieSheet._(image, side);
   }
 
-  /// Draws the face with [value] pips from the origin, [size] wide. With a
-  /// [share] under 1 what is there shows through.
-  void draw(Canvas canvas, int value, double size, {double share = 1}) {
+  /// All faces, for what is laid over a shape. See [placeOf].
+  late final shader = ImageShader(
+    _image,
+    TileMode.clamp,
+    TileMode.clamp,
+    Matrix4.identity().storage,
+    filterQuality: FilterQuality.medium,
+  );
+
+  /// Where in the picture the point [on] of the face with [value] pips is, for
+  /// a face of 1. Half a pixel inside, so nothing from beside it mixes in.
+  Offset placeOf(int value, Offset on) =>
+      Offset((value - 1) * (_side + 2 * _margin) + _margin + .5, _margin + .5) +
+      on * (_side - 1);
+
+  /// Draws the face with [value] pips from the origin, [size] wide.
+  void draw(Canvas canvas, int value, double size) {
     final cell = _side + 2 * _margin;
     final edge = _margin * size / _side;
     canvas.drawImageRect(
       _image,
       Rect.fromLTWH((value - 1) * cell, 0, cell, cell),
       Rect.fromLTRB(-edge, -edge, size + edge, size + edge),
-      Paint()
-        ..filterQuality = FilterQuality.medium
-        ..color = Color.from(alpha: share, red: 0, green: 0, blue: 0),
+      Paint()..filterQuality = FilterQuality.medium,
     );
   }
 }

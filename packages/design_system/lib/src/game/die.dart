@@ -1,8 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:gn_design_system/src/game/die_body.dart';
-import 'package:gn_design_system/src/game/die_face.dart';
 import 'package:gn_design_system/src/game/die_sheet.dart';
+import 'package:gn_design_system/src/game/die_solid.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/looks/look_art.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
@@ -240,7 +239,7 @@ class DiePainter extends CustomPainter {
     this.lucky = false,
     this.below = onFelt,
     this.skin = DiceSkin.classic,
-    this.sharpness,
+    this.sharpness = 1,
     this.shine = 0,
   }) : super(repaint: skin.isPicture ? Listenable.merge(skin.pictures) : null);
 
@@ -257,9 +256,8 @@ class DiePainter extends CustomPainter {
   final (double, double) below;
   final DiceSkin skin;
 
-  /// Pixels to the point. With it the faces come from a [DieSheet], which a die
-  /// that moves needs. Without it they are painted here.
-  final double? sharpness;
+  /// Pixels to the point.
+  final double sharpness;
 
   /// How much of the light round a premium die there is, from 0 to 1.
   final double shine;
@@ -306,69 +304,35 @@ class DiePainter extends CustomPainter {
       Paint()..color = shadow,
     );
     final sides = [
-      for (final MapEntry(key: value, value: (fx, fy)) in _faceTurns.entries)
-        (
-          value,
-          view.clone()
-            ..multiply(dieTurn(fx, fy))
-            ..translateByDouble(-h, -h, h, 1),
-        ),
-    ].where((side) => facesViewer(side.$2, s)).toList();
-    if (sides.length == 1) {
-      final (value, at) = sides.single;
-      return _face(canvas, s, value, at);
-    }
-    // On the web the faces have round corners, so where three meet the die is
-    // open. Here they are square and the die as a whole is round. As it comes
-    // to lie flat, its face gets its own round corners back.
-    final flat = [for (final (_, at) in sides) flatnessOf(at)].reduce(math.max);
-    final body = dieBody(view, s, flat: flat, flatRound: DieFacePainter.round);
-    canvas
-      ..drawPath(body, Paint()..color = skin.body)
-      ..save()
-      ..clipPath(body);
+      for (final MapEntry(key: value, value: (x, y)) in _faceTurns.entries)
+        (value, view.clone()..multiply(dieTurn(x, y))),
+    ];
+    // A face that lies quite flat is all there is to see.
     for (final (value, at) in sides) {
-      _face(canvas, s, value, at, isSquare: true);
-      final share = flatnessOf(at);
-      if (share > 0) _face(canvas, s, value, at, share: share);
+      if (at.storage[10] < .99999) continue;
+      canvas
+        ..save()
+        ..transform((at.clone()..translateByDouble(-h, -h, h, 1)).storage);
+      _sheet(s, isSquare: false).draw(canvas, value, s);
+      return canvas.restore();
     }
-    canvas.restore();
+    DieSolid.paint(
+      canvas,
+      view,
+      s,
+      sides: sides,
+      sheet: _sheet(s, isSquare: true),
+      body: skin.body,
+    );
   }
 
-  void _face(
-    Canvas canvas,
-    double s,
-    int value,
-    Matrix4 at, {
-    bool isSquare = false,
-    double share = 1,
-  }) {
-    canvas
-      ..save()
-      ..transform(at.storage);
-    if (sharpness case final sharpness?) {
-      DieSheet.of(
-        skin,
-        lucky: lucky,
-        isSquare: isSquare,
-        size: s,
-        sharpness: sharpness,
-      ).draw(canvas, value, s, share: share);
-    } else {
-      final box = Offset.zero & Size.square(s);
-      if (share < 1) {
-        canvas.saveLayer(box, Paint()..color = shadow.withValues(alpha: share));
-      }
-      DieFacePainter(
-        value: value,
-        lucky: lucky,
-        isSquare: isSquare,
-        skin: skin,
-      ).paint(canvas, box.size);
-      if (share < 1) canvas.restore();
-    }
-    canvas.restore();
-  }
+  DieSheet _sheet(double s, {required bool isSquare}) => DieSheet.of(
+    skin,
+    lucky: lucky,
+    isSquare: isSquare,
+    size: s,
+    sharpness: sharpness,
+  );
 
   @override
   bool shouldRepaint(DiePainter old) =>

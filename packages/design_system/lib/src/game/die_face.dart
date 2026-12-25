@@ -88,8 +88,8 @@ class DieFacePainter extends CustomPainter {
     );
   }
 
-  /// The picture has round corners. Here each of them is pulled out until it is
-  /// square, with the rim that runs round it.
+  /// The picture has round corners. Here its outermost colour goes on from each
+  /// of them until the face is square. The rim inside it stays round.
   void _fillCorners(Canvas canvas, ui.Image faces, double s) {
     const steps = 16;
     final side = faces.height.toDouble();
@@ -114,20 +114,22 @@ class DieFacePainter extends CustomPainter {
             return Offset(x * math.cos(angle), y * math.sin(angle));
           }(),
       ];
+      // A hair inside, where the picture is solid.
+      final colours = [
+        for (final way in ways) from + (middle + way * (round - .01)) * side,
+      ];
       canvas.drawVertices(
         ui.Vertices(
-          VertexMode.triangleFan,
+          VertexMode.triangleStrip,
           [
-            middle * s,
-            for (final way in ways)
+            for (final way in ways) ...[
+              (middle + way * (round - .01)) * s,
               (middle + way * (round / math.max(way.dx.abs(), way.dy.abs()))) *
                   s,
+            ],
           ],
           textureCoordinates: [
-            from + middle * side,
-            // A hair inside, where the picture is solid.
-            for (final way in ways)
-              from + (middle + way * (round - .008)) * side,
+            for (final colour in colours) ...[colour, colour],
           ],
         ),
         BlendMode.srcOver,

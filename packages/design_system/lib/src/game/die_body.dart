@@ -1,25 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-
-/// How round the edges of a die are that is turned, for a die of 1.
-const double _edge = .08;
+import 'package:gn_design_system/src/game/die_face.dart';
 
 const _around = 24;
 
-/// The outline of a die of [s] that is turned by [view]: a cube with round
-/// edges, drawn without perspective.
-///
-/// A die that lies flat is [flatRound] at its corners, as its face is. Turned
-/// it would lose too much of its faces that way, so it is less round then.
-/// [flat] is how flat it lies, from 0 to 1.
-Path dieBody(
-  Matrix4 view,
-  double s, {
-  required double flat,
-  required double flatRound,
-}) {
-  final round = (_edge + (flatRound - _edge) * flat) * s;
+/// The outline of a die of [s] that is turned by [view]: a cube with edges as
+/// round as the corners of its faces, drawn without perspective.
+Path dieBody(Matrix4 view, double s) {
+  final round = DieFacePainter.round * s;
   final to = s / 2 - round;
   final e = view.storage;
   final points = [
@@ -37,28 +26,10 @@ Path dieBody(
     ..addPolygon([..._edgeOf(points), ..._edgeOf(points.reversed)], true);
 }
 
-/// How flat the side at [m] lies, from 0 when it is 20 degrees off to 1.
+/// How flat a face that is turned by [m] lies, from 0 when it is 20 degrees
+/// off to 1.
 double flatnessOf(Matrix4 m) =>
     Curves.easeInOut.transform(((m.storage[10] - .94) / .06).clamp(0, 1));
-
-/// Back faces are hidden (`backface-visibility: hidden`): a face shows
-/// when its corners still run clockwise on screen.
-bool facesViewer(Matrix4 m, double s) {
-  final e = m.storage;
-  Offset at(double x, double y) {
-    final w = e[3] * x + e[7] * y + e[15];
-    return Offset(
-      (e[0] * x + e[4] * y + e[12]) / w,
-      (e[1] * x + e[5] * y + e[13]) / w,
-    );
-  }
-
-  final a = at(0, 0);
-  final b = at(s, 0);
-  final c = at(0, s);
-  final cross = (b - a).dx * (c - a).dy - (b - a).dy * (c - a).dx;
-  return cross > 1e-6;
-}
 
 /// Half of the outline round [points], which come from left to right or back.
 List<Offset> _edgeOf(Iterable<Offset> points) {
