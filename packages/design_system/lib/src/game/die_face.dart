@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:gn_design_system/src/looks/dice_skin.dart';
@@ -47,11 +48,15 @@ class DieFacePainter extends CustomPainter {
   const DieFacePainter({
     required this.value,
     this.lucky = false,
+    this.isSquare = false,
     this.skin = DiceSkin.classic,
   });
 
   final int value;
   final bool lucky;
+
+  /// Out to its corners, as a side of a die that is turned.
+  final bool isSquare;
   final DiceSkin skin;
 
   /// The radius of its corners, for a face of 1.
@@ -83,15 +88,64 @@ class DieFacePainter extends CustomPainter {
     );
   }
 
+  /// The picture has round corners. Here each of them is pulled out until it is
+  /// square, with the rim that runs round it.
+  void _fillCorners(Canvas canvas, ui.Image faces, double s) {
+    const steps = 16;
+    final side = faces.height.toDouble();
+    final from = Offset((value - 1) * side, 0);
+    final paint = Paint()
+      ..shader = ImageShader(
+        faces,
+        TileMode.clamp,
+        TileMode.clamp,
+        Matrix4.identity().storage,
+        filterQuality: FilterQuality.medium,
+      );
+    for (final (x, y) in const [(-1, -1), (1, -1), (1, 1), (-1, 1)]) {
+      final middle = Offset(
+        x < 0 ? round : 1 - round,
+        y < 0 ? round : 1 - round,
+      );
+      final ways = [
+        for (var at = 0; at <= steps; at++)
+          () {
+            final angle = at / steps * math.pi / 2;
+            return Offset(x * math.cos(angle), y * math.sin(angle));
+          }(),
+      ];
+      canvas.drawVertices(
+        ui.Vertices(
+          VertexMode.triangleFan,
+          [
+            middle * s,
+            for (final way in ways)
+              (middle + way * (round / math.max(way.dx.abs(), way.dy.abs()))) *
+                  s,
+          ],
+          textureCoordinates: [
+            from + middle * side,
+            // A hair inside, where the picture is solid.
+            for (final way in ways)
+              from + (middle + way * (round - .008)) * side,
+          ],
+        ),
+        BlendMode.srcOver,
+        paint,
+      );
+    }
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.width;
     final box = RRect.fromRectAndRadius(
       Offset.zero & size,
-      Radius.circular(s * round),
+      Radius.circular(isSquare ? 0 : s * round),
     );
     if (skin.art?.image case final faces?) {
       drawArt(canvas, faces, value, Offset.zero & size);
+      if (isSquare) _fillCorners(canvas, faces, s);
       if (lucky) canvas.drawRRect(box, Paint()..color = _luckyArt);
       return;
     }
@@ -154,5 +208,8 @@ class DieFacePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(DieFacePainter old) =>
-      old.value != value || old.lucky != lucky || old.skin != skin;
+      old.value != value ||
+      old.lucky != lucky ||
+      old.isSquare != isSquare ||
+      old.skin != skin;
 }

@@ -59,8 +59,11 @@ void main() {
           reference:
               'test/fixtures/components/${name}__${board.name}_${mode.name}.png',
         );
-        expect(diff.over, lessThan(.025), reason: '$diff');
-        expect(diff.mean, lessThan(4), reason: '$diff');
+        // On the web the corners of a turned die are open, and its shadow lies
+        // over it. Here it is closed.
+        final isTurned = name == 'die_turned' || name == 'die_corner';
+        expect(diff.over, lessThan(isTurned ? .04 : .025), reason: '$diff');
+        expect(diff.mean, lessThan(isTurned ? 6.5 : 4), reason: '$diff');
       });
     }
   }
@@ -148,6 +151,43 @@ void main() {
         }
         image.dispose();
       }
+    }
+  });
+
+  testWidgets('the corners of a turned die are closed', (tester) async {
+    for (final skin in DiceSkin.values) {
+      final turn = dieTurn(-35, 45);
+      final recorder = ui.PictureRecorder();
+      DiePainter(turn: turn, skin: skin, sharpness: 2).paint(
+        Canvas(recorder)
+          ..scale(2)
+          ..translate(54, 54),
+        const Size.square(92),
+      );
+      final image = recorder.endRecording().toImageSync(400, 400);
+      final data = (await tester.runAsync(image.toByteData))!;
+      final body = skin.body.toARGB32();
+      // Where three faces meet. What fills the die would show as one colour.
+      final nearest = [
+        for (final x in const [-46.0, 46.0])
+          for (final y in const [-46.0, 46.0])
+            for (final z in const [-46.0, 46.0])
+              (turn.clone()..translateByDouble(x, y, z, 1)).storage,
+      ].reduce((a, b) => a[14] > b[14] ? a : b);
+      final at = Offset(100 + nearest[12], 100 + nearest[13]) * 2;
+      var filling = 0;
+      for (var x = -8; x <= 8; x++) {
+        for (var y = -8; y <= 8; y++) {
+          final pixel = ((at.dy + y).round() * 400 + (at.dx + x).round()) * 4;
+          final rgb =
+              data.getUint8(pixel) << 16 |
+              data.getUint8(pixel + 1) << 8 |
+              data.getUint8(pixel + 2);
+          if (rgb == body & 0xFFFFFF) filling++;
+        }
+      }
+      expect(filling, lessThan(20), reason: skin.name);
+      image.dispose();
     }
   });
 
