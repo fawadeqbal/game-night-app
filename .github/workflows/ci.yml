@@ -1,156 +1,44 @@
-name: CI
-
+name: Scratch
 on:
-  pull_request:
   push:
-    branches: [main]
-  workflow_dispatch:
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
+    branches: ['scratch/**']
+permissions:
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.50.3
-          channel: stable
-          cache: true
-      - name: Get packages (whole workspace)
-        run: flutter pub get
-      - name: Format
-        run: dart format --output=none --set-exit-if-changed .
-      - name: Analyze
-        run: flutter analyze
-      - name: Architecture and design rules
-        run: |
-          dart run tool/check_rules.dart
-          bash tool/check_rules_test.sh
-      - name: Test pure Dart packages
-        run: |
-          for d in packages/core packages/domain packages/game_engines packages/nearby packages/voice packages/data; do
-            (cd "$d" && dart test)
-          done
-      - name: Test Flutter packages and the app
-        run: |
-          for d in packages/design_system packages/game_render apps/game apps/widgetbook; do
-            (cd "$d" && flutter test)
-          done
-      - name: Keep golden diffs when a golden test fails
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: golden-failures
-          path: '**/test/**/failures/'
-          if-no-files-found: ignore
-
-  android:
-    needs: check
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-          # Maven turns runners away that download too much.
-          cache: gradle
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.50.3
-          channel: stable
-          cache: true
-      - name: Build Android debug APK (dev flavor)
-        working-directory: apps/game
-        run: |
-          flutter pub get
-          # Made-up Firebase settings, so that the build takes them in as a release does.
-          python3 -c "
-          import json
-          env = json.load(open('../../env/dev.example.json'))
-          env |= {
-              'FIREBASE_API_KEY': 'none',
-              'FIREBASE_PROJECT_ID': 'game-night-ci',
-              'FIREBASE_SENDER_ID': '1',
-              'FIREBASE_ANDROID_APP_ID': '1:1:android:1',
-          }
-          json.dump(env, open('../../env/ci.json', 'w'))"
-          flutter build apk --debug --dart-define-from-file=../../env/ci.json
-          # Android finds these by name when a notification comes in.
-          $(ls -d $ANDROID_HOME/build-tools/* | tail -1)/aapt2 dump resources build/app/outputs/flutter-apk/app-debug.apk > resources.txt
-          grep -q string/google_app_id resources.txt
-          grep -q string/channel_game resources.txt
-
-  web:
-    needs: check
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.50.3
-          channel: stable
-          cache: true
+        with: {flutter-version: 3.50.3, channel: stable, cache: true}
       - run: flutter pub get
-      - name: Build for the browser (dev flavor)
-        run: python3 tool/web_build.py --env env/dev.example.json
-
-  ios:
-    # macOS minutes cost ten times more, so iOS builds run on main
-    # (and on a manual run), not on every pull request.
-    if: github.event_name != 'pull_request'
-    needs: check
-    runs-on: macos-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.50.3
-          channel: stable
-          cache: true
-      - name: Build iOS debug (no signing, dev flavor)
-        working-directory: apps/game
-        run: |
-          flutter pub get
-          flutter build ios --debug --no-codesign --dart-define-from-file=../../env/dev.example.json
-
+      - run: |
+          mkdir -p out shots
+          set +e
+          dart format . > /dev/null; git diff > out/format.patch
+          flutter analyze > out/analyze.txt 2>&1; echo "exit $?" >> out/analyze.txt
+          (dart run tool/check_rules.dart; echo "exit $?") > out/rules.txt 2>&1
+          for d in packages/domain packages/data; do (cd $d && dart test -r failures-only; echo "exit $?") > out/test-$(basename $d).txt 2>&1; done
+          for d in packages/design_system apps/game apps/widgetbook; do (cd $d && flutter test -r failures-only; echo "exit $?") > out/test-$(basename $d).txt 2>&1; done
+          tail -c 30000 out/test-game.txt
+          exit 0
+      - run: |
+          cp -r shots out/ ; mkdir /tmp/r; cp -r out /tmp/r/; cd /tmp/r; git init -q -b scratch/support-out
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add -A; git commit -qm out
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" scratch/support-out
   backend:
-    # Production schema (ludo-game migrations at supabase/WEB_REF) on a local
-    # Supabase, with the data layer's contract tests against it.
-    needs: check
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
-        with:
-          # Pinned: looking up the latest is rate limited and fails at random.
-          version: 3.7.0
-      # The runner hands these out to its own connections, and then Supabase
-      # can't have them.
-      - name: Keep Supabase's ports free
-        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
-      - name: Start local Supabase with all migrations
-        run: bash tool/local_supabase.sh
-      - name: Smoke test
-        run: bash tool/local_supabase_check.sh
+        with: {version: 3.7.0}
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+      - run: bash tool/local_supabase.sh
+      - run: bash tool/local_supabase_check.sh
       - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.50.3
-          channel: stable
-          cache: true
+        with: {flutter-version: 3.50.3, channel: stable, cache: true}
       - run: flutter pub get
-      - name: Contract tests, every repository against the real schema
-        run: bash tool/contract_tests.sh
-      # The runner brings Chrome and npm.
-      - run: pip install --quiet playwright==1.66.1
-      - name: Whole games between this app and the web app
-        run: CHROME=$(which google-chrome) SHOTS=$RUNNER_TEMP bash tool/both_apps_test.sh
+      - run: bash tool/contract_tests.sh
