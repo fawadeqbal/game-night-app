@@ -4,27 +4,33 @@ on:
     branches: ['scratch/**']
 permissions:
   contents: write
+concurrency:
+  group: scratch-app
+  cancel-in-progress: true
 jobs:
-  check:
+  part:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: look, run: "dart format . > /dev/null; git diff > out/format.patch; flutter analyze; echo exit $?; dart run tool/check_rules.dart; echo exit $?"}
+          - {name: data, run: "for d in domain data; do (cd packages/$d && dart test -r failures-only; echo exit $?); done"}
+          - {name: design, run: "for d in packages/design_system apps/widgetbook; do (cd $d && flutter test -r failures-only; echo exit $?); done"}
+          - {name: support, run: "cd apps/game && flutter test -r failures-only test/features/support test/features/menu test/features/settings test/features/notifications test/bootstrap; echo exit $?"}
+          - {name: app0, run: "cd apps/game && flutter test -r failures-only --total-shards 3 --shard-index 0; echo exit $?"}
+          - {name: app1, run: "cd apps/game && flutter test -r failures-only --total-shards 3 --shard-index 1; echo exit $?"}
+          - {name: app2, run: "cd apps/game && flutter test -r failures-only --total-shards 3 --shard-index 2; echo exit $?"}
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with: {flutter-version: 3.50.3, channel: stable, cache: true}
-      - run: flutter pub get
+      - run: flutter pub get > /dev/null
       - run: |
-          mkdir -p out shots
-          set +e
-          dart format . > /dev/null; git diff > out/format.patch
-          flutter analyze > out/analyze.txt 2>&1; echo "exit $?" >> out/analyze.txt
-          (dart run tool/check_rules.dart; echo "exit $?") > out/rules.txt 2>&1
-          for d in packages/domain packages/data; do (cd $d && dart test -r failures-only; echo "exit $?") > out/test-$(basename $d).txt 2>&1; done
-          for d in packages/design_system apps/game apps/widgetbook; do (cd $d && flutter test -r failures-only; echo "exit $?") > out/test-$(basename $d).txt 2>&1; done
-          tail -c 30000 out/test-game.txt
-          exit 0
-      - run: |
-          cp -r shots out/ ; mkdir /tmp/r; cp -r out /tmp/r/; cd /tmp/r; git init -q -b scratch/support-out
+          mkdir -p out shots; set +e
+          ( ${{ matrix.run }} ) > out/log.txt 2>&1
+          tail -c 20000 out/log.txt; cp -r shots out/; mkdir /tmp/r; cp -r out /tmp/r/; cd /tmp/r; git init -q -b scratch/out-${{ matrix.name }}
           git config user.name ci; git config user.email ci@users.noreply.github.com
           git add -A; git commit -qm out
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" scratch/support-out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" scratch/out-${{ matrix.name }}
