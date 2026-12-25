@@ -1,0 +1,17 @@
+ok: a new ticket shows by itself
+ok: the picture opens
+ok: take it
+ok: answer
+ok: the player's answer comes in live
+ok: a note with a picture
+ok: the player does not get the note
+ok: give it to someone
+ok: seen by the player
+ok: a moderator has no resolve, assign or priority
+ok: a viewer only reads
+ok: resolve
+ok: writing again opens it
+ok: close
+ok: done
+problems:
+exit 0
