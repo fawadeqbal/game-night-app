@@ -6,10 +6,7 @@ import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:supabase/supabase.dart'
-    show
-        PostgresChangeEvent,
-        PostgresChangeFilter,
-        PostgresChangeFilterType;
+    show PostgresChangeEvent, PostgresChangeFilter, PostgresChangeFilterType;
 import 'package:test/test.dart';
 
 import 'harness.dart';
@@ -66,7 +63,10 @@ void supportContracts() {
     }
     var thread = (await support.thread(id)).value!;
     expect(thread.ticket.stage, SupportStage.open);
-    expect(thread.messages.map((m) => m.body), ['I lost 500 coins', 'In Snakes']);
+    expect(thread.messages.map((m) => m.body), [
+      'I lost 500 coins',
+      'In Snakes',
+    ]);
     expect(thread.messages.last.requestId, request);
 
     await answer(id, 'Looks right to me', isNote: true);
@@ -134,7 +134,7 @@ void supportContracts() {
         event: PostgresChangeEvent.all,
         schema: 'public',
         table: 'support_live',
-        filter: PostgresChangeFilter(
+        filter: const PostgresChangeFilter(
           type: PostgresChangeFilterType.eq,
           column: 'side',
           value: 'staff',

@@ -273,7 +273,11 @@ void main() {
         path: '/support/1001',
       ),
     ];
-    final app = await start(tester, at: '/notifications', locale: const Locale('ur'));
+    final app = await start(
+      tester,
+      at: '/notifications',
+      locale: const Locale('ur'),
+    );
     await tester.tap(find.text('سپورٹ نے جواب دیا'));
     await tester.pumpAndSettle();
     expect(app.path.last, '/support/1001');

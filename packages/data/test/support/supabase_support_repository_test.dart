@@ -1,4 +1,3 @@
-import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:test/test.dart';

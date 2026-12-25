@@ -69,16 +69,15 @@ final class SupabaseSupportRepository implements SupportRepository {
       _backend.run('support_solved', {'p_id': id});
 
   @override
-  Future<Result<String>> addPicture(Uint8List jpeg) =>
-      _backend.guard(() async {
-        final path = '${_backend.playerId!}/${const Uuid().v4()}.jpg';
-        await _pictures.uploadBinary(
-          path,
-          jpeg,
-          fileOptions: const FileOptions(contentType: 'image/jpeg'),
-        );
-        return path;
-      });
+  Future<Result<String>> addPicture(Uint8List jpeg) => _backend.guard(() async {
+    final path = '${_backend.playerId!}/${const Uuid().v4()}.jpg';
+    await _pictures.uploadBinary(
+      path,
+      jpeg,
+      fileOptions: const FileOptions(contentType: 'image/jpeg'),
+    );
+    return path;
+  });
 
   /// If that fails, it only takes space.
   @override
@@ -97,8 +96,7 @@ final class SupabaseSupportRepository implements SupportRepository {
 
 SupportTicket _ticket(Json row) => SupportTicket(
   id: row.integer('id'),
-  topic:
-      SupportTopic.values.asNameMap()[row['topic']] ?? SupportTopic.other,
+  topic: SupportTopic.values.asNameMap()[row['topic']] ?? SupportTopic.other,
   subject: row.text('subject'),
   stage: SupportStage.of(row.text('status')),
   createdAt: row.time('created_at'),
