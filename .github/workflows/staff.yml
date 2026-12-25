@@ -1,0 +1,35 @@
+name: Scratch staff
+on:
+  push:
+    branches: ['scratch/**']
+permissions:
+  contents: write
+jobs:
+  staff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: fawadeqbal/ludo-game, ref: support-tickets, path: web}
+      - uses: supabase/setup-cli@v1
+        with: {version: 3.7.0}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: web/admin-panel/package-lock.json}
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+      - run: LUDO_GAME_DIR=$PWD/web bash tool/local_supabase.sh > /dev/null
+      - run: |
+          set -a; source <(supabase status -o env); set +a
+          { echo "API_URL=$API_URL"; echo "ANON_KEY=$ANON_KEY"; echo "SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"; } >> $GITHUB_ENV
+          cd web/admin-panel; npm ci --silent
+          NEXT_PUBLIC_SUPABASE_URL=$API_URL NEXT_PUBLIC_SUPABASE_KEY=$ANON_KEY npm run publish-build
+      - run: pip install --quiet playwright==1.66.1
+      - run: |
+          (cd web && python3 -m http.server 8123 > /dev/null 2>&1 &)
+          sleep 1; mkdir -p shots; set +e
+          CHROME=$(which google-chrome) timeout 300 python3 tool/staff_shots.py > shots/staff.txt 2>&1; echo "exit $?" >> shots/staff.txt
+          cat shots/staff.txt
+          mkdir /tmp/r; cp -r shots /tmp/r/; cd /tmp/r; git init -q -b scratch/staff-out
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add -A; git commit -qm out
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" scratch/staff-out
