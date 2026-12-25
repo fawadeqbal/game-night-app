@@ -2,6 +2,7 @@ name: Scratch staff
 on:
   push:
     branches: ['scratch/**']
+    paths: ['tool/staff_shots.py']
 permissions:
   contents: write
 jobs:
