@@ -1,0 +1,39 @@
+Resolving dependencies in `/home/runner/work/game-night-app/game-night-app`...
+Downloading packages...
+  accessibility_tools 2.8.0 (3.0.0 available)
+  archive 4.7.1 (4.8.0 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  gotrue 2.27.3 (2.27.4 available)
+  image 4.13.1 (4.14.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  supabase 2.16.6 (2.16.7 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+Got dependencies in `/home/runner/work/game-night-app/game-night-app`!
+10 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
++265: /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/ludo_test.dart: a six and a tap bring a piece out, and it is your roll again
+
+Warning: A call to tap() with finder "Found 1 widget with a semantics label matching the pattern "Piece 1, 56 squares": [
+  Semantics(container: false, properties: SemanticsProperties, label: "Piece 1, 56 squares from home", dependencies: [Directionality], renderObject: RenderSemanticsAnnotations#95b8f),
+]" derived an Offset (Offset(172.5, 564.7)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#95b8f
+The hit test result at that offset is: HitTestResult(RenderCustomPaint#650e0@Offset(160.5, 317.7), RenderRepaintBoundary#60ee2@Offset(160.5, 317.7), RenderStack#6c7e7@Offset(160.5, 317.7), RenderPointerListener#bb07c@Offset(160.5, 317.7), _RenderLayoutBuilder#b59be@Offset(160.5, 317.7), RenderAspectRatio#e1bf6@Offset(160.5, 317.7), RenderSemanticsAnnotations#432c9@Offset(160.5, 317.7), RenderStack#0d1f0@Offset(160.5, 317.7), RenderConstrainedBox#e4c1c@Offset(160.5, 317.7), RenderFlex#63739@Offset(160.5, 416.7), RenderStack#2e6ba@Offset(160.5, 416.7), RenderPadding#794b1@Offset(172.5, 416.7), RenderFlex#5c5f5@Offset(172.5, 564.7), RenderPadding#d39f7@Offset(172.5, 564.7), RenderStack#32dca@Offset(172.5, 564.7), RenderSemanticsAnnotations#306cc@Offset(172.5, 564.7), RenderRepaintBoundary#eed28@Offset(172.5, 564.7), RenderIgnorePointer#c2460@Offset(172.5, 564.7), RenderRepaintBoundary#b6d26@Offset(172.5, 564.7), RenderSemanticsAnnotations#22bfb@Offset(172.5, 564.7), RenderOffstage#93b9c@Offset(172.5, 564.7), RenderSemanticsAnnotations#ea499@Offset(172.5, 564.7), _RenderTheater#46730@Offset(172.5, 564.7), RenderAbsorbPointer#b73fb@Offset(172.5, 564.7), RenderPointerListener#26cdc@Offset(172.5, 564.7), RenderSemanticsAnnotations#eb997@Offset(172.5, 564.7), RenderStack#9c871@Offset(172.5, 564.7), RenderStack#dc694@Offset(172.5, 564.7), RenderStack#584ff@Offset(172.5, 564.7), RenderExcludeSemantics#f8644@Offset(172.5, 564.7), RenderStack#015da@Offset(172.5, 564.7), RenderFlex#bc751@Offset(172.5, 564.7), RenderPadding#4db4f@Offset(172.5, 564.7), RenderStack#ddad8@Offset(172.5, 564.7), _RenderInkFeatures#0b7ac@Offset(172.5, 564.7), RenderCustomPaint#a8ca9@Offset(172.5, 564.7), RenderClipPath#b9863@Offset(172.5, 564.7), RenderSemanticsAnnotations#58345@Offset(172.5, 564.7), RenderSemanticsAnnotations#b0e74@Offset(172.5, 564.7), RenderSemanticsAnnotations#093a9@Offset(172.5, 564.7), RenderTapRegionSurface#292f4@Offset(172.5, 564.7), RenderSemanticsAnnotations#6fa8a@Offset(172.5, 564.7), RenderSemanticsAnnotations#34131@Offset(172.5, 564.7), RenderRepaintBoundary#9915e@Offset(172.5, 564.7), HitTestEntry<HitTestTarget>#e7a84(_ReusableRenderView#29d8b), HitTestEntry<HitTestTarget>#7e5d0(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/ludo_test.dart:97:18)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
++551: All tests passed!
+exit 0
