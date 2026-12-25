@@ -44,6 +44,8 @@ import 'package:game_night/features/settings/settings_screen.dart';
 import 'package:game_night/features/shell/closed_screens.dart';
 import 'package:game_night/features/stash/stash_screen.dart';
 import 'package:game_night/features/store/store_screen.dart';
+import 'package:game_night/features/support/support_screen.dart';
+import 'package:game_night/features/support/ticket_screen.dart';
 import 'package:game_night/features/tournaments/cup_session.dart';
 import 'package:game_night/features/tournaments/new_tournament_screen.dart';
 import 'package:game_night/features/tournaments/tournament_screen.dart';
@@ -109,6 +111,10 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.season => SeasonScreen(widget.argument),
     AppScreen.history => const HistoryScreen(),
     AppScreen.notifications => NotificationsScreen(widget.argument),
+    AppScreen.support => switch (int.tryParse(widget.argument ?? '')) {
+      final id? => TicketScreen(id, key: ValueKey(id)),
+      null => const SupportScreen(),
+    },
     AppScreen.rooms => const RoomsScreen(),
     AppScreen.tournaments => const TournamentsScreen(),
     AppScreen.tournament => switch (widget.argument) {

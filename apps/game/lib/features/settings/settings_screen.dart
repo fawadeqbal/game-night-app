@@ -44,6 +44,7 @@ class SettingsScreen extends ConsumerWidget {
           const _FairPlay(),
           const _Players(),
           if (!isGuest) const _Watching(),
+          const _Support(),
           const _Legal(),
         ],
       ),
@@ -226,6 +227,23 @@ class _Players extends ConsumerWidget {
         label: words.safetyList,
         kind: GameButtonKind.soft,
         onPressed: () => unawaited(showSilencedSheet(context)),
+      ),
+    ]);
+  }
+}
+
+class _Support extends StatelessWidget {
+  const _Support();
+
+  @override
+  Widget build(BuildContext context) {
+    final words = AppLocalizations.of(context);
+    return _Section(words.titleSupport, [
+      GameButton(
+        label: words.supportWrite,
+        kind: GameButtonKind.soft,
+        icon: const GameIcon(GameIcons.chat),
+        onPressed: () => AppNavigation.of(context).open(AppScreen.support.path),
       ),
     ]);
   }

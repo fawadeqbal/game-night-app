@@ -45,6 +45,7 @@ final class Services {
     required this.tournaments,
     required this.weeklyCups,
     required this.clubs,
+    required this.support,
     required this.outbox,
     required this.settings,
     required this.connectivity,
@@ -98,6 +99,9 @@ final class Services {
   final TournamentsRepository tournaments;
   final WeeklyCupsRepository weeklyCups;
   final ClubsRepository clubs;
+
+  /// Writing with the Game Night team.
+  final SupportRepository support;
   final Outbox outbox;
   final LocalSettings settings;
 

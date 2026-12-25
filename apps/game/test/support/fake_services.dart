@@ -18,6 +18,7 @@ import 'fake_profile.dart';
 import 'fake_rooms.dart';
 import 'fake_sounds.dart';
 import 'fake_store.dart';
+import 'fake_support.dart';
 import 'fake_tournaments.dart';
 import 'fake_voice.dart';
 import 'fake_weekly_cups.dart';
@@ -29,6 +30,7 @@ export 'fake_kept.dart';
 export 'fake_profile.dart';
 export 'fake_rooms.dart';
 export 'fake_store.dart';
+export 'fake_support.dart';
 export 'fake_tournaments.dart';
 
 const guest = Account(id: 'guest', isGuest: true);
@@ -604,6 +606,7 @@ final class FakeServices {
   final seasons = FakeSeasons();
   final tournaments = FakeTournaments();
   final clubs = FakeClubs();
+  final support = FakeSupport();
   final outbox = FakeOutbox();
   final settings = FakeSettings();
   final connectivity = FakeConnectivity();
@@ -655,6 +658,7 @@ final class FakeServices {
     seasons: seasons,
     tournaments: tournaments,
     clubs: clubs,
+    support: support,
     outbox: outbox,
     settings: settings,
     saved: Map.of(settings.values),

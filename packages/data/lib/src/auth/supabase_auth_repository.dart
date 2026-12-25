@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/src/auth/session_store.dart';
 import 'package:gn_data/src/remote/backend.dart';
+import 'package:gn_data/src/support/supabase_support_repository.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:supabase/supabase.dart';
 
@@ -134,6 +135,7 @@ final class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<Result<void>> deleteAccount({String? photo}) async {
+    final player = _backend.playerId;
     final deleted = await _backend.run('account_delete', {
       'p_confirm': 'DELETE',
     });
@@ -144,8 +146,23 @@ final class SupabaseAuthRepository implements AuthRepository {
         () => _backend.client.storage.from('avatars').remove([photo]),
       );
     }
+    if (player != null) await _backend.guard(() => _dropPictures(player));
     await signOut();
     return deleted;
+  }
+
+  /// What [player] sent to support. The server keeps those in a ticket, and
+  /// the tickets went with the account.
+  Future<void> _dropPictures(String player) async {
+    final folder = _backend.client.storage.from(
+      SupabaseSupportRepository.bucket,
+    );
+    final files = await folder.list(
+      path: player,
+      searchOptions: const SearchOptions(limit: 1000),
+    );
+    if (files.isEmpty) return;
+    await folder.remove([for (final file in files) '$player/${file.name}']);
   }
 
   Future<void> dispose() async {

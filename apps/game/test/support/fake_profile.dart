@@ -99,6 +99,9 @@ final class FakePhotos implements PhotoPicker {
   @override
   Future<Uint8List?> pick() async =>
       isBroken ? throw const FormatException() : picture;
+
+  @override
+  Future<Uint8List?> pickWhole() => pick();
 }
 
 /// The internet's pictures. There are none.

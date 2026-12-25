@@ -30,6 +30,17 @@ void main() {
     expect(photo.getPixel(10, 10).g, greaterThan(250));
   });
 
+  test('all of a tall screenshot, not larger than it has to be', () {
+    final tall = img.Image(width: 1080, height: 2400)
+      ..clear(img.ColorRgb8(0, 0, 255));
+    final photo = img.decodeJpg(wholePhoto(img.encodePng(tall)))!;
+    expect((photo.width, photo.height), (720, 1600));
+    expect(photo.getPixel(5, 1595).b, greaterThan(200));
+    final small = img.Image(width: 300, height: 200);
+    final kept = img.decodeJpg(wholePhoto(img.encodePng(small)))!;
+    expect((kept.width, kept.height), (300, 200));
+  });
+
   test('something else', () {
     expect(
       () => squarePhoto(Uint8List.fromList([1, 2, 3])),

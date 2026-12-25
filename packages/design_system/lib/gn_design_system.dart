@@ -149,6 +149,7 @@ export 'src/rooms/open_room_card.dart';
 export 'src/rooms/room_row.dart';
 export 'src/talk/chat_line.dart';
 export 'src/talk/chat_panel.dart';
+export 'src/talk/picture_thumb.dart';
 export 'src/talk/sticker_art.dart';
 export 'src/talk/talk_keys.dart';
 export 'src/talk/talk_pop.dart';

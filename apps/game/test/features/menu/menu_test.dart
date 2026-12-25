@@ -94,7 +94,7 @@ void main() {
       for (final item in tester.widgetList<MenuItem>(find.byType(MenuItem)))
         item.label,
     ];
-    expect(places, hasLength(29));
+    expect(places, hasLength(30));
     Navigator.of(tester.element(find.byType(MenuSwitch).first)).pop();
     await tester.pumpAndSettle();
     for (final place in places.where((place) => place != 'Join')) {
@@ -242,7 +242,7 @@ void main() {
         locale: Locale(language),
       );
       expect(tester.takeException(), isNull);
-      expect(find.byType(MenuItem), findsNWidgets(29));
+      expect(find.byType(MenuItem), findsNWidgets(30));
     });
   }
 }

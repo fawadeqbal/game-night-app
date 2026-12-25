@@ -35,6 +35,7 @@ export 'src/social/supabase_friends_repository.dart';
 export 'src/social/supabase_notifications_repository.dart';
 export 'src/social/supabase_online_repository.dart'
     show SupabaseOnlineRepository;
+export 'src/support/supabase_support_repository.dart';
 export 'src/sync/local_copies.dart' show LocalCopies;
 export 'src/sync/local_outbox.dart';
 export 'src/sync/player_sync.dart';
