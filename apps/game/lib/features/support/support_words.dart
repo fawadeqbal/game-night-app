@@ -24,7 +24,8 @@ extension SupportWords on AppLocalizations {
 
   String eventText(SupportEvent event, {required bool isMine}) =>
       switch (event) {
-        SupportEvent.resolved => isMine ? supportSolvedByYou : supportSolvedByUs,
+        SupportEvent.resolved =>
+          isMine ? supportSolvedByYou : supportSolvedByUs,
         SupportEvent.reopened => supportOpenedAgain,
         SupportEvent.closed => supportStageClosed,
       };

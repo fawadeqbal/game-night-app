@@ -53,9 +53,9 @@ abstract final class Stack {
 
   /// Lets the player [userId] into the admin panel, in the built-in [role].
   static Future<void> hire(String userId, {required String role}) async {
-    final roles =
-        jsonDecode(await admin('GET', '/rest/v1/admin_roles?key=eq.$role'))
-            as List;
+    final roles = jsonDecode(
+      await admin('GET', '/rest/v1/admin_roles?key=eq.$role'),
+    ) as List;
     await admin('POST', '/rest/v1/admin_staff', {
       'user_id': userId,
       'role_id': (roles.single as Map)['id'],

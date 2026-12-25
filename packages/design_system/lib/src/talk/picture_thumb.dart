@@ -107,10 +107,6 @@ class TeamFace extends StatelessWidget {
       color: GameColors.gold,
       shape: BoxShape.circle,
     ),
-    child: GameIcon(
-      GameIcons.chat,
-      size: size * .6,
-      color: GameColors.goldInk,
-    ),
+    child: GameIcon(GameIcons.chat, size: size * .6, color: GameColors.goldInk),
   );
 }

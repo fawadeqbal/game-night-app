@@ -30,7 +30,8 @@ class _TicketScreenState extends ConsumerState<TicketScreen>
     with PicksPictures<TicketScreen> {
   /// With less than this the page scrolls as a whole, such as with a keyboard
   /// on a small phone.
-  static const double _leastHeight = 240;
+  static double _leastHeight(BuildContext context) =>
+      isLargeText(context) ? 400 : 240;
 
   final _text = TextEditingController();
   final _focus = FocusNode();
@@ -119,7 +120,7 @@ class _TicketScreenState extends ConsumerState<TicketScreen>
       title: words.titleSupport,
       onBack: AppNavigation.of(context).back,
       maxWidth: GamePage.mid,
-      leastHeight: _leastHeight,
+      leastHeight: _leastHeight(context),
       dock: switch (thread?.ticket.stage) {
         null => null,
         SupportStage.closed => ActionDock(
