@@ -1,0 +1,275 @@
+diff --git a/apps/game/lib/features/support/support_words.dart b/apps/game/lib/features/support/support_words.dart
+index 00d7c08..6c9b435 100644
+--- a/apps/game/lib/features/support/support_words.dart
++++ b/apps/game/lib/features/support/support_words.dart
+@@ -24,7 +24,8 @@ extension SupportWords on AppLocalizations {
+ 
+   String eventText(SupportEvent event, {required bool isMine}) =>
+       switch (event) {
+-        SupportEvent.resolved => isMine ? supportSolvedByYou : supportSolvedByUs,
++        SupportEvent.resolved =>
++          isMine ? supportSolvedByYou : supportSolvedByUs,
+         SupportEvent.reopened => supportOpenedAgain,
+         SupportEvent.closed => supportStageClosed,
+       };
+diff --git a/apps/game/test/features/support/shots_test.dart b/apps/game/test/features/support/shots_test.dart
+index 549a92b..77bb3d5 100644
+--- a/apps/game/test/features/support/shots_test.dart
++++ b/apps/game/test/features/support/shots_test.dart
+@@ -13,54 +13,84 @@ import '../../support/pump_app.dart';
+ void main() {
+   setUpAll(loadFonts);
+   final folder = '${Directory.current.path}/../../shots';
+-  SupportMessage said(int id, bool isMine, int hour, int minute, String body,
+-          {List<String> pictures = const [], SupportEvent? event}) =>
+-      SupportMessage(
+-          id: id,
+-          isMine: isMine,
+-          at: DateTime(2026, 12, 22, hour, minute),
+-          body: body,
+-          pictures: pictures,
+-          event: event);
++  SupportMessage said(
++    int id,
++    bool isMine,
++    int hour,
++    int minute,
++    String body, {
++    List<String> pictures = const [],
++    SupportEvent? event,
++  }) => SupportMessage(
++    id: id,
++    isMine: isMine,
++    at: DateTime(2026, 12, 22, hour, minute),
++    body: body,
++    pictures: pictures,
++    event: event,
++  );
+   for (final language in ['en', 'ur']) {
+     testWidgets('shots $language', (tester) async {
+       final fakes = FakeServices(account: ali);
+-      final picture =
+-          File('${Directory.current.path}/../../test/reference/base/auth/email.png');
++      final picture = File(
++        '${Directory.current.path}/../../test/reference/base/auth/email.png',
++      );
+       if (picture.existsSync()) fakes.support.image = picture.readAsBytesSync();
+       fakes.photos.picture = fakes.support.image;
+       fakes.support.kept.answer = Ok([
+         sampleTicket(isUnread: true, stage: SupportStage.waiting),
+         sampleTicket(
+-            id: 1000,
+-            topic: SupportTopic.bug,
+-            subject: 'Carrom board stays black',
+-            lastAt: DateTime(2026, 12, 22, 9)),
++          id: 1000,
++          topic: SupportTopic.bug,
++          subject: 'Carrom board stays black',
++          lastAt: DateTime(2026, 12, 22, 9),
++        ),
+         sampleTicket(
+-            id: 998,
+-            topic: SupportTopic.account,
+-            subject: 'I want to change my name',
+-            stage: SupportStage.resolved,
+-            lastAt: DateTime(2026, 12, 20, 9)),
++          id: 998,
++          topic: SupportTopic.account,
++          subject: 'I want to change my name',
++          stage: SupportStage.resolved,
++          lastAt: DateTime(2026, 12, 20, 9),
++        ),
+       ]);
+       fakes.support.threads[1001] = SupportThread(
+-          sampleTicket(
+-              stage: SupportStage.waiting, seenAt: DateTime(2026, 12, 22, 12)),
+-          [
+-            said(1, true, 11, 30, 'I won a Snakes game but my 500 coins are not there.',
+-                pictures: ['a', 'b']),
+-            said(2, false, 11, 38,
+-                'Sorry about that! Do you remember about what time you played?'),
+-            said(3, true, 11, 41, 'Around 9 last night, with Zara.'),
+-            said(4, false, 11, 55,
+-                'Found it. The 500 coins are back in your wallet. Can you check?'),
+-          ]);
++        sampleTicket(
++          stage: SupportStage.waiting,
++          seenAt: DateTime(2026, 12, 22, 12),
++        ),
++        [
++          said(
++            1,
++            true,
++            11,
++            30,
++            'I won a Snakes game but my 500 coins are not there.',
++            pictures: ['a', 'b'],
++          ),
++          said(
++            2,
++            false,
++            11,
++            38,
++            'Sorry about that! Do you remember about what time you played?',
++          ),
++          said(3, true, 11, 41, 'Around 9 last night, with Zara.'),
++          said(
++            4,
++            false,
++            11,
++            55,
++            'Found it. The 500 coins are back in your wallet. Can you check?',
++          ),
++        ],
++      );
+       usePhone(tester);
+       final app = await pumpApp(tester, fakes, locale: Locale(language));
+       Future<void> settle() async {
+         for (var n = 0; n < 5; n++) {
+           await tester.runAsync(
+-              () => Future<void>.delayed(const Duration(milliseconds: 100)));
++            () => Future<void>.delayed(const Duration(milliseconds: 100)),
++          );
+           await tester.pumpAndSettle();
+         }
+       }
+@@ -74,13 +104,18 @@ void main() {
+       await app.open('/support/1001');
+       await settle();
+       await shoot(tester, '$folder/player-3-chat-$language.png');
+-      await tester.enterText(find.byType(GameField), 'Yes, they are back. Thank you!');
++      await tester.enterText(
++        find.byType(GameField),
++        'Yes, they are back. Thank you!',
++      );
+       await settle();
+       await shoot(tester, '$folder/player-4-writing-$language.png');
+       await tester.enterText(find.byType(GameField), '');
+       fakes.support.arrives(
+-          1001, said(5, true, 11, 59, '', event: SupportEvent.resolved),
+-          stage: SupportStage.resolved);
++        1001,
++        said(5, true, 11, 59, '', event: SupportEvent.resolved),
++        stage: SupportStage.resolved,
++      );
+       await settle();
+       await shoot(tester, '$folder/player-5-solved-$language.png');
+       if (language == 'en') {
+diff --git a/apps/game/test/features/support/support_test.dart b/apps/game/test/features/support/support_test.dart
+index 80d4887..5e4890c 100644
+--- a/apps/game/test/features/support/support_test.dart
++++ b/apps/game/test/features/support/support_test.dart
+@@ -273,7 +273,11 @@ void main() {
+         path: '/support/1001',
+       ),
+     ];
+-    final app = await start(tester, at: '/notifications', locale: const Locale('ur'));
++    final app = await start(
++      tester,
++      at: '/notifications',
++      locale: const Locale('ur'),
++    );
+     await tester.tap(find.text('سپورٹ نے جواب دیا'));
+     await tester.pumpAndSettle();
+     expect(app.path.last, '/support/1001');
+diff --git a/packages/data/lib/src/support/supabase_support_repository.dart b/packages/data/lib/src/support/supabase_support_repository.dart
+index 0734792..d743c96 100644
+--- a/packages/data/lib/src/support/supabase_support_repository.dart
++++ b/packages/data/lib/src/support/supabase_support_repository.dart
+@@ -69,16 +69,15 @@ final class SupabaseSupportRepository implements SupportRepository {
+       _backend.run('support_solved', {'p_id': id});
+ 
+   @override
+-  Future<Result<String>> addPicture(Uint8List jpeg) =>
+-      _backend.guard(() async {
+-        final path = '${_backend.playerId!}/${const Uuid().v4()}.jpg';
+-        await _pictures.uploadBinary(
+-          path,
+-          jpeg,
+-          fileOptions: const FileOptions(contentType: 'image/jpeg'),
+-        );
+-        return path;
+-      });
++  Future<Result<String>> addPicture(Uint8List jpeg) => _backend.guard(() async {
++    final path = '${_backend.playerId!}/${const Uuid().v4()}.jpg';
++    await _pictures.uploadBinary(
++      path,
++      jpeg,
++      fileOptions: const FileOptions(contentType: 'image/jpeg'),
++    );
++    return path;
++  });
+ 
+   /// If that fails, it only takes space.
+   @override
+@@ -97,8 +96,7 @@ final class SupabaseSupportRepository implements SupportRepository {
+ 
+ SupportTicket _ticket(Json row) => SupportTicket(
+   id: row.integer('id'),
+-  topic:
+-      SupportTopic.values.asNameMap()[row['topic']] ?? SupportTopic.other,
++  topic: SupportTopic.values.asNameMap()[row['topic']] ?? SupportTopic.other,
+   subject: row.text('subject'),
+   stage: SupportStage.of(row.text('status')),
+   createdAt: row.time('created_at'),
+diff --git a/packages/data/test_contract/harness.dart b/packages/data/test_contract/harness.dart
+index bda2c47..7b9ed60 100644
+--- a/packages/data/test_contract/harness.dart
++++ b/packages/data/test_contract/harness.dart
+@@ -53,9 +53,9 @@ abstract final class Stack {
+ 
+   /// Lets the player [userId] into the admin panel, in the built-in [role].
+   static Future<void> hire(String userId, {required String role}) async {
+-    final roles =
+-        jsonDecode(await admin('GET', '/rest/v1/admin_roles?key=eq.$role'))
+-            as List;
++    final roles = jsonDecode(
++      await admin('GET', '/rest/v1/admin_roles?key=eq.$role'),
++    ) as List;
+     await admin('POST', '/rest/v1/admin_staff', {
+       'user_id': userId,
+       'role_id': (roles.single as Map)['id'],
+diff --git a/packages/data/test_contract/support.dart b/packages/data/test_contract/support.dart
+index 2ca2119..b825add 100644
+--- a/packages/data/test_contract/support.dart
++++ b/packages/data/test_contract/support.dart
+@@ -6,10 +6,7 @@ import 'package:gn_core/gn_core.dart';
+ import 'package:gn_data/gn_data.dart';
+ import 'package:gn_domain/gn_domain.dart';
+ import 'package:supabase/supabase.dart'
+-    show
+-        PostgresChangeEvent,
+-        PostgresChangeFilter,
+-        PostgresChangeFilterType;
++    show PostgresChangeEvent, PostgresChangeFilter, PostgresChangeFilterType;
+ import 'package:test/test.dart';
+ 
+ import 'harness.dart';
+@@ -66,7 +63,10 @@ void supportContracts() {
+     }
+     var thread = (await support.thread(id)).value!;
+     expect(thread.ticket.stage, SupportStage.open);
+-    expect(thread.messages.map((m) => m.body), ['I lost 500 coins', 'In Snakes']);
++    expect(thread.messages.map((m) => m.body), [
++      'I lost 500 coins',
++      'In Snakes',
++    ]);
+     expect(thread.messages.last.requestId, request);
+ 
+     await answer(id, 'Looks right to me', isNote: true);
+diff --git a/packages/design_system/lib/src/talk/picture_thumb.dart b/packages/design_system/lib/src/talk/picture_thumb.dart
+index 06d694c..86c930f 100644
+--- a/packages/design_system/lib/src/talk/picture_thumb.dart
++++ b/packages/design_system/lib/src/talk/picture_thumb.dart
+@@ -107,10 +107,6 @@ class TeamFace extends StatelessWidget {
+       color: GameColors.gold,
+       shape: BoxShape.circle,
+     ),
+-    child: GameIcon(
+-      GameIcons.chat,
+-      size: size * .6,
+-      color: GameColors.goldInk,
+-    ),
++    child: GameIcon(GameIcons.chat, size: size * .6, color: GameColors.goldInk),
+   );
+ }

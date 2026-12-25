@@ -1,0 +1,3 @@
+Running build hooks...
++196: All tests passed!
+exit 0
