@@ -24,6 +24,7 @@ jobs:
           { echo "API_URL=$API_URL"; echo "ANON_KEY=$ANON_KEY"; echo "SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"; } >> $GITHUB_ENV
           cd web/admin-panel; npm ci --silent
           NEXT_PUBLIC_SUPABASE_URL=$API_URL NEXT_PUBLIC_SUPABASE_KEY=$ANON_KEY npm run publish-build
+      - run: sudo apt-get install -y -qq fonts-noto-core > /dev/null
       - run: pip install --quiet playwright==1.66.1
       - run: |
           (cd web && python3 -m http.server 8123 > /dev/null 2>&1 &)
@@ -34,3 +35,19 @@ jobs:
           git config user.name ci; git config user.email ci@users.noreply.github.com
           git add -A; git commit -qm out
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" scratch/staff-out
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: {version: 3.7.0}
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+      - run: bash tool/local_supabase.sh > /dev/null
+      - run: bash tool/local_supabase_check.sh
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: 3.50.3, channel: stable, cache: true}
+      - run: flutter pub get
+      - run: bash tool/contract_tests.sh
+      - run: pip install --quiet playwright==1.66.1
+      - run: CHROME=$(which google-chrome) SHOTS=$RUNNER_TEMP bash tool/both_apps_test.sh

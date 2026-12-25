@@ -146,3 +146,4 @@ with sync_playwright() as p:
         raise
     finally:
         print('problems:', *problems[:20], sep='\n  ')
+
