@@ -8,6 +8,7 @@ import 'package:game_night/app/kept_photo.dart';
 import 'package:game_night/app/photo_picker.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/sharing.dart';
+import 'package:game_night/bootstrap/first_board.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -47,6 +48,7 @@ Future<Services> servicesOver(
   );
   await auth.restore();
   final settings = SettingsStore(database);
+  await forgetFirstBoard(settings);
   final sync = PlayerSync(backend);
   final engine = sync.engine(auth, connectivity)..start();
   final clock = ServerClock(backend);
