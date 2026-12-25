@@ -112,8 +112,8 @@ enum DiceSkin {
   /// All it is drawn from that has to be loaded first.
   List<LookArt> get pictures => [?art, ?shine];
 
-  /// The die itself, where its faces round off: a shade under them.
-  Color get body => Color.lerp(_fill.middle, const Color(0xFF000000), .14)!;
+  /// The die itself, which shows at most as a hair between two faces.
+  Color get body => Color.lerp(_fill.middle, const Color(0xFF000000), .08)!;
 
   /// The paint of a face that fills [box].
   Paint paintFor(Rect box) => _fill.paintFor(box);

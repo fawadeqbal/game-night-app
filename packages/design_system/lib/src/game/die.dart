@@ -297,15 +297,6 @@ class DiePainter extends CustomPainter {
     final view = Matrix4.identity()
       ..translateByDouble(h, h + hop, 0, 1)
       ..multiply(turn);
-    final sheet = switch (sharpness) {
-      final sharpness? => DieSheet.of(
-        skin,
-        lucky: lucky,
-        size: s,
-        sharpness: sharpness,
-      ),
-      null => null,
-    };
     // `.dwrap::after`: an 18 px ellipse 26 px under the die, 8% in. The web
     // paints it over the cube, which then looks see-through where it leans
     // into it.
@@ -322,47 +313,61 @@ class DiePainter extends CustomPainter {
             ..multiply(dieTurn(fx, fy))
             ..translateByDouble(-h, -h, h, 1),
         ),
-    ].where((side) => _facesViewer(side.$2, s)).toList();
-    if (sides.length > 1) {
-      canvas.drawPath(
-        dieBody([for (final (_, m) in sides) m], s),
-        Paint()..color = skin.body,
-      );
+    ].where((side) => facesViewer(side.$2, s)).toList();
+    if (sides.length == 1) {
+      final (value, at) = sides.single;
+      return _face(canvas, s, value, at);
     }
-    for (final (value, m) in sides) {
-      canvas
-        ..save()
-        ..transform(m.storage);
-      if (sheet != null) {
-        sheet.draw(canvas, value, s);
-      } else {
-        DieFacePainter(
-          value: value,
-          lucky: lucky,
-          skin: skin,
-        ).paint(canvas, Size.square(s));
-      }
-      canvas.restore();
+    // On the web the faces have round corners, so where three meet the die is
+    // open. Here they are square and the die as a whole is round. As it comes
+    // to lie flat, its face gets its own round corners back.
+    final flat = [for (final (_, at) in sides) flatnessOf(at)].reduce(math.max);
+    final body = dieBody(view, s, flat: flat, flatRound: DieFacePainter.round);
+    canvas
+      ..drawPath(body, Paint()..color = skin.body)
+      ..save()
+      ..clipPath(body);
+    for (final (value, at) in sides) {
+      _face(canvas, s, value, at, isSquare: true);
+      final share = flatnessOf(at);
+      if (share > 0) _face(canvas, s, value, at, share: share);
     }
+    canvas.restore();
   }
 
-  /// Back faces are hidden (`backface-visibility: hidden`): a face shows
-  /// when its corners still run clockwise on screen.
-  static bool _facesViewer(Matrix4 m, double s) {
-    final e = m.storage;
-    Offset at(double x, double y) {
-      final w = e[3] * x + e[7] * y + e[15];
-      return Offset(
-        (e[0] * x + e[4] * y + e[12]) / w,
-        (e[1] * x + e[5] * y + e[13]) / w,
-      );
+  void _face(
+    Canvas canvas,
+    double s,
+    int value,
+    Matrix4 at, {
+    bool isSquare = false,
+    double share = 1,
+  }) {
+    canvas
+      ..save()
+      ..transform(at.storage);
+    if (sharpness case final sharpness?) {
+      DieSheet.of(
+        skin,
+        lucky: lucky,
+        isSquare: isSquare,
+        size: s,
+        sharpness: sharpness,
+      ).draw(canvas, value, s, share: share);
+    } else {
+      final box = Offset.zero & Size.square(s);
+      if (share < 1) {
+        canvas.saveLayer(box, Paint()..color = shadow.withValues(alpha: share));
+      }
+      DieFacePainter(
+        value: value,
+        lucky: lucky,
+        isSquare: isSquare,
+        skin: skin,
+      ).paint(canvas, box.size);
+      if (share < 1) canvas.restore();
     }
-
-    final a = at(0, 0);
-    final b = at(s, 0);
-    final c = at(0, s);
-    final cross = (b - a).dx * (c - a).dy - (b - a).dy * (c - a).dx;
-    return cross > 1e-6;
+    canvas.restore();
   }
 
   @override
