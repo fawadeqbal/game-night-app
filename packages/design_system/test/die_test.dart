@@ -45,6 +45,8 @@ Matcher _near(Matrix4 m) => pairwiseCompare<double, double>(
 );
 
 void main() {
+  setUpAll(loadAllLookArt);
+
   for (final MapEntry(key: name, value: widget) in _samples.entries) {
     for (final (board, mode) in _sets) {
       testWidgets('$name on ${board.name} ${mode.name} matches the web', (
@@ -60,10 +62,10 @@ void main() {
               'test/fixtures/components/${name}__${board.name}_${mode.name}.png',
         );
         // On the web the corners of a turned die are open, and its shadow lies
-        // over it. Here it is closed.
+        // over it. Here it is one round body.
         final isTurned = name == 'die_turned' || name == 'die_corner';
-        expect(diff.over, lessThan(isTurned ? .04 : .025), reason: '$diff');
-        expect(diff.mean, lessThan(isTurned ? 6.5 : 4), reason: '$diff');
+        expect(diff.over, lessThan(isTurned ? .065 : .025), reason: '$diff');
+        expect(diff.mean, lessThan(isTurned ? 13 : 4), reason: '$diff');
       });
     }
   }
@@ -189,6 +191,70 @@ void main() {
       expect(filling, lessThan(20), reason: skin.name);
       image.dispose();
     }
+  });
+
+  testWidgets('a die is round at its corners, however it lies', (tester) async {
+    const table = Color(0xFF00FF00);
+    for (final skin in DiceSkin.values) {
+      for (final (x, y) in const [(0.0, 0.0), (-8.0, 7.0), (-22.0, 30.0)]) {
+        final turn = dieTurn(x, y);
+        final recorder = ui.PictureRecorder();
+        DiePainter(turn: turn, skin: skin, below: (60, 8), sharpness: 2).paint(
+          Canvas(recorder)
+            ..drawColor(table, BlendMode.src)
+            ..scale(2)
+            ..translate(54, 54),
+          const Size.square(92),
+        );
+        final image = recorder.endRecording().toImageSync(400, 400);
+        final data = (await tester.runAsync(image.toByteData))!;
+        // The corners that a cube with sharp ones would have on its outline.
+        final sharp = [
+          for (final x in const [-46.0, 46.0])
+            for (final y in const [-46.0, 46.0])
+              for (final z in const [-46.0, 46.0])
+                (turn.clone()..translateByDouble(x, y, z, 1)).storage,
+        ].map((at) => Offset(at[12], at[13])).toList();
+        final farthest = sharp.reduce(
+          (a, b) => a.dx + a.dy.abs() > b.dx + b.dy.abs() ? a : b,
+        );
+        // Two points in from it there is still nothing of the die.
+        final at =
+            (const Offset(100, 100) +
+                farthest -
+                farthest / farthest.distance * 2) *
+            2;
+        final pixel = (at.dy.round() * 400 + at.dx.round()) * 4;
+        expect(
+          [for (var i = 0; i < 3; i++) data.getUint8(pixel + i)],
+          [0, 255, 0],
+          reason: '${skin.name} turned by $x and $y',
+        );
+        image.dispose();
+      }
+    }
+  });
+
+  // After a wanted change: `flutter test --update-goldens test/die_test.dart`.
+  testWidgets('every design, turned', (tester) async {
+    const room = 150.0;
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)
+      ..drawColor(const Color(0xFF14142A), BlendMode.src);
+    for (final (at, skin) in DiceSkin.values.indexed) {
+      canvas
+        ..save()
+        ..translate(room * (at % 4) + 29, room * (at ~/ 4) + 24);
+      final (x, y) = at.isEven ? (-28.0, 38.0) : (25.0, -32.0);
+      DiePainter(
+        turn: dieTurn(x, y, 12),
+        skin: skin,
+      ).paint(canvas, const Size.square(92));
+      canvas.restore();
+    }
+    final image = recorder.endRecording().toImageSync(600, 600);
+    await expectLater(image, matchesGoldenFile('goldens/dice_turned.png'));
+    image.dispose();
   });
 
   testWidgets('the die that is a button never fades', (tester) async {
