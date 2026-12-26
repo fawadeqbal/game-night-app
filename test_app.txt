@@ -1,0 +1,53 @@
+Resolving dependencies in `/home/runner/work/game-night-app/game-night-app`...
+Downloading packages...
+  accessibility_tools 2.8.0 (3.0.0 available)
+  archive 4.7.1 (4.8.0 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  gotrue 2.27.3 (2.27.4 available)
+  image 4.13.1 (4.14.0 available)
+  image_picker_android 0.8.13+25 (0.8.13+26 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  petitparser 7.3.0 (7.4.0 available)
+  sqlite3 3.9.3 (3.9.4 available)
+  supabase 2.16.6 (2.16.7 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+  xml 7.2.0 (7.4.0 available)
+Got dependencies in `/home/runner/work/game-night-app/game-night-app`!
+14 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+::group::✅ Passing tests
+✅ looks like the web settings (base)
+✅ looks like the web fair dice (base)
+✅ looks like the web settings (dark)
+✅ looks like the web fair dice (dark)
+✅ looks like the web settings (large)
+✅ looks like the web fair dice (large)
+✅ looks like the web settings (royal)
+✅ looks like the web fair dice (royal)
+✅ looks like the web settings (arcade)
+✅ looks like the web fair dice (arcade)
+✅ every choice shows at once and is kept
+✅ the language changes the whole app, and its direction
+✅ the app wears the board from the locker
+✅ the logo takes the colour the player picks
+✅ a kept logo colour is there from the start
+✅ no buzz once vibration is off
+✅ a new name is saved and shown
+✅ a saved player signs out at once
+✅ a guest is told what signing out loses
+✅ fair dice asks for a game and a period, and tries again
+✅ /settings fits a small phone with large text (en)
+✅ /fair fits a small phone with large text (en)
+✅ /settings fits a small phone with large text (ur)
+✅ /fair fits a small phone with large text (ur)
+✅ graphics follow the phone until the player chooses
+✅ deleting the account says what goes, and asks twice
+✅ deleting the account a refusal keeps everything and says why
+✅ deleting the account the page on the website is one tap away
+✅ a phone without a browser is told the address
+::endgroup::
+
+🎉 29 tests passed.

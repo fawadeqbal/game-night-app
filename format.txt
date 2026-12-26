@@ -1,0 +1,2 @@
+Formatted apps/game/test/pictures/logo_pictures_test.dart
+Formatted 1140 files (1 changed) in 4.04 seconds.

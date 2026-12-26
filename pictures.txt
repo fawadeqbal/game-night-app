@@ -1,0 +1,95 @@
+Resolving dependencies in `/home/runner/work/game-night-app/game-night-app`...
+Downloading packages...
+  accessibility_tools 2.8.0 (3.0.0 available)
+  archive 4.7.1 (4.8.0 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  gotrue 2.27.3 (2.27.4 available)
+  image 4.13.1 (4.14.0 available)
+  image_picker_android 0.8.13+25 (0.8.13+26 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  petitparser 7.3.0 (7.4.0 available)
+  sqlite3 3.9.3 (3.9.4 available)
+  supabase 2.16.6 (2.16.7 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+  xml 7.2.0 (7.4.0 available)
+Got dependencies in `/home/runner/work/game-night-app/game-night-app`!
+14 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+::group::✅ Passing tests
+✅ midnight dark red home
+✅ midnight dark red settings
+✅ midnight dark orange home
+✅ midnight dark orange settings
+✅ midnight dark green home
+✅ midnight dark green settings
+✅ midnight dark teal home
+✅ midnight dark teal settings
+✅ midnight dark blue home
+✅ midnight dark blue settings
+✅ midnight dark purple home
+✅ midnight dark purple settings
+✅ midnight dark pink home
+✅ midnight dark pink settings
+✅ midnight dark silver home
+✅ midnight dark silver settings
+✅ midnight light red home
+✅ midnight light red settings
+✅ midnight light orange home
+✅ midnight light orange settings
+✅ midnight light green home
+✅ midnight light green settings
+✅ midnight light teal home
+✅ midnight light teal settings
+✅ midnight light blue home
+✅ midnight light blue settings
+✅ midnight light purple home
+✅ midnight light purple settings
+✅ midnight light pink home
+✅ midnight light pink settings
+✅ midnight light silver home
+✅ midnight light silver settings
+✅ classic light red home
+✅ classic light red settings
+✅ classic light orange home
+✅ classic light orange settings
+✅ classic light green home
+✅ classic light green settings
+✅ classic light teal home
+✅ classic light teal settings
+✅ classic light blue home
+✅ classic light blue settings
+✅ classic light purple home
+✅ classic light purple settings
+✅ classic light pink home
+✅ classic light pink settings
+✅ classic light silver home
+✅ classic light silver settings
+✅ wood light red home
+✅ wood light red settings
+✅ wood light orange home
+✅ wood light orange settings
+✅ wood light green home
+✅ wood light green settings
+✅ wood light teal home
+✅ wood light teal settings
+✅ wood light blue home
+✅ wood light blue settings
+✅ wood light purple home
+✅ wood light purple settings
+✅ wood light pink home
+✅ wood light pink settings
+✅ wood light silver home
+✅ wood light silver settings
+✅ urdu
+✅ small phone, large text
+✅ sign in
+✅ share card red
+✅ widget red
+✅ share card blue
+✅ widget blue
+::endgroup::
+
+🎉 71 tests passed.

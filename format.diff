@@ -1,0 +1,16 @@
+diff --git a/apps/game/test/pictures/logo_pictures_test.dart b/apps/game/test/pictures/logo_pictures_test.dart
+index 28e0206..7e4eae9 100644
+--- a/apps/game/test/pictures/logo_pictures_test.dart
++++ b/apps/game/test/pictures/logo_pictures_test.dart
+@@ -52,7 +52,10 @@ void main() {
+             );
+             await tester.pumpAndSettle();
+           }
+-          await shoot(tester, '$_out/${place}_${board}_${mode}_${color.name}.png');
++          await shoot(
++            tester,
++            '$_out/${place}_${board}_${mode}_${color.name}.png',
++          );
+         });
+       }
+     }
