@@ -27,9 +27,8 @@ jobs:
           (cd apps/game && flutter test test/pictures > $O/pictures.txt 2>&1)
           (cd apps/widgetbook && flutter test --update-goldens test/goldens_test.dart --plain-name logo_color_field > $O/golden.txt 2>&1)
           cp apps/widgetbook/test/goldens/logo_color_field.png $O/
-          (cd packages/design_system && flutter test -r failures-only > $O/test_ds.txt 2>&1)
-          (cd apps/widgetbook && flutter test -r failures-only > $O/test_wb.txt 2>&1)
-          (cd apps/game && flutter test -r failures-only $(ls -d test/* | grep -v pictures) > $O/test_app.txt 2>&1)
+          (cd apps/game && flutter test --update-goldens test/features/settings > $O/test_app.txt 2>&1)
+          cp apps/game/test/features/settings/goldens/*_settings.png $O/
           for f in $(find . -path '*/test/*' -path '*failures*' -name '*.png' | head -40); do mkdir -p $O/failures; cp $f $O/failures/; done
           cd $O && git init -q -b out . && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"

@@ -60,8 +60,10 @@ class _Choice extends StatelessWidget {
   final bool isChosen;
   final VoidCallback onTap;
 
-  /// Four next to each other on the smallest phones.
   static const double _size = 58;
+
+  /// Four next to each other on a phone, so all eight are two even rows.
+  static const double _width = 68;
 
   /// Room for the ring, so nothing moves when another is chosen.
   static const double _ring = 3;
@@ -76,7 +78,7 @@ class _Choice extends StatelessWidget {
         label: name,
         onTap: onTap,
         builder: (context, {required pressed}) => ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: _size),
+          constraints: const BoxConstraints(minWidth: _width),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             spacing: Space.x4,

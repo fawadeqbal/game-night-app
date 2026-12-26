@@ -4,11 +4,7 @@ import 'package:material_ui/material_ui.dart';
 /// The colours the logo comes in. [red] is the game's own, with its gold moon.
 /// In the others the moon and the name's second word take the colour too.
 enum LogoColor {
-  red(
-    dot: Color(0xFFC8283D),
-    moon: Color(0xFFFFD35C),
-    word: GameColors.gold,
-  ),
+  red(dot: Color(0xFFC8283D), moon: Color(0xFFFFD35C), word: GameColors.gold),
   orange(dot: Color(0xFFC2500A), moon: Color(0xFFFFB680)),
   green(dot: Color(0xFF23793A), moon: Color(0xFF9BE37F)),
   teal(dot: Color(0xFF0A7A74), moon: Color(0xFF6FE6D6)),

@@ -34,10 +34,7 @@ void main() {
           }
         }
       }
-      expect(
-        _contrast(color.dot, GameColors.die),
-        greaterThanOrEqualTo(4.5),
-      );
+      expect(_contrast(color.dot, GameColors.die), greaterThanOrEqualTo(4.5));
     });
   }
 }

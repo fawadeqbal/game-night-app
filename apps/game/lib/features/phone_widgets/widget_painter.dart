@@ -121,16 +121,19 @@ abstract final class WidgetPainter {
             textDirection: look.direction,
             child: Theme(
               data: GameTheme.build(look.board, mode),
-              child: WornLogo(color: look.logo, child: Material(
-                type: MaterialType.transparency,
-                child: TickerMode(
-                  enabled: false,
-                  child: moment.face(
-                    sizeOf(widget),
-                    isRounded: widget.isRounded,
+              child: WornLogo(
+                color: look.logo,
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: TickerMode(
+                    enabled: false,
+                    child: moment.face(
+                      sizeOf(widget),
+                      isRounded: widget.isRounded,
+                    ),
                   ),
                 ),
-              ),),
+              ),
             ),
           ),
         ),
