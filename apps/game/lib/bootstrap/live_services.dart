@@ -81,6 +81,7 @@ Future<Services> servicesOver(
     tournaments: SupabaseTournamentsRepository(backend),
     weeklyCups: SupabaseWeeklyCupsRepository(backend),
     clubs: SupabaseClubsRepository(backend),
+    support: SupabaseSupportRepository(backend),
     outbox: sync.outbox,
     settings: settings,
     saved: await settings.all(),

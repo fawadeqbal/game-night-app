@@ -73,6 +73,12 @@ extension NoticeWords on AppLocalizations {
         title: noticeReportDone,
         body: noticeReportDoneBody,
       ),
+      // The answer itself is what the server sent along.
+      ('support_reply', _, _) => (title: noticeSupportReply, body: line.body),
+      ('support_resolved', _, _) => (
+        title: noticeSupportSolved,
+        body: line.body,
+      ),
       ('muted', _, _) => (title: noticeMuted, body: _mutedUntil(line.data)),
       _ => (title: line.title, body: line.body),
     };

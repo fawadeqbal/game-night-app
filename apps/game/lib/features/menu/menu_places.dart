@@ -95,6 +95,7 @@ List<MenuSection> menuGroups(
       MenuPlace(AppScreen.settings, words.settings, GameIcons.menuGear),
       MenuPlace(AppScreen.rules, words.titleRules, GameIcons.help),
       MenuPlace(AppScreen.fair, words.menuFair, GameIcons.menuDice),
+      MenuPlace(AppScreen.support, words.menuSupport, GameIcons.chat),
     ],
   ),
 ];

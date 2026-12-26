@@ -10,6 +10,7 @@ extension ScreenNames on AppLocalizations {
     AppScreen.fair => titleFair,
     AppScreen.rules => titleRules,
     AppScreen.notifications => titleNotifications,
+    AppScreen.support => titleSupport,
     AppScreen.play => createRoom,
     AppScreen.newRoom => titleNewRoom,
     AppScreen.join => titleJoin,

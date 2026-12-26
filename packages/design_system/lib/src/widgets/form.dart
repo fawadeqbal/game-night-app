@@ -30,6 +30,7 @@ class GameField extends StatelessWidget {
     this.isBare = false,
     this.icon,
     this.leading,
+    this.lines = (1, 1),
     super.key,
   });
 
@@ -50,6 +51,10 @@ class GameField extends StatelessWidget {
 
   /// At the start of it, saying what goes in without a label above.
   final GameIconData? leading;
+
+  /// How high the box is, and how high it gets for a long text. With more than
+  /// one the keyboard makes new lines, and sending needs a button.
+  final (int, int) lines;
   final bool autofocus;
   final bool enabled;
   final int? maxLength;
@@ -93,7 +98,10 @@ class GameField extends StatelessWidget {
               focusNode: focusNode,
               autofocus: autofocus,
               enabled: enabled,
-              keyboardType: keyboard,
+              minLines: lines.$1,
+              maxLines: lines.$2,
+              keyboardType:
+                  keyboard ?? (lines.$2 > 1 ? TextInputType.multiline : null),
               textInputAction: action,
               autofillHints: autofill,
               textCapitalization: capitalization,

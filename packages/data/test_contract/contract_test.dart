@@ -15,12 +15,14 @@ import 'player.dart';
 import 'referee.dart';
 import 'rooms.dart';
 import 'social.dart';
+import 'support.dart';
 
 void main() {
   group('rooms', roomContracts);
   group('the same referee', refereeContracts);
   group('player', playerContracts);
   group('social', socialContracts);
+  group('support', supportContracts);
   group('account', accountContracts);
   group(
     'live',

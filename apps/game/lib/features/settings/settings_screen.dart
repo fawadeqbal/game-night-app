@@ -238,6 +238,12 @@ class _Legal extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
     return _Section(words.legalTitle, [
+      GameButton(
+        label: words.supportWrite,
+        kind: GameButtonKind.soft,
+        icon: const GameIcon(GameIcons.chat),
+        onPressed: () => AppNavigation.of(context).open(AppScreen.support.path),
+      ),
       for (final (label, page) in [
         (words.legalPrivacy, HelpPage.privacy),
         (words.legalTerms, HelpPage.terms),

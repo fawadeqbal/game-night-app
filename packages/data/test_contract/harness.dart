@@ -32,22 +32,34 @@ abstract final class Stack {
   static final called = <String>{};
 
   /// Does what only the server's side may: making users and giving coins.
-  static Future<void> admin(
+  static Future<String> admin(
     String method,
-    String path,
-    Map<String, Object?> body,
-  ) async {
+    String path, [
+    Map<String, Object?>? body,
+  ]) async {
     final request = http.Request(method, Uri.parse('$url$path'))
       ..headers.addAll({
         'apikey': _serviceKey,
         'authorization': 'Bearer $_serviceKey',
         'content-type': 'application/json',
-      })
-      ..body = jsonEncode(body);
+      });
+    if (body != null) request.body = jsonEncode(body);
     final answer = await http.Response.fromStream(await request.send());
     if (answer.statusCode >= 300) {
       throw StateError('$method $path: ${answer.statusCode} ${answer.body}');
     }
+    return answer.body;
+  }
+
+  /// Lets the player [userId] into the admin panel, in the built-in [role].
+  static Future<void> hire(String userId, {required String role}) async {
+    final roles = jsonDecode(
+      await admin('GET', '/rest/v1/admin_roles?key=eq.$role'),
+    ) as List;
+    await admin('POST', '/rest/v1/admin_staff', {
+      'user_id': userId,
+      'role_id': (roles.single as Map)['id'],
+    });
   }
 }
 

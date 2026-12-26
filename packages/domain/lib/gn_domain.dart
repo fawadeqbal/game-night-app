@@ -51,6 +51,7 @@ export 'src/social/clubs.dart';
 export 'src/social/friends.dart';
 export 'src/social/notifications.dart';
 export 'src/social/online.dart';
+export 'src/support/support.dart';
 export 'src/tournaments/bracket.dart';
 export 'src/tournaments/cup_prize.dart';
 export 'src/tournaments/match_end.dart';
