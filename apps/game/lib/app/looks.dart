@@ -54,6 +54,25 @@ final class BoardNotifier extends Notifier<Board> {
   }
 }
 
+/// The colour of the logo. The game's red until the player picks another.
+final logoColorProvider = NotifierProvider<LogoColorNotifier, LogoColor>(
+  LogoColorNotifier.new,
+);
+
+final class LogoColorNotifier extends Notifier<LogoColor> {
+  static const _setting = 'logo_color';
+
+  @override
+  LogoColor build() {
+    final saved = ref.watch(settingsProvider.select((all) => all[_setting]));
+    return LogoColor.values.asNameMap()[saved] ?? LogoColor.standard;
+  }
+
+  void choose(LogoColor color) => ref
+      .read(settingsProvider.notifier)
+      .set(_setting, color == LogoColor.standard ? null : color.name);
+}
+
 /// The languages the app speaks. Null follows the phone.
 final languageProvider = NotifierProvider<LanguageNotifier, Locale?>(
   LanguageNotifier.new,

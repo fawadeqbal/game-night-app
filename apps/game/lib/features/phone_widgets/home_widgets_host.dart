@@ -71,7 +71,8 @@ class _HomeWidgetsHostState extends ConsumerState<HomeWidgetsHost> {
         }
       })
       ..listenManual(boardProvider, (_, _) => _soon())
-      ..listenManual(modeProvider, (_, _) => _soon());
+      ..listenManual(modeProvider, (_, _) => _soon())
+      ..listenManual(logoColorProvider, (_, _) => _soon());
     _look();
   }
 
@@ -137,6 +138,7 @@ class _HomeWidgetsHostState extends ConsumerState<HomeWidgetsHost> {
     final look = (
       board: ref.read(boardProvider),
       mode: ref.read(modeProvider),
+      logo: ref.read(logoColorProvider),
       locale: Localizations.localeOf(context),
       direction: Directionality.of(context),
     );
@@ -144,6 +146,7 @@ class _HomeWidgetsHostState extends ConsumerState<HomeWidgetsHost> {
       _version,
       look.board.name,
       look.mode.name,
+      look.logo.name,
       look.locale,
       widget.size,
       widget.scale,
