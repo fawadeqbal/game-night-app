@@ -54,7 +54,8 @@ void main() {
       testWidgets('settings (${look.name})', (tester) async {
         fakes.settings.values['sound'] = 'off';
         await open(tester, look: look);
-        await look.check(tester, 'home/settings', within: .2);
+        // The web has no logo colour, which moves what is under it.
+        await look.checkOwn('settings');
       });
 
       testWidgets('fair dice (${look.name})', (tester) async {
@@ -116,6 +117,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(worn(), Board.arcade);
     expect(fakes.settings.values['board'], 'arcade');
+  });
+
+  testWidgets('the logo takes the colour the player picks', (tester) async {
+    final app = await open(tester);
+    LogoColor worn() => WornLogo.of(tester.element(find.text('Account')));
+    expect(worn(), LogoColor.red);
+
+    await tap(tester, find.text('Blue'));
+    expect(worn(), LogoColor.blue);
+    expect(fakes.settings.values['logo_color'], 'blue');
+    await app.open('/');
+    expect(WornLogo.of(tester.element(find.byType(GameLogo))), LogoColor.blue);
+
+    // The game's own colour is what nobody has to keep.
+    await app.open('/settings');
+    await tap(tester, find.text('Red'));
+    expect(worn(), LogoColor.red);
+    expect(fakes.settings.values, isNot(contains('logo_color')));
+  });
+
+  testWidgets('a kept logo colour is there from the start', (tester) async {
+    fakes.settings.values['logo_color'] = 'pink';
+    await open(tester);
+    expect(WornLogo.of(tester.element(find.text('Account'))), LogoColor.pink);
   });
 
   testWidgets('no buzz once vibration is off', (tester) async {

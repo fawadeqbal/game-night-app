@@ -159,6 +159,7 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Match', 'PotCard', potCardUseCase, height: 1000),
   const CatalogEntry('Menu', 'Menu', menuUseCase, height: 960),
   const CatalogEntry('Settings', 'ChoiceField', choicesUseCase, height: 460),
+  const CatalogEntry('Settings', 'LogoColorField', logoUseCase, height: 760),
   const CatalogEntry('Rooms', 'OpenRoomCard', openRoomUseCase, height: 160),
   const CatalogEntry('Rooms', 'RoomRow', roomRowUseCase, height: 180),
   const CatalogEntry('Rooms', 'LiveCounts', liveCountsUseCase, height: 320),

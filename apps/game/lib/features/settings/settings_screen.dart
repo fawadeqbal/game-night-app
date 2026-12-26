@@ -13,6 +13,7 @@ import 'package:game_night/features/safety/silenced_sheet.dart';
 import 'package:game_night/features/settings/account_card.dart';
 import 'package:game_night/features/settings/help_pages.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:game_night/l10n/look_words.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:game_night/router/navigation.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -90,6 +91,17 @@ class _Appearance extends ConsumerWidget {
           ThemeMode.dark: words.dark,
         },
         onChanged: ref.read(modeProvider.notifier).choose,
+      ),
+      const SizedBox(height: Space.x10),
+      LogoColorField(
+        label: words.logoColor,
+        value: ref.watch(logoColorProvider),
+        names: {
+          for (final color in LogoColor.values)
+            color: words.logoColorName(color),
+        },
+        note: words.logoColorNote,
+        onChanged: ref.read(logoColorProvider.notifier).choose,
       ),
       Align(
         alignment: AlignmentDirectional.centerStart,

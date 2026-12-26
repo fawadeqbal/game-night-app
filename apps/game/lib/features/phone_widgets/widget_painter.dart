@@ -13,6 +13,7 @@ import 'package:material_ui/material_ui.dart';
 typedef WidgetLook = ({
   Board board,
   ThemeMode mode,
+  LogoColor logo,
   Locale locale,
   TextDirection direction,
 });
@@ -120,13 +121,16 @@ abstract final class WidgetPainter {
             textDirection: look.direction,
             child: Theme(
               data: GameTheme.build(look.board, mode),
-              child: Material(
-                type: MaterialType.transparency,
-                child: TickerMode(
-                  enabled: false,
-                  child: moment.face(
-                    sizeOf(widget),
-                    isRounded: widget.isRounded,
+              child: WornLogo(
+                color: look.logo,
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: TickerMode(
+                    enabled: false,
+                    child: moment.face(
+                      sizeOf(widget),
+                      isRounded: widget.isRounded,
+                    ),
                   ),
                 ),
               ),

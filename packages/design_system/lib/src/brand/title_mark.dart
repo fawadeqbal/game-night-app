@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:gn_design_system/src/brand/logo_color.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/game/die.dart';
@@ -11,7 +12,7 @@ import 'package:gn_design_system/src/widgets/moving_paint.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.logo`: the game's name as its title. The name stays as it is in every
-/// language.
+/// language. Its second word has the colour the player chose.
 class GameLogo extends StatelessWidget {
   const GameLogo({
     required this.size,
@@ -33,6 +34,7 @@ class GameLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final felt = GameColors.of(context).felt;
+    final word = WornLogo.of(context).word;
     final style = GameType.display(size).copyWith(
       height: .88,
       color: GameColors.onFelt,
@@ -54,18 +56,18 @@ class GameLogo extends StatelessWidget {
       excludeSemantics: true,
       child: Transform.rotate(
         angle: -3 * math.pi / 180,
-        child: isOneLine ? _oneLine(style) : _twoLines(style),
+        child: isOneLine ? _oneLine(style, word) : _twoLines(style, word),
       ),
     );
   }
 
-  Widget _oneLine(TextStyle style) => Text.rich(
+  Widget _oneLine(TextStyle style, Color word) => Text.rich(
     TextSpan(
       text: 'Game ',
       children: [
         TextSpan(
           text: 'Night',
-          style: style.copyWith(color: GameColors.gold),
+          style: style.copyWith(color: word),
         ),
       ],
     ),
@@ -74,7 +76,7 @@ class GameLogo extends StatelessWidget {
     style: style,
   );
 
-  Widget _twoLines(TextStyle style) => IntrinsicWidth(
+  Widget _twoLines(TextStyle style, Color word) => IntrinsicWidth(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -90,7 +92,7 @@ class GameLogo extends StatelessWidget {
             'Night',
             textAlign: TextAlign.center,
             textScaler: TextScaler.noScaling,
-            style: style.copyWith(color: GameColors.gold),
+            style: style.copyWith(color: word),
           ),
         ),
       ],
