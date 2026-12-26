@@ -1,27 +1,34 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:gn_design_system/src/brand/logo_color.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
 
-/// `img/brand/mark.svg`: the die in front of the moon.
+/// `img/brand/mark.svg`: the die in front of the moon, in the
+/// colour the player chose.
 class BrandMark extends StatelessWidget {
-  const BrandMark({this.size = 40, super.key});
+  const BrandMark({this.size = 40, this.color, super.key});
 
   final double size;
 
+  /// Instead of the player's own.
+  final LogoColor? color;
+
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(size: Size.square(size), painter: const _MarkPainter());
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.square(size),
+    painter: _MarkPainter(color ?? WornLogo.of(context)),
+  );
 }
 
 class _MarkPainter extends CustomPainter {
-  const _MarkPainter();
+  const _MarkPainter(this.color);
 
-  static const _moon = Color(0xFFFFD35C);
+  final LogoColor color;
+
   static const _face = Color(0xFFFFFAF0);
   static const _edge = Color(0xFFE9D8C0);
   static const _pip = Color(0xFF2A1418);
-  static const _one = Color(0xFFC8283D);
   static const _shadow = Color(0x38000000);
 
   static const _stars = [
@@ -47,7 +54,7 @@ class _MarkPainter extends CustomPainter {
           circle(318, 196, 132),
           circle(376, 150, 112),
         ),
-        fill(_moon),
+        fill(color.moon),
       );
     for (final star in _stars) {
       canvas.drawPath(svgPath(star), fill(_face));
@@ -74,9 +81,9 @@ class _MarkPainter extends CustomPainter {
         canvas.drawPath(circle(x, y, 19.72), fill(_pip));
       }
     }
-    canvas.drawPath(circle(232, 300, 19.72), fill(_one));
+    canvas.drawPath(circle(232, 300, 19.72), fill(color.dot));
   }
 
   @override
-  bool shouldRepaint(_MarkPainter old) => false;
+  bool shouldRepaint(_MarkPainter old) => old.color != color;
 }

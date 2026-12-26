@@ -1,4 +1,5 @@
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
 /// The names of the looks and items, and how they are earned.
@@ -10,6 +11,17 @@ extension LookWords on AppLocalizations {
     LookKind.title => kindTitles,
     LookKind.sound => kindSounds,
     LookKind.stickers => kindStickers,
+  };
+
+  String logoColorName(LogoColor color) => switch (color) {
+    LogoColor.red => logoRed,
+    LogoColor.orange => logoOrange,
+    LogoColor.green => logoGreen,
+    LogoColor.teal => logoTeal,
+    LogoColor.blue => logoBlue,
+    LogoColor.purple => logoPurple,
+    LogoColor.pink => logoPink,
+    LogoColor.silver => logoSilver,
   };
 
   /// The id itself for one this version doesn't know.

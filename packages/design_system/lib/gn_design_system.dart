@@ -5,6 +5,8 @@ library;
 export 'src/board/felt.dart';
 export 'src/board/page_backdrop.dart';
 export 'src/brand/brand_mark.dart';
+export 'src/brand/logo_color.dart';
+export 'src/brand/logo_color_field.dart';
 export 'src/brand/sign_in_page.dart';
 export 'src/brand/sign_in_parts.dart';
 export 'src/brand/start_page.dart';

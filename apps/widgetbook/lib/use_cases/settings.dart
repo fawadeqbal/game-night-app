@@ -40,6 +40,49 @@ Widget choicesUseCase(BuildContext context) => OnFelt(
   ],
 );
 
+/// The logo's colours to pick from, and each of them on the felt.
+Widget logoUseCase(BuildContext context) => OnFelt(
+  children: [
+    GameCard(
+      child: LogoColorField(
+        label: 'Logo colour',
+        value: LogoColor.blue,
+        names: const {
+          LogoColor.red: 'Red',
+          LogoColor.orange: 'Orange',
+          LogoColor.green: 'Green',
+          LogoColor.teal: 'Teal',
+          LogoColor.blue: 'Blue',
+          LogoColor.purple: 'Purple',
+          LogoColor.pink: 'Pink',
+          LogoColor.silver: 'Silver',
+        },
+        note: 'Colours the logo in the app.',
+        onChanged: (_) {},
+      ),
+    ),
+    Wrap(
+      alignment: WrapAlignment.center,
+      spacing: Space.x26,
+      runSpacing: Space.x18,
+      children: [
+        for (final color in LogoColor.values)
+          WornLogo(
+            color: color,
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: Space.x10,
+              children: [
+                BrandMark(size: 44),
+                GameLogo(size: 34, isSmall: true),
+              ],
+            ),
+          ),
+      ],
+    ),
+  ],
+);
+
 /// Tabs and pills on the felt, over the bars they filter.
 Widget tabsUseCase(BuildContext context) => OnFelt(
   children: [

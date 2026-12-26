@@ -117,7 +117,7 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
             skin: ref.watch(
               playerDiceProvider(ref.watch(accountProvider)?.id ?? ''),
             ),
-            child: GraphicsHost(
+            child: WornLogo(color: ref.watch(logoColorProvider), child: GraphicsHost(
               child: TapSoundHost(
                 child: ConnectionHost(
                   child: MaintenanceGate(
@@ -133,7 +133,7 @@ class _GameNightAppState extends ConsumerState<GameNightApp> {
                   ),
                 ),
               ),
-            ),
+            ),),
           ),
         ),
       ),

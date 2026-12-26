@@ -86,6 +86,7 @@ void main() {
         final look = (
           board: Board.classic,
           mode: ThemeMode.light,
+          logo: LogoColor.standard,
           locale: Locale(language),
           direction: language == 'ur' ? TextDirection.rtl : TextDirection.ltr,
         );
