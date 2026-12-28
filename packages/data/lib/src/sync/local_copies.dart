@@ -75,6 +75,8 @@ final class LocalCopies {
         switch (asked.name) {
           case 'referral_redeem':
             await _keep('referral_info', asked, answer);
+          case 'training_save':
+            await _keep('my_training', asked, answer);
           case 'game_card' when answer != null:
             await keepReplay(asJson(answer), asked.player);
         }

@@ -7,6 +7,7 @@ import 'package:game_night/features/play/board_size.dart';
 import 'package:game_night/features/play/carrom/carrom_aim.dart';
 import 'package:game_night/features/play/carrom/carrom_bench.dart';
 import 'package:game_night/features/play/carrom/carrom_game.dart';
+import 'package:game_night/features/play/carrom/carrom_sounds.dart';
 import 'package:game_night/features/play/carrom/carrom_words.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/turn_call.dart';
@@ -53,13 +54,7 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
   bool _hasLanded = false;
   bool _isWon = false;
   int _films = 0;
-  int _heard = 0;
-  Duration _lastKnock = -_betweenKnocks;
-
-  static const _betweenKnocks = Duration(milliseconds: 35);
-
-  /// Nobody hears a piece that is barely touched.
-  static const _softest = .06;
+  final _sounds = CarromSounds();
 
   /// What the last turn came to, while that is still worth reading.
   CarromStory? _news;
@@ -129,8 +124,7 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
     _film = film;
     _name = name;
     _films++;
-    _heard = 0;
-    _lastKnock = -_betweenKnocks;
+    _sounds.reset();
     _hasLanded = false;
     _isWon = false;
     _nudge = null;
@@ -143,29 +137,12 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
     final film = _film;
     if (film == null) return;
     final now = film.total * _time.value;
-    final moments = film.moments;
-    while (_heard < moments.length && moments[_heard].$1 <= now) {
-      switch (moments[_heard++].$2) {
-        case CarromPocketed(id: null):
-          ref.read(cueProvider)(Cue.loss);
-        case CarromPocketed():
-          ref.read(cueProvider)(Cue.pocket);
-        case CarromKnock(:final force):
-          _knock(now, force);
-      }
-    }
+    _sounds.hear(film, now, ref.read(cueProvider));
     if (!_hasLanded && now >= film.landing) setState(() => _hasLanded = true);
     if (!_isWon && film.event.verdict.winner != null && now >= film.winning) {
       setState(() => _isWon = true);
       ref.read(cueProvider)(Cue.win);
     }
-  }
-
-  /// A break is dozens of knocks at once: only those that can be told apart.
-  void _knock(Duration now, double force) {
-    if (force < _softest || now - _lastKnock < _betweenKnocks) return;
-    _lastKnock = now;
-    ref.read(cueProvider)(Cue.knock, volume: force.clamp(.15, 1));
   }
 
   void _shoot(CarromPose? pose) {
@@ -255,7 +232,10 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
   Widget _line(AppLocalizations words, CarromState state) => Consumer(
     builder: (context, ref, _) {
       ref.watch(carromAimProvider);
-      final isBackHit = _table.canPlay && _film == null && _isFoul(state);
+      final isBackHit =
+          _table.canPlay &&
+          _film == null &&
+          ref.read(carromAimProvider.notifier).isBackHit(_table, state);
       final (:text, :tone) = _story(words, state, isBackHit: isBackHit);
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: FrameMetrics.of(context).pad),
@@ -263,17 +243,6 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
       );
     },
   );
-
-  /// The line goes straight to a piece at the player's own baseline.
-  bool _isFoul(CarromState state) {
-    final side = state.game.sideOf(state.turn ?? 0);
-    final aim = ref.read(carromAimProvider.notifier).on(_table, state);
-    return CarromSight.of(
-      aim.poseFrom(side),
-      state.pieces,
-      side: side,
-    ).isBackHit;
-  }
 
   CarromStory _story(
     AppLocalizations words,

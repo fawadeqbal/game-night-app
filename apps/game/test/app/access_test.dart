@@ -46,6 +46,8 @@ void main() {
     '/new/carrom',
     '/quick/double_six',
     '/cpu/double_six',
+    '/cpu/carrom',
+    '/training/carrom-1-08',
     '/offline/kat',
   ];
 
@@ -73,6 +75,7 @@ void main() {
   for (final game in ['double_six', 'snakes', 'kat', 'carrom']) {
     testWidgets('a game of $game', (tester) async {
       Look.base.wear(tester, fakes);
+      fakes.settings.values['training_offered_ali'] = 'yes';
       final handle = tester.ensureSemantics();
       final app = await pumpApp(tester, fakes);
       await app.open('/cpu/$game');

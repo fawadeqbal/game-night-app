@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/game_looks.dart';
@@ -9,6 +11,8 @@ import 'package:game_night/features/quick/quick_table.dart';
 import 'package:game_night/features/quick/search_screen.dart';
 import 'package:game_night/features/quick/table_traffic.dart';
 import 'package:game_night/features/tables/choose_table.dart';
+import 'package:game_night/features/training/training_card.dart';
+import 'package:game_night/features/training/training_offer.dart';
 import 'package:game_night/features/wallet/wallet_action.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -34,8 +38,9 @@ class _QuickTablesScreenState extends ConsumerState<QuickTablesScreen> {
   static const double _short = 700;
 
   /// Room for the deck, more with larger text.
-  static double _leastHeight(BuildContext context) =>
-      MediaQuery.textScalerOf(context).scale(460);
+  double _leastHeight(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(460) +
+      (_game == GameKind.carrom ? HitTarget.button + Space.x10 : 0);
 
   /// The table in the middle, once the player moved the deck.
   int? _stake;
@@ -45,12 +50,13 @@ class _QuickTablesScreenState extends ConsumerState<QuickTablesScreen> {
   static String _number(int coins) =>
       NumberFormat.decimalPattern().format(coins);
 
-  void _play(int stake, int coins, SnakesLevel? level) {
+  Future<void> _play(int stake, int coins, SnakesLevel? level) async {
     if (stake > coins) {
       return ref
           .read(toastsProvider.notifier)
           .show(AppLocalizations.of(context).needCoinsHelp(_number(stake)));
     }
+    if (!await offerTraining(context, ref, _game) || !mounted) return;
     ref.read(quickChoiceProvider.notifier).choose(game: _game, stake: stake);
     ref
         .read(quickSearchProvider.notifier)
@@ -84,7 +90,7 @@ class _QuickTablesScreenState extends ConsumerState<QuickTablesScreen> {
             CoinText.amount(stake),
             config.lookOf(stake).name,
           );
-    void play() => _play(stake, coins, level);
+    void play() => unawaited(_play(stake, coins, level));
     return GamePage(
       title: words.titleQuick,
       onBack: AppNavigation.of(context).back,
@@ -120,6 +126,7 @@ class _QuickTablesScreenState extends ConsumerState<QuickTablesScreen> {
             onAction: () =>
                 AppNavigation.of(context).open(AppScreen.quick.path),
           ),
+          if (_game == GameKind.carrom) const Center(child: TrainingPill()),
           if (level != null)
             GameTabs(
               columns: SnakesLevel.values.length,

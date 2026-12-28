@@ -86,6 +86,17 @@ final class CarromAims extends Notifier<CarromAim> {
     );
   }
 
+  /// The line goes straight to a piece at the player's own baseline, which is
+  /// a foul.
+  bool isBackHit(PlayTable table, CarromState state) {
+    final side = state.game.sideOf(state.turn ?? 0);
+    return CarromSight.of(
+      on(table, state).poseFrom(side),
+      state.pieces,
+      side: side,
+    ).isBackHit;
+  }
+
   /// The place nearest to [share] that isn't on a piece.
   static double _freeNear(double share, CarromState state) {
     final side = state.game.sideOf(state.turn ?? 0);

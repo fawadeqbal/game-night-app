@@ -30,6 +30,7 @@ import 'package:gn_widgetbook/use_cases/surfaces.dart';
 import 'package:gn_widgetbook/use_cases/talk.dart';
 import 'package:gn_widgetbook/use_cases/tournament_page.dart';
 import 'package:gn_widgetbook/use_cases/tournaments.dart';
+import 'package:gn_widgetbook/use_cases/training.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One state of one component. The Widgetbook shows it, and the golden test
@@ -106,6 +107,13 @@ final List<CatalogEntry> catalogEntries = [
   ),
   const CatalogEntry('Game', 'Round card', roundCardUseCase, height: 420),
   const CatalogEntry('Game', 'Game chip', gameChipUseCase, height: 160),
+  const CatalogEntry('Training', 'Stage card', stageCardUseCase, height: 560),
+  const CatalogEntry(
+    'Training',
+    'Lesson parts',
+    lessonPartsUseCase,
+    height: 440,
+  ),
   const CatalogEntry('Game', 'HintPill', hintPillUseCase, height: 180),
   const CatalogEntry('Game', 'QuestionBar', questionBarUseCase, height: 120),
   const CatalogEntry('Game', 'Game scenes', gameScenesUseCase, height: 680),

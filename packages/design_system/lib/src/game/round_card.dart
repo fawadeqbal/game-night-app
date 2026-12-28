@@ -10,8 +10,9 @@ class RoundCard extends StatelessWidget {
   const RoundCard({
     required this.round,
     required this.title,
-    required this.points,
     required this.why,
+    this.points,
+    this.picture,
     this.next,
     this.isMine = false,
     super.key,
@@ -20,9 +21,12 @@ class RoundCard extends StatelessWidget {
   /// Which one it was.
   final String round;
   final String title;
-  final String points;
+  final String? points;
 
-  /// Where the points come from.
+  /// In place of the [points], such as stars.
+  final Widget? picture;
+
+  /// Where that comes from.
   final String why;
 
   /// What comes now. Null when that was the last one.
@@ -77,15 +81,17 @@ class RoundCard extends StatelessWidget {
               letterSpacing: 0,
             ).copyWith(color: GameColors.onFelt),
           ),
-          Text(
-            points,
-            textScaler: TextScaler.noScaling,
-            style: GameType.display(44, letterSpacing: 0).copyWith(
-              color: GameColors.gold,
-              height: 1.1,
-              shadows: [cssTextShadow(4, 0, const Color(0x59000000))],
+          if (points case final points?)
+            Text(
+              points,
+              textScaler: TextScaler.noScaling,
+              style: GameType.display(44, letterSpacing: 0).copyWith(
+                color: GameColors.gold,
+                height: 1.1,
+                shadows: [cssTextShadow(4, 0, const Color(0x59000000))],
+              ),
             ),
-          ),
+          ?picture,
           line(why, FontSizes.small, .85),
           if (next case final next?) line(next, FontSizes.small, .7),
         ],

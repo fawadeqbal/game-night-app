@@ -28,6 +28,7 @@ export 'src/progress/game_rewards.dart';
 export 'src/progress/lucky_play.dart';
 export 'src/progress/progress.dart';
 export 'src/progress/progress_repository.dart';
+export 'src/progress/training.dart';
 export 'src/rooms/game_moves.dart';
 export 'src/rooms/game_rules.dart';
 export 'src/rooms/invite_link.dart';

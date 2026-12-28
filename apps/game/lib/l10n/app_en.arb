@@ -7394,5 +7394,170 @@
   "howLudoHome": "Go up your own colour to the middle. The last roll must be exact.",
   "howLudoTeam": "You sit opposite your partner and never send each other back. When all your pieces are home, you roll for your partner. You win when all your pieces and theirs are home.",
   "howLudoWinTitle": "First home wins",
-  "howLudoWin": "The first player with every piece home wins, and the game is over."
+  "howLudoWin": "The first player with every piece home wins, and the game is over.",
+  "titleTraining": "Training",
+  "trnAbout": "Short challenges that teach one shot each. Fewer shots give more stars.",
+  "trnBeginner": "Beginner",
+  "trnBeginnerAbout": "Straight shots, power and simple cuts",
+  "trnIntermediate": "Intermediate",
+  "trnIntermediateAbout": "Thin cuts, cushion shots and keeping the striker out",
+  "trnAdvanced": "Advanced",
+  "trnAdvancedAbout": "The queen, clusters and clearing the board",
+  "trnComing": "Coming soon",
+  "trnStart": "Start training",
+  "trnContinue": "Continue",
+  "trnChallengeNumber": "Challenge {n}",
+  "@trnChallengeNumber": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "trnPlace": "{place} of {many}",
+  "@trnPlace": {
+    "placeholders": {
+      "place": {
+        "type": "int"
+      },
+      "many": {
+        "type": "int"
+      }
+    }
+  },
+  "trnStarsOf": "{n} of {most} stars",
+  "@trnStarsOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "most": {
+        "type": "int"
+      }
+    }
+  },
+  "trnStars": "{n, plural, =0{no stars yet} one{1 star} other{{n} stars}}",
+  "@trnStars": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trnPrize": "Solve all {n} for {coins}",
+  "@trnPrize": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "trnPrizeGiven": "Stage prize collected: {coins}",
+  "@trnPrizeGiven": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "trnPrizeWaits": "{coins} are yours as soon as you are back online",
+  "@trnPrizeWaits": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "trnStageDone": "{stage} stage complete!",
+  "@trnStageDone": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "trnCardNew": "Learn Carrom shot by shot",
+  "trnThreeStars": "{n, plural, one{3 stars in 1 shot} other{3 stars in {n} shots}}",
+  "@trnThreeStars": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trnBest": "{n, plural, one{Best: 1 star} other{Best: {n} stars}}",
+  "@trnBest": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trnShotsLeft": "{n, plural, one{shot left} other{shots left}}",
+  "@trnShotsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trnGoal": "{n, plural, one{Do it in *1 shot* for 3 stars} other{Do it in *{n} shots* for 3 stars}}",
+  "@trnGoal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trnInShots": "{n, plural, one{In 1 shot} other{In {n} shots}}",
+  "@trnInShots": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trnPerfect": "Perfect!",
+  "trnSolved": "Solved!",
+  "trnOut": "Out of shots",
+  "trnOutNote": "Set it up again and have another go",
+  "trnAgain": "Try again",
+  "trnNext": "Next challenge",
+  "trnFinish": "Back to training",
+  "trnShowMe": "Show me",
+  "trnStuck": "Stuck? Tap *Show me*, then do the same",
+  "trnWatch": "*Watch* how it is done",
+  "trnIn": "Pocketed!",
+  "trnMissed": "Missed. Play on from here",
+  "trnStrikerIn": "The striker went in. The board is set up again",
+  "trnBackHit": "That hit a piece on the baseline. The board is set up again",
+  "trnBlackIn": "A black one went in. The board is set up again",
+  "trnOfferTitle": "New to Carrom?",
+  "trnOffer": "Learn your first shot in a short challenge, then play.",
+  "trnOfferLearn": "Learn the first shot",
+  "trnOfferPlay": "Start the game",
+  "whyTraining": "Training stage prize",
+  "trnName11": "First touch",
+  "trnHint11": "The white piece lies right at the pocket. Drag on the board to aim at it, pull the power bar about halfway down and let go.",
+  "trnName12": "Slide the striker",
+  "trnHint12": "The black piece is in the way. Slide the striker to the side until your line is clear.",
+  "trnName13": "Long and straight",
+  "trnHint13": "The striker, the white piece and the far pocket are in one line. Aim straight through the middle of the piece.",
+  "trnName14": "Soft touch",
+  "trnHint14": "Straight and hard, the striker can follow the piece into the pocket. Pull the bar only halfway.",
+  "trnName15": "Along the cushion",
+  "trnHint15": "The piece lies against the top cushion. Hit it from the left with good power, and it runs along into the corner.",
+  "trnName16": "Cut to the right",
+  "trnHint16": "A piece goes away from where you hit it. Touch this one on its left side and it goes right.",
+  "trnName17": "Cut to the left",
+  "trnHint17": "The same the other way: touch the piece on its right side to send it left.",
+  "trnName18": "Leave the black",
+  "trnHint18": "Only the white piece counts. If the black one goes in, the shot is lost and the board is set up again.",
+  "trnName19": "Two in a row",
+  "trnHint19": "Two white pieces, two shots. Start with the easy one at the pocket, then cut the other.",
+  "trnName110": "Clear the board",
+  "trnHint110": "Three white pieces in three shots. Choose your order, and leave the black one alone."
 }

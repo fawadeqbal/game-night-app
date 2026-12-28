@@ -45,6 +45,7 @@ const outdates = <String, Set<String>>{
   'stash_claim_all': _rewards,
   'activity_claim': _rewards,
   'referral_redeem': _rewards,
+  'training_save': {'my_progress'},
   'store_buy': {'store'},
   'store_gift': {'store'},
   'club_create': {..._club, 'my_progress'},

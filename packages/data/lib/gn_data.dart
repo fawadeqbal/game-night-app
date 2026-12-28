@@ -21,6 +21,7 @@ export 'src/nearby/radio_transport.dart';
 export 'src/nearby/wifi_transport.dart';
 export 'src/profile/supabase_profile_repository.dart';
 export 'src/progress/supabase_progress_repository.dart';
+export 'src/progress/supabase_training_repository.dart';
 export 'src/remote/backend.dart';
 export 'src/remote/server_clock.dart';
 export 'src/rooms/live/supabase_room_channels.dart';
