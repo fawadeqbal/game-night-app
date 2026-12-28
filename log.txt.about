@@ -1,0 +1,26 @@
+96:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: shot_card on every board, light and dark (failed)
+97-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+98-The following assertion was thrown while running async test code:
+99-Golden "goldens/shot_card.png": Pixel test failed, 1.35%, 8232px diff detected.
+100-Failure feedback can be found at
+101-/home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/failures
+102-
+103-When the exception was thrown, this was the stack:
+104-#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+105-<asynchronous suspension>
+106-#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:123:32)
+107-<asynchronous suspension>
+108-<asynchronous suspension>
+109-#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+110-<asynchronous suspension>
+111-<asynchronous suspension>
+112-#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+113-<asynchronous suspension>
+114-#6      main.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart:79:9)
+115-<asynchronous suspension>
+116-#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+117-<asynchronous suspension>
+118-#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+119-<asynchronous suspension>
+120-<asynchronous suspension>
+121-(elided 3 frames from dart:async and package:stack_trace)
