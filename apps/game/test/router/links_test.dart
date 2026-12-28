@@ -15,6 +15,7 @@ void main() {
     'https://play.fawadiqbal.dev/t/ABC123/': '/t/ABC123',
     'https://play.fawadiqbal.dev/nearby/K7QX.lx2a9/': '/nearby/K7QX.lx2a9',
     '$site/#/join/ABC123': '/join/ABC123',
+    '$site/#/shot': '/shot',
     '/invite': '/invite',
     '$site/club/WOLVES': '/cj/WOLVES',
     '/club/6f1c2a1e-0000-4000-8000-000000000000':

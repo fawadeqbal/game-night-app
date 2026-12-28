@@ -20,10 +20,32 @@ import 'package:gn_game_render/gn_game_render.dart';
 /// The board of a challenge: the same as in a game, with the same aim. Under
 /// it is a line that says what came of the last shot.
 class LessonBoard extends ConsumerStatefulWidget {
-  const LessonBoard(this.play, {required this.table, super.key});
+  const LessonBoard(
+    this.play, {
+    required this.table,
+    required this.round,
+    required this.outNote,
+    required this.onShoot,
+    required this.onLand,
+    this.aimReach,
+    super.key,
+  });
 
   final LessonPlay play;
   final PlayTable table;
+
+  /// What it is, on the card after a try, and what that card says when the
+  /// shots are over.
+  final String round;
+  final String outNote;
+
+  final ValueChanged<CarromShot> onShoot;
+
+  /// The shot was seen to its end.
+  final VoidCallback onLand;
+
+  /// How far ahead the line of the shot is drawn. Null draws all of it.
+  final double? aimReach;
 
   @override
   ConsumerState<LessonBoard> createState() => _LessonBoardState();
@@ -32,10 +54,6 @@ class LessonBoard extends ConsumerStatefulWidget {
 class _LessonBoardState extends ConsumerState<LessonBoard>
     with SingleTickerProviderStateMixin {
   static const double _largest = 720;
-
-  /// How far ahead the line of the shot is drawn, by stage: all the way for a
-  /// beginner, then a part of it, and at last hardly any.
-  static const _aimReach = <int, double>{2: 360, 3: 120};
 
   /// A shot is the lesson itself, so it runs with reduced motion too.
   late final _time =
@@ -54,8 +72,6 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
   String? _nudge;
 
   LessonPlay get _play => widget.play;
-  LessonSession get _session =>
-      ref.read(lessonPlayProvider(_play.lesson.id).notifier);
 
   @override
   void didUpdateWidget(LessonBoard old) {
@@ -90,7 +106,7 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
   }
 
   void _onStatus(AnimationStatus status) {
-    if (status.isCompleted && _film != null) _session.land();
+    if (status.isCompleted && _film != null) widget.onLand();
   }
 
   void _shoot(CarromPose? pose) {
@@ -107,7 +123,7 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
     );
     if (!shot.isForwardFrom(0)) return;
     ref.read(cueProvider)(Cue.shot);
-    _session.shoot(shot);
+    widget.onShoot(shot);
   }
 
   @override
@@ -139,7 +155,7 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
                   showing: film == null ? null : (film: film, time: _time),
                   onShoot: _shoot,
                   // When it is shown how, all of it is.
-                  aimReach: _play.isDemo ? null : _aimReach[_play.lesson.stage],
+                  aimReach: _play.isDemo ? null : widget.aimReach,
                 ),
               ),
               Positioned.fill(
@@ -163,14 +179,12 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
   }
 
   Widget _card(AppLocalizations words) {
-    final lesson = _play.lesson;
-    final count = words.trnChallengeNumber('${lesson.place}');
-    final goal = words.trnGoal(lesson.par);
+    final goal = words.trnGoal(_play.lesson.par);
     return ClipRRect(
       borderRadius: BorderRadius.circular(Radii.card),
       child: _play.isSolved
           ? RoundCard(
-              round: count,
+              round: widget.round,
               title: _play.stars == CarromLesson.mostStars
                   ? words.trnPerfect
                   : words.trnSolved,
@@ -188,7 +202,11 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
                   : goal,
               isMine: true,
             )
-          : RoundCard(round: count, title: words.trnOut, why: words.trnOutNote),
+          : RoundCard(
+              round: widget.round,
+              title: words.trnOut,
+              why: widget.outNote,
+            ),
     );
   }
 

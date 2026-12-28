@@ -59,6 +59,7 @@ Future<Services> servicesOver(
     profile: SupabaseProfileRepository(backend),
     progress: SupabaseProgressRepository(backend),
     training: SupabaseTrainingRepository(backend),
+    dailyShot: SupabaseDailyShotRepository(backend),
     history: SupabaseHistoryRepository(backend),
     friends: SupabaseFriendsRepository(backend),
     notifications: SupabaseNotificationsRepository(backend),

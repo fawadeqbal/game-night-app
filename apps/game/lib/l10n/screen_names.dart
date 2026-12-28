@@ -22,6 +22,7 @@ extension ScreenNames on AppLocalizations {
     AppScreen.ranked => titleRanked,
     AppScreen.cpu => titleCpu,
     AppScreen.training => titleTraining,
+    AppScreen.dailyShot => titleDaily,
     AppScreen.offline => titleOffline,
     AppScreen.nearby => titleNearby,
     AppScreen.history => titleHistory,

@@ -7,6 +7,7 @@ import 'package:game_night/app/player_looks.dart';
 import 'package:game_night/app/refresh.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/waiting.dart';
+import 'package:game_night/features/daily/daily_card.dart';
 import 'package:game_night/features/home/home_friends.dart';
 import 'package:game_night/features/home/home_news.dart';
 import 'package:game_night/features/home/join_sheet.dart';
@@ -178,6 +179,7 @@ class _Sections extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       for (final section in const [
+        HomeDailyShot(),
         HomeNews(),
         _LiveNumbers(),
         OngoingCards(),

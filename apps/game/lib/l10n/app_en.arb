@@ -7611,5 +7611,213 @@
   "trnName39": "End of the board",
   "trnHint39": "The queen and three white ones. Clear two white ones first, and keep the last one as her cover.",
   "trnName310": "The whole board",
-  "trnHint310": "The queen in the middle and four white ones, as at the end of a real game. Plan which white one covers her before you shoot."
+  "trnHint310": "The queen in the middle and four white ones, as at the end of a real game. Plan which white one covers her before you shoot.",
+  "titleDaily": "Daily Shot",
+  "dlyName": "Daily Shot #{n}",
+  "@dlyName": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyEasy": "Easy",
+  "dlyMedium": "Medium",
+  "dlyHard": "Hard",
+  "dlyHardest": "Hardest of the week",
+  "dlyWhites": "{n, plural, one{Get the white piece in} other{Get all {n} white pieces in}}",
+  "@dlyWhites": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dlyWithQueen": "{n, plural, one{Get the queen and the white piece in} other{Get the queen and {n} white pieces in}}",
+  "@dlyWithQueen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dlyHint": "Only the white ones count. A black one in a pocket sets the board up again.",
+  "dlyHintQueen": "The queen needs a white one in the same shot or right after her.",
+  "dlyRules": "The same shot for everyone. You have three tries, and the best one counts.",
+  "dlyPays": "Solving it pays {coins}",
+  "@dlyPays": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyPlay": "Play today's shot",
+  "dlyGoOn": "Go on with your try",
+  "dlyTryOf": "Try {n} of {most}",
+  "@dlyTryOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyTriesLeft": "{n, plural, =0{No tries left today} one{1 try left} other{{n} tries left}}",
+  "@dlyTriesLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dlyTriesMore": "{n, plural, one{You have 1 more try} other{You have {n} more tries}}",
+  "@dlyTriesMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dlyLastOut": "That was your last try. The answer is here tomorrow",
+  "dlyBeat": "{n, plural, one{1 try left to do it in fewer shots} other{{n} tries left to do it in fewer shots}}",
+  "@dlyBeat": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dlyBest": "{n, plural, one{Best: 1 shot} other{Best: {n} shots}}",
+  "@dlyBest": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dlyDone": "{n, plural, one{Solved in 1 shot, on try {attempt}} other{Solved in {n} shots, on try {attempt}}}",
+  "@dlyDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "attempt": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyMissed": "Not this time",
+  "dlyMissedNote": "All three tries are used. The answer is here tomorrow.",
+  "dlyNext": "New shot in {time}",
+  "@dlyNext": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyOver": "Start over",
+  "dlyOverTitle": "Start this try over?",
+  "dlyOverBody": "It counts as one of your three tries today.",
+  "dlyKeep": "Keep playing",
+  "dlyToBoard": "See the board",
+  "dlyStreak": "{n, plural, =0{Seven days in a row} one{1 day in a row} other{{n} days in a row}}",
+  "@dlyStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dlyStreakLeft": "{n, plural, one{Solve 1 more day in a row for {coins} extra coins} other{Solve {n} more days in a row for {coins} extra coins}}",
+  "@dlyStreakLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyStreakPlain": "Solve the shot every day to keep it going",
+  "dlyWeekDone": "A whole week! You got {coins} extra coins",
+  "@dlyWeekDone": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyBoard": "Today's board",
+  "dlyPlayers": "{n, plural, one{1 player has tried it} other{{n} players have tried it}}",
+  "@dlyPlayers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dlyNobody": "Nobody has solved it yet. Be the first!",
+  "dlyFriendsNone": "None of your friends has solved it yet.",
+  "dlyGuest": "Save your account so that friends can see you on the board.",
+  "dlyNotOn": "Solve today's shot to be on the board.",
+  "dlyOnTry": "On try {n}",
+  "@dlyOnTry": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyShots": "shots",
+  "dlyShareSolved": "{name}\n{stars} {result}\nCan you beat me? {link}",
+  "@dlyShareSolved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyShareMissed": "{name}\nIt beat me today. Can you solve it? {link}",
+  "@dlyShareMissed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "dlyYesterday": "Yesterday's answer",
+  "dlyYesterdayNote": "See how it goes in",
+  "dlyAnswerHint": "Tap Show me to see how it goes in, or try it yourself. Nothing counts any more.",
+  "dlyReminder": "Daily reminder",
+  "dlyReminderNote": "One message at 6 PM Pakistan time, only on days you haven't played.",
+  "dlyNone": "There is no shot today. Come back tomorrow.",
+  "dlyWaits": "Your result is sent as soon as you are back online. It counts until midnight.",
+  "dlyPaid": "Daily Shot solved!",
+  "dlyPaidWeek": "Seven days in a row!",
+  "dlyCardNew": "New every day, three tries",
+  "dlyWelcomeTitle": "Today's Daily Shot",
+  "dlyWelcomeBody": "One carrom shot a day, the same for everyone. You have three tries. Can you beat your friend?",
+  "dlyPlayNow": "Play now",
+  "dlyHaveAccount": "I have an account",
+  "noticeDailyShot": "Today's Daily Shot is waiting",
+  "noticeDailyShotBody": "Three tries, and it changes at midnight.",
+  "whyShot": "Daily Shot",
+  "whyShotWeek": "Seven Daily Shots in a row"
 }

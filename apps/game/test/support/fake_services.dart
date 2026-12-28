@@ -9,6 +9,7 @@ import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_nearby/testing.dart';
 
 import 'fake_clubs.dart';
+import 'fake_daily_shot.dart';
 import 'fake_friends.dart';
 import 'fake_home_widgets.dart';
 import 'fake_kept.dart';
@@ -25,6 +26,7 @@ import 'fake_voice.dart';
 import 'fake_weekly_cups.dart';
 
 export 'fake_clubs.dart';
+export 'fake_daily_shot.dart';
 export 'fake_friends.dart';
 export 'fake_home_widgets.dart';
 export 'fake_kept.dart';
@@ -581,6 +583,7 @@ final class FakeServices {
   final profile = FakeProfile();
   final progress = FakeProgress();
   final training = FakeTraining();
+  final dailyShot = FakeDailyShot();
   final friends = FakeFriends();
   final notifications = FakeNotifications();
   final rewards = FakeRewards();
@@ -634,6 +637,7 @@ final class FakeServices {
     profile: profile,
     progress: progress,
     training: training,
+    dailyShot: dailyShot,
     history: history,
     friends: friends,
     notifications: notifications,

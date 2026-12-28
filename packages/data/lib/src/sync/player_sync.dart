@@ -4,6 +4,7 @@ import 'package:gn_data/src/economy/supabase_rewards_repository.dart';
 import 'package:gn_data/src/economy/supabase_store_repository.dart';
 import 'package:gn_data/src/history/supabase_history_repository.dart';
 import 'package:gn_data/src/profile/supabase_profile_repository.dart';
+import 'package:gn_data/src/progress/supabase_daily_shot_repository.dart';
 import 'package:gn_data/src/progress/supabase_progress_repository.dart';
 import 'package:gn_data/src/progress/supabase_training_repository.dart';
 import 'package:gn_data/src/remote/backend.dart';
@@ -77,6 +78,7 @@ final class PlayerSync {
       job('activity_list', rewards.activities()),
       job('my_calendar', rewards.calendar()),
       job('my_training', SupabaseTrainingRepository(_backend).mine(), seldom),
+      job('daily_shot', SupabaseDailyShotRepository(_backend).mine()),
       job('my_ranked', SupabaseSeasonsRepository(_backend).current()),
       job('club_card', SupabaseClubsRepository(_backend).club()),
       job('watch_setting', profiles.friendsCanWatch(), seldom),

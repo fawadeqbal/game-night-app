@@ -4,6 +4,7 @@ import 'package:gn_widgetbook/use_cases/carrom.dart';
 import 'package:gn_widgetbook/use_cases/celebrations.dart';
 import 'package:gn_widgetbook/use_cases/chips.dart';
 import 'package:gn_widgetbook/use_cases/clubs.dart';
+import 'package:gn_widgetbook/use_cases/daily.dart';
 import 'package:gn_widgetbook/use_cases/game.dart';
 import 'package:gn_widgetbook/use_cases/history.dart';
 import 'package:gn_widgetbook/use_cases/home.dart';
@@ -114,6 +115,7 @@ final List<CatalogEntry> catalogEntries = [
     lessonPartsUseCase,
     height: 440,
   ),
+  const CatalogEntry('Home', 'Shot card', shotCardUseCase, height: 260),
   const CatalogEntry('Game', 'HintPill', hintPillUseCase, height: 180),
   const CatalogEntry('Game', 'QuestionBar', questionBarUseCase, height: 120),
   const CatalogEntry('Game', 'Game scenes', gameScenesUseCase, height: 680),
