@@ -227,7 +227,8 @@ void playerContracts() {
     expect(today.pieces, lesson.pieces);
     expect(before.ends!.isAfter(DateTime.now()), isTrue);
     expect(before.last!.answer, hasLength(1));
-    expect((before.tries, before.best), (isEmpty, isNull));
+    expect(before.tries, isEmpty);
+    expect(before.best, isNull);
 
     // One that solves nothing, then the answer, which the server plays again.
     final answer = [for (final shot in lesson.answer) shot.toMap()];
