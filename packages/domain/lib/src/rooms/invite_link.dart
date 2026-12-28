@@ -58,6 +58,10 @@ abstract final class InviteLink {
   static String referralCodeIn(String text) =>
       _referral.firstMatch(text)?[1] ?? text;
 
+  /// The shot of the day. Straight into the game, where someone new can play
+  /// it at once.
+  static const dailyShot = 'https://gamenight.fawadiqbal.dev/#/shot';
+
   /// The scorecard of a finished game.
   static String game(String id) => '$site/game/$id/';
 }

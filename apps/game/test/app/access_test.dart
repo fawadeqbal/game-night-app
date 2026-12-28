@@ -33,6 +33,8 @@ void main() {
     ).copyWith(challenges: sampleChallenges, nextRewardDay: 3, luckyLeft: 3);
     fakes.rewards.kept.value = sampleInviteActivities;
     fakes.rewards.month.value = sampleCalendar;
+    fakes.dailyShot.kept.value = sampleDaily();
+    fakes.dailyShot.keptBoard.value = sampleDailyBoard;
   });
 
   Future<void> check(WidgetTester tester) async {
@@ -48,6 +50,9 @@ void main() {
     '/cpu/double_six',
     '/cpu/carrom',
     '/training/carrom-1-08',
+    '/shot',
+    '/shot/play',
+    '/shot/answer',
     '/offline/kat',
   ];
 

@@ -25,6 +25,10 @@ class LessonScreen extends ConsumerWidget {
 
   final String id;
 
+  /// How far ahead the line of the shot is drawn, by stage: all the way for a
+  /// beginner, then a part of it, and at last hardly any.
+  static const _aimReach = <int, double>{2: 360, 3: 120};
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
@@ -82,7 +86,15 @@ class LessonScreen extends ConsumerWidget {
                 ),
             ],
           ),
-          board: LessonBoard(play, table: table),
+          board: LessonBoard(
+            play,
+            table: table,
+            round: words.trnChallengeNumber('${lesson.place}'),
+            outNote: words.trnOutNote,
+            onShoot: session.shoot,
+            onLand: session.land,
+            aimReach: _aimReach[lesson.stage],
+          ),
           hud: isOver
               ? GameHud.whole(_After(play))
               : GameHud(

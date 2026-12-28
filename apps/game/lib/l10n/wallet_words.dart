@@ -58,6 +58,7 @@ extension WalletWords on AppLocalizations {
       'lucky' => ('🍀', whyLucky),
       'activity' => ('🎯', whyActivity),
       'training' => ('🎓', whyTraining),
+      'shot' => ('🎯', first == 'week' ? whyShotWeek : whyShot),
       'shop' => ('🛒', whyShop),
       'gift' => ('🎁', whyGift),
       'reroll' => ('🎲', _of(whyReroll, first)),

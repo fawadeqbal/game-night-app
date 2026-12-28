@@ -20,6 +20,7 @@ export 'src/nearby/nearby_radio.dart';
 export 'src/nearby/radio_transport.dart';
 export 'src/nearby/wifi_transport.dart';
 export 'src/profile/supabase_profile_repository.dart';
+export 'src/progress/supabase_daily_shot_repository.dart';
 export 'src/progress/supabase_progress_repository.dart';
 export 'src/progress/supabase_training_repository.dart';
 export 'src/remote/backend.dart';

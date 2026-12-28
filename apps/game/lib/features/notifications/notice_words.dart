@@ -50,6 +50,10 @@ extension NoticeWords on AppLocalizations {
         body: _worth(line.data) ?? noticeClaimInStash,
       ),
       ('daily', _, _) => (title: noticeDaily, body: noticeDailyBody),
+      ('daily_shot', _, _) => (
+        title: noticeDailyShot,
+        body: noticeDailyShotBody,
+      ),
       ('season_place', _, _) => (
         title: noticeSeasonOver,
         body: noticeSeasonPlace(

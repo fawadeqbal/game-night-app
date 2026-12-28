@@ -70,7 +70,22 @@ final class LessonPlay {
   /// The try is over without all of them in.
   bool get isOut => _isStill && !isSolved && shotsLeft <= 0;
   bool get canShoot => _isStill && !isSolved && !isOut;
-  bool get canBeShown => misses >= missesToShow && !isDemo;
+  bool get canBeShown =>
+      misses >= missesToShow && !isDemo && lesson.answer.isNotEmpty;
+
+  /// With [shot] running over the board.
+  LessonPlay after(CarromShot shot) {
+    final event = CarromLesson.play(board, shot, isQueenOpen: isQueenOpen);
+    return LessonPlay(
+      lesson: lesson,
+      board: board,
+      isQueenOpen: isQueenOpen,
+      round: round,
+      shots: [...shots, shot],
+      misses: event.verdict.shootsAgain ? misses : misses + 1,
+      event: event,
+    );
+  }
 
   /// The same for the board of a real game, with [me] as the only player.
   PlayTable tableFor(Account me, DateTime at) {
@@ -103,39 +118,9 @@ final class LessonPlay {
 final lessonPlayProvider = NotifierProvider.autoDispose
     .family<LessonSession, LessonPlay, String>(LessonSession.new);
 
-/// Plays one challenge. This phone is the referee, and the server plays the
-/// shots again before it counts them.
-final class LessonSession extends Notifier<LessonPlay> {
-  LessonSession(this.id);
-
-  final String id;
-
-  @override
-  LessonPlay build() {
-    final lesson = CarromLessons.byId(id)!;
-    return LessonPlay(lesson: lesson, board: lesson.pieces);
-  }
-
-  void shoot(CarromShot shot) {
-    if (!state.canShoot) return;
-    final LessonPlay(:lesson, :board, :isQueenOpen, :round, :misses) = state;
-    final event = CarromLesson.play(board, shot, isQueenOpen: isQueenOpen);
-    final shots = [...state.shots, shot];
-    // Kept before it is shown, so closing the app doesn't lose it.
-    if (CarromLesson.isSolvedBy(event)) {
-      ref.read(trainingSolutionsProvider.notifier).add(lesson, shots);
-    }
-    state = LessonPlay(
-      lesson: lesson,
-      board: board,
-      isQueenOpen: isQueenOpen,
-      round: round,
-      shots: shots,
-      misses: event.verdict.shootsAgain ? misses : misses + 1,
-      event: event,
-    );
-  }
-
+/// What any board with a challenge does: it shows shots to their end, and how
+/// it is done.
+mixin LessonShow on Notifier<LessonPlay> {
   /// The shot on the board was seen to its end.
   void land() {
     final LessonPlay(:lesson, :event, :round, :misses, :demo) = state;
@@ -164,7 +149,7 @@ final class LessonSession extends Notifier<LessonPlay> {
     misses: state.misses,
   );
 
-  /// Plays the answer from the start, and then it is the player's turn.
+  /// Plays the answer from the start, and then the board is as it was.
   void showAnswer() => _show(0, state.lesson.pieces, state.round + 1);
 
   void _show(
@@ -185,4 +170,30 @@ final class LessonSession extends Notifier<LessonPlay> {
       isQueenOpen: isQueenOpen,
     ),
   );
+}
+
+/// Plays one challenge. This phone is the referee, and the server plays the
+/// shots again before it counts them.
+final class LessonSession extends Notifier<LessonPlay> with LessonShow {
+  LessonSession(this.id);
+
+  final String id;
+
+  @override
+  LessonPlay build() {
+    final lesson = CarromLessons.byId(id)!;
+    return LessonPlay(lesson: lesson, board: lesson.pieces);
+  }
+
+  void shoot(CarromShot shot) {
+    if (!state.canShoot) return;
+    final next = state.after(shot);
+    // Kept before it is shown, so closing the app doesn't lose it.
+    if (CarromLesson.isSolvedBy(next.event!)) {
+      ref
+          .read(trainingSolutionsProvider.notifier)
+          .add(next.lesson, next.shots);
+    }
+    state = next;
+  }
 }

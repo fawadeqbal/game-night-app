@@ -10,6 +10,7 @@ import 'package:game_night/features/calendar/calendar_screen.dart';
 import 'package:game_night/features/clubs/club_screen.dart';
 import 'package:game_night/features/clubs/clubs_screen.dart';
 import 'package:game_night/features/clubs/join_club_screen.dart';
+import 'package:game_night/features/daily/daily_gate.dart';
 import 'package:game_night/features/friends/add_friend_screen.dart';
 import 'package:game_night/features/friends/friends_screen.dart';
 import 'package:game_night/features/history/history_screen.dart';
@@ -105,6 +106,7 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.newRoom => NewRoomGate(widget.argument),
     AppScreen.cpu => LocalGate(LocalMode.computer, widget.argument),
     AppScreen.training => TrainingGate(widget.argument),
+    AppScreen.dailyShot => DailyGate(widget.argument),
     AppScreen.offline => LocalGate(LocalMode.onePhone, widget.argument),
     AppScreen.nearby => NearbyGate(widget.argument),
     AppScreen.quick => QuickGate(widget.argument),

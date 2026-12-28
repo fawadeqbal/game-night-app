@@ -200,6 +200,67 @@ void playerContracts() {
     );
   });
 
+  test('the Daily Shot', () async {
+    final lesson = CarromLessons.all.first;
+    // Its shots are loaded by hand, so a new stack has none.
+    String at(int days) => DateTime.now()
+        .toUtc()
+        .add(Duration(hours: 5, days: days))
+        .toIso8601String()
+        .substring(0, 10);
+    for (final day in [at(-1), at(0), at(1)]) {
+      if (await Stack.admin('GET', '/rest/v1/daily_shots?day=eq.$day') ==
+          '[]') {
+        await Stack.admin('POST', '/rest/v1/daily_shots', {
+          'day': day,
+          'pieces': [
+            for (final piece in lesson.pieces) [piece.id, piece.x, piece.y],
+          ],
+          'par': 1,
+          'answer': [for (final shot in lesson.answer) shot.toMap()],
+        });
+      }
+    }
+
+    final before = (await sara.dailyShot.mine().load()).value;
+    final today = before.today!;
+    expect(today.pieces, lesson.pieces);
+    expect(before.ends!.isAfter(DateTime.now()), isTrue);
+    expect(before.last!.answer, hasLength(1));
+    expect((before.tries, before.best), (isEmpty, isNull));
+
+    // One that solves nothing, then the answer, which the server plays again.
+    final answer = [for (final shot in lesson.answer) shot.toMap()];
+    expect(
+      (await sara.dailyShot.save(today.day, [
+        {...answer.single, 'vy': -300.0},
+      ])).value,
+      (coins: 0, bonus: 0),
+    );
+    expect((await sara.dailyShot.save(today.day, answer)).value, (
+      coins: before.coins,
+      bonus: 0,
+    ));
+    expect((await sara.dailyShot.save(today.day, answer)).value, (
+      coins: 0,
+      bonus: 0,
+    ), reason: 'a day pays once');
+    final after = (await sara.dailyShot.mine().load()).value;
+    expect(after.tries, [(shots: 1, stars: 0), (shots: 1, stars: 3)]);
+    expect((after.best!.attempt, after.best!.stars, after.streak), (2, 3, 1));
+
+    final board = (await sara.dailyShot.board(today.day).load()).value;
+    expect(board.friends.single.userId, sara.id);
+    expect(board.everyone.map((row) => row.userId), contains(sara.id));
+
+    expect((await sara.dailyShot.remind(isOn: false)).isOk, isTrue);
+    expect((await sara.dailyShot.mine().load()).value.hasReminder, isFalse);
+    expect(
+      (await sara.dailyShot.save('2026-01-01', answer)).failure,
+      isA<RuleFailure>(),
+    );
+  });
+
   test('stash, activities, calendar and invites', () async {
     final activities = (await ali.rewards.activities().load()).value;
     expect(activities.all, isNotEmpty);
