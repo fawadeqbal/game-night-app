@@ -1,0 +1,144 @@
+Resolving dependencies in `/home/runner/work/game-night-app/game-night-app`...
+Downloading packages...
+  accessibility_tools 2.8.0 (3.0.0 available)
+  archive 4.7.1 (4.8.3 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  gotrue 2.27.3 (2.27.4 available)
+  image 4.13.1 (4.15.1 available)
+  image_picker_android 0.8.13+25 (0.8.13+26 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  petitparser 7.3.0 (7.4.0 available)
+  sqlite3 3.9.3 (3.9.4 available)
+  supabase 2.16.6 (2.16.7 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+  xml 7.2.0 (7.4.0 available)
+Got dependencies in `/home/runner/work/game-night-app/game-night-app`!
+14 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+::group::✅ Passing tests
+✅ looks the training (base)
+✅ looks a challenge (base)
+✅ looks solved (base)
+✅ looks the training (dark)
+✅ looks a challenge (dark)
+✅ looks solved (dark)
+✅ looks the training (small)
+✅ looks a challenge (small)
+✅ looks solved (small)
+✅ looks the training (large)
+✅ looks a challenge (large)
+✅ looks solved (large)
+✅ looks the training (royal)
+✅ looks a challenge (royal)
+✅ looks solved (royal)
+✅ looks the training (arcade)
+✅ looks a challenge (arcade)
+✅ looks solved (arcade)
+✅ looks /training in Urdu
+✅ looks /training/carrom-1-05 in Urdu
+✅ the shots a player lines up solve carrom-1-01
+✅ the shots a player lines up solve carrom-1-02
+✅ the shots a player lines up solve carrom-1-03
+✅ the shots a player lines up solve carrom-1-04
+✅ the shots a player lines up solve carrom-1-05
+✅ the shots a player lines up solve carrom-1-06
+✅ the shots a player lines up solve carrom-1-07
+✅ the shots a player lines up solve carrom-1-08
+✅ the shots a player lines up solve carrom-1-09
+✅ the shots a player lines up solve carrom-1-10
+✅ one more shot is one star less, and the board plays on
+✅ after three misses the right shot can be seen
+✅ a black piece in a pocket sets the board up again
+✅ the last one of a stage brings its prize
+::endgroup::
+::group::❌ without a connection the stars wait on the phone (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "30/30": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart:250:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart line 250
+The test description was:
+  without a connection the stars wait on the phone
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: without a connection the stars wait on the phone
+
+::endgroup::
+::group::✅ Passing tests
+✅ what a closed app had not sent goes out at the next start
+✅ shots the server refuses are not sent again
+✅ a prize that was paid says so
+::endgroup::
+::group::❌ before the first game a new player is offered the first challenge once (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "New to Carrom?": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart:296:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart line 296
+The test description was:
+  a new player is offered the first challenge once
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: a new player is offered the first challenge once
+
+::endgroup::
+::group::❌ before the first game and can start the game all the same (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+The finder "Found 0 widgets with text "Start the game": []" (used in a call to "tap()") could not
+find any matching widgets.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart:312:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  and can start the game all the same
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: and can start the game all the same
+
+::endgroup::
+::group::✅ Passing tests
+✅ before the first game someone who has trained is not asked
+::endgroup::
+
+::error::38 tests passed, 3 failed.
