@@ -1,0 +1,458 @@
+563:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks home (base) (failed)
+564-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+565-The following TestFailure was thrown running a test:
+566-Expected: one widget whose rasterized image matches golden image "goldens/base_home.png"
+567-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+568-            ScreenShot,
+569-          ]>
+570-   Which: Could not be compared against non-existent file: "goldens/base_home.png"
+571-
+572-When the exception was thrown, this was the stack:
+573-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+574-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+575-<asynchronous suspension>
+576-<asynchronous suspension>
+577-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+578-<asynchronous suspension>
+579-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:101:9)
+580-<asynchronous suspension>
+581-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+582-<asynchronous suspension>
+583-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+584-<asynchronous suspension>
+585-<asynchronous suspension>
+586-(elided 5 frames from package:stack_trace)
+587-
+588-The test description was:
+--
+599:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks the page (base) (failed)
+600-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+601-The following TestFailure was thrown running a test:
+602-Expected: one widget whose rasterized image matches golden image "goldens/base_page.png"
+603-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+604-            ScreenShot,
+605-          ]>
+606-   Which: Could not be compared against non-existent file: "goldens/base_page.png"
+607-
+608-When the exception was thrown, this was the stack:
+609-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+610-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+611-<asynchronous suspension>
+612-<asynchronous suspension>
+613-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+614-<asynchronous suspension>
+615-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:106:9)
+616-<asynchronous suspension>
+617-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+618-<asynchronous suspension>
+619-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+620-<asynchronous suspension>
+621-<asynchronous suspension>
+622-(elided 5 frames from package:stack_trace)
+623-
+624-The test description was:
+--
+636:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks solved (base) (failed)
+637-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+638-The following TestFailure was thrown running a test:
+639-Expected: one widget whose rasterized image matches golden image "goldens/base_solved.png"
+640-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+641-            ScreenShot,
+642-          ]>
+643-   Which: Could not be compared against non-existent file: "goldens/base_solved.png"
+644-
+645-When the exception was thrown, this was the stack:
+646-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+647-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+648-<asynchronous suspension>
+649-<asynchronous suspension>
+650-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+651-<asynchronous suspension>
+652-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:116:9)
+653-<asynchronous suspension>
+654-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+655-<asynchronous suspension>
+656-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+657-<asynchronous suspension>
+658-<asynchronous suspension>
+659-(elided 5 frames from package:stack_trace)
+660-
+661-The test description was:
+--
+672:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks a try (base) (failed)
+673-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+674-The following TestFailure was thrown running a test:
+675-Expected: one widget whose rasterized image matches golden image "goldens/base_play.png"
+676-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+677-            ScreenShot,
+678-          ]>
+679-   Which: Could not be compared against non-existent file: "goldens/base_play.png"
+680-
+681-When the exception was thrown, this was the stack:
+682-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+683-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+684-<asynchronous suspension>
+685-<asynchronous suspension>
+686-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+687-<asynchronous suspension>
+688-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:121:9)
+689-<asynchronous suspension>
+690-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+691-<asynchronous suspension>
+692-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+693-<asynchronous suspension>
+694-<asynchronous suspension>
+695-(elided 5 frames from package:stack_trace)
+696-
+697-The test description was:
+--
+707:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks home (dark) (failed)
+708-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+709-The following TestFailure was thrown running a test:
+710-Expected: one widget whose rasterized image matches golden image "goldens/dark_home.png"
+711-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+712-            ScreenShot,
+713-          ]>
+714-   Which: Could not be compared against non-existent file: "goldens/dark_home.png"
+715-
+716-When the exception was thrown, this was the stack:
+717-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+718-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+719-<asynchronous suspension>
+720-<asynchronous suspension>
+721-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+722-<asynchronous suspension>
+723-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:101:9)
+724-<asynchronous suspension>
+725-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+726-<asynchronous suspension>
+727-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+728-<asynchronous suspension>
+729-<asynchronous suspension>
+730-(elided 5 frames from package:stack_trace)
+731-
+732-The test description was:
+--
+744:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks the page (dark) (failed)
+745-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+746-The following TestFailure was thrown running a test:
+747-Expected: one widget whose rasterized image matches golden image "goldens/dark_page.png"
+748-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+749-            ScreenShot,
+750-          ]>
+751-   Which: Could not be compared against non-existent file: "goldens/dark_page.png"
+752-
+753-When the exception was thrown, this was the stack:
+754-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+755-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+756-<asynchronous suspension>
+757-<asynchronous suspension>
+758-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+759-<asynchronous suspension>
+760-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:106:9)
+761-<asynchronous suspension>
+762-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+763-<asynchronous suspension>
+764-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+765-<asynchronous suspension>
+766-<asynchronous suspension>
+767-(elided 5 frames from package:stack_trace)
+768-
+769-The test description was:
+--
+776:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks solved (dark) (failed)
+777-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+778-The following TestFailure was thrown running a test:
+779-Expected: one widget whose rasterized image matches golden image "goldens/dark_solved.png"
+780-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+781-            ScreenShot,
+782-          ]>
+783-   Which: Could not be compared against non-existent file: "goldens/dark_solved.png"
+784-
+785-When the exception was thrown, this was the stack:
+786-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+787-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+788-<asynchronous suspension>
+789-<asynchronous suspension>
+790-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+791-<asynchronous suspension>
+792-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:116:9)
+793-<asynchronous suspension>
+794-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+795-<asynchronous suspension>
+796-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+797-<asynchronous suspension>
+798-<asynchronous suspension>
+799-(elided 5 frames from package:stack_trace)
+800-
+801-The test description was:
+--
+808:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks a try (dark) (failed)
+809-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+810-The following TestFailure was thrown running a test:
+811-Expected: one widget whose rasterized image matches golden image "goldens/dark_play.png"
+812-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+813-            ScreenShot,
+814-          ]>
+815-   Which: Could not be compared against non-existent file: "goldens/dark_play.png"
+816-
+817-When the exception was thrown, this was the stack:
+818-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+819-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+820-<asynchronous suspension>
+821-<asynchronous suspension>
+822-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+823-<asynchronous suspension>
+824-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:121:9)
+825-<asynchronous suspension>
+826-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+827-<asynchronous suspension>
+828-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+829-<asynchronous suspension>
+830-<asynchronous suspension>
+831-(elided 5 frames from package:stack_trace)
+832-
+833-The test description was:
+--
+840:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks home (small) (failed)
+841-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+842-The following TestFailure was thrown running a test:
+843-Expected: one widget whose rasterized image matches golden image "goldens/small_home.png"
+844-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+845-            ScreenShot,
+846-          ]>
+847-   Which: Could not be compared against non-existent file: "goldens/small_home.png"
+848-
+849-When the exception was thrown, this was the stack:
+850-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+851-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+852-<asynchronous suspension>
+853-<asynchronous suspension>
+854-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+855-<asynchronous suspension>
+856-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:101:9)
+857-<asynchronous suspension>
+858-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+859-<asynchronous suspension>
+860-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+861-<asynchronous suspension>
+862-<asynchronous suspension>
+863-(elided 5 frames from package:stack_trace)
+864-
+865-The test description was:
+--
+872:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks the page (small) (failed)
+873-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+874-The following TestFailure was thrown running a test:
+875-Expected: one widget whose rasterized image matches golden image "goldens/small_page.png"
+876-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+877-            ScreenShot,
+878-          ]>
+879-   Which: Could not be compared against non-existent file: "goldens/small_page.png"
+880-
+881-When the exception was thrown, this was the stack:
+882-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+883-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+884-<asynchronous suspension>
+885-<asynchronous suspension>
+886-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+887-<asynchronous suspension>
+888-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:106:9)
+889-<asynchronous suspension>
+890-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+891-<asynchronous suspension>
+892-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+893-<asynchronous suspension>
+894-<asynchronous suspension>
+895-(elided 5 frames from package:stack_trace)
+896-
+897-The test description was:
+--
+908:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks solved (small) (failed)
+909-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+910-The following TestFailure was thrown running a test:
+911-Expected: one widget whose rasterized image matches golden image "goldens/small_solved.png"
+912-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+913-            ScreenShot,
+914-          ]>
+915-   Which: Could not be compared against non-existent file: "goldens/small_solved.png"
+916-
+917-When the exception was thrown, this was the stack:
+918-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+919-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+920-<asynchronous suspension>
+921-<asynchronous suspension>
+922-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+923-<asynchronous suspension>
+924-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:116:9)
+925-<asynchronous suspension>
+926-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+927-<asynchronous suspension>
+928-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+929-<asynchronous suspension>
+930-<asynchronous suspension>
+931-(elided 5 frames from package:stack_trace)
+932-
+933-The test description was:
+--
+944:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks a try (small) (failed)
+945-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+946-The following TestFailure was thrown running a test:
+947-Expected: one widget whose rasterized image matches golden image "goldens/small_play.png"
+948-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+949-            ScreenShot,
+950-          ]>
+951-   Which: Could not be compared against non-existent file: "goldens/small_play.png"
+952-
+953-When the exception was thrown, this was the stack:
+954-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+955-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+956-<asynchronous suspension>
+957-<asynchronous suspension>
+958-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+959-<asynchronous suspension>
+960-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:121:9)
+961-<asynchronous suspension>
+962-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+963-<asynchronous suspension>
+964-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+965-<asynchronous suspension>
+966-<asynchronous suspension>
+967-(elided 5 frames from package:stack_trace)
+968-
+969-The test description was:
+--
+979:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks home (large) (failed)
+980-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+981-The following TestFailure was thrown running a test:
+982-Expected: one widget whose rasterized image matches golden image "goldens/large_home.png"
+983-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+984-            ScreenShot,
+985-          ]>
+986-   Which: Could not be compared against non-existent file: "goldens/large_home.png"
+987-
+988-When the exception was thrown, this was the stack:
+989-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+990-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+991-<asynchronous suspension>
+992-<asynchronous suspension>
+993-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+994-<asynchronous suspension>
+995-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:101:9)
+996-<asynchronous suspension>
+997-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+998-<asynchronous suspension>
+999-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+1000-<asynchronous suspension>
+1001-<asynchronous suspension>
+1002-(elided 5 frames from package:stack_trace)
+1003-
+1004-The test description was:
+--
+1016:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks the page (large) (failed)
+1017-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+1018-The following TestFailure was thrown running a test:
+1019-Expected: one widget whose rasterized image matches golden image "goldens/large_page.png"
+1020-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+1021-            ScreenShot,
+1022-          ]>
+1023-   Which: Could not be compared against non-existent file: "goldens/large_page.png"
+1024-
+1025-When the exception was thrown, this was the stack:
+1026-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+1027-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+1028-<asynchronous suspension>
+1029-<asynchronous suspension>
+1030-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+1031-<asynchronous suspension>
+1032-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:106:9)
+1033-<asynchronous suspension>
+1034-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+1035-<asynchronous suspension>
+1036-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+1037-<asynchronous suspension>
+1038-<asynchronous suspension>
+1039-(elided 5 frames from package:stack_trace)
+1040-
+1041-The test description was:
+--
+1052:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks solved (large) (failed)
+1053-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+1054-The following TestFailure was thrown running a test:
+1055-Expected: one widget whose rasterized image matches golden image "goldens/large_solved.png"
+1056-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+1057-            ScreenShot,
+1058-          ]>
+1059-   Which: Could not be compared against non-existent file: "goldens/large_solved.png"
+1060-
+1061-When the exception was thrown, this was the stack:
+1062-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+1063-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+1064-<asynchronous suspension>
+1065-<asynchronous suspension>
+1066-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+1067-<asynchronous suspension>
+1068-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:116:9)
+1069-<asynchronous suspension>
+1070-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+1071-<asynchronous suspension>
+1072-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+1073-<asynchronous suspension>
+1074-<asynchronous suspension>
+1075-(elided 5 frames from package:stack_trace)
+1076-
+1077-The test description was:
+--
+1084:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks a try (large) (failed)
+1085-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+1086-The following TestFailure was thrown running a test:
+1087-Expected: one widget whose rasterized image matches golden image "goldens/large_play.png"
+1088-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+1089-            ScreenShot,
+1090-          ]>
+1091-   Which: Could not be compared against non-existent file: "goldens/large_play.png"
+1092-
+1093-When the exception was thrown, this was the stack:
+1094-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+1095-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+1096-<asynchronous suspension>
+1097-<asynchronous suspension>
+1098-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+1099-<asynchronous suspension>
+1100-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:121:9)
+1101-<asynchronous suspension>
+1102-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+1103-<asynchronous suspension>
+1104-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+1105-<asynchronous suspension>
+1106-<asynchronous suspension>
+1107-(elided 5 frames from package:stack_trace)
+1108-
+1109-The test description was:
+--
+1116:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks home (royal) (failed)
+1117-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+1118-The following TestFailure was thrown running a test:
+1119-Expected: one widget whose rasterized image matches golden image "goldens/royal_home.png"
+1120-  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+1121-            ScreenShot,
+1122-          ]>
+1123-   Which: Could not be compared against non-existent file: "goldens/royal_home.png"
+1124-
+1125-When the exception was thrown, this was the stack:
+1126-#0      fail (package:matcher/src/expect/expect.dart:187:31)
+1127-#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+1128-<asynchronous suspension>
+1129-<asynchronous suspension>
+1130-#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+1131-<asynchronous suspension>
+1132-#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:101:9)
+1133-<asynchronous suspension>
+1134-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+1135-<asynchronous suspension>
+1136-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+1137-<asynchronous suspension>
+1138-<asynchronous suspension>
+1139-(elided 5 frames from package:stack_trace)
+1140-
+1141-The test description was:

@@ -1,0 +1,264 @@
+═══════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: solved (small)
+
+::endgroup::
+::group::✅ Passing tests
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: looks like the web settings (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: looks like the web fair dice (dark)
+::endgroup::
+::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks a try (small) (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: one widget whose rasterized image matches golden image "goldens/small_play.png"
+  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+            ScreenShot,
+          ]>
+   Which: Could not be compared against non-existent file: "goldens/small_play.png"
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+<asynchronous suspension>
+<asynchronous suspension>
+#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:121:9)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from package:stack_trace)
+
+The test description was:
+  a try (small)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: a try (small)
+
+::endgroup::
+::group::✅ Passing tests
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: looks like the web settings (large)
+::endgroup::
+::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks home (large) (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: one widget whose rasterized image matches golden image "goldens/large_home.png"
+  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+            ScreenShot,
+          ]>
+   Which: Could not be compared against non-existent file: "goldens/large_home.png"
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+<asynchronous suspension>
+<asynchronous suspension>
+#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:101:9)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from package:stack_trace)
+
+The test description was:
+  home (large)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: home (large)
+
+::endgroup::
+::group::✅ Passing tests
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: looks like the web fair dice (large)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: looks like the web settings (royal)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: looks like the web fair dice (royal)
+::endgroup::
+::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks the page (large) (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: one widget whose rasterized image matches golden image "goldens/large_page.png"
+  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+            ScreenShot,
+          ]>
+   Which: Could not be compared against non-existent file: "goldens/large_page.png"
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+<asynchronous suspension>
+<asynchronous suspension>
+#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:106:9)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from package:stack_trace)
+
+The test description was:
+  the page (large)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: the page (large)
+
+::endgroup::
+::group::✅ Passing tests
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: looks like the web settings (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: looks like the web fair dice (arcade)
+::endgroup::
+::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks solved (large) (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: one widget whose rasterized image matches golden image "goldens/large_solved.png"
+  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+            ScreenShot,
+          ]>
+   Which: Could not be compared against non-existent file: "goldens/large_solved.png"
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+<asynchronous suspension>
+<asynchronous suspension>
+#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:116:9)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from package:stack_trace)
+
+The test description was:
+  solved (large)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: solved (large)
+
+::endgroup::
+::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks a try (large) (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: one widget whose rasterized image matches golden image "goldens/large_play.png"
+  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+            ScreenShot,
+          ]>
+   Which: Could not be compared against non-existent file: "goldens/large_play.png"
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+<asynchronous suspension>
+<asynchronous suspension>
+#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:121:9)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from package:stack_trace)
+
+The test description was:
+  a try (large)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: a try (large)
+
+::endgroup::
+::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart: looks home (royal) (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: one widget whose rasterized image matches golden image "goldens/royal_home.png"
+  Actual: _TypeWidgetFinder:<Found 1 widget with type "ScreenShot": [
+            ScreenShot,
+          ]>
+   Which: Could not be compared against non-existent file: "goldens/royal_home.png"
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+<asynchronous suspension>
+<asynchronous suspension>
+#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#7      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/daily/daily_test.dart:101:9)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from package:stack_trace)
+
+The test description was:
+  home (royal)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: home (royal)
+
+::endgroup::
+::group::✅ Passing tests
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web choosing a game (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web a new room (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web snakes for coins (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/lucky/lucky_test.dart: rolls, keeps two dice, rolls the third and cashes in
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web carrom for coins (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/lucky/lucky_test.dart: at least one die has to roll
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web kat for coins (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web choosing a table (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web rules (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web choosing a game (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web a new room (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web snakes for coins (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web carrom for coins (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web kat for coins (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web choosing a table (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web rules (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the training (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web choosing a game (small)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web a new room (small)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the queen (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/new_room/new_room_test.dart: looks like the web choosing a table (small)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks a challenge (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/rules/how_to_play_test.dart: every game explains itself in both languages
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/rules/how_to_play_test.dart: double six says what this room plays
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks solved (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the training (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the queen (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks a challenge (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks solved (dark)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the training (small)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the queen (small)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks a challenge (small)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks solved (small)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the training (large)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the queen (large)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks a challenge (large)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks solved (large)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the training (royal)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the queen (royal)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks a challenge (royal)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks solved (royal)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the training (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the queen (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks a challenge (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks solved (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/training/training_test.dart: looks the smallest phone with larger text (en)
+::endgroup::
+
+::error::586 tests passed, 17 failed.
+exit 1
