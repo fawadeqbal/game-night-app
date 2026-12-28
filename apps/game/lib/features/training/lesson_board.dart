@@ -33,6 +33,10 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
     with SingleTickerProviderStateMixin {
   static const double _largest = 720;
 
+  /// How far ahead the line of the shot is drawn, by stage: all the way for a
+  /// beginner, then a part of it, and at last hardly any.
+  static const _aimReach = <int, double>{2: 360, 3: 120};
+
   /// A shot is the lesson itself, so it runs with reduced motion too.
   late final _time =
       AnimationController(
@@ -79,7 +83,7 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
     _sounds.hear(film, now, ref.read(cueProvider));
     if (_hasLanded || now < film.landing) return;
     setState(() => _hasLanded = true);
-    if (_play.isDemo || !CarromLesson.isSolved(film.event.stroke.board)) return;
+    if (_play.isDemo || !CarromLesson.isSolvedBy(film.event)) return;
     ref.read(cueProvider)(
       _play.stars == CarromLesson.mostStars ? Cue.win : Cue.great,
     );
@@ -134,6 +138,8 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
                   size: size,
                   showing: film == null ? null : (film: film, time: _time),
                   onShoot: _shoot,
+                  // When it is shown how, all of it is.
+                  aimReach: _play.isDemo ? null : _aimReach[_play.lesson.stage],
                 ),
               ),
               Positioned.fill(
@@ -210,6 +216,9 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
     }
     if (_nudge case final nudge?) {
       return (text: nudge, tone: StatusTone.warning);
+    }
+    if (_play.isQueenOpen) {
+      return (text: words.crmCoverLine, tone: StatusTone.mine);
     }
     if (_play.last case final last? when !_play.canBeShown) {
       return words.lessonStoryOf(last);

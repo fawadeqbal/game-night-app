@@ -28,6 +28,26 @@ extension TrainingWords on AppLocalizations {
         (1, 8) => (trnName18, trnHint18),
         (1, 9) => (trnName19, trnHint19),
         (1, 10) => (trnName110, trnHint110),
+        (2, 1) => (trnName21, trnHint21),
+        (2, 2) => (trnName22, trnHint22),
+        (2, 3) => (trnName23, trnHint23),
+        (2, 4) => (trnName24, trnHint24),
+        (2, 5) => (trnName25, trnHint25),
+        (2, 6) => (trnName26, trnHint26),
+        (2, 7) => (trnName27, trnHint27),
+        (2, 8) => (trnName28, trnHint28),
+        (2, 9) => (trnName29, trnHint29),
+        (2, 10) => (trnName210, trnHint210),
+        (3, 1) => (trnName31, trnHint31),
+        (3, 2) => (trnName32, trnHint32),
+        (3, 3) => (trnName33, trnHint33),
+        (3, 4) => (trnName34, trnHint34),
+        (3, 5) => (trnName35, trnHint35),
+        (3, 6) => (trnName36, trnHint36),
+        (3, 7) => (trnName37, trnHint37),
+        (3, 8) => (trnName38, trnHint38),
+        (3, 9) => (trnName39, trnHint39),
+        (3, 10) => (trnName310, trnHint310),
         _ => throw ArgumentError.value(lesson.id, 'lesson', 'has no words'),
       };
 
@@ -37,6 +57,22 @@ extension TrainingWords on AppLocalizations {
     return switch (verdict.foul) {
       CarromFoul.striker => (text: trnStrikerIn, tone: StatusTone.bad),
       _? => (text: trnBackHit, tone: StatusTone.bad),
+      null when verdict.illegal != null => (
+        text: trnQueenFirst,
+        tone: StatusTone.bad,
+      ),
+      null when verdict.queen == CarromQueen.pend => (
+        text: crmQueenInYou,
+        tone: StatusTone.good,
+      ),
+      null when verdict.queen == CarromQueen.cover => (
+        text: trnCovered,
+        tone: StatusTone.good,
+      ),
+      null when verdict.queen == CarromQueen.back => (
+        text: crmQueenBack,
+        tone: StatusTone.bad,
+      ),
       null when verdict.returned.isNotEmpty => (
         text: trnBlackIn,
         tone: StatusTone.bad,

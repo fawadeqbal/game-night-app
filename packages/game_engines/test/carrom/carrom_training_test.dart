@@ -14,6 +14,18 @@ CarromShot _off(CarromShot shot, double degrees, double power) {
   );
 }
 
+/// Each shot of the answer, with the board it is played on.
+Iterable<({List<CarromPiece> board, bool isQueenOpen, CarromShot shot})>
+_answerOf(CarromLesson lesson) sync* {
+  var (board, isQueenOpen) = (lesson.pieces, false);
+  for (final shot in lesson.answer) {
+    yield (board: board, isQueenOpen: isQueenOpen, shot: shot);
+    final event = CarromLesson.play(board, shot, isQueenOpen: isQueenOpen);
+    board = event.stroke.board;
+    isQueenOpen = CarromLesson.isQueenOpenAfter(event);
+  }
+}
+
 /// The striker leaves the baseline like this and touches nothing.
 const _miss = CarromShot(x: 500, y: 860, vx: 0, vy: -300);
 
@@ -21,10 +33,12 @@ void main() {
   final lessons = CarromLessons.all;
 
   test('ten for a stage, each with a place of its own', () {
-    expect(lessons.map((lesson) => lesson.id).toSet(), hasLength(10));
-    expect(CarromLessons.of(1).map((lesson) => lesson.place), [
-      for (var place = 1; place <= 10; place++) place,
-    ]);
+    expect(lessons.map((lesson) => lesson.id).toSet(), hasLength(30));
+    for (final stage in const [1, 2, 3]) {
+      expect(CarromLessons.of(stage).map((lesson) => lesson.place), [
+        for (var place = 1; place <= 10; place++) place,
+      ]);
+    }
     expect(CarromLessons.byId('carrom-1-03')?.place, 3);
     expect(CarromLessons.byId('carrom-9-03'), isNull);
   });
@@ -58,34 +72,30 @@ void main() {
         expect(lesson.answer, hasLength(lesson.par));
         expect(lesson.starsOf(lesson.answer), CarromLesson.mostStars);
         const engine = CarromEngine();
-        var board = lesson.pieces;
-        for (final shot in lesson.answer) {
-          final state = CarromLesson.stateOf(board);
+        for (final (:board, :isQueenOpen, :shot) in _answerOf(lesson)) {
+          final state = CarromLesson.stateOf(board, isQueenOpen: isQueenOpen);
           expect(engine.allows(state, engine.strokeOf(state, shot)), isTrue);
-          board = CarromLesson.play(board, shot).stroke.board;
         }
       });
 
       test('a hand that shakes a little solves it too', () {
         // Half a degree beside and a twelfth of the bar too much or little,
         // for each shot of it by itself.
-        var board = lesson.pieces;
-        for (final shot in lesson.answer) {
-          final whites = board.length;
+        for (final (:board, :isQueenOpen, :shot) in _answerOf(lesson)) {
           for (final degrees in const [-.5, -.25, .0, .25, .5]) {
             for (final power in const [-.08, .0, .08]) {
               final event = CarromLesson.play(
                 board,
                 _off(shot, degrees, power),
+                isQueenOpen: isQueenOpen,
               );
               expect(
-                event.stroke.board.length,
-                lessThan(whites),
+                event.verdict.shootsAgain,
+                isTrue,
                 reason: '$degrees degrees, $power power',
               );
             }
           }
-          board = CarromLesson.play(board, shot).stroke.board;
         }
       });
     });
@@ -138,5 +148,46 @@ void main() {
         ).verdict.shootsAgain,
     ];
     expect(ways.where((isIn) => isIn).length, lessThan(4));
+  });
+
+  group('the queen', () {
+    final lesson = CarromLessons.byId('carrom-3-04')!;
+    final [queen, cover] = lesson.answer;
+
+    test('needs a white one right after her', () {
+      final first = CarromLesson.play(lesson.pieces, queen);
+      expect(first.verdict.queen, CarromQueen.pend);
+      expect(first.verdict.shootsAgain, isTrue);
+      expect(CarromLesson.isQueenOpenAfter(first), isTrue);
+      final board = first.stroke.board;
+      final second = CarromLesson.play(board, cover, isQueenOpen: true);
+      expect(second.verdict.queen, CarromQueen.cover);
+      expect(CarromLesson.isSolvedBy(second), isTrue);
+    });
+
+    test('comes back to the middle without one', () {
+      final board = CarromLesson.play(lesson.pieces, queen).stroke.board;
+      final missed = CarromLesson.play(board, _miss, isQueenOpen: true);
+      expect(missed.verdict.queen, CarromQueen.back);
+      expect(missed.verdict.returned, [CarromBoard.queen]);
+      expect(missed.stroke.board, [
+        ...board,
+        (id: CarromBoard.queen, x: 500.0, y: 500.0),
+      ]);
+      expect(lesson.starsOf([queen, _miss, cover]), isNull);
+    });
+
+    test('goes before the last white one', () {
+      final early = CarromLesson.play(lesson.pieces, cover);
+      expect(early.verdict.illegal, CarromIllegal.last);
+      expect(early.verdict.shootsAgain, isFalse);
+      expect(early.stroke.board, lesson.pieces);
+      expect(lesson.starsOf([cover, queen, cover]), 2);
+      expect(lesson.starsOf([cover]), isNull);
+    });
+
+    test('is not enough by herself', () {
+      expect(lesson.starsOf([queen]), isNull);
+    });
   });
 }

@@ -52,9 +52,9 @@ class TrainingScreen extends ConsumerWidget {
         children: [
           FeltNote(words.trnAbout),
           for (var stage = 1; stage <= _stages; stage++)
-            CarromLessons.of(stage).isEmpty
-                ? _Coming(stage)
-                : _Stage(stage, training, next: next, onPlay: play),
+            training.isOpen(stage)
+                ? _Stage(stage, training, next: next, onPlay: play)
+                : _Locked(stage, training),
         ],
       ),
     );
@@ -118,21 +118,23 @@ class _Stage extends ConsumerWidget {
   }
 }
 
-/// A stage that isn't made yet.
-class _Coming extends StatelessWidget {
-  const _Coming(this.stage);
+/// A stage that opens with stars from the one before.
+class _Locked extends StatelessWidget {
+  const _Locked(this.stage, this.training);
 
   final int stage;
+  final Training training;
 
   @override
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     final (name, about) = words.stageOf(stage);
+    final (before, _) = words.stageOf(stage - 1);
     return StageCard(
       title: name,
       about: about,
       isLocked: true,
-      prize: Text(words.trnComing),
+      prize: Text(words.trnOpens(training.starsToOpen(stage), before)),
     );
   }
 }

@@ -110,18 +110,26 @@ extension StageProgress on Training {
   bool isDone(int stage) =>
       CarromLessons.of(stage).every((lesson) => stars.containsKey(lesson.id));
 
+  /// How many stars of the stage before it are still missing.
+  int starsToOpen(int stage) => stage == 1
+      ? 0
+      : math.max(0, CarromLessons.starsToOpen - starsIn(stage - 1));
+
+  bool isOpen(int stage) => starsToOpen(stage) == 0;
+
   /// It is done, and the server doesn't know yet.
   bool isOwed(int stage) => isDone(stage) && !paid.containsKey(stage);
 
   /// The first one that isn't solved, or else the first that can be done
-  /// better. Null when there is nothing left to do.
-  CarromLesson? get next =>
-      CarromLessons.all
-          .where((lesson) => !stars.containsKey(lesson.id))
-          .firstOrNull ??
-      CarromLessons.all
-          .where((lesson) => stars[lesson.id]! < CarromLesson.mostStars)
-          .firstOrNull;
+  /// better, of the stages that are open. Null when there is nothing left to
+  /// do.
+  CarromLesson? get next {
+    final open = CarromLessons.all.where((lesson) => isOpen(lesson.stage));
+    return open.where((lesson) => !stars.containsKey(lesson.id)).firstOrNull ??
+        open
+            .where((lesson) => stars[lesson.id]! < CarromLesson.mostStars)
+            .firstOrNull;
+  }
 }
 
 /// A prize that was just paid. The [number] tells two apart.

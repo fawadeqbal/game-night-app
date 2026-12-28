@@ -13,6 +13,7 @@ final class LessonPlay {
   const LessonPlay({
     required this.lesson,
     required this.board,
+    this.isQueenOpen = false,
     this.round = 1,
     this.shots = const [],
     this.misses = 0,
@@ -24,6 +25,7 @@ final class LessonPlay {
   /// The board set up anew.
   LessonPlay.fresh(this.lesson, {required this.round, required this.misses})
     : board = lesson.pieces,
+      isQueenOpen = false,
       shots = const [],
       event = null,
       last = null,
@@ -37,6 +39,9 @@ final class LessonPlay {
   /// Goes up each time the board is set up.
   final int round;
   final List<CarromPiece> board;
+
+  /// The queen went in, and this shot has to cover her.
+  final bool isQueenOpen;
 
   /// The shots of this try.
   final List<CarromShot> shots;
@@ -59,7 +64,8 @@ final class LessonPlay {
   int get shotsLeft => lesson.mostShots - shots.length;
   int get stars => lesson.starsFor(shots.length);
 
-  bool get isSolved => _isStill && CarromLesson.isSolved(board);
+  bool get isSolved =>
+      _isStill && CarromLesson.isSolved(board, isQueenOpen: isQueenOpen);
 
   /// The try is over without all of them in.
   bool get isOut => _isStill && !isSolved && shotsLeft <= 0;
@@ -78,7 +84,11 @@ final class LessonPlay {
     return PlayTable(
       view: PlayView(
         snapshot: const CarromEngine().write(
-          CarromLesson.stateOf(board, from: isDemo ? 0 : shots.length),
+          CarromLesson.stateOf(
+            board,
+            from: isDemo ? 0 : shots.length,
+            isQueenOpen: isQueenOpen,
+          ),
           seats,
         ),
         isLocked: !canShoot,
@@ -108,16 +118,17 @@ final class LessonSession extends Notifier<LessonPlay> {
 
   void shoot(CarromShot shot) {
     if (!state.canShoot) return;
-    final LessonPlay(:lesson, :board, :round, :misses) = state;
-    final event = CarromLesson.play(board, shot);
+    final LessonPlay(:lesson, :board, :isQueenOpen, :round, :misses) = state;
+    final event = CarromLesson.play(board, shot, isQueenOpen: isQueenOpen);
     final shots = [...state.shots, shot];
     // Kept before it is shown, so closing the app doesn't lose it.
-    if (CarromLesson.isSolved(event.stroke.board)) {
+    if (CarromLesson.isSolvedBy(event)) {
       ref.read(trainingSolutionsProvider.notifier).add(lesson, shots);
     }
     state = LessonPlay(
       lesson: lesson,
       board: board,
+      isQueenOpen: isQueenOpen,
       round: round,
       shots: shots,
       misses: event.verdict.shootsAgain ? misses : misses + 1,
@@ -130,14 +141,16 @@ final class LessonSession extends Notifier<LessonPlay> {
     final LessonPlay(:lesson, :event, :round, :misses, :demo) = state;
     if (event == null) return;
     final board = event.stroke.board;
+    final isQueenOpen = CarromLesson.isQueenOpenAfter(event);
     if (demo != null) {
       return demo + 1 < lesson.answer.length
-          ? _show(demo + 1, board, round)
+          ? _show(demo + 1, board, round, isQueenOpen: isQueenOpen)
           : again();
     }
     state = LessonPlay(
       lesson: lesson,
       board: board,
+      isQueenOpen: isQueenOpen,
       round: round,
       shots: state.shots,
       misses: misses,
@@ -154,12 +167,22 @@ final class LessonSession extends Notifier<LessonPlay> {
   /// Plays the answer from the start, and then it is the player's turn.
   void showAnswer() => _show(0, state.lesson.pieces, state.round + 1);
 
-  void _show(int at, List<CarromPiece> board, int round) => state = LessonPlay(
+  void _show(
+    int at,
+    List<CarromPiece> board,
+    int round, {
+    bool isQueenOpen = false,
+  }) => state = LessonPlay(
     lesson: state.lesson,
     board: board,
+    isQueenOpen: isQueenOpen,
     round: round,
     misses: state.misses,
     demo: at,
-    event: CarromLesson.play(board, state.lesson.answer[at]),
+    event: CarromLesson.play(
+      board,
+      state.lesson.answer[at],
+      isQueenOpen: isQueenOpen,
+    ),
   );
 }

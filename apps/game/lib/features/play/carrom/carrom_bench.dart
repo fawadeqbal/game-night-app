@@ -19,6 +19,7 @@ class CarromBench extends ConsumerStatefulWidget {
     required this.size,
     required this.showing,
     required this.onShoot,
+    this.aimReach,
     super.key,
   });
 
@@ -31,6 +32,9 @@ class CarromBench extends ConsumerStatefulWidget {
 
   /// Null when the power bar was pulled too little to shoot.
   final ValueChanged<CarromPose?> onShoot;
+
+  /// How far ahead the line of the shot is drawn. Null shows all of it.
+  final double? aimReach;
 
   @override
   ConsumerState<CarromBench> createState() => _CarromBenchState();
@@ -146,6 +150,7 @@ class _CarromBenchState extends ConsumerState<CarromBench> {
                 team: team,
                 pieces: _state.pieces,
                 pose: pose,
+                aimReach: widget.aimReach,
                 showing: showing,
                 isMyTurn: _table.isMyTurn && showing == null,
                 label: words.crmBoardLabel(
