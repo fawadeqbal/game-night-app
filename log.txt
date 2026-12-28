@@ -1,0 +1,212 @@
+Running build hooks...
+
+::group::✅ Passing tests
+✅ test/backend_config_test.dart: a config without a key is not complete
+✅ test/economy/economy_test.dart: store reads offers, deals and the gift
+✅ test/economy/economy_test.dart: store names a deal the way the server does
+✅ test/economy/economy_test.dart: store buys a look with coins or gems
+✅ test/economy/economy_test.dart: store opens a box with an item, and one with a look
+✅ test/economy/economy_test.dart: store knows what can be bought with what
+✅ test/economy/economy_test.dart: rewards counts finished activities as waiting
+✅ test/economy/economy_test.dart: rewards collecting says what was given
+✅ test/economy/economy_test.dart: rewards reads the calendar with its rare looks
+✅ test/economy/economy_test.dart: rewards gives each side of an invite step its own reward
+✅ test/economy/economy_test.dart: config: features, games and table colours
+✅ test/rooms/play_test.dart: finds a match at a coin table
+✅ test/rooms/play_test.dart: reads how busy tables and games are
+✅ test/rooms/play_test.dart: a roll says which move the phone has seen
+✅ test/rooms/play_test.dart: Ludo sends the die and the piece as two moves
+✅ test/rooms/play_test.dart: answers a draw offer
+✅ test/rooms/live_room_test.dart: opens on the room as it is, without replaying what came before
+✅ test/rooms/live_room_test.dart: gives an event that came twice once, and asks for nothing extra
+✅ test/rooms/live_room_test.dart: fetches events the wire lost, before showing the new state
+✅ test/rooms/live_room_test.dart: catches up on a long gap after reconnecting
+✅ test/rooms/live_room_test.dart: keeps the room fresh and reconnects while the wire is down
+✅ test/rooms/live_room_test.dart: says once that the room is out of reach, then carries on
+✅ test/rooms/live_room_test.dart: a burst of changes is two readings, not one each
+✅ test/rooms/live_room_test.dart: another phone's word that the room closed is checked
+✅ test/rooms/live_room_test.dart: speaks the web app's signals, and ignores broken ones
+✅ test/rooms/live_room_test.dart: a message the wire lost still arrives
+✅ test/rooms/live_room_test.dart: old chat is marked old, and each message comes once
+✅ test/rooms/live_room_test.dart: lists who is watching, not who is playing
+✅ test/rooms/live_room_test.dart: tells the server when the player looks away and comes back
+✅ test/rooms/voice_servers_repository_test.dart: uses the relay where there is one
+✅ test/rooms/voice_servers_repository_test.dart: falls back to the list of the database
+✅ test/rooms/rooms_repository_test.dart: creates a room with the rules in their stored form
+✅ test/rooms/rooms_repository_test.dart: knows the bots and the games they play
+✅ test/rooms/rooms_repository_test.dart: loads a room with its players and newest move
+✅ test/rooms/rooms_repository_test.dart: a closed room loads as nothing
+✅ test/rooms/rooms_repository_test.dart: asks only for the events it missed
+✅ test/rooms/rooms_repository_test.dart: leaves out a game this version doesn't have
+✅ test/rooms/rooms_repository_test.dart: a server from before Ludo is asked without the games
+✅ test/rooms/rooms_repository_test.dart: reads what the server says about a loading board
+✅ test/rooms/rooms_repository_test.dart: a rematch says whether it started
+✅ test/rooms/rooms_repository_test.dart: the server's refusal comes back as a rule failure
+✅ test/rooms/ongoing_repository_test.dart: offers the room that changed last
+✅ test/rooms/ongoing_repository_test.dart: the player's own match comes before a room, then two to watch
+✅ test/support/supabase_support_repository_test.dart: a ticket about something newer than this app
+✅ test/support/supabase_support_repository_test.dart: what happened stands between the messages
+✅ test/support/supabase_support_repository_test.dart: a ticket of someone else is not there
+✅ test/support/supabase_support_repository_test.dart: what is sent
+✅ test/nearby/wifi_test.dart: a table is found, and shows who sat down since
+✅ test/nearby/close_test.dart: two phones held together see each other within three seconds
+✅ test/nearby/close_test.dart: phones across the room show and hand over nothing
+✅ test/nearby/close_test.dart: both see each other when only one comes in well
+✅ test/nearby/close_test.dart: only the one next to you, in a full room
+✅ test/nearby/close_test.dart: a phone that is taken away goes, and comes back
+✅ test/nearby/close_test.dart: a card that does not arrive is handed over again
+✅ test/nearby/close_test.dart: notes of any length arrive whole and in order
+✅ test/nearby/close_test.dart: two pairs that bump in one room each get the right partner
+✅ test/nearby/close_test.dart: one knock alone is no bump
+✅ test/nearby/close_test.dart: says when a note did not arrive
+✅ test/nearby/close_test.dart: shows another code every ten minutes, but not in the middle
+✅ test/nearby/close_test.dart: says when it may not look
+✅ test/nearby/close_test.dart: one strong moment is not close, and a weak one changes nothing
+✅ test/nearby/close_test.dart: a mailbox waits for the last piece
+✅ test/nearby/close_test.dart: a mailbox drops a note with a hole in it
+✅ test/nearby/close_test.dart: a mailbox takes nothing that is not ours
+✅ test/nearby/radio_test.dart: a table is found with all there is to know about it
+✅ test/nearby/radio_test.dart: notes of any length go both ways
+✅ test/nearby/radio_test.dart: both hear it when one hangs up
+✅ test/nearby/radio_test.dart: without permission there is a clear answer
+✅ test/auth/supabase_auth_repository_test.dart: signs in with an email code and keeps the session
+✅ test/auth/supabase_auth_repository_test.dart: a guest saves their progress and stays the same player
+✅ test/auth/supabase_auth_repository_test.dart: opens signed in without a connection, even when expired
+✅ test/auth/supabase_auth_repository_test.dart: a broken saved session means signing in again
+✅ test/auth/supabase_auth_repository_test.dart: signs out offline and tells the listeners
+✅ test/devices/devices_test.dart: sends what the privacy page lists, and nothing else
+✅ test/devices/devices_test.dart: once per start, with the same install after the next one
+✅ test/devices/devices_test.dart: tries again after a failure
+✅ test/progress/training_test.dart: stars and prizes are read
+✅ test/progress/training_test.dart: a solved challenge sends its shots, and its answer is kept
+✅ test/progress/training_test.dart: shots that solve nothing are refused
+✅ test/progress/daily_shot_test.dart: today's shot and yesterday's answer are read
+✅ test/progress/daily_shot_test.dart: a day without a shot has none
+✅ test/progress/daily_shot_test.dart: a try sends its shots, and its answer is kept
+✅ test/progress/daily_shot_test.dart: a try of a day that is over is refused
+✅ test/progress/daily_shot_test.dart: the board
+✅ test/progress/daily_shot_test.dart: the reminder switch is kept
+✅ test/player/profile_repository_test.dart: reads another player's profile
+✅ test/player/profile_repository_test.dart: looks are asked for once each, and only when there are any
+✅ test/player/profile_repository_test.dart: taking a photo off says so, then deletes the file
+✅ test/player/profile_repository_test.dart: without a session a photo is not sent anywhere
+✅ test/player/profile_repository_test.dart: reports a player, leaving out what was not said
+✅ test/player/progress_repository_test.dart: reads a play of the Lucky dice, open and cashed in
+✅ test/player/progress_repository_test.dart: reads everything the player has earned
+✅ test/player/progress_repository_test.dart: swaps a challenge
+✅ test/player/progress_repository_test.dart: reads the wallet and asks for the page after the last
+✅ test/player/progress_repository_test.dart: the server's clock is used, and read again after a while
+✅ test/player/history_repository_test.dart: lists games best player first, without their moves
+✅ test/player/history_repository_test.dart: opens one game with its moves and its tournament
+✅ test/player/history_repository_test.dart: a game that can't be seen is nothing, not an error
+✅ test/player/history_repository_test.dart: how a game was set up, also before the server said so
+✅ test/player/history_repository_test.dart: a player's games come with everyone who played
+✅ test/local/local_database_test.dart: a document is told to its watchers each time it changes
+✅ test/local/local_database_test.dart: a document is at hand from the moment the app opens
+✅ test/local/local_database_test.dart: games a list never loses a replay that is already here
+✅ test/local/local_database_test.dart: games keeps the newest 200 games
+✅ test/local/local_database_test.dart: games keeps the 50 replays watched last
+✅ test/local/local_database_test.dart: inbox counts unread by category, and reading changes it here
+✅ test/local/local_database_test.dart: inbox a new first page removes what was hidden elsewhere
+✅ test/local/local_database_test.dart: inbox the wallet reads newest first
+✅ test/local/local_database_test.dart: signing out forgets the player and keeps the settings
+✅ test/local/local_database_test.dart: the file keeps what was saved
+✅ test/local/local_database_test.dart: the file starts again when it is damaged
+✅ test/local/local_database_test.dart: dates are kept to the moment, in UTC
+✅ test/local/storage_files_test.dart: the browser gets the sqlite3 this app is made with
+✅ test/local/storage_files_test.dart: the browser gets the drift this app is made with
+✅ test/social/social_test.dart: friends lists friends and requests
+✅ test/social/social_test.dart: friends nobody has an unknown friend code
+✅ test/social/social_test.dart: friends nothing to follow while signed out
+✅ test/social/social_test.dart: reads the inbox, with addresses the app can open
+✅ test/social/social_test.dart: clubs reads a club with its members
+✅ test/social/social_test.dart: clubs a challenge without a name still says so
+✅ test/social/social_test.dart: tournaments reads the bracket in order and knows whose turn it is
+✅ test/social/social_test.dart: tournaments lists public tournaments
+✅ test/social/social_test.dart: tournaments clearing the start time sends a null
+✅ test/social/social_test.dart: seasons reads past seasons, with or without a reward
+✅ test/social/social_test.dart: seasons asks for a leaderboard among friends
+✅ test/nearby/wifi_test.dart: a table that closed goes away
+✅ test/nearby/wifi_test.dart: a hotspot is asked even when no name goes round
+✅ test/nearby/wifi_test.dart: every connection goes over the Wi-Fi
+✅ test/social/online_test.dart: counts who is online, playing and searching, for each game
+✅ test/social/online_test.dart: takes anything a phone might send
+✅ test/social/online_test.dart: finds who has just changed their looks
+✅ test/nearby/wifi_test.dart: says so when it may not look
+✅ test/nearby/wifi_test.dart: notes go both ways, whole and in order
+✅ test/nearby/wifi_test.dart: only looking is not coming in
+✅ test/nearby/wifi_test.dart: something that is no app of ours is hung up on
+✅ test/social/online_test.dart: being online counts as having been here, on every return
+✅ test/social/online_test.dart: the live line stays on one channel while all is well
+✅ test/social/online_test.dart: the live line comes back after the server refused to let it in
+✅ test/social/online_test.dart: the live line comes back after the server closed the channel
+✅ test/social/online_test.dart: the live line comes back after the connection dropped
+✅ test/social/online_test.dart: the live line asks again when nobody says who is there
+✅ test/social/online_test.dart: the live line comes back while the old connection is still closing
+✅ test/social/online_test.dart: the live line stops trying when nobody watches
+✅ test/social/online_test.dart: the live line never says more than the server allows, and ends on the last
+✅ test/remote/failures_test.dart: database errors
+✅ test/remote/failures_test.dart: sign-in errors say what went wrong
+✅ test/remote/failures_test.dart: a failure passes through
+✅ test/remote/backend_test.dart: sends the params that are set and decodes the answer
+✅ test/remote/backend_test.dart: a function without an answer is Ok
+✅ test/remote/backend_test.dart: the server's refusal is a RuleFailure with a stable code
+✅ test/remote/backend_test.dart: an answer that takes too long is a NetworkFailure
+✅ test/remote/backend_test.dart: no connection is a NetworkFailure
+✅ test/remote/backend_test.dart: an answer we cannot read never throws
+✅ test/remote/shared_trip_test.dart: questions of the same moment share one trip
+✅ test/remote/shared_trip_test.dart: one question goes by itself
+✅ test/remote/shared_trip_test.dart: with parameters, or not known to read_many, it goes alone
+✅ test/remote/shared_trip_test.dart: one refusal is only for who asked
+✅ test/remote/shared_trip_test.dart: an answer that is left out is asked for by itself
+✅ test/remote/shared_trip_test.dart: a server without read_many is asked one by one from then on
+✅ test/remote/shared_trip_test.dart: no connection is a NetworkFailure for all
+✅ test/alerts/alerts_test.dart: saves and removes where a browser takes them, as the web app does
+✅ test/alerts/alerts_test.dart: says so when the server has none of it
+✅ test/nearby/wifi_test.dart: nobody is there: a clear answer
+✅ test/sync/outbox_test.dart: a look is worn at once, and sent when there is a connection
+✅ test/sync/outbox_test.dart: an action keeps its id when it is sent again
+✅ test/sync/outbox_test.dart: actions are sent in the order they were made
+✅ test/sync/outbox_test.dart: a refused action is told, undone, and lets the next one by
+✅ test/sync/outbox_test.dart: one that keeps failing goes after three tries
+✅ test/sync/outbox_test.dart: an answer from before the action does not take it back
+✅ test/sync/outbox_test.dart: an answer from before the server knew does not take it off
+✅ test/sync/outbox_test.dart: others are told of a look once the server has it
+✅ test/sync/outbox_test.dart: friends change at once
+✅ test/sync/outbox_test.dart: inbox reading all stops at the newest on this phone
+✅ test/sync/outbox_test.dart: inbox arriving somewhere reads what leads there
+✅ test/sync/outbox_test.dart: inbox clearing can be undone
+✅ test/nearby/wifi_test.dart: a whole game over the network, with a phone that moves on
+✅ test/sync/sync_engine_test.dart: opening the app renews everything, most wanted first
+✅ test/sync/sync_engine_test.dart: a copy from the future is renewed
+✅ test/sync/sync_engine_test.dart: coming back renews only what is old
+✅ test/sync/sync_engine_test.dart: a player who asks gets everything, and waits for it
+✅ test/sync/sync_engine_test.dart: without a connection there is nothing to wait for
+✅ test/sync/sync_engine_test.dart: news from the server renews what it is about
+✅ test/sync/sync_engine_test.dart: an action renews what it changed
+✅ test/sync/sync_engine_test.dart: asked for many times while it runs, a job runs once more
+✅ test/sync/sync_engine_test.dart: all start together, so they can share a trip
+✅ test/sync/sync_engine_test.dart: without a connection jobs wait for it
+✅ test/sync/sync_engine_test.dart: a job the connection let down is not taken as done
+✅ test/sync/sync_engine_test.dart: players the same player finds their copies again
+✅ test/sync/sync_engine_test.dart: players signing out wipes them and stops the sync
+✅ test/sync/sync_engine_test.dart: players another player starts with nothing
+✅ test/sync/sync_engine_test.dart: players copies nobody renewed for a month go
+✅ test/sync/player_sync_test.dart: fills the phone so the screens need no connection
+✅ test/sync/player_sync_test.dart: later only the new games are fetched, with no hole
+✅ test/sync/outbox_test.dart: the sync sends the outbox before it reads anything
+✅ test/sync/local_copies_test.dart: a copy says when it was made, and stays without a connection
+✅ test/sync/local_copies_test.dart: buying something shows the new balance everywhere
+✅ test/sync/local_copies_test.dart: answers that crossed on the way are asked for once more
+✅ test/sync/local_copies_test.dart: nothing is told when the same answer comes back
+✅ test/sync/local_copies_test.dart: what the last player asked for is not kept for the next
+✅ test/sync/local_copies_test.dart: a copy from another version of the app counts as none
+✅ test/sync/local_copies_test.dart: a list asked for in two ways is two copies
+✅ test/sync/local_copies_test.dart: replays a player's own replay opens without a connection
+✅ test/sync/local_copies_test.dart: replays another player's game stays out of the history
+✅ test/sync/offline_day_test.dart: a day without a connection, with the app closed in between
+✅ test/sync/offline_day_test.dart: signing out offline leaves nothing for the next player
+::endgroup::
+
+🎉 205 tests passed.
+exit 0
