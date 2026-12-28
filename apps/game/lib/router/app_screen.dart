@@ -35,6 +35,7 @@ enum AppScreen {
   ),
   ranked('/ranked', gate: GuestGate.ranked, feature: 'ranked', online: true),
   cpu('/cpu', argument: true),
+  training('/training', argument: true),
   offline('/offline', argument: true, signedOut: true),
 
   /// Only in the app: a browser can't reach the phones around it.

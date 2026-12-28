@@ -51,6 +51,7 @@ import 'package:game_night/features/tournaments/new_tournament_screen.dart';
 import 'package:game_night/features/tournaments/tournament_screen.dart';
 import 'package:game_night/features/tournaments/tournaments_screen.dart';
 import 'package:game_night/features/tournaments/watch_screen.dart';
+import 'package:game_night/features/training/training_gate.dart';
 import 'package:game_night/features/wallet/wallet_screen.dart';
 import 'package:game_night/router/app_screen.dart';
 import 'package:gn_domain/gn_domain.dart';
@@ -103,6 +104,7 @@ class _GuardedScreenState extends ConsumerState<GuardedScreen> {
     AppScreen.play => const ChooseGameScreen(),
     AppScreen.newRoom => NewRoomGate(widget.argument),
     AppScreen.cpu => LocalGate(LocalMode.computer, widget.argument),
+    AppScreen.training => TrainingGate(widget.argument),
     AppScreen.offline => LocalGate(LocalMode.onePhone, widget.argument),
     AppScreen.nearby => NearbyGate(widget.argument),
     AppScreen.quick => QuickGate(widget.argument),

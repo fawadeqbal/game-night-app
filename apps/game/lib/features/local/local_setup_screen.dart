@@ -12,6 +12,8 @@ import 'package:game_night/features/new_room/new_room_screen.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/rules/how_to_play.dart';
 import 'package:game_night/features/rules/rules_sheet.dart';
+import 'package:game_night/features/training/training_card.dart';
+import 'package:game_night/features/training/training_offer.dart';
 import 'package:game_night/l10n/game_names.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/rules_words.dart';
@@ -28,7 +30,11 @@ class LocalSetupScreen extends ConsumerWidget {
   final LocalMode mode;
   final GameKind game;
 
-  void _start(BuildContext context, WidgetRef ref) {
+  Future<void> _start(BuildContext context, WidgetRef ref) async {
+    if (mode == LocalMode.computer) {
+      final canStart = await offerTraining(context, ref, game);
+      if (!canStart || !context.mounted) return;
+    }
     final setup = ref.read(localSetupProvider);
     startLocalGame(context, ref, mode, setup.rulesOf(game));
   }
@@ -51,13 +57,18 @@ class LocalSetupScreen extends ConsumerWidget {
           label: isPractice ? words.startPractice : words.startPlaying,
           detail: Text(detail),
           detailLabel: detail,
-          onPressed: () => _start(context, ref),
+          onPressed: () => unawaited(_start(context, ref)),
         ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           CarryOnRow(mode, game: game),
+          if (isPractice && game == GameKind.carrom)
+            const Padding(
+              padding: EdgeInsets.only(bottom: Space.x14),
+              child: TrainingCard(),
+            ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: Space.x14,

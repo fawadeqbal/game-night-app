@@ -96,6 +96,7 @@ final class Player {
   late final matchmaking = SupabaseMatchmakingRepository(backend);
   late final profiles = SupabaseProfileRepository(backend);
   late final progress = SupabaseProgressRepository(backend);
+  late final training = SupabaseTrainingRepository(backend);
   late final history = SupabaseHistoryRepository(backend);
   late final store = SupabaseStoreRepository(backend);
   late final rewards = SupabaseRewardsRepository(backend);

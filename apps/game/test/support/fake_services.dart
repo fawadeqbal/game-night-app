@@ -20,6 +20,7 @@ import 'fake_sounds.dart';
 import 'fake_store.dart';
 import 'fake_support.dart';
 import 'fake_tournaments.dart';
+import 'fake_training.dart';
 import 'fake_voice.dart';
 import 'fake_weekly_cups.dart';
 
@@ -32,6 +33,7 @@ export 'fake_rooms.dart';
 export 'fake_store.dart';
 export 'fake_support.dart';
 export 'fake_tournaments.dart';
+export 'fake_training.dart';
 
 const guest = Account(id: 'guest', isGuest: true);
 const ali = Account(
@@ -578,6 +580,7 @@ final class FakeServices {
   final config = FakeConfig();
   final profile = FakeProfile();
   final progress = FakeProgress();
+  final training = FakeTraining();
   final friends = FakeFriends();
   final notifications = FakeNotifications();
   final rewards = FakeRewards();
@@ -630,6 +633,7 @@ final class FakeServices {
     config: config,
     profile: profile,
     progress: progress,
+    training: training,
     history: history,
     friends: friends,
     notifications: notifications,

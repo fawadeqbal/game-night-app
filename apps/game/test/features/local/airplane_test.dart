@@ -34,6 +34,7 @@ void main() {
         final path = mode == LocalMode.computer ? '/cpu' : '/offline';
         final chance = Random(5);
         var fakes = offline();
+        fakes.settings.values['training_offered_ali'] = 'yes';
         Look.base.wear(tester, fakes);
         var app = await pumpApp(tester, fakes, chance: chance);
         await app.open('$path/${game.id}');

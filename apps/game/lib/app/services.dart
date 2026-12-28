@@ -22,6 +22,7 @@ final class Services {
     required this.config,
     required this.profile,
     required this.progress,
+    required this.training,
     required this.history,
     required this.friends,
     required this.notifications,
@@ -68,6 +69,7 @@ final class Services {
   final ConfigRepository config;
   final ProfileRepository profile;
   final ProgressRepository progress;
+  final TrainingRepository training;
   final HistoryRepository history;
   final FriendsRepository friends;
   final NotificationsRepository notifications;

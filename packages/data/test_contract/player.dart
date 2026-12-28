@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_data/gn_data.dart';
 import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:http/http.dart' as http;
 import 'package:test/test.dart';
 
@@ -158,6 +159,41 @@ void playerContracts() {
     (await ali.store.buyOffer(box.id)).value;
     final opened = (await ali.store.openBox(BoxKind.lucky)).value;
     expect(opened.reward, isNot(const Reward()));
+  });
+
+  test('training', () async {
+    final before = (await sara.training.mine().load()).value;
+    expect(before.stars, isEmpty);
+    expect(before.prizes, hasLength(3));
+
+    // The server plays the shots again with the same outcome as the app.
+    for (final lesson in CarromLessons.of(1)) {
+      final won = (await sara.training.save(lesson.id, [
+        for (final shot in lesson.answer) shot.toMap(),
+      ])).value;
+      expect(
+        won,
+        lesson == CarromLessons.of(1).last ? before.prizes.first : 0,
+        reason: lesson.id,
+      );
+    }
+    final after = (await sara.training.mine().load()).value;
+    expect(after.stars.values, everyElement(CarromLesson.mostStars));
+    expect(after.stars, hasLength(10));
+    expect(after.paid, {1: before.prizes.first});
+
+    final last = CarromLessons.of(1).last;
+    expect(
+      (await sara.training.save(last.id, [
+        for (final shot in last.answer) shot.toMap(),
+      ])).value,
+      0,
+      reason: 'a stage pays once',
+    );
+    expect(
+      (await ali.training.save(last.id, [last.answer.first.toMap()])).failure,
+      isA<RuleFailure>(),
+    );
   });
 
   test('stash, activities, calendar and invites', () async {

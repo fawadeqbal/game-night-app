@@ -180,6 +180,7 @@ void main() {
   });
 
   testWidgets('the computer lines up its shot and shoots', (tester) async {
+    fakes.settings.values['training_offered_ali'] = 'yes';
     await open(tester, '/cpu/carrom');
     await tester.tap(find.byType(DockButton).last);
     await tester.pump(const Duration(milliseconds: 500));
