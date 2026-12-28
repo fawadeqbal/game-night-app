@@ -1,0 +1,237 @@
+r: 30)
+✅ test/kat/kat_web_test.dart: game 36 of the web app: GameRules.kat(pieces: 12, fly: true, take: KatTake.protect, doubleTake: false, quietLimit: 50, timer: 30)
+✅ test/kat/kat_web_test.dart: game 37 of the web app: GameRules.kat(pieces: 12, fly: false, take: KatTake.protect, doubleTake: false, quietLimit: 0, timer: 30)
+✅ test/kat/kat_web_test.dart: game 38 of the web app: GameRules.kat(pieces: 12, fly: true, take: KatTake.protect, doubleTake: true, quietLimit: 0, timer: 30)
+✅ test/kat/kat_web_test.dart: game 39 of the web app: GameRules.kat(pieces: 12, fly: false, take: KatTake.protect, doubleTake: true, quietLimit: 0, timer: 30)
+✅ test/kat/kat_web_test.dart: game 40 of the web app: GameRules.kat(pieces: 12, fly: true, take: KatTake.always, doubleTake: false, quietLimit: 50, timer: 30)
+✅ test/kat/kat_web_test.dart: game 41 of the web app: GameRules.kat(pieces: 12, fly: false, take: KatTake.always, doubleTake: false, quietLimit: 30, timer: 30)
+✅ test/kat/kat_web_test.dart: game 42 of the web app: GameRules.kat(pieces: 12, fly: true, take: KatTake.always, doubleTake: true, quietLimit: 0, timer: 30)
+✅ test/kat/kat_web_test.dart: game 43 of the web app: GameRules.kat(pieces: 12, fly: false, take: KatTake.always, doubleTake: true, quietLimit: 30, timer: 30)
+✅ test/kat/kat_web_test.dart: game 44 of the web app: GameRules.kat(pieces: 12, fly: true, take: KatTake.strict, doubleTake: false, quietLimit: 50, timer: 30)
+✅ test/kat/kat_web_test.dart: game 45 of the web app: GameRules.kat(pieces: 12, fly: false, take: KatTake.strict, doubleTake: false, quietLimit: 0, timer: 30)
+✅ test/kat/kat_web_test.dart: game 46 of the web app: GameRules.kat(pieces: 12, fly: true, take: KatTake.strict, doubleTake: true, quietLimit: 0, timer: 30)
+✅ test/kat/kat_web_test.dart: game 47 of the web app: GameRules.kat(pieces: 12, fly: false, take: KatTake.strict, doubleTake: true, quietLimit: 30, timer: 30)
+✅ test/kat/kat_test.dart: points are named as players write them down
+✅ test/kat/kat_test.dart: a row of three has to take a piece
+✅ test/kat/kat_test.dart: a row of three spares the rows of the other player, unless it has nothing else
+✅ test/kat/kat_test.dart: a row of three and another at once takes two by that rule
+✅ test/kat/kat_test.dart: moving goes along a line, or anywhere with three pieces left
+✅ test/kat/kat_test.dart: moving waits until every piece is placed
+✅ test/kat/kat_test.dart: the game ends with two pieces left
+✅ test/kat/kat_test.dart: the game ends when the other player has no move
+✅ test/kat/kat_test.dart: the game ends in a draw after too many quiet moves
+✅ test/kat/kat_test.dart: the game ends in a draw when a position comes back twice
+✅ test/kat/kat_test.dart: players can end it themselves
+✅ test/kat/kat_test.dart: the saved form of a board the server sent is read from the newest move
+✅ test/kat/kat_test.dart: the saved form of an agreed draw has a board and no move
+✅ test/kat/kat_test.dart: the computer takes a row when it can
+✅ test/kat/kat_test.dart: the computer plays whole games with 3 pieces by the rules
+✅ test/kat/kat_test.dart: the computer plays whole games with 6 pieces by the rules
+✅ test/kat/kat_test.dart: the computer plays whole games with 9 pieces by the rules
+✅ test/kat/kat_test.dart: the computer plays whole games with 12 pieces by the rules
+✅ test/kat/kat_test.dart: the computer is stronger on hard than on easy
+✅ test/carrom/carrom_web_test.dart: made up game 0: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 1: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 2: 4 players
+✅ test/carrom/carrom_web_test.dart: made up game 3: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 4: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 5: 4 players
+✅ test/carrom/carrom_web_test.dart: made up game 6: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 7: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 8: 4 players
+✅ test/carrom/carrom_web_test.dart: made up game 9: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 10: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 11: 4 players
+✅ test/carrom/carrom_web_test.dart: made up game 12: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 13: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 14: 4 players
+✅ test/carrom/carrom_web_test.dart: made up game 15: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 16: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 17: 4 players
+✅ test/carrom/carrom_web_test.dart: made up game 18: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 19: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 20: 4 players
+✅ test/carrom/carrom_web_test.dart: made up game 21: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 22: 2 players
+✅ test/carrom/carrom_web_test.dart: made up game 23: 4 players
+✅ test/carrom/carrom_web_test.dart: real shots 0: 2 players
+✅ test/carrom/carrom_web_test.dart: real shots 1: 2 players
+✅ test/carrom/carrom_web_test.dart: real shots 2: 4 players
+✅ test/carrom/carrom_web_test.dart: real shots 3: 2 players
+✅ test/carrom/carrom_web_test.dart: the computer wants the same shots
+✅ test/carrom/carrom_test.dart: partners sit opposite and turns go to the right
+✅ test/carrom/carrom_test.dart: the break has three tries to touch a piece
+✅ test/carrom/carrom_test.dart: the queen goes back before any piece of their own
+✅ test/carrom/carrom_test.dart: the queen waits for her cover for one stroke
+✅ test/carrom/carrom_test.dart: a foul brings back what went in and one piece more
+✅ test/carrom/carrom_test.dart: a foul is owed when there is nothing to give back
+✅ test/carrom/carrom_test.dart: the last piece stays out until the queen is covered
+✅ test/carrom/carrom_test.dart: the last piece wins the board, with the queen for those who have her
+✅ test/carrom/carrom_test.dart: the last piece starts a new board while nobody has the points
+✅ test/carrom/carrom_test.dart: the last piece adds nothing for the queen from 22 points on
+✅ test/carrom/carrom_test.dart: a shot starts on their baseline and goes up the board
+✅ test/carrom/carrom_test.dart: a shot never starts on a piece
+✅ test/carrom/carrom_test.dart: a shot is refused when the board does not fit the rules
+✅ test/carrom/carrom_test.dart: a shot films every place it was in
+✅ test/carrom/carrom_test.dart: the striker covers a red circle or stays clear of it
+✅ test/carrom/carrom_test.dart: 2 computers finish a game to 0
+✅ test/carrom/carrom_test.dart: 4 computers finish a game to 0
+✅ test/ludo/ludo_bot_test.dart: three thousand games never break a rule, and always end
+✅ test/ludo/ludo_bot_test.dart: a better computer wins more often
+✅ test/carrom/carrom_test.dart: 2 computers finish a game to 12
+✅ test/carrom/carrom_training_test.dart: ten for a stage, each with a place of its own
+✅ test/carrom/carrom_training_test.dart: carrom-1-01 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-1-01 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-1-01 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-1-02 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-1-02 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-1-02 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-1-03 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-1-03 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-1-03 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-1-04 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-1-04 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-1-04 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-1-05 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-1-05 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-1-05 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-1-06 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-1-06 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-1-06 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-1-07 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-1-07 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-1-07 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-1-08 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-1-08 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-1-08 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-1-09 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-1-09 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-1-09 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-1-10 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-1-10 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-1-10 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-2-01 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-2-01 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-2-01 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-2-02 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-2-02 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-2-02 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-2-03 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-2-03 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-2-03 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-2-04 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-2-04 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-2-04 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-2-05 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-2-05 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-2-05 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-2-06 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-2-06 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-2-06 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-2-07 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-2-07 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-2-07 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-2-08 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-2-08 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-2-08 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-2-09 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-2-09 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-2-09 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-2-10 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-2-10 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-2-10 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-3-01 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-3-01 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-3-01 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-3-02 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-3-02 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-3-02 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-3-03 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-3-03 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-3-03 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-3-04 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-3-04 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-3-04 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-3-05 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-3-05 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-3-05 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-3-06 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-3-06 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-3-06 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-3-07 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-3-07 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-3-07 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-3-08 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-3-08 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-3-08 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-3-09 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-3-09 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-3-09 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: carrom-3-10 is laid out as pieces can lie
+✅ test/carrom/carrom_training_test.dart: carrom-3-10 its answer solves it with three stars
+✅ test/carrom/carrom_training_test.dart: carrom-3-10 a hand that shakes a little solves it too
+✅ test/carrom/carrom_training_test.dart: each shot too many takes a star, and then the try is over
+✅ test/carrom/carrom_training_test.dart: straight and hard, the striker follows: the board goes back
+✅ test/carrom/carrom_training_test.dart: a black piece in a pocket comes back too
+✅ test/carrom/carrom_training_test.dart: from the middle the black piece is in the way
+✅ test/carrom/carrom_training_test.dart: the queen needs a white one right after her
+✅ test/carrom/carrom_training_test.dart: the queen comes back to the middle without one
+✅ test/carrom/carrom_training_test.dart: the queen goes before the last white one
+✅ test/carrom/carrom_training_test.dart: the queen is not enough by herself
+✅ test/game_history_test.dart: what the games come to
+✅ test/game_history_test.dart: only some of them
+✅ test/game_outcome_test.dart: doubles partners win together, and that is no tie
+✅ test/game_outcome_test.dart: doubles the other team is second, not third
+✅ test/game_outcome_test.dart: doubles someone watching sees both winners
+✅ test/game_outcome_test.dart: doubles two level teams tie
+✅ test/game_outcome_test.dart: doubles seats with gaps still pair up in seat order
+✅ test/game_outcome_test.dart: doubles a player whose partner left still wins
+✅ test/game_outcome_test.dart: doubles a team that leaves loses, whatever it had
+✅ test/game_outcome_test.dart: doubles is still a win with one loser missing from the list
+✅ test/game_outcome_test.dart: double_six, everyone for themselves two
+✅ test/game_outcome_test.dart: double_six, everyone for themselves the other one left
+✅ test/game_outcome_test.dart: double_six, everyone for themselves three
+✅ test/game_outcome_test.dart: double_six, everyone for themselves four
+✅ test/game_outcome_test.dart: snakes, everyone for themselves two
+✅ test/game_outcome_test.dart: snakes, everyone for themselves the other one left
+✅ test/game_outcome_test.dart: snakes, everyone for themselves three
+✅ test/game_outcome_test.dart: snakes, everyone for themselves four
+✅ test/game_outcome_test.dart: carrom, everyone for themselves two
+✅ test/game_outcome_test.dart: carrom, everyone for themselves the other one left
+✅ test/game_outcome_test.dart: kat, everyone for themselves two
+✅ test/game_outcome_test.dart: kat, everyone for themselves the other one left
+✅ test/game_outcome_test.dart: kat, everyone for themselves three
+✅ test/game_outcome_test.dart: kat, everyone for themselves four
+✅ test/game_outcome_test.dart: ludo, everyone for themselves two
+✅ test/game_outcome_test.dart: ludo, everyone for themselves the other one left
+✅ test/game_outcome_test.dart: ludo, everyone for themselves three
+✅ test/game_outcome_test.dart: ludo, everyone for themselves four
+✅ test/game_outcome_test.dart: from a room the higher score is above, and who left is last
+✅ test/game_outcome_test.dart: from a room in Snakes who finished first is first
+✅ test/game_outcome_test.dart: from a room someone who left the room since is still in it
+✅ test/game_outcome_test.dart: from history
+✅ test/carrom/carrom_question_test.dart: asked in JSON, the computer shoots the same
+✅ test/replay/game_replay_test.dart: double_six: ends as it was saved
+✅ test/replay/game_replay_test.dart: double_six: from before moves were saved
+✅ test/replay/game_replay_test.dart: snakes: ends as it was saved
+✅ test/replay/game_replay_test.dart: snakes: from before moves were saved
+✅ test/replay/game_replay_test.dart: carrom: ends as it was saved
+✅ test/replay/game_replay_test.dart: carrom: from before moves were saved
+✅ test/replay/game_replay_test.dart: kat: ends as it was saved
+✅ test/game_engine_test.dart: the registry finds an engine by kind
+✅ test/replay/game_replay_test.dart: kat: from before moves were saved
+✅ test/game_engine_test.dart: the same moves give the same game
+✅ test/game_engine_test.dart: equal scores share a place
+✅ test/replay/game_replay_test.dart: ludo: ends as it was saved
+✅ test/replay/game_replay_test.dart: ludo: from before moves were saved
+✅ test/replay/game_replay_test.dart: the start of a game that makes no sense further on
+✅ test/replay/game_replay_test.dart: a game without a single move
+✅ test/replay/game_replay_test.dart: double six: a roll that was bought off counts no more
+✅ test/replay/game_replay_test.dart: someone who left sits there until they do
+✅ test/replay/game_replay_test.dart: kat: given up, and a draw
+✅ test/replay/game_replay_test.dart: carrom: a turn that was skipped leaves the board
+✅ test/replay/game_replay_test.dart: what the phone played itself plays back the same
+::endgroup::
+
+🎉 307 tests passed.
+exit 0
