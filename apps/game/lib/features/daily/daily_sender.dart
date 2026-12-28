@@ -7,7 +7,6 @@ import 'package:game_night/app/live.dart';
 import 'package:game_night/app/reward_pop.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/daily/daily_notes.dart';
-import 'package:game_night/features/daily/daily_progress.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';

@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 Widget shotCardUseCase(BuildContext context) => OnFelt(
   children: [
     for (final (detail, action, stars) in [
-      ('One shot for everyone, three tries', 'Play', null),
+      ('New every day, three tries', 'Play', null),
       ('You have 1 more try', 'Play', null),
       ('In 2 shots', 'Board', 2),
     ])

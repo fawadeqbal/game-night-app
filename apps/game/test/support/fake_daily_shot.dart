@@ -40,8 +40,7 @@ final class FakeDailyShot implements DailyShotRepository {
         ).starsOf([for (final shot in shots) CarromShot.fromMap(shot)]) ??
         0;
     final best = before.best;
-    final isBetter =
-        stars > 0 && (best == null || shots.length < best.shots);
+    final isBetter = stars > 0 && (best == null || shots.length < best.shots);
     final isFirst = stars > 0 && best == null;
     final streak = before.streak + (isFirst ? 1 : 0);
     kept.value = DailyShots(

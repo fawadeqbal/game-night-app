@@ -96,8 +96,7 @@ final class DailyShots {
   /// The day before, once it is over.
   final PastShot? last;
 
-  int get triesLeft =>
-      tries.length >= mostTries ? 0 : mostTries - tries.length;
+  int get triesLeft => tries.length >= mostTries ? 0 : mostTries - tries.length;
 
   /// A single shot can't be done better.
   bool get canPlay => today != null && triesLeft > 0 && best?.shots != 1;

@@ -190,9 +190,7 @@ final class LessonSession extends Notifier<LessonPlay> with LessonShow {
     final next = state.after(shot);
     // Kept before it is shown, so closing the app doesn't lose it.
     if (CarromLesson.isSolvedBy(next.event!)) {
-      ref
-          .read(trainingSolutionsProvider.notifier)
-          .add(next.lesson, next.shots);
+      ref.read(trainingSolutionsProvider.notifier).add(next.lesson, next.shots);
     }
     state = next;
   }

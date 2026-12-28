@@ -64,7 +64,10 @@ void main() {
     final today = mine.today!;
     expect((today.day, today.number, today.par), ('2026-12-28', 8, 1));
     expect(today.weekday, DateTime.monday);
-    expect(today.pieces, [(id: 1, x: 57.0, y: 128.0), (id: 4, x: 300.5, y: 420.0)]);
+    expect(today.pieces, [
+      (id: 1, x: 57.0, y: 128.0),
+      (id: 4, x: 300.5, y: 420.0),
+    ]);
     expect(mine.ends!.toUtc(), DateTime.utc(2026, 12, 28, 19));
     expect(mine.tries, [(shots: 3, stars: 0)]);
     expect((mine.triesLeft, mine.canPlay, mine.daysOfWeek), (2, true, 6));

@@ -77,6 +77,12 @@ void main() {
     await watch(tester);
   }
 
+  /// To the end of the page, clear of the button at the bottom.
+  Future<void> scroll(WidgetTester tester) async {
+    await tester.drag(find.byType(DailyCard), const Offset(0, -3000));
+    await tester.pumpAndSettle();
+  }
+
   /// Uses up a whole try.
   Future<void> fail(WidgetTester tester) async {
     for (var shot = 0; shot < 3; shot++) {
@@ -85,9 +91,8 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  List<CarromPiece> pieces(WidgetTester tester) => tester
-      .widget<CarromBoardView>(find.byType(CarromBoardView))
-      .pieces;
+  List<CarromPiece> pieces(WidgetTester tester) =>
+      tester.widget<CarromBoardView>(find.byType(CarromBoardView)).pieces;
 
   group('looks', () {
     for (final look in Look.values) {
@@ -120,10 +125,7 @@ void main() {
     for (final look in [Look.base, Look.small]) {
       testWidgets('the rest of it (${look.name})', (tester) async {
         final app = await open(tester, '/shot', look: look);
-        await tester.drag(
-          find.byType(DailyCard),
-          const Offset(0, -500),
-        );
+        await tester.drag(find.byType(DailyCard), const Offset(0, -500));
         await tester.pumpAndSettle();
         await look.checkOwn('board');
         await app.open('/shot/answer');
@@ -268,7 +270,8 @@ void main() {
   });
 
   testWidgets('a closed app goes on in the same try', (tester) async {
-    final app = await open(tester, '/shot/play');
+    final app = await open(tester, '/shot');
+    await app.open('/shot/play');
     await shoot(tester, _miss);
     await shoot(tester, _miss);
     await app.back();
@@ -284,7 +287,8 @@ void main() {
 
   testWidgets('without a connection a try waits on the phone', (tester) async {
     fakes.connectivity.online.value = false;
-    final app = await open(tester, '/shot/play');
+    final app = await open(tester, '/shot');
+    await app.open('/shot/play');
     await shoot(tester, sampleDailyAnswer);
     expect(find.text('Perfect!'), findsOneWidget);
     expect(fakes.dailyShot.saved, isEmpty);
@@ -317,10 +321,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('See the board'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('A whole week! You got 50 extra coins'),
-      findsOneWidget,
-    );
+    expect(find.text('A whole week! You got 50 extra coins'), findsOneWidget);
   });
 
   testWidgets('the message to friends tells the stars, not the answer', (
@@ -407,7 +408,7 @@ void main() {
 
   testWidgets('the reminder can be switched off', (tester) async {
     await open(tester, '/shot');
-    await tester.ensureVisible(find.text('Off'));
+    await scroll(tester);
     await tester.tap(find.text('Off'));
     await tester.pumpAndSettle();
     expect(fakes.dailyShot.reminders, [false]);
@@ -417,7 +418,7 @@ void main() {
     tester,
   ) async {
     await open(tester, '/shot');
-    await tester.ensureVisible(find.byType(NavCard));
+    await scroll(tester);
     await tester.tap(find.byType(NavCard));
     await tester.pumpAndSettle();
     final before = pieces(tester);
@@ -437,7 +438,7 @@ void main() {
     fakes.dailyShot.keptBoard.value = const DailyBoard(players: 1);
     final app = await open(tester, '/shot');
     final save = find.text('Your account');
-    await tester.ensureVisible(save);
+    await scroll(tester);
     await tester.tap(save);
     await tester.pumpAndSettle();
     expect(app.path.last, '/save');

@@ -36,7 +36,8 @@ class _DailyWelcomeState extends ConsumerState<DailyWelcome>
 
   void _signIn() {
     ref.read(pendingLinkProvider).save(AppScreen.dailyShot.path);
-    AppNavigation.of(context).open(AppScreen.login.path);
+    // Not on top of this page, which the player would come back to signed in.
+    AppNavigation.of(context).home();
   }
 
   @override

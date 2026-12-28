@@ -39,11 +39,8 @@ final class SupabaseDailyShotRepository implements DailyShotRepository {
   );
 
   @override
-  Future<Result<void>> remind({required bool isOn}) => _backend.rpc(
-    'daily_shot_remind',
-    params: {'p_on': isOn},
-    decode: (_) {},
-  );
+  Future<Result<void>> remind({required bool isOn}) =>
+      _backend.rpc('daily_shot_remind', params: {'p_on': isOn}, decode: (_) {});
 }
 
 DailyShots _shots(Object? answer) {

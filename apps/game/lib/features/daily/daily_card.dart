@@ -33,8 +33,7 @@ class HomeDailyShot extends ConsumerWidget {
       starsLabel: best == null ? null : words.trnStars(best.stars),
       action: best == null && daily.canPlay ? words.play : words.dlyBoard,
       isWaiting: best == null && daily.canPlay,
-      onPressed: () =>
-          AppNavigation.of(context).open(AppScreen.dailyShot.path),
+      onPressed: () => AppNavigation.of(context).open(AppScreen.dailyShot.path),
     );
   }
 }

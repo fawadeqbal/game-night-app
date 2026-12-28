@@ -53,11 +53,8 @@ class _DailyStandingsState extends ConsumerState<DailyStandings> {
         CopyArea(
           dailyBoardProvider(widget.day),
           icon: GameIcons.trophy,
-          builder: (board) => _Table(
-            board,
-            isFriends: isFriends,
-            isGuest: isGuest,
-          ),
+          builder: (board) =>
+              _Table(board, isFriends: isFriends, isGuest: isGuest),
         ),
       ],
     );

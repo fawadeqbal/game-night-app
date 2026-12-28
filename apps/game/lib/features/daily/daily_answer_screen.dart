@@ -37,8 +37,12 @@ class DailyAnswerScreen extends ConsumerWidget {
       String label,
       VoidCallback onPressed,
       GameButtonKind kind,
-    ) =>
-        GameButton(label: label, kind: kind, isTight: true, onPressed: onPressed);
+    ) => GameButton(
+      label: label,
+      kind: kind,
+      isTight: true,
+      onPressed: onPressed,
+    );
     return KeepAwake(
       child: GameFrame(
         background: const CarromTable(),
