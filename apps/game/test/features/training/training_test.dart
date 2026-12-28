@@ -38,6 +38,15 @@ Training _allBut(int left, {Map<int, int> paid = const {}}) => Training(
   prizes: const [100, 200, 300],
 );
 
+/// Everything but the stage of [lesson], so that it is open.
+Training _upTo(CarromLesson lesson) => Training(
+  stars: {
+    for (final other in CarromLessons.all)
+      if (other.stage != lesson.stage) other.id: 3,
+  },
+  prizes: const [100, 200, 300],
+);
+
 void main() {
   setUpAll(() async {
     await loadAllLookArt();
@@ -91,7 +100,7 @@ void main() {
         board.topLeft + Offset(x + 58, y + 58) * (board.width / 1116);
     await tester.tapAt(at(shot.x, shot.y));
     await tester.pump();
-    const far = 600;
+    const far = 300;
     await tester.tapAt(
       at(
         shot.x + shot.vx / shot.speed * far,
@@ -119,6 +128,13 @@ void main() {
         await look.checkOwn('training');
       });
 
+      testWidgets('the queen (${look.name})', (tester) async {
+        final lesson = CarromLessons.byId('carrom-3-10')!;
+        counted(_upTo(lesson));
+        await open(tester, '/training/${lesson.id}', look: look);
+        await look.checkOwn('queen');
+      });
+
       testWidgets('a challenge (${look.name})', (tester) async {
         await open(tester, '/training/carrom-1-08', look: look);
         await look.checkOwn('lesson');
@@ -142,6 +158,8 @@ void main() {
         final app = await pumpApp(tester, fakes, locale: Locale(language));
         // An overflow fails the test.
         for (final lesson in CarromLessons.all) {
+          counted(_upTo(lesson));
+          await tester.pumpAndSettle();
           await app.open('/training/${lesson.id}');
         }
       });
@@ -192,6 +210,7 @@ void main() {
   group('the shots a player lines up solve', () {
     for (final lesson in CarromLessons.all) {
       testWidgets(lesson.id, (tester) async {
+        counted(_upTo(lesson));
         await open(tester, '/training/${lesson.id}');
         for (final shot in lesson.answer) {
           await shoot(tester, shot);
@@ -202,6 +221,63 @@ void main() {
         expect(fakes.training.saved, [(lesson.id, lesson.par)]);
       });
     }
+  });
+
+  testWidgets('a stage opens with 20 stars of the one before', (tester) async {
+    Training stars(int others) => Training(
+      stars: {
+        for (final lesson in CarromLessons.of(1))
+          lesson.id: lesson.place > 9 ? 1 : others,
+      },
+      prizes: const [100, 200, 300],
+    );
+    counted(stars(2));
+    final app = await open(tester, '/training');
+    expect(find.text('19/30'), findsOneWidget);
+    expect(find.text('Get 1 more star in Beginner to open it'), findsOneWidget);
+    expect(
+      find.text('Get 20 more stars in Intermediate to open it'),
+      findsOneWidget,
+    );
+    // Its address doesn't open it either.
+    await app.open('/training/carrom-2-01');
+    expect(find.byType(CarromBoardView), findsNothing);
+
+    counted(stars(3));
+    await tester.pumpAndSettle();
+    expect(find.byType(CarromBoardView), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the line of the shot gets shorter with each stage', (
+    tester,
+  ) async {
+    counted(_upTo(CarromLessons.of(3).first));
+    final app = await open(tester, '/training/carrom-1-01');
+    double? reach() =>
+        tester.widget<CarromBoardView>(find.byType(CarromBoardView)).aimReach;
+    expect(reach(), isNull);
+    await app.open('/training/carrom-2-01');
+    final some = reach()!;
+    await app.open('/training/carrom-3-01');
+    expect(reach(), lessThan(some));
+  });
+
+  testWidgets('the queen has to be covered', (tester) async {
+    final lesson = CarromLessons.byId('carrom-3-04')!;
+    final [queen, cover] = lesson.answer;
+    counted(_upTo(lesson));
+    await open(tester, '/training/${lesson.id}');
+    await shoot(tester, cover);
+    await watch(tester);
+    expect(line(tester), startsWith('The queen goes in before the last'));
+    await shoot(tester, queen);
+    await watch(tester);
+    expect(line(tester), startsWith('*Cover the queen*'));
+    expect(find.text('Queen: cover her'), findsOneWidget);
+    await miss(tester);
+    expect(line(tester), 'No cover: the queen goes back to the middle');
+    await tester.pumpAndSettle();
   });
 
   testWidgets('one more shot is one star less, and the board plays on', (

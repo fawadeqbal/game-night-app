@@ -98,9 +98,15 @@ final class CarromSight {
 
   /// One line to the first thing it meets, a ghost of the striker there, and
   /// where both go from there. A foul is red, with a cross on the piece.
-  void paint(Canvas canvas) {
+  /// With a [reach] it goes no further than that, and says no more when there
+  /// is nothing so near.
+  void paint(Canvas canvas, {double? reach}) {
     const r = CarromBoard.strikerRadius;
     final color = isBackHit ? CarromColors.foul : CarromColors.aim;
+    if (reach != null && (end - from).distance > r + reach) {
+      _line(canvas, from + way * r, from + way * (r + reach), color, 6);
+      return;
+    }
     if ((end - from).distance > 2 * r) {
       _line(canvas, from + way * r, end - way * r, color, 6);
     }

@@ -27,6 +27,7 @@ class CarromBoardView extends StatefulWidget {
     required this.pose,
     required this.label,
     this.isMyTurn = false,
+    this.aimReach,
     this.showing,
     this.onTouch,
     super.key,
@@ -44,6 +45,10 @@ class CarromBoardView extends StatefulWidget {
 
   /// The striker and its line, while nothing is shown.
   final CarromPose? pose;
+
+  /// How far ahead of the striker its line is drawn. Null draws it to the
+  /// first thing it meets, and where both go from there.
+  final double? aimReach;
   final CarromShowing? showing;
   final bool isMyTurn;
 
@@ -227,13 +232,18 @@ class _PlayPainter extends CustomPainter {
       ..translate(middle, middle)
       ..rotate(-view.side * math.pi / 2)
       ..translate(-middle, -middle);
-    CarromSight.of(pose, lying, side: view.shooter).paint(canvas);
+    CarromSight.of(
+      pose,
+      lying,
+      side: view.shooter,
+    ).paint(canvas, reach: view.aimReach);
   }
 
   @override
   bool shouldRepaint(_PlayPainter old) =>
       old.striker != striker ||
       old.view.pose != view.pose ||
+      old.view.aimReach != view.aimReach ||
       old.view.pieces != view.pieces ||
       old.view.showing != view.showing ||
       old.view.side != view.side ||

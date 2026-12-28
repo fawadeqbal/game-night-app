@@ -167,20 +167,24 @@ void playerContracts() {
     expect(before.prizes, hasLength(3));
 
     // The server plays the shots again with the same outcome as the app.
-    for (final lesson in CarromLessons.of(1)) {
+    for (final lesson in CarromLessons.all) {
       final won = (await sara.training.save(lesson.id, [
         for (final shot in lesson.answer) shot.toMap(),
       ])).value;
       expect(
         won,
-        lesson == CarromLessons.of(1).last ? before.prizes.first : 0,
+        lesson == CarromLessons.of(lesson.stage).last
+            ? before.prizes[lesson.stage - 1]
+            : 0,
         reason: lesson.id,
       );
     }
     final after = (await sara.training.mine().load()).value;
     expect(after.stars.values, everyElement(CarromLesson.mostStars));
-    expect(after.stars, hasLength(10));
-    expect(after.paid, {1: before.prizes.first});
+    expect(after.stars, hasLength(CarromLessons.all.length));
+    expect(after.paid, {
+      for (final (at, coins) in before.prizes.indexed) at + 1: coins,
+    });
 
     final last = CarromLessons.of(1).last;
     expect(

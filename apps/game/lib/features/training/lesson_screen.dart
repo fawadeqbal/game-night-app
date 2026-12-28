@@ -67,7 +67,7 @@ class LessonScreen extends ConsumerWidget {
                   unawaited(showHowToSheet(context, const CarromRules())),
             ),
           ),
-          chips: _Chips(lesson),
+          chips: _Chips(play),
           players: HintStrip(words.hintOf(lesson)),
           room: RoomStrip(
             start: const [SoundSwitch(showLabel: true)],
@@ -108,15 +108,17 @@ class LessonScreen extends ConsumerWidget {
   }
 }
 
-/// What three stars take, and the most the player got here.
+/// What three stars take, and the most the player got here, or that the queen
+/// has to be covered.
 class _Chips extends ConsumerWidget {
-  const _Chips(this.lesson);
+  const _Chips(this.play);
 
-  final CarromLesson lesson;
+  final LessonPlay play;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
+    final lesson = play.lesson;
     final best = ref.watch(
       trainingProvider.select((training) => training.stars[lesson.id] ?? 0),
     );
@@ -133,7 +135,16 @@ class _Chips extends ConsumerWidget {
             ),
           ),
         ),
-        if (best > 0) Flexible(child: GameChip(text: words.trnBest(best))),
+        if (play.isQueenOpen)
+          Flexible(
+            child: GameChip(
+              text: words.crmQueenCover,
+              picture: const CarromDisc(CarromColor.queen),
+              isUrgent: true,
+            ),
+          )
+        else if (best > 0)
+          Flexible(child: GameChip(text: words.trnBest(best))),
       ],
     );
   }
@@ -152,7 +163,13 @@ class _After extends ConsumerWidget {
     final lesson = play.lesson;
     final session = ref.read(lessonPlayProvider(lesson.id).notifier);
     const all = CarromLessons.all;
-    final next = all.elementAtOrNull(all.indexOf(lesson) + 1);
+    final after = all.elementAtOrNull(all.indexOf(lesson) + 1);
+    final isOpen =
+        after != null &&
+        ref.watch(
+          trainingProvider.select((training) => training.isOpen(after.stage)),
+        );
+    final next = isOpen ? after : null;
     GameButton button(
       String label,
       VoidCallback onPressed, {
