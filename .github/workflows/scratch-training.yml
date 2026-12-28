@@ -1,0 +1,57 @@
+name: Scratch training
+on:
+  push:
+    branches: [scratch/carrom-training]
+permissions:
+  contents: write
+concurrency:
+  group: scratch-training
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [code, engines, data, look, app1, app2, app3, design]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: All of it
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set +e
+          O=/tmp/out; mkdir -p $O
+          t() { timeout 900 "$@" > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt; }
+          case $PART in
+            code)
+              dart format . > $O/format.txt 2>&1; git diff > $O/format.diff
+              t flutter analyze
+              dart run tool/check_rules.dart > $O/rules.txt 2>&1 ;;
+            engines) (cd packages/domain && dart test > $O/domain.txt 2>&1); cd packages/game_engines && t dart test ;;
+            data) cd packages/data && t dart test ;;
+            look)
+              cd apps/game && t flutter test --update-goldens test/features/training
+              mkdir -p $O/goldens; cp test/features/training/goldens/*.png $O/goldens/
+              cd ../widgetbook && flutter test --update-goldens test/goldens_test.dart --plain-name stage_card > $O/wb1.txt 2>&1
+              flutter test --update-goldens test/goldens_test.dart --plain-name lesson_parts > $O/wb2.txt 2>&1
+              cp test/goldens/stage_card.png test/goldens/lesson_parts.png $O/goldens/ ;;
+            app?)
+              cd apps/game && t flutter test --total-shards 3 --shard-index $((${PART#app} - 1)) ;;
+            design)
+              for d in design_system game_render; do (cd packages/$d && flutter test > $O/$d.txt 2>&1); done
+              cd apps/widgetbook && t flutter test ;;
+          esac
+          cd $GITHUB_WORKSPACE
+          git status --short | grep failures; for f in $(find . -path '*/test/*' -path '*failures*' -name '*.png' -newer pubspec.yaml | grep -v p_small | head -40); do mkdir -p $O/failures; cp $f $O/failures/; done
+          for f in $O/*.txt; do grep "❌\| \[E\]" $f > $f.fails; grep -n -A25 "❌\| \[E\]" $f | head -c 60000 > $f.about; tail -c 20000 $f > $f.t; mv $f.t $f; done
+          cd $O && git init -q -b out . && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:scratch/training-out-$PART
