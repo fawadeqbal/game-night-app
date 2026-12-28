@@ -57,26 +57,25 @@ final class CarromLesson {
     List<CarromPiece> pieces, {
     int from = 0,
     bool isQueenOpen = false,
-  }) =>
-      CarromState(
-        rules: const CarromRules(),
-        game: CarromGame(
-          sides: const {0: 0},
-          teams: const {0: 0},
-          target: 0,
-          breaker: 0,
-          whiteTeam: 0,
-          hasBroken: true,
-          pieces: [for (final piece in pieces) piece.id]..sort(),
-          queenWith: isQueenOpen ? 0 : CarromGame.none,
-          // The striker stays where the last shot left from.
-          streak: from,
-        ),
-        pieces: pieces,
-        seats: const [CarromSeat(seat: 0)],
-        turn: 0,
-        from: from,
-      );
+  }) => CarromState(
+    rules: const CarromRules(),
+    game: CarromGame(
+      sides: const {0: 0},
+      teams: const {0: 0},
+      target: 0,
+      breaker: 0,
+      whiteTeam: 0,
+      hasBroken: true,
+      pieces: [for (final piece in pieces) piece.id]..sort(),
+      queenWith: isQueenOpen ? 0 : CarromGame.none,
+      // The striker stays where the last shot left from.
+      streak: from,
+    ),
+    pieces: pieces,
+    seats: const [CarromSeat(seat: 0)],
+    turn: 0,
+    from: from,
+  );
 
   static bool isSolved(List<CarromPiece> pieces, {bool isQueenOpen = false}) =>
       !isQueenOpen &&
@@ -87,10 +86,8 @@ final class CarromLesson {
       event.verdict.queen == CarromQueen.pend;
 
   /// [event] took the last one of them in.
-  static bool isSolvedBy(CarromEvent event) => isSolved(
-    event.stroke.board,
-    isQueenOpen: isQueenOpenAfter(event),
-  );
+  static bool isSolvedBy(CarromEvent event) =>
+      isSolved(event.stroke.board, isQueenOpen: isQueenOpenAfter(event));
 
   static bool _has(Iterable<int> ids, CarromColor color) =>
       ids.any((id) => CarromColor.of(id) == color);
@@ -124,9 +121,7 @@ final class CarromLesson {
     final isTooSoon =
         left.contains(CarromBoard.queen) && !_has(left, CarromColor.white);
     final isWrong =
-        foul != null ||
-        isTooSoon ||
-        _has(facts.pocketed, CarromColor.black);
+        foul != null || isTooSoon || _has(facts.pocketed, CarromColor.black);
     final hasWhite = !isWrong && _has(facts.pocketed, CarromColor.white);
     final isQueenIn = !isWrong && facts.pocketed.contains(CarromBoard.queen);
     final queen = !isQueenOpen && !isQueenIn

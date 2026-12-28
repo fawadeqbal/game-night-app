@@ -100,7 +100,7 @@ void main() {
         board.topLeft + Offset(x + 58, y + 58) * (board.width / 1116);
     await tester.tapAt(at(shot.x, shot.y));
     await tester.pump();
-    const far = 600;
+    const far = 300;
     await tester.tapAt(
       at(
         shot.x + shot.vx / shot.speed * far,
@@ -254,9 +254,8 @@ void main() {
   ) async {
     counted(_upTo(CarromLessons.of(3).first));
     final app = await open(tester, '/training/carrom-1-01');
-    double? reach() => tester
-        .widget<CarromBoardView>(find.byType(CarromBoardView))
-        .aimReach;
+    double? reach() =>
+        tester.widget<CarromBoardView>(find.byType(CarromBoardView)).aimReach;
     expect(reach(), isNull);
     await app.open('/training/carrom-2-01');
     final some = reach()!;
