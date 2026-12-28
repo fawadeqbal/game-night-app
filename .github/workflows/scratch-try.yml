@@ -1,0 +1,33 @@
+name: Scratch try
+on:
+  push:
+    branches: [scratch/daily-shot]
+permissions:
+  contents: write
+concurrency:
+  group: scratch-try
+  cancel-in-progress: true
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build
+        run: |
+          set +e
+          O=/tmp/out; mkdir -p $O
+          cp apps/game/test/try/web/index.html apps/game/web/index.html
+          rm -r apps/game/web/db apps/game/web/sw.js
+          cd apps/game
+          flutter build web --release -t test/try/main.dart --no-web-resources-cdn --no-source-maps > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt
+          cp -r build/web $O/web
+          cd $O && git init -q -b out . && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:scratch/daily-out-try
