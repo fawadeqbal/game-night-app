@@ -1,0 +1,26 @@
+Resolving dependencies in `/home/runner/work/game-night-app/game-night-app`...
+Downloading packages...
+  accessibility_tools 2.8.0 (3.0.0 available)
+  archive 4.7.1 (4.8.3 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  gotrue 2.27.3 (2.27.4 available)
+  image 4.13.1 (4.15.1 available)
+  image_picker_android 0.8.13+25 (0.8.13+26 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  petitparser 7.3.0 (7.4.0 available)
+  sqlite3 3.9.3 (3.9.4 available)
+  supabase 2.16.6 (2.16.7 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+  xml 7.2.0 (7.4.0 available)
+Got dependencies in `/home/runner/work/game-night-app/game-night-app`!
+14 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Compiling test/try/main.dart for the Web...                     
+Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
+Use --no-wasm-dry-run to disable these warnings.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 1248 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling test/try/main.dart for the Web...                        63.5s
+✓ Built build/web
+exit 0
