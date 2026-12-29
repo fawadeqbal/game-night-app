@@ -46,6 +46,28 @@ Widget carromBoardUseCase(BuildContext context) => Center(
   ),
 );
 
+/// A shot off the cushion: the line goes on from where the striker bounces.
+Widget carromBankUseCase(BuildContext context) => const Center(
+  child: SizedBox.square(
+    dimension: 340,
+    child: CarromBoardView(
+      side: 0,
+      shooter: 0,
+      team: 0,
+      pieces: [
+        (id: 0, x: 500, y: 500),
+        (id: 1, x: 620, y: 330),
+        (id: 2, x: 300, y: 420),
+        (id: 3, x: 440, y: 250),
+        (id: 4, x: 700, y: 560),
+      ],
+      pose: (x: 380, y: 860, dx: .88, dy: -.475, power: .6),
+      isMyTurn: true,
+      label: 'Carrom board',
+    ),
+  ),
+);
+
 /// Slides the striker along its line.
 Widget carromRailUseCase(BuildContext context) => OnFelt(
   children: [
