@@ -9,7 +9,8 @@ typedef CarromDiscColors = ({
   Color shine,
 });
 
-/// The board and pieces of Carrom (js/games/carrom.js, css/carrom.css). They
+/// The board and pieces of Carrom. The pieces are those of the web app
+/// (js/games/carrom.js, css/carrom.css); the board has gone its own way. They
 /// are the same on every board.
 abstract final class CarromColors {
   static const white = (
@@ -49,38 +50,70 @@ abstract final class CarromColors {
   /// Round the striker where it lies on a piece.
   static const blocked = Color(0xFFFF3B30);
 
-  static const frame = [
-    Color(0xFF6E2F16),
-    Color(0xFF4A1D0C),
-    Color(0xFF2E1206),
+  /// The four rails of the frame, from the top one round with the clock: each
+  /// from its outer edge to the cushion. The light comes from the top left.
+  static const rails = [
+    [Color(0xFF9A5128), Color(0xFF6E3216), Color(0xFF4E200D)],
+    [Color(0xFF63290F), Color(0xFF57240F), Color(0xFF43190A)],
+    [Color(0xFF55220E), Color(0xFF4C1E0C), Color(0xFF3C1608)],
+    [Color(0xFF8A4723), Color(0xFF662E14), Color(0xFF4A1E0C)],
   ];
-  static const frameLine = Color(0x38FFC896);
-  static const frameInner = Color(0xFF1E0B04);
+
+  /// Where two rails meet, and the light along the outer edge.
+  static const railJoint = Color(0x80200A02);
+  static const railEdge = Color(0x40FFD2A0);
+
+  /// The brass line let into the frame, and its groove.
+  static const inlay = Color(0xFFD9A55C);
+  static const inlayGroove = Color(0x73200A02);
+
+  /// The cushion that things bounce off.
+  static const cushion = [
+    Color(0xFF4A200F),
+    Color(0xFF693218),
+    Color(0xFFA05A2E),
+  ];
+  static const cushionEdge = Color(0xFF1C0A04);
+  static const cushionShadow = Color(0x801E0C04);
+  static const cushionFoot = Color(0x4D1E0C04);
+
   static const surface = [
-    Color(0xFFF3DCAA),
-    Color(0xFFE7C488),
-    Color(0xFFD6AD6C),
+    Color(0xFFF6E2B6),
+    Color(0xFFEBCB92),
+    Color(0xFFDDB678),
   ];
-  static const surfaceEdge = Color(0x8C1E0C04);
+
+  /// How much of the picture of the grain shows on it.
+  static const bedGrain = Color(0xCC000000);
   static const lampNear = Color(0x61FFF6E0);
   static const lampNone = Color(0x00FFF6E0);
-  static const lampFar = Color(0x4D3A1C06);
+  static const lampFar = Color(0x3D3A1C06);
   static const line = Color(0xFF2A140A);
-  static const circle = Color(0x6BA52D1E);
-  static const starRed = Color(0x21A01E1E);
-  static const starDark = Color(0x1428140A);
-  static const pocketRim = Color(0x8C3A2414);
+
+  /// The red circles, flat so that none looks like the queen, and the bare
+  /// wood round them.
+  static const circle = Color(0x9EB23A28);
+  static const circleEdge = Color(0x73701810);
+  static const circleBed = Color(0xFFE9C68B);
+
+  /// The points of the star, each with a side in the light and one in shade.
+  static const starRed = [Color(0x24A01E1E), Color(0x4DA01E1E)];
+  static const starDark = [Color(0x1428140A), Color(0x3328140A)];
+  static const pocketEdge = Color(0xFF2A1006);
+  static const pocketRim = [
+    Color(0xFF5A2C14),
+    Color(0xFF8E5128),
+    Color(0xFFC98A4C),
+  ];
   static const pocket = [
     Color(0xFF000000),
-    Color(0xFF0D0705),
-    Color(0xFF24150C),
+    Color(0xFF0B0604),
+    Color(0xFF3A2113),
   ];
-  static const pocketLine = Color(0xFF120804);
-  static const pocketShine = Color(0x29FFDCAA);
 
   /// The line of a shot, and of one that would be a foul.
   static const aim = Color(0xFFFFFFFF);
-  static const aimEdge = Color(0x52281204);
+  static const aimEdge = Color(0x80281204);
   static const aimGhost = Color(0x29FFFFFF);
   static const foul = Color(0xFFFF5A4A);
   static const foulGhost = Color(0x2EFF5A4A);

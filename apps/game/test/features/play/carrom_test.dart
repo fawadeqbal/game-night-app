@@ -120,14 +120,13 @@ void main() {
     for (final look in Look.values) {
       testWidgets('your break (${look.name})', (tester) async {
         await open(tester, _game(), look: look);
-        await look.check(tester, 'carrom/board-your-turn', within: .1);
+        await look.checkOwn('your_turn');
       });
 
       testWidgets('their turn (${look.name})', (tester) async {
         fakes = FakeServices(account: _sara);
         await open(tester, _game(), look: look);
-        // The web turns the light with the board; here it stays where it is.
-        await look.check(tester, 'carrom/board-their-turn', within: .15);
+        await look.checkOwn('their_turn');
       });
 
       testWidgets('pulling the power bar (${look.name})', (tester) async {
@@ -142,7 +141,7 @@ void main() {
         );
         await finger.moveBy(Offset(0, bar.height * .8));
         await tester.pump();
-        await look.check(tester, 'carrom/power-pull-back', within: .1);
+        await look.checkOwn('power');
         await finger.cancel();
         await tester.pump();
       });
