@@ -172,6 +172,17 @@ abstract final class CarromPhysics {
     );
   }
 
+  /// Which way something goes on from a cushion, and how much slower: it came
+  /// along [way], one long. A cushion takes speed only from the way into it, so
+  /// it leaves flatter than it came. [isSide] for the left and right ones.
+  static (double, double) offCushion(
+    (double, double) way, {
+    required bool isSide,
+  }) {
+    final (dx, dy) = way;
+    return isSide ? (-dx * _wallBounce, dy) : (dx, -dy * _wallBounce);
+  }
+
   static CarromRun run(
     List<CarromPiece> pieces,
     CarromShot shot, {

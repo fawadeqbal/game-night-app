@@ -94,6 +94,12 @@ final List<CatalogEntry> catalogEntries = [
   const CatalogEntry('Game', 'Snakes board', snakesBoardUseCase, height: 420),
   const CatalogEntry('Game', 'Kat board', katBoardUseCase, height: 420),
   const CatalogEntry('Game', 'Carrom board', carromBoardUseCase, height: 420),
+  const CatalogEntry(
+    'Game',
+    'Carrom bank shot',
+    carromBankUseCase,
+    height: 420,
+  ),
   const CatalogEntry('Game', 'Carrom rail', carromRailUseCase, height: 120),
   const CatalogEntry('Game', 'Ludo board', ludoBoardUseCase, height: 420),
   const CatalogEntry('Game', 'Corner seats', cornerSeatsUseCase, height: 300),
