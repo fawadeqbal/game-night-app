@@ -162,12 +162,11 @@ final class CarromFilm {
       CarromBoard.middle - 1,
       side,
     );
-    final up = (upX - CarromBoard.middle, upY - CarromBoard.middle);
-    final way = (shot.vx / shot.speed, shot.vy / shot.speed);
+    final up = math.atan2(upY - CarromBoard.middle, upX - CarromBoard.middle);
+    final way = math.atan2(shot.vy, shot.vx) - up;
     final swing = Curves.easeInOut.transform(_share(time - _lineUp, _swing));
-    final dx = up.$1 + (way.$1 - up.$1) * swing;
-    final dy = up.$2 + (way.$2 - up.$2) * swing;
-    final length = math.sqrt(dx * dx + dy * dy);
+    // The shorter way round.
+    final turn = up + math.atan2(math.sin(way), math.cos(way)) * swing;
     final pull = Curves.easeOut.transform(
       _share(time - _lineUp - _swing, _pull),
     );
@@ -179,8 +178,8 @@ final class CarromFilm {
       pose: (
         x: shot.x,
         y: shot.y,
-        dx: dx / length,
-        dy: dy / length,
+        dx: math.cos(turn),
+        dy: math.sin(turn),
         power: shot.speed / CarromShot.fastest * pull,
       ),
     );

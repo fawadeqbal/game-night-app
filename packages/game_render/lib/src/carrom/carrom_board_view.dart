@@ -232,11 +232,7 @@ class _PlayPainter extends CustomPainter {
       ..translate(middle, middle)
       ..rotate(-view.side * math.pi / 2)
       ..translate(-middle, -middle);
-    CarromSight.of(
-      pose,
-      lying,
-      side: view.shooter,
-    ).paint(canvas, reach: view.aimReach);
+    CarromSight.of(pose, lying).paint(canvas, reach: view.aimReach);
   }
 
   @override

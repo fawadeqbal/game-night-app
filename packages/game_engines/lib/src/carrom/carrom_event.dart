@@ -30,6 +30,12 @@ final class CarromEvent {
     );
   }
 
+  /// Which laws it was judged by, for games that are kept. From before there is
+  /// nothing: those had another rack, and other fouls.
+  static const law = 2;
+
+  static bool hasLaw(Map<String, Object?> map) => map['law'] == law;
+
   final CarromStroke stroke;
   final List<CarromPiece> before;
 
@@ -50,9 +56,9 @@ final class CarromEvent {
     'board': CarromBoard.writePieces(stroke.board),
     'potted': stroke.facts.pocketed,
     'sk': stroke.facts.isStrikerIn,
-    'bh': stroke.facts.isBackHit,
     'n': number,
     'auto': isAuto,
+    'law': law,
     ...verdict.toMap(),
     ...game.toEventMap(),
   };

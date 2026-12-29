@@ -25,16 +25,10 @@ final class CarromSight {
     required this.way,
     required this.end,
     required this.hit,
-    required this.isBackHit,
     required this.bounce,
   });
 
-  /// [side] is where the shooter sits.
-  factory CarromSight.of(
-    CarromPose pose,
-    List<CarromPiece> pieces, {
-    required int side,
-  }) {
+  factory CarromSight.of(CarromPose pose, List<CarromPiece> pieces) {
     final from = Offset(pose.x, pose.y);
     final way = Offset(pose.dx, pose.dy);
     final first = _meet(from, way, CarromBoard.strikerRadius, pieces);
@@ -50,15 +44,11 @@ final class CarromSight {
       final next = _meet(end, on, CarromBoard.strikerRadius, pieces);
       bounce = (way: on, free: next.away);
     }
-    final hit = first.piece;
     return CarromSight._(
       from: from,
       way: way,
       end: end,
-      hit: _spotOf(hit),
-      isBackHit:
-          hit != null &&
-          CarromBoard.seenFrom(hit.x, hit.y, side).$2 >= CarromBoard.behind,
+      hit: _spotOf(first.piece),
       bounce: bounce,
     );
   }
@@ -71,9 +61,6 @@ final class CarromSight {
 
   /// The piece it touches there. Null for a cushion or a pocket.
   final Offset? hit;
-
-  /// That piece lies on or behind the shooter's own baseline: a foul.
-  final bool isBackHit;
 
   /// Null when it doesn't meet a cushion first.
   final CarromBounce? bounce;
@@ -209,26 +196,17 @@ final class CarromSight {
   }
 
   /// The striker as it will lie at [at].
-  static void _ghost(Canvas canvas, Offset at, {bool isFoul = false}) => canvas
+  static void _ghost(Canvas canvas, Offset at) => canvas
     ..drawCircle(at, _striker, _pen(CarromColors.aimEdge, 8))
-    ..drawCircle(
-      at,
-      _striker,
-      Paint()..color = isFoul ? CarromColors.foulGhost : CarromColors.aimGhost,
-    )
-    ..drawCircle(
-      at,
-      _striker,
-      _pen(isFoul ? CarromColors.foul : CarromColors.aim, 4),
-    );
+    ..drawCircle(at, _striker, Paint()..color = CarromColors.aimGhost)
+    ..drawCircle(at, _striker, _pen(CarromColors.aim, 4));
 
   /// One line to the first thing it meets, a ghost of the striker there, and
-  /// where both go from there. Off a cushion that is only a little way. A foul
-  /// is red, with a cross on the piece.
+  /// where both go from there. Off a cushion that is only a little way.
   /// With a [reach] it goes no further than that, and says no more when there
   /// is nothing so near.
   void paint(Canvas canvas, {double? reach}) {
-    final color = isBackHit ? CarromColors.foul : CarromColors.aim;
+    const color = CarromColors.aim;
     final edge = from + way * _striker;
     final away = (end - from).distance;
     if (reach != null && away > _striker + reach) {
@@ -237,7 +215,7 @@ final class CarromSight {
     if (away > 2 * _striker) {
       _line(canvas, _between(edge, end - way * _striker), color, 6);
     }
-    _ghost(canvas, end, isFoul: isBackHit);
+    _ghost(canvas, end);
     if (bounce case (way: final on, :final free)) {
       final left = reach == null ? _bounceReach : _striker + reach - away;
       final length = math.min(math.min(_bounceReach, left), free);
@@ -246,13 +224,6 @@ final class CarromSight {
     }
     final hit = this.hit;
     if (hit == null) return;
-    if (isBackHit) {
-      canvas.drawCircle(hit, _piece + 8, _pen(CarromColors.foul, 5));
-      for (final arm in const [Offset(14, 14), Offset(14, -14)]) {
-        _line(canvas, _between(hit - arm, hit + arm), CarromColors.foul, 5);
-      }
-      return;
-    }
     final (:piece, :striker) = CarromPhysics.after(
       way: (way.dx, way.dy),
       toward: (hit.dx - end.dx, hit.dy - end.dy),

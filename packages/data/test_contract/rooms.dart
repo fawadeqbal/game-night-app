@@ -252,10 +252,10 @@ void roomContracts() {
   test('Carrom: the server checks a shot before playing it', () async {
     final room = await playing(const GameRules.carrom());
     final snapshot = (await ali.rooms.load(room.code)).value!;
-    // The far side's baseline. A full shot comes with the engine (F6).
+    // On nobody's baseline: a toss decides who breaks, and from which side.
     final shot = await atTurn(room, snapshot).moves.shootCarrom(room.id, {
       'x': 500,
-      'y': 140,
+      'y': 500,
       'vx': 0,
       'vy': 1500,
       'from': 0,

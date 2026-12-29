@@ -56,9 +56,7 @@ abstract final class CarromBoard {
   /// The red circles at both ends of a baseline.
   static const circleRadius = 30.0;
 
-  /// A piece this far down touches the baseline, or lies behind it.
-  static const double behind = baseline - 30 - pieceRadius;
-
+  /// The colours take turns round both rings (law 41).
   static const rack = <CarromPiece>[
     (id: 0, x: 500, y: 500),
     (id: 1, x: 500, y: 447.4),
@@ -67,19 +65,30 @@ abstract final class CarromBoard {
     (id: 4, x: 500, y: 552.6),
     (id: 5, x: 454.4, y: 526.3),
     (id: 6, x: 454.4, y: 473.7),
-    (id: 7, x: 500, y: 394.8),
+    (id: 7, x: 545.6, y: 421.1),
     (id: 8, x: 591.1, y: 447.4),
-    (id: 9, x: 591.1, y: 552.6),
+    (id: 9, x: 545.6, y: 578.9),
     (id: 10, x: 500, y: 605.2),
-    (id: 11, x: 408.9, y: 552.6),
+    (id: 11, x: 408.9, y: 500),
     (id: 12, x: 408.9, y: 447.4),
-    (id: 13, x: 545.6, y: 421.1),
+    (id: 13, x: 500, y: 394.8),
     (id: 14, x: 591.1, y: 500),
-    (id: 15, x: 545.6, y: 578.9),
+    (id: 15, x: 591.1, y: 552.6),
     (id: 16, x: 454.4, y: 578.9),
-    (id: 17, x: 408.9, y: 500),
+    (id: 17, x: 408.9, y: 552.6),
     (id: 18, x: 454.4, y: 421.1),
   ];
+
+  /// How it was until December 2026, for playing back games from then: in the
+  /// outer ring these six lay in each other's places.
+  static final oldRack = List<CarromPiece>.unmodifiable([
+    for (final (:id, :x, :y) in rack)
+      if (_swapped[id] case final other?)
+        (id: id, x: rack[other].x, y: rack[other].y)
+      else
+        (id: id, x: x, y: y),
+  ]);
+  static const _swapped = {7: 13, 13: 7, 9: 15, 15: 9, 11: 17, 17: 11};
 
   /// A point as the player at the bottom sees it, for the player on [side].
   static (double, double) turned(double x, double y, int side) =>

@@ -12,13 +12,7 @@ CarromFacts _facts(
   List<int> pocketed, {
   bool isStrikerIn = false,
   bool hasTouched = true,
-  bool isBackHit = false,
-}) => (
-  pocketed: pocketed,
-  isStrikerIn: isStrikerIn,
-  hasTouched: hasTouched,
-  isBackHit: isBackHit,
-);
+}) => (pocketed: pocketed, isStrikerIn: isStrikerIn, hasTouched: hasTouched);
 
 CarromGame _game({
   int players = 2,
@@ -67,6 +61,11 @@ RoomSnapshot _room(GameRules rules, int players) => RoomSnapshot(
   ],
 );
 
+double _fromMiddle(CarromPiece piece) {
+  final (x, y) = (piece.x - CarromBoard.middle, piece.y - CarromBoard.middle);
+  return sqrt(x * x + y * y);
+}
+
 void main() {
   test('partners sit opposite and turns go to the right', () {
     final game = _game(players: 4);
@@ -77,6 +76,45 @@ void main() {
     expect(CarromRulebook.nextSeat([0, 1, 3], 3), 0);
   });
 
+  test('they take turns at the break, and the breaker has white', () {
+    for (final (players, round, breaker) in [
+      (2, 1, 0),
+      (2, 2, 1),
+      (2, 3, 0),
+      (4, 3, 2),
+      (4, 4, 3),
+    ]) {
+      final state = _engine.start(
+        GameRules.carrom(players: players),
+        players,
+        round: round,
+      );
+      expect(state.turn, breaker);
+      expect(state.game.breaker, breaker);
+      expect(state.game.whiteTeam, breaker % 2);
+    }
+  });
+
+  test('the outer ring is white and black in turn', () {
+    final ring =
+        [
+          for (final piece in CarromBoard.rack)
+            if (_fromMiddle(piece) > 80) piece,
+        ]..sort(
+          (a, b) => atan2(a.y - CarromBoard.middle, a.x - CarromBoard.middle)
+              .compareTo(
+                atan2(b.y - CarromBoard.middle, b.x - CarromBoard.middle),
+              ),
+        );
+    expect(ring, hasLength(12));
+    for (final (at, piece) in ring.indexed) {
+      expect(
+        CarromColor.of(piece.id),
+        isNot(CarromColor.of(ring[(at + 1) % 12].id)),
+      );
+    }
+  });
+
   test('the break has three tries to touch a piece', () {
     var game = CarromGame.start([0, 1], target: 0);
     for (final next in [0, 0, 1]) {
@@ -85,7 +123,9 @@ void main() {
       expect(judged.verdict.next, next);
       game = judged.game;
     }
-    expect(game.hasBroken, isTrue);
+    // The next player gets three of their own.
+    expect(game.hasBroken, isFalse);
+    expect(game.breakTries, 0);
   });
 
   group('the queen', () {
@@ -93,6 +133,30 @@ void main() {
       final judged = _stroke(_game(), 0, _facts([0]));
       expect(judged.verdict.queen, CarromQueen.early);
       expect(judged.left, contains(0));
+      expect(judged.verdict.next, 1);
+    });
+
+    test('may go in with a piece of their own', () {
+      final both = _stroke(_game(gone: [_white[0]]), 0, _facts([0, _white[1]]));
+      expect(both.verdict.queen, CarromQueen.cover);
+      expect(both.game.queenOf, 0);
+      // As the first piece of the board she still has to be covered.
+      final first = _stroke(_game(), 0, _facts([0, _white[1]]));
+      expect(first.verdict.queen, CarromQueen.pend);
+      expect(first.verdict.next, 0);
+      final two = _stroke(_game(), 0, _facts([0, _white[1], _white[2]]));
+      expect(two.verdict.queen, CarromQueen.cover);
+    });
+
+    test('goes back while a piece is owed', () {
+      final judged = _stroke(
+        _game(gone: [_white[0]], dues: (1, 0)),
+        0,
+        _facts([0, _white[1]]),
+      );
+      expect(judged.verdict.queen, CarromQueen.early);
+      expect(judged.verdict.paid, [_white[1]]);
+      expect(judged.game.dues, (0, 0));
       expect(judged.verdict.next, 1);
     });
 
@@ -116,21 +180,42 @@ void main() {
   });
 
   group('a foul', () {
-    test('brings back what went in and one piece more', () {
+    test('ends the turn and brings one piece back', () {
+      final judged = _stroke(
+        _game(gone: [_white[0]]),
+        0,
+        _facts([], isStrikerIn: true),
+      );
+      expect(judged.verdict.foul, CarromFoul.striker);
+      expect(judged.verdict.penalty, _white[0]);
+      expect(judged.left, contains(_white[0]));
+      expect(judged.verdict.next, 1);
+    });
+
+    test('with a piece of their own is another stroke', () {
       final judged = _stroke(
         _game(gone: [_white[0]]),
         0,
         _facts([_white[1]], isStrikerIn: true),
       );
-      expect(judged.verdict.foul, CarromFoul.striker);
       expect(judged.verdict.penalty, _white[0]);
       expect(judged.left, containsAll([_white[0], _white[1]]));
+      expect(judged.verdict.shootsAgain, isTrue);
+      expect(judged.verdict.next, 0);
+    });
+
+    test('leaves their pieces where they went', () {
+      final judged = _stroke(
+        _game(gone: [_white[0]]),
+        0,
+        _facts([_black[0]], isStrikerIn: true),
+      );
+      expect(judged.left, isNot(contains(_black[0])));
       expect(judged.verdict.next, 1);
     });
 
     test('is owed when there is nothing to give back', () {
-      final owed = _stroke(_game(), 0, _facts([], isBackHit: true));
-      expect(owed.verdict.foul, CarromFoul.back);
+      final owed = _stroke(_game(), 0, _facts([], isStrikerIn: true));
       expect(owed.verdict.hasDue, isTrue);
       expect(owed.game.dues, (1, 0));
       final paid = _stroke(owed.game, 0, _facts([_white[2]]));
@@ -141,15 +226,55 @@ void main() {
   });
 
   group('the last piece', () {
-    test('stays out until the queen is covered', () {
-      final judged = _stroke(
+    test('covers the queen and wins the board', () {
+      final game = _game(gone: _white.sublist(1));
+      final taken = _stroke(game, 0, _facts([0]));
+      expect(taken.verdict.queen, CarromQueen.pend);
+      for (final (from, pocketed) in [
+        (taken.game, [_white.first]),
+        (game, [0, _white.first]),
+      ]) {
+        final won = _stroke(from, 0, _facts(pocketed));
+        expect(won.verdict.queen, CarromQueen.cover);
+        expect(won.verdict.illegal, isNull);
+        expect(won.verdict.winner, 0);
+        expect(won.verdict.points, 9 + 3);
+      }
+    });
+
+    test('before the queen loses the board', () {
+      final lost = _stroke(
         _game(gone: _white.sublist(1)),
         0,
         _facts([_white.first]),
       );
-      expect(judged.verdict.illegal, CarromIllegal.last);
-      expect(judged.left, contains(_white.first));
-      expect(judged.verdict.penalty, _white[1]);
+      expect(lost.verdict.illegal, CarromIllegal.last);
+      expect(lost.verdict.winner, 1);
+      expect(lost.verdict.points, 3);
+      expect(lost.verdict.isOver, isTrue);
+    });
+
+    test('of the other side loses the board', () {
+      final lost = _stroke(
+        _game(gone: [0, ..._black.sublist(1), ..._white.take(3)], queenOf: 0),
+        0,
+        _facts([_black.first]),
+      );
+      expect(lost.verdict.illegal, CarromIllegal.opp);
+      expect(lost.verdict.winner, 1);
+      // The queen was covered by the side that lost.
+      expect(lost.verdict.points, 6);
+    });
+
+    test('comes back with the striker', () {
+      final judged = _stroke(
+        _game(gone: [0, ..._white.sublist(1)], queenOf: 0),
+        0,
+        _facts([_white.first], isStrikerIn: true),
+      );
+      expect(judged.verdict.winner, isNull);
+      expect(judged.left, containsAll([_white.first, _white[1]]));
+      expect(judged.verdict.next, 0);
     });
 
     test('wins the board, with the queen for those who have her', () {
@@ -197,75 +322,6 @@ void main() {
       expect(won.verdict.points, 1);
       expect(won.verdict.isOver, isFalse);
     });
-  });
-
-  group('a shot', () {
-    final state = _engine.start(const GameRules.carrom(), 2);
-    bool allows(double x, double y, double vx, double vy) => _engine.allows(
-      state,
-      _engine.strokeOf(state, CarromShot(x: x, y: y, vx: vx, vy: vy)),
-    );
-
-    test('starts on their baseline and goes up the board', () {
-      expect(allows(500, 860, 0, -900), isTrue);
-      expect(allows(500, 800, 0, -900), isFalse);
-      expect(allows(150, 860, 0, -900), isFalse);
-      expect(allows(500, 860, 900, 0), isFalse);
-      expect(allows(500, 860, 0, 900), isFalse);
-      expect(allows(500, 860, 0, -2700), isFalse);
-      expect(allows(500, 140, 0, 900), isFalse);
-    });
-
-    test('never starts on a piece', () {
-      final crowded = CarromState(
-        rules: state.rules,
-        game: state.game,
-        pieces: const [(id: 1, x: 510, y: 850)],
-        seats: state.seats,
-        turn: 0,
-      );
-      final stroke = CarromStroke(
-        shot: const CarromShot(x: 500, y: 860, vx: 0, vy: -900),
-        facts: _facts([]),
-        board: crowded.pieces,
-      );
-      expect(_engine.allows(crowded, stroke), isFalse);
-    });
-
-    test('is refused when the board does not fit the rules', () {
-      final stroke = CarromStroke(
-        shot: const CarromShot(x: 500, y: 860, vx: 0, vy: -900),
-        facts: _facts([_white.first]),
-        board: CarromBoard.rack,
-      );
-      expect(() => _engine.play(state, stroke), throwsA(isA<IllegalMove>()));
-    });
-
-    test('films every place it was in', () {
-      final run = CarromPhysics.run(
-        CarromBoard.rack,
-        const CarromShot(x: 500, y: 860, vx: 0, vy: -2400),
-        hasFrames: true,
-      );
-      expect(run.frames.length, greaterThan(60));
-      expect(run.frames.first.length, 2 * 20);
-      expect(
-        run.time.inMilliseconds,
-        closeTo(run.frames.length * 1000 / CarromRun.framesPerSecond, 40),
-      );
-      expect(run.moments.whereType<CarromKnock>(), isNotEmpty);
-    });
-  });
-
-  test('the striker covers a red circle or stays clear of it', () {
-    expect(CarromBoard.spotOn(0, 0), (200, 860));
-    expect(CarromBoard.spotOn(.04, 0), (200, 860));
-    expect(CarromBoard.spotOn(.06, 0), (263, 860));
-    expect(CarromBoard.spotOn(1, 2), (200, 140));
-    for (var side = 0; side < 4; side++) {
-      final (x, y) = CarromBoard.spotOn(.3, side);
-      expect(CarromBoard.seenFrom(x, y, side), (380, 860));
-    }
   });
 
   for (final (players, target) in [(2, 0), (4, 0), (2, 12)]) {

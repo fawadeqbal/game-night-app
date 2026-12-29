@@ -49,16 +49,6 @@ final class CarromShot {
 
   double get speed => math.sqrt(vx * vx + vy * vy);
 
-  /// Whether it goes up the board, away from the player on [side].
-  bool isForwardFrom(int side) {
-    final (_, y) = CarromBoard.seenFrom(
-      CarromBoard.middle + vx,
-      CarromBoard.middle + vy,
-      side,
-    );
-    return speed >= 1 && y - CarromBoard.middle < -.02 * speed;
-  }
-
   static double _rounded(double value) =>
       (value * 100 + .5).floorToDouble() / 100;
 
@@ -107,7 +97,6 @@ final class CarromRun {
     required this.steps,
     required this.isStrikerIn,
     required this.firstHit,
-    required this.isBanked,
     required this.frames,
   });
 
@@ -119,9 +108,6 @@ final class CarromRun {
 
   /// The first piece the striker met.
   final int? firstHit;
-
-  /// It met a cushion before that.
-  final bool isBanked;
 
   /// Every place 60 times a second: x and y of the striker and then of the
   /// pieces in the order they were given. Not a number once one is gone.
@@ -220,7 +206,6 @@ abstract final class CarromPhysics {
 
     var lastKnock = -99;
     int? first;
-    var isBanked = false;
     var step = 0;
     for (; step < _mostSteps; step++) {
       for (var at = 0; at < n; at++) {
@@ -233,34 +218,20 @@ abstract final class CarromPhysics {
         if (!on[at] || !stirring[at] && !stirred[at]) continue;
         final low = radius(at);
         final high = CarromBoard.size - low;
-        var hasMet = false;
         if (x[at] < low) {
           x[at] = low;
-          if (vx[at] < 0) {
-            vx[at] = -vx[at] * _wallBounce;
-            hasMet = true;
-          }
+          if (vx[at] < 0) vx[at] = -vx[at] * _wallBounce;
         } else if (x[at] > high) {
           x[at] = high;
-          if (vx[at] > 0) {
-            vx[at] = -vx[at] * _wallBounce;
-            hasMet = true;
-          }
+          if (vx[at] > 0) vx[at] = -vx[at] * _wallBounce;
         }
         if (y[at] < low) {
           y[at] = low;
-          if (vy[at] < 0) {
-            vy[at] = -vy[at] * _wallBounce;
-            hasMet = true;
-          }
+          if (vy[at] < 0) vy[at] = -vy[at] * _wallBounce;
         } else if (y[at] > high) {
           y[at] = high;
-          if (vy[at] > 0) {
-            vy[at] = -vy[at] * _wallBounce;
-            hasMet = true;
-          }
+          if (vy[at] > 0) vy[at] = -vy[at] * _wallBounce;
         }
-        if (hasMet && at == 0 && first == null) isBanked = true;
       }
       for (var a = 0; a < n; a++) {
         if (!on[a]) continue;
@@ -352,7 +323,6 @@ abstract final class CarromPhysics {
       steps: step,
       isStrikerIn: !on[0],
       firstHit: first,
-      isBanked: isBanked,
       frames: frames,
     );
   }

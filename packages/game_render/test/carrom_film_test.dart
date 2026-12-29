@@ -60,7 +60,8 @@ void main() {
       const Duration(milliseconds: 1400),
     );
     final start = film.at(Duration.zero).pose!;
-    expect((start.dx, start.dy, start.power), (0, -1, 0));
+    expect(start.dx, closeTo(0, 1e-9));
+    expect((start.dy, start.power), (-1, 0));
     final ready = film.at(const Duration(milliseconds: 1399)).pose!;
     expect(ready.power, closeTo(2000 / CarromShot.fastest, .01));
     expect(film.at(const Duration(milliseconds: 1401)).pose, isNull);

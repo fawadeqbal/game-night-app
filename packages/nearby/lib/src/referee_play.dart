@@ -16,6 +16,10 @@ final class RefereePlay {
   final RefereeTable _table;
   final Random _random;
 
+  /// Who won the toss for the first break in carrom, by seat. From then on
+  /// they take turns.
+  int? _toss;
+
   /// Draws each player offered in this game.
   final _offers = <String, int>{};
 
@@ -33,12 +37,12 @@ final class RefereePlay {
       room: _table.room.copyWith(round: round, state: const {}),
       lastMove: null,
     );
+    final count = _table.players.length;
+    final toss = _table.room.rules is CarromRules
+        ? _toss ??= _random.nextInt(count)
+        : 0;
     _table.put(
-      _table.engine.start(
-        _table.room.rules,
-        _table.players.length,
-        round: round,
-      ),
+      _table.engine.start(_table.room.rules, count, round: round + toss),
       isOpening: true,
     );
     _table.happen('start');

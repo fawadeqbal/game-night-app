@@ -31,6 +31,11 @@ extension CarromWords on AppLocalizations {
           : crmBreakAgain('${game.breakTries + 1}');
     }
     if (game.queenWith == team) return crmCoverLine;
+    if (game.leftOf(game.colorOf(team)) == 1 &&
+        game.queenOf == CarromGame.none) {
+      return crmQueenFirstLine;
+    }
+    if (game.leftOf(game.colorOf(team).other) == 1) return crmTheirLastLine;
     if (game.dueOf(team) case final due when due > 0) return crmOweLine(due);
     return game.streak > 0
         ? crmAgainLine(color)
@@ -63,6 +68,9 @@ extension CarromWords on AppLocalizations {
           ? (text: crmTimeQueen, tone: StatusTone.warning)
           : say(StatusTone.warning, crmTimeYou, crmTime);
     }
+    if (verdict.foul == CarromFoul.striker && verdict.shootsAgain) {
+      return say(StatusTone.bad, crmFoulAgainYou, crmFoulAgain);
+    }
     if (verdict.foul ?? verdict.illegal case final foul?) {
       final text = switch (foul) {
         CarromFoul.striker => crmFoulStriker,
@@ -78,6 +86,8 @@ extension CarromWords on AppLocalizations {
           : (text: crmBreakLost, tone: StatusTone.warning);
     }
     switch (verdict.queen) {
+      case CarromQueen.early when verdict.paid.isNotEmpty:
+        return say(StatusTone.warning, crmQueenOwedYou, crmQueenOwed);
       case CarromQueen.early:
         return say(StatusTone.warning, crmQueenEarlyYou, crmQueenEarly);
       case CarromQueen.pend:
@@ -99,7 +109,8 @@ extension CarromWords on AppLocalizations {
   /// The same in a word, across the board. Null when it isn't worth one.
   PopText? popOf(CarromEvent event) {
     final verdict = event.verdict;
-    if (event.stroke.shot == null) return null;
+    // The card says how the board was won or lost.
+    if (event.stroke.shot == null || verdict.winner != null) return null;
     if (verdict.foul != null || verdict.illegal != null) {
       return PopText(
         crmFoulPop,
@@ -122,9 +133,20 @@ extension CarromWords on AppLocalizations {
     };
   }
 
-  /// How the board was won, in points.
-  String whyWon(CarromVerdict verdict) {
-    final pieces = crmWonWhy(verdict.points - verdict.queenPoints);
+  /// How the board was won: in points, or by what the other side did.
+  String whyWon(CarromEvent event) {
+    final CarromEvent(:verdict, :stroke, :game) = event;
+    switch (verdict.illegal) {
+      case CarromIllegal.last:
+        return crmLostLast;
+      case CarromIllegal.opp:
+        return crmLostOther;
+      case null:
+    }
+    final left = stroke.board
+        .where((piece) => piece.id != CarromBoard.queen)
+        .length;
+    final pieces = crmWonWhy(left);
     return verdict.queenPoints > 0 ? crmWonQueen(pieces) : pieces;
   }
 }

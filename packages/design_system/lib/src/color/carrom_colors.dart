@@ -111,12 +111,10 @@ abstract final class CarromColors {
     Color(0xFF3A2113),
   ];
 
-  /// The line of a shot, and of one that would be a foul.
+  /// The line of a shot.
   static const aim = Color(0xFFFFFFFF);
   static const aimEdge = Color(0x80281204);
   static const aimGhost = Color(0x29FFFFFF);
-  static const foul = Color(0xFFFF5A4A);
-  static const foulGhost = Color(0x2EFF5A4A);
 
   static const boardFoot = Color(0xFF1A0A04);
   static const boardDrop = Color(0xA6000000);

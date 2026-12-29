@@ -23,16 +23,23 @@ final class CarromGame {
     this.queenWith = none,
     this.queenOf = none,
     this.dues = const (0, 0),
+    this.haveTaken = const (false, false),
     this.points = const (0, 0),
     this.won = const [],
     this.streak = 0,
   });
 
-  /// A new game: the first seat breaks and plays white.
-  factory CarromGame.start(Iterable<int> seats, {required int target}) {
+  /// A new game. The seats take turns at the break from [round] to round, and
+  /// whoever breaks plays white.
+  factory CarromGame.start(
+    Iterable<int> seats, {
+    required int target,
+    int round = 1,
+  }) {
     final order = [...seats]..sort();
     // Turns go in seat order, which is to the right.
     final places = order.length == 2 ? const [0, 2] : const [0, 3, 2, 1];
+    final first = (round - 1) % order.length;
     return CarromGame(
       sides: {
         for (final (at, seat) in order.indexed)
@@ -40,8 +47,8 @@ final class CarromGame {
       },
       teams: {for (final (at, seat) in order.indexed) seat: at % 2},
       target: target,
-      breaker: order.first,
-      whiteTeam: 0,
+      breaker: order[first],
+      whiteTeam: first % 2,
       pieces: allPieces,
     );
   }
@@ -64,6 +71,7 @@ final class CarromGame {
       queenWith: _number(map['qp']),
       queenOf: _number(map['qc']),
       dues: _pair(map['due']),
+      haveTaken: _flags(map['pk']),
       points: _pair(map['gp']),
       won: _boards(map['bs']),
       streak: _number(map['again']),
@@ -76,6 +84,11 @@ final class CarromGame {
     [final num first, final num second] => (first.toInt(), second.toInt()),
     _ => const (0, 0),
   };
+
+  static (bool, bool) _flags(Object? value) {
+    final (first, second) = _pair(value);
+    return (first == 1, second == 1);
+  }
 
   static List<CarromBoardWon> _boards(Object? list) => [
     for (final board in list as List? ?? const <Object?>[])
@@ -122,6 +135,10 @@ final class CarromGame {
 
   /// Pieces each side still has to give back.
   final (int, int) dues;
+
+  /// Whether each side has pocketed a piece of its own on this board, also
+  /// when it had to give it back.
+  final (bool, bool) haveTaken;
   final (int, int) points;
   final List<CarromBoardWon> won;
 
@@ -142,6 +159,11 @@ final class CarromGame {
   int dueOf(int team) => team == 0 ? dues.$1 : dues.$2;
   int pointsOf(int team) => team == 0 ? points.$1 : points.$2;
 
+  /// Whether [team] may take the queen: they had a piece of their own first.
+  bool hasTaken(int team) =>
+      (team == 0 ? haveTaken.$1 : haveTaken.$2) ||
+      leftOf(colorOf(team)) < colorOf(team).pieces.length;
+
   /// Pieces of [color] still on the board.
   int leftOf(CarromColor color) =>
       pieces.where((id) => CarromColor.of(id) == color).length;
@@ -156,6 +178,7 @@ final class CarromGame {
     int? queenWith,
     int? queenOf,
     (int, int)? dues,
+    (bool, bool)? haveTaken,
     (int, int)? points,
     List<CarromBoardWon>? won,
     int? streak,
@@ -172,14 +195,30 @@ final class CarromGame {
     queenWith: queenWith ?? this.queenWith,
     queenOf: queenOf ?? this.queenOf,
     dues: dues ?? this.dues,
+    haveTaken: haveTaken ?? this.haveTaken,
     points: points ?? this.points,
     won: won ?? this.won,
     streak: streak ?? this.streak,
   );
 
+  /// The next board of it, which [breaker] breaks.
+  CarromGame withNewBoard(int breaker) => copyWith(
+    number: number + 1,
+    breaker: breaker,
+    whiteTeam: teamOf(breaker),
+    hasBroken: false,
+    breakTries: 0,
+    pieces: allPieces,
+    queenWith: none,
+    queenOf: none,
+    dues: const (0, 0),
+    haveTaken: const (false, false),
+  );
+
   /// This game with what an event tells of it.
   CarromGame updated(Map<String, Object?> event) => copyWith(
     number: event['n'] == null ? null : _number(event['n']),
+    whiteTeam: event['w'] == null ? null : _number(event['w']),
     queenWith: event['qp'] == null ? null : _number(event['qp']),
     queenOf: event['qc'] == null ? null : _number(event['qc']),
     dues: event['due2'] == null ? null : _pair(event['due2']),
@@ -199,6 +238,7 @@ final class CarromGame {
     'qc': queenOf,
     'qp': queenWith,
     'due2': [dues.$1, dues.$2],
+    'w': whiteTeam,
   };
 
   Map<String, Object?> toMap() => {
@@ -215,6 +255,7 @@ final class CarromGame {
     'qp': queenWith,
     'qc': queenOf,
     'due': [dues.$1, dues.$2],
+    'pk': [haveTaken.$1 ? 1 : 0, haveTaken.$2 ? 1 : 0],
     'gp': [points.$1, points.$2],
     'bs': _wonMaps,
     'again': streak,

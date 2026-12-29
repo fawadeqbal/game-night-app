@@ -61,6 +61,10 @@ final class LocalSession extends Notifier<PlayView> {
   static const _thoughtSpread = 700;
 
   late LocalTable _table;
+
+  /// Who won the toss for the first break in carrom, by seat. From then on
+  /// they take turns.
+  int _toss = 0;
   Timer? _coming;
 
   /// What the player asked for while a move was being shown.
@@ -85,6 +89,9 @@ final class LocalSession extends Notifier<PlayView> {
   @override
   PlayView build() {
     _table = ref.watch(localTableProvider)!;
+    _toss = _table.rules is CarromRules
+        ? _chance.nextInt(_table.players.length)
+        : 0;
     _isAbandoned = false;
     ref.onDispose(() => _coming?.cancel());
     final save = _saves.find(_table.mode, _table.rules.game);
@@ -121,7 +128,7 @@ final class LocalSession extends Notifier<PlayView> {
     final engine = _game.engine;
     final empty = _table.room(round: round, at: _startedAt);
     final first = engine.write(
-      engine.start(rules, players.length, round: round),
+      engine.start(rules, players.length, round: round + _toss),
       empty,
     );
     if (LocalTable.isBot(first.turnPlayer!.userId)) _letComputerPlay(first);

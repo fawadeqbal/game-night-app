@@ -46,7 +46,10 @@ void refereeContracts() {
       (await one.rooms.boardReady(id)).value;
     }
     room = (await host.rooms.load(code)).value!;
-    var state = engine.start(room.room.rules, count);
+    // The server tosses for the first break in carrom.
+    var state = engine.kind == GameKind.carrom
+        ? engine.read(room)
+        : engine.start(room.room.rules, count);
     seen = room.newestEvents.first;
     for (var rolls = 0; state.turn != null; rolls++) {
       expect(rolls, lessThan(3000));

@@ -6,8 +6,10 @@ import 'package:gn_domain/gn_domain.dart';
 /// A new kind of note is fine: older apps leave out what they don't know. When
 /// the meaning of one changes, [version] goes up and the phones refuse each
 /// other with "please update".
+///
+/// 2: carrom goes by the official laws, and both phones have to know them.
 abstract final class NearbyProtocol {
-  static const version = 1;
+  static const version = 2;
 
   // From a guest.
   static const hello = 'hello';

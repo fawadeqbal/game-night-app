@@ -8,23 +8,21 @@ typedef CarromFacts = ({
 
   /// The striker touched a piece.
   bool hasTouched,
-
-  /// It first met a piece on or behind the player's own baseline, without a
-  /// cushion before.
-  bool isBackHit,
 });
 
 enum CarromFoul {
   /// The striker went into a pocket.
   striker,
 
-  /// A direct hit on a piece at the player's own baseline.
+  /// A direct hit on a piece at the player's own baseline. No foul any more:
+  /// only games from before the official laws have it.
   back,
 }
 
-/// A last piece that may not go in yet.
+/// A last piece that loses the player the board. In games from before the
+/// official laws it came back instead.
 enum CarromIllegal {
-  /// The player's own, with the queen not covered.
+  /// The player's own, with the queen still on the board.
   last,
 
   /// The other side's.
@@ -39,7 +37,7 @@ enum CarromQueen {
   /// Pocketed: the next stroke has to cover her.
   pend,
 
-  /// Pocketed before any piece of their own.
+  /// Pocketed before any piece of their own, or while they owed one.
   early,
 
   /// Not covered, so back in the middle.
@@ -116,7 +114,8 @@ final class CarromVerdict {
   /// A break that touched nothing.
   final bool isNoBreak;
 
-  /// The side that won the board, its points and the queen's part in them.
+  /// The side that won the board, its points and the queen's part in them. A
+  /// last piece too soon wins it for the other side.
   final int? winner;
   final int points;
   final int queenPoints;

@@ -71,7 +71,12 @@ final class _FromEvents implements SavedMoves {
 
   @override
   int? get first {
-    final move = _moves.firstWhere((move) => move['k'] == 'roll');
+    // In carrom the breaker may have been skipped before they shot.
+    final move = _moves.firstWhere(
+      (move) =>
+          move['k'] == 'roll' ||
+          move['k'] == 'skip' && _record.game == GameKind.carrom,
+    );
     return _record.game == GameKind.kat
         ? (_dataOf(move)['w'] as num?)?.toInt() ?? _seatOf(move)
         : _seatOf(move);

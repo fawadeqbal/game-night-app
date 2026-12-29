@@ -18,7 +18,7 @@ CarromPose _pose(double x, double degrees) {
 }
 
 CarromSight _sight(CarromPose pose, [List<CarromPiece> pieces = const []]) =>
-    CarromSight.of(pose, pieces, side: 0);
+    CarromSight.of(pose, pieces);
 
 CarromRun _run(CarromPose pose) => CarromPhysics.run(
   const [],

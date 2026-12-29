@@ -57,9 +57,6 @@ final carromAimProvider = NotifierProvider.autoDispose<CarromAims, CarromAim>(
 );
 
 final class CarromAims extends Notifier<CarromAim> {
-  /// The flattest aim there is: a little up the board.
-  static const _flattest = -.06;
-
   /// Touching this near to the striker or the line moves the striker.
   static const _grip = CarromBoard.strikerRadius + 12;
   static const _tail = 30.0;
@@ -84,17 +81,6 @@ final class CarromAims extends Notifier<CarromAim> {
       turn: turn,
       share: _freeNear(isAgain ? this.state.share : .5, state),
     );
-  }
-
-  /// The line goes straight to a piece at the player's own baseline, which is
-  /// a foul.
-  bool isBackHit(PlayTable table, CarromState state) {
-    final side = state.game.sideOf(state.turn ?? 0);
-    return CarromSight.of(
-      on(table, state).poseFrom(side),
-      state.pieces,
-      side: side,
-    ).isBackHit;
   }
 
   /// The place nearest to [share] that isn't on a piece.
@@ -167,10 +153,7 @@ final class CarromAims extends Notifier<CarromAim> {
 
   static CarromAim _toward(CarromAim aim, double dx, double dy) {
     final length = math.sqrt(dx * dx + dy * dy);
-    final (x, y) = (dx / length, dy / length);
-    if (y <= _flattest) return aim.copyWith(dx: x, dy: y);
-    final flat = math.sqrt(1 - _flattest * _flattest);
-    return aim.copyWith(dx: x < 0 ? -flat : flat, dy: _flattest);
+    return aim.copyWith(dx: dx / length, dy: dy / length);
   }
 }
 

@@ -28,7 +28,7 @@ final class CarromStroke {
     CarromRun? run,
   }) {
     final done = run ?? CarromPhysics.run(pieces, shot);
-    final facts = _factsOf(done, pieces, game.sideOf(seat));
+    final facts = _factsOf(done);
     final (:left, game: _, verdict: _) = CarromRulebook.stroke(
       game,
       seat,
@@ -64,7 +64,6 @@ final class CarromStroke {
       ],
       isStrikerIn: map['sk'] == true,
       hasTouched: map['t'] == true,
-      isBackHit: map['bh'] == true,
     ),
     board: CarromBoard.readPieces(map['board']! as List<Object?>),
     from: (map['from'] as num?)?.toInt() ?? 0,
@@ -86,7 +85,6 @@ final class CarromStroke {
         isStrikerIn: map['sk'] == true,
         // Told only where it matters, which is the break.
         hasTouched: map['nobreak'] != true,
-        isBackHit: map['bh'] == true,
       ),
       board: CarromBoard.readPieces(map['board']),
     );
@@ -96,7 +94,6 @@ final class CarromStroke {
     pocketed: [],
     isStrikerIn: false,
     hasTouched: false,
-    isBackHit: false,
   );
 
   final CarromShot? shot;
@@ -109,23 +106,11 @@ final class CarromStroke {
   /// know. 0 for a fresh rack.
   final int from;
 
-  static CarromFacts _factsOf(
-    CarromRun run,
-    List<CarromPiece> before,
-    int side,
-  ) {
-    final hit = run.isBanked
-        ? null
-        : before.where((piece) => piece.id == run.firstHit).firstOrNull;
-    return (
-      pocketed: run.pocketed,
-      isStrikerIn: run.isStrikerIn,
-      hasTouched: run.firstHit != null,
-      isBackHit:
-          hit != null &&
-          CarromBoard.seenFrom(hit.x, hit.y, side).$2 >= CarromBoard.behind,
-    );
-  }
+  static CarromFacts _factsOf(CarromRun run) => (
+    pocketed: run.pocketed,
+    isStrikerIn: run.isStrikerIn,
+    hasTouched: run.firstHit != null,
+  );
 
   static List<CarromPiece> _settled(List<CarromPiece> pieces, List<int> left) {
     final stay = [
@@ -142,7 +127,6 @@ final class CarromStroke {
     'p': facts.pocketed,
     'sk': facts.isStrikerIn,
     't': facts.hasTouched,
-    'bh': facts.isBackHit,
     'board': CarromBoard.writePieces(board),
     'from': from,
   };

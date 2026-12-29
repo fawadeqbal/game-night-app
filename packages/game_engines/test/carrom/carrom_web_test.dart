@@ -1,14 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math';
 
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
-import 'package:gn_game_engines/src/carrom/carrom_brain.dart';
 import 'package:test/test.dart';
 
-/// Games played by the web app: its rules, how its pieces move and what its
-/// computer does. Made by `tools/parity/carrom_games.js`.
+/// Games by the laws the server is held against, and by how the web app's
+/// pieces move. Made by `tools/parity/carrom_games.js`.
 void main() {
   final file =
       Platform.environment['CARROM_GAMES'] ?? 'test/carrom/web_games.json';
@@ -38,7 +36,11 @@ void main() {
   for (final (at, game) in of('judged').indexed) {
     test('made up game $at: ${game['seats']} players', () {
       final seats = [for (var i = 0; i < (game['seats']! as int); i++) i];
-      var now = CarromGame.start(seats, target: game['target']! as int);
+      var now = CarromGame.start(
+        seats,
+        target: game['target']! as int,
+        round: game['round']! as int,
+      );
       for (final line in (game['strokes']! as List).cast<String>()) {
         final [seat, ids, flags, web] = line.split(' ');
         final player = int.parse(seat);
@@ -48,7 +50,6 @@ void main() {
                 pocketed: idsIn(ids),
                 hasTouched: flags[0] == '1',
                 isStrikerIn: flags[1] == '1',
-                isBackHit: flags[2] == '1',
               ), seats);
         expect(said(verdict), web, reason: line);
         // What is stored comes back the same.
@@ -66,7 +67,11 @@ void main() {
     test('real shots $at: ${game['seats']} players', () {
       const engine = CarromEngine();
       final count = game['seats']! as int;
-      var state = engine.start(GameRules.carrom(players: count), count);
+      var state = engine.start(
+        GameRules.carrom(players: count),
+        count,
+        round: game['round']! as int,
+      );
       for (final line in (game['strokes']! as List).cast<String>()) {
         final [shot, ids, flags, board, web] = line.split(' / ');
         final [x, y, vx, vy] = shot.split(',').map(double.parse).toList();
@@ -79,7 +84,6 @@ void main() {
           [
             stroke.facts.hasTouched,
             stroke.facts.isStrikerIn,
-            stroke.facts.isBackHit,
           ].map((yes) => yes ? 1 : 0).join(),
           flags,
         );
@@ -97,23 +101,4 @@ void main() {
       }
     });
   }
-
-  test('the computer wants the same shots', () {
-    for (final one in of('computer')) {
-      final map = (one['state']! as Map).cast<String, Object?>();
-      final state = CarromState(
-        rules: const GameRules.carrom() as CarromRules,
-        game: CarromGame.fromMap(map),
-        pieces: CarromBoard.readPieces(one['board']),
-        seats: [
-          for (var i = 0; i < (one['seats']! as int); i++) CarromSeat(seat: i),
-        ],
-        turn: one['seat']! as int,
-      );
-      expect(
-        CarromBrain(state, Random(1), BotLevel.hard).plain!.toMap(),
-        one['shot'],
-      );
-    }
-  });
 }
