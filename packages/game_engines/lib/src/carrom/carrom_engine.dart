@@ -9,6 +9,7 @@ import 'package:gn_game_engines/src/carrom/carrom_physics.dart';
 import 'package:gn_game_engines/src/carrom/carrom_rulebook.dart';
 import 'package:gn_game_engines/src/carrom/carrom_state.dart';
 import 'package:gn_game_engines/src/carrom/carrom_stroke.dart';
+import 'package:gn_game_engines/src/carrom/carrom_verdict.dart';
 import 'package:gn_game_engines/src/game_engine.dart';
 
 /// Carrom for two, or for two sides of two, by the rules of the server's

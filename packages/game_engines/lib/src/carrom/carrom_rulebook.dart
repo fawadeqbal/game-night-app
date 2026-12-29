@@ -63,8 +63,7 @@ final class _Stroke {
 
   late final CarromColor mine = game.colorOf(team);
   late final bool isCovering = game.queenWith == team;
-  late final bool hadOne =
-      game.leftOf(mine) < mine.pieces.length;
+  late final bool hadOne = game.leftOf(mine) < mine.pieces.length;
 
   /// On the board now; what comes back is in [returned] too.
   List<int> on;
@@ -107,8 +106,7 @@ final class _Stroke {
 
     if (_winner(own, hasTheirs: hasTheirs, isQueenIn: isQueenIn)
         case final winner?) {
-      if (hasTaken &&
-          (isCovering || isQueenIn && _mayCover(own))) {
+      if (hasTaken && (isCovering || isQueenIn && _mayCover(own))) {
         _cover();
       }
       queenWith = CarromGame.none;
@@ -179,11 +177,9 @@ final class _Stroke {
     paid = own.take(owed).toList();
     returned.addAll(paid);
     due -= paid.length;
-    if (isQueenIn &&
-        (owed > 0 || own.isEmpty && !game.hasTaken(team))) {
+    if (isQueenIn && (owed > 0 || own.isEmpty && !game.hasTaken(team))) {
       _queenBack(CarromQueen.early);
-    } else if (own.isNotEmpty &&
-        (isCovering || isQueenIn && _mayCover(own))) {
+    } else if (own.isNotEmpty && (isCovering || isQueenIn && _mayCover(own))) {
       _cover();
     } else if (isQueenIn) {
       queenWith = team;
@@ -192,8 +188,7 @@ final class _Stroke {
       _queenBack(CarromQueen.back);
     }
     shootsAgain =
-        queen == CarromQueen.pend ||
-        own.isNotEmpty && !(isQueenIn && owed > 0);
+        queen == CarromQueen.pend || own.isNotEmpty && !(isQueenIn && owed > 0);
   }
 
   /// The striker went in. What it took along comes back with one piece more,

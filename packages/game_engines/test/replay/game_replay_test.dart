@@ -317,7 +317,16 @@ void main() {
           (name: 'Sara', score: 0, results: []),
         ],
         moves: [
-          shot(0, [1], {'ill': 'last', 'ret': [1, 3], 'pen': 3, 'next': 1}),
+          shot(
+            0,
+            [1],
+            {
+              'ill': 'last',
+              'ret': [1, 3],
+              'pen': 3,
+              'next': 1,
+            },
+          ),
           shot(1, [], {'foul': 'back', 'next': 0}),
         ],
       ),

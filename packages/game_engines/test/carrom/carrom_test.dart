@@ -12,11 +12,7 @@ CarromFacts _facts(
   List<int> pocketed, {
   bool isStrikerIn = false,
   bool hasTouched = true,
-}) => (
-  pocketed: pocketed,
-  isStrikerIn: isStrikerIn,
-  hasTouched: hasTouched,
-);
+}) => (pocketed: pocketed, isStrikerIn: isStrikerIn, hasTouched: hasTouched);
 
 CarromGame _game({
   int players = 2,
@@ -105,10 +101,10 @@ void main() {
           for (final piece in CarromBoard.rack)
             if (_fromMiddle(piece) > 80) piece,
         ]..sort(
-          (a, b) => atan2(
-            a.y - CarromBoard.middle,
-            a.x - CarromBoard.middle,
-          ).compareTo(atan2(b.y - CarromBoard.middle, b.x - CarromBoard.middle)),
+          (a, b) => atan2(a.y - CarromBoard.middle, a.x - CarromBoard.middle)
+              .compareTo(
+                atan2(b.y - CarromBoard.middle, b.x - CarromBoard.middle),
+              ),
         );
     expect(ring, hasLength(12));
     for (final (at, piece) in ring.indexed) {
@@ -139,11 +135,7 @@ void main() {
     });
 
     test('may go in with a piece of their own', () {
-      final both = _stroke(
-        _game(gone: [_white[0]]),
-        0,
-        _facts([0, _white[1]]),
-      );
+      final both = _stroke(_game(gone: [_white[0]]), 0, _facts([0, _white[1]]));
       expect(both.verdict.queen, CarromQueen.cover);
       expect(both.game.queenOf, 0);
       // As the first piece of the board she still has to be covered.
