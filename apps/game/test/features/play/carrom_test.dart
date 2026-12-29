@@ -216,11 +216,11 @@ void main() {
           (id: _white[0], x: 700, y: 850),
           (id: _white[1], x: 300, y: 300),
           (id: 2, x: 500, y: 300),
+          (id: 4, x: 600, y: 300),
           (id: 0, x: 500, y: 500),
         ],
       ),
     );
-    // A piece at your own baseline is there to be hit.
     await tester.tapAt(at(tester, 900, 855));
     await tester.pump();
     expect(line(tester), startsWith('*Your turn*'));

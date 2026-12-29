@@ -123,7 +123,9 @@ void main() {
       expect(judged.verdict.next, next);
       game = judged.game;
     }
-    expect(game.hasBroken, isTrue);
+    // The next player gets three of their own.
+    expect(game.hasBroken, isFalse);
+    expect(game.breakTries, 0);
   });
 
   group('the queen', () {
