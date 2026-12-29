@@ -25,17 +25,43 @@ final class CarromEngine implements GameEngine<CarromState, CarromStroke> {
 
   @override
   CarromState start(GameRules rules, int players, {int round = 1}) {
-    final game = CarromGame.start([
-      for (var seat = 0; seat < players; seat++) seat,
-    ], target: (rules as CarromRules).target);
-    return CarromState(
-      rules: rules,
-      game: game,
-      pieces: CarromBoard.rack,
-      seats: [
-        for (var seat = 0; seat < players; seat++) CarromSeat(seat: seat),
-      ],
-      turn: game.breaker,
+    final seats = [for (var seat = 0; seat < players; seat++) seat];
+    return _opening(
+      rules as CarromRules,
+      CarromGame.start(seats, target: rules.target, round: round),
+      CarromBoard.rack,
+    );
+  }
+
+  static CarromState _opening(
+    CarromRules rules,
+    CarromGame game,
+    List<CarromPiece> rack,
+  ) => CarromState(
+    rules: rules,
+    game: game,
+    pieces: rack,
+    seats: [for (final seat in game.teams.keys) CarromSeat(seat: seat)],
+    turn: game.breaker,
+  );
+
+  /// How a game that is played back began: [breaker] of [seats] broke. [isOld]
+  /// when it is from before the official laws.
+  CarromState openingOf(
+    CarromRules rules,
+    Iterable<int> seats, {
+    required int breaker,
+    required bool isOld,
+  }) {
+    final order = [...seats]..sort();
+    return _opening(
+      rules,
+      CarromGame.start(
+        order,
+        target: rules.target,
+        round: order.indexOf(breaker) + 1,
+      ),
+      isOld ? CarromBoard.oldRack : CarromBoard.rack,
     );
   }
 
@@ -147,7 +173,7 @@ final class CarromEngine implements GameEngine<CarromState, CarromStroke> {
       return 'the striker is not on the baseline';
     }
     if (shot.speed > CarromShot.fastest + 1) return 'too hard';
-    if (!shot.isForwardFrom(side)) return 'not up the board';
+    if (shot.speed < 1) return 'not a shot';
     if (CarromBoard.isTaken(state.pieces, shot.x, shot.y)) {
       return 'the striker is on a piece';
     }
@@ -186,6 +212,50 @@ final class CarromEngine implements GameEngine<CarromState, CarromStroke> {
     if (there.length != left.length || !there.containsAll(left)) {
       throw const IllegalMove('the board does not fit the rules');
     }
+    return _played(state, move, after, verdict, CarromBoard.rack);
+  }
+
+  /// A turn of a kept game, by its event [data]. What came of it is taken as
+  /// it was told then, because the laws have changed since.
+  Played<CarromState> retell(CarromState state, Map<String, Object?> data) {
+    final move = readMove(data);
+    if (move == null || data['next'] == null) {
+      return record(state, move ?? passOf(state));
+    }
+    final game = state.game;
+    final verdict = CarromVerdict.fromMap(data);
+    final isMissedBreak = verdict.isNoBreak || move.shot == null;
+    final told = game
+        .copyWith(
+          hasBroken: game.hasBroken || !isMissedBreak,
+          breakTries: verdict.isNoBreak && verdict.shootsAgain
+              ? game.breakTries + 1
+              : 0,
+          pieces: [for (final piece in move.board) piece.id]..sort(),
+          queenWith: verdict.queen == CarromQueen.back ? CarromGame.none : null,
+          streak: verdict.shootsAgain ? game.streak + 1 : 0,
+        )
+        .updated(data);
+    return _played(
+      state,
+      move,
+      verdict.isNewBoard ? told.withNewBoard(verdict.next!) : told,
+      verdict,
+      CarromEvent.hasLaw(data) ? CarromBoard.rack : CarromBoard.oldRack,
+    );
+  }
+
+  /// [state] after [move], with the pieces as in [rack] when there is a new
+  /// board.
+  static Played<CarromState> _played(
+    CarromState state,
+    CarromStroke move,
+    CarromGame after,
+    CarromVerdict verdict,
+    List<CarromPiece> rack,
+  ) {
+    final CarromState(:game, turn: seat) = state;
+    final isPass = move.shot == null;
     final turn = isPass
         ? CarromTurn(isPass: true, queen: verdict.queen)
         : CarromTurn(
@@ -207,7 +277,7 @@ final class CarromEngine implements GameEngine<CarromState, CarromStroke> {
       CarromState(
         rules: state.rules,
         game: after,
-        pieces: verdict.isNewBoard ? CarromBoard.rack : move.board,
+        pieces: verdict.isNewBoard ? rack : move.board,
         turn: verdict.next,
         from: state.from + 1,
         seats: [

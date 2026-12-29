@@ -293,14 +293,52 @@ void main() {
     );
   });
 
+  test('carrom: a board that was played by the older laws', () {
+    // The last piece went in before the queen, which used to be a foul.
+    _Json shot(int seat, List<int> pocketed, _Json more) => {
+      'k': 'roll',
+      's': seat,
+      'd': {
+        'shot': {'x': 500, 'y': 860, 'vx': 0, 'vy': -900},
+        'potted': pocketed,
+        for (final key in const ['before', 'board'])
+          key: [
+            for (final id in const [0, 1, 2, 3]) [id, 100 + 90 * id, 300],
+          ],
+        ...more,
+      },
+    };
+    final replay = _replay(
+      _record(
+        GameKind.carrom,
+        const CarromRules(),
+        [
+          (name: 'Ali', score: 0, results: []),
+          (name: 'Sara', score: 0, results: []),
+        ],
+        moves: [
+          shot(0, [1], {'ill': 'last', 'ret': [1, 3], 'pen': 3, 'next': 1}),
+          shot(1, [], {'foul': 'back', 'next': 0}),
+        ],
+      ),
+    )!;
+    expect(replay.steps, hasLength(2));
+    final event = replay.steps.first.event;
+    expect(event.data['board'], hasLength(4));
+    expect(replay.steps.first.after.room.turnSeat, 1);
+    expect(replay.steps.last.after.room.turnSeat, 0);
+  });
+
   test('what the phone played itself plays back the same', () {
     final random = Random(3);
     for (final (rules, players) in <(GameRules, int)>[
       (const DoubleSixRules(), 4),
       (const SnakesRules(), 3),
+      (const CarromRules(target: 0), 2),
     ]) {
       final engine = _engines[rules.game]!;
-      var state = engine.start(rules, players);
+      // The second round, so in carrom the second seat breaks.
+      var state = engine.start(rules, players, round: 2);
       final moves = <Object?>[];
       while (state.turn != null) {
         final seat = state.turn;

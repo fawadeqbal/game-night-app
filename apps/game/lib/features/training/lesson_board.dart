@@ -121,7 +121,6 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
       dy: pose.dy,
       power: pose.power,
     );
-    if (!shot.isForwardFrom(0)) return;
     ref.read(cueProvider)(Cue.shot);
     widget.onShoot(shot);
   }
@@ -229,9 +228,6 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
           : (text: null, tone: StatusTone.plain);
     }
     if (!_play.canShoot) return (text: null, tone: StatusTone.plain);
-    if (ref.read(carromAimProvider.notifier).isBackHit(widget.table, state)) {
-      return (text: words.crmBackWarn, tone: StatusTone.bad);
-    }
     if (_nudge case final nudge?) {
       return (text: nudge, tone: StatusTone.warning);
     }

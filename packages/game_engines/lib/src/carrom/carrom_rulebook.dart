@@ -17,7 +17,9 @@ typedef CarromJudged = ({
 ///
 /// The breaker's side plays white. Pocketing a piece of your own means another
 /// stroke. The queen has to be covered with a piece of your own, on the same
-/// stroke or the next. Fouls bring pieces back.
+/// stroke or the next, and your last one may do it. The striker in a pocket
+/// brings pieces back. Your last piece before the queen, or the other side's
+/// last piece, loses the board.
 abstract final class CarromRulebook {
   static const _breakTries = 3;
   static const _queenPoints = 3;
@@ -60,6 +62,9 @@ final class _Stroke {
   final int team;
 
   late final CarromColor mine = game.colorOf(team);
+  late final bool isCovering = game.queenWith == team;
+  late final bool hadOne =
+      game.leftOf(mine) < mine.pieces.length;
 
   /// On the board now; what comes back is in [returned] too.
   List<int> on;
@@ -76,18 +81,11 @@ final class _Stroke {
   List<int> paid = const [];
   bool shootsAgain = false;
 
-  void _return(int id) {
-    if (!returned.contains(id)) returned.add(id);
-  }
+  /// They pocketed a piece of their own the proper way.
+  bool hasTaken = false;
 
   Iterable<int> _of(Iterable<int> ids, CarromColor color) =>
       ids.where((id) => CarromColor.of(id) == color);
-
-  List<int> get _after => [
-    ...on,
-    for (final id in returned)
-      if (!on.contains(id)) id,
-  ];
 
   CarromJudged pass() => _finish(
     breakTries: game.hasBroken ? game.breakTries : 0,
@@ -95,126 +93,156 @@ final class _Stroke {
   );
 
   CarromJudged play(CarromFacts facts) {
-    if (!game.hasBroken && !facts.hasTouched) return _noBreak(facts);
+    if (facts.isStrikerIn) foul = CarromFoul.striker;
+    if (!game.hasBroken && !facts.hasTouched) return _noBreak();
     final pocketed = [
       for (final id in {...facts.pocketed})
         if (on.contains(id)) id,
     ];
     final own = _of(pocketed, mine).toList();
-    final others = _of(pocketed, mine.other).toList();
-    final hadOwn = mine.pieces.any((id) => !game.pieces.contains(id));
-    on = [
-      for (final id in on)
-        if (!pocketed.contains(id)) id,
-    ];
-    if (facts.isStrikerIn || facts.isBackHit) {
-      foul = facts.isStrikerIn ? CarromFoul.striker : CarromFoul.back;
-      if (pocketed.contains(CarromBoard.queen) || game.queenWith == team) {
-        _queenBack();
+    final hasTheirs = _of(pocketed, mine.other).isNotEmpty;
+    final isQueenIn = pocketed.contains(CarromBoard.queen);
+    on.removeWhere(pocketed.contains);
+    hasTaken = foul == null && own.isNotEmpty;
+
+    if (_winner(own, hasTheirs: hasTheirs, isQueenIn: isQueenIn)
+        case final winner?) {
+      if (hasTaken &&
+          (isCovering || isQueenIn && _mayCover(own))) {
+        _cover();
       }
-      own.forEach(_return);
-    } else {
-      _payDue(own);
-      _judgeQueen(
-        own,
-        hadOwn: hadOwn,
-        isIn: pocketed.contains(CarromBoard.queen),
-      );
-      shootsAgain = own.isNotEmpty || queen == CarromQueen.pend;
+      queenWith = CarromGame.none;
+      return _win(winner);
     }
-    _guardLastPieces(own, others);
-    if (foul != null || illegal != null) _punish();
-    on = _after..sort();
-    return _score() ?? _finish(hasBroken: true);
+    foul == null
+        ? _judge(own, isQueenIn: isQueenIn)
+        : _punish(own, isQueenIn: isQueenIn);
+    on = [...on, ...returned]..sort();
+    return _finish(hasBroken: true);
   }
 
-  /// The first stroke of a board has to touch a piece.
-  CarromJudged _noBreak(CarromFacts facts) {
+  /// The first stroke of a board has to touch a piece. After three tries it is
+  /// the next player's to make.
+  CarromJudged _noBreak() {
     final tries = game.breakTries + 1;
-    if (facts.isStrikerIn) foul = CarromFoul.striker;
-    shootsAgain = !facts.isStrikerIn && tries < CarromRulebook._breakTries;
-    return _finish(breakTries: tries, hasBroken: !shootsAgain, isNoBreak: true);
+    shootsAgain = foul == null && tries < CarromRulebook._breakTries;
+    return _finish(
+      breakTries: shootsAgain ? tries : 0,
+      hasBroken: false,
+      isNoBreak: true,
+    );
   }
 
-  void _queenBack() {
-    _return(CarromBoard.queen);
-    queen = CarromQueen.back;
+  /// The side that wins the board because one side has no pieces left. Null
+  /// while both have some, or when they come back.
+  int? _winner(
+    List<int> own, {
+    required bool hasTheirs,
+    required bool isQueenIn,
+  }) {
+    final isMineOut = own.isNotEmpty && _of(on, mine).isEmpty;
+    final isTheirsOut = hasTheirs && _of(on, mine.other).isEmpty;
+    final isQueenOn =
+        game.queenOf == CarromGame.none && !isCovering && !isQueenIn;
+    if (isTheirsOut && (foul != null || !isMineOut)) {
+      illegal = CarromIllegal.opp;
+      return 1 - team;
+    }
+    if (!isMineOut) return null;
+    if (isQueenOn) {
+      illegal = CarromIllegal.last;
+      return 1 - team;
+    }
+    return foul == null ? team : null;
+  }
+
+  /// Whether [own] cover a queen from the same stroke. She can't be taken
+  /// while a piece is owed, and with all nine on the board before it takes two
+  /// of them.
+  bool _mayCover(List<int> own) => due == 0 && (hadOne || own.length > 1);
+
+  void _cover() {
+    queenOf = team;
+    queenWith = CarromGame.none;
+    queen = CarromQueen.cover;
+  }
+
+  void _queenBack(CarromQueen why) {
+    returned.add(CarromBoard.queen);
+    queen = why;
     queenWith = CarromGame.none;
   }
 
-  void _payDue(List<int> own) {
-    if (due == 0 || own.isEmpty) return;
-    paid = own.take(math.min(due, own.length)).toList();
-    paid.forEach(_return);
+  /// A stroke without a foul that doesn't end the board.
+  void _judge(List<int> own, {required bool isQueenIn}) {
+    final owed = due;
+    paid = own.take(owed).toList();
+    returned.addAll(paid);
     due -= paid.length;
-  }
-
-  void _judgeQueen(List<int> own, {required bool hadOwn, required bool isIn}) {
-    if (!isIn && game.queenWith != team) return;
-    if (isIn && ((!hadOwn && own.isEmpty) || game.dueOf(team) > 0)) {
-      _return(CarromBoard.queen);
-      queen = CarromQueen.early;
-    } else if (own.isNotEmpty) {
-      queenOf = team;
-      queenWith = CarromGame.none;
-      queen = CarromQueen.cover;
-    } else if (isIn) {
+    if (isQueenIn &&
+        (owed > 0 || own.isEmpty && !game.hasTaken(team))) {
+      _queenBack(CarromQueen.early);
+    } else if (own.isNotEmpty &&
+        (isCovering || isQueenIn && _mayCover(own))) {
+      _cover();
+    } else if (isQueenIn) {
       queenWith = team;
       queen = CarromQueen.pend;
+    } else if (isCovering) {
+      _queenBack(CarromQueen.back);
+    }
+    shootsAgain =
+        queen == CarromQueen.pend ||
+        own.isNotEmpty && !(isQueenIn && owed > 0);
+  }
+
+  /// The striker went in. What it took along comes back with one piece more,
+  /// or the next one will. It is still their turn when that was a piece of
+  /// their own, or the queen when they might take her.
+  void _punish(List<int> own, {required bool isQueenIn}) {
+    shootsAgain = isQueenIn
+        ? due == 0 && (hadOne || own.isNotEmpty)
+        : own.isNotEmpty;
+    if (isQueenIn || isCovering && own.isEmpty) {
+      _queenBack(CarromQueen.back);
+    } else if (isCovering) {
+      queen = CarromQueen.pend;
+    }
+    returned.addAll(own);
+    penalty = mine.pieces
+        .where((id) => !on.contains(id) && !returned.contains(id))
+        .firstOrNull;
+    if (penalty case final piece?) {
+      returned.add(piece);
     } else {
-      _queenBack();
-    }
-  }
-
-  /// A side's last piece only goes in when that wins the board.
-  void _guardLastPieces(List<int> own, List<int> others) {
-    final after = _after;
-    if (_of(after, mine).isEmpty && game.queenOf == CarromGame.none) {
-      illegal = CarromIllegal.last;
-      if (own.isNotEmpty) _return(own.last);
-      if (queen == CarromQueen.cover || queen == CarromQueen.pend) {
-        _queenBack();
-        queenOf = game.queenOf;
-      }
-    }
-    if (_of(after, mine.other).isEmpty) {
-      illegal ??= CarromIllegal.opp;
-      if (others.isNotEmpty) _return(others.last);
-    }
-  }
-
-  /// One of their pocketed pieces comes back, or the next one will.
-  void _punish() {
-    final after = _after;
-    final piece = mine.pieces.where((id) => !after.contains(id)).firstOrNull;
-    if (piece == null) {
       due++;
       hasDue = true;
-    } else {
-      _return(piece);
-      penalty = piece;
     }
-    shootsAgain = false;
   }
 
-  /// The board is won when the player's side has no pieces left.
-  CarromJudged? _score() {
-    if (foul != null || illegal != null || _of(on, mine).isNotEmpty) {
-      return null;
-    }
-    final before = game.pointsOf(team);
-    final forQueen = queenOf == team && before < CarromRulebook._queenCap
+  /// [winner] has won the board: a point for each piece the other side has
+  /// left, and the queen unless the other side covered her. It is one point at
+  /// least.
+  CarromJudged _win(int winner) {
+    final before = game.pointsOf(winner);
+    final isQueenTheirs = winner == team ? queenOf == team : queenOf != team;
+    final forQueen = isQueenTheirs && before < CarromRulebook._queenCap
         ? CarromRulebook._queenPoints
         : 0;
-    final points = _of(on, mine.other).length + forQueen;
+    final left = _of(on, game.colorOf(1 - winner)).length;
+    final points = math.max(1, left + forQueen);
     final total = before + points;
-    final totals = team == 0
+    final totals = winner == 0
         ? (total, game.points.$2)
         : (game.points.$1, total);
-    shootsAgain = false;
     return _finish(
       hasBroken: true,
-      points: points,
+      won: (
+        number: game.number,
+        team: winner,
+        points: points,
+        hasQueen: forQueen > 0,
+      ),
       queenPoints: forQueen,
       totals: totals,
       isOver:
@@ -224,13 +252,13 @@ final class _Stroke {
     );
   }
 
-  /// Who shoots next, and a new rack after a board is won. Without [totals]
+  /// Who shoots next, and a new rack after a board is won. Without [won]
   /// nobody won it.
   CarromJudged _finish({
     required bool hasBroken,
     int? breakTries,
     bool isNoBreak = false,
-    int points = 0,
+    CarromBoardWon? won,
     int queenPoints = 0,
     (int, int)? totals,
     bool isOver = false,
@@ -243,8 +271,8 @@ final class _Stroke {
       }
       queen ??= CarromQueen.back;
     }
-    final isWon = totals != null;
-    final isNewBoard = isWon && !isOver;
+    final isNewBoard = won != null && !isOver;
+    final (first, second) = game.haveTaken;
     var after = game.copyWith(
       hasBroken: hasBroken,
       breakTries: breakTries,
@@ -252,35 +280,18 @@ final class _Stroke {
       queenWith: queenWith,
       queenOf: queenOf,
       dues: team == 0 ? (due, game.dues.$2) : (game.dues.$1, due),
+      haveTaken: team == 0
+          ? (first || hasTaken, second)
+          : (first, second || hasTaken),
       points: totals,
-      won: isWon
-          ? [
-              ...game.won,
-              (
-                number: game.number,
-                team: team,
-                points: points,
-                hasQueen: queenPoints > 0,
-              ),
-            ]
-          : null,
+      won: won == null ? null : [...game.won, won],
       streak: shootsAgain ? game.streak + 1 : 0,
     );
     int? next = shootsAgain ? seat : CarromRulebook.nextSeat(seats, seat);
     if (isOver) next = null;
     if (isNewBoard) {
-      next = CarromRulebook.nextSeat(seats, game.breaker);
-      after = after.copyWith(
-        number: game.number + 1,
-        breaker: next,
-        whiteTeam: game.teamOf(next),
-        hasBroken: false,
-        breakTries: 0,
-        pieces: CarromGame.allPieces,
-        queenWith: CarromGame.none,
-        queenOf: CarromGame.none,
-        dues: const (0, 0),
-      );
+      after = after.withNewBoard(CarromRulebook.nextSeat(seats, game.breaker));
+      next = after.breaker;
     }
     final verdict = CarromVerdict(
       next: next,
@@ -293,8 +304,8 @@ final class _Stroke {
       paid: paid,
       shootsAgain: shootsAgain,
       isNoBreak: isNoBreak,
-      winner: isWon ? team : null,
-      points: points,
+      winner: won?.team,
+      points: won?.points ?? 0,
       queenPoints: queenPoints,
       isOver: isOver,
       isNewBoard: isNewBoard,

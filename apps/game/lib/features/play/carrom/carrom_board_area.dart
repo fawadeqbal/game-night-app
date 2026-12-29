@@ -232,11 +232,7 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
   Widget _line(AppLocalizations words, CarromState state) => Consumer(
     builder: (context, ref, _) {
       ref.watch(carromAimProvider);
-      final isBackHit =
-          _table.canPlay &&
-          _film == null &&
-          ref.read(carromAimProvider.notifier).isBackHit(_table, state);
-      final (:text, :tone) = _story(words, state, isBackHit: isBackHit);
+      final (:text, :tone) = _story(words, state);
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: FrameMetrics.of(context).pad),
         child: StatusPill(text, tone: tone),
@@ -244,11 +240,7 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
     },
   );
 
-  CarromStory _story(
-    AppLocalizations words,
-    CarromState state, {
-    required bool isBackHit,
-  }) {
+  CarromStory _story(AppLocalizations words, CarromState state) {
     const nothing = (text: null, tone: StatusTone.plain);
     if (_film case final film?) {
       // The card says who won the board.
@@ -259,7 +251,6 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
     if (view.isPlaying && !view.hasStarted) {
       return (text: words.waitingForBoards, tone: StatusTone.plain);
     }
-    if (isBackHit) return (text: words.crmBackWarn, tone: StatusTone.bad);
     if (_nudge case final nudge? when _table.canPlay) {
       return (
         text: switch (nudge) {
@@ -297,7 +288,7 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
           (false, false) => words.crmWon(names),
         },
         points: '+${verdict.points}',
-        why: words.whyWon(verdict),
+        why: words.whyWon(event),
         next: verdict.isOver ? null : words.crmNextBoard('${event.number + 1}'),
         isMine: isMine,
       ),

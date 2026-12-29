@@ -1,5 +1,6 @@
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/src/carrom/carrom_engine.dart';
+import 'package:gn_game_engines/src/carrom/carrom_event.dart';
 import 'package:gn_game_engines/src/double_six/double_six_engine.dart';
 import 'package:gn_game_engines/src/double_six/double_six_roll.dart';
 import 'package:gn_game_engines/src/double_six/double_six_state.dart';
@@ -158,7 +159,25 @@ final class _Player {
       ),
       players: players,
     );
-    return _write(engine.read(empty), empty);
+    return _write(_opening(empty, saved), empty);
+  }
+
+  GameState _opening(RoomSnapshot empty, SavedMoves saved) {
+    if ((engine, record.rules) case (
+      final CarromEngine carrom,
+      final CarromRules rules,
+    )) {
+      final first = saved
+          .entries(() => null)
+          .firstWhere((entry) => entry.data['next'] != null);
+      return carrom.openingOf(
+        rules,
+        empty.players.map((player) => player.seat),
+        breaker: empty.room.turnSeat!,
+        isOld: !CarromEvent.hasLaw(first.data),
+      );
+    }
+    return engine.read(empty);
   }
 
   /// Only those who still play count for the engine.
@@ -198,11 +217,7 @@ final class _Player {
 
   Played<GameState> _played(RoomSnapshot before, SavedEntry entry) {
     if (engine case final CarromEngine carrom) {
-      final state = carrom.read(before);
-      return carrom.record(
-        state,
-        carrom.readMove(entry.data) ?? carrom.passOf(state),
-      );
+      return carrom.retell(carrom.read(before), entry.data);
     }
     final state = _read(before);
     final move = engine.readMove(entry.data);

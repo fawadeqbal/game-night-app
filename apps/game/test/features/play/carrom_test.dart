@@ -191,8 +191,8 @@ void main() {
     expect(view(tester).pose!.dx, closeTo(0, .01));
     await tester.tapAt(at(tester, 900, 950));
     await tester.pump();
-    // Never back toward the shooter.
-    expect(view(tester).pose!.dy, closeTo(-.06, .001));
+    // Back toward the shooter is fine too.
+    expect(view(tester).pose!.dy, closeTo(.17, .01));
 
     final rail = tester.getRect(find.byType(CarromRail));
     await tester.tapAt(rail.centerRight - const Offset(18, 0));
@@ -208,7 +208,7 @@ void main() {
     expect((view(tester).pose!.dx - before).abs(), inInclusiveRange(.0001, .1));
   });
 
-  testWidgets('warns before a foul', (tester) async {
+  testWidgets('a piece under the striker stops the shot', (tester) async {
     await open(
       tester,
       _game(
@@ -220,10 +220,8 @@ void main() {
         ],
       ),
     );
+    // A piece at your own baseline is there to be hit.
     await tester.tapAt(at(tester, 900, 855));
-    await tester.pump();
-    expect(line(tester), startsWith('Foul if you hit that piece'));
-    await tester.tapAt(at(tester, 200, 200));
     await tester.pump();
     expect(line(tester), startsWith('*Your turn*'));
 
@@ -264,6 +262,37 @@ void main() {
     expect(find.text('Board 2'), findsWidgets);
     expect(view(tester).pieces, hasLength(19));
     await wait(tester, 2000);
+  });
+
+  testWidgets('warns before the last piece, which loses the board', (
+    tester,
+  ) async {
+    // One white piece at the pocket, and the queen still in the middle.
+    await open(
+      tester,
+      _game(
+        rules: const CarromRules(target: 12),
+        pieces: [
+          (id: 0, x: 500, y: 500),
+          (id: _white[0], x: 90, y: 90),
+          (id: 2, x: 700, y: 300),
+          (id: 4, x: 800, y: 300),
+        ],
+      ),
+    );
+    expect(line(tester), startsWith('*Queen first*'));
+    await tester.tapAt(at(tester, 263, 860));
+    await tester.pump();
+    await tester.tapAt(at(tester, 112, 145));
+    await tester.pump();
+    await shoot(tester, .6);
+    await wait(tester, 3500);
+    expect(find.text('+3'), findsOneWidget);
+    expect(
+      find.text('The last piece went in before the queen'),
+      findsOneWidget,
+    );
+    await wait(tester, 5000);
   });
 
   testWidgets('shows how the other player aims and shoots', (tester) async {

@@ -53,26 +53,18 @@ final class CarromBrain {
     final turn = (random.nextDouble() * 2 - 1) * _shake;
     final (across, down) = (cos(turn), sin(turn));
     final CarromShot(:x, :y, :vx, :vy) = wanted;
-    final shaken = CarromShot.toward(
+    return CarromShot.toward(
       from: (x, y),
       dx: vx * across - vy * down,
       dy: vx * down + vy * across,
       power: wanted.speed / CarromShot.fastest,
     );
-    return shaken.isForwardFrom(_side) ? shaken : wanted;
   }
 
-  /// The shot that sends a piece straight to a pocket and pays best right now.
-  /// Null when nothing is in reach.
-  CarromShot? get plain => _best(_aims(), isPlain: true)?.shot;
-
-  ({CarromShot shot, double worth})? _best(
-    Iterable<CarromShot> shots, {
-    bool isPlain = false,
-  }) {
+  ({CarromShot shot, double worth})? _best(Iterable<CarromShot> shots) {
     ({CarromShot shot, double worth})? best;
     for (final shot in shots) {
-      final value = _worth(shot, isPlain: isPlain);
+      final value = _worth(shot);
       if (best == null || value > best.worth) best = (shot: shot, worth: value);
     }
     return best;
@@ -112,13 +104,12 @@ final class CarromBrain {
           _side,
         );
         for (final power in _roundPowers) {
-          final shot = CarromShot.toward(
+          yield CarromShot.toward(
             from: from,
             dx: dx - CarromBoard.middle,
             dy: dy - CarromBoard.middle,
             power: power,
           );
-          if (shot.isForwardFrom(_side)) yield shot;
         }
       }
     }
@@ -126,16 +117,14 @@ final class CarromBrain {
 
   /// The shots that send a piece straight to a pocket, and the break.
   Iterable<CarromShot> _aims() sync* {
-    final hasOwn = _game.leftOf(_mine) < _mine.pieces.length;
-    final wanted = [
+    final team = _game.teamOf(_seat);
+    final mayTakeQueen = _game.hasTaken(team) && _game.dueOf(team) == 0;
+    final targets = [
       for (final piece in state.pieces)
         if (CarromColor.of(piece.id) == _mine ||
-            (piece.id == CarromBoard.queen && hasOwn))
-          if (CarromBoard.seenFrom(piece.x, piece.y, _side).$2 <
-              CarromBoard.behind)
-            piece,
+            (piece.id == CarromBoard.queen && mayTakeQueen))
+          piece,
     ];
-    final targets = wanted.isEmpty ? state.pieces : wanted;
     for (final from in _freeSpots) {
       final (x, y) = from;
       final aims = [
@@ -146,13 +135,7 @@ final class CarromBrain {
             for (final power in _powers) (toX - x, toY - y, power),
       ];
       for (final (dx, dy, power) in aims) {
-        final shot = CarromShot.toward(
-          from: from,
-          dx: dx,
-          dy: dy,
-          power: power,
-        );
-        if (shot.isForwardFrom(_side)) yield shot;
+        yield CarromShot.toward(from: from, dx: dx, dy: dy, power: power);
       }
     }
   }
@@ -177,18 +160,8 @@ final class CarromBrain {
     });
   }
 
-  /// Their last piece can't go in before the queen is covered, so with two
-  /// left she comes first. With one left it is worth the penalty: the piece
-  /// that comes back is there to cover her with.
-  int _foresight(CarromVerdict verdict, int own) {
-    if (_game.queenOf != CarromGame.none) return 0;
-    final left = _game.leftOf(_mine);
-    if (left == 2 && own == 1 && verdict.queen == null) return -14;
-    return left == 1 && verdict.illegal == CarromIllegal.last ? 26 : 0;
-  }
-
-  /// How good the rules make [shot], and unless [isPlain] what it leads to.
-  double _worth(CarromShot shot, {required bool isPlain}) {
+  /// How good the rules make [shot].
+  double _worth(CarromShot shot) {
     final facts = CarromStroke.of(
       shot,
       game: _game,
@@ -219,7 +192,9 @@ final class CarromBrain {
         } -
         (verdict.foul != null || verdict.illegal != null ? 30 : 0) -
         (verdict.isNoBreak ? 15 : 0) +
-        (verdict.winner != null ? 60 : 0) +
-        (isPlain ? 0 : _foresight(verdict, own));
+        switch (verdict.winner) {
+          null => 0,
+          final winner => winner == _game.teamOf(_seat) ? 60 : -90,
+        };
   }
 }

@@ -2746,6 +2746,8 @@
     }
   },
   "crmCoverLine": "*Cover the queen* · pocket one of yours on this shot",
+  "crmQueenFirstLine": "*Queen first* · your last piece before her loses the board",
+  "crmTheirLastLine": "*Mind their last piece* · it loses you the board",
   "crmOweLine": "{n, plural, one{*You owe 1* · your next piece pays it} other{*You owe {n}* · your next pieces pay it}}",
   "@crmOweLine": {
     "placeholders": {
@@ -2773,7 +2775,6 @@
       }
     }
   },
-  "crmBackWarn": "Foul if you hit that piece directly. Bank off a cushion",
   "crmBlockedWarn": "Move the striker off the piece first",
   "crmPullMore": "Pull the power bar further down to shoot",
   "crmRailHint": "Slide to place · drag on the board to aim",
@@ -2845,6 +2846,15 @@
   },
   "crmBreakLost": "The break passes to the next player",
   "crmFoulStriker": "Foul: the striker went in",
+  "crmFoulAgainYou": "The striker went in too. Pieces come back, shoot again",
+  "crmFoulAgain": "The striker went in too. {name} shoots again",
+  "@crmFoulAgain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "crmFoulBack": "Foul: a direct hit on a piece at the baseline",
   "crmFoulLast": "Foul: the queen has to be covered before the last piece",
   "crmFoulOther": "Foul: that was the other side's last piece",
@@ -2861,6 +2871,15 @@
   "crmQueenEarlyYou": "The queen goes back: pocket one of yours first",
   "crmQueenEarly": "The queen goes back: {name} needs a piece of their own first",
   "@crmQueenEarly": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crmQueenOwedYou": "You paid back a piece, so the queen goes back",
+  "crmQueenOwed": "{name} paid back a piece, so the queen goes back",
+  "@crmQueenOwed": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -2958,6 +2977,8 @@
       }
     }
   },
+  "crmLostLast": "The last piece went in before the queen",
+  "crmLostOther": "The other side's last piece went in",
   "crmNextBoard": "Board {n} next",
   "@crmNextBoard": {
     "placeholders": {
@@ -3015,7 +3036,7 @@
     }
   },
   "howCrmGoalTitle": "Clear your colour",
-  "howCrmGoal": "Whoever breaks plays white, the others black. Pocket all nine of yours to win the board.",
+  "howCrmGoal": "A toss decides who breaks, and then you take turns at it. The breaker plays white. Pocket all nine of yours to win the board.",
   "howCrmAimTitle": "Place, aim, pull",
   "howCrmAim": "Slide the striker along your line, drag on the board to aim, then pull the power bar down and let go. The wheel turns the line a little.",
   "howCrmAgainTitle": "Shoot again",
@@ -3023,9 +3044,9 @@
   "howCrmQueenTitle": "The queen",
   "howCrmQueen": "After your first piece you may take her. Cover her with one of yours on the same shot or the next, or she goes back.",
   "howCrmFoulTitle": "Fouls",
-  "howCrmFoul": "The striker in a pocket, or a direct hit on a piece at your own baseline. Your turn ends and one of your pieces comes back.",
+  "howCrmFoul": "The striker in a pocket brings back what went in with it, and one piece more. Alone it ends your turn. With one of yours you shoot again.",
   "howCrmLastTitle": "The last piece",
-  "howCrmLast": "The queen has to be covered before your last piece goes in. Their last piece is never yours to pocket.",
+  "howCrmLast": "Your last piece may cover the queen and win. If it goes in before her, or you pocket their last piece, you lose the board.",
   "howCrmPointsTitle": "Points",
   "howCrmPoints": "A board gives 1 point for each of their pieces left, and 3 for the queen. First to {n} wins the game.",
   "@howCrmPoints": {
@@ -7543,7 +7564,6 @@
   "trnIn": "Pocketed!",
   "trnMissed": "Missed. Play on from here",
   "trnStrikerIn": "The striker went in. The board is set up again",
-  "trnBackHit": "That hit a piece on the baseline. The board is set up again",
   "trnBlackIn": "A black one went in. The board is set up again",
   "trnQueenFirst": "The queen goes in before the last white one. The board is set up again",
   "trnCovered": "Queen covered!",
@@ -7581,7 +7601,7 @@
   "trnName24": "Off the cushion",
   "trnHint24": "The black pieces shut the straight way. Aim at the left cushion, a little below the piece, so the striker bounces up into it.",
   "trnName25": "Behind you",
-  "trnHint25": "A direct hit on a piece behind your baseline is a foul. Shoot up the board with power and let the striker come back down to it.",
+  "trnHint25": "The piece lies behind your baseline. Shoot up the board with power and let the striker come back down to it.",
   "trnName26": "Two with one shot",
   "trnHint26": "The striker keeps going after a hit. Brush the lower piece on its right side, and the striker runs on into the other one.",
   "trnName27": "Close together",
@@ -7603,7 +7623,7 @@
   "trnName35": "Break the cluster",
   "trnHint35": "Three pieces that touch. Pocket the front one with power, so that the other two open up for your next shots.",
   "trnName36": "Queen behind you",
-  "trnHint36": "The queen lies behind your baseline, where a direct hit is a foul. Bring the striker back off the top cushion, then cover her.",
+  "trnHint36": "The queen lies behind your baseline. Bring the striker back off the top cushion, then cover her.",
   "trnName37": "Tight spots",
   "trnHint37": "Black ones lie in between. Play softly, and slide the striker until the way to each white one is clear.",
   "trnName38": "Four in four",

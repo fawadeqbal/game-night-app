@@ -55,8 +55,7 @@ extension TrainingWords on AppLocalizations {
   CarromStory lessonStoryOf(CarromEvent event) {
     final verdict = event.verdict;
     return switch (verdict.foul) {
-      CarromFoul.striker => (text: trnStrikerIn, tone: StatusTone.bad),
-      _? => (text: trnBackHit, tone: StatusTone.bad),
+      _? => (text: trnStrikerIn, tone: StatusTone.bad),
       null when verdict.illegal != null => (
         text: trnQueenFirst,
         tone: StatusTone.bad,

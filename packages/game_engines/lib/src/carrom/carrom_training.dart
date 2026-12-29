@@ -112,11 +112,7 @@ final class CarromLesson {
       seats: const [0],
       run: done,
     ).facts;
-    final foul = facts.isStrikerIn
-        ? CarromFoul.striker
-        : facts.isBackHit
-        ? CarromFoul.back
-        : null;
+    final foul = facts.isStrikerIn ? CarromFoul.striker : null;
     final left = done.pieces.map((piece) => piece.id);
     final isTooSoon =
         left.contains(CarromBoard.queen) && !_has(left, CarromColor.white);

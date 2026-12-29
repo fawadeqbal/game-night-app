@@ -16,15 +16,9 @@ final class CarromSight {
     required this.way,
     required this.end,
     required this.hit,
-    required this.isBackHit,
   });
 
-  /// [side] is where the shooter sits.
-  factory CarromSight.of(
-    CarromPose pose,
-    List<CarromPiece> pieces, {
-    required int side,
-  }) {
+  factory CarromSight.of(CarromPose pose, List<CarromPiece> pieces) {
     const r = CarromBoard.strikerRadius;
     const reach = r + CarromBoard.pieceRadius;
     final (:x, :y, :dx, :dy, power: _) = pose;
@@ -51,9 +45,6 @@ final class CarromSight {
       way: Offset(dx, dy),
       end: Offset(x + dx * least, y + dy * least),
       hit: hit == null ? null : Offset(hit.x, hit.y),
-      isBackHit:
-          hit != null &&
-          CarromBoard.seenFrom(hit.x, hit.y, side).$2 >= CarromBoard.behind,
     );
   }
 
@@ -65,9 +56,6 @@ final class CarromSight {
 
   /// The piece it touches there. Null for a cushion.
   final Offset? hit;
-
-  /// That piece lies on or behind the shooter's own baseline: a foul.
-  final bool isBackHit;
 
   static Paint _pen(Color color, double width) => Paint()
     ..style = PaintingStyle.stroke
@@ -97,12 +85,12 @@ final class CarromSight {
   }
 
   /// One line to the first thing it meets, a ghost of the striker there, and
-  /// where both go from there. A foul is red, with a cross on the piece.
+  /// where both go from there.
   /// With a [reach] it goes no further than that, and says no more when there
   /// is nothing so near.
   void paint(Canvas canvas, {double? reach}) {
     const r = CarromBoard.strikerRadius;
-    final color = isBackHit ? CarromColors.foul : CarromColors.aim;
+    const color = CarromColors.aim;
     if (reach != null && (end - from).distance > r + reach) {
       _line(canvas, from + way * r, from + way * (r + reach), color, 6);
       return;
@@ -112,26 +100,10 @@ final class CarromSight {
     }
     canvas
       ..drawCircle(end, r, _pen(CarromColors.aimEdge, 8))
-      ..drawCircle(
-        end,
-        r,
-        Paint()
-          ..color = isBackHit ? CarromColors.foulGhost : CarromColors.aimGhost,
-      )
+      ..drawCircle(end, r, Paint()..color = CarromColors.aimGhost)
       ..drawCircle(end, r, _pen(color, 4));
     final hit = this.hit;
     if (hit == null) return;
-    if (isBackHit) {
-      canvas.drawCircle(
-        hit,
-        CarromBoard.pieceRadius + 8,
-        _pen(CarromColors.foul, 5),
-      );
-      for (final arm in const [Offset(14, 14), Offset(14, -14)]) {
-        _line(canvas, hit - arm, hit + arm, CarromColors.foul, 5);
-      }
-      return;
-    }
     final (:piece, :striker) = CarromPhysics.after(
       way: (way.dx, way.dy),
       toward: (hit.dx - end.dx, hit.dy - end.dy),
