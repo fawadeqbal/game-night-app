@@ -1,0 +1,215 @@
+::group::❌ side_game (failed)
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 123 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///home/runner/work/game-night-app/game-night-app/apps/game/lib/features/play/carrom/carrom_board_area.dart:193:12
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#5ba12 OVERFLOWING:
+  needs compositing
+  creator: Column ← CarromBoardArea ← Stack ← _Board ← Padding ← Expanded ← Column ← Padding ←
+    DefaultTextStyle ← Builder ← Positioned ← Stack ← ⋯
+  parentData: not positioned; offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(w=843.0, h=117.0)
+  size: Size(843.0, 117.0)
+  direction: vertical
+--
+::group::❌ side_small (failed)
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 156 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///home/runner/work/game-night-app/game-night-app/apps/game/lib/features/play/carrom/carrom_board_area.dart:193:12
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#f866d OVERFLOWING:
+  needs compositing
+  creator: Column ← CarromBoardArea ← Stack ← _Board ← Padding ← Expanded ← Column ← Padding ←
+    DefaultTextStyle ← Builder ← Positioned ← Stack ← ⋯
+  parentData: not positioned; offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(w=610.0, h=84.0)
+  size: Size(610.0, 84.0)
+  direction: vertical
+--
+::group::❌ side_theirs (failed)
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 126 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///home/runner/work/game-night-app/game-night-app/apps/game/lib/features/play/carrom/carrom_board_area.dart:193:12
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#38c40 OVERFLOWING:
+  needs compositing
+  creator: Column ← CarromBoardArea ← Stack ← _Board ← Padding ← Expanded ← Column ← Padding ←
+    DefaultTextStyle ← Builder ← Positioned ← Stack ← ⋯
+  parentData: not positioned; offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(w=814.0, h=114.0)
+  size: Size(814.0, 114.0)
+  direction: vertical
+--
+::group::❌ side_training (failed)
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 123 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///home/runner/work/game-night-app/game-night-app/apps/game/lib/features/training/lesson_board.dart:140:12
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#2a621 OVERFLOWING:
+  needs compositing
+  creator: Column ← LessonBoard ← Padding ← Expanded ← Column ← Padding ← DefaultTextStyle ← Builder ←
+    Positioned ← Stack ← GameFrame ← Stack ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(w=843.0, h=117.0)
+  size: Size(843.0, 117.0)
+  direction: vertical
+--
+::group::❌ side_daily (failed)
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 156 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///home/runner/work/game-night-app/game-night-app/apps/game/lib/features/training/lesson_board.dart:140:12
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#e5b0d OVERFLOWING:
+  needs compositing
+  creator: Column ← LessonBoard ← Padding ← Expanded ← Column ← Padding ← DefaultTextStyle ← Builder ←
+    Positioned ← Stack ← GameFrame ← Stack ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(w=710.0, h=84.0)
+  size: Size(710.0, 84.0)
+  direction: vertical
+--
+::group::❌ side_over (failed)
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 156 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///home/runner/work/game-night-app/game-night-app/apps/game/lib/features/training/lesson_board.dart:140:12
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#cb55b OVERFLOWING:
+  needs compositing
+  creator: Column ← LessonBoard ← Padding ← Expanded ← Column ← Padding ← DefaultTextStyle ← Builder ←
+    Positioned ← Stack ← GameFrame ← Stack ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(w=710.0, h=84.0)
+  size: Size(710.0, 84.0)
+  direction: vertical
+--
+::group::❌ side_replay (failed)
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 126 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column
+  Column:file:///home/runner/work/game-night-app/game-night-app/apps/game/lib/features/play/carrom/carrom_board_area.dart:193:12
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#cddd5 OVERFLOWING:
+  needs compositing
+  creator: Column ← CarromBoardArea ← Stack ← _Board ← Padding ← Expanded ← Column ← Padding ←
+    DefaultTextStyle ← Builder ← Positioned ← Stack ← ⋯
+  parentData: not positioned; offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(w=814.0, h=114.0)
+  size: Size(814.0, 114.0)
+  direction: vertical
+--
+::group::❌ bank (failed)
+══╡ EXCEPTION CAUGHT BY ANIMATION LIBRARY ╞═════════════════════════════════════════════════════════
+The following StateError was thrown while notifying listeners for AnimationController:
+Bad state: Tried to read a provider from a ProviderContainer that was already disposed
+
+When the exception was thrown, this was the stack:
+#0      ProviderContainer._readProviderElement (package:riverpod/src/core/provider_container.dart:1361:7)
+#1      ContainerReadElement.readProviderElement (package:riverpod/src/core/provider_container.dart:928:8)
+#2      $ProviderBaseImpl._addListener (package:riverpod/src/core/provider/provider.dart:164:38)
+#3      ProviderContainer.listen (package:riverpod/src/core/provider_container.dart:1215:26)
+#4      ProviderContainer.read (package:riverpod/src/core/provider_container.dart:1145:17)
+#5      ConsumerStatefulElement.read (package:flutter_riverpod/src/core/consumer.dart:564:59)
+#6      _CarromBoardAreaState._onTime (package:game_night/features/play/carrom/carrom_board_area.dart:140:33)
+#7      AnimationLocalListenersMixin.notifyListeners (package:flutter/src/animation/listener_helpers.dart:160:19)
+#8      AnimationController._tick (package:flutter/src/animation/animation_controller.dart:946:5)
+#9      Ticker._tick (package:flutter/src/scheduler/ticker.dart:278:12)
+#10     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+#11     SchedulerBinding.handleBeginFrame.<anonymous closure> (package:flutter/src/scheduler/binding.dart:1266:11)
+#12     _LinkedHashMapMixin.forEach (dart:_compact_hash:729:13)
+#13     SchedulerBinding.handleBeginFrame (package:flutter/src/scheduler/binding.dart:1264:17)
+#14     AutomatedTestWidgetsFlutterBinding.scheduleWarmUpFrame (package:flutter_test/src/binding.dart:2464:5)
+#15     _runWidget (package:flutter/src/widgets/binding.dart:1966:7)
+#16     runApp (package:flutter/src/widgets/binding.dart:1899:3)
+#17     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1961:5)
+#19     TestWidgetsFlutterBinding._runTest (package:flutter_test/src/binding.dart:1942:10)
+#20     AutomatedTestWidgetsFlutterBinding.runTest.<anonymous closure> (package:flutter_test/src/binding.dart:2598:24)
