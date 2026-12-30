@@ -1,0 +1,57 @@
++ O=/tmp/out
++ P=dev.fawadiqbal.game_night
++ timeout 20 adb shell settings put global hide_error_dialogs 1
++ sleep 15
++ date
+Wed Dec 30 11:13:28 UTC 2026
++ timeout 150 adb install -r /tmp/apk/game-night-v1.16.1-98.apk
+Performing Streamed Install
+Success
++ date
+Wed Dec 30 11:13:31 UTC 2026
++ T adb shell wm size
++ timeout 60 adb shell wm size
+Physical size: 1080x2400
++ timeout 400 adb logcat
++ grep -iE 'flutter|impeller|game_night|DEBUG|AndroidRuntime'
++ for g in ${GAMES:-ludo}
++ g=snakes
++ T adb shell am force-stop dev.fawadiqbal.game_night
++ timeout 60 adb shell am force-stop dev.fawadiqbal.game_night
++ T adb shell 'am start -n dev.fawadiqbal.game_night/.MainActivity -a android.intent.action.VIEW -d '\''https://gamenight.fawadiqbal.dev/offline/snakes'\'''
++ timeout 60 adb shell 'am start -n dev.fawadiqbal.game_night/.MainActivity -a android.intent.action.VIEW -d '\''https://gamenight.fawadiqbal.dev/offline/snakes'\'''
+Starting: Intent { act=android.intent.action.VIEW dat=https://gamenight.fawadiqbal.dev/... cmp=dev.fawadiqbal.game_night/.MainActivity }
++ sleep 25
++ s 0-setup
++ date
+Wed Dec 30 11:13:57 UTC 2026
++ timeout 30 adb exec-out screencap -p
++ T adb shell input tap 540 2203
++ timeout 60 adb shell input tap 540 2203
++ sleep 10
++ s 1-start
++ date
+Wed Dec 30 11:14:08 UTC 2026
++ timeout 30 adb exec-out screencap -p
++ '[' snakes = carrom ']'
++ T adb shell input tap 540 2190
++ timeout 60 adb shell input tap 540 2190
++ sleep 9
++ s 2-after
++ date
+Wed Dec 30 11:14:18 UTC 2026
++ timeout 30 adb exec-out screencap -p
++ T adb shell input tap 540 2190
++ timeout 60 adb shell input tap 540 2190
++ sleep 9
++ s 3-after
++ date
+Wed Dec 30 11:14:28 UTC 2026
++ timeout 30 adb exec-out screencap -p
++ T adb logcat -d
++ timeout 60 adb logcat -d
++ grep -iE 'flutter|impeller'
++ tail -60
++ timeout 20 adb emu kill
+OK: killing emulator, bye bye
+OK
