@@ -43,7 +43,7 @@ void main() {
 
     test('goes up the board from every side, the computer\'s too', () {
       final random = Random(4);
-      const rules = GameRules.carrom(players: 4);
+      const rules = CarromRules(players: 4);
       final start = _engine.start(rules, 4);
       for (var turn = 0; turn < 4; turn++) {
         final side = start.game.sideOf(turn);
