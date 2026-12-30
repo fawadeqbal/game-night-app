@@ -139,7 +139,9 @@ final class CarromSight {
     double length,
   ) {
     final end = math.min(radius + length, _room(from, way) - _clear);
-    return end - radius < _shortest ? null : (from + way * radius, from + way * end);
+    return end - radius < _shortest
+        ? null
+        : (from + way * radius, from + way * end);
   }
 
   static Paint _pen(Color color, double width) => Paint()
@@ -182,7 +184,13 @@ final class CarromSight {
     double alpha = 1,
   }) {
     if (onward(from, way, radius, length) case (final start, final end)) {
-      _line(canvas, _between(start, end), CarromColors.aim, width, alpha: alpha);
+      _line(
+        canvas,
+        _between(start, end),
+        CarromColors.aim,
+        width,
+        alpha: alpha,
+      );
     }
   }
 

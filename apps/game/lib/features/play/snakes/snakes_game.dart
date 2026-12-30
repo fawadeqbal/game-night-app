@@ -170,7 +170,7 @@ final class SnakesGame implements PlayGame {
       PlayerStrip(seats: seats);
 
   @override
-  bool get boardToEdges => false;
+  double get beside => 0;
 
   @override
   Widget board(PlayTable table) => SnakesBoardArea(table);

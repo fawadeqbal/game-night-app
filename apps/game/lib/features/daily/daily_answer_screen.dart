@@ -46,7 +46,7 @@ class DailyAnswerScreen extends ConsumerWidget {
     return KeepAwake(
       child: GameFrame(
         background: const CarromTable(),
-        boardToEdges: true,
+        beside: carromBeside,
         bar: GameBar(
           title: words.dlyYesterday,
           subtitle: name,

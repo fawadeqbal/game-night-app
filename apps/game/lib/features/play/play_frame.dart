@@ -101,7 +101,7 @@ class PlayFrame extends ConsumerWidget {
         ]),
         room: isBare ? const SizedBox.shrink() : strip,
         board: _Board(table, game),
-        boardToEdges: game.boardToEdges,
+        beside: game.beside,
         hud: foot != null
             ? GameHud.whole(foot!)
             : GameHud(
@@ -211,7 +211,8 @@ class _Chips extends ConsumerWidget {
     return Row(
       spacing: Space.x6,
       children: [
-        if (balance != null) ...[
+        // What they own has no room beside the board.
+        if (balance != null && !FramePanel.isRound(context)) ...[
           AmountChip(
             amount: balance.coins,
             isSmall: true,

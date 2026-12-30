@@ -220,7 +220,7 @@ final class CarromGameScreen implements PlayGame {
       PlayerStrip(seats: seats);
 
   @override
-  bool get boardToEdges => true;
+  double get beside => carromBeside;
 
   @override
   Widget board(PlayTable table) => CarromBoardArea(table);

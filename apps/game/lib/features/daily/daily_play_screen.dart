@@ -70,7 +70,7 @@ class DailyPlayScreen extends ConsumerWidget {
         isOn: play.isSolved && play.stars == CarromLesson.mostStars,
         child: GameFrame(
           background: const CarromTable(),
-          boardToEdges: true,
+          beside: carromBeside,
           bar: GameBar(
             title: name,
             subtitle: words.dlyTryOf(

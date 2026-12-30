@@ -212,7 +212,7 @@ final class LudoGame implements PlayGame {
   }
 
   @override
-  bool get boardToEdges => false;
+  double get beside => 0;
 
   @override
   Widget board(PlayTable table) => LudoBoardArea(table);

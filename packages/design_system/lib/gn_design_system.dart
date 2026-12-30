@@ -62,6 +62,7 @@ export 'src/game/replay_bar.dart';
 export 'src/game/reroll_button.dart';
 export 'src/game/roll_button.dart';
 export 'src/game/room_strip.dart';
+export 'src/game/sideways.dart';
 export 'src/game/round_card.dart';
 export 'src/game/score_card.dart';
 export 'src/game/seat_ring.dart';

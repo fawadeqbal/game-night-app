@@ -187,9 +187,12 @@ class _PowerPainter extends CustomPainter {
   final double power;
 
   static Paint _colors(Rect box, double alpha) => Paint()
-    ..shader = ui.Gradient.linear(box.topCenter, box.bottomCenter, [
-      for (final color in CarromColors.power) color.withValues(alpha: alpha),
-    ], const [0, .55, 1]);
+    ..shader = ui.Gradient.linear(
+      box.topCenter,
+      box.bottomCenter,
+      [for (final color in CarromColors.power) color.withValues(alpha: alpha)],
+      const [0, .55, 1],
+    );
 
   @override
   void paint(Canvas canvas, Size size) {

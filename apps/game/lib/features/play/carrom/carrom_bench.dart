@@ -6,6 +6,7 @@ import 'package:game_night/features/play/board_size.dart';
 import 'package:game_night/features/play/carrom/carrom_aim.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
+import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:gn_game_render/gn_game_render.dart';
 
@@ -42,6 +43,7 @@ class CarromBench extends ConsumerStatefulWidget {
 
   /// How wide the board is on this screen, with room for its controls.
   static double sizeOf(BuildContext context) =>
+      Sideways.of(context, beside: carromBeside)?.board ??
       BoardSize.of(context, largest: _largest, beside: carromBeside);
 
   @override

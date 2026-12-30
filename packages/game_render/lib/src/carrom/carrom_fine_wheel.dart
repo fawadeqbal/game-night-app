@@ -46,8 +46,9 @@ class _CarromFineWheelState extends State<CarromFineWheel> {
     onDecrease: _isMine ? () => widget.onTurn!(-_step) : null,
     child: Listener(
       behavior: HitTestBehavior.opaque,
-      onPointerDown: (event) =>
-          _finger == null && _isMine ? setState(() => _finger = event.pointer) : null,
+      onPointerDown: (event) => _finger == null && _isMine
+          ? setState(() => _finger = event.pointer)
+          : null,
       onPointerMove: (event) {
         if (event.pointer != _finger || event.delta.dy == 0 || !_isMine) return;
         setState(() => _rolled += event.delta.dy);

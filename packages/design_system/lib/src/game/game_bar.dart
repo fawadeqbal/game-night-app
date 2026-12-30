@@ -1,5 +1,6 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/frame_metrics.dart';
+import 'package:gn_design_system/src/game/sideways.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/inset_highlight.dart';
@@ -31,7 +32,9 @@ class GameBar extends StatelessWidget {
         // The buttons' tap boxes reach past what is drawn; the drawn part
         // still lines up with the rows below.
         padding: EdgeInsets.symmetric(
-          horizontal: m.pad - (HitTarget.button - m.barButton) / 2,
+          horizontal: FramePanel.isRound(context)
+              ? 0
+              : m.pad - (HitTarget.button - m.barButton) / 2,
         ),
         child: Row(
           spacing: 8,

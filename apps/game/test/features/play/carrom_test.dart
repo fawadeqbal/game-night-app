@@ -161,8 +161,14 @@ void main() {
         final power = seen(CarromPowerBar);
         final wheel = seen(CarromFineWheel);
         expect(power.left, greaterThanOrEqualTo(0));
-        expect(power.right, lessThanOrEqualTo(wood.left - carromControlGap + 1));
-        expect(wheel.left, greaterThanOrEqualTo(wood.right + carromControlGap - 1));
+        expect(
+          power.right,
+          lessThanOrEqualTo(wood.left - carromControlGap + 1),
+        );
+        expect(
+          wheel.left,
+          greaterThanOrEqualTo(wood.right + carromControlGap - 1),
+        );
         expect(wheel.right, lessThanOrEqualTo(look.size.width));
         // A finger on them doesn't reach the bed either.
         final frame = wood.width * 58 / 1116;
@@ -181,6 +187,89 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  });
+
+  group('held sideways', () {
+    for (final (name, size) in const [
+      ('usual', Size(873, 393)),
+      ('small', Size(640, 360)),
+      ('old', Size(667, 375)),
+    ]) {
+      testWidgets('all of it fits ($name)', (tester) async {
+        fakes.progress.kept.value = sampleProgress(coins: 12480, gems: 36);
+        fakes.rooms.current = _game();
+        usePhone(tester, size);
+        tester.view.padding = const FakeViewPadding(
+          left: 30,
+          top: 24,
+          bottom: 16,
+        );
+        final app = await pumpApp(tester, fakes);
+        app.navigation.open('/room/pgxhzk');
+        await wait(tester, 2100);
+        expect(tester.takeException(), isNull);
+        final wood = tester.getRect(board);
+        // The board has nearly all of the height, or what the width leaves.
+        expect(wood.height, greaterThan(size.height * .55));
+        final screen = Offset.zero & size;
+        for (final part in [
+          wood,
+          tester.getRect(find.byType(CarromPowerBar)),
+          tester.getRect(find.byType(CarromFineWheel)),
+          tester.getRect(find.byType(CarromRail)),
+          tester.getRect(find.byType(StatusPill)),
+          tester.getRect(find.byType(PlayerStrip)),
+        ]) {
+          expect(screen.expandToInclude(part), screen);
+        }
+        for (final beside in [CarromRail, StatusPill, PlayerStrip]) {
+          expect(
+            tester.getRect(find.byType(beside)).overlaps(wood),
+            isFalse,
+            reason: '$beside',
+          );
+        }
+        // It plays as upright.
+        await tester.tapAt(at(tester, 380, 860));
+        await tester.pump();
+        expect(view(tester).pose!.x, 380);
+        final rail = tester.getRect(find.byType(CarromRail));
+        await tester.tapAt(rail.centerRight - const Offset(18, 0));
+        await tester.pump();
+        expect(view(tester).pose!.x, 800);
+        await shoot(tester, .9);
+        expect(view(tester).showing, isNotNull);
+        await wait(tester, 9000);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('turning the phone keeps the aim', (tester) async {
+      await open(tester, _game());
+      await tester.tapAt(at(tester, 380, 860));
+      await tester.pump();
+      tester.view.physicalSize = const Size(844, 390);
+      await wait(tester, 200);
+      expect(tester.takeException(), isNull);
+      expect(view(tester).pose!.x, 380);
+      tester.view.physicalSize = const Size(390, 844);
+      await wait(tester, 200);
+      expect(view(tester).pose!.x, 380);
+    });
+
+    testWidgets('four players', (tester) async {
+      fakes.rooms.current = _game(
+        rules: const CarromRules(players: 4),
+        players: 4,
+        turn: 2,
+        pieces: CarromBoard.rack,
+      );
+      usePhone(tester, const Size(740, 360));
+      final app = await pumpApp(tester, fakes);
+      app.navigation.open('/room/pgxhzk');
+      await wait(tester, 2100);
+      expect(tester.takeException(), isNull);
+    });
   });
 
   testWidgets('a shot runs at once, and only once', (tester) async {

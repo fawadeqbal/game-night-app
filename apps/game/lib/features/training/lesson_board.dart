@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/cues.dart';
-import 'package:game_night/features/play/board_size.dart';
 import 'package:game_night/features/play/carrom/carrom_aim.dart';
 import 'package:game_night/features/play/carrom/carrom_bench.dart';
 import 'package:game_night/features/play/carrom/carrom_game.dart';
+import 'package:game_night/features/play/carrom/carrom_place.dart';
 import 'package:game_night/features/play/carrom/carrom_sounds.dart';
 import 'package:game_night/features/play/carrom/carrom_words.dart';
 import 'package:game_night/features/play/play_game.dart';
@@ -135,12 +135,9 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
     final state = CarromGameScreen.stateOf(widget.table);
     final size = CarromBench.sizeOf(context);
     final film = _film;
-    return Column(
-      children: [
-        const Spacer(),
-        SizedBox(
-          height: size,
-          child: Stack(
+    return CarromPlace(
+      size: size,
+      board: Stack(
             alignment: Alignment.center,
             clipBehavior: Clip.none,
             children: [
@@ -167,11 +164,7 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
                 SizedBox.square(dimension: size, child: _card(words)),
             ],
           ),
-        ),
-        const SizedBox(height: BoardSize.gap),
-        _line(words, state),
-        const Spacer(),
-      ],
+      line: _line(words, state),
     );
   }
 
@@ -210,11 +203,8 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
   Widget _line(AppLocalizations words, CarromState state) => Consumer(
     builder: (context, ref, _) {
       ref.watch(carromAimProvider);
-      final (:text, :tone) = _story(words, state);
-      return Padding(
-        padding: EdgeInsets.symmetric(horizontal: FrameMetrics.of(context).pad),
-        child: StatusPill(text, tone: tone),
-      );
+      final story = _story(words, state);
+      return CarromPlace.pillOf(context, story);
     },
   );
 

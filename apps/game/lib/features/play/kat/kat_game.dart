@@ -181,7 +181,7 @@ final class KatGame implements SettledGame {
       PlayerStrip(seats: seats);
 
   @override
-  bool get boardToEdges => false;
+  double get beside => 0;
 
   @override
   Widget board(PlayTable table) => KatBoardArea(table);

@@ -90,8 +90,9 @@ abstract interface class PlayGame {
   /// The row of players over the board. Null when they all sit round it.
   Widget? players(BuildContext context, PlayTable table, List<SeatInfo> seats);
 
-  /// Something beside the board needs the frame's side padding too.
-  bool get boardToEdges;
+  /// How wide what stands at each side of the board is. A game that has
+  /// something there can be played with the phone on its side.
+  double get beside;
 
   /// The bottom bar: what the player has, and the one thing to do.
   Widget? left(PlayTable table);
