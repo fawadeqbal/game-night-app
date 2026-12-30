@@ -83,7 +83,7 @@ void main() {
         (GameKind.snakes, 'snakes', 9, .1),
         (GameKind.kat, 'kat', 10, .1),
         // Its controls stand beside the board, so the board is smaller.
-        (GameKind.carrom, 'carrom', 5, .2),
+        (GameKind.carrom, 'carrom', 5, .28),
       ]) {
         testWidgets('$name (${look.name})', (tester) async {
           await open(tester, webGame(game), look: look);

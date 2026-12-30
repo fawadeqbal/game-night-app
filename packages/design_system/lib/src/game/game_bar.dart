@@ -94,8 +94,8 @@ class _NarrowTitle extends StatelessWidget {
 
   final String title;
 
-  /// Most words fit in it whole.
-  static const double _line = 88;
+  /// Most words fit in it whole, and most names of two take two lines.
+  static const double _line = 68;
 
   @override
   Widget build(BuildContext context) => FittedBox(
