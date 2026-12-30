@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/player_looks.dart';
+import 'package:game_night/features/play/bar_die.dart';
 import 'package:game_night/features/play/ludo/ludo_game.dart';
 import 'package:game_night/features/play/ludo/ludo_layout.dart';
 import 'package:game_night/features/play/ludo/ludo_words.dart';
@@ -31,8 +32,7 @@ class LudoHome extends StatelessWidget {
   }
 }
 
-/// The die in the middle of the bar, which is the button. With room to spare
-/// under the board it rises out of the bar and is bigger.
+/// The die in the middle of the bar, which is the button.
 class LudoDieButton extends ConsumerStatefulWidget {
   const LudoDieButton(this.table, {super.key});
 
@@ -85,32 +85,21 @@ class _LudoDieButtonState extends ConsumerState<LudoDieButton> {
     final onTurn = table.onTurn;
     final view = table.view;
     final state = LudoGame.stateOf(table);
-    final size = LudoLayout.of(context, hasTeams: state.rules.teams).die;
     final skin = ref.watch(playerDiceProvider(table.playing?.userId ?? ''));
-    return SizedBox.square(
-      dimension: LudoLayout.smallestDie,
-      child: OverflowBox(
-        alignment: Alignment.bottomCenter,
-        minWidth: size,
-        maxWidth: size,
-        minHeight: size,
-        maxHeight: size,
-        child: ValueListenableBuilder(
-          valueListenable: table.clock,
-          builder: (context, clock, child) =>
-              TurnClockEdge(clock: clock, radius: size * .28, child: child!),
-          child: DieButton(
-            label: table.isMyTurn || onTurn == null
-                ? words.snkRollDie
-                : words.isRolling(onTurn.name),
-            value: _face,
-            size: size,
-            throwId: _throwId,
-            isRolling: view.isThrowing,
-            skin: skin,
-            onPressed: table.canPlay && state.die == null ? table.onPlay : null,
-          ),
-        ),
+    return BarDie(
+      table,
+      size: LudoLayout.of(context, hasTeams: state.rules.teams).die,
+      smallest: LudoLayout.smallestDie,
+      builder: (context, size) => DieButton(
+        label: table.isMyTurn || onTurn == null
+            ? words.snkRollDie
+            : words.isRolling(onTurn.name),
+        value: _face,
+        size: size,
+        throwId: _throwId,
+        isRolling: view.isThrowing,
+        skin: skin,
+        onPressed: table.canPlay && state.die == null ? table.onPlay : null,
       ),
     );
   }

@@ -73,8 +73,8 @@ class CarromCenter extends ConsumerWidget {
   static const double _widest = 220;
   static const double _hintBelow = 10;
 
-  /// Keeps the clock off the hint.
-  static const double _clockInset = 9;
+  /// The same with a clock round the rail, which stays off the hint.
+  static const double _hintBelowClock = 17;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -128,13 +128,16 @@ class CarromCenter extends ConsumerWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(bottom: _hintBelow),
+            padding: EdgeInsets.only(
+              bottom: table.isTimed ? _hintBelowClock : _hintBelow,
+            ),
             child: ValueListenableBuilder(
               valueListenable: table.clock,
               builder: (context, clock, child) => TurnClockEdge(
                 clock: clock,
-                radius: 24 - _clockInset,
-                inset: _clockInset,
+                isTimed: table.isTimed,
+                // As round as the knob.
+                radius: carromTouch,
                 child: child!,
               ),
               child: IgnorePointer(

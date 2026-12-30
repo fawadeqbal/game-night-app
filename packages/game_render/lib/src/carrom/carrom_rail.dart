@@ -18,7 +18,14 @@ class CarromRail extends StatelessWidget {
   final String label;
   final ValueChanged<double> onSlide;
 
-  static const double _knob = 34;
+  /// How big the knob is. In a low bar with a clock round the rail it is
+  /// smaller.
+  static double knobIn(BuildContext context) {
+    final isLow = FrameMetrics.of(context).hud < _lowBar;
+    return isLow && ClockRoom.of(context) != EdgeInsets.zero ? 28 : 34;
+  }
+
+  static const double _lowBar = 64;
   static const double _bar = 16;
   static const _step = .05;
 
@@ -38,16 +45,24 @@ class CarromRail extends StatelessWidget {
       textDirection: TextDirection.ltr,
       child: LayoutBuilder(
         builder: (context, box) {
-          final length = box.maxWidth - _knob;
+          final room = ClockRoom.of(context);
+          final knob = knobIn(context);
+          final length = box.maxWidth - room.horizontal - knob;
           void slide(PointerEvent event) => onSlide(
-            ((event.localPosition.dx - _knob / 2) / length).clamp(0, 1),
+            ((event.localPosition.dx - room.left - knob / 2) / length).clamp(
+              0,
+              1,
+            ),
           );
           return Listener(
             behavior: HitTestBehavior.opaque,
             onPointerDown: slide,
             onPointerMove: slide,
-            child: SizedBox(
-              height: carromTouch,
+            child: Container(
+              height: room == EdgeInsets.zero
+                  ? carromTouch
+                  : knob + room.vertical,
+              padding: EdgeInsets.symmetric(horizontal: room.left),
               child: Stack(
                 alignment: Alignment.centerLeft,
                 children: [
@@ -58,7 +73,7 @@ class CarromRail extends StatelessWidget {
                   ),
                   Positioned(
                     left: length * share,
-                    child: const CarromKnob(size: _knob, ring: 4),
+                    child: CarromKnob(size: knob, ring: 4),
                   ),
                 ],
               ),

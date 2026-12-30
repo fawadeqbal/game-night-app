@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/die.dart';
+import 'package:gn_design_system/src/game/turn_clock.dart';
 import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
@@ -38,6 +39,8 @@ class DieButton extends StatelessWidget {
 
   static const _breath = Duration(milliseconds: 1800);
   static const _edge = Color(0x33FFDCAA);
+  static const _quietEdge = Color(0x1FFFFFFF);
+  static const _plate = Color(0xB3000000);
   static const _fill = [Color(0x38FFEBBE), Color(0x59000000)];
 
   @override
@@ -45,6 +48,9 @@ class DieButton extends StatelessWidget {
     final isLive = onPressed != null;
     final turn = TurnTint.of(context);
     final glow = turn?.light ?? GameColors.gold;
+    final room = ClockRoom.of(context);
+    final hasClock = room != EdgeInsets.zero;
+    final around = Radius.circular(size * .28 + room.left);
     final well = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(size * .28),
@@ -54,7 +60,10 @@ class DieButton extends StatelessWidget {
           colors: _fill,
         ),
         border: Border.all(
-          color: turn?.light.withValues(alpha: .6) ?? _edge,
+          // Beside the clock it would be a second line in the same colour.
+          color: hasClock
+              ? _quietEdge
+              : turn?.light.withValues(alpha: .6) ?? _edge,
           width: 2,
         ),
       ),
@@ -94,7 +103,7 @@ class DieButton extends StatelessWidget {
                             ? turn.value * 2
                             : 2 - turn.value * 2;
                         return OutsideShadows(
-                          radius: size * .28,
+                          radius: around.x,
                           shadows: [
                             cssShadow(
                               0,
@@ -109,7 +118,17 @@ class DieButton extends StatelessWidget {
                     ),
                   ),
           ),
-          well,
+          if (hasClock)
+            // The edge of the bar it stands out of would go across the time.
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(around),
+                  color: Color.alphaBlend(_plate, GameColors.of(context).felt2),
+                ),
+              ),
+            ),
+          Padding(padding: room, child: well),
         ],
       ),
     );

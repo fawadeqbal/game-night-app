@@ -90,33 +90,19 @@ class DoubleSixControl extends StatelessWidget {
         ),
       );
     }
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        ValueListenableBuilder(
-          valueListenable: table.clock,
-          builder: (context, clock, child) =>
-              TurnClockEdge(clock: clock, child: child!),
-          child: RollButton(
-            label: words.roll,
-            onPressed: table.canPlay ? table.onPlay : null,
-          ),
-        ),
-        if (table.reroll case final reroll? when table.canPlay)
-          PositionedDirectional(
-            end: -Space.x22,
-            top: -Space.x18,
-            child: RerollButton(
-              label: reroll.isTicket
-                  ? words.rerollForTicket('${reroll.amount}')
-                  : words.rerollForGems('${reroll.amount}'),
-              confirmLabel: words.rerollConfirm,
-              price: reroll.amount,
-              isTicket: reroll.isTicket,
-              onConfirmed: () => table.onReroll?.call(),
-            ),
-          ),
-      ],
+    return ValueListenableBuilder(
+      valueListenable: table.clock,
+      builder: (context, clock, child) => TurnClockEdge(
+        clock: clock,
+        isTimed: table.isTimed,
+        radius: RollButton.radius,
+        foot: RollButton.foot,
+        child: child!,
+      ),
+      child: RollButton(
+        label: words.roll,
+        onPressed: table.canPlay ? table.onPlay : null,
+      ),
     );
   }
 }

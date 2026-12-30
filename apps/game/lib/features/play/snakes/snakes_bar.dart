@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/player_looks.dart';
+import 'package:game_night/features/play/bar_die.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/snakes/snakes_game.dart';
 import 'package:game_night/features/play/snakes/snakes_layout.dart';
@@ -30,8 +31,7 @@ class SnakesSquare extends StatelessWidget {
   }
 }
 
-/// The die in the middle of the bar, which is the button. With room to spare
-/// under the board it rises out of the bar and is bigger.
+/// The die in the middle of the bar, which is the button.
 class SnakesDie extends ConsumerWidget {
   const SnakesDie(this.table, {super.key});
 
@@ -45,33 +45,20 @@ class SnakesDie extends ConsumerWidget {
     final words = AppLocalizations.of(context);
     final onTurn = table.onTurn;
     final last = table.view.last;
-    final size = SnakesLayout.of(context).die;
-    return SizedBox.square(
-      dimension: SnakesLayout.smallestDie,
-      child: OverflowBox(
-        alignment: Alignment.bottomCenter,
-        minWidth: size,
-        maxWidth: size,
-        minHeight: size,
-        maxHeight: size,
-        child: ValueListenableBuilder(
-          valueListenable: table.clock,
-          builder: (context, clock, child) =>
-              TurnClockEdge(clock: clock, radius: size * .28, child: child!),
-          child: DieButton(
-            label: table.isMyTurn || onTurn == null
-                ? words.snkRollDie
-                : words.isRolling(onTurn.name),
-            value: last == null
-                ? _atRest
-                : SnakesRoll.fromMap(last.data).move.face,
-            size: size,
-            throwId: last?.id,
-            isRolling: table.view.isThrowing,
-            skin: ref.watch(playerDiceProvider(table.playing?.userId ?? '')),
-            onPressed: table.canPlay ? table.onPlay : null,
-          ),
-        ),
+    return BarDie(
+      table,
+      size: SnakesLayout.of(context).die,
+      smallest: SnakesLayout.smallestDie,
+      builder: (context, size) => DieButton(
+        label: table.isMyTurn || onTurn == null
+            ? words.snkRollDie
+            : words.isRolling(onTurn.name),
+        value: last == null ? _atRest : SnakesRoll.fromMap(last.data).move.face,
+        size: size,
+        throwId: last?.id,
+        isRolling: table.view.isThrowing,
+        skin: ref.watch(playerDiceProvider(table.playing?.userId ?? '')),
+        onPressed: table.canPlay ? table.onPlay : null,
       ),
     );
   }

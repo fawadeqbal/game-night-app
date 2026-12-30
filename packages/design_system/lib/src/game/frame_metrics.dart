@@ -188,6 +188,17 @@ final class FrameMetrics {
   final double titleSize;
   final double subtitleSize;
 
+  /// How far something in the middle of the bottom bar may reach over what the
+  /// bar keeps free, at the top and at the bottom.
+  static const double hudOver = 5;
+
+  /// How high what is in the middle can be with that.
+  double get hudCenter => hud - 8 + 2 * hudOver;
+
+  /// How high the Roll button is with a clock round it and its own edge under
+  /// it. The three of them fill the bar.
+  double get timedRoll => hudCenter - 19;
+
   /// The wide Roll button and its text and icon.
   final Size roll;
   final double rollFont;

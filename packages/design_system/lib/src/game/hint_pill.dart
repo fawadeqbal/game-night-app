@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/frame_metrics.dart';
+import 'package:gn_design_system/src/game/turn_clock.dart';
 import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -32,19 +33,22 @@ class HintPill extends StatelessWidget {
     final ink = isMine ? turn?.ink ?? c.accentInk : GameColors.onFelt;
     final width = MediaQuery.sizeOf(context).width;
     final isSmall = width <= 420;
+    final room = ClockRoom.of(context);
     final isTall = TallScript.of(context);
     return Semantics(
       liveRegion: true,
       child: Container(
+        margin: room,
         height: FrameMetrics.of(context).hud - 16,
-        constraints: BoxConstraints(maxWidth: width * .46),
+        constraints: BoxConstraints(maxWidth: width * .46 + room.horizontal),
         padding: EdgeInsets.symmetric(horizontal: isSmall ? 10 : 16),
         decoration: BoxDecoration(
           color: isMine ? turn?.color ?? c.accent : _waiting,
           borderRadius: BorderRadius.circular(radius),
           boxShadow: [
             if (isMine) cssShadow(0, 6, 16, const Color(0x4D000000)),
-            ...?turn?.along,
+            // The clock says it as well.
+            if (room == EdgeInsets.zero) ...?turn?.along,
           ],
         ),
         child: FittedBox(

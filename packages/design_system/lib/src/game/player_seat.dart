@@ -65,7 +65,7 @@ final class SeatInfo {
 
   Color get light => turn?.light ?? GameColors.gold;
 
-  /// A game's piece badge on the ring's lower left.
+  /// The piece they play with, beside the second line.
   final Widget? marker;
 
   /// Between the avatar and the ring, the colour of what is behind them.
@@ -202,25 +202,50 @@ class PlayerSeat extends StatelessWidget {
     ...?info.turn?.along,
   ];
 
-  /// Two rings that overlap, in widths of one.
-  static const _pairWidth = 1.66;
+  /// Between two rings beside each other.
+  static const double _pairGap = 2;
 
   /// How big each of the two is, so that their name still fits.
-  static const _pairRing = .82;
+  static const _pairRing = .66;
 
-  Widget _pair(SeatInfo partner, double size) => SizedBox(
-    width: size * _pairWidth,
-    height: size,
-    child: Stack(
-      children: [
-        PositionedDirectional(
-          end: 0,
-          child: SeatRing(info: partner, size: size),
-        ),
-        SeatRing(info: info, size: size),
-      ],
-    ),
+  /// Between the piece and what is said beside it.
+  static const double _markGap = 3;
+
+  Widget _pair(SeatInfo partner, double size) => Row(
+    mainAxisSize: MainAxisSize.min,
+    spacing: _pairGap,
+    children: [
+      SeatRing(info: info, size: size),
+      SeatRing(info: partner, size: size),
+    ],
   );
+
+  /// The second line, with their piece before it.
+  Widget _line(double size) {
+    final line = Text(
+      info.line ?? '',
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: GameType.body(
+        size,
+        weight: GameFonts.extraBold,
+        height: 1.3,
+      ).copyWith(color: GameColors.onFelt),
+    );
+    if (!SeatMark.isIn(info)) return line;
+    // On a narrow card both get a little smaller, so the number stays whole.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: _markGap,
+        children: [
+          SeatMark(info, size: size * 1.25),
+          line,
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -265,20 +290,11 @@ class PlayerSeat extends StatelessWidget {
               alignment: mirrored
                   ? AlignmentDirectional.topEnd
                   : AlignmentDirectional.topStart,
-              child: info.line == null
+              child: info.line == null && !SeatMark.isIn(info)
                   ? null
                   : Opacity(
                       opacity: active ? 1 : GameColors.onFeltSoft,
-                      child: Text(
-                        info.line!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: GameType.body(
-                          compact ? 11 : m.lineSize,
-                          weight: GameFonts.extraBold,
-                          height: 1.3,
-                        ).copyWith(color: GameColors.onFelt),
-                      ),
+                      child: _line(compact ? 11 : m.lineSize),
                     ),
             ),
           ),
