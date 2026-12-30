@@ -1,0 +1,56 @@
+name: Scratch rules
+on:
+  push:
+    branches: [scratch/carrom-rules]
+permissions:
+  contents: write
+concurrency:
+  group: scratch-rules
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [engines, look]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: All of it
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set +e
+          O=/tmp/out; mkdir -p $O
+          t() { timeout 900 "$@" > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt; }
+          case $PART in
+            code)
+              dart format . > $O/format.txt 2>&1; git diff > $O/format.diff
+              t flutter analyze
+              dart run tool/check_rules.dart > $O/rules.txt 2>&1 ;;
+            engines) (cd packages/domain && dart test > $O/domain.txt 2>&1); cd packages/game_engines && t dart test ;;
+            data) cd packages/data && t dart test ;;
+            nearby) cd packages/nearby && t dart test ;;
+            look)
+              cd apps/widgetbook
+              cd ../game && flutter test --update-goldens test/features/play/picture_test.dart > $O/pic.txt 2>&1; cp test/features/play/goldens/pic_*.png $O/; cd ../widgetbook
+              cd ../.. ; git status --short > $O/changed.txt; mkdir -p $O/goldens; for f in $(git status --short | awk '{print $2}' | grep png); do cp --parents $f $O/goldens/; done ;;
+            app?)
+              cd apps/game && t flutter test --total-shards 3 --shard-index $((${PART#app} - 1)) ;;
+            design)
+              for d in design_system game_render; do (cd packages/$d && flutter test > $O/$d.txt 2>&1); done
+              cd apps/widgetbook && t flutter test ;;
+          esac
+          cd $GITHUB_WORKSPACE
+          git status --short | grep failures; for f in $(find . -path '*/test/*' -path '*failures*' -name '*.png' -newer pubspec.yaml | grep -v p_small | head -40); do mkdir -p $O/failures; cp $f $O/failures/; done
+          for f in $O/*.txt; do grep "❌\| \[E\]" $f > $f.fails; grep -n -A25 "❌\| \[E\]" $f | head -c 60000 > $f.about; tail -c 20000 $f > $f.t; mv $f.t $f; done
+          cd $O && git init -q -b out . && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:scratch/rules-out-$PART
