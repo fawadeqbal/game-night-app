@@ -1,0 +1,43 @@
++ O=/tmp/out
++ P=dev.fawadiqbal.game_night
++ timeout 20 adb shell settings put global hide_error_dialogs 1
++ sleep 15
++ date
+Wed Dec 30 09:45:50 UTC 2026
++ timeout 150 adb install -r /tmp/apk/game-night-v1.16.0-97.apk
+Performing Streamed Install
+Success
++ date
+Wed Dec 30 09:45:58 UTC 2026
++ T adb shell wm size
++ timeout 60 adb shell wm size
+Physical size: 1080x2400
++ for g in ${GAMES:-ludo}
++ T adb shell am force-stop dev.fawadiqbal.game_night
++ timeout 60 adb shell am force-stop dev.fawadiqbal.game_night
++ timeout 400 adb logcat
++ grep -iE 'flutter|impeller|game_night|DEBUG|AndroidRuntime'
++ T adb shell 'am start -n dev.fawadiqbal.game_night/.MainActivity -a android.intent.action.VIEW -d '\''https://gamenight.fawadiqbal.dev/offline/carrom'\'''
++ timeout 60 adb shell 'am start -n dev.fawadiqbal.game_night/.MainActivity -a android.intent.action.VIEW -d '\''https://gamenight.fawadiqbal.dev/offline/carrom'\'''
+Starting: Intent { act=android.intent.action.VIEW dat=https://gamenight.fawadiqbal.dev/... cmp=dev.fawadiqbal.game_night/.MainActivity }
++ sleep 25
++ s 0-setup
++ date
+Wed Dec 30 09:46:25 UTC 2026
++ timeout 30 adb exec-out screencap -p
++ T adb shell input tap 540 2203
++ timeout 60 adb shell input tap 540 2203
++ sleep 10
++ s 1-start
++ date
+Wed Dec 30 09:46:36 UTC 2026
++ timeout 30 adb exec-out screencap -p
++ '[' carrom = carrom ']'
++ continue
++ T adb logcat -d
++ timeout 60 adb logcat -d
++ grep -iE 'flutter|impeller'
++ tail -60
+- waiting for device -
++ timeout 20 adb emu kill
+error: could not connect to TCP port 5554: Connection refused
