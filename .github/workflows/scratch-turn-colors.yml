@@ -1,0 +1,63 @@
+name: Scratch turn colors
+on:
+  push:
+    branches: [scratch/turn-colors]
+permissions:
+  contents: write
+concurrency:
+  group: scratch-turn-colors
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [code, design, app1, app2, app3, web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: All of it
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set +e
+          O=/tmp/out; mkdir -p $O
+          t() { timeout 1000 "$@" > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt; }
+          case $PART in
+            code)
+              dart format . > $O/format.txt 2>&1; git diff > $O/format.diff
+              flutter analyze > $O/analyze.txt 2>&1
+              dart run tool/check_rules.dart > $O/rules.txt 2>&1 ;;
+            look) cd apps/game && t flutter test test/look --dart-define=OUT=$O/shots ;;
+            mine) cd apps/game && t flutter test test/features/play/timer_room_test.dart ;;
+            before)
+              git fetch -q --depth 1 origin main
+              git checkout -q FETCH_HEAD -- packages apps/game/lib
+              git clean -fdq packages apps/game/lib
+              cd apps/game && t flutter test test/look --dart-define=OUT=$O/shots ;;
+            goldens)
+              (cd packages/design_system && flutter test --update-goldens > $O/ds.txt 2>&1)
+              (cd packages/game_render && flutter test --update-goldens > $O/gr.txt 2>&1)
+              (cd apps/widgetbook && flutter test --update-goldens > $O/wb.txt 2>&1)
+              (cd apps/game && t flutter test --update-goldens $(grep -rlE 'checkOwn|matchesGoldenFile' test --include=*_test.dart | grep -v test/look)) ;;&
+            goldens)
+              cd $GITHUB_WORKSPACE
+              git status --short -uall > $O/changed.txt
+              git status --short -uall | grep png | awk '{print $2}' | tar cf $O/goldens.tar -T - ;;
+            web) (cd apps/game && t flutter test $(grep -rlE 'look\.check\(|base\.check\(|screenAgainstWeb' test --include=*_test.dart | grep -v test/look) --name '\(|web|phone|ladder') ;;
+            app?) cd apps/game && rm -rf test/look && t flutter test --total-shards 3 --shard-index $((${PART#app} - 1)) ;;
+            design)
+              for d in packages/design_system packages/game_render apps/widgetbook; do (cd $d && flutter test > $O/$(basename $d).txt 2>&1; echo "exit $?" >> $O/$(basename $d).txt); done ;;
+          esac
+          cd $GITHUB_WORKSPACE
+          for f in $O/*.txt; do grep "❌\| \[E\]" $f > $f.fails; grep -A25 "❌\| \[E\]" $f | head -c 60000 > $f.about; tail -c 20000 $f > $f.t; mv $f.t $f; done
+          cd $O && git init -q -b out . && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:scratch/turn-out-$PART

@@ -203,10 +203,10 @@ class PlayerSeat extends StatelessWidget {
   ];
 
   /// Between two rings beside each other.
-  static const double _pairGap = 3;
+  static const double _pairGap = 2;
 
   /// How big each of the two is, so that their name still fits.
-  static const _pairRing = .76;
+  static const _pairRing = .66;
 
   /// Between the piece and what is said beside it.
   static const double _markGap = 3;
