@@ -1,0 +1,107 @@
++ O=/tmp/out
++ P=dev.fawadiqbal.game_night
++ adb install -r /tmp/apk/game-night-v1.16.0-97.apk
+Performing Streamed Install
+Success
++ adb shell wm size
+Physical size: 1080x2400
++ adb shell wm density
+Physical density: 420
++ for g in ludo snakes double_six kat carrom
++ adb shell am force-stop dev.fawadiqbal.game_night
++ adb shell 'am start -n dev.fawadiqbal.game_night/.MainActivity -a android.intent.action.VIEW -d '\''https://gamenight.fawadiqbal.dev/offline/ludo'\'''
+Starting: Intent { act=android.intent.action.VIEW dat=https://gamenight.fawadiqbal.dev/... cmp=dev.fawadiqbal.game_night/.MainActivity }
++ sleep 22
++ s 0-setup
++ adb exec-out screencap -p
++ adb shell input tap 540 2203
++ sleep 6
++ s 1-start
++ adb exec-out screencap -p
++ '[' ludo = carrom ']'
++ adb shell input tap 540 2190
++ sleep 5
++ s 2-after
++ adb exec-out screencap -p
++ adb shell input tap 540 2190
++ sleep 5
++ s 3-after
++ adb exec-out screencap -p
++ for g in ludo snakes double_six kat carrom
++ adb shell am force-stop dev.fawadiqbal.game_night
++ adb shell 'am start -n dev.fawadiqbal.game_night/.MainActivity -a android.intent.action.VIEW -d '\''https://gamenight.fawadiqbal.dev/offline/snakes'\'''
+Starting: Intent { act=android.intent.action.VIEW dat=https://gamenight.fawadiqbal.dev/... cmp=dev.fawadiqbal.game_night/.MainActivity }
++ sleep 22
++ s 0-setup
++ adb exec-out screencap -p
++ adb shell input tap 540 2203
++ sleep 6
++ s 1-start
++ adb exec-out screencap -p
++ '[' snakes = carrom ']'
++ adb shell input tap 540 2190
++ sleep 5
++ s 2-after
++ adb exec-out screencap -p
++ adb shell input tap 540 2190
++ sleep 5
++ s 3-after
++ adb exec-out screencap -p
++ for g in ludo snakes double_six kat carrom
++ adb shell am force-stop dev.fawadiqbal.game_night
++ adb shell 'am start -n dev.fawadiqbal.game_night/.MainActivity -a android.intent.action.VIEW -d '\''https://gamenight.fawadiqbal.dev/offline/double_six'\'''
+Starting: Intent { act=android.intent.action.VIEW dat=https://gamenight.fawadiqbal.dev/... cmp=dev.fawadiqbal.game_night/.MainActivity }
++ sleep 22
++ s 0-setup
++ adb exec-out screencap -p
++ adb shell input tap 540 2203
++ sleep 6
++ s 1-start
++ adb exec-out screencap -p
++ '[' double_six = carrom ']'
++ adb shell input tap 540 2190
++ sleep 5
++ s 2-after
++ adb exec-out screencap -p
++ adb shell input tap 540 2190
++ sleep 5
++ s 3-after
++ adb exec-out screencap -p
++ for g in ludo snakes double_six kat carrom
++ adb shell am force-stop dev.fawadiqbal.game_night
++ adb shell 'am start -n dev.fawadiqbal.game_night/.MainActivity -a android.intent.action.VIEW -d '\''https://gamenight.fawadiqbal.dev/offline/kat'\'''
+Starting: Intent { act=android.intent.action.VIEW dat=https://gamenight.fawadiqbal.dev/... cmp=dev.fawadiqbal.game_night/.MainActivity }
++ sleep 22
++ s 0-setup
++ adb exec-out screencap -p
++ adb shell input tap 540 2203
++ sleep 6
++ s 1-start
++ adb exec-out screencap -p
++ '[' kat = carrom ']'
++ adb shell input tap 540 2190
++ sleep 5
++ s 2-after
++ adb exec-out screencap -p
++ adb shell input tap 540 2190
++ sleep 5
++ s 3-after
++ adb exec-out screencap -p
++ for g in ludo snakes double_six kat carrom
++ adb shell am force-stop dev.fawadiqbal.game_night
++ adb shell 'am start -n dev.fawadiqbal.game_night/.MainActivity -a android.intent.action.VIEW -d '\''https://gamenight.fawadiqbal.dev/offline/carrom'\'''
+Starting: Intent { act=android.intent.action.VIEW dat=https://gamenight.fawadiqbal.dev/... cmp=dev.fawadiqbal.game_night/.MainActivity }
++ sleep 22
++ s 0-setup
++ adb exec-out screencap -p
++ adb shell input tap 540 2203
++ sleep 6
++ s 1-start
++ adb exec-out screencap -p
+error: closed
++ '[' carrom = carrom ']'
++ continue
++ adb logcat -d
++ grep -i flutter
++ tail -60
+- waiting for device -
