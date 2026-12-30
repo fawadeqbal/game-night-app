@@ -1,0 +1,17 @@
+diff --git a/apps/game/test/look/carrom_look_test.dart b/apps/game/test/look/carrom_look_test.dart
+index 1881776..639d3d0 100644
+--- a/apps/game/test/look/carrom_look_test.dart
++++ b/apps/game/test/look/carrom_look_test.dart
+@@ -186,7 +186,11 @@ void main() {
+       fakes.history.record = webGame(GameKind.carrom);
+       Look.base.wear(tester, fakes);
+       usePhone(tester, size);
+-      tester.view.padding = const FakeViewPadding(left: 30, top: 24, bottom: 16);
++      tester.view.padding = const FakeViewPadding(
++        left: 30,
++        top: 24,
++        bottom: 16,
++      );
+       final app = await pumpApp(tester, fakes);
+       app.navigation.open(path);
+       await wait(tester, 2400);
