@@ -1,0 +1,145 @@
+ome/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_gold on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_soft on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_soft on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_soft on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_sec on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_sec on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_sec on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_danger on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_danger on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_danger on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_disabled on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_disabled on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: btn_disabled on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_play on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_play on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_play on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_quick on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_quick on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_quick on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_ranked on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_ranked on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_ranked on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_cpu on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_cpu on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_cpu on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_join on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_join on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_join on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_off on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_off on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/buttons_test.dart: mbtn_off on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/replay_test.dart: a screen reader can run a replay
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/replay_test.dart: it all fits on the narrowest phone
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/replay_test.dart: movement follows the pace above it
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/countdown_test.dart: runs out on every frame, without building again
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/countdown_test.dart: waits in place, then goes on
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/countdown_test.dart: with reduced motion moves only when told
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/countdown_test.dart: counts whole seconds up and never leaves 0 to 1
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/coins_test.dart: every entry is in the pot when its coins have landed
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/coins_test.dart: collecting sends the coins to the balance first
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: TableCard has the prize in its middle at 340.0, text x1.0
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: TableCard has the prize in its middle at 180.0, text x1.0
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: TableCard has the prize in its middle at 340.0, text x2.0
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: TableCard shows a lock only on a table that is not open
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: TableCard every scene has its picture
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: TableCard a table has the scene of its name, or one as grand
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: SwipePager a swipe moves to the next card
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: SwipePager a tap centres a neighbour, then picks it
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: SwipePager arrow keys follow the strip in rtl
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: SwipePager arrow keys follow the strip in ltr
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: SwipePager it stays on its card when the width changes
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: SwipePager it goes to a first card known only later
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: SwipePager it stays where the player went
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/table_test.dart: SwipePager the middle card is flat, neighbours are smaller
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/page_motion_test.dart: the bar stands still while the page glides in
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/page_motion_test.dart: going back shows the last page at once
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/page_motion_test.dart: a page glides back when two on top go at once
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/page_motion_test.dart: a page that takes long to build misses nothing
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/page_motion_test.dart: the iPhone keeps its swipe from the edge
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/page_motion_test.dart: the motion never skips, and ends
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: page page on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: page page on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: page page on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/tokens_more_test.dart: a CSS shadow blurs with the same sigma as the browser
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/tokens_more_test.dart: card padding is clamp(18px, 3vw, 28px)
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on classic dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on emerald light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on emerald dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/tokens_more_test.dart: reduced motion turns every timing to zero
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on ocean light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on midnight light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on midnight dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on royal light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on royal dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on wood light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on wood dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on sunset light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on sunset dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on sakura light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on sakura dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on desert light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on desert dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on arctic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on arctic dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on galaxy light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on galaxy dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on arcade light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: game page on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: every row fits and the board keeps its size at 600.0
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: every row fits and the board keeps its size at 700.0
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: every row fits and the board keeps its size at 780.0
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: every row fits and the board keeps its size at 844.0
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: strip_duel on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: strip_duel on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/pressable_test.dart: a button calls back on tap and is a labelled button
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: strip_duel on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/pressable_test.dart: a disabled button ignores taps and looks faded
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: strip_three on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/pressable_test.dart: big buttons sink 4 px while pressed, not with reduced motion
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/pressable_test.dart: home button hues are mixed with the board
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: strip_three on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: strip_three on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: gbar on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: gbar on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: gbar on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: shell on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: shell on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: shell on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: shell_myturn on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: shell_myturn on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: shell_myturn on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: roll on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: roll on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: roll on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: roll_off on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: roll_off on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/frame_test.dart: roll_off on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/kept_paint_test.dart: the same picture is drawn once, wherever it is
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/kept_paint_test.dart: what was not seen for long makes room
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_1 on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_1 on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_1 on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_6 on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_6 on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_6 on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_turned on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_turned on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_turned on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_corner on classic light matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_corner on arcade dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: die_corner on ocean dark matches the web
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: a new value hops and turns to it over 1.05 s
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: it tumbles while rolling and lands on the result
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: with reduced motion it shows the result at once
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: nothing shows through a die, however it lies
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: the corners of a turned die are closed
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: a die is round at its corners, however it lies
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: every design, turned
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: the die that is a button never fades
+✅ /home/runner/work/game-night-app/game-night-app/packages/design_system/test/die_test.dart: the line along the bar runs under the die
+::endgroup::
+
+🎉 334 tests passed.
