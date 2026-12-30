@@ -130,9 +130,6 @@ class LudoBoardView extends StatelessWidget {
             fit: StackFit.expand,
             clipBehavior: Clip.none,
             children: [
-              RepaintBoundary(
-                child: CustomPaint(painter: LudoBoardPainter(look)),
-              ),
               IgnorePointer(
                 child: CustomPaint(
                   painter: OutsideShadows(
@@ -140,6 +137,9 @@ class LudoBoardView extends StatelessWidget {
                     shadows: TurnTint.edgeOf(context, isMine: isMyTurn),
                   ),
                 ),
+              ),
+              RepaintBoundary(
+                child: CustomPaint(painter: LudoBoardPainter(look)),
               ),
               if (canTap)
                 Looping(period: _beat, builder: (context, turn) => pieces(turn))
