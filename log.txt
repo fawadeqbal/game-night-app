@@ -1,0 +1,4 @@
++ cd /tmp/drive
++ SHARE=0/4
++ timeout 400 node timers.mjs /tmp/out
+snakes Failed to load resource: the server responded with a status of 404 (Not Found)
