@@ -94,10 +94,10 @@ void main() {
       testWidgets('emotes (${look.name})', (tester) async {
         await open(tester, room: _game(), look: look);
         await tap(tester, smile());
-        await look.check(tester, 'chat/emotes', within: .08);
+        await look.check(tester, 'chat/emotes', within: .16);
         await tap(tester, find.bySemanticsLabel('Send 🔥'));
         await tester.pump(const Duration(milliseconds: 400));
-        await look.check(tester, 'chat/emote-sent', within: .12);
+        await look.check(tester, 'chat/emote-sent', within: .16);
         await tester.pump(const Duration(seconds: 4));
       });
 

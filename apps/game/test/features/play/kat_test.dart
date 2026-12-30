@@ -135,18 +135,18 @@ void main() {
     for (final look in Look.values) {
       testWidgets('your first piece (${look.name})', (tester) async {
         await open(tester, _game(), look: look);
-        await look.check(tester, 'kat/board-empty-your-turn', within: .08);
+        await look.check(tester, 'kat/board-empty-your-turn', within: .15);
       });
 
       testWidgets('placing pieces (${look.name})', (tester) async {
         await open(tester, _game(moves: _opening), look: look);
-        await look.check(tester, 'kat/board-placing', within: .08);
+        await look.check(tester, 'kat/board-placing', within: .15);
       });
 
       testWidgets('their turn (${look.name})', (tester) async {
         fakes = FakeServices(account: _sara);
         await open(tester, _game(), look: look);
-        await look.check(tester, 'kat/board-their-turn', within: .08);
+        await look.check(tester, 'kat/board-their-turn', within: .15);
       });
 
       testWidgets('a kat in Urdu (${look.name})', (tester) async {

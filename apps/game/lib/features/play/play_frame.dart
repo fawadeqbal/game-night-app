@@ -59,82 +59,87 @@ class PlayFrame extends ConsumerWidget {
     final room = table.view.room;
     final game = playGames[room.game]!;
     final gap = game.backdropColor(GameColors.of(context));
+    final playing = table.playing;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) => didPop ? null : onLeave(),
-      child: GameFrame(
-        background: game.backdrop,
-        bar: GameBar(
-          title: title,
-          subtitle: '${game.titleOf(room.rules, words)} · $place',
-          leading: isBare
-              ? null
-              : GameBarButton(
-                  label: words.backToMenu,
-                  icon: const GameIcon(GameIcons.GBACK, flips: true),
-                  onPressed: onLeave,
-                ),
-          trailing: isBare
-              ? null
-              : GameBarButton(
-                  label: words.settings,
-                  icon: const GameIcon(GameIcons.GEAR),
-                  onPressed: () => unawaited(
-                    showPlaySettingsSheet(
-                      context,
-                      rules: room.rules,
-                      onLeave: onLeave,
-                      hasTalk: hasTalk,
+      child: TurnTint(
+        turn: playing == null ? null : game.turnColor(table, playing),
+        isOver: table.onTurn == null,
+        child: GameFrame(
+          background: game.backdrop,
+          bar: GameBar(
+            title: title,
+            subtitle: '${game.titleOf(room.rules, words)} · $place',
+            leading: isBare
+                ? null
+                : GameBarButton(
+                    label: words.backToMenu,
+                    icon: const GameIcon(GameIcons.GBACK, flips: true),
+                    onPressed: onLeave,
+                  ),
+            trailing: isBare
+                ? null
+                : GameBarButton(
+                    label: words.settings,
+                    icon: const GameIcon(GameIcons.GEAR),
+                    onPressed: () => unawaited(
+                      showPlaySettingsSheet(
+                        context,
+                        rules: room.rules,
+                        onLeave: onLeave,
+                        hasTalk: hasTalk,
+                      ),
                     ),
+                  ),
+          ),
+          chips: isBare
+              ? GameChips(children: [?game.chip(table)])
+              : _Chips(
+                  game.chip(table),
+                  pot: room.matchId == null && !table.isReplay ? room.pot : 0,
+                ),
+          players: game.players(context, table, [
+            for (final player in table.view.snapshot.players)
+              seatInfoOf(ref, table, player, words, gap: gap),
+          ]),
+          room: isBare ? const SizedBox.shrink() : strip,
+          board: _Board(table, game),
+          beside: game.beside,
+          hud: foot != null
+              ? GameHud.whole(foot!)
+              : GameHud(
+                  left: game.left(table),
+                  center: game.center(table),
+                  right: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (onSkip case final onSkip?)
+                        GameBarButton(
+                          label: words.skipTurn,
+                          showLabel: true,
+                          inHud: true,
+                          onPressed: onSkip,
+                        ),
+                      if (table.onSettle != null)
+                        GameBarButton(
+                          label: words.endGame,
+                          icon: const GameIcon(GameIcons.playFlag),
+                          inHud: true,
+                          onPressed: () =>
+                              unawaited(showSettleSheet(context, table)),
+                        ),
+                      if (onScores != null)
+                        GameBarButton(
+                          label: words.scores,
+                          icon: const GameIcon(GameIcons.trophy),
+                          inHud: true,
+                          onPressed: onScores,
+                        ),
+                    ],
                   ),
                 ),
         ),
-        chips: isBare
-            ? GameChips(children: [?game.chip(table)])
-            : _Chips(
-                game.chip(table),
-                pot: room.matchId == null && !table.isReplay ? room.pot : 0,
-              ),
-        players: game.players(context, table, [
-          for (final player in table.view.snapshot.players)
-            seatInfoOf(ref, table, player, words, gap: gap),
-        ]),
-        room: isBare ? const SizedBox.shrink() : strip,
-        board: _Board(table, game),
-        beside: game.beside,
-        hud: foot != null
-            ? GameHud.whole(foot!)
-            : GameHud(
-                left: game.left(table),
-                center: game.center(table),
-                right: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (onSkip case final onSkip?)
-                      GameBarButton(
-                        label: words.skipTurn,
-                        showLabel: true,
-                        inHud: true,
-                        onPressed: onSkip,
-                      ),
-                    if (table.onSettle != null)
-                      GameBarButton(
-                        label: words.endGame,
-                        icon: const GameIcon(GameIcons.playFlag),
-                        inHud: true,
-                        onPressed: () =>
-                            unawaited(showSettleSheet(context, table)),
-                      ),
-                    if (onScores != null)
-                      GameBarButton(
-                        label: words.scores,
-                        icon: const GameIcon(GameIcons.trophy),
-                        inHud: true,
-                        onPressed: onScores,
-                      ),
-                  ],
-                ),
-              ),
       ),
     );
   }

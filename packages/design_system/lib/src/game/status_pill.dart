@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/game/turn_pill.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
@@ -50,7 +51,9 @@ class StatusPill extends StatelessWidget {
     final c = GameColors.of(context);
     final text = this.text;
     final size = (MediaQuery.sizeOf(context).width * .034).clamp(13.0, 16.0);
-    final ink = tone == StatusTone.mine ? c.accentInk : GameColors.onFelt;
+    final isMine = tone == StatusTone.mine;
+    final turn = isMine ? TurnTint.of(context) : null;
+    final ink = isMine ? turn?.ink ?? c.accentInk : GameColors.onFelt;
     return SizedBox(
       height: _wraps ? null : heightIn(context),
       child: text == null
@@ -66,9 +69,12 @@ class StatusPill extends StatelessWidget {
                   vertical: _wraps ? 9 : 6,
                 ),
                 decoration: BoxDecoration(
-                  color: _fills[tone] ?? c.accent,
+                  color: _fills[tone] ?? turn?.color ?? c.accent,
                   borderRadius: BorderRadius.circular(_wraps ? 18 : 99),
-                  boxShadow: [cssShadow(0, 6, 16, const Color(0x59000000))],
+                  boxShadow: [
+                    cssShadow(0, 6, 16, const Color(0x59000000)),
+                    ...?turn?.along,
+                  ],
                 ),
                 child: _fitted(
                   Text.rich(

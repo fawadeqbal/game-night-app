@@ -8,7 +8,7 @@ import 'package:gn_game_render/src/base/css_gradients.dart';
 /// their own way.
 bool isWooden(Board board) => board == Board.classic || board == Board.wood;
 
-/// The frame round the tiles. It is lit when it is your turn.
+/// The frame round the tiles, with the turn's edge. It shines on your turn.
 class SnakesFrame extends StatelessWidget {
   const SnakesFrame({required this.isMyTurn, required this.child, super.key});
 
@@ -21,21 +21,21 @@ class SnakesFrame extends StatelessWidget {
     final least = MediaQuery.sizeOf(context).shortestSide / 100;
     final radius = (least * 2).clamp(10.0, 16.0);
     final isArcade = c.board == Board.arcade;
+    final edge = TurnTint.edgeOf(context, isMine: isMyTurn);
     return CustomPaint(
       painter: OutsideShadows(
         radius: radius,
         shadows: [
           cssShadow(0, 22, 40, SnakesColors.frameDrop),
-          if (isArcade && !isMyTurn) ...[
+          if (isArcade && edge.isEmpty) ...[
             cssShadow(0, 0, 22, SnakesColors.arcadeGlow),
             cssShadow(0, 0, 0, SnakesColors.arcadeEdge, spread: 2),
           ],
-          if (isMyTurn)
-            cssShadow(0, 0, 0, c.accent.withValues(alpha: .6), spread: 3)
-          else if (!isArcade) ...[
+          if (edge.isEmpty && !isArcade) ...[
             cssShadow(0, 6, 12, SnakesColors.frameNear),
             cssShadow(0, 2, 0, SnakesColors.frameFoot),
           ],
+          ...edge,
         ],
       ),
       child: CustomPaint(

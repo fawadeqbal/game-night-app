@@ -261,6 +261,7 @@ class _LudoBoardAreaState extends ConsumerState<LudoBoardArea>
       child: LudoBoardView(
         look: LudoLook.on(GameColors.of(context).board),
         state: state,
+        isMyTurn: _table.isMyTurn,
         showing: crossing == null ? null : (film: crossing.film, time: _time),
         labelOf: (piece) =>
             words.ludoPieceAt(piece, state.mover!.pieces[piece]),

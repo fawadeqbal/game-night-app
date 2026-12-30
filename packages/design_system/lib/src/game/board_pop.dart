@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -271,6 +272,7 @@ class TurnBanner extends StatefulWidget {
     required this.title,
     this.detail,
     this.isMine = false,
+    this.turn,
     super.key,
   });
 
@@ -279,6 +281,7 @@ class TurnBanner extends StatefulWidget {
   final String title;
   final String? detail;
   final bool isMine;
+  final TurnColor? turn;
 
   static const time = Duration(milliseconds: 1700);
 
@@ -375,7 +378,7 @@ class _BannerBox extends StatelessWidget {
                     letterSpacing: 0,
                   ).copyWith(
                     height: 1.05,
-                    color: banner.isMine ? GameColors.gold : GameColors.onFelt,
+                    color: banner.turn?.light ?? GameColors.onFelt,
                   ),
             ),
             if (banner.detail case final detail?)

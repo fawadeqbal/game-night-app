@@ -48,10 +48,9 @@ class _LudoDieButtonState extends ConsumerState<LudoDieButton> {
 
   int _face = _atRest;
 
-  /// Who threw last, and the move it was. A piece that goes after it leaves
-  /// the die where it is.
+  /// The move that was the last throw. A piece that goes after it leaves the
+  /// die where it is.
   int? _throwId;
-  String? _threwIt;
 
   @override
   void initState() {
@@ -69,14 +68,13 @@ class _LudoDieButtonState extends ConsumerState<LudoDieButton> {
     final last = widget.table.view.last;
     if (last == null) {
       _face = _atRest;
-      _throwId = _threwIt = null;
+      _throwId = null;
       return;
     }
     final event = LudoEvent.fromMap(last.data);
     _face = event.face;
     if (event is LudoRolled || _throwId == null) {
       _throwId = last.id;
-      _threwIt = last.userId;
     }
   }
 
@@ -88,11 +86,7 @@ class _LudoDieButtonState extends ConsumerState<LudoDieButton> {
     final view = table.view;
     final state = LudoGame.stateOf(table);
     final size = LudoLayout.of(context, hasTeams: state.rules.teams).die;
-    final skin = ref.watch(
-      playerDiceProvider(
-        (view.isThrowing ? null : _threwIt) ?? onTurn?.userId ?? '',
-      ),
-    );
+    final skin = ref.watch(playerDiceProvider(table.playing?.userId ?? ''));
     return SizedBox.square(
       dimension: LudoLayout.smallestDie,
       child: OverflowBox(

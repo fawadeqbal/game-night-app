@@ -8,7 +8,7 @@ import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart'
-    show GameColors, PlayerStrip, RuleStep, ScoreTone, SeatInfo;
+    show GameColors, PlayerStrip, RuleStep, ScoreTone, SeatInfo, TurnColor;
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:gn_game_render/gn_game_render.dart';
@@ -82,6 +82,13 @@ final class KatGame implements SettledGame {
       marker: KatPiece(side),
     );
   }
+
+  @override
+  TurnColor turnColor(PlayTable table, RoomPlayer player) =>
+      colorOf(stateOf(table).sideOf(player.seat));
+
+  static TurnColor colorOf(KatSide side) =>
+      side == KatSide.light ? TurnColor.white : TurnColor.black;
 
   @override
   int? goalOf(GameRules rules) => (rules as KatRules).pieces;

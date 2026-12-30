@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/features/play/double_six/double_six_bar.dart';
 import 'package:game_night/features/play/double_six/double_six_board.dart';
 import 'package:game_night/features/play/double_six/double_six_card.dart';
@@ -9,7 +10,14 @@ import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/rules_words.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart'
-    show GameColors, PageBackdrop, PlayerStrip, RuleStep, ScoreTone, SeatInfo;
+    show
+        GameColors,
+        PageBackdrop,
+        PlayerStrip,
+        RuleStep,
+        ScoreTone,
+        SeatInfo,
+        TurnColor;
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 
@@ -81,6 +89,10 @@ final class DoubleSixGame implements PlayGame {
       marker: null,
     );
   }
+
+  @override
+  TurnColor turnColor(PlayTable table, RoomPlayer player) =>
+      TurnColor(PlayerAvatar.seatColor(player.seat));
 
   @override
   int? goalOf(GameRules rules) => null;

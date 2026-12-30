@@ -60,6 +60,7 @@ class Die extends StatefulWidget {
     this.isLit,
     this.shadow = DiePainter.onFelt,
     this.skin = DiceSkin.classic,
+    this.tint,
     super.key,
   });
 
@@ -80,6 +81,9 @@ class Die extends StatefulWidget {
   /// How far under the die its shadow reaches, and how high it is.
   final (double, double) shadow;
   final DiceSkin skin;
+
+  /// The colour of the player who throws, for a classic die.
+  final Color? tint;
 
   @override
   State<Die> createState() => _DieState();
@@ -215,6 +219,7 @@ class _DieState extends State<Die> with TickerProviderStateMixin {
               hop: hop,
               below: widget.shadow,
               skin: widget.skin,
+              tint: widget.tint,
               lucky: isLit,
               // It comes up once the die lies still.
               shine: !isLit
@@ -239,9 +244,11 @@ class DiePainter extends CustomPainter {
     this.lucky = false,
     this.below = onFelt,
     this.skin = DiceSkin.classic,
+    Color? tint,
     this.sharpness = 1,
     this.shine = 0,
-  }) : super(repaint: skin.isPicture ? Listenable.merge(skin.pictures) : null);
+  }) : tint = skin == DiceSkin.classic ? tint : null,
+       super(repaint: skin.isPicture ? Listenable.merge(skin.pictures) : null);
 
   static const onFelt = (26.0, 18.0);
 
@@ -255,6 +262,9 @@ class DiePainter extends CustomPainter {
   /// How far under the die its shadow reaches, and how high it is.
   final (double, double) below;
   final DiceSkin skin;
+
+  /// Of a classic die that is not white.
+  final Color? tint;
 
   /// Pixels to the point.
   final double sharpness;
@@ -322,12 +332,15 @@ class DiePainter extends CustomPainter {
       s,
       sides: sides,
       sheet: _sheet(s, isSquare: true),
-      body: skin.body,
+      body: tint == null
+          ? skin.body
+          : Color.lerp(tint, const Color(0xFF000000), .08)!,
     );
   }
 
   DieSheet _sheet(double s, {required bool isSquare}) => DieSheet.of(
     skin,
+    tint: tint,
     lucky: lucky,
     isSquare: isSquare,
     size: s,
@@ -341,6 +354,7 @@ class DiePainter extends CustomPainter {
       old.lift != lift ||
       old.lucky != lucky ||
       old.skin != skin ||
+      old.tint != tint ||
       old.sharpness != sharpness ||
       old.shine != shine ||
       old.below != below;

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/board_shell.dart';
 import 'package:gn_design_system/src/game/die.dart';
+import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
@@ -178,6 +179,7 @@ class DiceStage extends StatelessWidget {
                     throwId: throwId,
                     isLit: isLit,
                     skin: skin,
+                    tint: TurnTint.of(context)?.color,
                     spins: at.isEven ? (720, 1080) : (1080, 720),
                   ),
               ],

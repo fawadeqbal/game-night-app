@@ -212,6 +212,16 @@ void main() {
       });
     }
 
+    testWidgets('a face is as its pieces are', (tester) async {
+      await join(tester);
+      final seats = tester.widgetList<CornerSeat>(find.byType(CornerSeat));
+      expect(seats, hasLength(2));
+      for (final seat in seats) {
+        expect(seat.info.color, seat.color);
+        expect(seat.info.turn!.color, seat.color);
+      }
+    });
+
     testWidgets('teams sit at their corners there too', (tester) async {
       fakes.rooms.current = RoomSnapshot(
         room: sampleRoom(

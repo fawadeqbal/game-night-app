@@ -62,17 +62,18 @@ class KatHint extends ConsumerWidget {
         ? words.hintOf(state, hand)
         : (words.turnOf(next?.name ?? onTurn.name), words.katWait);
     final side = state.position.side;
-    return ValueListenableBuilder(
-      valueListenable: table.clock,
-      builder: (context, clock, child) =>
-          TurnClockEdge(clock: clock, radius: HintPill.radius, child: child!),
-      child: HintPill(
-        title: title,
-        detail: detail,
-        isMine: isMine,
-        picture: KatPiece(
-          table.isMyTurn && hand.isWhole ? side.other : side,
-          size: 34,
+    final goes = table.isMyTurn && hand.isWhole ? side.other : side;
+    return TurnTint(
+      turn: KatGame.colorOf(goes),
+      child: ValueListenableBuilder(
+        valueListenable: table.clock,
+        builder: (context, clock, child) =>
+            TurnClockEdge(clock: clock, radius: HintPill.radius, child: child!),
+        child: HintPill(
+          title: title,
+          detail: detail,
+          isMine: isMine,
+          picture: KatPiece(goes, size: 34),
         ),
       ),
     );

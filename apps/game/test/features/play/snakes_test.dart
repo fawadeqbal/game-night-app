@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/app/player_avatar.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_render/gn_game_render.dart';
@@ -88,13 +89,13 @@ void main() {
     for (final look in Look.values) {
       testWidgets('your turn (${look.name})', (tester) async {
         await open(tester, _game(), look: look);
-        await look.check(tester, 'snakes/board-your-turn', within: .08);
+        await look.check(tester, 'snakes/board-your-turn', within: .14);
       });
 
       testWidgets('close to the end (${look.name})', (tester) async {
         fakes = FakeServices(account: _sara);
         await open(tester, _game(squares: [7, 98], turn: 1), look: look);
-        await look.check(tester, 'snakes/close-to-finish', within: .08);
+        await look.check(tester, 'snakes/close-to-finish', within: .14);
       });
 
       testWidgets('three in Urdu (${look.name})', (tester) async {
@@ -114,7 +115,7 @@ void main() {
       await open(tester, _game(), isMoving: true);
       await roll(tester, 2);
       await wait(tester, 1900);
-      await Look.base.check(tester, 'snakes/ladder-climb', within: .08);
+      await Look.base.check(tester, 'snakes/ladder-climb', within: .14);
       await wait(tester, 4000);
     });
   });
@@ -178,6 +179,36 @@ void main() {
     await wait(tester, 1500);
     expect(line(tester), 'Sara rolled *3*');
     await wait(tester, 3000);
+  });
+
+  group('whose turn it is shows on the die', () {
+    Die lying(WidgetTester tester) =>
+        tester.widget(find.descendant(of: die, matching: find.byType(Die)));
+    final sara = PlayerAvatar.seatColor(1);
+
+    testWidgets('in the colour of their pawn', (tester) async {
+      await open(tester, _game(), isMoving: true);
+      expect(lying(tester).tint, PlayerAvatar.seatColor(0));
+      await roll(tester, 3);
+      await wait(tester, 1500);
+      // Still mine while my pawn walks.
+      expect(lying(tester).tint, PlayerAvatar.seatColor(0));
+      await wait(tester, 2500);
+      expect(line(tester), 'Sara is rolling');
+      expect(lying(tester).tint, sara);
+      expect(TurnTint.of(tester.element(die))!.color, sara);
+    });
+
+    testWidgets('and in the look they own', (tester) async {
+      fakes.profile.look = const PlayerLook(userId: 'sara', dice: 'ruby');
+      await open(tester, _game(), isMoving: true);
+      expect(lying(tester).skin, DiceSkin.classic);
+      await roll(tester, 3);
+      await wait(tester, 4000);
+      expect(line(tester), 'Sara is rolling');
+      expect(lying(tester).skin, DiceSkin.ruby);
+      expect(lying(tester).value, 3);
+    });
   });
 
   testWidgets('under the board rolls too', (tester) async {

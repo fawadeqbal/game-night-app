@@ -102,7 +102,7 @@ class _KatBoardViewState extends State<KatBoardView>
 
   @override
   Widget build(BuildContext context) {
-    final c = GameColors.of(context);
+    final edge = TurnTint.edgeOf(context, isMine: widget.isMyTurn);
     final KatBoardView(:board, :marks, :onTap) = widget;
     final radius = (MediaQuery.sizeOf(context).shortestSide * .03).clamp(
       14.0,
@@ -134,10 +134,8 @@ class _KatBoardViewState extends State<KatBoardView>
             shadows: [
               cssShadow(0, 26, 44, KatColors.boardDrop),
               cssShadow(0, 8, 14, KatColors.boardNear),
-              if (widget.isMyTurn)
-                cssShadow(0, 0, 0, c.accent.withValues(alpha: .7), spread: 3)
-              else
-                cssShadow(0, 2, 0, KatColors.boardFoot),
+              if (edge.isEmpty) cssShadow(0, 2, 0, KatColors.boardFoot),
+              ...edge,
             ],
           ),
           child: Stack(

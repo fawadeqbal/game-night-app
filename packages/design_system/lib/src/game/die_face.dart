@@ -50,6 +50,7 @@ class DieFacePainter extends CustomPainter {
     this.lucky = false,
     this.isSquare = false,
     this.skin = DiceSkin.classic,
+    this.tint,
   });
 
   final int value;
@@ -58,6 +59,9 @@ class DieFacePainter extends CustomPainter {
   /// Out to its corners, as a side of a die that is turned.
   final bool isSquare;
   final DiceSkin skin;
+
+  /// The colour of a classic die, when it is not white.
+  final Color? tint;
 
   /// The radius of its corners, for a face of 1.
   static const round = .18;
@@ -151,14 +155,17 @@ class DieFacePainter extends CustomPainter {
       if (lucky) canvas.drawRRect(box, Paint()..color = _luckyArt);
       return;
     }
-    final isClassic = skin == DiceSkin.classic;
+    final tint = skin == DiceSkin.classic ? this.tint : null;
+    final isWhite = skin == DiceSkin.classic && tint == null;
     canvas.drawRRect(
       box,
-      isClassic && lucky
+      isWhite && lucky
           ? (Paint()..color = luckyFill)
+          : tint != null
+          ? (Paint()..color = tint)
           : skin.paintFor(Offset.zero & size),
     );
-    if (lucky && !isClassic) {
+    if (lucky && !isWhite) {
       canvas.drawRRect(box, Paint()..color = _luckyGloss);
     }
     // inset 0 -6px 12px rgba(0,0,0,.12), inset 0 4px 6px rgba(255,255,255,.9)
@@ -168,7 +175,7 @@ class DieFacePainter extends CustomPainter {
       box,
       const Offset(0, 4),
       6,
-      isClassic ? _gloss : _softGloss,
+      isWhite ? _gloss : _softGloss,
     );
 
     final pad = s * .14;
@@ -193,7 +200,7 @@ class DieFacePainter extends CustomPainter {
       }
       canvas.drawOval(
         pip,
-        Paint()..color = isClassic && value == 1 ? onePip : skin.pip,
+        Paint()..color = isWhite && value == 1 ? onePip : skin.pip,
       );
       // It is light itself.
       if (skin.glow.isNotEmpty) continue;
@@ -213,5 +220,6 @@ class DieFacePainter extends CustomPainter {
       old.value != value ||
       old.lucky != lucky ||
       old.isSquare != isSquare ||
-      old.skin != skin;
+      old.skin != skin ||
+      old.tint != tint;
 }

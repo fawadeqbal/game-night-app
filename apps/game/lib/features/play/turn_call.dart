@@ -42,6 +42,7 @@ class _TurnCallState extends State<TurnCall> {
           child: TurnBanner(
             id: _calls,
             isMine: widget.isMine,
+            turn: TurnTint.of(context),
             title: widget.title,
             detail: widget.detail,
           ),

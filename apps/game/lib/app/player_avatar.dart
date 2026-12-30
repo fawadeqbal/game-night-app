@@ -22,6 +22,7 @@ class PlayerAvatar extends ConsumerWidget {
     required this.userId,
     required this.name,
     this.seat,
+    this.color,
     this.size = 36,
     this.ring,
     this.isOnline = false,
@@ -34,6 +35,9 @@ class PlayerAvatar extends ConsumerWidget {
   /// Their seat in a room, which gives the colour. Elsewhere it is always the
   /// same one for a player.
   final int? seat;
+
+  /// Instead of that one.
+  final Color? color;
   final double size;
   final AvatarRing? ring;
 
@@ -66,7 +70,7 @@ class PlayerAvatar extends ConsumerWidget {
         talkingProvider.select((talking) => talking.contains(userId)),
       ),
       frame: ref.watch(playerFrameProvider(userId)),
-      color: seat == null ? colorOf(userId) : seatColor(seat),
+      color: color ?? (seat == null ? colorOf(userId) : seatColor(seat)),
       image: ref.watch(playerPhotoProvider(userId)),
     );
   }

@@ -5,6 +5,7 @@ import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/game/frame_metrics.dart';
 import 'package:gn_design_system/src/game/seat_ring.dart';
 import 'package:gn_design_system/src/game/sideways.dart';
+import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
@@ -15,7 +16,8 @@ import 'package:material_ui/material_ui.dart';
 enum SeatState {
   waiting,
 
-  /// Their turn: a gold card with a breathing halo round the avatar.
+  /// Their turn: a card in the colour of their pieces, with a breathing halo
+  /// round the avatar.
   active,
 
   /// Finished: dimmed, with a tick on the avatar.
@@ -35,7 +37,7 @@ final class SeatInfo {
     this.progress = 0,
     this.state = SeatState.waiting,
     this.me = false,
-    this.ringColor = GameColors.gold,
+    this.turn,
     this.marker,
     this.gap,
     this.image,
@@ -57,8 +59,11 @@ final class SeatInfo {
   /// The local player: their name is gold.
   final bool me;
 
-  /// The ring's fill (a team colour in Carrom).
-  final Color ringColor;
+  /// Of their pieces: the edge of the card on their turn, and the ring. Gold
+  /// without one.
+  final TurnColor? turn;
+
+  Color get light => turn?.light ?? GameColors.gold;
 
   /// A game's piece badge on the ring's lower left.
   final Widget? marker;
@@ -87,6 +92,9 @@ class PlayerStrip extends StatelessWidget {
   const PlayerStrip({required this.seats, super.key});
 
   final List<SeatInfo> seats;
+
+  /// A narrower card needs the room of its ring for the name.
+  static const double _tight = 96;
 
   static const vsShadow = Shadow(
     offset: Offset(0, 2),
@@ -148,7 +156,11 @@ class PlayerStrip extends StatelessWidget {
           separatorBuilder: (_, _) => const SizedBox(width: gap),
           itemBuilder: (context, i) => SizedBox(
             width: width,
-            child: PlayerSeat(seats[i], compact: true),
+            child: PlayerSeat(
+              seats[i],
+              compact: true,
+              isTight: seats.length > 3 && width < _tight,
+            ),
           ),
         );
       },
@@ -162,6 +174,7 @@ class PlayerSeat extends StatelessWidget {
   const PlayerSeat(
     this.info, {
     this.compact = false,
+    this.isTight = false,
     this.mirrored = false,
     super.key,
   });
@@ -171,12 +184,23 @@ class PlayerSeat extends StatelessWidget {
   /// Three or more players: a smaller ring and type.
   final bool compact;
 
+  /// Four or more: smaller still.
+  final bool isTight;
+
   /// The right-hand card of two: ring on the right, text right-aligned.
   final bool mirrored;
 
   static const fill = Color(0x47000000);
   static const edge = Color(0x17FFFFFF);
-  static const activeGlow = Color(0x40FFC94D);
+
+  /// Of the card of who is on turn: what it is filled with, and what is round
+  /// it.
+  static Color fillOf(SeatInfo info) =>
+      mixSrgb(info.light, const Color(0x4D000000), .16);
+  static List<BoxShadow> glowOf(SeatInfo info) => [
+    cssShadow(0, 0, 18, info.light.withValues(alpha: .25)),
+    ...?info.turn?.along,
+  ];
 
   /// Two rings that overlap, in widths of one.
   static const _pairWidth = 1.66;
@@ -202,7 +226,7 @@ class PlayerSeat extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final m = FrameMetrics.of(context);
-    final narrow = size.width <= Breakpoints.small;
+    final narrow = isTight || size.width <= Breakpoints.small;
     final active = info.state == SeatState.active;
     final ring = compact ? (narrow ? 30.0 : 36.0) : m.ring;
     final gap = compact ? (narrow ? 5.0 : 6.0) : 8.0;
@@ -278,25 +302,19 @@ class PlayerSeat extends StatelessWidget {
         // CSS's inset ring, so it is painted over and takes no room.
         child: CustomPaint(
           painter: active
-              ? OutsideShadows(
-                  radius: 16,
-                  shadows: [cssShadow(0, 0, 18, activeGlow)],
-                )
+              ? OutsideShadows(radius: 16, shadows: glowOf(info))
               : null,
           child: AnimatedContainer(
             duration: Motion.of(context).glow,
             padding: padding,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              // color-mix(in srgb, gold 16%, rgba(0,0,0,.3))
-              color: active
-                  ? mixSrgb(GameColors.gold, const Color(0x4D000000), .16)
-                  : fill,
+              color: active ? fillOf(info) : fill,
             ),
             foregroundDecoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: active ? GameColors.gold : edge,
+                color: active ? info.turn?.color ?? GameColors.gold : edge,
                 width: active ? 2 : 1.5,
                 strokeAlign: BorderSide.strokeAlignInside,
               ),

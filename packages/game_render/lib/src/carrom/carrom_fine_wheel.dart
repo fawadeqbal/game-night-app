@@ -65,7 +65,10 @@ class _CarromFineWheelState extends State<CarromFineWheel> {
               size: const Size(carromControl, double.infinity),
               painter: _WheelPainter(
                 _rolled,
-                ring: _finger == null ? null : GameColors.of(context).accent,
+                ring: _finger == null
+                    ? null
+                    : TurnTint.of(context)?.light ??
+                          GameColors.of(context).accent,
               ),
             ),
           ),

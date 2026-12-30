@@ -295,6 +295,17 @@ void main() {
     expect(onRoll(tester), isNotNull);
   });
 
+  for (final look in [Look.base, Look.small]) {
+    testWidgets('ten rolls leave the button in the middle (${look.name})', (
+      tester,
+    ) async {
+      await open(tester, _game(rolls: 10), look: look);
+      expect(tester.getCenter(roll).dx, closeTo(look.size.width / 2, .5));
+      // Five to a row.
+      expect(tester.getSize(find.byType(RollDots)), const Size(70, 25));
+    });
+  }
+
   testWidgets('a re-roll takes two taps', (tester) async {
     await open(tester, _game());
     expect(find.byType(RerollButton), findsNothing);

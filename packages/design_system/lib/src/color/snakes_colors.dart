@@ -141,11 +141,6 @@ abstract final class SnakesColors {
   static const tableEdge = Color(0x8C000000);
 
   static const pawnShadow = Color(0x9E0A0500);
-  static const pawnGlow = [
-    Color(0xBFFFF0BE),
-    Color(0x59FFD678),
-    Color(0x00FFD678),
-  ];
   static const badge = Color(0xFF1B120B);
   static const tagInk = Color(0xFF17120B);
   static const tagShadow = Color(0x59000000);

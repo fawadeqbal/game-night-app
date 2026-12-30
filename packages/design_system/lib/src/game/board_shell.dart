@@ -1,6 +1,7 @@
 import 'package:gn_design_system/src/board/felt.dart';
 import 'package:gn_design_system/src/color/board_palette.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/looks/table_look.dart';
 import 'package:gn_design_system/src/looks/table_look_painter.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
@@ -63,7 +64,8 @@ enum BoardShellKind {
 }
 
 /// A game table: a felt in a rim, with the web's inner shadow, dashed
-/// line and drop shadow. On your turn ([myTurn]) it gets an accent ring.
+/// line and drop shadow. It has the turn's edge, which shines on your turn
+/// ([myTurn]).
 /// Arcade's rim glows magenta.
 class BoardShell extends StatelessWidget {
   const BoardShell({
@@ -95,11 +97,11 @@ class BoardShell extends StatelessWidget {
         shadows: [
           cssShadow(0, kind.drop.$1, kind.drop.$2, _dropColor),
           if (arcade) cssShadow(0, 0, 18, arcadeGlow),
-          // `0 0 0 3px color-mix(in srgb, accent 60%, transparent)`. Arcade's
-          // own shadow rule wins over `.felt.myturn` on the web, so Arcade
-          // shows no ring; kept the same here.
-          if (myTurn && !arcade)
-            cssShadow(0, 0, 0, c.accent.withValues(alpha: .6), spread: 3),
+          ...TurnTint.edgeOf(
+            context,
+            // Arcade shows no edge without players, as on the web.
+            isMine: myTurn && (!arcade || TurnTint.of(context) != null),
+          ),
         ],
       ),
       child: switch (c.board.table) {

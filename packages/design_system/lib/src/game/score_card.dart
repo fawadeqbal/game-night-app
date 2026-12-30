@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 
@@ -27,6 +28,7 @@ class ScoreCard extends StatelessWidget {
     required this.share,
     this.parts = const [],
     this.isOnTurn = false,
+    this.turn,
     this.isWinner = false,
     super.key,
   });
@@ -43,6 +45,9 @@ class ScoreCard extends StatelessWidget {
   final double share;
   final List<(String, ScoreTone)> parts;
   final bool isOnTurn;
+
+  /// Of their pieces. The accent without one.
+  final TurnColor? turn;
   final bool isWinner;
 
   @override
@@ -61,11 +66,19 @@ class ScoreCard extends StatelessWidget {
             color: isWinner
                 ? GameColors.gold
                 : isOnTurn
-                ? c.accent
+                ? turn?.color ?? c.accent
                 : c.line,
           ),
           boxShadow: isOnTurn
-              ? [cssShadow(0, 6, 18, c.accent.withValues(alpha: .25))]
+              ? [
+                  cssShadow(
+                    0,
+                    6,
+                    18,
+                    (turn?.light ?? c.accent).withValues(alpha: .25),
+                  ),
+                  ...?turn?.along,
+                ]
               : null,
         ),
         child: Column(

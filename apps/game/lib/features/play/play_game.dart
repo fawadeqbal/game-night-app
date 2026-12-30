@@ -44,6 +44,10 @@ abstract interface class PlayGame {
 
   SeatNote seat(PlayTable table, RoomPlayer player, AppLocalizations words);
 
+  /// The colour of [player]'s pieces, which everything that says whose turn it
+  /// is has while they play.
+  TurnColor turnColor(PlayTable table, RoomPlayer player);
+
   /// The score that ends it. Null when the best score wins.
   int? goalOf(GameRules rules);
 
@@ -228,6 +232,18 @@ final class PlayTable {
   bool get isMyTurn => !isReplay && view.isTurnOf(userId);
   bool get canPlay => !isReplay && view.canPlay(userId);
   RoomPlayer? get onTurn => view.snapshot.turnPlayer;
+
+  /// Whose dice lie on the table and whose colours it wears: of who made the
+  /// move that is shown, and from the moment that is done of who is on turn.
+  /// Once the game is over it is who played last.
+  RoomPlayer? get playing {
+    final last = view.last;
+    if (last == null || (!view.isShowing && onTurn != null)) return onTurn;
+    return view.snapshot.players
+            .where((player) => player.userId == last.userId)
+            .firstOrNull ??
+        onTurn;
+  }
 
   /// The words can say "you".
   bool get isYou => !isShared && view.isTurnOf(userId);
