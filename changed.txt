@@ -1,0 +1,1 @@
+?? apps/game/test/features/play/goldens/pic_stop.png
