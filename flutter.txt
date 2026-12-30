@@ -1,0 +1,4 @@
+12-30 11:13:16.961  4437  4437 W flutter-worker-: type=1400 audit(0.0:25): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=401 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=dev.fawadiqbal.game_night
+12-30 11:13:17.312  4437  4552 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-30 11:13:27.118  4437  4437 D FlutterWebRTCPlugin: Stopping the audio manager...
+12-30 11:13:27.319  4437  4878 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
