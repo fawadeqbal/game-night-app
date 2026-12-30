@@ -10,7 +10,7 @@ import 'package:gn_design_system/src/widgets/currency_icons.dart';
 import 'package:gn_design_system/src/widgets/pressable.dart';
 
 /// `.rerb2`: throws the last roll away and rolls again, for a price. It sits
-/// on the shoulder of the Roll button and asks for a second tap.
+/// beside what there is to roll for and asks for a second tap.
 class RerollButton extends StatefulWidget {
   const RerollButton({
     required this.label,
@@ -30,7 +30,10 @@ class RerollButton extends StatefulWidget {
   final bool isTicket;
   final VoidCallback onConfirmed;
 
-  static const double size = 44;
+  static const double height = 32;
+
+  /// The same at any price.
+  static const double width = 76;
   static const wait = Duration(seconds: 4);
 
   @override
@@ -64,51 +67,48 @@ class _RerollButtonState extends State<RerollButton> {
 
   @override
   Widget build(BuildContext context) {
-    final shade = GameColors.of(context).shade;
     final ink = _isArmed ? GameColors.goldInk : _ink;
     return Semantics(
       liveRegion: _isArmed,
       child: Pressable(
         label: _isArmed ? widget.confirmLabel : widget.label,
         onTap: _onTap,
-        builder: (context, {required pressed}) => SizedBox.square(
-          dimension: HitTarget.button,
-          child: Center(
-            child: Transform.scale(
-              scale: pressed ? .92 : 1,
-              child: Container(
-                width: RerollButton.size,
-                height: RerollButton.size,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: _isArmed
-                        ? const [GameColors.gold, GameColors.gold]
-                        : const [_light, _deep],
-                  ),
-                  boxShadow: [
-                    cssShadow(0, 4, 10, const Color(0x66000000)),
-                    cssShadow(0, 0, 0, shade, spread: 3),
-                  ],
+        // It can be touched a little over what is drawn.
+        builder: (context, {required pressed}) => Container(
+          width: RerollButton.width,
+          height: HitTarget.button,
+          alignment: Alignment.bottomCenter,
+          child: Transform.scale(
+            scale: pressed ? .94 : 1,
+            child: Container(
+              height: RerollButton.height,
+              padding: const EdgeInsets.symmetric(horizontal: Space.x8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(RerollButton.height / 2),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: _isArmed
+                      ? const [GameColors.gold, GameColors.gold]
+                      : const [_light, _deep],
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    GameIcon(GameIcons.playRedo, size: 17, color: ink),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: 1,
-                      children: [
-                        if (widget.isTicket)
-                          Text('×', style: _price(ink))
-                        else
-                          const GemIcon(size: 11),
-                        Text('${widget.price}', style: _price(ink)),
-                      ],
-                    ),
-                  ],
+                boxShadow: [cssShadow(0, 4, 10, const Color(0x66000000))],
+              ),
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    spacing: 3,
+                    children: [
+                      GameIcon(GameIcons.playRedo, size: 17, color: ink),
+                      const SizedBox(width: 2),
+                      if (widget.isTicket)
+                        Text('×', style: _price(ink))
+                      else
+                        const GemIcon(size: 14),
+                      Text('${widget.price}', style: _price(ink)),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -118,9 +118,9 @@ class _RerollButtonState extends State<RerollButton> {
     );
   }
 
-  // Inside a fixed circle, so it doesn't grow with the text.
+  // Inside a button of one height, so it doesn't grow with the text.
   static TextStyle _price(Color ink) => GameType.body(
-    FontSizes.caption,
+    FontSizes.body,
     weight: GameFonts.black,
     height: 1.1,
   ).copyWith(color: ink);

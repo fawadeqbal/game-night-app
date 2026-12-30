@@ -52,38 +52,30 @@ Widget turnUseCase(BuildContext context) => OnFelt(
 /// The button that rolls, with time running round it and a re-roll.
 Widget rollControlUseCase(BuildContext context) => OnFelt(
   children: [
-    for (final (clock, isTicket) in const [
-      (
-        Countdown(left: Duration(seconds: 11), whole: _turn, isRunning: false),
-        false,
-      ),
-      (
-        Countdown(left: Duration(seconds: 4), whole: _turn, isRunning: false),
-        true,
-      ),
-    ])
-      Padding(
-        padding: const EdgeInsets.all(Space.x14),
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            TurnClockEdge(
-              clock: clock,
-              child: RollButton(onPressed: () {}),
-            ),
-            PositionedDirectional(
-              end: -Space.x22,
-              top: -Space.x18,
-              child: RerollButton(
-                label: 'Re-roll for 5 gems',
-                confirmLabel: 'Tap again to re-roll',
-                price: isTicket ? 2 : 5,
-                isTicket: isTicket,
-                onConfirmed: () {},
-              ),
-            ),
-          ],
+    Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: Space.x18,
+      children: [
+        for (final isTicket in const [false, true])
+          RerollButton(
+            label: 'Re-roll for 5 gems',
+            confirmLabel: 'Tap again to re-roll',
+            price: isTicket ? 2 : 5,
+            isTicket: isTicket,
+            onConfirmed: () {},
+          ),
+      ],
+    ),
+    for (final seconds in const [11, 4])
+      TurnClockEdge(
+        clock: Countdown(
+          left: Duration(seconds: seconds),
+          whole: _turn,
+          isRunning: false,
         ),
+        radius: RollButton.radius,
+        foot: RollButton.foot,
+        child: RollButton(onPressed: () {}),
       ),
   ],
 );

@@ -9,7 +9,7 @@ import 'package:gn_design_system/src/widgets/moving_paint.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `.ring`: the avatar in a conic progress ring (3 px padding), with the
-/// active halo, the finished tick and any game marker.
+/// active halo. Nothing lies over it.
 class SeatRing extends StatefulWidget {
   const SeatRing({required this.info, required this.size, super.key});
 
@@ -17,7 +17,6 @@ class SeatRing extends StatefulWidget {
   final double size;
 
   static const track = Color(0x2EFFFFFF);
-  static const tickEdge = Color(0xFF7D1426);
 
   @override
   State<SeatRing> createState() => _SeatRingState();
@@ -122,32 +121,42 @@ class _SeatRingState extends State<SeatRing>
             )
           else
             ring,
-          if (info.marker != null)
-            Positioned(left: -2, bottom: -2, child: info.marker!),
-          if (info.state == SeatState.done)
-            Positioned(right: -2, bottom: -2, child: _Tick(c)),
         ],
       ),
     );
   }
 }
 
-/// `.ck`: a 20 px accent tick with a dark edge.
+/// What goes with a player's second line: the piece they play with, or
+/// `.ck`, a tick when they are finished.
+class SeatMark extends StatelessWidget {
+  const SeatMark(this.info, {required this.size, super.key});
+
+  final SeatInfo info;
+  final double size;
+
+  static bool isIn(SeatInfo info) =>
+      info.marker != null || info.state == SeatState.done;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: FittedBox(
+      child: info.state == SeatState.done
+          ? _Tick(GameColors.of(context))
+          : info.marker,
+    ),
+  );
+}
+
 class _Tick extends StatelessWidget {
   const _Tick(this.c);
 
   final GameColors c;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: 20,
-    height: 20,
-    alignment: Alignment.center,
-    decoration: BoxDecoration(
-      color: c.accent,
-      shape: BoxShape.circle,
-      boxShadow: [cssShadow(0, 0, 0, SeatRing.tickEdge, spread: 2)],
-    ),
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(color: c.accent, shape: BoxShape.circle),
     // Drawn, not a ✓ glyph: Nunito has none, and a fallback font would
     // differ per device.
     child: CustomPaint(

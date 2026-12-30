@@ -199,8 +199,11 @@ void main() {
           reference:
               'test/fixtures/components/${name}__${board.name}_${mode.name}.png',
         );
-        expect(diff.over, lessThan(.025), reason: '$diff');
-        expect(diff.mean, lessThan(4), reason: '$diff');
+        // On the players' cards the piece is beside the score here, and on the
+        // web it lies over the ring.
+        final isOwn = name.startsWith('strip_');
+        expect(diff.over, lessThan(isOwn ? .032 : .025), reason: '$diff');
+        expect(diff.mean, lessThan(isOwn ? 4.5 : 4), reason: '$diff');
       });
     }
   }

@@ -287,8 +287,10 @@ class _HudPlaces extends MultiChildLayoutDelegate {
   @override
   void performLayout(Size size) {
     final Size(:width, :height) = size;
-    Size lay(_HudPlace id, double most) =>
-        layoutChild(id, BoxConstraints.loose(Size(math.max(0, most), height)));
+    Size lay(_HudPlace id, double most, {double over = 0}) => layoutChild(
+      id,
+      BoxConstraints.loose(Size(math.max(0, most), height + 2 * over)),
+    );
     void put(_HudPlace id, Size child, double at) => positionChild(
       id,
       Offset(
@@ -299,7 +301,11 @@ class _HudPlaces extends MultiChildLayoutDelegate {
     final right = lay(_HudPlace.right, width);
     final rightAt = width + overhang - right.width;
     final end = right.width > 0 ? rightAt - _gap : width;
-    final center = lay(_HudPlace.center, end - _leastLeft - _gap);
+    final center = lay(
+      _HudPlace.center,
+      end - _leastLeft - _gap,
+      over: FrameMetrics.hudOver,
+    );
     final at = math.min((width - center.width) / 2, end - center.width);
     final left = lay(_HudPlace.left, at - _gap);
     put(_HudPlace.left, left, 0);

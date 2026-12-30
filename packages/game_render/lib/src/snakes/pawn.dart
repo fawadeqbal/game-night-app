@@ -125,23 +125,19 @@ class PawnPainter extends CustomPainter {
 /// The same pawn, flat, on its player's card: a dark coin in the pawn's
 /// colour. Your own has a white edge.
 class PawnBadge extends StatelessWidget {
-  const PawnBadge(this.color, {this.isMine = false, super.key});
+  const PawnBadge(this.color, {super.key});
 
   final Color color;
-  final bool isMine;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    size: Size.square(isMine ? 22 : 20),
-    painter: _BadgePainter(color, isMine: isMine),
-  );
+  Widget build(BuildContext context) =>
+      CustomPaint(size: const Size.square(24), painter: _BadgePainter(color));
 }
 
 class _BadgePainter extends CustomPainter {
-  const _BadgePainter(this.color, {required this.isMine});
+  const _BadgePainter(this.color);
 
   final Color color;
-  final bool isMine;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -149,9 +145,8 @@ class _BadgePainter extends CustomPainter {
     final radius = size.width / 2;
     void disc(double radius, Color color) =>
         canvas.drawCircle(middle, radius, Paint()..color = color);
-    if (isMine) disc(radius + 4, color);
-    disc(radius + 2, isMine ? SnakesColors.light : color);
-    disc(radius, SnakesColors.badge);
+    disc(radius, color);
+    disc(radius - 2, SnakesColors.badge);
     const height = 17.0;
     const scale = height / 60;
     canvas
@@ -168,6 +163,5 @@ class _BadgePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_BadgePainter old) =>
-      old.color != color || old.isMine != isMine;
+  bool shouldRepaint(_BadgePainter old) => old.color != color;
 }

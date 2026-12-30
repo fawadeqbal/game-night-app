@@ -202,6 +202,9 @@ final class PlayTable {
   /// What is left of the turn. Null without a limit.
   final ValueListenable<Countdown?> clock;
 
+  /// Turns have a limit, also while no time runs.
+  bool get isTimed => !identical(clock, noClock) && view.room.rules.timer > 0;
+
   /// Plays a move of the player on turn.
   final void Function([Object? move]) onPlay;
 
