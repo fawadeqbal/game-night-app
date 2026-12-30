@@ -1,0 +1,26 @@
+248:::group::❌ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/picture_test.dart: picture (failed)
+249-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+250-The following StateError was thrown running a test:
+251-Bad state: No element
+252-
+253-When the exception was thrown, this was the stack:
+254-#0      Iterable.last (dart:core/iterable.dart:679:7)
+255-#1      _LastFinderMixin.filter (package:flutter_test/src/finders.dart:1410:28)
+256-#3      Iterable.isEmpty (dart:core/iterable.dart:560:33)
+257-#4      MatchesGoldenFile.matchAsync (package:flutter_test/src/_matchers_io.dart:94:20)
+258-#5      _expect (package:matcher/src/expect/expect.dart:137:26)
+259-#6      expectLater (package:matcher/src/expect/expect.dart:91:7)
+260-#7      expectLater (package:flutter_test/src/widget_tester.dart:507:8)
+261-#8      main.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/picture_test.dart:151:11)
+262-<asynchronous suspension>
+263-#9      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+264-<asynchronous suspension>
+265-#10     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+266-<asynchronous suspension>
+267-<asynchronous suspension>
+268-(elided 2 frames from dart:async-patch and package:stack_trace)
+269-
+270-The test description was:
+271-  picture
+272-════════════════════════════════════════════════════════════════════════════════════════════════════
+273-Test failed. See exception logs above.
