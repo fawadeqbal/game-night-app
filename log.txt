@@ -1,0 +1,23 @@
++ cd /tmp/drive
++ timeout 400 node timers.mjs /tmp/out
+kat Failed to load resource: the server responded with a status of 404 (Not Found)
+ludo Failed to load resource: the server responded with a status of 404 (Not Found)
+snakes Failed to load resource: the server responded with a status of 404 (Not Found)
+double Failed to load resource: the server responded with a status of 404 (Not Found)
+file:///tmp/drive/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:108
+    #error = new ProtocolError();
+             ^
+
+ProtocolError: Page.captureScreenshot timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.
+    at <instance_members_initializer> (file:///tmp/drive/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:108:14)
+    at new Callback (file:///tmp/drive/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:112:16)
+    at CallbackRegistry.create (file:///tmp/drive/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:27:26)
+    at Connection._rawSend (file:///tmp/drive/node_modules/puppeteer-core/lib/puppeteer/cdp/Connection.js:131:26)
+    at CdpCDPSession.send (file:///tmp/drive/node_modules/puppeteer-core/lib/puppeteer/cdp/CdpSession.js:72:14)
+    at CdpPage._screenshot (file:///tmp/drive/node_modules/puppeteer-core/lib/puppeteer/cdp/Page.js:1091:62)
+    at CdpPage.screenshot (file:///tmp/drive/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:1154:37)
+    at async file:///tmp/drive/timers.mjs:11:3
+    at async Promise.all (index 0)
+    at async file:///tmp/drive/timers.mjs:6:34
+
+Node.js v24.24.0
