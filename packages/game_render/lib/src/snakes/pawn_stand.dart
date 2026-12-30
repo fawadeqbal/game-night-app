@@ -118,6 +118,7 @@ class _Pawn extends StatelessWidget {
           Positioned.fill(
             child: CustomPaint(
               painter: _GroundPainter(
+                pawn: pawn.color,
                 color: pawn.isMine ? pawn.color : null,
                 isLit: pawn.isOnTurn,
                 lift: lift,
@@ -172,11 +173,15 @@ class _Pawn extends StatelessWidget {
 /// when it hops.
 class _GroundPainter extends CustomPainter {
   const _GroundPainter({
+    required this.pawn,
     required this.color,
     required this.isLit,
     required this.lift,
     required this.beat,
   });
+
+  /// Its light on its player's turn.
+  final Color pawn;
 
   /// Of the ring. Null without one.
   final Color? color;
@@ -213,7 +218,11 @@ class _GroundPainter extends CustomPainter {
           width: foot.width * 1.5,
           height: foot.height * 1.5,
         ),
-        SnakesColors.pawnGlow,
+        [
+          Color.lerp(pawn, SnakesColors.light, .5)!.withValues(alpha: .75),
+          pawn.withValues(alpha: .45),
+          pawn.withValues(alpha: 0),
+        ],
         const [0, .55, 1],
       );
     } else {
@@ -276,6 +285,7 @@ class _GroundPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_GroundPainter old) =>
+      old.pawn != pawn ||
       old.color != color ||
       old.isLit != isLit ||
       old.lift != lift ||

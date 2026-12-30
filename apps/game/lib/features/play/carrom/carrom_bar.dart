@@ -71,7 +71,10 @@ class CarromCenter extends ConsumerWidget {
   final PlayTable table;
 
   static const double _widest = 220;
-  static const double _hintBelow = 7;
+  static const double _hintBelow = 10;
+
+  /// Keeps the clock off the hint.
+  static const double _clockInset = 9;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -128,8 +131,12 @@ class CarromCenter extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: _hintBelow),
             child: ValueListenableBuilder(
               valueListenable: table.clock,
-              builder: (context, clock, child) =>
-                  TurnClockEdge(clock: clock, radius: 24, child: child!),
+              builder: (context, clock, child) => TurnClockEdge(
+                clock: clock,
+                radius: 24 - _clockInset,
+                inset: _clockInset,
+                child: child!,
+              ),
               child: IgnorePointer(
                 ignoring: !table.canPlay,
                 child: CarromRail(

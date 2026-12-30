@@ -95,8 +95,8 @@ class _CarromBoardViewState extends State<CarromBoardView> {
 
   @override
   Widget build(BuildContext context) {
-    final c = GameColors.of(context);
-    final look = c.board.table;
+    final look = GameColors.of(context).board.table;
+    final edge = TurnTint.edgeOf(context, isMine: widget.isMyTurn);
     final radius = (MediaQuery.sizeOf(context).shortestSide * .03).clamp(
       14.0,
       22.0,
@@ -123,10 +123,8 @@ class _CarromBoardViewState extends State<CarromBoardView> {
               shadows: [
                 cssShadow(0, 26, 44, CarromColors.boardDrop),
                 cssShadow(0, 8, 14, CarromColors.boardNear),
-                if (widget.isMyTurn)
-                  cssShadow(0, 0, 0, c.accent.withValues(alpha: .65), spread: 3)
-                else
-                  cssShadow(0, 2, 0, CarromColors.boardFoot),
+                if (edge.isEmpty) cssShadow(0, 2, 0, CarromColors.boardFoot),
+                ...edge,
               ],
             ),
             child: Stack(
@@ -143,7 +141,11 @@ class _CarromBoardViewState extends State<CarromBoardView> {
                 ),
                 RepaintBoundary(
                   child: CustomPaint(
-                    painter: _PlayPainter(widget, look?.strikerArt),
+                    painter: _PlayPainter(
+                      widget,
+                      look?.strikerArt,
+                      band: TurnTint.of(context),
+                    ),
                   ),
                 ),
               ],
@@ -161,8 +163,16 @@ class _CarromBoardViewState extends State<CarromBoardView> {
 
 /// Everything that moves: pieces, striker and the line of the shot.
 class _PlayPainter extends CustomPainter {
-  _PlayPainter(this.view, this.striker)
-    : super(repaint: Listenable.merge([view.showing?.time, striker]));
+  _PlayPainter(this.view, this.striker, {TurnColor? band})
+    : band = switch (band) {
+        TurnColor.white => CarromColors.white.edge,
+        final turn? => turn.color,
+        null => CarromColors.teams[view.team],
+      },
+      super(repaint: Listenable.merge([view.showing?.time, striker]));
+
+  /// On the striker, for the pieces of who shoots.
+  final Color band;
 
   final CarromBoardView view;
 
@@ -206,7 +216,7 @@ class _PlayPainter extends CustomPainter {
       paintCarromStriker(
         canvas,
         at: _seen(striker.x, striker.y),
-        band: CarromColors.teams[view.team],
+        band: band,
         part: striker.part,
         picture: this.striker?.image,
       );
@@ -238,6 +248,7 @@ class _PlayPainter extends CustomPainter {
   @override
   bool shouldRepaint(_PlayPainter old) =>
       old.striker != striker ||
+      old.band != band ||
       old.view.pose != view.pose ||
       old.view.aimReach != view.aimReach ||
       old.view.pieces != view.pieces ||

@@ -79,9 +79,10 @@ void main() {
   group('on every phone', () {
     for (final look in Look.values) {
       for (final (game, name, played, within) in [
-        (GameKind.doubleSix, 'double-six', 4, .1),
-        (GameKind.snakes, 'snakes', 9, .1),
-        (GameKind.kat, 'kat', 10, .1),
+        // Dice, edges and cards wear the players' colours, unlike the web's.
+        (GameKind.doubleSix, 'double-six', 4, .16),
+        (GameKind.snakes, 'snakes', 9, .16),
+        (GameKind.kat, 'kat', 10, .16),
         // Its controls stand beside the board, so the board is smaller.
         (GameKind.carrom, 'carrom', 5, .28),
       ]) {
@@ -96,7 +97,7 @@ void main() {
         await open(tester, webGame(GameKind.doubleSix), look: look);
         await watchAll(tester, ReplayEnd);
         await wait(tester, 2500);
-        await look.check(tester, 'replay/over', within: .1);
+        await look.check(tester, 'replay/over', within: .16);
       });
 
       testWidgets('a clip (${look.name})', (tester) async {
@@ -113,10 +114,10 @@ void main() {
         await wait(tester, 1500);
         expect(find.byType(CountdownCover), findsNothing);
         await wait(tester, 2600);
-        await look.check(tester, 'replay/clip-playing', within: .15);
+        await look.check(tester, 'replay/clip-playing', within: .2);
         await watchAll(tester, ClipDone);
         await wait(tester, 600);
-        await look.check(tester, 'replay/clip-done', within: .15);
+        await look.check(tester, 'replay/clip-done', within: .2);
       });
 
       testWidgets('nothing to play back (${look.name})', (tester) async {

@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/features/play/ludo/ludo_game.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_seats.dart';
@@ -66,7 +65,6 @@ class LudoCorners extends ConsumerWidget {
         player,
         words,
         gap: const LudoGame().backdropColor(GameColors.of(context)),
-        color: PlayerAvatar.seatColor(corner),
         hasMarker: false,
       ),
       home: seat.home,

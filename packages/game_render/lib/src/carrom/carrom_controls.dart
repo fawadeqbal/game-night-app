@@ -43,7 +43,11 @@ class CarromKnob extends StatelessWidget {
       ),
       border: ring == 0
           ? null
-          : Border.all(color: GameColors.of(context).accent, width: ring),
+          : Border.all(
+              color:
+                  TurnTint.of(context)?.color ?? GameColors.of(context).accent,
+              width: ring,
+            ),
       boxShadow: [cssShadow(0, 3, 6, CarromColors.knobDrop)],
     ),
     child: child,

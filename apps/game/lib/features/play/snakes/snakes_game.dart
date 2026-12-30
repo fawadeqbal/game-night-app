@@ -11,7 +11,7 @@ import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/rules_words.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart'
-    show GameColors, PlayerStrip, RuleStep, ScoreTone, SeatInfo;
+    show GameColors, PlayerStrip, RuleStep, ScoreTone, SeatInfo, TurnColor;
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:gn_game_render/gn_game_render.dart';
@@ -21,6 +21,9 @@ final class SnakesGame implements PlayGame {
   const SnakesGame();
 
   static const _engine = SnakesEngine();
+
+  /// From this many players, a card has room for the number only.
+  static const _short = 4;
 
   static SnakesState stateOf(PlayTable table) =>
       _engine.read(table.view.snapshot);
@@ -57,7 +60,9 @@ final class SnakesGame implements PlayGame {
     final place = seat?.place;
     return (
       line: place == null
-          ? words.squareOf(square)
+          ? table.view.snapshot.players.length < _short || square == 0
+                ? words.squareOf(square)
+                : '$square'
           : words.resultPlace(words.place(place)),
       progress: square / SnakesBoard.goal,
       look: player.seat == state.turn
@@ -73,6 +78,10 @@ final class SnakesGame implements PlayGame {
       ),
     );
   }
+
+  @override
+  TurnColor turnColor(PlayTable table, RoomPlayer player) =>
+      TurnColor(PlayerAvatar.seatColor(player.seat));
 
   @override
   int? goalOf(GameRules rules) => SnakesBoard.goal;

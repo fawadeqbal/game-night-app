@@ -18,6 +18,7 @@ class LudoBoardView extends StatelessWidget {
     required this.state,
     required this.labelOf,
     this.showing,
+    this.isMyTurn = false,
     this.onTap,
     super.key,
   });
@@ -30,11 +31,15 @@ class LudoBoardView extends StatelessWidget {
 
   static const _beat = Duration(milliseconds: 1300);
 
+  /// How round the frame in the picture is.
+  static const _corner = 5.0;
+
   final LudoLook look;
 
   /// While a move is shown, the game before it.
   final LudoState state;
   final LudoShowing? showing;
+  final bool isMyTurn;
 
   /// Chooses a piece of [LudoState.mover]. Null when taps do nothing.
   final ValueChanged<int>? onTap;
@@ -127,6 +132,14 @@ class LudoBoardView extends StatelessWidget {
             children: [
               RepaintBoundary(
                 child: CustomPaint(painter: LudoBoardPainter(look)),
+              ),
+              IgnorePointer(
+                child: CustomPaint(
+                  painter: OutsideShadows(
+                    radius: _corner,
+                    shadows: TurnTint.edgeOf(context, isMine: isMyTurn),
+                  ),
+                ),
               ),
               if (canTap)
                 Looping(period: _beat, builder: (context, turn) => pieces(turn))

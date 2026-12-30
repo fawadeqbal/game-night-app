@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:game_night/app/player_avatar.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/features/play/play_game.dart';
+import 'package:game_night/features/play/play_seats.dart';
 import 'package:game_night/features/play/play_view.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:game_night/l10n/rules_words.dart';
@@ -67,7 +68,7 @@ class _ScoresSheet extends ConsumerWidget {
               avatar: PlayerAvatar(
                 userId: player.userId,
                 name: player.name,
-                seat: player.seat,
+                color: faceColorOf(game.turnColor(table, player), player),
               ),
               name: table.isMe(player)
                   ? words.nameYou(player.name)
@@ -77,6 +78,7 @@ class _ScoresSheet extends ConsumerWidget {
               share: score / full,
               parts: parts,
               isOnTurn: view.isTurnOf(player.userId),
+              turn: game.turnColor(table, player),
             ),
         ],
       ),

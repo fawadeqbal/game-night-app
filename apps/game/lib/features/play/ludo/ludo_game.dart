@@ -68,6 +68,11 @@ final class LudoGame implements PlayGame {
   }
 
   @override
+  TurnColor turnColor(PlayTable table, RoomPlayer player) => TurnColor(
+    LudoColors.corners[stateOf(table).at(player.seat)?.corner ?? 0],
+  );
+
+  @override
   int? goalOf(GameRules rules) {
     final LudoRules(:pieces, :teams) = rules as LudoRules;
     return teams ? 2 * pieces : pieces;
@@ -203,6 +208,10 @@ final class LudoGame implements PlayGame {
       image: info.image,
       isTalking: info.isTalking,
       gap: info.gap,
+      turn:
+          (both.where((one) => one.state == SeatState.active).firstOrNull ??
+                  info)
+              .turn,
       me: isMine,
       line: words.ludoHomeShort('$pieces', '$home'),
       state: isActive && partner != null ? SeatState.active : SeatState.waiting,

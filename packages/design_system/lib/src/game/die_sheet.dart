@@ -15,7 +15,8 @@ final class DieSheet {
   /// Kept: both players' dice, plain and shining, square and round, in two
   /// sizes.
   static const _most = 16;
-  static final _kept = <(DiceSkin, bool, bool, double, int, bool?), DieSheet>{};
+  static final _kept =
+      <(DiceSkin, Color?, bool, bool, double, int, bool?), DieSheet>{};
 
   /// Clear space round a face, so that its edge stays smooth when it is turned.
   static const _margin = 2.0;
@@ -28,17 +29,18 @@ final class DieSheet {
   /// For a die of [size] on a screen with [sharpness] pixels to the point.
   static DieSheet of(
     DiceSkin skin, {
+    required Color? tint,
     required bool lucky,
     required bool isSquare,
     required double size,
     required double sharpness,
   }) {
     final side = (size * sharpness).ceil();
-    final key = (skin, lucky, isSquare, size, side, skin.art?.isLoaded);
+    final key = (skin, tint, lucky, isSquare, size, side, skin.art?.isLoaded);
     // Taken out and put back: the one that wasn't used for longest is first.
     final sheet =
         _kept.remove(key) ??
-        _paint(skin, size, side, lucky: lucky, isSquare: isSquare);
+        _paint(skin, size, side, tint: tint, lucky: lucky, isSquare: isSquare);
     _kept[key] = sheet;
     if (_kept.length > _most) {
       _kept.remove(_kept.keys.first)!._dispose();
@@ -55,6 +57,7 @@ final class DieSheet {
     DiceSkin skin,
     double size,
     int side, {
+    required Color? tint,
     required bool lucky,
     required bool isSquare,
   }) {
@@ -70,6 +73,7 @@ final class DieSheet {
         lucky: lucky,
         isSquare: isSquare,
         skin: skin,
+        tint: tint,
       ).paint(canvas, Size.square(size));
       canvas
         ..restore()

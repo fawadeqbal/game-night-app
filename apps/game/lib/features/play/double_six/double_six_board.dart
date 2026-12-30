@@ -142,11 +142,7 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
                                 isRolling: view.isThrowing,
                                 skin: ref.watch(
                                   playerDiceProvider(
-                                    (view.isThrowing
-                                            ? null
-                                            : view.last?.userId) ??
-                                        _table.onTurn?.userId ??
-                                        '',
+                                    _table.playing?.userId ?? '',
                                   ),
                                 ),
                                 isLit:

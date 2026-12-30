@@ -8,22 +8,23 @@ import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 
-/// [player] as their card shows them. [gap] is what is behind the card, and
-/// [color] theirs when the game doesn't go by seats.
+/// [player] as their card shows them. [gap] is what is behind the card.
 SeatInfo seatInfoOf(
   WidgetRef ref,
   PlayTable table,
   RoomPlayer player,
   AppLocalizations words, {
   required Color gap,
-  Color? color,
   bool hasMarker = true,
 }) {
-  final note = playGames[table.view.room.game]!.seat(table, player, words);
+  final game = playGames[table.view.room.game]!;
+  final note = game.seat(table, player, words);
+  final turn = game.turnColor(table, player);
   return SeatInfo(
     name: table.isMe(player) ? words.you : player.name,
     initialOf: player.name,
-    color: color ?? PlayerAvatar.seatColor(player.seat),
+    color: faceColorOf(turn, player),
+    turn: turn,
     image: ref.watch(playerPhotoProvider(player.userId)),
     isTalking: ref.watch(
       talkingProvider.select((talking) => talking.contains(player.userId)),
@@ -41,3 +42,8 @@ SeatInfo seatInfoOf(
     },
   );
 }
+
+/// Behind their initial: the colour of their pieces, so nobody has to learn
+/// two. Black and white would make everyone look the same.
+Color faceColorOf(TurnColor turn, RoomPlayer player) =>
+    turn.isPlain ? PlayerAvatar.seatColor(player.seat) : turn.color;

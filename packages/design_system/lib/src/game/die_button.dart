@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/die.dart';
+import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/widgets/looping.dart';
@@ -42,6 +43,8 @@ class DieButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isLive = onPressed != null;
+    final turn = TurnTint.of(context);
+    final glow = turn?.light ?? GameColors.gold;
     final well = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(size * .28),
@@ -50,7 +53,10 @@ class DieButton extends StatelessWidget {
           radius: .8,
           colors: _fill,
         ),
-        border: Border.all(color: _edge, width: 2),
+        border: Border.all(
+          color: turn?.light.withValues(alpha: .6) ?? _edge,
+          width: 2,
+        ),
       ),
       child: SizedBox.square(
         dimension: size,
@@ -63,6 +69,7 @@ class DieButton extends StatelessWidget {
             isLit: false,
             shadow: const (10, 8),
             skin: skin,
+            tint: turn?.color,
           ),
         ),
       ),
@@ -93,7 +100,7 @@ class DieButton extends StatelessWidget {
                               0,
                               0,
                               18 + 10 * t,
-                              GameColors.gold.withValues(alpha: .35 + .3 * t),
+                              glow.withValues(alpha: .35 + .3 * t),
                               spread: 4 * t,
                             ),
                           ],

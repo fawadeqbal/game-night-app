@@ -17,7 +17,6 @@ class SeatRing extends StatefulWidget {
   final double size;
 
   static const track = Color(0x2EFFFFFF);
-  static const halo = Color(0xD9FFC94D);
   static const tickEdge = Color(0xFF7D1426);
 
   @override
@@ -75,12 +74,7 @@ class _SeatRingState extends State<SeatRing>
         shape: BoxShape.circle,
         // conic-gradient(colour p%, rgba(255,255,255,.18) 0), from the top.
         gradient: SweepGradient(
-          colors: [
-            info.ringColor,
-            info.ringColor,
-            SeatRing.track,
-            SeatRing.track,
-          ],
+          colors: [info.light, info.light, SeatRing.track, SeatRing.track],
           stops: [0, p, p, 1],
           transform: const GradientRotation(-math.pi / 2),
         ),
@@ -101,7 +95,7 @@ class _SeatRingState extends State<SeatRing>
         clipBehavior: Clip.none,
         children: [
           if (_active)
-            // `0 0 12px 3px rgba(255,201,77,.85)`, breathing (50% opacity 1).
+            // `0 0 12px 3px colour 85%`, breathing (50% opacity 1).
             MovingPaint(
               animation: _halo,
               child: ring,
@@ -119,7 +113,7 @@ class _SeatRingState extends State<SeatRing>
                             0,
                             0,
                             12,
-                            SeatRing.halo.withValues(alpha: .85 * t),
+                            info.light.withValues(alpha: .85 * t),
                             spread: 3,
                           ),
                         ],

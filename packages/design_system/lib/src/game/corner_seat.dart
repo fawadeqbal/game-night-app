@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/ludo_colors.dart';
-import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/game/player_seat.dart';
 import 'package:gn_design_system/src/game/seat_ring.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
@@ -94,7 +93,7 @@ class CornerSeat extends StatelessWidget {
           painter: isActive
               ? OutsideShadows(
                   radius: height / 2,
-                  shadows: [cssShadow(0, 0, 18, PlayerSeat.activeGlow)],
+                  shadows: PlayerSeat.glowOf(info),
                 )
               : null,
           child: AnimatedContainer(
@@ -106,14 +105,14 @@ class CornerSeat extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(height / 2),
-              color: isActive
-                  ? mixSrgb(GameColors.gold, const Color(0x4D000000), .16)
-                  : PlayerSeat.fill,
+              color: isActive ? PlayerSeat.fillOf(info) : PlayerSeat.fill,
             ),
             foregroundDecoration: BoxDecoration(
               borderRadius: BorderRadius.circular(height / 2),
               border: Border.all(
-                color: isActive ? GameColors.gold : PlayerSeat.edge,
+                color: isActive
+                    ? info.turn?.color ?? GameColors.gold
+                    : PlayerSeat.edge,
                 width: isActive ? 2 : 1.5,
               ),
             ),

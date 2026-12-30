@@ -4,6 +4,7 @@ import 'dart:ui' show PathMetric;
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/countdown.dart';
+import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -50,7 +51,9 @@ class TurnClockPill extends StatelessWidget {
           CountdownRing(
             clock,
             size: isNarrow ? 24 : 28,
-            color: isLow ? GameColors.onFelt : c.accent,
+            color: isLow
+                ? GameColors.onFelt
+                : TurnTint.of(context)?.light ?? c.accent,
             track: isLow ? _hurryTrack : _track,
           ),
           Text(
@@ -95,6 +98,7 @@ class TurnClockEdge extends StatelessWidget {
     required this.clock,
     required this.child,
     this.radius = 18,
+    this.inset = 0,
     super.key,
   });
 
@@ -105,19 +109,25 @@ class TurnClockEdge extends StatelessWidget {
   /// Of [child]'s corners.
   final double radius;
 
+  /// How much lower than [child] the line is at the top and at the bottom,
+  /// for a child that is drawn smaller than it can be touched.
+  final double inset;
+
   static const _shake = Duration(milliseconds: 500);
 
   @override
   Widget build(BuildContext context) {
     final clock = this.clock;
     final isLow = clock != null && clock.isLow;
-    final color = GameColors.of(context).accent;
+    final turn = TurnTint.of(context);
     return Stack(
       clipBehavior: Clip.none,
       children: [
         if (clock != null)
           Positioned.fill(
             key: const ValueKey('edge'),
+            top: inset,
+            bottom: inset,
             child: RunDown(
               clock,
               builder: (context, share) => CustomPaint(
@@ -125,7 +135,8 @@ class TurnClockEdge extends StatelessWidget {
                   share: share,
                   whole: clock.whole,
                   radius: radius + _EdgePainter._out,
-                  color: color,
+                  color: turn?.color ?? GameColors.of(context).accent,
+                  rim: turn?.rim,
                 ),
               ),
             ),
@@ -159,22 +170,32 @@ class _EdgePainter extends CustomPainter {
     required this.whole,
     required this.color,
     required this.radius,
+    this.rim,
   }) : super(repaint: share);
 
   final Animation<double> share;
   final Duration whole;
   final Color color;
+
+  /// Along both sides of a [color] that is too dark to be seen.
+  final Color? rim;
   final double radius;
 
   static const double _width = 4;
+  static const double _rimWidth = 6.5;
   static const double _out = 6;
   static const _edgeTrack = Color(0x26FFFFFF);
+
+  /// How much of the second before the clock is low is gone.
+  double get _gone {
+    final left = share.value * whole.inMilliseconds / 1000;
+    return (6 - left).clamp(0, 1).toDouble();
+  }
 
   /// Goes over to red, by way of gold, in the second before the clock is
   /// low.
   Color get _colorNow {
-    final left = share.value * whole.inMilliseconds / 1000;
-    final gone = (6 - left).clamp(0, 1).toDouble() * 2;
+    final gone = _gone * 2;
     return gone < 1
         ? Color.lerp(color, GameColors.gold, gone)!
         : Color.lerp(GameColors.gold, _hurry, gone - 1)!;
@@ -188,9 +209,10 @@ class _EdgePainter extends CustomPainter {
   void _measure(Size size) {
     if (size == _measured) return;
     _measured = size;
+    final box = (Offset.zero & size).inflate(_out - _width / 2);
     final line = _line = RRect.fromRectAndRadius(
-      (Offset.zero & size).inflate(_out - _width / 2),
-      Radius.circular(radius - _width / 2),
+      box,
+      Radius.circular(math.min(radius - _width / 2, box.shortestSide / 2)),
     );
     // From the middle of the top, clockwise.
     final edge = Path()
@@ -226,12 +248,18 @@ class _EdgePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = _width
       ..color = _edgeTrack;
-    canvas
-      ..drawRRect(_line, paint)
-      ..drawPath(
-        _edge.extractPath(0, _edge.length * share.value),
-        paint..color = _colorNow,
+    canvas.drawRRect(_line, paint);
+    final left = _edge.extractPath(0, _edge.length * share.value);
+    if (rim case final rim?) {
+      canvas.drawPath(
+        left,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = _rimWidth
+          ..color = rim.withValues(alpha: 1 - _gone),
       );
+    }
+    canvas.drawPath(left, paint..color = _colorNow);
   }
 
   @override
@@ -239,5 +267,6 @@ class _EdgePainter extends CustomPainter {
       old.share != share ||
       old.whole != whole ||
       old.color != color ||
+      old.rim != rim ||
       old.radius != radius;
 }

@@ -1,5 +1,6 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/frame_metrics.dart';
+import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
@@ -21,7 +22,6 @@ class RollButton extends StatefulWidget {
   static const light = Color(0xFFFFE7A3);
   static const deep = Color(0xFFE9A520);
   static const gloss = Color(0x99FFFFFF);
-  static const halo = Color(0x33FFC94D);
   static const double radius = 19;
 
   @override
@@ -67,6 +67,7 @@ class _RollButtonState extends State<RollButton>
     final m = FrameMetrics.of(context);
     final narrow = size.width <= Breakpoints.small;
     final enabled = widget.onPressed != null;
+    final halo = TurnTint.of(context)?.light ?? GameColors.gold;
     return Pressable(
       label: widget.label,
       onTap: widget.onPressed,
@@ -149,7 +150,7 @@ class _RollButtonState extends State<RollButton>
                         0,
                         0,
                         0,
-                        RollButton.halo.withValues(alpha: .2 * t),
+                        halo.withValues(alpha: .2 * t),
                         spread: 8,
                       ),
                     ],

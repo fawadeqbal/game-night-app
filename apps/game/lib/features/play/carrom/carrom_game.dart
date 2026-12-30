@@ -92,6 +92,14 @@ final class CarromGameScreen implements PlayGame {
   }
 
   @override
+  TurnColor turnColor(PlayTable table, RoomPlayer player) {
+    final game = stateOf(table).game;
+    return game.colorOf(game.teamOf(player.seat)) == CarromColor.white
+        ? TurnColor.white
+        : TurnColor.black;
+  }
+
+  @override
   int? goalOf(GameRules rules) => switch ((rules as CarromRules).target) {
     0 => _pieces,
     final target => target,

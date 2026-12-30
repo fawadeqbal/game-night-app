@@ -197,9 +197,7 @@ class GameHud extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(
           math.max(m.pad, media.padding.left),
           8,
-          // The button's tap box reaches past what is drawn.
-          math.max(m.pad, media.padding.right) -
-              (_whole == null ? (HitTarget.button - m.hudButton) / 2 : 0),
+          math.max(m.pad, media.padding.right),
           bottom,
         ),
         // Under what is in the bar: a die that stands out of it would have the
@@ -209,16 +207,28 @@ class GameHud extends StatelessWidget {
           color: shine,
           topOnly: true,
         ),
-        // The middle stays in the middle, unless the sides need the room.
         child:
             _whole ??
-            NavigationToolbar(
-              leading: left == null
-                  ? null
-                  : Center(widthFactor: 1, child: left),
-              middle: center,
-              trailing: right,
-              middleSpacing: 8,
+            CustomMultiChildLayout(
+              delegate: _HudPlaces(
+                Directionality.of(context),
+                // The button's tap box reaches past what is drawn.
+                overhang: (HitTarget.button - m.hudButton) / 2,
+              ),
+              children: [
+                LayoutId(
+                  id: _HudPlace.left,
+                  child: FittedBox(fit: BoxFit.scaleDown, child: left),
+                ),
+                LayoutId(
+                  id: _HudPlace.center,
+                  child: center ?? const SizedBox.shrink(),
+                ),
+                LayoutId(
+                  id: _HudPlace.right,
+                  child: right ?? const SizedBox.shrink(),
+                ),
+              ],
             ),
       ),
     );
@@ -257,6 +267,49 @@ class GameHud extends StatelessWidget {
           ],
         ),
   );
+}
+
+enum _HudPlace { left, center, right }
+
+/// The center stays in the middle, and what is on the left gets smaller when
+/// it is too wide. Only buttons on the right can push the center aside.
+class _HudPlaces extends MultiChildLayoutDelegate {
+  _HudPlaces(this.direction, {required this.overhang});
+
+  final TextDirection direction;
+
+  /// How far what is on the right reaches past the edge.
+  final double overhang;
+
+  static const double _gap = 8;
+  static const double _leastLeft = 48;
+
+  @override
+  void performLayout(Size size) {
+    final Size(:width, :height) = size;
+    Size lay(_HudPlace id, double most) =>
+        layoutChild(id, BoxConstraints.loose(Size(math.max(0, most), height)));
+    void put(_HudPlace id, Size child, double at) => positionChild(
+      id,
+      Offset(
+        direction == TextDirection.ltr ? at : width - at - child.width,
+        (height - child.height) / 2,
+      ),
+    );
+    final right = lay(_HudPlace.right, width);
+    final rightAt = width + overhang - right.width;
+    final end = right.width > 0 ? rightAt - _gap : width;
+    final center = lay(_HudPlace.center, end - _leastLeft - _gap);
+    final at = math.min((width - center.width) / 2, end - center.width);
+    final left = lay(_HudPlace.left, at - _gap);
+    put(_HudPlace.left, left, 0);
+    put(_HudPlace.center, center, at);
+    put(_HudPlace.right, right, rightAt);
+  }
+
+  @override
+  bool shouldRelayout(_HudPlaces old) =>
+      old.direction != direction || old.overhang != overhang;
 }
 
 /// Buttons across the whole of a [GameHud]: beside each other, the main one
