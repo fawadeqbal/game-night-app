@@ -53,17 +53,20 @@ final class CarromBrain {
     final turn = (random.nextDouble() * 2 - 1) * _shake;
     final (across, down) = (cos(turn), sin(turn));
     final CarromShot(:x, :y, :vx, :vy) = wanted;
-    return CarromShot.toward(
+    final shaken = CarromShot.toward(
       from: (x, y),
       dx: vx * across - vy * down,
       dy: vx * down + vy * across,
       power: wanted.speed / CarromShot.fastest,
     );
+    return shaken.isForwardFrom(_side) ? shaken : wanted;
   }
 
+  /// The best of [shots] that can be thrown.
   ({CarromShot shot, double worth})? _best(Iterable<CarromShot> shots) {
     ({CarromShot shot, double worth})? best;
     for (final shot in shots) {
+      if (!shot.isForwardFrom(_side)) continue;
       final value = _worth(shot);
       if (best == null || value > best.worth) best = (shot: shot, worth: value);
     }

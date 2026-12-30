@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:test/test.dart';
@@ -12,15 +14,72 @@ void main() {
       _engine.strokeOf(state, CarromShot(x: x, y: y, vx: vx, vy: vy)),
     );
 
-    test('starts on their baseline and goes any way', () {
+    test('starts on their baseline and goes up the board', () {
       expect(allows(500, 860, 0, -900), isTrue);
       expect(allows(500, 800, 0, -900), isFalse);
       expect(allows(150, 860, 0, -900), isFalse);
-      expect(allows(500, 860, 900, 0), isTrue);
-      expect(allows(500, 860, 0, 900), isTrue);
+      expect(allows(500, 860, 900, 0), isFalse);
+      expect(allows(500, 860, 0, 900), isFalse);
+      expect(allows(500, 860, 900, -60), isTrue);
       expect(allows(500, 860, 0, 0), isFalse);
       expect(allows(500, 860, 0, -2700), isFalse);
       expect(allows(500, 140, 0, 900), isFalse);
+    });
+
+    test('starts on a red circle or clear of it, never on a part', () {
+      for (final x in <double>[200, 263, 500, 737, 800]) {
+        expect(allows(x, 860, 0, -900), isTrue, reason: '$x');
+      }
+      for (final x in <double>[215, 255, 745, 790]) {
+        expect(allows(x, 860, 0, -900), isFalse, reason: '$x');
+      }
+      for (var side = 0; side < 4; side++) {
+        for (var share = 0.0; share <= 1; share += .01) {
+          final (x, y) = CarromBoard.spotOn(share, side);
+          expect(CarromBoard.isSpot(x, y, side), isTrue, reason: '$x $y');
+        }
+      }
+    });
+
+    test('goes up the board from every side, the computer\'s too', () {
+      final random = Random(4);
+      const rules = CarromRules(players: 4);
+      final start = _engine.start(rules, 4);
+      for (var turn = 0; turn < 4; turn++) {
+        final side = start.game.sideOf(turn);
+        // Everything lies behind them, where a shot straight at it goes back.
+        final pieces = <CarromPiece>[
+          for (final (at, id) in const [0, 1, 2, 3, 4].indexed)
+            if (CarromBoard.turned(150 + 170.0 * at, 965, side) case (
+              final x,
+              final y,
+            ))
+              (id: id, x: x, y: y),
+        ];
+        final state = CarromState(
+          rules: rules,
+          game: start.game.copyWith(
+            hasBroken: true,
+            pieces: [for (final piece in pieces) piece.id],
+          ),
+          pieces: pieces,
+          seats: start.seats,
+          turn: turn,
+        );
+        for (final level in BotLevel.values) {
+          for (var time = 0; time < 4; time++) {
+            final stroke = _engine.choose(state, random, level: level);
+            expect(stroke.shot!.isForwardFrom(side), isTrue);
+            expect(_engine.allows(state, stroke), isTrue);
+          }
+        }
+        for (final (vx, vy) in const [(0.0, 900.0), (900.0, 0.0)]) {
+          final (toX, toY) = CarromBoard.turned(500 + vx, 500 + vy, side);
+          final (x, y) = CarromBoard.spotOn(.5, side);
+          final back = CarromShot(x: x, y: y, vx: toX - 500, vy: toY - 500);
+          expect(_engine.allows(state, _engine.strokeOf(state, back)), isFalse);
+        }
+      }
     });
 
     test('never starts on a piece', () {

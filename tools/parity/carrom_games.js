@@ -73,8 +73,7 @@ for (let game = 0; game < +shotGames; game++) {
     while (!shot) {
       const [x, y] = sim.spotFor(random(), side);
       const speed = 300 + random() * 2300;
-      // Now and then back toward the shooter.
-      const turnBy = (random() - 0.5) * (random() < 0.2 ? 6.2 : 2.6);
+      const turnBy = (random() - 0.5) * 2.6;
       const [dx, dy] = sim.rot(500 + Math.sin(turnBy) * speed, 500 - Math.cos(turnBy) * speed, side);
       if (sim.overlaps(board, x, y)) continue;
       shot = { x, y, vx: Math.round((dx - 500) * 100) / 100, vy: Math.round((dy - 500) * 100) / 100 };

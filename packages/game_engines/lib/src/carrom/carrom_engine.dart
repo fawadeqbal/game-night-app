@@ -167,14 +167,11 @@ final class CarromEngine implements GameEngine<CarromState, CarromStroke> {
     final shot = move.shot;
     if (shot == null) return null;
     final side = state.game.sideOf(state.turn!);
-    final (x, y) = CarromBoard.seenFrom(shot.x, shot.y, side);
-    if ((y - CarromBoard.baseline).abs() > 1 ||
-        x < CarromBoard.baselineStart - 1 ||
-        x > CarromBoard.baselineEnd + 1) {
-      return 'the striker is not on the baseline';
+    if (!CarromBoard.isSpot(shot.x, shot.y, side)) {
+      return 'the striker does not lie on the baseline as it may';
     }
     if (shot.speed > CarromShot.fastest + 1) return 'too hard';
-    if (shot.speed < 1) return 'not a shot';
+    if (!shot.isForwardFrom(side)) return 'not up the board';
     if (CarromBoard.isTaken(state.pieces, shot.x, shot.y)) {
       return 'the striker is on a piece';
     }

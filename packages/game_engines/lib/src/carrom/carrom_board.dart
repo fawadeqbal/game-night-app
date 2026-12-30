@@ -120,6 +120,19 @@ abstract final class CarromBoard {
     return turned(rounded(x), baseline, side);
   }
 
+  /// Whether the striker at ([x], [y]) lies as it may for the player on
+  /// [side]: on their baseline, and on a red circle or clear of it.
+  static bool isSpot(double x, double y, int side) {
+    const clear = circleRadius + strikerRadius;
+    final (along, line) = seenFrom(x, y, side);
+    bool isAt(double spot) => (along - spot).abs() <= 1;
+    return (line - baseline).abs() <= 1 &&
+        (isAt(baselineStart) ||
+            isAt(baselineEnd) ||
+            along >= baselineStart + clear - 1 &&
+                along <= baselineEnd - clear + 1);
+  }
+
   /// Whether the striker would lie on a piece.
   static bool isTaken(List<CarromPiece> pieces, double x, double y) =>
       pieces.any((piece) => _near(piece, x, y, strikerRadius + pieceRadius));
