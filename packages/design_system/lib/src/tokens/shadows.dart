@@ -114,11 +114,12 @@ class OutsideShadows extends CustomPainter {
       ..clipPath(
         KeptPaths.of(
           (OutsideShadows, box),
-          () => Path.combine(
-            PathOperation.difference,
-            Path()..addRect((Offset.zero & size).inflate(200)),
-            Path()..addRRect(box),
-          ),
+          // One path with a hole. Browsers fill the hole of a path that was
+          // cut out of another when it is used as a clip.
+          () => Path()
+            ..fillType = PathFillType.evenOdd
+            ..addRect((Offset.zero & size).inflate(200))
+            ..addRRect(box),
         ),
       );
     for (final s in shadows) {
