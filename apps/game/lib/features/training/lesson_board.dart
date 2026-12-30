@@ -53,8 +53,6 @@ class LessonBoard extends ConsumerStatefulWidget {
 
 class _LessonBoardState extends ConsumerState<LessonBoard>
     with SingleTickerProviderStateMixin {
-  static const double _largest = 720;
-
   /// A shot is the lesson itself, so it runs with reduced motion too.
   late final _time =
       AnimationController(
@@ -135,7 +133,7 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     final state = CarromGameScreen.stateOf(widget.table);
-    final size = BoardSize.of(context, largest: _largest);
+    final size = CarromBench.sizeOf(context);
     final film = _film;
     return Column(
       children: [

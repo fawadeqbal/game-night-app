@@ -137,6 +137,12 @@ class RoomStripButton extends StatelessWidget {
       height: HitTarget.button,
       constraints: const BoxConstraints(minWidth: HitTarget.button),
       alignment: Alignment.center,
+      // Without a label the tap box is that much wider by itself.
+      padding: showLabel
+          ? const EdgeInsets.symmetric(
+              horizontal: (HitTarget.button - _side) / 2,
+            )
+          : null,
       child: _Counted(
         count: count,
         child: Opacity(

@@ -34,8 +34,6 @@ enum _Nudge { blocked, pullMore }
 
 class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
     with SingleTickerProviderStateMixin {
-  static const double _largest = 720;
-
   /// What happened stays under the board for this long into the next turn.
   static const _linger = Duration(milliseconds: 1800);
 
@@ -188,7 +186,7 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     final state = CarromGameScreen.stateOf(_table);
-    final size = BoardSize.of(context, largest: _largest);
+    final size = CarromBench.sizeOf(context);
     final film = _film;
     return Column(
       children: [

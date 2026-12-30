@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_render/src/carrom/carrom_controls.dart';
@@ -5,12 +8,13 @@ import 'package:gn_game_render/src/carrom/carrom_controls.dart';
 /// A wheel that turns the line a little: a tenth of a degree for a pixel, for
 /// the last touch.
 class CarromFineWheel extends StatefulWidget {
-  const CarromFineWheel({required this.label, required this.onTurn, super.key});
+  const CarromFineWheel({required this.label, this.onTurn, super.key});
 
   final String label;
 
-  /// Turns the line by so many degrees, clockwise.
-  final ValueChanged<double> onTurn;
+  /// Turns the line by so many degrees, clockwise. Null when it isn't theirs
+  /// to turn: it stays where it is, but dimmed.
+  final ValueChanged<double>? onTurn;
 
   @override
   State<CarromFineWheel> createState() => _CarromFineWheelState();
@@ -23,6 +27,8 @@ class _CarromFineWheelState extends State<CarromFineWheel> {
   int? _finger;
   double _rolled = 0;
 
+  bool get _isMine => widget.onTurn != null;
+
   void _lift(PointerEvent event) {
     if (event.pointer != _finger) return;
     setState(() => _finger = null);
@@ -31,31 +37,35 @@ class _CarromFineWheelState extends State<CarromFineWheel> {
   @override
   Widget build(BuildContext context) => Semantics(
     slider: true,
+    enabled: _isMine,
     label: widget.label,
     value: '',
     increasedValue: '',
     decreasedValue: '',
-    onIncrease: () => widget.onTurn(_step),
-    onDecrease: () => widget.onTurn(-_step),
+    onIncrease: _isMine ? () => widget.onTurn!(_step) : null,
+    onDecrease: _isMine ? () => widget.onTurn!(-_step) : null,
     child: Listener(
       behavior: HitTestBehavior.opaque,
       onPointerDown: (event) =>
-          _finger == null ? setState(() => _finger = event.pointer) : null,
+          _finger == null && _isMine ? setState(() => _finger = event.pointer) : null,
       onPointerMove: (event) {
-        if (event.pointer != _finger || event.delta.dy == 0) return;
+        if (event.pointer != _finger || event.delta.dy == 0 || !_isMine) return;
         setState(() => _rolled += event.delta.dy);
-        widget.onTurn(event.delta.dy * _degrees);
+        widget.onTurn!(event.delta.dy * _degrees);
       },
       onPointerUp: _lift,
       onPointerCancel: _lift,
       child: SizedBox(
         width: carromTouch,
         child: Center(
-          child: CustomPaint(
-            size: const Size(carromControl, double.infinity),
-            painter: _WheelPainter(
-              _rolled,
-              ring: _finger == null ? null : GameColors.of(context).accent,
+          child: Opacity(
+            opacity: _isMine ? 1 : .5,
+            child: CustomPaint(
+              size: const Size(carromControl, double.infinity),
+              painter: _WheelPainter(
+                _rolled,
+                ring: _finger == null ? null : GameColors.of(context).accent,
+              ),
             ),
           ),
         ),
@@ -70,39 +80,71 @@ class _WheelPainter extends CustomPainter {
   final double rolled;
   final Color? ring;
 
-  static const double _notch = 8;
+  /// From one tooth to the next, where it faces the player.
+  static const double _tooth = 9;
+
+  /// How far round it can be seen, up and down from its middle.
+  static const _seen = 75 * math.pi / 180;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final shape = paintCarromGroove(canvas, size, CarromColors.wheel);
+    final slot = paintCarromCase(canvas, size);
     if (ring case final ring?) {
       canvas.drawRRect(
-        shape.inflate(1),
+        slot.inflate(1),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2
           ..color = ring,
       );
     }
+    final box = slot.outerRect;
     canvas
       ..save()
-      ..clipRRect(shape);
-    for (var y = rolled % _notch - _notch; y < size.height; y += _notch) {
-      canvas.drawRect(
-        Rect.fromLTWH(0, y, size.width, 2),
-        Paint()..color = CarromColors.wheelNotch,
+      ..clipRRect(slot)
+      ..drawRect(
+        box,
+        Paint()
+          ..shader = ui.Gradient.linear(
+            box.topCenter,
+            box.bottomCenter,
+            CarromColors.wheel,
+            const [0, .25, .5, .75, 1],
+          ),
+      );
+    // It is round, so the teeth lie closer together toward its ends.
+    final radius = box.height / 2 / math.sin(_seen);
+    final step = _tooth / radius;
+    for (
+      var turn = -_seen + (rolled / radius + _seen) % step;
+      turn < _seen;
+      turn += step
+    ) {
+      final y = box.center.dy + radius * math.sin(turn);
+      final facing = math.cos(turn);
+      for (final (at, high, color) in [
+        (y, 3.5, CarromColors.wheelGap),
+        (y + 3.5 * facing, 1.2, CarromColors.wheelLight),
+      ]) {
+        canvas.drawRect(
+          Rect.fromLTWH(box.left, at, box.width, high * facing),
+          Paint()..color = color.withValues(alpha: color.a * facing),
+        );
+      }
+    }
+    // Where it stands, at both edges.
+    for (final (x, way) in [(box.left, 1), (box.right, -1)]) {
+      canvas.drawPath(
+        Path()..addPolygon([
+          Offset(x, box.center.dy - 4),
+          Offset(x + 5 * way, box.center.dy),
+          Offset(x, box.center.dy + 4),
+        ], true),
+        Paint()..color = CarromColors.inlay,
       );
     }
     canvas.restore();
-    for (final way in const [1.0, -1.0]) {
-      paintInsetShadow(
-        canvas,
-        shape,
-        Offset(0, 10 * way),
-        10,
-        CarromColors.grooveShade,
-      );
-    }
+    paintInsetShadow(canvas, slot, Offset.zero, 6, CarromColors.slotShade);
   }
 
   @override

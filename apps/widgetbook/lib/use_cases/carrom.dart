@@ -3,16 +3,21 @@ import 'package:gn_game_render/gn_game_render.dart';
 import 'package:gn_widgetbook/use_cases/on_felt.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The break lined up, with the wheel and the power bar beside it.
+/// What a finger can touch of a control reaches this far past its place.
+const double _reach =
+    carromBeside - carromControlGap - (carromControl + carromTouch) / 2;
+
+/// The break lined up, with the power bar and the wheel beside it.
 Widget carromBoardUseCase(BuildContext context) => Center(
   child: SizedBox(
     width: 380,
     height: 340,
     child: Stack(
       alignment: Alignment.center,
+      clipBehavior: Clip.none,
       children: [
         const SizedBox.square(
-          dimension: 340,
+          dimension: 380 - 2 * carromBeside,
           child: CarromBoardView(
             side: 0,
             shooter: 0,
@@ -24,15 +29,15 @@ Widget carromBoardUseCase(BuildContext context) => Center(
           ),
         ),
         Positioned(
-          left: 0,
-          top: 44,
-          bottom: 44,
+          right: _reach,
+          top: 32,
+          bottom: 32,
           child: CarromFineWheel(label: 'Fine aim', onTurn: (_) {}),
         ),
         Positioned(
-          right: 0,
-          top: 44,
-          bottom: 44,
+          left: _reach,
+          top: 32,
+          bottom: 32,
           child: CarromPowerBar(
             power: .6,
             label: 'Power',

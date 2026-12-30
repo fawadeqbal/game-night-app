@@ -71,6 +71,12 @@ final class CarromSight {
   /// How far a bounce is drawn: as long as the striker is wide.
   static const _bounceReach = 2 * _striker;
 
+  /// How far a piece that was hit is shown to go, and what a line keeps free
+  /// at the border. Shorter than [_shortest] it would be a speck.
+  static const _pieceReach = 110.0;
+  static const _clear = 4.0;
+  static const _shortest = 14.0;
+
   static Offset? _spotOf(CarromPiece? piece) =>
       piece == null ? null : Offset(piece.x, piece.y);
 
@@ -116,29 +122,24 @@ final class CarromSight {
     return first;
   }
 
-  /// The way of a disc of [radius] for the next [length]: off the cushions as
-  /// a shot goes, and into a pocket. It never leaves the bed.
+  /// How far it is from [from] along [way] to the edge of the bed, or to a
+  /// pocket.
+  static double _room(Offset from, Offset way) {
+    final (:away, piece: _, isSide: _) = _meet(from, way, 0, const []);
+    return away;
+  }
+
+  /// The line on from a disc of [radius] at [from]: straight, [length] long and
+  /// no further than the bed goes. Null where that leaves next to nothing.
   @visibleForTesting
-  static List<Offset> trail(
+  static (Offset, Offset)? onward(
     Offset from,
     Offset way,
     double radius,
     double length,
   ) {
-    final trail = [from];
-    var (at, left) = (from, length);
-    var on = way;
-    while (left > 0 && trail.length < 5) {
-      final (:away, piece: _, :isSide) = _meet(at, on, radius, const []);
-      at += on * math.min(away, left);
-      trail.add(at);
-      if (away >= left || isSide == null) break;
-      final (dx, dy) = CarromPhysics.offCushion((on.dx, on.dy), isSide: isSide);
-      final speed = Offset(dx, dy).distance;
-      on = Offset(dx, dy) / speed;
-      left = (left - away) * speed;
-    }
-    return trail;
+    final end = math.min(radius + length, _room(from, way) - _clear);
+    return end - radius < _shortest ? null : (from + way * radius, from + way * end);
   }
 
   static Paint _pen(Color color, double width) => Paint()
@@ -171,7 +172,6 @@ final class CarromSight {
     ..moveTo(from.dx, from.dy)
     ..lineTo(to.dx, to.dy);
 
-  /// The [trail] of a disc, from its edge on.
   static void _goesOn(
     Canvas canvas,
     Offset from,
@@ -181,17 +181,8 @@ final class CarromSight {
     double width, {
     double alpha = 1,
   }) {
-    final path = Path()
-      ..addPolygon(trail(from, way, radius, radius + length), false);
-    for (final metric in path.computeMetrics()) {
-      if (metric.length <= radius) return;
-      _line(
-        canvas,
-        metric.extractPath(radius, metric.length),
-        CarromColors.aim,
-        width,
-        alpha: alpha,
-      );
+    if (onward(from, way, radius, length) case (final start, final end)) {
+      _line(canvas, _between(start, end), CarromColors.aim, width, alpha: alpha);
     }
   }
 
@@ -228,10 +219,10 @@ final class CarromSight {
       way: (way.dx, way.dy),
       toward: (hit.dx - end.dx, hit.dy - end.dy),
     );
-    _goesOn(canvas, hit, Offset(piece.$1, piece.$2), _piece, 140, 5);
+    _goesOn(canvas, hit, Offset(piece.$1, piece.$2), _piece, _pieceReach, 6);
     final off = Offset(striker.$1, striker.$2);
     final speed = off.distance;
     if (speed <= .12) return;
-    _goesOn(canvas, end, off / speed, _striker, 30 + 80 * speed, 4, alpha: .7);
+    _goesOn(canvas, end, off / speed, _striker, _bounceReach * speed, 5);
   }
 }

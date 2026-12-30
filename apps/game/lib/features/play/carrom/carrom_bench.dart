@@ -2,13 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:game_night/features/play/board_size.dart';
 import 'package:game_night/features/play/carrom/carrom_aim.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:gn_game_render/gn_game_render.dart';
 
-/// The board with the wheel on its left and the power bar on its right.
+/// The board with the power bar on its left and the wheel on its right. Both
+/// stand beside it, so nothing lies over the board.
 ///
 /// This player's aim goes to the other phones, and theirs is shown here as
 /// they line up a shot.
@@ -36,6 +38,12 @@ class CarromBench extends ConsumerStatefulWidget {
   /// How far ahead the line of the shot is drawn. Null shows all of it.
   final double? aimReach;
 
+  static const double _largest = 720;
+
+  /// How wide the board is on this screen, with room for its controls.
+  static double sizeOf(BuildContext context) =>
+      BoardSize.of(context, largest: _largest, beside: carromBeside);
+
   @override
   ConsumerState<CarromBench> createState() => _CarromBenchState();
 }
@@ -43,8 +51,8 @@ class CarromBench extends ConsumerStatefulWidget {
 class _CarromBenchState extends ConsumerState<CarromBench> {
   static const _tellEvery = Duration(milliseconds: 100);
 
-  /// The wheel and the bar stand this far in from the board's corners.
-  static const _inset = .13;
+  /// The bar and the wheel stand this far in from the board's corners.
+  static const _inset = .06;
 
   Timer? _quiet;
   bool _hasNews = false;
@@ -132,11 +140,11 @@ class _CarromBenchState extends ConsumerState<CarromBench> {
     int left(CarromColor color) => _state.game.leftOf(color);
     return LayoutBuilder(
       builder: (context, box) {
-        // Beside the board when there is room, or over its frame.
-        final beside = (box.maxWidth - size) / 2;
-        final middle = beside >= carromControl + 8
-            ? beside / 2
-            : beside.clamp(0, 2) + carromControl / 2;
+        // From the edge of the screen to what a finger can touch of them.
+        final beside =
+            (box.maxWidth - size) / 2 -
+            carromControlGap -
+            (carromControl + carromTouch) / 2;
         final top = size * _inset;
         return Stack(
           alignment: Alignment.center,
@@ -166,18 +174,19 @@ class _CarromBenchState extends ConsumerState<CarromBench> {
                     : null,
               ),
             ),
-            if (_canPlay)
-              Positioned(
-                left: middle - carromTouch / 2,
-                top: top,
-                bottom: top,
-                child: CarromFineWheel(
-                  label: words.crmFine,
-                  onTurn: (degrees) => _aims.turn(_table, _state, degrees),
-                ),
-              ),
             Positioned(
-              right: middle - carromTouch / 2,
+              right: beside,
+              top: top,
+              bottom: top,
+              child: CarromFineWheel(
+                label: words.crmFine,
+                onTurn: _canPlay
+                    ? (degrees) => _aims.turn(_table, _state, degrees)
+                    : null,
+              ),
+            ),
+            Positioned(
+              left: beside,
               top: top,
               bottom: top,
               child: showing == null

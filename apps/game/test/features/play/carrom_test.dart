@@ -146,6 +146,36 @@ void main() {
         await tester.pump();
       });
 
+      testWidgets('nothing lies over the board (${look.name})', (tester) async {
+        await open(tester, _game(), look: look);
+        final wood = tester.getRect(board);
+        Rect seen(Type control) {
+          final box = tester.getRect(find.byType(control));
+          return Rect.fromCenter(
+            center: box.center,
+            width: carromControl,
+            height: box.height,
+          );
+        }
+
+        final power = seen(CarromPowerBar);
+        final wheel = seen(CarromFineWheel);
+        expect(power.left, greaterThanOrEqualTo(0));
+        expect(power.right, lessThanOrEqualTo(wood.left - carromControlGap + 1));
+        expect(wheel.left, greaterThanOrEqualTo(wood.right + carromControlGap - 1));
+        expect(wheel.right, lessThanOrEqualTo(look.size.width));
+        // A finger on them doesn't reach the bed either.
+        final frame = wood.width * 58 / 1116;
+        expect(
+          tester.getRect(find.byType(CarromPowerBar)).right,
+          lessThan(wood.left + frame),
+        );
+        expect(
+          tester.getRect(find.byType(CarromFineWheel)).left,
+          greaterThan(wood.right - frame),
+        );
+      });
+
       testWidgets('in Urdu (${look.name})', (tester) async {
         await open(tester, _game(), look: look, locale: const Locale('ur'));
         expect(tester.takeException(), isNull);

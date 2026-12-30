@@ -40,7 +40,7 @@ class CarromPowerBar extends StatefulWidget {
 }
 
 class _CarromPowerBarState extends State<CarromPowerBar> {
-  static const double _knob = 26;
+  static const double _knob = 28;
   static const _nudge = Duration(milliseconds: 1600);
 
   /// A step for who can't pull.
@@ -109,12 +109,13 @@ class _CarromPowerBarState extends State<CarromPowerBar> {
                 width: carromControl,
                 child: Stack(
                   alignment: Alignment.topCenter,
+                  clipBehavior: Clip.none,
                   children: [
                     Positioned.fill(
                       child: CustomPaint(painter: _PowerPainter(power)),
                     ),
                     Positioned(
-                      top: 3 + (box.maxHeight - _knob - 6) * power,
+                      top: (box.maxHeight - _knob) * power,
                       child: _nudged(
                         isPulling: isPulling,
                         child: Transform.scale(
@@ -185,30 +186,44 @@ class _PowerPainter extends CustomPainter {
 
   final double power;
 
+  static Paint _colors(Rect box, double alpha) => Paint()
+    ..shader = ui.Gradient.linear(box.topCenter, box.bottomCenter, [
+      for (final color in CarromColors.power) color.withValues(alpha: alpha),
+    ], const [0, .55, 1]);
+
   @override
   void paint(Canvas canvas, Size size) {
-    final shape = paintCarromGroove(canvas, size, CarromColors.groove);
+    final slot = paintCarromCase(canvas, size);
+    final box = slot.outerRect;
+    canvas
+      ..save()
+      ..clipRRect(slot)
+      // What pulling it will bring shows faintly all the way down.
+      ..drawRect(box, _colors(box, .2));
+    if (power > 0) {
+      canvas.drawRect(
+        Rect.fromLTWH(box.left, box.top, box.width, box.height * power),
+        _colors(box, 1),
+      );
+    }
+    for (final part in const [.25, .5, .75]) {
+      final y = box.top + box.height * part;
+      canvas.drawLine(
+        Offset(box.center.dx - 3, y),
+        Offset(box.center.dx + 3, y),
+        Paint()
+          ..strokeWidth = 1.5
+          ..strokeCap = StrokeCap.round
+          ..color = CarromColors.powerMark,
+      );
+    }
+    canvas.restore();
     paintInsetShadow(
       canvas,
-      shape,
+      slot,
       const Offset(0, 2),
       6,
-      CarromColors.grooveShade,
-    );
-    if (power <= 0) return;
-    final fill = (Offset.zero & size).deflate(4);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(fill.left, fill.top, fill.width, fill.height * power),
-        const Radius.circular(11),
-      ),
-      Paint()
-        ..shader = ui.Gradient.linear(
-          fill.topCenter,
-          fill.bottomCenter,
-          CarromColors.power,
-          const [0, .55, 1],
-        ),
+      CarromColors.slotShade,
     );
   }
 

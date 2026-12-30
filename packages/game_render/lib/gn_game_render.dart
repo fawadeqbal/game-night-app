@@ -8,7 +8,8 @@ export 'package:gn_game_engines/gn_game_engines.dart'
 
 export 'src/base/board_grain.dart';
 export 'src/carrom/carrom_board_view.dart';
-export 'src/carrom/carrom_controls.dart' show carromControl, carromTouch;
+export 'src/carrom/carrom_controls.dart' 
+    show carromBeside, carromControl, carromControlGap, carromTouch;
 export 'src/carrom/carrom_discs.dart' show CarromDisc, CarromStrikerPicture;
 export 'src/carrom/carrom_film.dart';
 export 'src/carrom/carrom_fine_wheel.dart';

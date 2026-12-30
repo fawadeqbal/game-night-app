@@ -120,15 +120,19 @@ abstract final class CarromColors {
   static const boardDrop = Color(0xA6000000);
   static const boardNear = Color(0x73000000);
 
-  /// The power bar and the wheel at the board's sides.
-  static const groove = [
-    Color(0xFF24130A),
-    Color(0xFF3B2011),
-    Color(0xFF24130A),
+  /// The power bar and the wheel beside the board: a case of the frame's wood,
+  /// a brass line, and the slot in it.
+  static const caseWood = [
+    Color(0xFF9A5128),
+    Color(0xFF6E3216),
+    Color(0xFF43190A),
   ];
-  static const grooveShade = Color(0xBF000000);
-  static const grooveLine = Color(0x33FFD6A0);
-  static const grooveDrop = Color(0x73000000);
+  static const slot = [Color(0xFF120804), Color(0xFF24130A), Color(0xFF120804)];
+  static const slotShade = Color(0xBF000000);
+  static const caseDrop = Color(0x73000000);
+
+  /// The marks at every quarter of the power.
+  static const powerMark = Color(0x66FFE2B0);
   static const power = [
     Color(0xFF6FE07F),
     Color(0xFFFFD23F),
@@ -136,12 +140,18 @@ abstract final class CarromColors {
   ];
   static const knobInk = Color(0xFF174A40);
   static const knobDrop = Color(0x8C000000);
+
+  /// The steel of the wheel, from its upper end to its lower one, and one of
+  /// its teeth: the gap, and the light on the edge under it.
   static const wheel = [
-    Color(0xFF161616),
-    Color(0xFF4D4D4D),
-    Color(0xFF161616),
+    Color(0xFF0B0B0D),
+    Color(0xFF45474D),
+    Color(0xFF8D9199),
+    Color(0xFF45474D),
+    Color(0xFF0B0B0D),
   ];
-  static const wheelNotch = Color(0x47FFFFFF);
+  static const wheelGap = Color(0xD9000000);
+  static const wheelLight = Color(0x73FFFFFF);
 
   /// The rail the striker slides on.
   static const rail = [Color(0xFF8A4A24), Color(0xFF5A2A10)];
