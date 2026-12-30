@@ -1,0 +1,4 @@
++ cd /tmp/drive
++ SHARE=2/4
++ timeout 400 node timers.mjs /tmp/out
+ludo Failed to load resource: the server responded with a status of 404 (Not Found)
