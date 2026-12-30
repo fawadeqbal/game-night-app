@@ -1,0 +1,24 @@
+name: Scratch turn live
+on:
+  push:
+    branches: [scratch/turn-live]
+permissions:
+  contents: write
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [ludo, snakes, double_six, kat, carrom]
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GAMES: ${{ matrix.game }}
+        run: |
+          O=/tmp/out; mkdir -p $O /tmp/drive; cp scratchweb/*.mjs /tmp/drive; cd /tmp/drive; npm init -y >/dev/null; npm i puppeteer-core >/dev/null
+          timeout 300 node drive.mjs https://game-night-web-test.vercel.app $O > $O/log.txt 2>&1 || true
+          cd $O && git init -q -b out . && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:scratch/turn-out-live-$GAMES
