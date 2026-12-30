@@ -57,6 +57,10 @@ final carromAimProvider = NotifierProvider.autoDispose<CarromAims, CarromAim>(
 );
 
 final class CarromAims extends Notifier<CarromAim> {
+  /// The flattest aim there is: a little up the board. The line stops there,
+  /// so nobody can throw a shot sideways or back.
+  static const _flattest = -.06;
+
   /// Touching this near to the striker or the line moves the striker.
   static const _grip = CarromBoard.strikerRadius + 12;
   static const _tail = 30.0;
@@ -105,7 +109,7 @@ final class CarromAims extends Notifier<CarromAim> {
       this.state = on(table, state).copyWith(power: power);
 
   /// A finger on the board: on the striker or its line it moves the striker,
-  /// anywhere else the line points at it.
+  /// anywhere else the line points at it, as far as a shot may go.
   void touch(
     PlayTable table,
     CarromState state,
@@ -153,7 +157,12 @@ final class CarromAims extends Notifier<CarromAim> {
 
   static CarromAim _toward(CarromAim aim, double dx, double dy) {
     final length = math.sqrt(dx * dx + dy * dy);
-    return aim.copyWith(dx: dx / length, dy: dy / length);
+    final (x, y) = (dx / length, dy / length);
+    if (y <= _flattest) return aim.copyWith(dx: x, dy: y);
+    final flat = math.sqrt(1 - _flattest * _flattest);
+    // Straight back it stays on the side it is on.
+    final isLeft = x.abs() < .01 ? aim.dx < 0 : x < 0;
+    return aim.copyWith(dx: isLeft ? -flat : flat, dy: _flattest);
   }
 }
 

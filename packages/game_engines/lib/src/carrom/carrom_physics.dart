@@ -49,6 +49,14 @@ final class CarromShot {
 
   double get speed => math.sqrt(vx * vx + vy * vy);
 
+  /// Whether it goes up the board, away from the player on [side]. Any other
+  /// can't be thrown. This is a house rule: the laws have none about the way.
+  bool isForwardFrom(int side) {
+    const middle = CarromBoard.middle;
+    final (_, y) = CarromBoard.seenFrom(middle + vx, middle + vy, side);
+    return speed >= 1 && y - middle <= -.02 * speed;
+  }
+
   static double _rounded(double value) =>
       (value * 100 + .5).floorToDouble() / 100;
 

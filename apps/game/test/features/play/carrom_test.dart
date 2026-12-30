@@ -116,6 +116,15 @@ void main() {
     await tester.pump();
   }
 
+  Future<void> turnWheel(WidgetTester tester, double by) async {
+    final finger = await tester.startGesture(
+      tester.getCenter(find.byType(CarromFineWheel)),
+    );
+    await finger.moveBy(Offset(0, by));
+    await finger.up();
+    await tester.pump();
+  }
+
   group('on every phone', () {
     for (final look in Look.values) {
       testWidgets('your break (${look.name})', (tester) async {
@@ -309,20 +318,27 @@ void main() {
     expect(view(tester).pose!.dx, closeTo(0, .01));
     await tester.tapAt(at(tester, 900, 950));
     await tester.pump();
-    // Back toward the shooter is fine too.
-    expect(view(tester).pose!.dy, closeTo(.17, .01));
+    // Never back toward the shooter: the line stops at their baseline.
+    expect(view(tester).pose!.dx, greaterThan(.9));
+    expect(view(tester).pose!.dy, closeTo(-.06, .001));
+    await turnWheel(tester, 40);
+    expect(view(tester).pose!.dy, closeTo(-.06, .001));
+    await tester.tapAt(at(tester, 100, 950));
+    await tester.pump();
+    expect(view(tester).pose!.dx, lessThan(-.9));
+    expect(view(tester).pose!.dy, closeTo(-.06, .001));
+    await turnWheel(tester, -40);
+    expect(view(tester).pose!.dy, closeTo(-.06, .001));
+    await turnWheel(tester, 40);
+    expect(view(tester).pose!.dy, lessThan(-.1));
 
     final rail = tester.getRect(find.byType(CarromRail));
     await tester.tapAt(rail.centerRight - const Offset(18, 0));
     await tester.pump();
     expect(view(tester).pose!.x, 800);
 
-    final wheel = tester.getCenter(find.byType(CarromFineWheel));
     final before = view(tester).pose!.dx;
-    final finger = await tester.startGesture(wheel);
-    await finger.moveBy(const Offset(0, -30));
-    await finger.up();
-    await tester.pump();
+    await turnWheel(tester, -30);
     expect((view(tester).pose!.dx - before).abs(), inInclusiveRange(.0001, .1));
   });
 
