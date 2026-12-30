@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/cues.dart';
-import 'package:game_night/features/play/board_size.dart';
 import 'package:game_night/features/play/carrom/carrom_aim.dart';
 import 'package:game_night/features/play/carrom/carrom_bench.dart';
 import 'package:game_night/features/play/carrom/carrom_game.dart';
+import 'package:game_night/features/play/carrom/carrom_place.dart';
 import 'package:game_night/features/play/carrom/carrom_sounds.dart';
 import 'package:game_night/features/play/carrom/carrom_words.dart';
 import 'package:game_night/features/play/play_game.dart';
@@ -34,8 +34,6 @@ enum _Nudge { blocked, pullMore }
 
 class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
     with SingleTickerProviderStateMixin {
-  static const double _largest = 720;
-
   /// What happened stays under the board for this long into the next turn.
   static const _linger = Duration(milliseconds: 1800);
 
@@ -188,55 +186,43 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     final state = CarromGameScreen.stateOf(_table);
-    final size = BoardSize.of(context, largest: _largest);
+    final size = CarromBench.sizeOf(context);
     final film = _film;
-    return Column(
-      children: [
-        const Spacer(),
-        SizedBox(
-          height: size,
-          child: Stack(
-            alignment: Alignment.center,
-            clipBehavior: Clip.none,
-            children: [
-              Positioned.fill(
-                child: CarromBench(
-                  table: _table,
-                  state: state,
-                  size: size,
-                  showing: film == null ? null : (film: film, time: _time),
-                  onShoot: _shoot,
-                ),
-              ),
-              Positioned.fill(
-                child: BoardPop(
-                  id: (_films, _hasLanded),
-                  pop: film != null && _hasLanded
-                      ? words.popOf(film.event)
-                      : null,
-                ),
-              ),
-              Positioned.fill(child: _call(words, state)),
-              if (film != null && _isWon)
-                SizedBox.square(dimension: size, child: _won(words, state)),
-            ],
+    return CarromPlace(
+      size: size,
+      board: Stack(
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: CarromBench(
+              table: _table,
+              state: state,
+              size: size,
+              showing: film == null ? null : (film: film, time: _time),
+              onShoot: _shoot,
+            ),
           ),
-        ),
-        const SizedBox(height: BoardSize.gap),
-        _line(words, state),
-        const Spacer(),
-      ],
+          Positioned.fill(
+            child: BoardPop(
+              id: (_films, _hasLanded),
+              pop: film != null && _hasLanded ? words.popOf(film.event) : null,
+            ),
+          ),
+          Positioned.fill(child: _call(words, state)),
+          if (film != null && _isWon)
+            SizedBox.square(dimension: size, child: _won(words, state)),
+        ],
+      ),
+      line: _line(words, state),
     );
   }
 
   Widget _line(AppLocalizations words, CarromState state) => Consumer(
     builder: (context, ref, _) {
       ref.watch(carromAimProvider);
-      final (:text, :tone) = _story(words, state);
-      return Padding(
-        padding: EdgeInsets.symmetric(horizontal: FrameMetrics.of(context).pad),
-        child: StatusPill(text, tone: tone),
-      );
+      final story = _story(words, state);
+      return CarromPlace.pillOf(context, story);
     },
   );
 

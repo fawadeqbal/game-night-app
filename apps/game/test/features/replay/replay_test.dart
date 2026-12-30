@@ -78,16 +78,17 @@ void main() {
 
   group('on every phone', () {
     for (final look in Look.values) {
-      for (final (game, name, played) in [
-        (GameKind.doubleSix, 'double-six', 4),
-        (GameKind.snakes, 'snakes', 9),
-        (GameKind.kat, 'kat', 10),
-        (GameKind.carrom, 'carrom', 5),
+      for (final (game, name, played, within) in [
+        (GameKind.doubleSix, 'double-six', 4, .1),
+        (GameKind.snakes, 'snakes', 9, .1),
+        (GameKind.kat, 'kat', 10, .1),
+        // Its controls stand beside the board, so the board is smaller.
+        (GameKind.carrom, 'carrom', 5, .28),
       ]) {
         testWidgets('$name (${look.name})', (tester) async {
           await open(tester, webGame(game), look: look);
           await watchTo(tester, played);
-          await look.check(tester, 'replay/$name-paused', within: .1);
+          await look.check(tester, 'replay/$name-paused', within: within);
         });
       }
 
@@ -127,6 +128,22 @@ void main() {
         await look.check(tester, 'replay/not-available', within: .17);
       });
     }
+  });
+
+  testWidgets('carrom on a phone on its side', (tester) async {
+    fakes.history.record = webGame(GameKind.carrom);
+    usePhone(tester, const Size(740, 360));
+    final app = await pumpApp(tester, fakes);
+    app.navigation.open('/replay/a-game');
+    await wait(tester, 600);
+    await watchTo(tester, 2);
+    expect(tester.takeException(), isNull);
+    final wood = tester.getRect(find.byType(CarromBoardView));
+    expect(wood.height, greaterThan(300));
+    expect(
+      tester.getRect(find.byType(ReplayBar<ReplaySpeed>)).overlaps(wood),
+      isFalse,
+    );
   });
 
   testWidgets('goes by itself, stops and starts over', (tester) async {

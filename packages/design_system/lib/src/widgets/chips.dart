@@ -1,8 +1,10 @@
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
+import 'package:gn_design_system/src/game/sideways.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
+import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/currency_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -129,6 +131,31 @@ class GameChip extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// A game's row of chips (`.gchips`). Where they don't fit, the ones in a
+/// [Flexible] are cut, or in a [FramePanel] all of them are a little smaller.
+class GameChips extends StatelessWidget {
+  const GameChips({required this.children, super.key});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final isNarrow = FramePanel.isRound(context);
+    final row = Row(
+      mainAxisSize: isNarrow ? MainAxisSize.min : MainAxisSize.max,
+      spacing: Space.x6,
+      children: children,
+    );
+    return isNarrow
+        ? FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: row,
+          )
+        : row;
+  }
 }
 
 /// The XP bar (`.xp`): a rounded track with a filled share that grows.

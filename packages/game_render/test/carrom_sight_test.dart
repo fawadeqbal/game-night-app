@@ -112,29 +112,40 @@ void main() {
     );
   });
 
-  test('no line leaves the bed', () {
+  test('no line leaves the bed, or bends', () {
     final random = math.Random(5);
+    var short = 0;
     for (var i = 0; i < 2000; i++) {
       final radius = i.isEven ? _r : CarromBoard.pieceRadius;
       final room = CarromBoard.size - 2 * radius;
-      final trail = CarromSight.trail(
-        Offset(
-          radius + random.nextDouble() * room,
-          radius + random.nextDouble() * room,
-        ),
-        Offset.fromDirection(random.nextDouble() * 2 * math.pi),
-        radius,
-        400,
+      final from = Offset(
+        radius + random.nextDouble() * room,
+        radius + random.nextDouble() * room,
       );
-      for (final at in trail) {
-        for (final value in [at.dx, at.dy]) {
-          expect(
-            value,
-            inInclusiveRange(radius - 1e-6, CarromBoard.size - radius + 1e-6),
-          );
-        }
+      final way = Offset.fromDirection(random.nextDouble() * 2 * math.pi);
+      final line = CarromSight.onward(from, way, radius, 110);
+      if (line == null) continue;
+      final (start, end) = line;
+      expect((start - from).distance, closeTo(radius, 1e-6));
+      expect(_off(end, from, way), closeTo(0, 1e-6));
+      final length = (end - start).distance;
+      expect(length, inInclusiveRange(14, 110 + 1e-6));
+      if (length < 109) short++;
+      for (final value in [end.dx, end.dy]) {
+        expect(value, inInclusiveRange(0, CarromBoard.size));
       }
     }
+    expect(short, greaterThan(100));
+  });
+
+  test('a piece at the border is shown straight into it', () {
+    // A piece beside the left cushion, hit from the right and a little below.
+    const from = Offset(57, 714);
+    const way = Offset(-.8, -.6);
+    final (_, end) = CarromSight.onward(from, way, 26, 110)!;
+    expect(end.dx, inInclusiveRange(1, 6));
+    // Right against it there is no line at all.
+    expect(CarromSight.onward(const Offset(26, 500), way, 26, 110), isNull);
   });
 }
 

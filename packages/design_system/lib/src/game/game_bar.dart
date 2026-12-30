@@ -1,5 +1,6 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/frame_metrics.dart';
+import 'package:gn_design_system/src/game/sideways.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
 import 'package:gn_design_system/src/widgets/inset_highlight.dart';
@@ -22,16 +23,24 @@ class GameBar extends StatelessWidget {
   final Widget? leading;
   final Widget? trailing;
 
+  static TextStyle _titleStyle(double size) => GameType.display(
+    size,
+    letterSpacing: 0,
+  ).copyWith(height: 1.15, color: GameColors.onFelt);
+
   @override
   Widget build(BuildContext context) {
     final m = FrameMetrics.of(context);
+    final isNarrow = FramePanel.isRound(context);
     return SizedBox(
       height: m.bar,
       child: Padding(
         // The buttons' tap boxes reach past what is drawn; the drawn part
         // still lines up with the rows below.
         padding: EdgeInsets.symmetric(
-          horizontal: m.pad - (HitTarget.button - m.barButton) / 2,
+          horizontal: isNarrow
+              ? 0
+              : m.pad - (HitTarget.button - m.barButton) / 2,
         ),
         child: Row(
           spacing: 8,
@@ -43,16 +52,17 @@ class GameBar extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GameType.display(
-                        m.titleSize,
-                        letterSpacing: 0,
-                      ).copyWith(height: 1.15, color: GameColors.onFelt),
-                    ),
-                    if (subtitle != null)
+                    if (isNarrow)
+                      _NarrowTitle(title)
+                    else
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: _titleStyle(m.titleSize),
+                      ),
+                    if (subtitle != null && !isNarrow)
                       Opacity(
                         opacity: GameColors.onFeltSoft,
                         child: Text(
@@ -76,6 +86,32 @@ class GameBar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The table's name on up to two lines, smaller where a word doesn't fit.
+class _NarrowTitle extends StatelessWidget {
+  const _NarrowTitle(this.title);
+
+  final String title;
+
+  /// Most words fit in it whole, and most names of two take two lines.
+  static const double _line = 68;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: _line),
+      child: Text(
+        title,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        textAlign: TextAlign.center,
+        textWidthBasis: TextWidthBasis.longestLine,
+        style: GameBar._titleStyle(FontSizes.body),
+      ),
+    ),
+  );
 }
 
 /// `.gb`: a dark see-through button on the table, square with an icon,

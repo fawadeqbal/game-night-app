@@ -70,7 +70,7 @@ class DailyPlayScreen extends ConsumerWidget {
         isOn: play.isSolved && play.stars == CarromLesson.mostStars,
         child: GameFrame(
           background: const CarromTable(),
-          boardToEdges: true,
+          beside: carromBeside,
           bar: GameBar(
             title: name,
             subtitle: words.dlyTryOf(
@@ -142,8 +142,7 @@ class _Chips extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
     final best = ref.watch(dailyProvider.select((daily) => daily?.best));
-    return Row(
-      spacing: Space.x6,
+    return GameChips(
       children: [
         Flexible(
           child: GameChip(
@@ -185,30 +184,27 @@ class _After extends ConsumerWidget {
     final canGoOn =
         session.attempt < DailyShots.mostTries &&
         !(play.isSolved && play.shots.length == 1);
-    Widget button(
+    ({Widget button, bool isMain}) button(
       String label,
       VoidCallback onPressed, {
       required bool isMain,
-    }) => Expanded(
-      flex: isMain ? 2 : 1,
-      child: GameButton(
+    }) => (
+      isMain: isMain,
+      button: GameButton(
         label: label,
         kind: isMain ? GameButtonKind.gold : GameButtonKind.soft,
         isTight: true,
         onPressed: onPressed,
       ),
     );
-    return Row(
-      spacing: Space.x10,
-      children: [
-        if (canGoOn)
-          button(words.trnAgain, session.again, isMain: !play.isSolved),
-        button(
-          words.dlyToBoard,
-          () => AppNavigation.of(context).open(AppScreen.dailyShot.path),
-          isMain: play.isSolved || !canGoOn,
-        ),
-      ],
-    );
+    return HudActions([
+      if (canGoOn)
+        button(words.trnAgain, session.again, isMain: !play.isSolved),
+      button(
+        words.dlyToBoard,
+        () => AppNavigation.of(context).open(AppScreen.dailyShot.path),
+        isMain: play.isSolved || !canGoOn,
+      ),
+    ]);
   }
 }

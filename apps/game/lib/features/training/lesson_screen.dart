@@ -55,7 +55,7 @@ class LessonScreen extends ConsumerWidget {
         isOn: play.isSolved && play.stars == CarromLesson.mostStars,
         child: GameFrame(
           background: const CarromTable(),
-          boardToEdges: true,
+          beside: carromBeside,
           bar: GameBar(
             title: words.nameOf(lesson),
             subtitle: '$stage · ${words.trnPlace(lesson.place, many)}',
@@ -134,8 +134,7 @@ class _Chips extends ConsumerWidget {
     final best = ref.watch(
       trainingProvider.select((training) => training.stars[lesson.id] ?? 0),
     );
-    return Row(
-      spacing: Space.x6,
+    return GameChips(
       children: [
         Flexible(
           child: GameChip(
@@ -192,14 +191,13 @@ class _After extends ConsumerWidget {
       isTight: true,
       onPressed: onPressed,
     );
-    return Row(
-      spacing: Space.x10,
-      children: play.isSolved
+    return HudActions(
+      play.isSolved
           ? [
-              Expanded(child: button(words.trnAgain, session.again)),
-              Expanded(
-                flex: 2,
-                child: next == null
+              (button: button(words.trnAgain, session.again), isMain: false),
+              (
+                isMain: true,
+                button: next == null
                     ? button(words.trnFinish, navigation.back, isMain: true)
                     : button(
                         words.trnNext,
@@ -213,10 +211,13 @@ class _After extends ConsumerWidget {
             ]
           : [
               if (play.canBeShown)
-                Expanded(child: button(words.trnShowMe, session.showAnswer)),
-              Expanded(
-                flex: 2,
-                child: button(words.trnAgain, session.again, isMain: true),
+                (
+                  button: button(words.trnShowMe, session.showAnswer),
+                  isMain: false,
+                ),
+              (
+                button: button(words.trnAgain, session.again, isMain: true),
+                isMain: true,
               ),
             ],
     );

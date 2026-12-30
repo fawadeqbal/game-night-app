@@ -13,11 +13,19 @@ abstract final class BoardSize {
   static double lineOf(BuildContext context) =>
       StatusPill.heightIn(context) + gap;
 
-  static double of(BuildContext context, {double largest = double.infinity}) {
+  /// With something [beside] it, it leaves that much free at either side.
+  static double of(
+    BuildContext context, {
+    double largest = double.infinity,
+    double beside = 0,
+  }) {
     final media = MediaQuery.of(context);
     final metrics = FrameMetrics.of(context);
     final height = metrics.boardHeight(media) - lineOf(context);
-    final width = media.size.width - 2 * metrics.pad - media.padding.horizontal;
+    final width =
+        media.size.width -
+        2 * math.max(metrics.pad, beside) -
+        media.padding.horizontal;
     final least = math.min(math.min(width, height), largest);
     return math.max(_smallest, least).floorToDouble();
   }

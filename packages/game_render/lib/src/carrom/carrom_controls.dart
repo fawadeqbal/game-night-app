@@ -1,13 +1,17 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 
-/// How wide a control at the board's side is, and what of it a finger can
-/// touch.
-const double carromControl = 30;
+/// How wide a control beside the board is, and what of it a finger can touch.
+/// That reaches over the board's frame, never over the bed.
+const double carromControl = 24;
 const double carromTouch = 48;
 
-LinearGradient carromSheen(List<Color> colors) =>
-    LinearGradient(colors: colors, stops: const [0, .5, 1]);
+/// What a control keeps free to the board, and to the edge of the screen.
+const double carromControlGap = 6;
+const double _toEdge = 4;
+
+/// What the board leaves free at either side for its controls.
+const double carromBeside = _toEdge + carromControl + carromControlGap;
 
 /// The white knob of the power bar and of the rail.
 class CarromKnob extends StatelessWidget {
@@ -46,18 +50,43 @@ class CarromKnob extends StatelessWidget {
   );
 }
 
-/// The groove a control lies in.
-RRect paintCarromGroove(Canvas canvas, Size size, List<Color> colors) {
+/// The case of a control: wood as the board's frame, with a brass line round
+/// the slot in it. Returns the slot.
+RRect paintCarromCase(Canvas canvas, Size size) {
   final box = Offset.zero & size;
-  final shape = RRect.fromRectAndRadius(box, const Radius.circular(15));
+  final shape = RRect.fromRectAndRadius(box, Radius.circular(size.width / 2));
+  final slot = shape.deflate(3.5);
   canvas
     ..drawRRect(
       shape.shift(const Offset(0, 4)),
       Paint()
-        ..color = CarromColors.grooveDrop
+        ..color = CarromColors.caseDrop
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, cssBlurSigma(10)),
     )
-    ..drawRRect(shape.inflate(2), Paint()..color = CarromColors.grooveLine)
-    ..drawRRect(shape, Paint()..shader = carromSheen(colors).createShader(box));
-  return shape;
+    ..drawRRect(
+      shape,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: CarromColors.caseWood,
+          stops: [0, .5, 1],
+        ).createShader(box),
+    )
+    ..drawRRect(
+      shape.deflate(.5),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..color = CarromColors.railEdge,
+    )
+    ..drawRRect(slot.inflate(1), Paint()..color = CarromColors.inlay)
+    ..drawRRect(
+      slot,
+      Paint()
+        ..shader = const LinearGradient(
+          colors: CarromColors.slot,
+          stops: [0, .5, 1],
+        ).createShader(box),
+    );
+  return slot;
 }

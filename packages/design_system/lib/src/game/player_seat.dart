@@ -4,6 +4,7 @@ import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
 import 'package:gn_design_system/src/game/frame_metrics.dart';
 import 'package:gn_design_system/src/game/seat_ring.dart';
+import 'package:gn_design_system/src/game/sideways.dart';
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
@@ -80,7 +81,8 @@ final class SeatInfo {
 }
 
 /// The players' row (`.gs.gf .strip`): two cards with VS between them, or
-/// a row of smaller cards for three or more that scrolls if it must.
+/// a row of smaller cards for three or more that scrolls if it must. In a
+/// [FramePanel] they stand under each other.
 class PlayerStrip extends StatelessWidget {
   const PlayerStrip({required this.seats, super.key});
 
@@ -91,8 +93,26 @@ class PlayerStrip extends StatelessWidget {
     color: Color(0x4D000000),
   );
 
+  Widget _stacked(BuildContext context) {
+    final isPair = seats.length == 2;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: isPair ? 8 : 5,
+      children: [
+        for (final seat in seats)
+          Flexible(
+            child: SizedBox(
+              height: isPair ? FrameMetrics.of(context).players + 6 : 42,
+              child: PlayerSeat(seat, compact: !isPair),
+            ),
+          ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (FramePanel.isRound(context)) return _stacked(context);
     if (seats.length == 2) {
       return Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,

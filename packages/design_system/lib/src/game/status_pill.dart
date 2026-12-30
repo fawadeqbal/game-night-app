@@ -19,11 +19,17 @@ enum StatusTone {
 /// do. Its room is always kept, so the board never moves. Text between two
 /// asterisks is a number that matters.
 class StatusPill extends StatelessWidget {
-  const StatusPill(this.text, {this.tone = StatusTone.plain, super.key});
+  const StatusPill(this.text, {this.tone = StatusTone.plain, super.key})
+    : _wraps = false;
+
+  /// In a narrow place: on more lines, as high as they are.
+  const StatusPill.card(this.text, {this.tone = StatusTone.plain, super.key})
+    : _wraps = true;
 
   /// Null shows nothing.
   final String? text;
   final StatusTone tone;
+  final bool _wraps;
 
   static const _fills = {
     StatusTone.plain: Color(0xD1120C08),
@@ -36,6 +42,9 @@ class StatusPill extends StatelessWidget {
   static double heightIn(BuildContext context) =>
       12 + MediaQuery.textScalerOf(context).scale(20);
 
+  Widget _fitted(Widget text) =>
+      _wraps ? text : FittedBox(fit: BoxFit.scaleDown, child: text);
+
   @override
   Widget build(BuildContext context) {
     final c = GameColors.of(context);
@@ -43,7 +52,7 @@ class StatusPill extends StatelessWidget {
     final size = (MediaQuery.sizeOf(context).width * .034).clamp(13.0, 16.0);
     final ink = tone == StatusTone.mine ? c.accentInk : GameColors.onFelt;
     return SizedBox(
-      height: heightIn(context),
+      height: _wraps ? null : heightIn(context),
       child: text == null
           ? null
           : Semantics(
@@ -52,18 +61,17 @@ class StatusPill extends StatelessWidget {
               excludeSemantics: true,
               child: AnimatedContainer(
                 duration: Motion.of(context).turn,
-                padding: const EdgeInsets.symmetric(
+                padding: EdgeInsets.symmetric(
                   horizontal: 14,
-                  vertical: 6,
+                  vertical: _wraps ? 9 : 6,
                 ),
                 decoration: BoxDecoration(
                   color: _fills[tone] ?? c.accent,
-                  borderRadius: BorderRadius.circular(99),
+                  borderRadius: BorderRadius.circular(_wraps ? 18 : 99),
                   boxShadow: [cssShadow(0, 6, 16, const Color(0x59000000))],
                 ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text.rich(
+                child: _fitted(
+                  Text.rich(
                     markedText(
                       text,
                       GameType.display(
@@ -71,7 +79,8 @@ class StatusPill extends StatelessWidget {
                         letterSpacing: .02,
                       ).copyWith(height: 1, color: ink),
                     ),
-                    maxLines: 1,
+                    maxLines: _wraps ? null : 1,
+                    textAlign: _wraps ? TextAlign.center : null,
                     style: GameType.body(
                       size,
                       weight: GameFonts.extraBold,

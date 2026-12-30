@@ -46,7 +46,7 @@ class DailyAnswerScreen extends ConsumerWidget {
     return KeepAwake(
       child: GameFrame(
         background: const CarromTable(),
-        boardToEdges: true,
+        beside: carromBeside,
         bar: GameBar(
           title: words.dlyYesterday,
           subtitle: name,
@@ -57,8 +57,7 @@ class DailyAnswerScreen extends ConsumerWidget {
           ),
           trailing: const SizedBox.square(dimension: HitTarget.button),
         ),
-        chips: Row(
-          spacing: Space.x6,
+        chips: GameChips(
           children: [
             Flexible(
               child: GameChip(
@@ -98,25 +97,24 @@ class DailyAnswerScreen extends ConsumerWidget {
         ),
         hud: isOver
             ? GameHud.whole(
-                Row(
-                  spacing: Space.x10,
-                  children: [
-                    Expanded(
-                      child: button(
-                        words.trnAgain,
-                        session.again,
-                        GameButtonKind.soft,
-                      ),
+                HudActions([
+                  (
+                    button: button(
+                      words.trnAgain,
+                      session.again,
+                      GameButtonKind.soft,
                     ),
-                    Expanded(
-                      child: button(
-                        words.trnShowMe,
-                        session.showAnswer,
-                        GameButtonKind.gold,
-                      ),
+                    isMain: false,
+                  ),
+                  (
+                    button: button(
+                      words.trnShowMe,
+                      session.showAnswer,
+                      GameButtonKind.gold,
                     ),
-                  ],
-                ),
+                    isMain: false,
+                  ),
+                ]),
               )
             : GameHud(
                 left: FittedBox(

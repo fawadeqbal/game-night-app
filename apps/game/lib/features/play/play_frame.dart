@@ -90,7 +90,7 @@ class PlayFrame extends ConsumerWidget {
                 ),
         ),
         chips: isBare
-            ? Row(children: [?game.chip(table)])
+            ? GameChips(children: [?game.chip(table)])
             : _Chips(
                 game.chip(table),
                 pot: room.matchId == null && !table.isReplay ? room.pot : 0,
@@ -101,7 +101,7 @@ class PlayFrame extends ConsumerWidget {
         ]),
         room: isBare ? const SizedBox.shrink() : strip,
         board: _Board(table, game),
-        boardToEdges: game.boardToEdges,
+        beside: game.beside,
         hud: foot != null
             ? GameHud.whole(foot!)
             : GameHud(
@@ -208,10 +208,10 @@ class _Chips extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
     final balance = ref.watch(progressProvider).value?.value.balance;
-    return Row(
-      spacing: Space.x6,
+    return GameChips(
       children: [
-        if (balance != null) ...[
+        // What they own has no room beside the board.
+        if (balance != null && !FramePanel.isRound(context)) ...[
           AmountChip(
             amount: balance.coins,
             isSmall: true,

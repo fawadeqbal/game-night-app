@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:game_night/app/cues.dart';
-import 'package:game_night/features/play/board_size.dart';
 import 'package:game_night/features/play/carrom/carrom_aim.dart';
 import 'package:game_night/features/play/carrom/carrom_bench.dart';
 import 'package:game_night/features/play/carrom/carrom_game.dart';
+import 'package:game_night/features/play/carrom/carrom_place.dart';
 import 'package:game_night/features/play/carrom/carrom_sounds.dart';
 import 'package:game_night/features/play/carrom/carrom_words.dart';
 import 'package:game_night/features/play/play_game.dart';
@@ -53,8 +53,6 @@ class LessonBoard extends ConsumerStatefulWidget {
 
 class _LessonBoardState extends ConsumerState<LessonBoard>
     with SingleTickerProviderStateMixin {
-  static const double _largest = 720;
-
   /// A shot is the lesson itself, so it runs with reduced motion too.
   late final _time =
       AnimationController(
@@ -135,45 +133,38 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     final state = CarromGameScreen.stateOf(widget.table);
-    final size = BoardSize.of(context, largest: _largest);
+    final size = CarromBench.sizeOf(context);
     final film = _film;
-    return Column(
-      children: [
-        const Spacer(),
-        SizedBox(
-          height: size,
-          child: Stack(
-            alignment: Alignment.center,
-            clipBehavior: Clip.none,
-            children: [
-              Positioned.fill(
-                child: CarromBench(
-                  table: widget.table,
-                  state: state,
-                  size: size,
-                  showing: film == null ? null : (film: film, time: _time),
-                  onShoot: _shoot,
-                  // When it is shown how, all of it is.
-                  aimReach: _play.isDemo ? null : widget.aimReach,
-                ),
-              ),
-              Positioned.fill(
-                child: BoardPop(
-                  id: (_play.round, _play.shots.length, _hasLanded),
-                  pop: film?.event.verdict.foul != null && _hasLanded
-                      ? PopText(words.crmFoulPop, PopKind.stamp)
-                      : null,
-                ),
-              ),
-              if (_play.isSolved || _play.isOut)
-                SizedBox.square(dimension: size, child: _card(words)),
-            ],
+    return CarromPlace(
+      size: size,
+      board: Stack(
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: CarromBench(
+              table: widget.table,
+              state: state,
+              size: size,
+              showing: film == null ? null : (film: film, time: _time),
+              onShoot: _shoot,
+              // When it is shown how, all of it is.
+              aimReach: _play.isDemo ? null : widget.aimReach,
+            ),
           ),
-        ),
-        const SizedBox(height: BoardSize.gap),
-        _line(words, state),
-        const Spacer(),
-      ],
+          Positioned.fill(
+            child: BoardPop(
+              id: (_play.round, _play.shots.length, _hasLanded),
+              pop: film?.event.verdict.foul != null && _hasLanded
+                  ? PopText(words.crmFoulPop, PopKind.stamp)
+                  : null,
+            ),
+          ),
+          if (_play.isSolved || _play.isOut)
+            SizedBox.square(dimension: size, child: _card(words)),
+        ],
+      ),
+      line: _line(words, state),
     );
   }
 
@@ -212,11 +203,8 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
   Widget _line(AppLocalizations words, CarromState state) => Consumer(
     builder: (context, ref, _) {
       ref.watch(carromAimProvider);
-      final (:text, :tone) = _story(words, state);
-      return Padding(
-        padding: EdgeInsets.symmetric(horizontal: FrameMetrics.of(context).pad),
-        child: StatusPill(text, tone: tone),
-      );
+      final story = _story(words, state);
+      return CarromPlace.pillOf(context, story);
     },
   );
 
