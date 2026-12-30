@@ -57,8 +57,7 @@ class DailyAnswerScreen extends ConsumerWidget {
           ),
           trailing: const SizedBox.square(dimension: HitTarget.button),
         ),
-        chips: Row(
-          spacing: Space.x6,
+        chips: GameChips(
           children: [
             Flexible(
               child: GameChip(

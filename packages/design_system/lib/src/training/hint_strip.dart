@@ -20,39 +20,39 @@ class HintStrip extends StatelessWidget {
     // The words need all of a narrow place.
     final isNarrow = FramePanel.isRound(context);
     return Container(
-    padding: EdgeInsets.symmetric(
-      horizontal: Space.x12,
-      vertical: isNarrow ? Space.x8 : Space.x4,
-    ),
-    decoration: BoxDecoration(
-      color: _fill,
-      borderRadius: BorderRadius.circular(16),
-    ),
-    child: Row(
-      spacing: Space.x10,
-      children: [
-        if (!isNarrow) GameIcon(icon, size: 24, color: GameColors.gold),
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, box) => FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: SizedBox(
-                width: box.maxWidth,
-                child: Text(
-                  text,
-                  style: GameType.body(
-                    isNarrow ? FontSizes.label : FontSizes.body,
-                    weight: GameFonts.extraBold,
-                    height: TallScript.of(context) ? 1.7 : 1.25,
-                  ).copyWith(color: GameColors.onFelt),
+      padding: EdgeInsets.symmetric(
+        horizontal: Space.x12,
+        vertical: isNarrow ? Space.x8 : Space.x4,
+      ),
+      decoration: BoxDecoration(
+        color: _fill,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        spacing: Space.x10,
+        children: [
+          if (!isNarrow) GameIcon(icon, size: 24, color: GameColors.gold),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, box) => FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: SizedBox(
+                  width: box.maxWidth,
+                  child: Text(
+                    text,
+                    style: GameType.body(
+                      isNarrow ? FontSizes.label : FontSizes.body,
+                      weight: GameFonts.extraBold,
+                      height: TallScript.of(context) ? 1.7 : 1.25,
+                    ).copyWith(color: GameColors.onFelt),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
   }
 }

@@ -23,10 +23,14 @@ class GameBar extends StatelessWidget {
   final Widget? leading;
   final Widget? trailing;
 
+  static TextStyle _titleStyle(double size) => GameType.display(
+    size,
+    letterSpacing: 0,
+  ).copyWith(height: 1.15, color: GameColors.onFelt);
+
   @override
   Widget build(BuildContext context) {
     final m = FrameMetrics.of(context);
-    // In a narrow place the name takes both lines.
     final isNarrow = FramePanel.isRound(context);
     return SizedBox(
       height: m.bar,
@@ -48,16 +52,16 @@ class GameBar extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      title,
-                      maxLines: isNarrow ? 2 : 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: GameType.display(
-                        isNarrow ? FontSizes.body : m.titleSize,
-                        letterSpacing: 0,
-                      ).copyWith(height: 1.15, color: GameColors.onFelt),
-                    ),
+                    if (isNarrow)
+                      _NarrowTitle(title)
+                    else
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: _titleStyle(m.titleSize),
+                      ),
                     if (subtitle != null && !isNarrow)
                       Opacity(
                         opacity: GameColors.onFeltSoft,
@@ -82,6 +86,32 @@ class GameBar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The table's name on up to two lines, smaller where a word doesn't fit.
+class _NarrowTitle extends StatelessWidget {
+  const _NarrowTitle(this.title);
+
+  final String title;
+
+  /// Most words fit in it whole.
+  static const double _line = 88;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: _line),
+      child: Text(
+        title,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        textAlign: TextAlign.center,
+        textWidthBasis: TextWidthBasis.longestLine,
+        style: GameBar._titleStyle(FontSizes.body),
+      ),
+    ),
+  );
 }
 
 /// `.gb`: a dark see-through button on the table, square with an icon,

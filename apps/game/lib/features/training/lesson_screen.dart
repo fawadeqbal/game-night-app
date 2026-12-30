@@ -134,8 +134,7 @@ class _Chips extends ConsumerWidget {
     final best = ref.watch(
       trainingProvider.select((training) => training.stars[lesson.id] ?? 0),
     );
-    return Row(
-      spacing: Space.x6,
+    return GameChips(
       children: [
         Flexible(
           child: GameChip(

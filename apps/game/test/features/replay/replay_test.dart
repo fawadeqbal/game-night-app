@@ -78,16 +78,17 @@ void main() {
 
   group('on every phone', () {
     for (final look in Look.values) {
-      for (final (game, name, played) in [
-        (GameKind.doubleSix, 'double-six', 4),
-        (GameKind.snakes, 'snakes', 9),
-        (GameKind.kat, 'kat', 10),
-        (GameKind.carrom, 'carrom', 5),
+      for (final (game, name, played, within) in [
+        (GameKind.doubleSix, 'double-six', 4, .1),
+        (GameKind.snakes, 'snakes', 9, .1),
+        (GameKind.kat, 'kat', 10, .1),
+        // Its controls stand beside the board, so the board is smaller.
+        (GameKind.carrom, 'carrom', 5, .2),
       ]) {
         testWidgets('$name (${look.name})', (tester) async {
           await open(tester, webGame(game), look: look);
           await watchTo(tester, played);
-          await look.check(tester, 'replay/$name-paused', within: .1);
+          await look.check(tester, 'replay/$name-paused', within: within);
         });
       }
 

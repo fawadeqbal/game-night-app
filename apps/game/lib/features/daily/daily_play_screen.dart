@@ -142,8 +142,7 @@ class _Chips extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final words = AppLocalizations.of(context);
     final best = ref.watch(dailyProvider.select((daily) => daily?.best));
-    return Row(
-      spacing: Space.x6,
+    return GameChips(
       children: [
         Flexible(
           child: GameChip(
@@ -198,16 +197,14 @@ class _After extends ConsumerWidget {
         onPressed: onPressed,
       ),
     );
-    return HudActions(
-      [
-        if (canGoOn)
-          button(words.trnAgain, session.again, isMain: !play.isSolved),
-        button(
-          words.dlyToBoard,
-          () => AppNavigation.of(context).open(AppScreen.dailyShot.path),
-          isMain: play.isSolved || !canGoOn,
-        ),
-      ],
-    );
+    return HudActions([
+      if (canGoOn)
+        button(words.trnAgain, session.again, isMain: !play.isSolved),
+      button(
+        words.dlyToBoard,
+        () => AppNavigation.of(context).open(AppScreen.dailyShot.path),
+        isMain: play.isSolved || !canGoOn,
+      ),
+    ]);
   }
 }
