@@ -1,0 +1,72 @@
+name: Scratch turn colors
+on:
+  push:
+    branches: [scratch/turn-phone]
+permissions:
+  contents: write
+concurrency:
+  group: scratch-turn-phone
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [android-snakes.n1, android-snakes.n2, android-snakes.n3, android-snakes.n4, android-snakes.n5, android-snakes.n6, android-snakes.n7, android-snakes.n8, android-snakes.o1, android-snakes.o2, android-snakes.o3, android-snakes.o4, android-snakes.o5, android-snakes.o6, android-snakes.o7, android-snakes.o8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        if: false
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - name: Web
+        if: false
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set -x
+          O=/tmp/out; mkdir -p $O; S=$GITHUB_WORKSPACE/scratchweb
+          mkdir -p /tmp/drive && cp $S/*.mjs /tmp/drive && (cd /tmp/drive && npm init -y >/dev/null && npm i puppeteer-core >/dev/null)
+          if [ $PART = webbefore ]; then git fetch -q --depth 1 origin main; git checkout -q FETCH_HEAD -- packages; fi
+          flutter pub get > /dev/null
+          if [ $PART = probe ]; then
+            cp $S/probe.dart apps/game/lib/probe.dart
+            (cd apps/game && flutter build web --release --wasm --no-web-resources-cdn -t lib/probe.dart)
+            export GAMES=probe
+          else
+            python3 tool/web_build.py --env env/dev.example.json
+          fi
+          node /tmp/drive/serve.mjs apps/game/build/web 8099 & sleep 1
+          (cd /tmp/drive && timeout 400 node drive.mjs http://localhost:8099 $O) > $O/log.txt 2>&1 || true
+      - name: Phone
+        if: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/out /tmp/apk; gh release download $(case ${{ matrix.part }} in *.o*) echo v1.16.0;; *) echo v1.16.1;; esac) -R ${{ github.repository }} -p '*.apk' -D /tmp/apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        if: true
+        continue-on-error: true
+        timeout-minutes: 11
+        env:
+          PART: ${{ matrix.part }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: GAMES=${PART#android-} timeout 480 bash scratchweb/android.sh > /tmp/out/log.txt 2>&1
+      - name: Keep it
+        if: always()
+        run: |
+          cd /tmp/out && git init -q -b out . && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:scratch/turn-out-${{ matrix.part }}
