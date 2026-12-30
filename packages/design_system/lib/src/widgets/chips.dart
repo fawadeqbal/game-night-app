@@ -1,6 +1,7 @@
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
+import 'package:gn_design_system/src/game/sideways.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -103,6 +104,22 @@ class GameChip extends StatelessWidget {
 
   static const _urgent = Color(0x8CC81E24);
 
+  /// Cut where they don't fit, or smaller in a [FramePanel].
+  Widget _words(BuildContext context) {
+    final words = Text(
+      text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: GameType.body(
+        FontSizes.small,
+        weight: GameFonts.black,
+      ).copyWith(color: GameColors.onFelt),
+    );
+    return FramePanel.isRound(context)
+        ? FittedBox(fit: BoxFit.scaleDown, child: words)
+        : words;
+  }
+
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -115,17 +132,7 @@ class GameChip extends StatelessWidget {
       spacing: 5,
       children: [
         ?picture,
-        Flexible(
-          child: Text(
-            text,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: GameType.body(
-              FontSizes.small,
-              weight: GameFonts.black,
-            ).copyWith(color: GameColors.onFelt),
-          ),
-        ),
+        Flexible(child: _words(context)),
       ],
     ),
   );

@@ -191,31 +191,29 @@ class _CarromBoardAreaState extends ConsumerState<CarromBoardArea>
     return CarromPlace(
       size: size,
       board: Stack(
-            alignment: Alignment.center,
-            clipBehavior: Clip.none,
-            children: [
-              Positioned.fill(
-                child: CarromBench(
-                  table: _table,
-                  state: state,
-                  size: size,
-                  showing: film == null ? null : (film: film, time: _time),
-                  onShoot: _shoot,
-                ),
-              ),
-              Positioned.fill(
-                child: BoardPop(
-                  id: (_films, _hasLanded),
-                  pop: film != null && _hasLanded
-                      ? words.popOf(film.event)
-                      : null,
-                ),
-              ),
-              Positioned.fill(child: _call(words, state)),
-              if (film != null && _isWon)
-                SizedBox.square(dimension: size, child: _won(words, state)),
-            ],
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: CarromBench(
+              table: _table,
+              state: state,
+              size: size,
+              showing: film == null ? null : (film: film, time: _time),
+              onShoot: _shoot,
+            ),
           ),
+          Positioned.fill(
+            child: BoardPop(
+              id: (_films, _hasLanded),
+              pop: film != null && _hasLanded ? words.popOf(film.event) : null,
+            ),
+          ),
+          Positioned.fill(child: _call(words, state)),
+          if (film != null && _isWon)
+            SizedBox.square(dimension: size, child: _won(words, state)),
+        ],
+      ),
       line: _line(words, state),
     );
   }

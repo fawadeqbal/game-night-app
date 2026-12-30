@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/oklab.dart';
+import 'package:gn_design_system/src/game/sideways.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
 import 'package:gn_design_system/src/tokens/spacing.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
@@ -9,7 +10,8 @@ import 'package:gn_design_system/src/widgets/pressable.dart';
 
 /// `.rstrip`: the slim row between the players and the board. What has to do
 /// with the others is at the start, the phone's own switches at the end, and
-/// what people send shows up in the [middle] for a moment.
+/// what people send shows up in the [middle] for a moment. In a [FramePanel]
+/// it is narrow, so that comes under it.
 class RoomStrip extends StatelessWidget {
   const RoomStrip({
     this.start = const [],
@@ -38,11 +40,23 @@ class RoomStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strip = _strip(GameColors.of(context));
+    final strip = _strip(
+      GameColors.of(context),
+      isNarrow: FramePanel.isRound(context),
+    );
     return _isOnPage ? SizedBox(height: HitTarget.button, child: strip) : strip;
   }
 
-  Widget _strip(GameColors c) => Stack(
+  /// Buttons that get smaller where they don't all fit.
+  static Widget _group(List<Widget> buttons) => Flexible(
+    flex: buttons.length,
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(children: buttons),
+    ),
+  );
+
+  Widget _strip(GameColors c, {required bool isNarrow}) => Stack(
     clipBehavior: Clip.none,
     children: [
       Positioned.fill(
@@ -60,15 +74,29 @@ class RoomStrip extends StatelessWidget {
         child: OverflowBox(
           minHeight: HitTarget.button,
           maxHeight: HitTarget.button,
-          child: Row(
-            children: [
-              ...start,
-              Expanded(child: Center(child: middle)),
-              ...end,
-            ],
-          ),
+          child: isNarrow
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    if (start.isNotEmpty) _group(start),
+                    if (end.isNotEmpty) _group(end),
+                  ],
+                )
+              : Row(
+                  children: [
+                    ...start,
+                    Expanded(child: Center(child: middle)),
+                    ...end,
+                  ],
+                ),
         ),
       ),
+      if (isNarrow && middle != null)
+        Positioned.fill(
+          top: HitTarget.button,
+          bottom: -HitTarget.button,
+          child: Center(child: middle),
+        ),
     ],
   );
 }

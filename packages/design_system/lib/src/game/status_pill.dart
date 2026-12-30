@@ -42,9 +42,8 @@ class StatusPill extends StatelessWidget {
   static double heightIn(BuildContext context) =>
       12 + MediaQuery.textScalerOf(context).scale(20);
 
-  Widget _fitted(Widget text) => _wraps
-      ? text
-      : FittedBox(fit: BoxFit.scaleDown, child: text);
+  Widget _fitted(Widget text) =>
+      _wraps ? text : FittedBox(fit: BoxFit.scaleDown, child: text);
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +70,8 @@ class StatusPill extends StatelessWidget {
                   borderRadius: BorderRadius.circular(_wraps ? 18 : 99),
                   boxShadow: [cssShadow(0, 6, 16, const Color(0x59000000))],
                 ),
-                child: _fitted(Text.rich(
+                child: _fitted(
+                  Text.rich(
                     markedText(
                       text,
                       GameType.display(
@@ -86,7 +86,8 @@ class StatusPill extends StatelessWidget {
                       weight: GameFonts.extraBold,
                       height: 20 / size,
                     ).copyWith(color: ink),
-                  )),
+                  ),
+                ),
               ),
             ),
     );

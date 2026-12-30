@@ -185,22 +185,21 @@ class _After extends ConsumerWidget {
     final canGoOn =
         session.attempt < DailyShots.mostTries &&
         !(play.isSolved && play.shots.length == 1);
-    Widget button(
+    ({Widget button, bool isMain}) button(
       String label,
       VoidCallback onPressed, {
       required bool isMain,
-    }) => Expanded(
-      flex: isMain ? 2 : 1,
-      child: GameButton(
+    }) => (
+      isMain: isMain,
+      button: GameButton(
         label: label,
         kind: isMain ? GameButtonKind.gold : GameButtonKind.soft,
         isTight: true,
         onPressed: onPressed,
       ),
     );
-    return Row(
-      spacing: Space.x10,
-      children: [
+    return HudActions(
+      [
         if (canGoOn)
           button(words.trnAgain, session.again, isMain: !play.isSolved),
         button(

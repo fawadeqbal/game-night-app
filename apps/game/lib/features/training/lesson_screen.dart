@@ -192,14 +192,13 @@ class _After extends ConsumerWidget {
       isTight: true,
       onPressed: onPressed,
     );
-    return Row(
-      spacing: Space.x10,
-      children: play.isSolved
+    return HudActions(
+      play.isSolved
           ? [
-              Expanded(child: button(words.trnAgain, session.again)),
-              Expanded(
-                flex: 2,
-                child: next == null
+              (button: button(words.trnAgain, session.again), isMain: false),
+              (
+                isMain: true,
+                button: next == null
                     ? button(words.trnFinish, navigation.back, isMain: true)
                     : button(
                         words.trnNext,
@@ -213,10 +212,13 @@ class _After extends ConsumerWidget {
             ]
           : [
               if (play.canBeShown)
-                Expanded(child: button(words.trnShowMe, session.showAnswer)),
-              Expanded(
-                flex: 2,
-                child: button(words.trnAgain, session.again, isMain: true),
+                (
+                  button: button(words.trnShowMe, session.showAnswer),
+                  isMain: false,
+                ),
+              (
+                button: button(words.trnAgain, session.again, isMain: true),
+                isMain: true,
               ),
             ],
     );

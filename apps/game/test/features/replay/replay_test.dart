@@ -129,6 +129,22 @@ void main() {
     }
   });
 
+  testWidgets('carrom on a phone on its side', (tester) async {
+    fakes.history.record = webGame(GameKind.carrom);
+    usePhone(tester, const Size(740, 360));
+    final app = await pumpApp(tester, fakes);
+    app.navigation.open('/replay/a-game');
+    await wait(tester, 600);
+    await watchTo(tester, 2);
+    expect(tester.takeException(), isNull);
+    final wood = tester.getRect(find.byType(CarromBoardView));
+    expect(wood.height, greaterThan(300));
+    expect(
+      tester.getRect(find.byType(ReplayBar<ReplaySpeed>)).overlaps(wood),
+      isFalse,
+    );
+  });
+
   testWidgets('goes by itself, stops and starts over', (tester) async {
     await open(tester, webGame(GameKind.kat));
     expect(bar(tester).played, 0);

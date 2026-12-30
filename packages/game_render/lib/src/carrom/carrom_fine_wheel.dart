@@ -138,7 +138,7 @@ class _WheelPainter extends CustomPainter {
       canvas.drawPath(
         Path()..addPolygon([
           Offset(x, box.center.dy - 4),
-          Offset(x + 5 * way, box.center.dy),
+          Offset(x + 4 * way, box.center.dy),
           Offset(x, box.center.dy + 4),
         ], true),
         Paint()..color = CarromColors.inlay,

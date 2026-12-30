@@ -1,4 +1,5 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
+import 'package:gn_design_system/src/game/sideways.dart';
 import 'package:gn_design_system/src/icons/game_icon.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/radii.dart';
@@ -185,11 +186,13 @@ class ReplayBar<T> extends StatelessWidget {
                 isMain: true,
                 onPressed: onToggle,
               ),
-              Flexible(child: _speeds()),
+              if (!FramePanel.isRound(context)) Flexible(child: _speeds()),
               if (box.maxWidth >= _narrow) Center(child: _count()),
             ],
           ),
         ),
+        if (FramePanel.isRound(context))
+          SizedBox(height: ReplayButton.height, child: _speeds()),
       ],
     ),
   );

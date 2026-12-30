@@ -55,7 +55,9 @@ class CarromPlace extends StatelessWidget {
           top: 0,
           bottom: 0,
           width: sideways.cell,
-          child: Center(child: SizedBox(height: size, child: board)),
+          child: Center(
+            child: SizedBox(height: size, child: board),
+          ),
         ),
         Positioned(
           right: FrameMetrics.of(context).pad,

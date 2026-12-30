@@ -26,13 +26,15 @@ class GameBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = FrameMetrics.of(context);
+    // In a narrow place the name takes both lines.
+    final isNarrow = FramePanel.isRound(context);
     return SizedBox(
       height: m.bar,
       child: Padding(
         // The buttons' tap boxes reach past what is drawn; the drawn part
         // still lines up with the rows below.
         padding: EdgeInsets.symmetric(
-          horizontal: FramePanel.isRound(context)
+          horizontal: isNarrow
               ? 0
               : m.pad - (HitTarget.button - m.barButton) / 2,
         ),
@@ -48,14 +50,15 @@ class GameBar extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      maxLines: 1,
+                      maxLines: isNarrow ? 2 : 1,
                       overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
                       style: GameType.display(
-                        m.titleSize,
+                        isNarrow ? FontSizes.body : m.titleSize,
                         letterSpacing: 0,
                       ).copyWith(height: 1.15, color: GameColors.onFelt),
                     ),
-                    if (subtitle != null)
+                    if (subtitle != null && !isNarrow)
                       Opacity(
                         opacity: GameColors.onFeltSoft,
                         child: Text(

@@ -138,32 +138,32 @@ class _LessonBoardState extends ConsumerState<LessonBoard>
     return CarromPlace(
       size: size,
       board: Stack(
-            alignment: Alignment.center,
-            clipBehavior: Clip.none,
-            children: [
-              Positioned.fill(
-                child: CarromBench(
-                  table: widget.table,
-                  state: state,
-                  size: size,
-                  showing: film == null ? null : (film: film, time: _time),
-                  onShoot: _shoot,
-                  // When it is shown how, all of it is.
-                  aimReach: _play.isDemo ? null : widget.aimReach,
-                ),
-              ),
-              Positioned.fill(
-                child: BoardPop(
-                  id: (_play.round, _play.shots.length, _hasLanded),
-                  pop: film?.event.verdict.foul != null && _hasLanded
-                      ? PopText(words.crmFoulPop, PopKind.stamp)
-                      : null,
-                ),
-              ),
-              if (_play.isSolved || _play.isOut)
-                SizedBox.square(dimension: size, child: _card(words)),
-            ],
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: CarromBench(
+              table: widget.table,
+              state: state,
+              size: size,
+              showing: film == null ? null : (film: film, time: _time),
+              onShoot: _shoot,
+              // When it is shown how, all of it is.
+              aimReach: _play.isDemo ? null : widget.aimReach,
+            ),
           ),
+          Positioned.fill(
+            child: BoardPop(
+              id: (_play.round, _play.shots.length, _hasLanded),
+              pop: film?.event.verdict.foul != null && _hasLanded
+                  ? PopText(words.crmFoulPop, PopKind.stamp)
+                  : null,
+            ),
+          ),
+          if (_play.isSolved || _play.isOut)
+            SizedBox.square(dimension: size, child: _card(words)),
+        ],
+      ),
       line: _line(words, state),
     );
   }

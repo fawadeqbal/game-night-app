@@ -69,26 +69,26 @@ class GameFrame extends StatelessWidget {
               child: sideways != null
                   ? _lying(sideways, m, pad.bottom)
                   : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  bar,
-                  if (chips != null) row(m.chips, chips!, top: 2),
-                  if (players != null) row(m.players, players!),
-                  if (room != null) row(m.room, room!),
-                  Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        side,
-                        0,
-                        side,
-                        FrameMetrics.underBoard,
-                      ),
-                      child: board,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        bar,
+                        if (chips != null) row(m.chips, chips!, top: 2),
+                        if (players != null) row(m.players, players!),
+                        if (room != null) row(m.room, room!),
+                        Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.fromLTRB(
+                              side,
+                              0,
+                              side,
+                              FrameMetrics.underBoard,
+                            ),
+                            child: board,
+                          ),
+                        ),
+                        hud,
+                      ],
                     ),
-                  ),
-                  hud,
-                ],
-              ),
             ),
           ),
         ),
@@ -257,4 +257,28 @@ class GameHud extends StatelessWidget {
           ],
         ),
   );
+}
+
+/// Buttons across the whole of a [GameHud]: beside each other, the main one
+/// twice as wide, or in a [FramePanel] under each other.
+class HudActions extends StatelessWidget {
+  const HudActions(this.actions, {super.key});
+
+  final List<({Widget button, bool isMain})> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final isNarrow = FramePanel.isRound(context);
+    return Flex(
+      direction: isNarrow ? Axis.vertical : Axis.horizontal,
+      crossAxisAlignment: isNarrow
+          ? CrossAxisAlignment.stretch
+          : CrossAxisAlignment.center,
+      spacing: isNarrow ? Space.x6 : Space.x10,
+      children: [
+        for (final (:button, :isMain) in actions)
+          Expanded(flex: isMain && !isNarrow ? 2 : 1, child: button),
+      ],
+    );
+  }
 }
