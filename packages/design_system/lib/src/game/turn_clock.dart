@@ -91,75 +91,99 @@ class TurnClockPill extends StatelessWidget {
   }
 }
 
+/// What a clock keeps for itself round what it runs round. That draws nothing
+/// there, so nothing lies over the time or under it.
+class ClockRoom extends InheritedWidget {
+  const ClockRoom({required this.room, required super.child, super.key});
+
+  final EdgeInsets room;
+
+  /// Nothing without a clock.
+  static EdgeInsets of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ClockRoom>()?.room ??
+      EdgeInsets.zero;
+
+  @override
+  bool updateShouldNotify(ClockRoom old) => old.room != room;
+}
+
 /// `.rring`: the turn's time running round the edge of the button that plays
-/// it. The button shakes when it is nearly gone.
+/// it. It shakes when it is nearly gone.
+///
+/// The line is inside of this, and [child] keeps the [ClockRoom] free.
 class TurnClockEdge extends StatelessWidget {
   const TurnClockEdge({
     required this.clock,
     required this.child,
+    this.isTimed,
     this.radius = 18,
-    this.inset = 0,
+    this.foot = 0,
     super.key,
   });
 
-  /// Null for a turn without a limit.
+  /// Null while no time runs.
   final Countdown? clock;
   final Widget child;
+
+  /// Whether turns have a limit, so that the line has its room before the time
+  /// runs too. Without it, that is when there is a [clock].
+  final bool? isTimed;
 
   /// Of [child]'s corners.
   final double radius;
 
-  /// How much lower than [child] the line is at the top and at the bottom,
-  /// for a child that is drawn smaller than it can be touched.
-  final double inset;
+  /// How far [child] is drawn below its box, such as the edge of a button.
+  final double foot;
+
+  static const double _line = 4;
+  static const double _gap = 3;
+
+  /// The line, and what is between it and what it runs round.
+  static const double lane = _line + _gap;
 
   static const _shake = Duration(milliseconds: 500);
 
   @override
   Widget build(BuildContext context) {
     final clock = this.clock;
+    if (!(isTimed ?? clock != null)) return child;
     final isLow = clock != null && clock.isLow;
     final turn = TurnTint.of(context);
-    return Stack(
-      clipBehavior: Clip.none,
+    final whole = Stack(
       children: [
+        ClockRoom(
+          room: const EdgeInsets.all(lane) + EdgeInsets.only(bottom: foot),
+          child: child,
+        ),
         if (clock != null)
           Positioned.fill(
-            key: const ValueKey('edge'),
-            top: inset,
-            bottom: inset,
-            child: RunDown(
-              clock,
-              builder: (context, share) => CustomPaint(
-                painter: _EdgePainter(
-                  share: share,
-                  whole: clock.whole,
-                  radius: radius + _EdgePainter._out,
-                  color: turn?.color ?? GameColors.of(context).accent,
-                  rim: turn?.rim,
+            child: IgnorePointer(
+              child: RunDown(
+                clock,
+                builder: (context, share) => CustomPaint(
+                  painter: _EdgePainter(
+                    share: share,
+                    whole: clock.whole,
+                    radius: radius + lane,
+                    color: turn?.light ?? GameColors.of(context).accent,
+                  ),
                 ),
               ),
             ),
           ),
-        // Always the same tree, so the button under a finger stays the same.
-        KeyedSubtree(
-          key: const ValueKey('button'),
-          child: isLow && !Motion.of(context).isReduced
-              ? Looping(
-                  key: const ValueKey('shake'),
-                  period: _shake,
-                  builder: (context, turn) => AnimatedBuilder(
-                    animation: turn,
-                    child: child,
-                    builder: (context, child) => Transform.rotate(
-                      angle: -.035 * math.sin(turn.value * 2 * math.pi),
-                      child: child,
-                    ),
-                  ),
-                )
-              : child,
-        ),
       ],
+    );
+    if (!isLow || Motion.of(context).isReduced) return whole;
+    return Looping(
+      period: _shake,
+      builder: (context, turn) => AnimatedBuilder(
+        animation: turn,
+        child: whole,
+        builder: (context, child) => Transform.rotate(
+          angle: -.035 * math.sin(turn.value * 2 * math.pi),
+          child: child,
+        ),
+      ),
     );
   }
 }
@@ -170,20 +194,16 @@ class _EdgePainter extends CustomPainter {
     required this.whole,
     required this.color,
     required this.radius,
-    this.rim,
   }) : super(repaint: share);
 
   final Animation<double> share;
   final Duration whole;
   final Color color;
 
-  /// Along both sides of a [color] that is too dark to be seen.
-  final Color? rim;
+  /// Of the corners outside of the line.
   final double radius;
 
-  static const double _width = 4;
-  static const double _rimWidth = 6.5;
-  static const double _out = 6;
+  static const double _width = TurnClockEdge._line;
   static const _edgeTrack = Color(0x26FFFFFF);
 
   /// How much of the second before the clock is low is gone.
@@ -209,7 +229,7 @@ class _EdgePainter extends CustomPainter {
   void _measure(Size size) {
     if (size == _measured) return;
     _measured = size;
-    final box = (Offset.zero & size).inflate(_out - _width / 2);
+    final box = (Offset.zero & size).deflate(_width / 2);
     final line = _line = RRect.fromRectAndRadius(
       box,
       Radius.circular(math.min(radius - _width / 2, box.shortestSide / 2)),
@@ -250,15 +270,6 @@ class _EdgePainter extends CustomPainter {
       ..color = _edgeTrack;
     canvas.drawRRect(_line, paint);
     final left = _edge.extractPath(0, _edge.length * share.value);
-    if (rim case final rim?) {
-      canvas.drawPath(
-        left,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = _rimWidth
-          ..color = rim.withValues(alpha: 1 - _gone),
-      );
-    }
     canvas.drawPath(left, paint..color = _colorNow);
   }
 
@@ -267,6 +278,5 @@ class _EdgePainter extends CustomPainter {
       old.share != share ||
       old.whole != whole ||
       old.color != color ||
-      old.rim != rim ||
       old.radius != radius;
 }

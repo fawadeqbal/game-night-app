@@ -72,10 +72,7 @@ final class SnakesGame implements PlayGame {
           : place != null && state.turn != null
           ? SeatLook.done
           : SeatLook.waiting,
-      marker: PawnBadge(
-        PlayerAvatar.seatColor(player.seat),
-        isMine: table.isMe(player),
-      ),
+      marker: PawnBadge(PlayerAvatar.seatColor(player.seat)),
     );
   }
 

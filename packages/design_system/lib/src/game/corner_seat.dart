@@ -77,6 +77,7 @@ class CornerSeat extends StatelessWidget {
             children: [
               for (var at = 0; at < pieces; at++)
                 _Dot(at < home ? color : null),
+              if (info.state == SeatState.done) SeatMark(info, size: 14),
             ],
           ),
         ],

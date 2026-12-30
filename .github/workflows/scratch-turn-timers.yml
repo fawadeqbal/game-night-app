@@ -1,0 +1,61 @@
+name: Scratch turn colors
+on:
+  push:
+    branches: [scratch/turn-timers]
+permissions:
+  contents: write
+concurrency:
+  group: scratch-turn-timers
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [timerweb0, timerweb1, timerweb2, timerweb3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        if: matrix.part != 'android'
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - name: Web
+        if: matrix.part != 'android'
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set -x
+          O=/tmp/out; mkdir -p $O; S=$GITHUB_WORKSPACE/scratchweb
+          mkdir -p /tmp/drive && cp $S/*.mjs /tmp/drive && (cd /tmp/drive && npm init -y >/dev/null && npm i puppeteer-core >/dev/null)
+          flutter pub get > /dev/null
+          mkdir -p apps/game/test/look; cp $S/timer_probe.dart apps/game/test/look/timer_probe.dart; cp $S/index.html apps/game/web/index.html
+          (cd apps/game && flutter build web --release --wasm --no-web-resources-cdn -t test/look/timer_probe.dart > $O/build.txt 2>&1); tail -c 6000 $O/build.txt > $O/b; mv $O/b $O/build.txt
+          node /tmp/drive/serve.mjs apps/game/build/web 8099 & sleep 1
+          (cd /tmp/drive && SHARE=${PART#timerweb}/4 timeout 400 node timers.mjs $O) > $O/log.txt 2>&1 || true
+      - name: Phone
+        if: matrix.part == 'android'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/out /tmp/apk; gh release download TAG -R ${{ github.repository }} -p '*.apk' -D /tmp/apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        if: matrix.part == 'android'
+        continue-on-error: true
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: bash scratchweb/android.sh > /tmp/out/log.txt 2>&1
+      - name: Keep it
+        if: always()
+        run: |
+          cd /tmp/out && git init -q -b out . && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:scratch/turn-out-${{ matrix.part }}

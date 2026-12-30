@@ -67,8 +67,12 @@ class KatHint extends ConsumerWidget {
       turn: KatGame.colorOf(goes),
       child: ValueListenableBuilder(
         valueListenable: table.clock,
-        builder: (context, clock, child) =>
-            TurnClockEdge(clock: clock, radius: HintPill.radius, child: child!),
+        builder: (context, clock, child) => TurnClockEdge(
+          clock: clock,
+          isTimed: table.isTimed,
+          radius: HintPill.radius,
+          child: child!,
+        ),
         child: HintPill(
           title: title,
           detail: detail,

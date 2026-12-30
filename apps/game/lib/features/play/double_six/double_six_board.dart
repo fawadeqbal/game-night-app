@@ -104,8 +104,8 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
         : DoubleSixRoll.fromMap(view.last!.data).dice;
     final hasJustLanded = landed != null && landed.id == _popped;
     final chase = state.chase;
-    return Column(
-      spacing: Space.x8,
+    final reroll = _table.isMyTurn && _table.canPlay ? _table.reroll : null;
+    final table = Column(
       children: [
         Expanded(
           child: Stack(
@@ -127,6 +127,8 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
                       maxScaleFactor: 1.6,
                       child: Column(
                         children: [
+                          // Clear of the dashed line.
+                          const SizedBox(height: Space.x6),
                           _TurnRow(_table),
                           Expanded(
                             child: Padding(
@@ -173,18 +175,43 @@ class _DoubleSixBoardState extends ConsumerState<DoubleSixBoard> {
             ],
           ),
         ),
-        if (chase != null)
-          GoalPill(
-            words.goal(chase, superOver: state.superOver),
-            tone: state.superOver > 0
-                ? GoalTone.extra
-                : (chase.need ?? 0) > chase.left * state.rules.dice * 6
-                ? GoalTone.hard
-                : GoalTone.plain,
-          )
-        else
-          // The table keeps its size when the game is over.
-          const Visibility.maintain(visible: false, child: GoalPill('')),
+        Padding(
+          padding: EdgeInsetsDirectional.only(
+            top: Space.x8,
+            end: reroll == null ? 0 : RerollButton.width + Space.x8,
+          ),
+          child: chase != null
+              ? GoalPill(
+                  words.goal(chase, superOver: state.superOver),
+                  tone: state.superOver > 0
+                      ? GoalTone.extra
+                      : (chase.need ?? 0) > chase.left * state.rules.dice * 6
+                      ? GoalTone.hard
+                      : GoalTone.plain,
+                )
+              // The table keeps its size when the game is over.
+              : const Visibility.maintain(visible: false, child: GoalPill('')),
+        ),
+      ],
+    );
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        table,
+        if (reroll != null)
+          PositionedDirectional(
+            end: 0,
+            bottom: 0,
+            child: RerollButton(
+              label: reroll.isTicket
+                  ? words.rerollForTicket('${reroll.amount}')
+                  : words.rerollForGems('${reroll.amount}'),
+              confirmLabel: words.rerollConfirm,
+              price: reroll.amount,
+              isTicket: reroll.isTicket,
+              onConfirmed: () => _table.onReroll?.call(),
+            ),
+          ),
       ],
     );
   }

@@ -1,5 +1,6 @@
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/game/frame_metrics.dart';
+import 'package:gn_design_system/src/game/turn_clock.dart';
 import 'package:gn_design_system/src/game/turn_color.dart';
 import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
@@ -23,6 +24,9 @@ class RollButton extends StatefulWidget {
   static const deep = Color(0xFFE9A520);
   static const gloss = Color(0x99FFFFFF);
   static const double radius = 19;
+
+  /// How far its edge is under its box.
+  static const double foot = 5;
 
   @override
   State<RollButton> createState() => _RollButtonState();
@@ -67,6 +71,9 @@ class _RollButtonState extends State<RollButton>
     final m = FrameMetrics.of(context);
     final narrow = size.width <= Breakpoints.small;
     final enabled = widget.onPressed != null;
+    final room = ClockRoom.of(context);
+    final hasClock = room != EdgeInsets.zero;
+    final height = hasClock ? m.timedRoll : m.roll.height;
     final halo = TurnTint.of(context)?.light ?? GameColors.gold;
     return Pressable(
       label: widget.label,
@@ -75,10 +82,10 @@ class _RollButtonState extends State<RollButton>
         final down = pressed && enabled;
         final button = AnimatedSlide(
           duration: Motion.of(context).press,
-          offset: Offset(0, down ? 4 / m.roll.height : 0),
+          offset: Offset(0, down ? 4 / height : 0),
           child: Container(
             width: narrow ? 148 : m.roll.width,
-            height: m.roll.height,
+            height: height,
             padding: narrow ? const EdgeInsets.only(left: 20) : null,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(RollButton.radius),
@@ -86,10 +93,7 @@ class _RollButtonState extends State<RollButton>
               // #e9a520), reaching the farthest corner.
               gradient: RadialGradient(
                 center: const Alignment(-.3, -.4),
-                radius: _farthestCorner(
-                  narrow ? 148 : m.roll.width,
-                  m.roll.height,
-                ),
+                radius: _farthestCorner(narrow ? 148 : m.roll.width, height),
                 colors: const [
                   RollButton.light,
                   GameColors.gold,
@@ -101,7 +105,7 @@ class _RollButtonState extends State<RollButton>
                   ? [cssShadow(0, 1, 0, RollButton.edge)]
                   : [
                       cssShadow(0, 10, 20, const Color(0x59000000)),
-                      cssShadow(0, 5, 0, RollButton.edge),
+                      cssShadow(0, RollButton.foot, 0, RollButton.edge),
                     ],
             ),
             foregroundDecoration: const InsetShine(
@@ -141,7 +145,8 @@ class _RollButtonState extends State<RollButton>
             final v = _halo.value;
             final t = Curves.easeInOut.transform(v < .5 ? v * 2 : 2 - v * 2);
             // ::after: `0 0 0 8px rgba(255,201,77,.2)` on an 18 px box.
-            return t == 0
+            // The time that runs round it says it as well.
+            return t == 0 || hasClock
                 ? null
                 : OutsideShadows(
                     radius: 18,
@@ -157,7 +162,8 @@ class _RollButtonState extends State<RollButton>
                   );
           },
         );
-        if (enabled) return look;
+        final whole = Padding(padding: room, child: look);
+        if (enabled) return whole;
         // `opacity: .62; filter: saturate(.6) brightness(.9)`
         return Opacity(
           opacity: DisabledLook.opacity,
@@ -166,7 +172,7 @@ class _RollButtonState extends State<RollButton>
               for (final (i, v) in DisabledLook.saturate(.6).indexed)
                 i < 15 && i % 5 < 3 ? v * .9 : v,
             ]),
-            child: look,
+            child: whole,
           ),
         );
       },
