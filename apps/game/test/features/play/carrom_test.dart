@@ -116,6 +116,14 @@ void main() {
     await tester.pump();
   }
 
+  void expectWheelLeftPowerRight(WidgetTester tester) {
+    final wood = tester.getRect(board);
+    final wheel = tester.getCenter(find.byType(CarromFineWheel));
+    final power = tester.getCenter(find.byType(CarromPowerBar));
+    expect(wheel.dx, lessThan(wood.left));
+    expect(power.dx, greaterThan(wood.right));
+  }
+
   Future<void> turnWheel(WidgetTester tester, double by) async {
     final finger = await tester.startGesture(
       tester.getCenter(find.byType(CarromFineWheel)),
@@ -167,26 +175,26 @@ void main() {
           );
         }
 
-        final power = seen(CarromPowerBar);
         final wheel = seen(CarromFineWheel);
-        expect(power.left, greaterThanOrEqualTo(0));
+        final power = seen(CarromPowerBar);
+        expect(wheel.left, greaterThanOrEqualTo(0));
         expect(
-          power.right,
+          wheel.right,
           lessThanOrEqualTo(wood.left - carromControlGap + 1),
         );
         expect(
-          wheel.left,
+          power.left,
           greaterThanOrEqualTo(wood.right + carromControlGap - 1),
         );
-        expect(wheel.right, lessThanOrEqualTo(look.size.width));
+        expect(power.right, lessThanOrEqualTo(look.size.width));
         // A finger on them doesn't reach the bed either.
         final frame = wood.width * 58 / 1116;
         expect(
-          tester.getRect(find.byType(CarromPowerBar)).right,
+          tester.getRect(find.byType(CarromFineWheel)).right,
           lessThan(wood.left + frame),
         );
         expect(
-          tester.getRect(find.byType(CarromFineWheel)).left,
+          tester.getRect(find.byType(CarromPowerBar)).left,
           greaterThan(wood.right - frame),
         );
       });
@@ -194,6 +202,7 @@ void main() {
       testWidgets('in Urdu (${look.name})', (tester) async {
         await open(tester, _game(), look: look, locale: const Locale('ur'));
         expect(tester.takeException(), isNull);
+        expectWheelLeftPowerRight(tester);
       });
     }
   });
@@ -217,6 +226,7 @@ void main() {
         app.navigation.open('/room/pgxhzk');
         await wait(tester, 2100);
         expect(tester.takeException(), isNull);
+        expectWheelLeftPowerRight(tester);
         final wood = tester.getRect(board);
         // The board has nearly all of the height, or what the width leaves.
         expect(wood.height, greaterThan(size.height * .55));
@@ -237,6 +247,15 @@ void main() {
             isFalse,
             reason: '$beside',
           );
+          for (final control in [CarromFineWheel, CarromPowerBar]) {
+            expect(
+              tester
+                  .getRect(find.byType(control))
+                  .overlaps(tester.getRect(find.byType(beside))),
+              isFalse,
+              reason: '$control and $beside',
+            );
+          }
         }
         // It plays as upright.
         await tester.tapAt(at(tester, 380, 860));
