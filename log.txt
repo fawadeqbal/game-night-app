@@ -1,0 +1,7 @@
+setup
+start
+wheel
+sideways
+pulled
+shot
+after
