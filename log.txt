@@ -1,0 +1,449 @@
+ou have
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/locker/premium_looks_test.dart: in the shop and then like any other
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/locker/locker_test.dart: the balance opens the wallet
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/locker/locker_test.dart: fits a small phone, en at 2.0
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/locker/locker_test.dart: fits a small phone, ur at 1.0
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/phone_widgets/widget_moments_test.dart: a cup: its day, a clock on the day, then next week
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/phone_widgets/widget_moments_test.dart: a match that is ready comes before the next cup
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/phone_widgets/widget_moments_test.dart: friends: invites, then games, which are soon over
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/phone_widgets/home_widgets_host_test.dart: each part of a wide one knows where it leads
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/phone_widgets/widget_painter_test.dart: all of goals fits in any size in ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/phone_widgets/widget_painter_test.dart: all of rank fits in any size in ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/phone_widgets/widget_painter_test.dart: all of cup fits in any size in ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/phone_widgets/widget_painter_test.dart: all of friends fits in any size in ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/phone_widgets/widget_painter_test.dart: all of all fits in any size in ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/notifications/notifications_test.dart: one that was deleted can come back
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/notifications/notifications_test.dart: all read, and the read ones cleared
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/notifications/notifications_test.dart: nothing read to clear
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/timer_room_test.dart: nothing lies over the time of kat (short)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/timer_room_test.dart: nothing lies over the time of kat (small)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/timer_room_test.dart: nothing lies over the time of kat (tiny)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/timer_room_test.dart: nothing lies over the time of carrom (tall)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/timer_room_test.dart: nothing lies over the time of carrom (with a line at its foot)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: a roll on another phone shows once
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/timer_room_test.dart: nothing lies over the time of carrom (short)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/timer_room_test.dart: nothing lies over the time of carrom (small)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/timer_room_test.dart: nothing lies over the time of carrom (tiny)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: the dice, a double six and a cancel are heard
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: chains, cancels and the chase
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: the last roll lands before the game ends
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: time runs out
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: the seconds change on time
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: says the board is ready
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: ten rolls leave the button in the middle (base)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: ten rolls leave the button in the middle (small)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: a re-roll takes two taps
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: scores follow the game
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: the rules are there in the middle of a game
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/play_test.dart: leaving asks first
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/snakes_test.dart: up a ladder, step by step
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/snakes_test.dart: down a snake
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/snakes_test.dart: a six rolls again
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/snakes_test.dart: too much to finish
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/snakes_test.dart: with three the others race on
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/snakes_test.dart: whose turn it is shows on the die in the colour of their pawn
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/snakes_test.dart: whose turn it is shows on the die and in the look they own
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/snakes_test.dart: under the board rolls too
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: held sideways all of it fits (small)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/snakes_test.dart: says where everyone is
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: held sideways all of it fits (old)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: held sideways turning the phone keeps the aim
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: held sideways four players
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: a shot runs at once, and only once
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: a little pull is no shot
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: a finger places the striker and points the line
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: a piece under the striker stops the shot
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: says what a shot came to
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: warns before the last piece, which loses the board
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: on every phone a kat in Urdu (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: shows how the other player aims and shoots
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: tells the others how you aim
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: a piece is there at once, and shown only once
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: a shot that was refused goes back
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: partners play together
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: three in a row takes a piece
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: moves along the lines
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/carrom_test.dart: a screen reader can play it
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: shows what the other player took
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: a move that was refused goes back
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: says when the clock moved for you
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: ends early by giving up, after a second tap
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: ends early by asking for a draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: ends early by answering one
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: ends early and hears it when the answer is no
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/kat_test.dart: a screen reader can play it
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/ludo_test.dart: online the die is the one the player chose, mughal
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/ludo_test.dart: online a face is as its pieces are
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/ludo_test.dart: online teams sit at their corners there too
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/ludo_test.dart: online a piece that goes by itself is not sent all the time
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/ludo_test.dart: the rules say what is played
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/menu/menu_test.dart: hides what is switched off
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/menu/menu_test.dart: a guest sees what an account opens
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/menu/menu_test.dart: dark mode and sound change in place, and are kept
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/menu/menu_test.dart: fits a small phone with large text (en)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/menu/menu_test.dart: fits a small phone with large text (ur)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: gives up while the computer thinks
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: the computer lines up its shot and shoots
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/airplane_test.dart: carrom, onePhone
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: the carrom board turns to whoever shoots
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: three friends pass the phone round
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: four friends share the phone in two teams
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: needs no account and no connection
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: the rules leave out what needs a server
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/airplane_test.dart: kat, onePhone
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: a game that is left waits, also when the app was closed
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: double_six can be ended for good, whoever is on turn
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: snakes can be ended for good, whoever is on turn
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: a computer whose turn it was goes on by itself
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: chooses how good the computer is
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/local_test.dart: without a table the address asks for a game
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/voice/voice_test.dart: without a microphone one listens, and hears why
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/airplane_test.dart: ludo, onePhone
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/voice/voice_test.dart: can be cancelled while the phone asks
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/local/airplane_test.dart: and has the rules, and replays kept on the phone
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/voice/voice_test.dart: a muted player is not heard
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/voice/voice_test.dart: goes on in the game, and ends with the room
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/voice/voice_test.dart: friends who watch a game have no voice
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/ranked/ranked_test.dart: the season gives medals once a month is over
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/ranked/ranked_test.dart: the season a link opens a month
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: the friends card says what to do without friends
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/ranked/ranked_test.dart: the season shows what each tier pays
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: the friends card counts requests
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/ranked/ranked_test.dart: the season keeps how the ones before ended
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: counts who is here, and says so while it is not known
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/ranked/ranked_test.dart: a season that ended is celebrated once
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: steps back into a game, and asks again when home is back
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: ends a search at once, and brings it back if that failed
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: joins with a code or a whole link
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: a guest is reminded to save, until they hide it
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: shows news from the team once
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: fits a small phone with large text
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: fits a small phone with large text in Urdu
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: fits a phone on its side
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/home/home_test.dart: fits a tablet
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: the host changes the room, and everyone sees it
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: the host sees a change at once, and back when it fails
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: the host takes a player out
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: the host plays with bots, without coins
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: the host puts partners together
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: the host starts
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: on every phone double-six (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: the host hears why the game did not start
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: the host closes the room with a second tap
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: a guest of the room waits, and can only leave
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: on every phone snakes (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: a guest of the room hears who comes and who is host
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: a guest of the room is told when the room closes
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: a guest of the room is told when the host removes them
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: a room they are not in asks to join first
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: on every phone kat (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: a room that can not be read is tried again
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/room/lobby_test.dart: shows what was played here before
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: on every phone carrom (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: on every phone to the end (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: on every phone a clip (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: on every phone nothing to play back (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: carrom on a phone on its side
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: goes by itself, stops and starts over
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/safety/safety_test.dart: blocking says so when it did not work
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/safety/safety_test.dart: blocking is not offered before the server can
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: goes at the speed that was chosen, next time too
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: watches again from the end, or goes on to a clip
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: leaves at once
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: says whose turn was skipped, and nothing can be played
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: a clip has nothing to press and calls everyone by name
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: leaving during the countdown stops it
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: without a connection it says so, and tries again
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: a game nobody knows
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/replay/replay_test.dart: in Urdu, with large letters
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/lucky/lucky_test.dart: a roll that fails says why and can be tried again
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/lucky/lucky_test.dart: says when the plays of the day are over
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/join/join_test.dart: a full room says so, and offers a new one
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/join/join_test.dart: a refusal stays on the screen
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/join/join_test.dart: an unknown code
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/rules/how_to_play_test.dart: before a game starts, with the rules picked
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/join/join_test.dart: a code of a tournament opens the tournament
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/rules/how_to_play_test.dart: fits with text twice as big
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/join/join_test.dart: a bad connection can be tried again
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/alerts/alerts_test.dart: the inbox offers them until they are on
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/alerts/alerts_test.dart: the inbox says when the phone could not set them up
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/alerts/alerts_test.dart: the inbox leaves it when hidden, in Urdu too
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/alerts/alerts_test.dart: one that is tapped opens its place
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/store/store_test.dart: boxes coins instead, and then another one
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/store/store_test.dart: boxes why it did not open
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/store/store_test.dart: boxes no boxes leads to them
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/store/store_test.dart: fits a small phone, en at 2.0
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/store/store_test.dart: fits a small phone, ur at 1.0
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/calendar/calendar_test.dart: a look the player has gives gems, and says so
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/history/scorecard_test.dart: large text on a small phone, ludo en
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/history/scorecard_test.dart: large text on a small phone, double_six ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/history/scorecard_test.dart: large text on a small phone, snakes ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/history/scorecard_test.dart: large text on a small phone, carrom ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/history/scorecard_test.dart: large text on a small phone, kat ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/history/scorecard_test.dart: large text on a small phone, ludo ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/history/history_test.dart: large text on a small phone, en
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/history/history_test.dart: large text on a small phone, ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/profile/profile_test.dart: someone else's your own id shows your own
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/activities/activities_test.dart: a milestone is one row, at the first tier not taken
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/profile/profile_test.dart: someone else's a report needs a reason
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/activities/activities_test.dart: tabs lead to the week
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/activities/activities_test.dart: a claim that fails says why
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/profile/profile_test.dart: someone else's a guest sees neither
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/profile/profile_test.dart: someone else's a tap on a friend opens it
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/profile/profile_test.dart: someone else's a trophy opens its tournament
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/profile/profile_test.dart: everything fits at 200% in en
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/profile/profile_test.dart: everything fits at 200% in ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: fair dice asks for a game and a period, and tries again
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: /settings fits a small phone with large text (en)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: /fair fits a small phone with large text (en)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: /settings fits a small phone with large text (ur)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: /fair fits a small phone with large text (ur)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: graphics follow the phone until the player chooses
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/clubs/clubs_test.dart: an owner challenges another club
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: deleting the account says what goes, and asks twice
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/clubs/clubs_test.dart: a match opens its tournament
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: deleting the account a refusal keeps everything and says why
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/clubs/clubs_test.dart: a club that is gone
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/clubs/clubs_test.dart: an invite joins
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: deleting the account the page on the website is one tap away
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/clubs/clubs_test.dart: an invite waits for who is in another club
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/settings/settings_test.dart: a phone without a browser is told the address
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/clubs/clubs_test.dart: an invite to the own club opens it
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/clubs/clubs_test.dart: an invite with a wrong code
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/quick/quick_test.dart: a search ends with Cancel, back at the tables
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/quick/quick_test.dart: a search ends with the phone's Back, back at the tables
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/quick/quick_test.dart: a search gives the seat back when another screen opens
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: on every phone emotes (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/quick/quick_test.dart: a search cancelled too late plays on and loses no coins
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/quick/quick_test.dart: a search cancelled before the seat came gives it back after
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: on every phone in Urdu (arcade)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/quick/quick_test.dart: a search goes on by itself after the internet was gone
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: the chat shows a message at once, once
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/quick/quick_test.dart: a search the server refuses goes back and says why
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/quick/quick_test.dart: a search looks again when the server cleared the table
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: the chat gives the words back when they were refused
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/quick/quick_test.dart: a search offers the computer after half a minute
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: the chat counts what is new until it is opened
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/quick/quick_test.dart: a search opened again from home goes on
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: the chat puts a name only over the first of a run
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: the chat has the stickers of a pack the player owns
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: the chat stays above the keyboard
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: emotes go to everyone, not too often
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: emotes show for a moment, one at a time each
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: emotes from strangers and unknown ones don't show
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: emotes of others can be switched off
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: emotes come from the server when it has its own
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/talk/talk_test.dart: emotes need someone to see them
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/leaderboard/leaderboard_test.dart: a tap on a player opens their profile
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/leaderboard/leaderboard_test.dart: no connection and no copy: a way to try again
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/leaderboard/leaderboard_test.dart: it fits at 200% in en
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/features/leaderboard/leaderboard_test.dart: it fits at 200% in ur
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/tell_device_test.dart: says nothing before someone is signed in
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/first_look_test.dart: the start screen is midnight on a light phone
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/first_look_test.dart: the app follows the phone until a mode is chosen
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /name
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /settings
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /fair
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /notifications
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /support
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /play
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /new
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /join
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /room
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/cues_test.dart: settings nothing is heard with the sound off
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /rooms
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /open
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/cues_test.dart: settings buttons tick when the player wants it
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /watch
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /quick
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /ranked
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /cpu
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /training
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /nearby
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /history
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /game
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/instant_test.dart: a change is gone with the player
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /replay
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /clip
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /tournaments
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /tnew
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /t
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /season
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /leaderboard
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /clubs
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/instant_test.dart: something done offline that was refused is explained
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /club
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /cj
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /friends
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /add
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /invite
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /r
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /u
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/graphics_test.dart: one busy moment is not enough
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /profile
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /shop
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /store
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /stash
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /inventory
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /activities
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /calendar
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /lucky
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /wallet
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /new/carrom
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /quick/double_six
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /cpu/double_six
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /cpu/carrom
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /training/carrom-1-08
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /shot
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /shot/play
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/connection_test.dart: what failed offline is asked again when back
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /shot/answer
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/connection_test.dart: fits a small phone with large text (en)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: small, letters at 2.0: /offline/kat
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/connection_test.dart: fits a small phone with large text (ur)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: a game of double_six
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: a game of snakes
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: a game of kat
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/access_test.dart: a game of carrom
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/ahead_test.dart: asks for nothing without a player
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/life_test.dart: the phone's screen stays on under a sheet, but not under another screen
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/life_test.dart: the phone's screen stays on from one game to the next, and not after
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /nearby ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /history ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /game ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /replay ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /clip ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /tournaments ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /tnew ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/player_looks_test.dart: nobody asks about a player who was on no screen
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /t ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /season ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /leaderboard ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /clubs ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /club ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /cj ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /friends ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /add ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /invite ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /r ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /u ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /profile ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /shop ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /store ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /stash ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /inventory ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /profile is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /activities ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /calendar ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /shop is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /lucky ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: /wallet ends above the buttons, Size(390.0, 844.0)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: a sheet ends above the buttons
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /store is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: the keyboard takes the place of the buttons
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: the buttons beside a phone on its side
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /stash is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: the phone draws white buttons on the strip
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: a gesture bar leaves the app the whole screen
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /inventory is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/nav_buttons_test.dart: an iPhone on its side keeps its whole screen (variant: TargetPlatform.iOS)
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /activities is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /calendar is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /lucky is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /wallet is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /shop/dice is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /shop/theme is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /shop/frame is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /shop/title is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /shop/sound is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /shop/stickers is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/phone_nearby_radio_test.dart: asks Android in its words
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /new/carrom is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /quick/double_six is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /cpu/double_six is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing mughal /offline/kat is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck / is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /login is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/phone_picture_files_test.dart: keeps only the ones added last
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /save is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /name is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /settings is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /fair is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /notifications is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /support is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/phone_alerts_test.dart: does not ask again when Google Play services is stuck
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/phone_alerts_test.dart: leads where the one that started the game says
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/phone_alerts_test.dart: is not there yet on an iPhone
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /play is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /new is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /join is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /room is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /rooms is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/first_board_test.dart: a board that was chosen stays
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /open is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /watch is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /quick is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /ranked is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /cpu is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /training is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /nearby is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /history is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /game is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/photo_test.dart: something else
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /replay is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /clip is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /tournaments is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /tnew is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /t is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /season is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /leaderboard is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /clubs is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /club is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /cj is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /friends is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /add is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /invite is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /r is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /u is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /profile is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /shop is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /store is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /stash is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /inventory is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /activities is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /calendar is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /lucky is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /wallet is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /shop/dice is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /shop/theme is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /shop/frame is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /shop/title is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /shop/sound is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /shop/stickers is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /new/carrom is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /quick/double_six is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /cpu/double_six is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app/light_test.dart: wearing truck /offline/kat is light to draw
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/phone_local_network_test.dart: on Android goes over the Wi-Fi until the last one is done
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/phone_local_network_test.dart: on Android lets go of the Wi-Fi when nobody answers
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/phone_database_test.dart: a phone without room for the file plays without it and keeps the player signed in
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/old_web_app_test.dart: a player of the old web app is signed in
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/bootstrap/error_handlers_test.dart: a build without Firebase settings runs without Crashlytics
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/guards_test.dart: maintenance covers the app and ends by itself
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/guards_test.dart: maintenance trying again asks the server
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/navigation_test.dart: a step that turned out to be a new screen is swapped for it
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/navigation_test.dart: a screen opened by a link has home under it
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/links_test.dart: /clip/42 opens /clip/42
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/links_test.dart: /quick/ranked opens /ranked
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/links_test.dart: /quick/ludo opens /quick/ludo
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/links_test.dart: /friends/extra opens /friends
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/links_test.dart: /nothing/here opens /
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/links_test.dart: https://gamenight.fawadiqbal.dev/#broken opens /
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/links_test.dart: an address of the app stays as it is
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/links_test.dart: tabs are one screen, arguments are not
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/router/navigation_test.dart: the arrow does what Back does
+✅ /home/runner/work/game-night-app/game-night-app/apps/game/test/app_test.dart: English and Urdu have the same strings
+::endgroup::
+
+🎉 618 tests passed.
+exit 0
