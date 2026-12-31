@@ -1,0 +1,18 @@
+name: Scratch swap live
+on:
+  push:
+    branches: [scratch/swap-live]
+permissions:
+  contents: write
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          O=/tmp/out; mkdir -p $O /tmp/drive; cp scratchweb/*.mjs /tmp/drive; cd /tmp/drive; npm init -y >/dev/null; npm i puppeteer-core >/dev/null
+          timeout 240 node drive.mjs https://gamenight.fawadiqbal.dev $O > $O/log.txt 2>&1 || true
+          cd $O && git init -q -b out . && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:scratch/swap-out-live
