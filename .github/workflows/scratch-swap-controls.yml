@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [code, look, before, goldens]
+        part: [code, design, engines, app1, app2, app3, web]
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -36,6 +36,12 @@ jobs:
               flutter analyze > $O/analyze.txt 2>&1
               dart run tool/check_rules.dart > $O/rules.txt 2>&1 ;;
             look) cd apps/game && t flutter test test/look --dart-define=OUT=$O/shots ;;
+            engines)
+              for d in core domain game_engines nearby voice data; do (cd packages/$d && dart test > $O/$d.txt 2>&1; echo "exit $?" >> $O/$d.txt); done ;;
+            web) python3 tool/web_build.py --env env/dev.example.json > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt ;;
+            app?) cd apps/game && rm -rf test/look && t flutter test --total-shards 3 --shard-index $((${PART#app} - 1)) ;;
+            design)
+              for d in packages/design_system packages/game_render apps/widgetbook; do (cd $d && flutter test > $O/$(basename $d).txt 2>&1; echo "exit $?" >> $O/$(basename $d).txt); done ;;
             before)
               git fetch -q --depth 1 origin main
               git checkout -q FETCH_HEAD -- packages apps/game/lib
