@@ -24,6 +24,11 @@ on:
         description: Also build the iPhone file and add it to the release.
         type: boolean
         default: false
+      mac:
+        description: Which Macs build the iPhone file. Try the other kind when none comes free.
+        type: choice
+        options: [macos-latest, macos-26-intel]
+        default: macos-latest
   push:
     tags: ['v*']
   pull_request:
@@ -198,7 +203,7 @@ jobs:
   # take long to come free, so the APK never waits for this.
   iphone:
     if: inputs.iphone
-    runs-on: macos-latest
+    runs-on: ${{ inputs.mac }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

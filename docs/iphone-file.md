@@ -1,6 +1,6 @@
 # iPhone file (.ipa)
 
-With its **iphone** switch on, the [release workflow](https://github.com/fawadeqbal/game-night-app/actions/workflows/android-release.yml) also builds `game-night-<version>-<run>.ipa`. With a version, it joins the GitHub Release once a Mac at GitHub has built it, which can be long after the APK.
+With its **iphone** switch on, the [release workflow](https://github.com/fawadeqbal/game-night-app/actions/workflows/android-release.yml) also builds `game-night-<version>-<run>.ipa`. With a version, it joins the GitHub Release once a Mac at GitHub has built it, which can be long after the APK. When none comes free, choose `macos-26-intel` under **mac**: GitHub has those apart, and the file is the same.
 
 The file has no Apple signature, because that needs a paid Apple Developer account. An iPhone doesn't open it from a tap: a tool on a computer signs it for one phone with an Apple ID.
 
