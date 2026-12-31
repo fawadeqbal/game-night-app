@@ -1,0 +1,43 @@
+
+::group::✅ Passing tests
+✅ test/every_way_test.dart: a table is open on every way and found once
+✅ test/every_way_test.dart: one way is enough
+✅ test/every_way_test.dart: what is still to ask for is said first
+✅ test/table_test.dart: at the door friends come in with the code, and everyone sees them
+✅ test/table_test.dart: at the door a wrong code is refused, and guessing gets a pause
+✅ test/table_test.dart: at the door a full table says so
+✅ test/table_test.dart: at the door nobody joins in the middle of a game
+✅ test/table_test.dart: at the door nobody sits down in the place of someone who is here
+✅ test/table_test.dart: at the door who was taken out stays out
+✅ test/table_test.dart: at the door a phone that says nonsense is hung up on
+✅ test/table_test.dart: at the door an app of another version is told so
+✅ test/table_test.dart: when a line breaks a silent phone is away, and back when it speaks
+✅ test/table_test.dart: when a line breaks a move made meanwhile is played once it is back
+✅ test/table_test.dart: when a line breaks messages said meanwhile arrive
+✅ test/table_test.dart: when a line breaks a question nobody answers ends
+✅ test/table_test.dart: when a line breaks who lost their pass gets their place with the code
+✅ test/table_test.dart: at the table the clock is right on a phone that is ten minutes ahead
+✅ test/table_test.dart: at the table only when time is up the phones play for someone
+✅ test/table_test.dart: at the table a guest cannot do what only the host may
+✅ test/table_test.dart: at the table nobody signs with another name
+✅ test/table_test.dart: at the table the last one standing wins when the other leaves
+✅ test/table_test.dart: at the table three play on when one leaves
+✅ test/table_test.dart: at the table the table closes with its host
+✅ test/table_test.dart: for the screens a room, its chat and its lobby work as online
+✅ test/table_test.dart: for the screens whoever starts to look gets the room and the chat first
+✅ test/whole_game_test.dart: double_six for 3
+✅ test/bump_deal_test.dart: one asks and the other says yes
+✅ test/bump_deal_test.dart: without the internet on one phone, both know
+✅ test/bump_deal_test.dart: another game is a new question, 1
+✅ test/bump_deal_test.dart: another game is a new question, 2
+✅ test/bump_deal_test.dart: two games at the same moment: the host asks
+✅ test/bump_deal_test.dart: one game at the same moment is agreed
+✅ test/bump_deal_test.dart: reads nothing that is not an offer
+✅ test/whole_game_test.dart: snakes for 4
+✅ test/whole_game_test.dart: kat for 2
+✅ test/whole_game_test.dart: carrom for 2
+✅ test/whole_game_test.dart: carrom for 4
+::endgroup::
+
+🎉 37 tests passed.
+exit 0

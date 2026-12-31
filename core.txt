@@ -1,0 +1,18 @@
+
+::group::✅ Passing tests
+✅ test/format_test.dart: stakes are as short as they can be
+✅ test/flavor_test.dart: parses known names
+✅ test/flavor_test.dart: unknown or empty names fall back to dev, never prod
+✅ test/flavor_test.dart: a build without defines is dev
+✅ test/format_test.dart: formatShort matches the web
+✅ test/crash_reporter_test.dart: sends every report to each reporter, even after one fails
+✅ test/crash_reporter_test.dart: the log reporter marks fatal errors
+✅ test/result_test.dart: Ok maps its value
+✅ test/result_test.dart: Err keeps its failure through map
+✅ test/failure_test.dart: a rule's code is made from the server's sentence
+✅ test/clock_test.dart: a fixed clock only moves when told to
+✅ test/clock_test.dart: the system clock is close to now
+::endgroup::
+
+🎉 12 tests passed.
+exit 0
