@@ -1,0 +1,438 @@
+t-app/game-night-app/apps/widgetbook/test/quality_test.dart: invite: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: chat on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: action_dock on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: invite: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: player_row: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: player_row: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: player_row: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: friend_rows: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: friend_rows: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: result_scaffold_win on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: friend_rows: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: team_table: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: team_table: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: result_scaffold_team_win on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: team_table: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: waiting: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: waiting: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: waiting: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: start_page: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: start_page: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: result_scaffold_tie on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: start_page: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: turn: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: turn: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: result_scaffold_place on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: turn: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: roll_button: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: roll_button: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: roll_button: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: roll_story: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: roll_story: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: result_scaffold_loss on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: roll_story: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: room_strip: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: room_strip: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: result_scaffold_watched on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: room_strip: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: voice: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: voice: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: voice: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: score_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: score_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: celebration_moment_champion on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: score_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: talk_pop: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: talk_pop: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: talk_pop: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: celebration_moment_team on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: stickers: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: stickers: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: stickers: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: chat: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: chat: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: celebration_moment_runner_up on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: celebration_moment_level_up on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: chat: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: action_dock: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: action_dock: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: action_dock: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_win: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_win: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: celebration_moment_pot on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: after_a_game on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: home_scene on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: cards on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_win: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_team_win: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_team_win: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: continue_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: match_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_team_win: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_tie: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_tie: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: ready_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_tie: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_place: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_place: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: pot_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_place: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_loss: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: menu on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_loss: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: choice_field on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: logo_color_field on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: open_room_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_loss: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_watched: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: room_row on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_watched: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: live_counts on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: tournament_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: match_banner on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: tournament_hero on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: result_scaffold_watched: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_champion: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_champion: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: champion_banner on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: bracket on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: league_table on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: club_score on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_champion: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_team: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_team: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: live_match_row on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: guide_steps on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: club_hero on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: club_row on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: emblem_choice on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: rank_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_team: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_runner_up: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_runner_up: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: tiers_and_nav_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: season_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: standings on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_runner_up: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_level_up: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_level_up: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: tier_reward on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: past_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_level_up: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_pot: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_pot: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: game_tabs on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: game_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: game_sheet on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: celebration_moment_pot: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: state_panel on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: after_a_game: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: after_a_game: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: connection_bar on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: toast_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: after_a_game: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: notice_row_new on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: home_scene: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: home_scene: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: notice_row on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: notice_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: stat_cards on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: home_scene: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: cards: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: cards: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: form_strip on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: game_row on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: player_tabs on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: stat_grid on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: cards: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: continue_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: continue_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: card_line on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: score_table on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: continue_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: match_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: match_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: look_tile on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: look_tile_locked on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: dice_skins on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: avatar_frames on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: board_picture on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: match_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: ready_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: ready_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: balance_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: wallet_row on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: felt_heading on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: box_tile on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: offer_row on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: reward_chips on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: ready_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: pot_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: pot_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: odds_row on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: activity_row on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: daily_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: challenge_line on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: play_card on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: calendar_tile on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: pot_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: menu: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: menu: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: referral_hero on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: referral_step on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: lucky_table on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: profile_head on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: head_to_head_bar on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: profile_tiles on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: trophies on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: menu: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: choice_field: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: choice_field: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: badge_tile on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: menu_tile_and_top_bar on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: choice_field: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: logo_color_field: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: logo_color_field: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: play_phone_widget on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: daily_phone_widget on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: logo_color_field: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: open_room_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: open_room_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: goals_phone_widget on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: rank_phone_widget on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: open_room_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: room_row: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: room_row: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: cup_phone_widget on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: room_row: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: live_counts: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: friends_phone_widget on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: live_counts: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: all_phone_widget on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: live_counts: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tournament_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tournament_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: felt on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/goldens_test.dart: radii on every board, light and dark
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tournament_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: match_banner: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: match_banner: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: match_banner: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tournament_hero: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tournament_hero: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tournament_hero: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: champion_banner: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: champion_banner: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: champion_banner: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: bracket: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: bracket: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: bracket: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: league_table: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: league_table: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: league_table: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: club_score: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: club_score: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/catalog_test.dart: the radii use case shows every token
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: club_score: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: live_match_row: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: live_match_row: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: live_match_row: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: guide_steps: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: guide_steps: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: guide_steps: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: club_hero: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: club_hero: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: club_hero: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: club_row: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: club_row: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: club_row: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: emblem_choice: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: emblem_choice: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: emblem_choice: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: rank_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: rank_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: rank_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tiers_and_nav_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tiers_and_nav_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tiers_and_nav_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: season_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: season_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/catalog_test.dart: the catalog opens and lists the tokens
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: season_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: standings: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: standings: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: standings: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tier_reward: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tier_reward: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: tier_reward: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: past_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: past_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/widget_previews_test.dart: the preview of play
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/widget_previews_test.dart: the preview of play_wide
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: past_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/widget_previews_test.dart: the preview of daily
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_tabs: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_tabs: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/widget_previews_test.dart: the preview of daily_wide
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/widget_previews_test.dart: the preview of goals
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/widget_previews_test.dart: the preview of rank
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/widget_previews_test.dart: the preview of rank_wide
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/widget_previews_test.dart: the preview of cup
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/widget_previews_test.dart: the preview of cup_wide
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/widget_previews_test.dart: the preview of friends
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/widget_previews_test.dart: the preview of all
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_tabs: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_sheet: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_sheet: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_sheet: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: state_panel: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: state_panel: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: state_panel: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: connection_bar: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: connection_bar: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: connection_bar: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: toast_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: toast_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: toast_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: notice_row_new: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: notice_row_new: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: notice_row_new: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: notice_row: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: notice_row: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: notice_row: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: notice_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: notice_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: notice_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: stat_cards: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: stat_cards: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: stat_cards: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: form_strip: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: form_strip: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: form_strip: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_row: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_row: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: game_row: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: player_tabs: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: player_tabs: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: player_tabs: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: stat_grid: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: stat_grid: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: stat_grid: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: card_line: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: card_line: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: card_line: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: score_table: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: score_table: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: score_table: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: look_tile: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: look_tile: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: look_tile: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: look_tile_locked: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: look_tile_locked: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: look_tile_locked: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: dice_skins: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: dice_skins: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: dice_skins: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: avatar_frames: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: avatar_frames: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: avatar_frames: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: board_picture: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: board_picture: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: board_picture: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: balance_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: balance_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: balance_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: wallet_row: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: wallet_row: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: wallet_row: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: felt_heading: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: felt_heading: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: felt_heading: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: box_tile: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: box_tile: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: box_tile: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: offer_row: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: offer_row: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: offer_row: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: reward_chips: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: reward_chips: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: reward_chips: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: odds_row: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: odds_row: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: odds_row: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: activity_row: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: activity_row: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: activity_row: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: daily_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: daily_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: daily_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: challenge_line: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: challenge_line: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: challenge_line: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: play_card: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: play_card: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: play_card: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: calendar_tile: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: calendar_tile: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: calendar_tile: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: referral_hero: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: referral_hero: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: referral_hero: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: referral_step: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: referral_step: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: referral_step: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: lucky_table: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: lucky_table: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: lucky_table: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: profile_head: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: profile_head: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: profile_head: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: head_to_head_bar: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: head_to_head_bar: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: head_to_head_bar: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: profile_tiles: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: profile_tiles: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: profile_tiles: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: trophies: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: trophies: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: trophies: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: badge_tile: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: badge_tile: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: badge_tile: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: menu_tile_and_top_bar: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: menu_tile_and_top_bar: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: menu_tile_and_top_bar: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: play_phone_widget: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: play_phone_widget: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: play_phone_widget: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: daily_phone_widget: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: daily_phone_widget: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: daily_phone_widget: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: goals_phone_widget: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: goals_phone_widget: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: goals_phone_widget: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: rank_phone_widget: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: rank_phone_widget: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: rank_phone_widget: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: cup_phone_widget: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: cup_phone_widget: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: cup_phone_widget: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: friends_phone_widget: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: friends_phone_widget: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: friends_phone_widget: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: all_phone_widget: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: all_phone_widget: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: all_phone_widget: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: felt: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: felt: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: felt: text stands out on every board
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: radii: tap targets are big enough and named
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: radii: nothing overflows at 200% text
+✅ /home/runner/work/game-night-app/game-night-app/apps/widgetbook/test/quality_test.dart: radii: text stands out on every board
+::endgroup::
+
+🎉 586 tests passed.
+exit 0
