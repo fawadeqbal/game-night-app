@@ -10,8 +10,8 @@ import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:gn_game_render/gn_game_render.dart';
 
-/// The board with the power bar on its left and the wheel on its right. Both
-/// stand beside it, so nothing lies over the board.
+/// The board with the wheel on its left and the power bar on its right, in
+/// every language. Both stand beside it, so nothing lies over the board.
 ///
 /// This player's aim goes to the other phones, and theirs is shown here as
 /// they line up a shot.
@@ -177,7 +177,7 @@ class _CarromBenchState extends ConsumerState<CarromBench> {
               ),
             ),
             Positioned(
-              right: beside,
+              left: beside,
               top: top,
               bottom: top,
               child: CarromFineWheel(
@@ -188,7 +188,7 @@ class _CarromBenchState extends ConsumerState<CarromBench> {
               ),
             ),
             Positioned(
-              left: beside,
+              right: beside,
               top: top,
               bottom: top,
               child: showing == null

@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 const double _reach =
     carromBeside - carromControlGap - (carromControl + carromTouch) / 2;
 
-/// The break lined up, with the power bar and the wheel beside it.
+/// The break lined up, with the wheel and the power bar beside it.
 Widget carromBoardUseCase(BuildContext context) => Center(
   child: SizedBox(
     width: 380,
@@ -29,13 +29,13 @@ Widget carromBoardUseCase(BuildContext context) => Center(
           ),
         ),
         Positioned(
-          right: _reach,
+          left: _reach,
           top: 32,
           bottom: 32,
           child: CarromFineWheel(label: 'Fine aim', onTurn: (_) {}),
         ),
         Positioned(
-          left: _reach,
+          right: _reach,
           top: 32,
           bottom: 32,
           child: CarromPowerBar(
