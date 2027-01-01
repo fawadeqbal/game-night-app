@@ -1,0 +1,58 @@
+Resolving dependencies in `/home/runner/work/game-night-app/game-night-app`...
+Downloading packages...
+  accessibility_tools 2.8.0 (3.0.0 available)
+  archive 4.7.1 (4.8.3 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  gotrue 2.27.3 (2.27.4 available)
+  image 4.13.1 (4.15.1 available)
+  image_picker_android 0.8.13+25 (0.8.13+26 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  petitparser 7.3.0 (7.4.0 available)
+  sqlite3 3.9.3 (3.9.6 available)
+  supabase 2.16.6 (2.16.7 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+  url_launcher_android 6.3.35 (6.3.36 available)
+  xml 7.2.0 (7.4.0 available)
+Got dependencies in `/home/runner/work/game-night-app/game-night-app`!
+15 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+::group::✅ Passing tests
+✅ small_rung
+✅ small_rung end
+✅ small_call break
+✅ small_bluff 3
+✅ small_bluff 6
+✅ small_bluff end
+✅ small_one phone
+✅ small_computer
+✅ small_more
+
+Warning: A call to tap() with finder "Found 1 widget with type "Text" descending from widget with type "ChosenRow" (ignoring all but last) (ignoring all but last): [
+  Text("Customize", inherit: true, color: Color(alpha: 1.0000, red: 0.0489, green: 0.3087, blue: 0.2844, colorSpace: ColorSpace.sRGB), family: packages/gn_design_system/Nunito, familyFallback: [packages/gn_design_system/NotoNastaliqUrdu], size: 14.0, weight: 900, letterSpacing: 0.0, height: 1.5x, leadingDistribution: even, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(288.0, 584.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#f022d relayoutBoundary=up32
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#600ea@Offset(260.0, 19.0), RenderConstrainedBox#5abd6@Offset(260.0, 19.0), RenderPointerListener#b2c76@Offset(260.0, 19.0), RenderSemanticsGestureHandler#22d30@Offset(260.0, 19.0), RenderPointerListener#df993@Offset(260.0, 19.0), RenderSemanticsAnnotations#dc9ef@Offset(260.0, 19.0), RenderFlex#28317@Offset(260.0, 19.0), RenderPadding#f89e6@Offset(274.0, 31.0), RenderDecoratedBox#77fc3@Offset(274.0, 31.0), RenderConstrainedBox#f2265@Offset(274.0, 31.0), RenderPadding#a576f@Offset(288.0, 31.0), RenderFlex#16067@Offset(288.0, 584.0), RenderRepaintBoundary#9e363@Offset(288.0, 584.0), RenderAnimatedOpacity#2aa6c@Offset(288.0, 584.0), RenderRepaintBoundary#b3c49@Offset(288.0, 584.0), RenderStack#3c4e8@Offset(288.0, 584.0), RenderCustomPaint#83176@Offset(288.0, 584.0), RenderCustomMultiChildLayoutBox#e7a48@Offset(288.0, 584.0), _RenderInkFeatures#d8b21@Offset(288.0, 584.0), RenderPhysicalModel#fa0d1@Offset(288.0, 584.0), RenderSemanticsAnnotations#fbcd1@Offset(288.0, 584.0), RenderRepaintBoundary#ad3e2@Offset(288.0, 584.0), RenderIgnorePointer#b5b9c@Offset(288.0, 584.0), RenderRepaintBoundary#668e2@Offset(288.0, 584.0), RenderSemanticsAnnotations#f111d@Offset(288.0, 584.0), RenderOffstage#ab004@Offset(288.0, 584.0), RenderSemanticsAnnotations#df27a@Offset(288.0, 584.0), _RenderTheater#95745@Offset(288.0, 584.0), RenderAbsorbPointer#e9a35@Offset(288.0, 584.0), RenderPointerListener#14690@Offset(288.0, 584.0), RenderSemanticsAnnotations#ff161@Offset(288.0, 584.0), RenderStack#c7c6e@Offset(288.0, 584.0), RenderStack#e5d04@Offset(288.0, 584.0), RenderStack#89900@Offset(288.0, 584.0), RenderExcludeSemantics#b3fc5@Offset(288.0, 584.0), RenderStack#74772@Offset(288.0, 584.0), RenderFlex#c576b@Offset(288.0, 584.0), RenderPadding#f2935@Offset(288.0, 584.0), RenderStack#f80ed@Offset(288.0, 584.0), _RenderInkFeatures#bce69@Offset(288.0, 584.0), RenderCustomPaint#47086@Offset(288.0, 584.0), RenderClipPath#03159@Offset(288.0, 584.0), RenderSemanticsAnnotations#82a47@Offset(288.0, 584.0), RenderSemanticsAnnotations#50f58@Offset(288.0, 584.0), RenderSemanticsAnnotations#4010f@Offset(288.0, 584.0), RenderTapRegionSurface#e509b@Offset(288.0, 584.0), RenderSemanticsAnnotations#9d538@Offset(288.0, 584.0), RenderSemanticsAnnotations#0fdd4@Offset(288.0, 584.0), RenderRepaintBoundary#e1b1b@Offset(288.0, 584.0), HitTestEntry<HitTestTarget>#ea0d3(_ReusableRenderView#6cdde), HitTestEntry<HitTestTarget>#4e05f(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/apps/game/test/look/cards_look_test.dart:339:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+✅ small_lobby
+✅ small_art
+::endgroup::
+
+🎉 11 tests passed.
+exit 0
