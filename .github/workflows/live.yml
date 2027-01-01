@@ -1,0 +1,19 @@
+name: Scratch live look
+on:
+  push:
+    branches: [scratch/ttt-live]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set +e
+          mkdir -p /tmp/out; pip install --quiet playwright==1.66.1
+          timeout 200 python live.py 2> /tmp/out/err.txt
+          cd /tmp/out && git init -q -b out . && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:scratch/ttt-out-live
