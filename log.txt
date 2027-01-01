@@ -1,0 +1,35 @@
+Wrote to /tmp/node/package.json:
+
+{
+  "name": "node",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
+
+
+
+added 2 packages, and audited 3 packages in 946ms
+
+found 0 vulnerabilities
+==> /tmp/work/bluff.log <==
+/home/runner/work/game-night-app/game-night-app/tools/art/coin_tables/table.py:52: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True
+01:00.049  render           | Saved: '/tmp/work/bluff.png'
+
+==> /tmp/work/call_break.log <==
+/home/runner/work/game-night-app/game-night-app/tools/art/coin_tables/table.py:52: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True
+01:01.437  render           | Saved: '/tmp/work/call_break.png'
+
+==> /tmp/work/rung.log <==
+/home/runner/work/game-night-app/game-night-app/tools/art/coin_tables/table.py:52: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True
+01:01.493  render           | Saved: '/tmp/work/rung.png'
