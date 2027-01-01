@@ -1,0 +1,58 @@
+Resolving dependencies in `/home/runner/work/game-night-app/game-night-app`...
+Downloading packages...
+  accessibility_tools 2.8.0 (3.0.0 available)
+  archive 4.7.1 (4.8.3 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  gotrue 2.27.3 (2.27.4 available)
+  image 4.13.1 (4.15.1 available)
+  image_picker_android 0.8.13+25 (0.8.13+26 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  petitparser 7.3.0 (7.4.0 available)
+  sqlite3 3.9.3 (3.9.5 available)
+  supabase 2.16.6 (2.16.7 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+  url_launcher_android 6.3.35 (6.3.36 available)
+  xml 7.2.0 (7.4.0 available)
+Got dependencies in `/home/runner/work/game-night-app/game-night-app`!
+15 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+::group::✅ Passing tests
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/tic_tac_toe_film_test.dart: a mark is drawn, and then the board is free
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/tic_tac_toe_film_test.dart: three in a row are struck after the last of them
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/tic_tac_toe_film_test.dart: a draw stays long enough to read
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/carrom_sight_test.dart: the line leaves a cushion as the striker does
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/carrom_sight_test.dart: leaves flatter than a mirror would send it
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/carrom_sight_test.dart: a piece in front of the cushion is met first
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/carrom_sight_test.dart: a pocket has no cushion
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/carrom_sight_test.dart: no line leaves the bed, or bends
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/carrom_sight_test.dart: a piece at the border is shown straight into it
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_walk_test.dart: the squares run to and fro from the bottom left
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_walk_test.dart: pawns on one square stand next to each other, inside it
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_walk_test.dart: every snake lies from its head to its tail
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_walk_test.dart: a walk goes through its stages in order and ends where it should
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_walk_test.dart: every snake of every level is followed down its back
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_walk_test.dart: a snake is slid down as fast in its bends as between them
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_walk_test.dart: the board is as long busy on every level
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/carrom_film_test.dart: starts and ends as the referee has it
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/carrom_film_test.dart: nothing jumps
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/carrom_film_test.dart: a computer lines its shot up first
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/carrom_film_test.dart: a turn that ran out only takes a moment
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/kat_film_test.dart: a move is told from the board after it
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/kat_film_test.dart: a piece that was put down already only takes
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_board_view_test.dart: two on one square stand side by side
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_board_view_test.dart: a pawn goes onto a square with someone on it and they never merge
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_board_view_test.dart: a pawn goes away from the start they share and they never merge
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_board_view_test.dart: a pawn goes down a snake onto one and they never merge
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/ludo_film_test.dart: a die lands before it says what can go
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/ludo_film_test.dart: a roll nobody can use stays for longer
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/ludo_film_test.dart: a piece hops square by square and ends where the board has it
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/ludo_film_test.dart: a piece that is landed on flies back after that
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_board_view_test.dart: a pawn goes up a ladder onto one and they never merge
+✅ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/snakes_board_view_test.dart: a phone that goes round shows one name to a square
+::endgroup::
+
+🎉 32 tests passed.
+exit 0
