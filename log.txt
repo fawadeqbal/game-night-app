@@ -1,0 +1,24 @@
+Wrote to /tmp/node/package.json:
+
+{
+  "name": "node",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
+
+
+
+added 2 packages, and audited 3 packages in 862ms
+
+found 0 vulnerabilities
+/home/runner/work/game-night-app/game-night-app/tools/art/coin_tables/table.py:49: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True
+00:15.106  render           | Saved: '/tmp/work/tic_tac_toe.png'
