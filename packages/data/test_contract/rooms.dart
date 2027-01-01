@@ -171,6 +171,43 @@ void roomContracts() {
     (await ali.rooms.close(room.id)).value;
   });
 
+  test('Tic tac toe: a taken square, a draw, rematch with X swapped', () async {
+    final room = await playing(const GameRules.ticTacToe(timer: 0));
+    final snapshot = (await ali.rooms.load(room.code)).value!;
+    final first = atTurn(room, snapshot);
+    final second = identical(first, ali) ? sara : ali;
+    (await first.moves.markTicTacToe(room.id, 0)).value;
+    expect(
+      (await second.moves.markTicTacToe(room.id, 0)).failure.message,
+      'That square is taken',
+    );
+    for (final (at, cell) in [4, 8, 1, 7, 6, 2, 5, 3].indexed) {
+      final player = at.isEven ? second : first;
+      (await player.moves.markTicTacToe(room.id, cell)).value;
+    }
+    final record = (await ali.history.ofRoom(room.id, round: 1)).value!;
+    expect(record.isLevel, isTrue);
+    expect((await ali.rooms.rematch(room.id)).value, isFalse);
+    expect((await sara.rooms.rematch(room.id)).value, isTrue);
+    expect(
+      (await ali.rooms.load(room.code)).value!.turnPlayer!.userId,
+      second.id,
+    );
+    (await sara.rooms.forfeit(room.id)).value;
+    (await ali.rooms.close(room.id)).value;
+  });
+
+  test('a quick match of Tic tac toe is at the free table', () async {
+    final config = (await ali.config.current().load()).value;
+    expect(config.stakesOf(GameKind.ticTacToe), isEmpty);
+    expect(config.games[GameKind.ticTacToe]!.freeTable, isTrue);
+    final code = (await ali.matchmaking.find(GameKind.ticTacToe)).value;
+    expect((await sara.matchmaking.find(GameKind.ticTacToe)).value, code);
+    final room = await roomOf(code);
+    expect([room.status, room.stake], [RoomStatus.playing, 0]);
+    (await sara.rooms.leave(room.id)).value;
+  });
+
   test('Double Six: roll, then a stale phone is refused', () async {
     final room = await playing(const GameRules.doubleSix(results: 1));
     final before = (await ali.rooms.load(room.code)).value!;

@@ -103,7 +103,7 @@ final class GameOutcome {
               seat: player.seat,
               score: player.score,
               hasLeft: player.hasLeft,
-              place: player.rank,
+              place: record.isLevel ? 1 : player.rank,
             ),
         ],
         userId: userId,

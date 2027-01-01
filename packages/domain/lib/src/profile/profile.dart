@@ -93,6 +93,13 @@ abstract class RecentGame with _$RecentGame {
     required int score,
     required DateTime at,
   }) = _RecentGame;
+
+  const RecentGame._();
+
+  static const _level = 1;
+
+  /// It ended level. Only some games tell, by their score.
+  bool get isDraw => game == GameKind.ticTacToe && score == _level;
 }
 
 @freezed

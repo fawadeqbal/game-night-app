@@ -21,6 +21,7 @@ export 'src/color/kat_colors.dart';
 export 'src/color/ludo_colors.dart';
 export 'src/color/oklab.dart';
 export 'src/color/snakes_colors.dart';
+export 'src/color/tic_tac_toe_colors.dart';
 export 'src/economy/activity_row.dart';
 export 'src/economy/balance_card.dart';
 export 'src/economy/box_tile.dart';

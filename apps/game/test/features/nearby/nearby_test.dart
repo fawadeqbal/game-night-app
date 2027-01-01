@@ -143,6 +143,7 @@ void main() {
         GameKind.snakes: 1,
         GameKind.carrom: 2,
         GameKind.kat: 3,
+        GameKind.ticTacToe: 4,
       };
       for (var at = 0; at < names[game]!; at++) {
         await tester.fling(find.byType(CardDeck), const Offset(-300, 0), 800);

@@ -4,7 +4,8 @@ enum GameKind {
   snakes('snakes'),
   carrom('carrom'),
   kat('kat'),
-  ludo('ludo', isNew: true, isNearby: false);
+  ludo('ludo', isNew: true, isNearby: false),
+  ticTacToe('tic_tac_toe', isNew: true);
 
   const GameKind(this.id, {this.isNew = false, this.isNearby = true});
 

@@ -17,6 +17,9 @@ final class FakeMoves extends Fake implements GameMoves {
   final katMoves = <KatMove>[];
   final strokes = <CarromStroke>[];
 
+  /// The cells of Tic tac toe.
+  final cells = <int>[];
+
   /// The Ludo pieces asked for. A die is only thrown when there is none.
   final pieces = <int>[];
 
@@ -49,6 +52,11 @@ final class FakeMoves extends Fake implements GameMoves {
     final (event, after) = switch (now.room.game) {
       GameKind.kat => _play(const KatEngine(), now, katMoves.removeAt(0)),
       GameKind.carrom => _play(const CarromEngine(), now, strokes.removeAt(0)),
+      GameKind.ticTacToe => _play(
+        const TicTacToeEngine(),
+        now,
+        TicTacToeMove(cells.removeAt(0)),
+      ),
       GameKind.snakes => _play(
         const SnakesEngine(),
         now,
@@ -97,6 +105,11 @@ final class FakeMoves extends Fake implements GameMoves {
     return _theirTurn(isAuto: isAuto);
   }
 
+  Future<void> theirMark(int cell, {bool isAuto = false}) {
+    cells.add(cell);
+    return _theirTurn(isAuto: isAuto);
+  }
+
   Future<void> theirStroke(CarromStroke stroke) {
     strokes.add(stroke);
     return _theirTurn(isAuto: false);
@@ -131,6 +144,16 @@ final class FakeMoves extends Fake implements GameMoves {
       })!,
     );
     return rollDoubleSix(roomId, seen: shot['from'] as int?);
+  }
+
+  @override
+  Future<Result<Map<String, Object?>>> markTicTacToe(
+    String roomId,
+    int cell, {
+    int? seen,
+  }) {
+    if (failure == null) cells.add(cell);
+    return rollDoubleSix(roomId, seen: seen);
   }
 
   Future<Result<void>> _ask(String what) async {

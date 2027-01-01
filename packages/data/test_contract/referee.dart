@@ -117,6 +117,23 @@ void refereeContracts() {
     });
   }
 
+  for (final level in BotLevel.values) {
+    test('Tic tac toe, ${level.name}', () {
+      const engine = TicTacToeEngine();
+      final random = Random(level.index);
+      return check(
+        engine,
+        const GameRules.ticTacToe(timer: 0),
+        2,
+        (moves, id, state) => moves.markTicTacToe(
+          id,
+          engine.choose(state as TicTacToeState, random, level: level).cell,
+          seen: seen,
+        ),
+      );
+    });
+  }
+
   for (final count in [2, 4]) {
     test('Carrom with $count players', () {
       const engine = CarromEngine();

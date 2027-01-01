@@ -92,20 +92,23 @@ class LocalSetupScreen extends ConsumerWidget {
                 children: [
                   if (rules case final LudoRules rules) _Sides(rules),
                   if (isPractice) _Computers(rules) else _Friends(rules),
-                  ChosenRow.setting(
-                    picture: const GameIcon(GameIcons.swipeRules),
-                    title: words.rules,
-                    detail: words.rulesLine(rules),
-                    actionLabel: words.customize,
-                    onAction: () => unawaited(
-                      showRulesSheet(
-                        context,
-                        rules: rules,
-                        isOffline: true,
-                        onSaved: ref.read(localSetupProvider.notifier).setRules,
+                  if (RuleChoices.hasOffline(game))
+                    ChosenRow.setting(
+                      picture: const GameIcon(GameIcons.swipeRules),
+                      title: words.rules,
+                      detail: words.rulesLine(rules),
+                      actionLabel: words.customize,
+                      onAction: () => unawaited(
+                        showRulesSheet(
+                          context,
+                          rules: rules,
+                          isOffline: true,
+                          onSaved: ref
+                              .read(localSetupProvider.notifier)
+                              .setRules,
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ],

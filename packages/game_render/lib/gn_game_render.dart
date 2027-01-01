@@ -4,7 +4,15 @@ library;
 
 export 'package:gn_domain/gn_domain.dart' show LudoRules, SnakesLevel;
 export 'package:gn_game_engines/gn_game_engines.dart'
-    show CarromBoard, CarromColor, KatBoard, KatSide, LudoSeat, LudoState;
+    show
+        CarromBoard,
+        CarromColor,
+        KatBoard,
+        KatSide,
+        LudoSeat,
+        LudoState,
+        TicTacToeMark,
+        TicTacToePosition;
 
 export 'src/base/board_grain.dart';
 export 'src/carrom/carrom_board_view.dart';
@@ -33,3 +41,7 @@ export 'src/snakes/pictures.dart';
 export 'src/snakes/snakes_board_view.dart';
 export 'src/snakes/snakes_frame.dart' show SnakesTable;
 export 'src/snakes/snakes_walk.dart' show SnakesStage, SnakesWalk;
+export 'src/tic_tac_toe/tic_tac_toe_board_view.dart';
+export 'src/tic_tac_toe/tic_tac_toe_film.dart';
+export 'src/tic_tac_toe/tic_tac_toe_pictures.dart';
+export 'src/tic_tac_toe/tic_tac_toe_table.dart';

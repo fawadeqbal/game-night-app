@@ -6,6 +6,7 @@ import 'package:game_night/features/play/kat/kat_game.dart';
 import 'package:game_night/features/play/ludo/ludo_game.dart';
 import 'package:game_night/features/play/play_view.dart';
 import 'package:game_night/features/play/snakes/snakes_game.dart';
+import 'package:game_night/features/play/tic_tac_toe/tic_tac_toe_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_core/gn_core.dart';
 import 'package:gn_design_system/gn_design_system.dart';
@@ -123,6 +124,7 @@ const playGames = <GameKind, PlayGame>{
   GameKind.kat: KatGame(),
   GameKind.carrom: CarromGameScreen(),
   GameKind.ludo: LudoGame(),
+  GameKind.ticTacToe: TicTacToeGame(),
 };
 
 /// What a player's card says. The [marker] is what they play with, such as

@@ -1,4 +1,4 @@
-"""Draws the plain Carrom and Kat boards that lie on the tables of `games.py`,
+"""Draws the plain Carrom, Kat and Tic tac toe boards that lie on the tables of `games.py`,
 as pages for `shoot.js`: python tools/art/coin_tables/boards.py <folder>"""
 
 import pathlib
@@ -50,6 +50,25 @@ def kat():
     return page(body, "#d9a766", "#8a5a2b")
 
 
+def tic_tac_toe():
+    # A slate, with the lines in chalk. Its marks lie at the middles of the cells.
+    chalk = (
+        '<defs><filter id="c" x="-.1" y="-.1" width="1.2" height="1.2"><feTurbulence type="fractalNoise" '
+        'baseFrequency=".5" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" '
+        'in2="n" scale="3.5"/></filter></defs>'
+    )
+    lines = '<path d="M146 48V352M254 50V351M49 146H352M48 254H351"/>'
+    return page(
+        f'{chalk}<rect x="22" y="22" width="356" height="356" rx="4" fill="#2b3a38"/>'
+        '<path d="M60 330Q150 250 340 300M70 90Q200 60 330 120" stroke="#fff" stroke-width="46" opacity=".035" '
+        'fill="none" stroke-linecap="round"/>'
+        f'<g fill="none" stroke="#f3eedf" stroke-width="8" stroke-linecap="round" filter="url(#c)">{lines}</g>',
+        "#2b3a38",
+        "#8e5326",
+    )
+
+
 out = pathlib.Path(sys.argv[1])
 (out / "carrom.html").write_text(carrom())
 (out / "kat.html").write_text(kat())
+(out / "tic_tac_toe.html").write_text(tic_tac_toe())

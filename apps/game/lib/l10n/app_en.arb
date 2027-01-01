@@ -3305,7 +3305,7 @@
     }
   },
   "rankedWin": "Win +25 points",
-  "freeTableWin": "No entry · A win pays 25 coins",
+  "freeTableWin": "No entry · Just for fun",
   "levelNumber": "Level {n}",
   "@levelNumber": {
     "placeholders": {
@@ -7839,5 +7839,57 @@
   "noticeDailyShot": "Today's Daily Shot is waiting",
   "noticeDailyShotBody": "Three tries, and it changes at midnight.",
   "whyShot": "Daily Shot",
-  "whyShotWeek": "Seven Daily Shots in a row"
+  "whyShotWeek": "Seven Daily Shots in a row",
+  "gameTicTacToe": "Tic tac toe",
+  "tagTicTacToe": "Three in a row wins",
+  "aboutTicTacToe": "Take turns to put your mark in a square. The first with three in a row wins.",
+  "sumTicTacToe": "Classic, 3 by 3",
+  "tttPlays": "Plays {mark}",
+  "@tttPlays": {
+    "placeholders": {
+      "mark": {
+        "type": "String"
+      }
+    }
+  },
+  "tttYourMark": "Your mark",
+  "tttPlace": "Place your {mark}",
+  "@tttPlace": {
+    "placeholders": {
+      "mark": {
+        "type": "String"
+      }
+    }
+  },
+  "tttPlaceHint": "Tap an empty square",
+  "tttFirst": "Tap any square to start",
+  "tttTaken": "That square is taken. Tap an empty one",
+  "tttEndFull": "The board is full",
+  "tttTopLeft": "Top left",
+  "tttTop": "Top middle",
+  "tttTopRight": "Top right",
+  "tttLeft": "Middle left",
+  "tttMiddle": "Centre",
+  "tttRight": "Middle right",
+  "tttBottomLeft": "Bottom left",
+  "tttBottom": "Bottom middle",
+  "tttBottomRight": "Bottom right",
+  "youStartX": "You go first with X",
+  "someoneStartsX": "{name} goes first with X",
+  "@someoneStartsX": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "howTttRowTitle": "Three in a row wins",
+  "howTttRow": "Across, down or corner to corner. The first player with three of their marks in a row wins.",
+  "howTttTurnTitle": "Take turns",
+  "howTttTurn": "X goes first. On your turn, tap an empty square to put your mark in it. A mark stays where it is.",
+  "howTttDrawTitle": "A full board is a draw",
+  "howTttDraw": "When all 9 squares are marked and nobody has three in a row, it's a draw.",
+  "howTttSwapTitle": "Swap every game",
+  "howTttSwap": "Play again in the same room, and the other player gets X and goes first.",
+  "quickFreeNote": "Free to play. You meet whoever is looking for this game right now."
 }

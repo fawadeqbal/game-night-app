@@ -12,7 +12,7 @@ R=random.Random(7)
 W,H=346,410
 C={'double_six':('#E0564B','#7a1620'),'snakes':('#5CBF74','#164A2A'),'carrom':('#E2AD62','#7a4212'),'kat':('#6F9BE0','#1B2C63'),'ludo':('#F9A648','#8f3413'),
  'free':('#56A57C','#1F5239'),'cafe':('#4CC27A','#1D7444'),'lantern':('#F0A04B','#9A4A12'),'marble':('#9FB0C8','#4A5873'),'emerald':('#2FD69A','#0B6B4F'),'diamond':('#7FDCFF','#1F6F99'),'emperor':('#FF9A4A','#8F1730'),
- 'harbour':('#3FC1A8','#146E66'),'velvet':('#E2546F','#85173A'),'skyline':('#6F8CFF','#2F3FBD'),'sapphire':('#3FA9F5','#123E8C'),'golden':('#FFC94D','#A8620C'),'royal':('#B26CFF','#4A1D8F')}
+ 'harbour':('#3FC1A8','#146E66'),'velvet':('#E2546F','#85173A'),'skyline':('#6F8CFF','#2F3FBD'),'sapphire':('#3FA9F5','#123E8C'),'golden':('#FFC94D','#A8620C'),'royal':('#B26CFF','#4A1D8F'),'tic_tac_toe':('#B98AF0','#43206F')}
 def rect(x,y,w,h,f,o=1,r=0): return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{f}" opacity="{o}"/>'
 def stars(n,ymax=150):
     return ''.join(f'<circle cx="{R.uniform(8,338):.0f}" cy="{R.uniform(8,ymax):.0f}" r="{R.uniform(.5,1.5):.1f}" fill="#fff" opacity="{R.uniform(.25,.85):.2f}"/>' for _ in range(n))
@@ -49,6 +49,10 @@ def scene(n,l,d):
         for i in range(-6,7): s+=f'<path d="M173 200L{173+i*66-16} -50H{173+i*66+16}Z" fill="#fff" opacity=".1"/>'
         for x,y,k,i in((30,112,1.1,0),(66,86,.8,3),(12,164,.8,2),(318,110,1.1,2),(282,84,.8,1),(336,166,.8,3),(108,92,.55,1),(238,92,.55,0)):
             s+=f'<g transform="translate({x} {y}) scale({k})"><path d="M0 28q-8 30 2 70" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.500"/><path d="M0 28C-26 10 -24 -26 0 -26S26 10 0 28Z" fill="{c4[i]}"/><path d="M-4 33L0 27L4 33Z" fill="{c4[i]}"/><ellipse cx="-8" cy="-12" rx="4" ry="8" fill="#fff" opacity=".45" transform="rotate(20 -8 -12)"/></g>'
+    elif n=='tic_tac_toe':
+        for i in range(-6,7): s+=f'<path d="M173 190L{173+i*66-16} -60H{173+i*66+16}Z" fill="#e9d4ff" opacity=".1"/>'
+        for x,y,k,t,o in((34,118,1.05,-14,0),(312,112,1.1,16,1),(92,92,.58,20,1),(254,90,.58,-18,0),(14,182,.7,12,1),(334,184,.72,-12,0),(173,76,.42,8,0)):
+            s+=f'<g transform="translate({x} {y}) rotate({t}) scale({k})" fill="none" stroke-width="13" stroke-linecap="round" opacity=".92">'+('<circle r="23" stroke="#2b79b8"/><circle r="23" stroke="#6fd0f5" cy="-3"/>' if o else '<path d="M-20 -17L20 23M20 -17L-20 23" stroke="#b8452a"/><path d="M-20 -20L20 20M20 -20L-20 20" stroke="#ff8f6b"/>')+'</g>'
     elif n=='free':
         s+='<circle cx="292" cy="96" r="22" fill="#fff3c4"/><circle cx="292" cy="96" r="38" fill="#fff3c4" opacity=".2"/><path d="M0 170Q80 120 170 165T346 150V240H0Z" fill="#2c7a54"/>'
         for x,k in((26,1),(70,.7),(300,.9),(334,1.1)): s+=tree(x,206,k,'#1f6b45')

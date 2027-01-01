@@ -95,6 +95,8 @@ const _games = [
   (look: GameLook.snakes, name: 'Snakes', location: '/b'),
   (look: GameLook.carrom, name: 'Carrom', location: '/c'),
   (look: GameLook.kat, name: 'Kat', location: '/d'),
+  (look: GameLook.ludo, name: 'Ludo', location: '/e'),
+  (look: GameLook.ticTacToe, name: 'Tic tac toe', location: '/f'),
 ];
 
 const _pick = PlayPhoneWidget.wide(

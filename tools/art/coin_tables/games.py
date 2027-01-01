@@ -8,7 +8,7 @@ from materials import N, gloss, wood
 from mathutils import Vector
 from shapes import obj, prism, rrect
 
-NAMES = ("double_six", "snakes", "carrom", "kat", "ludo")
+NAMES = ("double_six", "snakes", "carrom", "kat", "ludo", "tic_tac_toe")
 CREAM, BLACK, RED = "#f8ecd2", "#26201f", "#c42a2a"
 PIPS = {
     1: [(0, 0)],
@@ -71,6 +71,22 @@ def lay(name, folder, mesh, lathe, put):
         p += [(max(0.001, 0.175 * math.cos(t)), 0.73 + 0.175 * math.sin(t)) for t in turns]
         put(lathe("pawn", p, gloss("pawn", colour, 0.1), 48), (x, y, 0.34), (0, 0, 0), 1.15)
 
+    def ring(x, y, r, thick, colour):
+        """An O that lies on the board."""
+        k = 24
+        p = [(r + thick * math.cos(t), thick * math.sin(t)) for t in [2 * math.pi * i / k for i in range(k + 1)]]
+        put(lathe("o", p, gloss("o", colour, 0.14), 72), (x, y, 0.35 + thick))
+
+    def cross(x, y, r, thick, colour):
+        """An X that lies on the board."""
+        k = 12
+        cap = [math.pi / 2 * i / k for i in range(k + 1)]
+        p = [(max(0.001, thick * math.sin(t)), -r - thick * math.cos(t)) for t in cap]
+        p += [(thick * math.cos(t), r + thick * math.sin(t)) for t in cap[:-1]] + [(0.001, r + thick)]
+        bar = lathe("x", p, gloss("x", colour, 0.14), 40)
+        for turn in (1, -1):
+            put(bar, (x, y, 0.35 + thick), (math.pi / 2, 0, turn * math.pi / 4))
+
     if name == "double_six":
         die(-0.98, 0.12, 1.55, "#fff8ea", "#1D1416", 0.28)
         die(1.02, -0.28, 1.55, "#ffb81c", "#2A1418", -0.36)
@@ -97,3 +113,9 @@ def lay(name, folder, mesh, lathe, put):
             disc(x, y, 0.24, CREAM, 0.15)
         for x, y in ((o, o), (-m, m), (i, 0), (0, -i), (-o, -o), (m, -m), (o, 0)):
             disc(x, y, 0.24, RED, 0.15)
+    elif name == "tic_tac_toe":
+        # Its cells are 1.11 apart, see `boards.py`. X has just won from corner to corner.
+        for x, y in ((-1, 1), (0, 0), (1, -1), (-1, -1)):
+            cross(x * 1.11, y * 1.11, 0.36, 0.115, "#ff6f47")
+        for x, y in ((1, 1), (0, 1), (-1, 0)):
+            ring(x * 1.11, y * 1.11, 0.36, 0.105, "#3db4ee")

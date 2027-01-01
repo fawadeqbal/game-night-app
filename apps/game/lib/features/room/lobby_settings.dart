@@ -130,7 +130,7 @@ class _LobbySettingsState extends ConsumerState<LobbySettings> {
               ),
             ),
     ),
-    if (isHost && !isGuest && !_lobby.hasBots)
+    if (isHost && !isGuest && !_lobby.hasBots && _hasCoinTables)
       LabeledField(
         label: words.tableLabel,
         isLarge: true,
@@ -152,6 +152,11 @@ class _LobbySettingsState extends ConsumerState<LobbySettings> {
         ),
       ),
   ];
+
+  /// A game for fun has only the free table, so there is nothing to change.
+  bool get _hasCoinTables =>
+      _room.stake > 0 ||
+      ref.read(configProvider).stakesOf(_room.game).isNotEmpty;
 
   static String _number(int coins) =>
       NumberFormat.decimalPattern().format(coins);

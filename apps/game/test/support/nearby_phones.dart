@@ -108,6 +108,10 @@ final class NearbyFriends {
         '',
         (choose()! as CarromStroke).toShotMap(),
       ),
+      GameKind.ticTacToe => moves.markTicTacToe(
+        '',
+        (choose()! as TicTacToeMove).cell,
+      ),
       GameKind.ludo => throw UnsupportedError('Not on nearby phones yet'),
     });
   }

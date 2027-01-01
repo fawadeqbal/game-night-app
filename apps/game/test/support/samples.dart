@@ -72,3 +72,19 @@ RoomSnapshot sampleLobby({
   ),
   players: players,
 );
+
+/// What the server says once Tic tac toe is on: free, without coin tables.
+const withTicTacToe = AppConfig(
+  games: {
+    GameKind.ticTacToe: GameSettings(
+      modes: {PlayMode.cpu, PlayMode.room, PlayMode.quick},
+      tables: [],
+      freeTable: true,
+      quickRules: GameRules.ticTacToe(),
+      rankedRules: GameRules.ticTacToe(),
+      tournamentFees: [],
+      freeTournaments: true,
+      winnerPercent: 70,
+    ),
+  },
+);

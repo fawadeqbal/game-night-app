@@ -82,7 +82,9 @@ final class Lobby {
       < 2 => LobbyStart.needsTwo,
       _ => LobbyStart.teamsNeedFour,
     },
-    KatRules() || LudoRules() when players.length < 2 => LobbyStart.needsTwo,
+    KatRules() ||
+    LudoRules() ||
+    TicTacToeRules() when players.length < 2 => LobbyStart.needsTwo,
     _ => players.length < 2 ? LobbyStart.solo : LobbyStart.together,
   };
 

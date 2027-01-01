@@ -48,6 +48,10 @@ final class SupabaseGameMoves implements GameMoves {
       _backend.run('kat_resign', {'p_room': roomId});
 
   @override
+  Future<Result<Json>> markTicTacToe(String roomId, int cell, {int? seen}) =>
+      _play('tic_tac_toe_mark', roomId, {'p_cell': cell, 'p_seen': seen});
+
+  @override
   Future<Result<Json>> shootCarrom(String roomId, Json shot) =>
       _play('carrom_shot', roomId, {'p_shot': shot});
 

@@ -76,8 +76,18 @@ final class QuickChoiceNotifier extends Notifier<QuickChoice> {
       );
 }
 
-/// The rules of a quick match, which nobody chooses but for the board.
+/// What a quick match can be for, and its rules, which nobody chooses but for
+/// the board.
 extension QuickRules on AppConfig {
+  /// The tables to meet at: those for coins, or only the free one in a game
+  /// that has none.
+  List<int> quickStakesOf(GameKind game) {
+    final stakes = stakesOf(game);
+    return stakes.isEmpty && (games[game]?.freeTable ?? false)
+        ? const [0]
+        : stakes;
+  }
+
   GameRules quickRulesOf(GameKind game, {SnakesLevel? level}) {
     final rules =
         games[game]?.quickRules ?? RuleChoices.startOf(game).withoutCoins;

@@ -36,6 +36,13 @@ abstract interface class GameMoves {
   Future<Result<void>> answerKatDraw(String roomId, {required bool accept});
   Future<Result<void>> resignKat(String roomId);
 
+  /// Puts the player's mark in [cell], 0 to 8 from the top left.
+  Future<Result<Map<String, Object?>>> markTicTacToe(
+    String roomId,
+    int cell, {
+    int? seen,
+  });
+
   Future<Result<Map<String, Object?>>> shootCarrom(
     String roomId,
     Map<String, Object?> shot,

@@ -22,7 +22,7 @@ cp "$here/../sign_in/snakes_board.dart" "$snakes"
 (cd "$root/packages/game_render" && SNAKES_PNG="$work/board_snakes.png" flutter test "$snakes")
 
 names=("$@")
-[ ${#names[@]} -gt 0 ] || names=(double_six snakes carrom kat ludo free cafe harbour lantern
+[ ${#names[@]} -gt 0 ] || names=(double_six snakes carrom kat ludo tic_tac_toe free cafe harbour lantern
   marble velvet skyline sapphire emerald golden diamond royal emperor)
 for name in "${names[@]}"; do
   "$python" "$here/table.py" "$name" 40 760 "$work"

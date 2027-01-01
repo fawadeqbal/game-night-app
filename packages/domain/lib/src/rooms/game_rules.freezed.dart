@@ -92,7 +92,7 @@ extension GameRulesPatterns on GameRules {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( DoubleSixRules value)?  doubleSix,TResult Function( SnakesRules value)?  snakes,TResult Function( KatRules value)?  kat,TResult Function( CarromRules value)?  carrom,TResult Function( LudoRules value)?  ludo,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( DoubleSixRules value)?  doubleSix,TResult Function( SnakesRules value)?  snakes,TResult Function( KatRules value)?  kat,TResult Function( CarromRules value)?  carrom,TResult Function( LudoRules value)?  ludo,TResult Function( TicTacToeRules value)?  ticTacToe,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case DoubleSixRules() when doubleSix != null:
@@ -100,7 +100,8 @@ return doubleSix(_that);case SnakesRules() when snakes != null:
 return snakes(_that);case KatRules() when kat != null:
 return kat(_that);case CarromRules() when carrom != null:
 return carrom(_that);case LudoRules() when ludo != null:
-return ludo(_that);case _:
+return ludo(_that);case TicTacToeRules() when ticTacToe != null:
+return ticTacToe(_that);case _:
   return orElse();
 
 }
@@ -118,7 +119,7 @@ return ludo(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( DoubleSixRules value)  doubleSix,required TResult Function( SnakesRules value)  snakes,required TResult Function( KatRules value)  kat,required TResult Function( CarromRules value)  carrom,required TResult Function( LudoRules value)  ludo,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( DoubleSixRules value)  doubleSix,required TResult Function( SnakesRules value)  snakes,required TResult Function( KatRules value)  kat,required TResult Function( CarromRules value)  carrom,required TResult Function( LudoRules value)  ludo,required TResult Function( TicTacToeRules value)  ticTacToe,}){
 final _that = this;
 switch (_that) {
 case DoubleSixRules():
@@ -126,7 +127,8 @@ return doubleSix(_that);case SnakesRules():
 return snakes(_that);case KatRules():
 return kat(_that);case CarromRules():
 return carrom(_that);case LudoRules():
-return ludo(_that);}
+return ludo(_that);case TicTacToeRules():
+return ticTacToe(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -140,7 +142,7 @@ return ludo(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( DoubleSixRules value)?  doubleSix,TResult? Function( SnakesRules value)?  snakes,TResult? Function( KatRules value)?  kat,TResult? Function( CarromRules value)?  carrom,TResult? Function( LudoRules value)?  ludo,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( DoubleSixRules value)?  doubleSix,TResult? Function( SnakesRules value)?  snakes,TResult? Function( KatRules value)?  kat,TResult? Function( CarromRules value)?  carrom,TResult? Function( LudoRules value)?  ludo,TResult? Function( TicTacToeRules value)?  ticTacToe,}){
 final _that = this;
 switch (_that) {
 case DoubleSixRules() when doubleSix != null:
@@ -148,7 +150,8 @@ return doubleSix(_that);case SnakesRules() when snakes != null:
 return snakes(_that);case KatRules() when kat != null:
 return kat(_that);case CarromRules() when carrom != null:
 return carrom(_that);case LudoRules() when ludo != null:
-return ludo(_that);case _:
+return ludo(_that);case TicTacToeRules() when ticTacToe != null:
+return ticTacToe(_that);case _:
   return null;
 
 }
@@ -165,14 +168,15 @@ return ludo(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int dice,  int results,  int timer,  int rerolls)?  doubleSix,TResult Function( bool exact,  bool sixRollsAgain,  SnakesLevel level,  int timer)?  snakes,TResult Function( int pieces,  bool fly,  KatTake take,  bool doubleTake,  int quietLimit,  int timer)?  kat,TResult Function( int players,  int target,  int timer)?  carrom,TResult Function( bool teams,  int pieces,  int timer)?  ludo,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int dice,  int results,  int timer,  int rerolls)?  doubleSix,TResult Function( bool exact,  bool sixRollsAgain,  SnakesLevel level,  int timer)?  snakes,TResult Function( int pieces,  bool fly,  KatTake take,  bool doubleTake,  int quietLimit,  int timer)?  kat,TResult Function( int players,  int target,  int timer)?  carrom,TResult Function( bool teams,  int pieces,  int timer)?  ludo,TResult Function( int timer)?  ticTacToe,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case DoubleSixRules() when doubleSix != null:
 return doubleSix(_that.dice,_that.results,_that.timer,_that.rerolls);case SnakesRules() when snakes != null:
 return snakes(_that.exact,_that.sixRollsAgain,_that.level,_that.timer);case KatRules() when kat != null:
 return kat(_that.pieces,_that.fly,_that.take,_that.doubleTake,_that.quietLimit,_that.timer);case CarromRules() when carrom != null:
 return carrom(_that.players,_that.target,_that.timer);case LudoRules() when ludo != null:
-return ludo(_that.teams,_that.pieces,_that.timer);case _:
+return ludo(_that.teams,_that.pieces,_that.timer);case TicTacToeRules() when ticTacToe != null:
+return ticTacToe(_that.timer);case _:
   return orElse();
 
 }
@@ -190,14 +194,15 @@ return ludo(_that.teams,_that.pieces,_that.timer);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int dice,  int results,  int timer,  int rerolls)  doubleSix,required TResult Function( bool exact,  bool sixRollsAgain,  SnakesLevel level,  int timer)  snakes,required TResult Function( int pieces,  bool fly,  KatTake take,  bool doubleTake,  int quietLimit,  int timer)  kat,required TResult Function( int players,  int target,  int timer)  carrom,required TResult Function( bool teams,  int pieces,  int timer)  ludo,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int dice,  int results,  int timer,  int rerolls)  doubleSix,required TResult Function( bool exact,  bool sixRollsAgain,  SnakesLevel level,  int timer)  snakes,required TResult Function( int pieces,  bool fly,  KatTake take,  bool doubleTake,  int quietLimit,  int timer)  kat,required TResult Function( int players,  int target,  int timer)  carrom,required TResult Function( bool teams,  int pieces,  int timer)  ludo,required TResult Function( int timer)  ticTacToe,}) {final _that = this;
 switch (_that) {
 case DoubleSixRules():
 return doubleSix(_that.dice,_that.results,_that.timer,_that.rerolls);case SnakesRules():
 return snakes(_that.exact,_that.sixRollsAgain,_that.level,_that.timer);case KatRules():
 return kat(_that.pieces,_that.fly,_that.take,_that.doubleTake,_that.quietLimit,_that.timer);case CarromRules():
 return carrom(_that.players,_that.target,_that.timer);case LudoRules():
-return ludo(_that.teams,_that.pieces,_that.timer);}
+return ludo(_that.teams,_that.pieces,_that.timer);case TicTacToeRules():
+return ticTacToe(_that.timer);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -211,14 +216,15 @@ return ludo(_that.teams,_that.pieces,_that.timer);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int dice,  int results,  int timer,  int rerolls)?  doubleSix,TResult? Function( bool exact,  bool sixRollsAgain,  SnakesLevel level,  int timer)?  snakes,TResult? Function( int pieces,  bool fly,  KatTake take,  bool doubleTake,  int quietLimit,  int timer)?  kat,TResult? Function( int players,  int target,  int timer)?  carrom,TResult? Function( bool teams,  int pieces,  int timer)?  ludo,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int dice,  int results,  int timer,  int rerolls)?  doubleSix,TResult? Function( bool exact,  bool sixRollsAgain,  SnakesLevel level,  int timer)?  snakes,TResult? Function( int pieces,  bool fly,  KatTake take,  bool doubleTake,  int quietLimit,  int timer)?  kat,TResult? Function( int players,  int target,  int timer)?  carrom,TResult? Function( bool teams,  int pieces,  int timer)?  ludo,TResult? Function( int timer)?  ticTacToe,}) {final _that = this;
 switch (_that) {
 case DoubleSixRules() when doubleSix != null:
 return doubleSix(_that.dice,_that.results,_that.timer,_that.rerolls);case SnakesRules() when snakes != null:
 return snakes(_that.exact,_that.sixRollsAgain,_that.level,_that.timer);case KatRules() when kat != null:
 return kat(_that.pieces,_that.fly,_that.take,_that.doubleTake,_that.quietLimit,_that.timer);case CarromRules() when carrom != null:
 return carrom(_that.players,_that.target,_that.timer);case LudoRules() when ludo != null:
-return ludo(_that.teams,_that.pieces,_that.timer);case _:
+return ludo(_that.teams,_that.pieces,_that.timer);case TicTacToeRules() when ticTacToe != null:
+return ticTacToe(_that.timer);case _:
   return null;
 
 }
@@ -601,6 +607,74 @@ class _$LudoRulesCopyWithImpl<$Res>
 teams: null == teams ? _self.teams : teams // ignore: cast_nullable_to_non_nullable
 as bool,pieces: null == pieces ? _self.pieces : pieces // ignore: cast_nullable_to_non_nullable
 as int,timer: null == timer ? _self.timer : timer // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class TicTacToeRules extends GameRules {
+  const TicTacToeRules({this.timer = 15}): super._();
+  
+
+@override@JsonKey() final  int timer;
+
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TicTacToeRulesCopyWith<TicTacToeRules> get copyWith => _$TicTacToeRulesCopyWithImpl<TicTacToeRules>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is TicTacToeRules&&(identical(other.timer, timer) || other.timer == timer));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,timer);
+}
+
+@override
+String toString() {
+    return 'GameRules.ticTacToe(timer: $timer)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TicTacToeRulesCopyWith<$Res> implements $GameRulesCopyWith<$Res> {
+  factory $TicTacToeRulesCopyWith(TicTacToeRules value, $Res Function(TicTacToeRules) _then) = _$TicTacToeRulesCopyWithImpl;
+@override @useResult
+$Res call({
+ int timer
+});
+
+
+
+
+}
+/// @nodoc
+class _$TicTacToeRulesCopyWithImpl<$Res>
+    implements $TicTacToeRulesCopyWith<$Res> {
+  _$TicTacToeRulesCopyWithImpl(this._self, this._then);
+
+  final TicTacToeRules _self;
+  final $Res Function(TicTacToeRules) _then;
+
+/// Create a copy of GameRules
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? timer = null,}) {
+  return _then(TicTacToeRules(
+timer: null == timer ? _self.timer : timer // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
