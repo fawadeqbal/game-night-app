@@ -1,0 +1,96 @@
+name: Scratch card games
+on:
+  push:
+    branches: [scratch/card-games]
+permissions:
+  contents: write
+concurrency:
+  group: scratch-cards-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [code, engines, contract, design, app1, app2, app3, look_base, look_small, look_dark, look_ur]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - if: matrix.part == 'contract' || matrix.part == 'both'
+        uses: supabase/setup-cli@v1
+        with:
+          version: 3.7.0
+      - if: matrix.part == 'art'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: All of it
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set +e
+          O=/tmp/out; mkdir -p $O
+          t() { timeout 1200 "$@" > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt; }
+          if [ $PART = art ]; then
+            T=$GITHUB_WORKSPACE/tools/art/coin_tables; mkdir -p /tmp/node /tmp/pages /tmp/work
+            pip install -q bpy pillow > $O/log.txt 2>&1
+            (cd /tmp/node && npm init -y && npm i playwright) >> $O/log.txt 2>&1
+            sed "s/chromium.launch()/chromium.launch({ channel: 'chrome' })/" $T/shoot.js > /tmp/node/shoot.js
+            python $T/boards.py /tmp/pages >> $O/log.txt 2>&1
+            node /tmp/node/shoot.js /tmp/pages 400 400 /tmp/work/board_ >> $O/log.txt 2>&1
+            for g in rung call_break bluff; do python $T/table.py $g 40 760 /tmp/work > /tmp/work/$g.log 2>&1 & done; wait
+            tail -n 20 /tmp/work/*.log >> $O/log.txt
+            python $T/scenes.py /tmp/work >> $O/log.txt 2>&1
+            node /tmp/node/shoot.js /tmp/work 346 410 /tmp/work/card_ >> $O/log.txt 2>&1
+            python -c "from PIL import Image; [Image.open(f'/tmp/work/card_{g}.png').convert('RGB').resize((780, 924), Image.LANCZOS).save(f'$O/{g}.webp', quality=80, method=6) for g in ('rung', 'call_break', 'bluff')]" >> $O/log.txt 2>&1
+          else
+          for d in packages/domain; do (cd $d && dart run build_runner build > $O/build.txt 2>&1); done
+          (cd apps/game && flutter gen-l10n > $O/l10n.txt 2>&1)
+          fi
+          case $PART in
+            code)
+              rm -rf apps/game/test/look
+              git status --short > $O/gen_changed.txt
+              dart format . > $O/format.txt 2>&1
+              git diff --name-only | tar cf $O/gen.tar -T -
+              git diff > $O/format.diff
+              flutter analyze > $O/analyze.txt 2>&1
+              dart run tool/check_rules.dart > $O/rules.txt 2>&1 ;;
+            engines)
+              for d in core domain game_engines nearby voice data; do (cd packages/$d && dart test > $O/$d.txt 2>&1; echo "exit $?" >> $O/$d.txt); done ;;
+            web) python3 tool/web_build.py --env env/dev.example.json > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt ;;
+            app?) cd apps/game && rm -rf test/look && t flutter test --total-shards 3 --shard-index $((${PART#app} - 1)) ;;
+            design)
+              for d in packages/design_system packages/game_render apps/widgetbook; do (cd $d && flutter test > $O/$(basename $d).txt 2>&1; echo "exit $?" >> $O/$(basename $d).txt); done ;;
+            look*) cd apps/game && t flutter test test/look --dart-define=OUT=$O/shots --dart-define=WHICH=${PART#look_}_ ;;
+            goldens)
+              (cd packages/game_render && flutter test --update-goldens > $O/gr.txt 2>&1)
+              (cd apps/widgetbook && flutter test --update-goldens > $O/wb.txt 2>&1)
+              (cd apps/game && t flutter test --update-goldens $(grep -rlE 'checkOwn|matchesGoldenFile' test --include=*_test.dart | grep -v test/look))
+              cd $GITHUB_WORKSPACE
+              git status --short -uall > $O/changed.txt
+              git status --short -uall | grep png | awk '{print $2}' | tar cf $O/goldens.tar -T - ;;
+            contract)
+              sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+              bash tool/local_supabase.sh > /tmp/start.txt 2>&1; echo "exit $?" > $O/start.txt
+              t bash tool/contract_tests.sh ;;
+            both)
+              sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+              bash tool/local_supabase.sh > /tmp/start.txt 2>&1; echo "exit $?" > $O/start.txt
+              pip install --quiet playwright==1.66.1
+              CHROME=$(which google-chrome) SHOTS=/tmp t bash tool/both_apps_test.sh
+              tail -3 $O/log.txt | grep -v -i "key\|token\|eyJ" > $O/log2.txt; rm $O/log.txt ;;
+          esac
+          cd $GITHUB_WORKSPACE
+          for f in $(find . -path '*/test/*' -path '*failures*' -name '*.png' | head -60); do mkdir -p $O/failures; cp $f $O/failures/; done
+          for f in $O/*.txt; do grep "❌\| \[E\]" $f > $f.fails; grep -A25 "❌\| \[E\]" $f | head -c 60000 > $f.about; tail -c 60000 $f > $f.t; mv $f.t $f; done
+          cd $O && git init -q -b out . && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:scratch/cards-out-$PART
