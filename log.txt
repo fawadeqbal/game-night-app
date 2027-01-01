@@ -1,0 +1,22 @@
+HTTP 401 https://idbnrpfrdznyaiggncnx.supabase.co/rest/v1/rpc/daily_shot
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+HTTP 401 https://idbnrpfrdznyaiggncnx.supabase.co/rest/v1/rpc/profile_cosmetics
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+HTTP 401 https://idbnrpfrdznyaiggncnx.supabase.co/rest/v1/rpc/live_counts
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+[['button', 'Back', 26, 28, 48, 48], ['button', 'How to play', 350, 28, 48, 48], ['button', 'Change', 312, 161, 79, 48], ['group', 'Names', 195, 345, 330, 124], ['button', 'Start game, Pass the phone on each turn', 195, 802, 334, 60]]
+tap ['button', 'Start game, Pass the phone on each turn', 195, 802, 334, 60]
+[['button', 'Back to the menu', 33, 28, 48, 48], ['button', 'Settings', 357, 28, 48, 48], ['button', 'Sound on', 66, 188, 118, 48], ['button', 'Vibration on', 194, 188, 137, 48], ['button', 'Top left, empty', 95, 365, 100, 100], ['button', 'Top middle, empty', 195, 365, 100, 100], ['button', 'Top right, empty', 295, 365, 100, 100], ['button', 'Middle left, empty', 95, 465, 100, 100], ['button', 'Centre, empty', 195, 465, 100, 100], ['button', 'Middle right, empty', 295, 465, 100, 100], ['button', 'Bottom left, empty', 95, 565, 100, 100], ['button', 'Bottom middle, empty', 195, 565, 100, 100], ['button', 'Bottom right, empty', 295, 565, 100, 100], ['button', 'Scores', 358, 801, 48, 48]]
+cells 9 [['button', 'Top left, empty', 95, 365, 100, 100], ['button', 'Top middle, empty', 195, 365, 100, 100], ['button', 'Top right, empty', 295, 365, 100, 100], ['button', 'Middle left, empty', 95, 465, 100, 100], ['button', 'Centre, empty', 195, 465, 100, 100], ['button', 'Middle right, empty', 295, 465, 100, 100], ['button', 'Bottom left, empty', 95, 565, 100, 100], ['button', 'Bottom middle, empty', 195, 565, 100, 100], ['button', 'Bottom right, empty', 295, 565, 100, 100]]
+HTTP 401 https://idbnrpfrdznyaiggncnx.supabase.co/rest/v1/rpc/live_counts
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+[['button', 'Back', 26, 28, 48, 48], ['button', 'Rules', 235, 497, 74, 30], ['button', 'Change rules', 117, 564, 153, 48], ['button', 'Play friends', 277, 564, 145, 48], ['button', 'Home', 140, 622, 101, 48], ['button', 'Share', 250, 622, 100, 48], ['button', 'Rematch', 195, 752, 334, 60]]
+HTTP 401 https://idbnrpfrdznyaiggncnx.supabase.co/rest/v1/rpc/profile_cosmetics
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+HTTP 401 https://idbnrpfrdznyaiggncnx.supabase.co/rest/v1/rpc/live_counts
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+HTTP 401 https://idbnrpfrdznyaiggncnx.supabase.co/rest/v1/rpc/daily_shot
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+tap ['button', 'Start game, Pass the phone on each turn', 195, 802, 334, 60]
+[['button', 'Back to the menu', 33, 28, 48, 48], ['button', 'Settings', 357, 28, 48, 48], ['button', 'Sound on', 66, 118, 118, 48], ['button', 'Vibration on', 194, 118, 137, 48], ['button', 'Roll the die', 195, 786, 88, 88], ['button', 'Scores', 358, 801, 48, 48]]
+done
