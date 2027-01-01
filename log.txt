@@ -1,0 +1,444 @@
+Stopped services: [supabase_inbucket_game-night-app supabase_pg_meta_game-night-app supabase_studio_game-night-app supabase_edge_runtime_game-night-app supabase_analytics_game-night-app supabase_vector_game-night-app]
+A new version of Supabase CLI is available: v3.8.0 (currently installed v3.7.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+Running build hooks...
+
+::group::✅ Passing tests
+✅ rooms (setUpAll)
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      roomContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/rooms.dart:13:19)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ rooms every game keeps the rules it was made with
+✅ rooms a lobby from invite to the host closing it
+✅ rooms a stake is taken from the ones who can pay
+✅ rooms players choose their teams in 4-player Carrom
+✅ rooms an app without Ludo is not let into a room with it
+✅ rooms Ludo: a late phone is refused, give up, rematch
+✅ rooms Tic tac toe: a taken square, a draw, rematch with X swapped
+✅ rooms Tic tac toe for coins: a win takes the pot, a draw gives it back
+✅ rooms Double Six: roll, then a stale phone is refused
+✅ rooms Snakes: roll, give up, rematch, back to the lobby
+✅ rooms Kat: move, draws have their time, resign
+✅ rooms Carrom: the server checks a shot before playing it
+✅ rooms bots join a free room and leave it
+✅ rooms quick match of kat brings two players together
+✅ rooms quick match of ludo brings two players together
+✅ rooms quick match of tic_tac_toe brings two players together
+✅ rooms there are servers for voice
+✅ the same referee (setUpAll)
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      refereeContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/referee.dart:20:15)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      refereeContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/referee.dart:20:15)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      refereeContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/referee.dart:20:15)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ the same referee Snakes on the easy board, 3 players
+✅ the same referee Snakes on the medium board, 2 players
+✅ the same referee Snakes on the hard board, 2 players
+✅ the same referee Kat with 3 pieces
+✅ the same referee Kat with 6 pieces
+✅ the same referee Kat with 9 pieces
+✅ the same referee Tic tac toe, easy
+✅ the same referee Tic tac toe, medium
+✅ the same referee Tic tac toe, hard
+✅ the same referee Carrom with 2 players
+✅ the same referee Carrom with 4 players
+✅ the same referee Ludo with 2 players, 4 pieces
+✅ the same referee Ludo with 3 players, 2 pieces
+✅ the same referee Ludo with 4 players, 2 pieces
+✅ the same referee Ludo with 4 players in teams, 4 pieces
+✅ the same referee Double Six with 1 dice
+✅ the same referee Double Six with 2 dice
+✅ cards (setUpAll)
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      cardContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/cards.dart:16:30)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      cardContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/cards.dart:16:30)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      cardContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/cards.dart:16:30)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      cardContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/cards.dart:16:30)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ cards a whole game of {sir: 1, to: 0, timer: 0} rung, each with their own cards
+✅ cards a whole game of {sir: 2, to: 0, timer: 0} rung, each with their own cards
+✅ cards a whole game of {hands: 1, timer: 0} call_break, each with their own cards
+✅ cards a whole game of {timer: 0} bluff, each with their own cards
+✅ cards nobody can ask the server for the cards
+✅ cards Rung for coins: by invitation, and partners share the pot
+✅ player (setUpAll)
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      playerContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/player.dart:17:19)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ player copies asked for together come in one trip
+✅ player profile, looks and standing
+✅ player daily reward, top-up, challenges and wallet
+✅ player Lucky dice: kept dice stay, and the play is there again
+✅ player buying, wearing and opening
+✅ player training
+✅ player the Daily Shot
+✅ player stash, activities, calendar and invites
+✅ player a new phone gets a copy of everything
+✅ player app settings, and the server's clock
+✅ social (setUpAll)
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      socialContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/social.dart:13:19)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ social from strangers to friends who invite and watch
+✅ social a block ends a friendship and keeps the two apart
+✅ social a club from start to handing it over
+✅ social a tournament from sign-up to its champion
+✅ social seasons and leaderboards
+✅ social a tournament that comes back every week
+✅ support (setUpAll)
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      supportContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/support.dart:30:27)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      supportContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/support.dart:30:27)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ support a ticket from the first word to solved
+✅ support nobody else gets at it
+✅ support pictures are for the player and the team
+✅ support both sides hear at once, and only of what is theirs
+✅ account a browser goes on the notification list and comes off it
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      accountContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/account.dart:13:22)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ account a phone says what it is, but nobody reads it back
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      accountContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/account.dart:13:22)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      accountContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/account.dart:42:36)
+#6      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
+<asynchronous suspension>
+#7      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ account whoever is online was here, so the clean-up keeps them
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      accountContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/account.dart:13:22)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ account a deleted account takes nothing of others along
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      accountContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/account.dart:13:22)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ account not in the middle of a tournament
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      accountContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/account.dart:13:22)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ live (setUpAll)
+WARNING (drift): It looks like you've created the database class LocalDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$LocalDatabase (package:gn_data/src/local/local_database.g.dart:2052:38)
+#4      new LocalDatabase.inMemory (package:gn_data/src/local/local_database.dart:28:7)
+#5      Player.join (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/harness.dart:131:46)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#7      liveContracts.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/data/test_contract/live.dart:13:19)
+<asynchronous suspension>
+#8      Future._kTrue (dart:async/future.dart:702:3)
+<asynchronous suspension>
+#9      Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:12)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ live both phones see who is online and what they do
+✅ live a room is followed live by both phones
+✅ live friends and the inbox say when something changed
+✅ every function the app calls was called
+::endgroup::
+
+🎉 69 tests passed.
+exit 0
