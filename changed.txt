@@ -1,0 +1,2 @@
+ M apps/game/android/app/src/main/res/drawable-nodpi/widget_play_wide.png
+ M apps/widgetbook/test/goldens/play_phone_widget.png
