@@ -9,6 +9,7 @@ enum TableScene {
   carrom('carrom'),
   kat('kat'),
   ludo('ludo'),
+  ticTacToe('tic_tac_toe'),
   free('free'),
   cafe('cafe', table: 'Garden Café'),
   harbour('harbour', table: 'Harbour Club'),
@@ -32,6 +33,7 @@ enum TableScene {
     GameLook.carrom => carrom,
     GameLook.kat => kat,
     GameLook.ludo => ludo,
+    GameLook.ticTacToe => ticTacToe,
   };
 
   /// The scene of the coin table [name]. One that the server named anew gets

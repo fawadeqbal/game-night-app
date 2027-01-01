@@ -55,6 +55,10 @@ abstract class GameRecord with _$GameRecord {
   GameRecordPlayer? player(String userId) =>
       players.where((p) => p.userId == userId).firstOrNull;
 
+  /// Nobody came first: the server tells a draw in some games that way, so
+  /// that it isn't a win for anyone.
+  bool get isLevel => players.isNotEmpty && players.every((p) => p.rank > 1);
+
   /// How long it took, at least one. Null when nobody knows.
   int? get minutes =>
       minutesIn(startedAt == null ? null : finishedAt.difference(startedAt!));

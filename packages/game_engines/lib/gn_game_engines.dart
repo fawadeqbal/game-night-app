@@ -35,3 +35,7 @@ export 'src/snakes/snakes_board.dart';
 export 'src/snakes/snakes_engine.dart';
 export 'src/snakes/snakes_roll.dart';
 export 'src/snakes/snakes_state.dart';
+export 'src/tic_tac_toe/tic_tac_toe_engine.dart';
+export 'src/tic_tac_toe/tic_tac_toe_event.dart';
+export 'src/tic_tac_toe/tic_tac_toe_position.dart';
+export 'src/tic_tac_toe/tic_tac_toe_state.dart';

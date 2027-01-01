@@ -18,8 +18,12 @@ abstract interface class SavedMoves {
       return [_FromEvents(record, moves)];
     }
     // From before moves were saved. Each player's own list still has them,
-    // but a carrom shot can't be made from that. Ludo always had its moves.
-    if (record.game case GameKind.carrom || GameKind.ludo) return const [];
+    // but a carrom shot can't be made from that. Newer games always had
+    // theirs.
+    if (record.game
+        case GameKind.carrom || GameKind.ludo || GameKind.ticTacToe) {
+      return const [];
+    }
     final lists = {
       for (final player in record.players)
         player.seat: _FromResults._movesOf(record.game, player.results),

@@ -185,6 +185,13 @@ final class NearbyMoves implements GameMoves {
   Future<Result<void>> resignKat(String roomId) => _seat.ask(NearbyAsk.resign);
 
   @override
+  Future<Result<Map<String, Object?>>> markTicTacToe(
+    String roomId,
+    int cell, {
+    int? seen,
+  }) => _play(NearbyAsk.move, {'mv': cell, 'from': seen});
+
+  @override
   Future<Result<Map<String, Object?>>> shootCarrom(
     String roomId,
     Map<String, Object?> shot,

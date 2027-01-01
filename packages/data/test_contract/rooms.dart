@@ -171,6 +171,75 @@ void roomContracts() {
     (await ali.rooms.close(room.id)).value;
   });
 
+  test('Tic tac toe: a taken square, a draw, rematch with X swapped', () async {
+    final room = await playing(const GameRules.ticTacToe(timer: 0));
+    final snapshot = (await ali.rooms.load(room.code)).value!;
+    final first = atTurn(room, snapshot);
+    final second = identical(first, ali) ? sara : ali;
+    (await first.moves.markTicTacToe(room.id, 0)).value;
+    expect(
+      (await second.moves.markTicTacToe(room.id, 0)).failure.message,
+      'That square is taken',
+    );
+    for (final (at, cell) in [4, 8, 1, 7, 6, 2, 5, 3].indexed) {
+      final player = at.isEven ? second : first;
+      (await player.moves.markTicTacToe(room.id, cell)).value;
+    }
+    final record = (await ali.history.ofRoom(room.id, round: 1)).value!;
+    expect(record.isLevel, isTrue);
+    expect((await ali.rooms.rematch(room.id)).value, isFalse);
+    expect((await sara.rooms.rematch(room.id)).value, isTrue);
+    expect(
+      (await ali.rooms.load(room.code)).value!.turnPlayer!.userId,
+      second.id,
+    );
+    (await sara.rooms.forfeit(room.id)).value;
+    (await ali.rooms.close(room.id)).value;
+  });
+
+  test(
+    'Tic tac toe for coins: a win takes the pot, a draw gives it back',
+    () async {
+      await Future.wait([ali.give(coins: 500), sara.give(coins: 500)]);
+      Future<int> coinsOf(Player player) async =>
+          (await player.progress.mine().load()).value.balance.coins;
+      final code = (await ali.rooms.create(const GameRules.ticTacToe(timer: 0)))
+          .value;
+      final id = (await roomOf(code)).id;
+      (await ali.rooms.setStake(id, 100)).value;
+      (await sara.rooms.join(code)).value;
+      final before = (await coinsOf(ali), await coinsOf(sara));
+      final prices = (await ali.store.prices().load()).value;
+
+      Future<void> play(List<int> cells) async {
+        for (final player in [ali, sara]) {
+          (await player.rooms.boardReady(id)).value;
+        }
+        final first = (await ali.rooms.load(code)).value!.turnPlayer!.userId;
+        final order = first == ali.id ? [ali, sara] : [sara, ali];
+        for (final (at, cell) in cells.indexed) {
+          (await order[at % 2].moves.markTicTacToe(id, cell)).value;
+        }
+      }
+
+      (await ali.rooms.start(id)).value;
+      await play([0, 3, 1, 4, 2]);
+      final won = (await coinsOf(ali), await coinsOf(sara));
+      expect(
+        won.$1,
+        before.$1 + 100 + prices.coinsPerGame + prices.coinsPerWin,
+      );
+      expect(won.$2, before.$2 - 100 + prices.coinsPerGame);
+
+      (await ali.rooms.rematch(id)).value;
+      (await sara.rooms.rematch(id)).value;
+      await play([0, 4, 8, 1, 7, 6, 2, 5, 3]);
+      expect(await coinsOf(ali), won.$1 + prices.coinsPerGame);
+      expect(await coinsOf(sara), won.$2 + prices.coinsPerGame);
+      (await ali.rooms.close(id)).value;
+    },
+  );
+
   test('Double Six: roll, then a stale phone is refused', () async {
     final room = await playing(const GameRules.doubleSix(results: 1));
     final before = (await ali.rooms.load(room.code)).value!;
@@ -282,7 +351,7 @@ void roomContracts() {
     (await ali.rooms.close(id)).value;
   });
 
-  for (final game in [GameKind.kat, GameKind.ludo]) {
+  for (final game in [GameKind.kat, GameKind.ludo, GameKind.ticTacToe]) {
     test('quick match of ${game.id} brings two players together', () async {
       await Future.wait([ali.give(coins: 500), sara.give(coins: 500)]);
       final stake = (await ali.config.current().load()).value

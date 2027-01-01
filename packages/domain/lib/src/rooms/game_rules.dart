@@ -69,6 +69,8 @@ sealed class GameRules with _$GameRules {
     @Default(15) int timer,
   }) = LudoRules;
 
+  const factory GameRules.ticTacToe({@Default(15) int timer}) = TicTacToeRules;
+
   const GameRules._();
 
   /// The server's defaults for [game].
@@ -78,6 +80,7 @@ sealed class GameRules with _$GameRules {
     GameKind.kat => const GameRules.kat(),
     GameKind.carrom => const GameRules.carrom(),
     GameKind.ludo => const GameRules.ludo(),
+    GameKind.ticTacToe => const GameRules.ticTacToe(),
   };
 
   /// Reads the stored form. A missing or unknown value takes the default, so
@@ -118,6 +121,7 @@ sealed class GameRules with _$GameRules {
         pieces: number('pieces', 4) == 2 ? 2 : 4,
         timer: number('timer', 15),
       ),
+      GameKind.ticTacToe => GameRules.ticTacToe(timer: number('timer', 15)),
     };
   }
 
@@ -131,6 +135,7 @@ sealed class GameRules with _$GameRules {
     KatRules() => GameKind.kat,
     CarromRules() => GameKind.carrom,
     LudoRules() => GameKind.ludo,
+    TicTacToeRules() => GameKind.ticTacToe,
   };
 
   Map<String, Object?> toMap() => switch (this) {
@@ -171,6 +176,7 @@ sealed class GameRules with _$GameRules {
       'pieces': pieces,
       'timer': timer,
     },
+    TicTacToeRules() => {'timer': timer},
   };
 
   /// Partners sit opposite in 4-player Carrom and in Ludo for teams.

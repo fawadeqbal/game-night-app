@@ -13,6 +13,7 @@ void main() {
     (const DoubleSixRules(), ['Sara', 'Omar']),
     (const SnakesRules(), ['Sara', 'Omar', 'Zara']),
     (const KatRules(), ['Sara']),
+    (const TicTacToeRules(), ['Sara']),
     (const CarromRules(), ['Sara']),
     (const CarromRules(players: 4), ['Sara', 'Omar', 'Zara']),
   ]) {

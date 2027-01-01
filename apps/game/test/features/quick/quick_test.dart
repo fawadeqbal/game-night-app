@@ -153,6 +153,13 @@ void main() {
     });
   });
 
+  testWidgets('Tic tac toe has the same tables', (tester) async {
+    fakes.config.kept.value = withTicTacToe;
+    await start(tester, at: '/quick/tic_tac_toe');
+    await tap(tester, find.text('PLAY'));
+    expect(fakes.matchmaking.finds, ['tic_tac_toe 5000']);
+  });
+
   group('a search', () {
     for (final look in Look.values) {
       testWidgets('looks like the web (${look.name})', (tester) async {

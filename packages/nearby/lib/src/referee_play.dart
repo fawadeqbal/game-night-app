@@ -107,7 +107,9 @@ final class RefereePlay {
         if ((more['from'] as num?)?.toInt() case final from? when from < last) {
           refuse('The board changed. Try again');
         }
-        move = KatMove.fromMap(more);
+        move = state is TicTacToeState
+            ? _table.engine.readMove(more)
+            : KatMove.fromMap(more);
     }
     if (!_table.engine.allows(state, move)) refuse("That move isn't allowed");
     if (player.missedTurns > 0) {

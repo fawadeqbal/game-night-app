@@ -14,6 +14,7 @@ final engines = GameEngines(const [
   SnakesEngine(),
   KatEngine(),
   CarromEngine(),
+  TicTacToeEngine(),
 ]);
 
 final class _Clock implements Clock {
@@ -140,6 +141,11 @@ final class Party {
       GameKind.carrom => moves.shootCarrom(
         '',
         (choose()! as CarromStroke).toShotMap(),
+      ),
+      GameKind.ticTacToe => moves.markTicTacToe(
+        '',
+        (choose()! as TicTacToeMove).cell,
+        seen: _seen(snapshot),
       ),
       GameKind.ludo => throw UnsupportedError('Not on nearby phones yet'),
     });

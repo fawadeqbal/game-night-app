@@ -1732,8 +1732,8 @@ return $default(_that.id,_that.game,_that.rank,_that.players,_that.score,_that.a
 /// @nodoc
 
 
-class _RecentGame implements RecentGame {
-  const _RecentGame({required this.id, required this.game, required this.rank, required this.players, required this.score, required this.at});
+class _RecentGame extends RecentGame {
+  const _RecentGame({required this.id, required this.game, required this.rank, required this.players, required this.score, required this.at}): super._();
   
 
 @override final  String id;

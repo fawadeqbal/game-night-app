@@ -72,3 +72,19 @@ RoomSnapshot sampleLobby({
   ),
   players: players,
 );
+
+/// What the server says once Tic tac toe is on.
+const withTicTacToe = AppConfig(
+  games: {
+    GameKind.ticTacToe: GameSettings(
+      modes: {PlayMode.cpu, PlayMode.room, PlayMode.quick},
+      tables: [50, 100, 250, 500, 1000, 5000, 25000, 100000],
+      freeTable: false,
+      quickRules: GameRules.ticTacToe(),
+      rankedRules: GameRules.ticTacToe(),
+      tournamentFees: [],
+      freeTournaments: true,
+      winnerPercent: 70,
+    ),
+  },
+);

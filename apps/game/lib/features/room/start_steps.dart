@@ -232,6 +232,7 @@ extension _StartWords on AppLocalizations {
   }) => switch (game) {
     GameKind.carrom => isMe ? youBreak : someoneBreaks(name),
     GameKind.kat => isMe ? youStartLight : someoneStartsLight(name),
+    GameKind.ticTacToe => isMe ? youStartX : someoneStartsX(name),
     _ => isMe ? youGoFirst : goesFirst(name),
   };
 }

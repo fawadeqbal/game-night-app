@@ -9,8 +9,9 @@ extension GameLooks on GameKind {
     GameKind.carrom => GameLook.carrom,
     GameKind.kat => GameLook.kat,
     GameKind.ludo => GameLook.ludo,
+    GameKind.ticTacToe => GameLook.ticTacToe,
   };
 
   /// More than two can put coins in, so the pot may grow past twice the entry.
-  bool get canPotGrow => this != GameKind.kat;
+  bool get canPotGrow => this != GameKind.kat && this != GameKind.ticTacToe;
 }

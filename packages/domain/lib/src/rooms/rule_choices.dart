@@ -10,16 +10,22 @@ abstract final class RuleChoices {
     GameKind.kat => const GameRules.kat(),
     GameKind.carrom => const GameRules.carrom(),
     GameKind.ludo => const GameRules.ludo(),
+    GameKind.ticTacToe => const GameRules.ticTacToe(),
   };
 
   /// Seconds for a turn. 0 is no timer.
   static List<int> timersOf(GameKind game) => switch (game) {
     GameKind.doubleSix ||
     GameKind.snakes ||
-    GameKind.ludo => const [0, 10, 15, 20, 30],
+    GameKind.ludo ||
+    GameKind.ticTacToe => const [0, 10, 15, 20, 30],
     GameKind.kat => const [0, 20, 30, 45, 60],
     GameKind.carrom => const [0, 15, 20, 30],
   };
+
+  /// Whether there is anything to choose without the server, where nothing
+  /// has a timer.
+  static bool hasOffline(GameKind game) => game != GameKind.ticTacToe;
 
   static const dice = [1, 2];
   static const leastResults = 1;
@@ -80,5 +86,6 @@ extension TimerRules on GameRules {
     final KatRules rules => rules.copyWith(timer: seconds),
     final CarromRules rules => rules.copyWith(timer: seconds),
     final LudoRules rules => rules.copyWith(timer: seconds),
+    final TicTacToeRules rules => rules.copyWith(timer: seconds),
   };
 }

@@ -33,6 +33,10 @@ extension RulesWords on AppLocalizations {
       if (pieces == 2) sumLudoQuick,
       if (timer > 0) sumTurns('$timer'),
     ],
+    TicTacToeRules(:final timer) => [
+      sumTicTacToe,
+      if (timer > 0) sumTurns('$timer'),
+    ],
     KatRules() => [
       morris('${rules.pieces}'),
       if (!rules.isSmallest) ...[

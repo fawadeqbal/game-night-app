@@ -347,14 +347,9 @@ class ProfileRecords extends ConsumerWidget {
               children: [
                 for (final game in player.recent)
                   RowButton(
-                    label: game.rank == 1
-                        ? words.markWin
-                        : words.place(game.rank),
+                    label: _recentMark(words, game),
                     spokenLabel: [
-                      if (game.rank == 1)
-                        words.markWin
-                      else
-                        words.place(game.rank),
+                      _recentMark(words, game),
                       words.gameName(game.game),
                       words.since(game.at, now),
                     ].join(', '),
@@ -370,3 +365,9 @@ class ProfileRecords extends ConsumerWidget {
     );
   }
 }
+
+String _recentMark(AppLocalizations words, RecentGame game) => game.rank == 1
+    ? words.markWin
+    : game.isDraw
+    ? words.katDraw
+    : words.place(game.rank);

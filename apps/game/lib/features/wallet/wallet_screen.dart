@@ -183,6 +183,10 @@ class _WaysToEarn extends ConsumerWidget {
                 '${prices.coinsPerGame}',
                 '${prices.coinsPerWin}',
               ),
+            if (ref
+                .watch(configProvider)
+                .isOn(GameKind.ticTacToe, PlayMode.room))
+              words.earnTicTacToe,
             words.earnDaily,
             words.earnPot,
             if (prices != null)

@@ -29,6 +29,7 @@ import 'package:gn_widgetbook/use_cases/snakes.dart';
 import 'package:gn_widgetbook/use_cases/store.dart';
 import 'package:gn_widgetbook/use_cases/surfaces.dart';
 import 'package:gn_widgetbook/use_cases/talk.dart';
+import 'package:gn_widgetbook/use_cases/tic_tac_toe.dart';
 import 'package:gn_widgetbook/use_cases/tournament_page.dart';
 import 'package:gn_widgetbook/use_cases/tournaments.dart';
 import 'package:gn_widgetbook/use_cases/training.dart';
@@ -102,6 +103,25 @@ final List<CatalogEntry> catalogEntries = [
   ),
   const CatalogEntry('Game', 'Carrom rail', carromRailUseCase, height: 120),
   const CatalogEntry('Game', 'Ludo board', ludoBoardUseCase, height: 420),
+  const CatalogEntry(
+    'Game',
+    'Tic tac toe board',
+    ticTacToeBoardUseCase,
+    height: 420,
+  ),
+  const CatalogEntry(
+    'Game',
+    'Tic tac toe board',
+    ticTacToeWinUseCase,
+    state: 'Three in a row',
+    height: 420,
+  ),
+  const CatalogEntry(
+    'Game',
+    'Tic tac toe hint',
+    ticTacToeHintUseCase,
+    height: 300,
+  ),
   const CatalogEntry('Game', 'Corner seats', cornerSeatsUseCase, height: 300),
   const CatalogEntry('Game', 'Replay bar', replayBarUseCase, height: 330),
   const CatalogEntry('Game', 'Replay mark', replayMarkUseCase, height: 230),

@@ -58,10 +58,16 @@ final class GameResult {
     local: local,
   );
 
-  /// What this player got of the pot. Zero when it went to others.
+  /// A draw of Tic tac toe, where everyone only got back what they put in.
+  /// Draws are too common there to cheer about.
+  bool get isPotBack =>
+      room.game == GameKind.ticTacToe && (pot?.names.length ?? 0) > 1;
+
+  /// What this player got of the pot. Zero when it went to others, or back to
+  /// everyone.
   int get winnings {
     final (pot, mine) = (this.pot, outcome.mine);
-    if (pot == null || mine == null || mine.place != 1) return 0;
+    if (pot == null || mine == null || mine.place != 1 || isPotBack) return 0;
     final isMine = mine.players.any(
       (player) => pot.names.contains(player.name),
     );

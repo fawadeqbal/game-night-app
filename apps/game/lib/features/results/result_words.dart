@@ -107,6 +107,9 @@ extension ResultWords on AppLocalizations {
   String _how(GameOutcome outcome, GameKind game) {
     final top = outcome.sides.firstOrNull?.score ?? 0;
     final names = listed(outcome.winners.map((p) => p.name));
+    if (game == GameKind.ticTacToe) {
+      return sentence(outcome.isTie ? tttEndFull : katEndRow);
+    }
     if (outcome.isTie) {
       return outcome.hasTeams ? whyTieTeams('$top') : whyTie(names, '$top');
     }

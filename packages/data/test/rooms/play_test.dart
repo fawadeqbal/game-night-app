@@ -69,6 +69,13 @@ void main() {
     expect(bodyOf(sent), {'p_room': 'r1', 'p_piece': 2, 'p_seen': 42});
   });
 
+  test('Tic tac toe sends the square', () async {
+    await SupabaseGameMoves(answering({'mv': 4}))
+        .markTicTacToe('r1', 4, seen: 41);
+    expect(sent.url.pathSegments.last, 'tic_tac_toe_mark');
+    expect(bodyOf(sent), {'p_room': 'r1', 'p_cell': 4, 'p_seen': 41});
+  });
+
   test('answers a draw offer', () async {
     await SupabaseGameMoves(answering(null)).answerKatDraw('r1', accept: false);
     expect(bodyOf(sent), {'p_room': 'r1', 'p_act': 'decline'});

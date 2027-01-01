@@ -25,6 +25,7 @@ T = {
  'carrom': ('#c2542f','#6e1f14','dark',None,None),
  'kat': ('#6F9BE0','#27418f','dark',None,None),
  'ludo': ('#F08A3C','#a03c12','dark',None,None),  # felt light and dark, rim, how high the piles are, gems
+ 'tic_tac_toe': ('#9A6FE0','#4a2391','dark',None,None),
  'free': ('#56A57C','#1f6a48','wood',None,None),
  'cafe': ('#4CC27A','#1d8a50','wood',(1,1,1),None),
  'lantern': ('#F0803A','#a8400f','dark',(3,3,2),None),

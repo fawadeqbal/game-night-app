@@ -32,6 +32,14 @@ class RulesEditor extends StatelessWidget {
         final CarromRules rules => _carrom(words, rules),
         final KatRules rules => _kat(words, rules),
         final LudoRules rules => _ludo(words, rules),
+        TicTacToeRules() => [
+          if (!isOffline)
+            _timer(
+              words,
+              words.ruleTurnTimer,
+              rules.timer == 0 ? words.noCountdown : null,
+            ),
+        ],
       },
     );
   }
