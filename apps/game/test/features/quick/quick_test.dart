@@ -153,16 +153,11 @@ void main() {
     });
   });
 
-  testWidgets('a game without coin tables is played at the free one', (
-    tester,
-  ) async {
+  testWidgets('Tic tac toe has the same tables', (tester) async {
     fakes.config.kept.value = withTicTacToe;
     await start(tester, at: '/quick/tic_tac_toe');
-    expect(find.text('Free table'), findsWidgets);
-    expect(find.text('Just for fun'), findsOne);
-    expect(find.textContaining('Ranked'), findsNothing);
     await tap(tester, find.text('PLAY'));
-    expect(fakes.matchmaking.finds, ['tic_tac_toe 0']);
+    expect(fakes.matchmaking.finds, ['tic_tac_toe 5000']);
   });
 
   group('a search', () {

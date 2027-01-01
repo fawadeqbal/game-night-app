@@ -3305,7 +3305,7 @@
     }
   },
   "rankedWin": "Win +25 points",
-  "freeTableWin": "No entry · Just for fun",
+  "freeTableWin": "No entry · A win pays 25 coins",
   "levelNumber": "Level {n}",
   "@levelNumber": {
     "placeholders": {
@@ -7891,5 +7891,6 @@
   "howTttDraw": "When all 9 squares are marked and nobody has three in a row, it's a draw.",
   "howTttSwapTitle": "Swap every game",
   "howTttSwap": "Play again in the same room, and the other player gets X and goes first.",
-  "quickFreeNote": "Free to play. You meet whoever is looking for this game right now."
+  "potIsBack": "Your entry is back",
+  "earnTicTacToe": "In Tic tac toe, your first 5 games a day with the same player pay these coins."
 }

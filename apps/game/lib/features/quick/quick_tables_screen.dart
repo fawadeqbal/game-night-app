@@ -23,8 +23,7 @@ import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:intl/intl.dart';
 
-/// The coin tables of a game to find an opponent at. Every table is ranked. A
-/// game without them has the free table.
+/// The coin tables of a game to find an opponent at. Every table is ranked.
 /// The search takes this screen's place, so Back is always one step.
 class QuickTablesScreen extends ConsumerStatefulWidget {
   const QuickTablesScreen(this.game, {super.key});
@@ -79,7 +78,7 @@ class _QuickTablesScreenState extends ConsumerState<QuickTablesScreen> {
     final config = ref.watch(configProvider);
     final choice = ref.watch(quickChoiceProvider);
     final coins = ref.watch(progressProvider).value?.value.balance.coins ?? 0;
-    final stakes = config.quickStakesOf(_game);
+    final stakes = config.stakesOf(_game);
     final rules = config.quickRulesOf(_game, level: choice.level);
     final level = QuickTable.levelIn(rules);
     final initial = stakes.isEmpty ? 0 : choice.stakeFor(stakes, coins);
@@ -87,8 +86,6 @@ class _QuickTablesScreenState extends ConsumerState<QuickTablesScreen> {
     final isLocked = stake > coins;
     final detail = isLocked
         ? words.winMoreToPlay(_number(stake - coins))
-        : stake == 0
-        ? words.freeTable
         : words.quickTableEntry(
             CoinText.amount(stake),
             config.lookOf(stake).name,
@@ -106,8 +103,6 @@ class _QuickTablesScreenState extends ConsumerState<QuickTablesScreen> {
               // The deck needs the room more. The button says it is ranked.
               note: MediaQuery.sizeOf(context).height < _short
                   ? null
-                  : stake == 0
-                  ? words.quickFreeNote
                   : level == null
                   ? words.quickRankedNote
                   : words.quickRankedNoteBoard,

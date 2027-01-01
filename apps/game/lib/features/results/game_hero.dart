@@ -88,7 +88,11 @@ class _GameHeroState extends ConsumerState<GameHero> {
               children: [
                 if (_showsRules) FeltNote(words.rulesLine(room.rules)),
                 if (pot != null)
-                  _Pot(pot, me: ref.watch(accountProvider)?.name),
+                  _Pot(
+                    pot,
+                    isBack: result.isPotBack,
+                    me: ref.watch(accountProvider)?.name,
+                  ),
               ],
             )
           : null,
@@ -168,9 +172,12 @@ PodiumPlayer standOf(
 
 /// Where the pot of a table went.
 class _Pot extends StatelessWidget {
-  const _Pot(this.pot, {this.me});
+  const _Pot(this.pot, {required this.isBack, this.me});
 
   final PotResult pot;
+
+  /// Everyone got their own entry back.
+  final bool isBack;
   final String? me;
 
   @override
@@ -183,7 +190,7 @@ class _Pot extends StatelessWidget {
       coins: isMine && isSplit ? pot.each : pot.pot,
       label: switch ((isMine, isSplit)) {
         (true, false) => words.potIsMine,
-        (true, true) => words.potIsShared,
+        (true, true) => isBack ? words.potIsBack : words.potIsShared,
         (false, false) => words.potWentTo(words.listed(pot.names)),
         (false, true) => words.potWasSplit(words.listed(pot.names)),
       },

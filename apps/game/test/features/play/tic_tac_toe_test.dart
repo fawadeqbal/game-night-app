@@ -186,6 +186,37 @@ void main() {
     expect(find.text('Defeat'), findsNothing);
   });
 
+  testWidgets('a draw for coins gives the entry back, without a cheer', (
+    tester,
+  ) async {
+    final room = _game([0, 4, 8, 1, 7, 6, 2, 5]);
+    await open(
+      tester,
+      room.copyWith(room: room.room.copyWith(stake: 100, pot: 200)),
+      isMoving: true,
+    );
+    await tap(tester, 3);
+    await wait(tester, 1000);
+    fakes.room.tell(
+      RoomUpdate.happened(
+        RoomEvent(
+          id: 900,
+          kind: 'pot',
+          round: 1,
+          at: DateTime(2026, 12, 22),
+          data: const {
+            'pot': 200,
+            'each': 100,
+            'names': ['Ali', 'Sara'],
+          },
+        ),
+      ),
+    );
+    await wait(tester, 6000);
+    expect(find.text('Your entry is back'), findsOne);
+    expect(find.byType(CelebrationMoment), findsNothing);
+  });
+
   testWidgets('says when the clock marked for you', (tester) async {
     await open(tester, _game());
     await fakes.moves.theirMark(5, isAuto: true);
