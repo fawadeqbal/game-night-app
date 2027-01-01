@@ -101,6 +101,18 @@ void main() {
     });
   });
 
+  test('in Rung partners win together', () {
+    final outcome = GameOutcome.of(GameKind.rung, [
+      p('b', 1, 7, 1),
+      p('d', 3, 7, 1),
+      p('a', 0, 4, 3),
+      p('c', 2, 4, 3),
+    ], userId: 'd');
+    expect(outcome.result, OutcomeFor.win);
+    expect(outcome.isTie, isFalse);
+    expect(ids(outcome.winners), 'bd');
+  });
+
   for (final game in GameKind.values) {
     group('${game.id}, everyone for themselves', () {
       GameOutcome of(List<OutcomePlayer> players, String me) =>
@@ -125,7 +137,7 @@ void main() {
         expect(outcome.sidesLeft, 1);
       });
 
-      if (game == GameKind.carrom) return;
+      if (game case GameKind.carrom || GameKind.rung) return;
 
       test('three', () {
         final shared = [p('a', 0, 9, 1), p('b', 1, 9, 1), p('c', 2, 4, 3)];

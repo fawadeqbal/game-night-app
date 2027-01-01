@@ -7,6 +7,7 @@ import 'package:gn_testing/gn_testing.dart';
 /// The games the web's replay pictures show, as the server keeps them, played
 /// by Ali and Sara of `samples.dart`.
 GameRecord webGame(GameKind game, {bool hasMoves = true}) {
+  if (game.hasHands) return cardGame(game);
   final json = _games[game.id]! as Map<String, Object?>;
   final players = (json['players']! as List).cast<Map<String, Object?>>();
   return GameRecord(
@@ -30,6 +31,51 @@ GameRecord webGame(GameKind game, {bool hasMoves = true}) {
     ],
   );
 }
+
+/// A game with cards that the server played, without what anyone held.
+GameRecord cardGame(GameKind game, {bool isLongest = false}) {
+  final all = _cardGames.where((one) => one['game'] == game.id);
+  final json = isLongest ? all.last : all.first;
+  final end = (json['steps']! as List).cast<Map<String, Object?>>().last;
+  final players = ((end['after']! as Map)['players'] as List)
+      .cast<Map<String, Object?>>();
+  int scoreOf(Map<String, Object?> player) =>
+      (player['score']! as num).toInt() * (game == GameKind.bluff ? -1 : 1);
+  return GameRecord(
+    id: 'a-game',
+    game: game,
+    roomName: 'Friday night',
+    round: 1,
+    rules: GameRules.fromMap(
+      game,
+      ((json['start']! as Map)['rules'] as Map).cast(),
+    ),
+    finishedAt: DateTime(2026, 12, 22, 21),
+    players: [
+      for (final player in players)
+        GameRecordPlayer(
+          userId: cardPeople[(player['seat']! as num).toInt()].toLowerCase(),
+          name: cardPeople[(player['seat']! as num).toInt()],
+          seat: (player['seat']! as num).toInt(),
+          score: (player['score']! as num).toInt(),
+          rank:
+              1 + players.where((one) => scoreOf(one) > scoreOf(player)).length,
+          results: (player['state']! as Map)['results'] as List<Object?>,
+        ),
+    ]..sort((a, b) => a.rank - b.rank),
+  );
+}
+
+/// By seat.
+const cardPeople = ['Ali', 'Sara', 'Omar', 'Hina', 'Bilal', 'Zara'];
+
+final _cardGames = [
+  for (final game in jsonDecode(
+    File('${workspace.path}/packages/game_engines/test/cards/server_games.json')
+        .readAsStringSync(),
+  ) as List)
+    (game! as Map).cast<String, Object?>(),
+];
 
 final _games = () {
   final file = File(

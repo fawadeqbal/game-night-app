@@ -32,7 +32,9 @@ class RulesEditor extends StatelessWidget {
         final CarromRules rules => _carrom(words, rules),
         final KatRules rules => _kat(words, rules),
         final LudoRules rules => _ludo(words, rules),
-        TicTacToeRules() => [
+        final RungRules rules => _rung(words, rules),
+        final CallBreakRules rules => _callBreak(words, rules),
+        TicTacToeRules() || BluffRules() => [
           if (!isOffline)
             _timer(
               words,
@@ -222,6 +224,45 @@ class RulesEditor extends StatelessWidget {
         value: rules.pieces,
         onChanged: (n) => onChanged(rules.copyWith(pieces: n)),
       ),
+    ),
+    if (!isOffline) _timer(words, words.ruleTurnTimer),
+  ];
+
+  List<Widget> _rung(AppLocalizations words, RungRules rules) => [
+    LabeledField(
+      isLarge: true,
+      label: words.ruleSir,
+      note: rules.isDouble ? words.rngDoubleNote : words.rngSingleNote,
+      child: SegmentedChoice(
+        options: {false: words.rngSingle, true: words.rngDouble},
+        value: rules.isDouble,
+        onChanged: (twice) => onChanged(rules.copyWith(isDouble: twice)),
+      ),
+    ),
+    ChoiceField(
+      isLarge: true,
+      label: words.ruleLength,
+      options: {
+        for (final n in RuleChoices.rungTargets)
+          n: n == 0 ? words.oneHand : words.toPoints('$n'),
+      },
+      value: rules.target,
+      note: rules.target == 0 ? words.oneHandNote : words.rngPointsNote,
+      onChanged: (n) => onChanged(rules.copyWith(target: n)),
+    ),
+    if (!isOffline) _timer(words, words.ruleTurnTimer),
+  ];
+
+  List<Widget> _callBreak(AppLocalizations words, CallBreakRules rules) => [
+    ChoiceField(
+      isLarge: true,
+      label: words.ruleLength,
+      options: {
+        for (final n in RuleChoices.callBreakHands) n: words.sumHands(n),
+      },
+      value: rules.hands,
+      note: words.cbrHandsNote,
+      onChanged: (n) => onChanged(rules.copyWith(hands: n)),
     ),
     if (!isOffline) _timer(words, words.ruleTurnTimer),
   ];

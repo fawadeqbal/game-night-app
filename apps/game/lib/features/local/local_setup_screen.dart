@@ -165,7 +165,12 @@ class _Computers extends ConsumerWidget {
             isLarge: true,
             label: words.computerPlayers,
             options: {for (var n = least - 1; n < most; n++) n: '$n'},
-            value: ref.watch(localSetupProvider.select((s) => s.computers)),
+            value: ref.watch(
+              // Another game may need more of them, or take fewer.
+              localSetupProvider.select(
+                (s) => s.computers.clamp(least - 1, most - 1),
+              ),
+            ),
             onChanged: change.setComputers,
           ),
         // Dice fall the same for everyone.

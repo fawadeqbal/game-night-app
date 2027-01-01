@@ -128,6 +128,8 @@ class _StartState extends ConsumerState<_Start> with Submitting {
       ),
       LobbyStart.needsFour => words.needsFourPlayers,
       LobbyStart.teamsNeedFour => words.teamsNeedFourPlayers,
+      LobbyStart.cardsNeedFour => words.cardsNeedFourPlayers,
+      LobbyStart.cardsNeedThree => words.cardsNeedThreePlayers,
     };
     if (!start.isReady) return WaitingStrip(label);
     return GameButton(

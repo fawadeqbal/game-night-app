@@ -99,7 +99,13 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
               null: words.titleRanked,
             },
             value: game,
-            onChanged: (game) => setState(() => _game = game),
+            onChanged: (game) => setState(() {
+              _game = game;
+              if (game != null &&
+                  !LeaderboardOrder.forGame(game).contains(_sort.order)) {
+                _sort = plainSort;
+              }
+            }),
           ),
           FeltPills(
             options: {

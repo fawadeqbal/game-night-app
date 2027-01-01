@@ -76,6 +76,14 @@ void main() {
     expect(bodyOf(sent), {'p_room': 'r1', 'p_cell': 4, 'p_seen': 41});
   });
 
+  test('a game with cards sends what the player does', () async {
+    const call = {'t': 'rung', 'r': 'H'};
+    await SupabaseGameMoves(answering({'t': 'rung'}))
+        .playCards('r1', call, seen: 7);
+    expect(sent.url.pathSegments.last, 'card_act');
+    expect(bodyOf(sent), {'p_room': 'r1', 'p_act': call, 'p_seen': 7});
+  });
+
   test('answers a draw offer', () async {
     await SupabaseGameMoves(answering(null)).answerKatDraw('r1', accept: false);
     expect(bodyOf(sent), {'p_room': 'r1', 'p_act': 'decline'});

@@ -8,7 +8,7 @@ from materials import N, gloss, wood
 from mathutils import Vector
 from shapes import obj, prism, rrect
 
-NAMES = ("double_six", "snakes", "carrom", "kat", "ludo", "tic_tac_toe")
+NAMES = ("double_six", "snakes", "carrom", "kat", "ludo", "tic_tac_toe", "rung", "call_break", "bluff")
 CREAM, BLACK, RED = "#f8ecd2", "#26201f", "#c42a2a"
 PIPS = {
     1: [(0, 0)],
@@ -18,6 +18,14 @@ PIPS = {
     5: [(-1, -1), (1, 1), (-1, 1), (1, -1), (0, 0)],
     6: [(-1, -1), (-1, 0), (-1, 1), (1, -1), (1, 0), (1, 1)],
 }
+
+
+def _corners(r, k=8):
+    """Round corners of a sheet of 2 by 2, as how far out they are and on which side."""
+    for sx, sy, a in ((1, -1, -math.pi / 2), (1, 1, 0), (-1, 1, math.pi / 2), (-1, -1, math.pi)):
+        for i in range(k + 1):
+            t = a + i / k * math.pi / 2
+            yield 1 - r + r * abs(math.cos(t)), 1 - r + r * abs(math.sin(t)), sx, sy
 
 
 def lay(name, folder, mesh, lathe, put):
@@ -87,6 +95,56 @@ def lay(name, folder, mesh, lathe, put):
         for turn in (1, -1):
             put(bar, (x, y, 0.35 + thick), (math.pi / 2, 0, turn * math.pi / 4))
 
+    faces = {}
+
+    def card(code, x, y, turn, z=0.02, side=1.3):
+        """A card that lies on the felt, `side` wide and `turn` degrees round."""
+        h, w, r = side * 0.7, side / 2, side * 0.1
+        if code not in faces:
+            m = N("card")
+            m.set(Roughness=0.35, Coat__Weight=0.25)
+            picture = m.n("TexImage")
+            picture.image = bpy.data.images.load(os.path.join(folder, f"board_card_{code}.png"))
+            m.l(picture.outputs[0], m.b.inputs["Base Color"])
+            edge = [(sx * (abs(px) - 1 + w), sy * (abs(py) - 1 + h)) for px, py, sx, sy in _corners(r)]
+            me = mesh("card", [(u, v, 0) for u, v in edge], [tuple(range(len(edge)))], m.m, False)
+            uv = me.uv_layers.new()
+            for i, (u, v) in enumerate(edge):
+                uv.data[i].uv = (u / (2 * w) + 0.5, v / (2 * h) + 0.5)
+            faces[code] = (me, edge)
+        me, edge = faces[code]
+        a = math.radians(turn)
+        obj("sheet", prism(edge, 0, 0.03), gloss("paper", "#f4ecd8", 0.4), (x, y, z)).rotation_euler = (0, 0, a)
+        put(me, (x, y, z + 0.033), (0, 0, a))
+
+    def heap(x, y, turn, count, side=1.3):
+        for i in range(count):
+            card("back", x + 0.02 * (i % 3), y + 0.015 * (i % 2), turn + (i * 37 % 7 - 3) * 1.2, 0.02 + i * 0.04, side)
+
+    if name == "rung":
+        # A trick: hearts were led, and the seven of spades takes it.
+        for i, (code, x, y, turn) in enumerate(
+            (("TH", 0.05, -1.12, 4), ("AH", 1.05, 0.02, 80), ("7H", -0.02, 0.95, -5), ("7S", -1.02, -0.05, 12))
+        ):
+            card(code, x, y, turn, 0.02 + i * 0.04)
+        heap(-1.62, 1.18, 24, 8, 0.85)
+        heap(1.66, 1.14, -30, 5, 0.85)
+        return
+    if name == "call_break":
+        for i, code in enumerate(("9D", "TH", "4C", "7S", "TS", "AS")):
+            a = math.radians(38 - i * 15.5)
+            card(code, -1.75 * math.sin(a) - 0.05, -1.5 + 1.85 * math.cos(a), math.degrees(a), 0.02 + i * 0.04, 1.42)
+        heap(-1.55, -1.1, 12, 6, 0.95)
+        heap(1.6, -1.05, -16, 4, 0.95)
+        return
+    if name == "bluff":
+        for i, (x, y, turn) in enumerate(
+            ((-0.7, 0.5, 25), (0.5, 0.75, -40), (0.9, -0.15, 70), (-0.9, -0.35, -15), (0.1, 0.1, 8), (-0.35, 0.95, 100))
+        ):
+            card("back", x, y, turn, 0.02 + i * 0.04)
+        card("7H", -0.5, -0.75, 14, 0.27)
+        card("4C", 0.55, -0.85, -12, 0.31)
+        return
     if name == "double_six":
         die(-0.98, 0.12, 1.55, "#fff8ea", "#1D1416", 0.28)
         die(1.02, -0.28, 1.55, "#ffb81c", "#2A1418", -0.36)

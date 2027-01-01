@@ -91,7 +91,8 @@ class SavedGameRow extends ConsumerWidget {
       for (final player in others.take(2)) firstNameOf(player.name),
     ].join(', ');
     final time = words.timeOfDay(record.finishedAt);
-    final unit = words.unitOf(record.game);
+    final unit = words.unitOf(record.game, record.rules);
+    final scoreOf = record.game.scoreText;
     return SwipeActions(
       start: [
         SwipeAction(
@@ -140,8 +141,8 @@ class SavedGameRow extends ConsumerWidget {
             ),
         ],
         opponents: others.length > 2 ? '$names +${others.length - 2}' : names,
-        score: '${mine?.score ?? '–'}',
-        otherScore: best == null ? null : '${best.score}',
+        score: mine == null ? '–' : scoreOf(mine.score),
+        otherScore: best == null ? null : scoreOf(best.score),
         unit: unit,
         spokenLabel: [
           words.markWord(mark),
@@ -149,7 +150,7 @@ class SavedGameRow extends ConsumerWidget {
           words.gameName(record.game),
           words.againstThem(words.listed([for (final p in others) p.name])),
           if (mine != null && best != null)
-            words.scoreTo('${mine.score}', '${best.score}'),
+            words.scoreTo(scoreOf(mine.score), scoreOf(best.score)),
           time,
         ].join(', '),
         onPressed: () =>

@@ -8,6 +8,7 @@ import 'package:game_night/app/cues.dart';
 import 'package:game_night/app/life.dart';
 import 'package:game_night/app/services.dart';
 import 'package:game_night/app/toasts.dart';
+import 'package:game_night/features/play/play_follow.dart';
 import 'package:game_night/features/play/play_game.dart';
 import 'package:game_night/features/play/play_view.dart';
 import 'package:game_night/features/room/room_line.dart';
@@ -202,7 +203,10 @@ final class PlaySession extends Notifier<PlayView?> {
     _aim.value = null;
     _tell();
     _showing = Timer(_game!.timeFor(move), () {
-      if (_coming.isNotEmpty) return _showNext();
+      if (_coming.isNotEmpty) {
+        _shown = tableAfter(_game!, _shown!, move);
+        return _showNext();
+      }
       _isShowing = false;
       _settle();
     });
@@ -260,6 +264,19 @@ final class PlaySession extends Notifier<PlayView?> {
     (roomId) => _game!.send(_line.moves, roomId, seen: _newest, move: move),
   );
 
+  /// The same while someone else is on turn, in a game that allows it.
+  Future<void> cutIn(Object move) async {
+    final me = _shown?.player(_userId ?? '');
+    final game = _game;
+    if (me == null || game is! CutInGame) return;
+    if (!_view.hasStarted || _view.isLocked) return;
+    if (!game.mayCutIn(_shown!, me.seat)) return;
+    await _ask(
+      (roomId) => game.send(_line.moves, roomId, seen: _newest, move: move),
+      by: me,
+    );
+  }
+
   /// Gives up, or asks for a draw or answers that. Nobody has to be on turn.
   Future<void> settle(Settling what) async {
     final shown = _shown;
@@ -283,12 +300,14 @@ final class PlaySession extends Notifier<PlayView?> {
   }
 
   Future<Map<String, Object?>?> _ask(
-    Future<Result<Map<String, Object?>>> Function(String roomId) send,
-  ) async {
+    Future<Result<Map<String, Object?>>> Function(String roomId) send, {
+    RoomPlayer? by,
+  }) async {
     final userId = _userId;
     final shown = _shown;
-    if (userId == null || shown == null || !_view.canPlay(userId)) return null;
-    final player = shown.turnPlayer!;
+    if (userId == null || shown == null) return null;
+    if (by == null && !_view.canPlay(userId)) return null;
+    final player = by ?? shown.turnPlayer!;
     _late?.cancel();
     _isAsking = true;
     _isThrowing = _game!.isThrow(shown);

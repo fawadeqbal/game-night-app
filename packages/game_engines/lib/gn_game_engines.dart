@@ -2,6 +2,17 @@
 /// [GameOutcome].
 library;
 
+export 'src/bluff/bluff_engine.dart';
+export 'src/bluff/bluff_event.dart';
+export 'src/bluff/bluff_state.dart';
+export 'src/call_break/call_break_brain.dart' show CallBreakBrain;
+export 'src/call_break/call_break_engine.dart';
+export 'src/call_break/call_break_event.dart';
+export 'src/call_break/call_break_state.dart';
+export 'src/cards/card_engine.dart' show CardEngine, FollowedCards;
+export 'src/cards/held_cards.dart';
+export 'src/cards/playing_card.dart';
+export 'src/cards/tricks.dart';
 export 'src/carrom/carrom_board.dart';
 export 'src/carrom/carrom_engine.dart';
 export 'src/carrom/carrom_event.dart';
@@ -31,6 +42,9 @@ export 'src/ludo/ludo_event.dart';
 export 'src/ludo/ludo_state.dart';
 export 'src/ludo/ludo_track.dart';
 export 'src/replay/game_replay.dart';
+export 'src/rung/rung_engine.dart';
+export 'src/rung/rung_event.dart';
+export 'src/rung/rung_state.dart';
 export 'src/snakes/snakes_board.dart';
 export 'src/snakes/snakes_engine.dart';
 export 'src/snakes/snakes_roll.dart';

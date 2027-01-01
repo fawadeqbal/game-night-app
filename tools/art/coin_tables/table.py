@@ -26,6 +26,9 @@ T = {
  'kat': ('#6F9BE0','#27418f','dark',None,None),
  'ludo': ('#F08A3C','#a03c12','dark',None,None),  # felt light and dark, rim, how high the piles are, gems
  'tic_tac_toe': ('#9A6FE0','#4a2391','dark',None,None),
+ 'rung': ('#2f9c8c','#0d4a46','dark',None,None),
+ 'call_break': ('#d8568a','#701845','dark',None,None),
+ 'bluff': ('#98ab3a','#48570f','dark',None,None),
  'free': ('#56A57C','#1f6a48','wood',None,None),
  'cafe': ('#4CC27A','#1d8a50','wood',(1,1,1),None),
  'lantern': ('#F0803A','#a8400f','dark',(3,3,2),None),

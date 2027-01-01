@@ -192,6 +192,13 @@ final class NearbyMoves implements GameMoves {
   }) => _play(NearbyAsk.move, {'mv': cell, 'from': seen});
 
   @override
+  Future<Result<Map<String, Object?>>> playCards(
+    String roomId,
+    Map<String, Object?> move, {
+    int? seen,
+  }) async => NearbyRooms._onlyOnline;
+
+  @override
   Future<Result<Map<String, Object?>>> shootCarrom(
     String roomId,
     Map<String, Object?> shot,

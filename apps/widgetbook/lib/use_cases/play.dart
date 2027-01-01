@@ -194,7 +194,7 @@ Widget scoresUseCase(BuildContext context) => OnFelt(
           ScoreCard(
             avatar: _avatar(0, size: 36),
             name: 'Ali (you)',
-            score: 42,
+            score: '42',
             detail: 'done · 3 of 3',
             share: 1,
             parts: const [
@@ -208,7 +208,7 @@ Widget scoresUseCase(BuildContext context) => OnFelt(
           ScoreCard(
             avatar: _avatar(1, size: 36),
             name: 'Sara',
-            score: 21,
+            score: '21',
             detail: 'Target 42 · Need 22 from 2 rolls',
             share: .5,
             isOnTurn: true,

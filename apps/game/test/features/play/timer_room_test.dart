@@ -7,6 +7,7 @@ import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:gn_testing/gn_testing.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/fake_cards.dart';
 import '../../support/fake_services.dart';
 import '../../support/looks.dart';
 import '../../support/pump_app.dart';
@@ -35,6 +36,22 @@ RoomSnapshot _game<S extends GameState, M>(
   );
 }
 
+/// The same for a game where everyone holds cards.
+RoomSnapshot _cards<S extends GameState, M>(
+  CardEngine<S, M> engine,
+  GameRules rules,
+) => FakeCards(
+  engine as CardEngine<GameState, Object?>,
+  RoomSnapshot(
+    room: sampleRoom(
+      code: 'MKEM2K',
+      status: RoomStatus.playing,
+      rules: rules,
+    ).copyWith(round: 1),
+    players: cardPlayers(4),
+  ),
+).shown;
+
 final _games = <String, RoomSnapshot>{
   'snakes': _game(const SnakesEngine(), const GameRules.snakes(timer: 15)),
   // With a re-roll for the last roll.
@@ -48,6 +65,12 @@ final _games = <String, RoomSnapshot>{
   'ludo': _game(const LudoEngine(), const GameRules.ludo(timer: 15)),
   'tic_tac_toe': _game(const TicTacToeEngine(), const GameRules.ticTacToe()),
   'kat': _game(const KatEngine(), const GameRules.kat(timer: 15)),
+  'rung': _cards(const RungEngine(), const GameRules.rung(timer: 15)),
+  'call_break': _cards(
+    const CallBreakEngine(),
+    const GameRules.callBreak(timer: 15),
+  ),
+  'bluff': _cards(const BluffEngine(), const GameRules.bluff(timer: 15)),
   'carrom': _game(const CarromEngine(), const GameRules.carrom(timer: 15)),
 };
 

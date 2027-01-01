@@ -71,6 +71,24 @@ sealed class GameRules with _$GameRules {
 
   const factory GameRules.ticTacToe({@Default(15) int timer}) = TicTacToeRules;
 
+  const factory GameRules.rung({
+    /// Double sir: only two tricks in a row are taken. Otherwise every trick
+    /// counts at once, which is single sir.
+    @Default(false) bool isDouble,
+
+    /// Points to win the game. 0 plays one hand.
+    @Default(0) int target,
+    @Default(20) int timer,
+  }) = RungRules;
+
+  const factory GameRules.callBreak({
+    /// How many hands a game has.
+    @Default(5) int hands,
+    @Default(20) int timer,
+  }) = CallBreakRules;
+
+  const factory GameRules.bluff({@Default(20) int timer}) = BluffRules;
+
   const GameRules._();
 
   /// The server's defaults for [game].
@@ -81,6 +99,9 @@ sealed class GameRules with _$GameRules {
     GameKind.carrom => const GameRules.carrom(),
     GameKind.ludo => const GameRules.ludo(),
     GameKind.ticTacToe => const GameRules.ticTacToe(),
+    GameKind.rung => const GameRules.rung(),
+    GameKind.callBreak => const GameRules.callBreak(),
+    GameKind.bluff => const GameRules.bluff(),
   };
 
   /// Reads the stored form. A missing or unknown value takes the default, so
@@ -122,6 +143,16 @@ sealed class GameRules with _$GameRules {
         timer: number('timer', 15),
       ),
       GameKind.ticTacToe => GameRules.ticTacToe(timer: number('timer', 15)),
+      GameKind.rung => GameRules.rung(
+        isDouble: number('sir', 1) == 2,
+        target: number('to', 0),
+        timer: number('timer', 20),
+      ),
+      GameKind.callBreak => GameRules.callBreak(
+        hands: number('hands', 5),
+        timer: number('timer', 20),
+      ),
+      GameKind.bluff => GameRules.bluff(timer: number('timer', 20)),
     };
   }
 
@@ -136,6 +167,9 @@ sealed class GameRules with _$GameRules {
     CarromRules() => GameKind.carrom,
     LudoRules() => GameKind.ludo,
     TicTacToeRules() => GameKind.ticTacToe,
+    RungRules() => GameKind.rung,
+    CallBreakRules() => GameKind.callBreak,
+    BluffRules() => GameKind.bluff,
   };
 
   Map<String, Object?> toMap() => switch (this) {
@@ -176,13 +210,20 @@ sealed class GameRules with _$GameRules {
       'pieces': pieces,
       'timer': timer,
     },
-    TicTacToeRules() => {'timer': timer},
+    TicTacToeRules() || BluffRules() => {'timer': timer},
+    RungRules(:final isDouble, :final target) => {
+      'sir': isDouble ? 2 : 1,
+      'to': target,
+      'timer': timer,
+    },
+    CallBreakRules(:final hands) => {'hands': hands, 'timer': timer},
   };
 
-  /// Partners sit opposite in 4-player Carrom and in Ludo for teams.
+  /// Partners sit opposite in 4-player Carrom, in Ludo for teams and in Rung.
   bool get hasTeams => switch (this) {
     CarromRules(:final players) => players == 4,
     LudoRules(:final teams) => teams,
+    RungRules() => true,
     _ => false,
   };
 }

@@ -43,6 +43,14 @@ abstract interface class GameMoves {
     int? seen,
   });
 
+  /// Plays a card or says something in a game where everyone holds cards, as
+  /// that game's engine writes [move].
+  Future<Result<Map<String, Object?>>> playCards(
+    String roomId,
+    Map<String, Object?> move, {
+    int? seen,
+  });
+
   Future<Result<Map<String, Object?>>> shootCarrom(
     String roomId,
     Map<String, Object?> shot,

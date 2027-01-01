@@ -1,3 +1,4 @@
+import 'package:gn_domain/src/game_kind.dart';
 import 'package:gn_domain/src/seasons/seasons.dart';
 
 /// What the players of a leaderboard are ranked by.
@@ -7,6 +8,11 @@ enum LeaderboardOrder {
   average,
   best,
   points;
+
+  /// What says something about [game]. The scores of a game with cards don't
+  /// add up to much: in Bluff they are the cards someone was left with.
+  static List<LeaderboardOrder> forGame(GameKind game) =>
+      game.hasHands ? const [wins, winRate] : values;
 
   num of(LeaderboardRow row) => switch (this) {
     wins => row.record.wins,

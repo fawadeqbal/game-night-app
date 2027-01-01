@@ -21,7 +21,12 @@ abstract interface class SavedMoves {
     // but a carrom shot can't be made from that. Newer games always had
     // theirs.
     if (record.game
-        case GameKind.carrom || GameKind.ludo || GameKind.ticTacToe) {
+        case GameKind.carrom ||
+            GameKind.ludo ||
+            GameKind.ticTacToe ||
+            GameKind.rung ||
+            GameKind.callBreak ||
+            GameKind.bluff) {
       return const [];
     }
     final lists = {

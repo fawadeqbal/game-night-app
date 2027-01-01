@@ -7892,5 +7892,549 @@
   "howTttSwapTitle": "Swap every game",
   "howTttSwap": "Play again in the same room, and the other player gets X and goes first.",
   "potIsBack": "Your entry is back",
-  "earnTicTacToe": "In Tic tac toe, your first 5 games a day with the same player pay these coins."
+  "earnTicTacToe": "In Tic tac toe, your first 5 games a day with the same player pay these coins.",
+  "gameRung": "Rung",
+  "gameCallBreak": "Call break",
+  "gameBluff": "Bluff",
+  "tagRung": "Two teams, one suit that beats all",
+  "tagCallBreak": "Call your tricks, then take them",
+  "tagBluff": "Say anything, just don't get caught",
+  "aboutRung": "Two against two. One player picks the rung from five cards, and the first team to seven tricks wins the hand.",
+  "aboutCallBreak": "Everyone for themselves. Say how many tricks you will take, and spades beat everything.",
+  "aboutBluff": "Put your cards face down and say what they are. Lie if you have to. The first with no cards left wins.",
+  "crdSpades": "Spades",
+  "crdHearts": "Hearts",
+  "crdClubs": "Clubs",
+  "crdDiamonds": "Diamonds",
+  "crdAce": "Ace",
+  "crdKing": "King",
+  "crdQueen": "Queen",
+  "crdJack": "Jack",
+  "crdCardOf": "{rank} of {suit}",
+  "@crdCardOf": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "suit": {
+        "type": "String"
+      }
+    }
+  },
+  "crdPassTo": "Pass the phone to {name}",
+  "@crdPassTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crdShow": "Show my cards",
+  "crdLead": "Start with any card",
+  "crdAny": "Tap any card",
+  "crdLed": "{suit} were led",
+  "@crdLed": {
+    "placeholders": {
+      "suit": {
+        "type": "String"
+      }
+    }
+  },
+  "crdNotNow": "You can't play a card now",
+  "crdFollow": "Follow the suit: you have {suit}",
+  "@crdFollow": {
+    "placeholders": {
+      "suit": {
+        "type": "String"
+      }
+    }
+  },
+  "crdFollowHigher": "Play a higher card of {suit}: you have one",
+  "@crdFollowHigher": {
+    "placeholders": {
+      "suit": {
+        "type": "String"
+      }
+    }
+  },
+  "crdMustWin": "Play a spade that takes it: you have one",
+  "crdTakes": "{name} takes the trick",
+  "@crdTakes": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crdTakesYou": "You take the trick",
+  "crdGone": "Left",
+  "crdAuto": "{name}'s time ran out, so their turn was played for them",
+  "@crdAuto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crdAutoYou": "Your time ran out, so your turn was played for you",
+  "crdTricks": "{n, plural, one{1 trick} other{{n} tricks}}",
+  "@crdTricks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "crdOwnTricks": "{n, plural, one{1 trick of their own} other{{n} tricks of their own}}",
+  "@crdOwnTricks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "crdCount": "{n, plural, one{1 card} other{{n} cards}}",
+  "@crdCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "crdTricksLabel": "Tricks",
+  "crdScoreLabel": "Score",
+  "crdHandLabel": "Hand",
+  "crdHand": "Hand {n}",
+  "@crdHand": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crdHandOf": "Hand {n} of {all}",
+  "@crdHandOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "crdHandDone": "The hand is over",
+  "crdTrickScore": "{mine} tricks to {theirs}",
+  "@crdTrickScore": {
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "theirs": {
+        "type": "String"
+      }
+    }
+  },
+  "rngChoose": "Choose the rung",
+  "rngChooseLine": "Look at your five cards and choose the rung",
+  "rngChooseHint": "It beats the others",
+  "rngChooses": "{name} is choosing the rung",
+  "@rngChooses": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rngIsChoosing": "Choosing",
+  "rngWaitCall": "They choose the rung",
+  "rngIs": "{suit} is the rung",
+  "@rngIs": {
+    "placeholders": {
+      "suit": {
+        "type": "String"
+      }
+    }
+  },
+  "rngCalled": "{name} chose {suit} as rung",
+  "@rngCalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "suit": {
+        "type": "String"
+      }
+    }
+  },
+  "rngCalledYou": "You chose {suit} as rung",
+  "@rngCalledYou": {
+    "placeholders": {
+      "suit": {
+        "type": "String"
+      }
+    }
+  },
+  "rngCalledIt": "Chose the rung",
+  "rngPile": "{n, plural, one{*1* trick waits in the middle} other{*{n}* tricks wait in the middle}}",
+  "@rngPile": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rngTook": "{name} takes *{n}* tricks",
+  "@rngTook": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rngTookYou": "You take *{n}* tricks",
+  "@rngTookYou": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rngKot": "Kot!",
+  "rngNext": "{name} chooses the next rung",
+  "@rngNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rngNextYou": "You choose the next rung",
+  "rngSingle": "Single sir",
+  "rngDouble": "Double sir",
+  "rngSingleNote": "Every trick counts at once.",
+  "rngDoubleNote": "Tricks pile up until the same player takes two in a row.",
+  "rngPointsNote": "The callers' win gives 1 point, the others' 2. A kot gives 3 or 4.",
+  "rngWhy": "{mine} tricks to {theirs}.",
+  "@rngWhy": {
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "theirs": {
+        "type": "String"
+      }
+    }
+  },
+  "rngWhyKot": "A kot: {n} tricks to none.",
+  "@rngWhyKot": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rngWhyPoints": "{mine} points to {theirs}.",
+  "@rngWhyPoints": {
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "theirs": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleSir": "How tricks count",
+  "oneHand": "One hand",
+  "oneHandNote": "The team that wins the hand wins the game.",
+  "sumOneHand": "one hand",
+  "sumHands": "{n, plural, one{1 hand} other{{n} hands}}",
+  "@sumHands": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sumBluff": "Say the same card all round",
+  "cbrCall": "How many tricks will you take?",
+  "cbrCallLine": "Count your sure tricks and make your call",
+  "cbrCallTitle": "Your call",
+  "cbrCallHint": "Choose 1 to 13",
+  "cbrCalls": "{name} is making a call",
+  "@cbrCalls": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cbrIsCalling": "Calling",
+  "cbrWaitCall": "They make their call",
+  "cbrSaid": "{name} calls *{n}*",
+  "@cbrSaid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "cbrSaidYou": "You call *{n}*",
+  "@cbrSaidYou": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "cbrSaidShort": "Called {n}",
+  "@cbrSaidShort": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "cbrMade": "Call made",
+  "cbrMissed": "Call missed",
+  "cbrMadeOf": "{made} of {all} calls made",
+  "@cbrMadeOf": {
+    "placeholders": {
+      "made": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "cbrHandsNote": "The best total after the last hand wins.",
+  "blfStart": "Choose 1 to 4 cards and start the round",
+  "blfStarts": "{name} starts a new round",
+  "@blfStarts": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blfSaid": "{name} says {claim}",
+  "@blfSaid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "claim": {
+        "type": "String"
+      }
+    }
+  },
+  "blfSaidYou": "You said {claim}",
+  "@blfSaidYou": {
+    "placeholders": {
+      "claim": {
+        "type": "String"
+      }
+    }
+  },
+  "blfLast": "{name}'s last cards: {claim}. Bluff?",
+  "@blfLast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "claim": {
+        "type": "String"
+      }
+    }
+  },
+  "blfLastYou": "Your last cards: {claim}. Nobody call!",
+  "@blfLastYou": {
+    "placeholders": {
+      "claim": {
+        "type": "String"
+      }
+    }
+  },
+  "blfPassed": "{name} passes",
+  "@blfPassed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blfPassedYou": "You pass",
+  "blfCleared": "Everyone passed. The pile is put away",
+  "blfCalls": "{name} calls it a bluff!",
+  "@blfCalls": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blfCallsYou": "You call it a bluff!",
+  "blfLie": "It was a bluff!",
+  "blfTrue": "It was true!",
+  "blfTakes": "{n, plural, one{{name} takes *1* card} other{{name} takes *{n}* cards}}",
+  "@blfTakes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blfTakesYou": "{n, plural, one{You take *1* card} other{You take *{n}* cards}}",
+  "@blfTakesYou": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "blfNoCards": "No cards left",
+  "blfMost": "Four cards at most",
+  "blfNameThem": "{n, plural, one{What do you say it is?} other{What do you say they are?}}",
+  "@blfNameThem": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "blfPass": "Pass",
+  "blfPick": "Choose cards",
+  "blfPut": "{n, plural, one{Play 1 card} other{Play {n} cards}}",
+  "@blfPut": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "blfPutAs": "Say {claim}",
+  "@blfPutAs": {
+    "placeholders": {
+      "claim": {
+        "type": "String"
+      }
+    }
+  },
+  "blfCall": "Bluff!",
+  "blfRound": "This round",
+  "blfPile": "Pile",
+  "blfYourCards": "Your cards",
+  "blfHintStart": "Say what you like",
+  "blfHintLast": "Call it or pass",
+  "blfHintRound": "Play as {rank}, or pass",
+  "@blfHintRound": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "blfHintCall": "You can still call it",
+  "blfRightOf": "{right} of {calls} calls right",
+  "@blfRightOf": {
+    "placeholders": {
+      "right": {
+        "type": "String"
+      },
+      "calls": {
+        "type": "String"
+      }
+    }
+  },
+  "blfCaught": "Caught {n}",
+  "@blfCaught": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "unitCards": "cards",
+  "unitTricks": "tricks",
+  "cardsNeedFourPlayers": "This game needs 4 players",
+  "cardsNeedThreePlayers": "Bluff needs 3 players or more",
+  "cardsInviteOnly": "With coins, card tables are by invitation only, so you know who you play with.",
+  "youCallRung": "You choose the rung",
+  "someoneCallsRung": "{name} chooses the rung",
+  "@someoneCallsRung": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cardHands": "Every hand",
+  "cardHandsWon": "Hands won",
+  "cardHandWon": "Hand won",
+  "cardOwnTricks": "Tricks taken",
+  "cardCallsMade": "Calls made",
+  "cardCalled": "Called",
+  "cardHowPlayed": "How they played",
+  "cardPlays": "Turns played",
+  "cardRightCalls": "Right calls",
+  "cardCaught": "Caught bluffing",
+  "cardLeftOver": "Left at the end",
+  "howCrdClockTitle": "{n} seconds for each turn",
+  "@howCrdClockTitle": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "howCrdClock": "When time runs out, your turn is played for you.",
+  "howRngTeamsTitle": "Two against two",
+  "howRngTeams": "Your partner sits across from you. What either of you takes counts for both.",
+  "howRngCallTitle": "One player chooses the rung",
+  "howRngCall": "They look at five cards and choose a suit. It beats the other three. Then everyone gets 13 cards.",
+  "howRngFollowTitle": "Follow the suit",
+  "howRngFollow": "Play the suit that was led if you have it. If not, play the rung to take the trick, or throw any card. The highest card takes it.",
+  "howRngDouble": "Tricks wait in the middle. When the same player takes two in a row, their team gets them all. The last trick of the hand takes what is left.",
+  "howRngWinTitle": "Seven tricks win",
+  "howRngWin": "The first team with seven tricks wins the hand. Seven to none is a kot.",
+  "howRngWinDouble": "The first team with seven tricks wins the hand. A team that has them all so far plays on: all thirteen is a kot.",
+  "howRngPoints": "Winning a hand you called gives 1 point, and beating the callers gives 2. A kot gives 3, or 4 against the callers.",
+  "howCbrCallTitle": "Make your call",
+  "howCbrCall": "Everyone gets 13 cards and says how many tricks they will take, from 1 to 13.",
+  "howCbrSpadesTitle": "Spades beat everything",
+  "howCbrSpades": "Follow the suit that was led. Without that suit, play a spade that takes the trick if you have one.",
+  "howCbrBeatTitle": "Beat it if you can",
+  "howCbrBeat": "With a higher card of the same suit you have to play one. Any other card only when you can't win the trick.",
+  "howCbrPointsTitle": "Points",
+  "howCbrPoints": "Make your call and you get it in points, with 0.1 for each trick more. A call of 4 with 5 tricks is 4.1. Miss it and you lose the whole call.",
+  "howCbrWinTitle": "{n, plural, one{One hand} other{{n} hands}}",
+  "@howCbrWinTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "howCbrWin": "The best total at the end wins.",
+  "howBlfSayTitle": "Cards down, say what they are",
+  "howBlfSay": "Start a round with 1 to 4 cards face down and say what they are, such as 2 kings. It may be a lie.",
+  "howBlfSameTitle": "The same all round",
+  "howBlfSame": "In a round of kings everyone who plays says kings, whatever they put down. Or you pass, and can still play later.",
+  "howBlfCallTitle": "Call a bluff",
+  "howBlfCall": "Anyone can call it until the next cards go down. Was it a lie, the liar takes the pile. Was it true, whoever called takes it. Who was right starts the next round.",
+  "howBlfPassTitle": "Everyone passes",
+  "howBlfPass": "The pile is put away unseen, and whoever played last starts the next round.",
+  "howBlfWinTitle": "Get rid of your cards",
+  "howBlfWin": "The first with no cards wins, if nobody catches their last ones. The others are placed by how few they have left."
 }

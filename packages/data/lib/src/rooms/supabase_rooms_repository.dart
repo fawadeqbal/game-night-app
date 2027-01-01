@@ -3,11 +3,19 @@ import 'package:gn_data/src/remote/backend.dart';
 import 'package:gn_data/src/remote/json.dart';
 import 'package:gn_data/src/rooms/room_mappers.dart';
 import 'package:gn_domain/gn_domain.dart';
+import 'package:supabase/supabase.dart';
 
 final class SupabaseRoomsRepository implements RoomsRepository {
-  const SupabaseRoomsRepository(this._backend);
+  SupabaseRoomsRepository(this._backend);
 
   final Backend _backend;
+
+  /// What this player holds in a game with cards. Only they get to read it. A
+  /// server from before those games (0095) doesn't know it, and is asked again
+  /// without.
+  static const _myCards = 'my_cards, ';
+  static const _noSuchColumn = '42703';
+  bool _hasCards = true;
 
   @override
   Future<Result<String>> create(GameRules rules, {String name = ''}) =>
@@ -37,11 +45,23 @@ final class SupabaseRoomsRepository implements RoomsRepository {
 
   @override
   Future<Result<RoomSnapshot?>> load(String code) => _backend.guard(() async {
+    try {
+      return await _load(code);
+    } on PostgrestException catch (error) {
+      // The client gives some answers as they came, with the code in them.
+      final isUnknown = '${error.code} $error'.contains(_noSuchColumn);
+      if (!isUnknown || !_hasCards) rethrow;
+      _hasCards = false;
+      return _load(code);
+    }
+  });
+
+  Future<RoomSnapshot?> _load(String code) async {
     final row = await _backend.client
         .from('game_rooms')
         .select(
-          '*, players:room_players(*), last_move:room_events(*), '
-          'newest:room_events(id)',
+          '*, ${_hasCards ? _myCards : ''}players:room_players(*), '
+          'last_move:room_events(*), newest:room_events(id)',
         )
         .eq('code', code.trim().toUpperCase())
         .eq('last_move.kind', 'roll')
@@ -52,7 +72,7 @@ final class SupabaseRoomsRepository implements RoomsRepository {
         .limit(30, referencedTable: 'newest')
         .maybeSingle();
     return row == null ? null : snapshotFromRow(row);
-  });
+  }
 
   @override
   Future<Result<List<RoomEvent>>> events(String roomId, {required int after}) =>

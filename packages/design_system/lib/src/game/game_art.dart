@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/glow.dart';
 import 'package:gn_design_system/src/game/art_canvas.dart';
+import 'package:gn_design_system/src/game/card_art.dart';
+import 'package:gn_design_system/src/game/card_paint.dart';
 import 'package:gn_design_system/src/game/ludo_art.dart';
 import 'package:gn_design_system/src/game/tic_tac_toe_art.dart';
 import 'package:gn_design_system/src/looks/dice_skin.dart';
@@ -14,7 +16,10 @@ enum GameLook {
   carrom(Color(0xFFE2AD62), Color(0xFF6A3A12), isFlat: true),
   kat(Color(0xFF6F9BE0), Color(0xFF1B2C63), isFlat: true),
   ludo(Color(0xFFF08A3C), Color(0xFF7A2A12), isFlat: true),
-  ticTacToe(Color(0xFFB98AF0), Color(0xFF43206F), isFlat: true);
+  ticTacToe(Color(0xFFB98AF0), Color(0xFF43206F), isFlat: true),
+  rung(Color(0xFF45BBA8), Color(0xFF0F4A48)),
+  callBreak(Color(0xFFEE6F9F), Color(0xFF6B1743)),
+  bluff(Color(0xFFB9CC52), Color(0xFF485512));
 
   const GameLook(this.light, this.dark, {this.isFlat = false});
 
@@ -145,6 +150,12 @@ class _ArtPainter extends CustomPainter {
         paintLudoArt(canvas, ground: _ground);
       case GameLook.ticTacToe:
         paintTicTacToeArt(canvas, ground: _ground);
+      case GameLook.rung:
+        paintRungArt(canvas, ground: _ground);
+      case GameLook.callBreak:
+        paintCallBreakArt(canvas, ground: _ground);
+      case GameLook.bluff:
+        paintBluffArt(canvas, ground: _ground);
     }
     canvas.restore();
   }
@@ -175,6 +186,14 @@ class _ArtPainter extends CustomPainter {
             GameLook.ludo ||
             GameLook.ticTacToe:
           box(29, 6, 92, 92, 9);
+        case GameLook.rung || GameLook.callBreak || GameLook.bluff:
+          for (final turn in cardTurns(isFour: look == GameLook.callBreak)) {
+            canvas.placed(
+              turn: turn,
+              around: cardsAt,
+              () => box(49, 16, 52, 52 / cardUnits.aspectRatio, 5),
+            );
+          }
       }
     });
   }

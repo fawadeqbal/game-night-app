@@ -36,7 +36,7 @@ class ScoreCard extends StatelessWidget {
   /// 36 px.
   final Widget avatar;
   final String name;
-  final int score;
+  final String score;
 
   /// What they are doing, under the name.
   final String detail;
@@ -100,7 +100,7 @@ class ScoreCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '$score',
+                  score,
                   style: GameType.display(
                     FontSizes.h1L,
                     letterSpacing: 0,

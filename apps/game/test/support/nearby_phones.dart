@@ -112,7 +112,7 @@ final class NearbyFriends {
         '',
         (choose()! as TicTacToeMove).cell,
       ),
-      GameKind.ludo => throw UnsupportedError('Not on nearby phones yet'),
+      _ => throw UnsupportedError('Not on nearby phones'),
     });
   }
 

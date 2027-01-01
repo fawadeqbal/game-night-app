@@ -10,6 +10,9 @@ extension GameLooks on GameKind {
     GameKind.kat => GameLook.kat,
     GameKind.ludo => GameLook.ludo,
     GameKind.ticTacToe => GameLook.ticTacToe,
+    GameKind.rung => GameLook.rung,
+    GameKind.callBreak => GameLook.callBreak,
+    GameKind.bluff => GameLook.bluff,
   };
 
   /// More than two can put coins in, so the pot may grow past twice the entry.

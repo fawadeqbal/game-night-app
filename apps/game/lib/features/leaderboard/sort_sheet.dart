@@ -53,7 +53,7 @@ class _SortSheetState extends ConsumerState<_SortSheet> {
           ChoiceField(
             label: words.boardRankBy,
             options: {
-              for (final order in LeaderboardOrder.values)
+              for (final order in LeaderboardOrder.forGame(widget.game))
                 order: words.boardOrder(order),
             },
             value: _sort.order,

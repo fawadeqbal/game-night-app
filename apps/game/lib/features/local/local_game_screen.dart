@@ -39,6 +39,9 @@ class LocalGameScreen extends ConsumerWidget {
           isShared: isShared,
           clock: PlayTable.noClock,
           onPlay: session.play,
+          onCutIn: !isShared && playGames[view.room.game] is CutInGame
+              ? session.cutIn
+              : null,
           onSettle: playGames[view.room.game] is SettledGame
               ? session.settle
               : null,
