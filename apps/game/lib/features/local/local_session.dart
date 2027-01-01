@@ -60,6 +60,9 @@ final class LocalSession extends Notifier<PlayView> {
   static const _shortestThought = 700;
   static const _thoughtSpread = 700;
 
+  /// The player may want to go first, such as to call a bluff.
+  static const _timeToCutIn = 1400;
+
   late LocalTable _table;
 
   /// Who won the toss for the first break in carrom, by seat. From then on
@@ -127,10 +130,11 @@ final class LocalSession extends Notifier<PlayView> {
     final LocalTable(:rules, :players) = _table;
     final engine = _game.engine;
     final empty = _table.room(round: round, at: _startedAt);
-    final first = engine.write(
-      engine.start(rules, players.length, round: round + _toss),
-      empty,
-    );
+    var start = engine.start(rules, players.length, round: round + _toss);
+    if (engine case final CardEngine<GameState, Object?> dealer) {
+      start = dealer.deal(start, _chance);
+    }
+    final first = engine.write(start, empty);
     if (LocalTable.isBot(first.turnPlayer!.userId)) _letComputerPlay(first);
     return PlayView(snapshot: first);
   }
@@ -143,6 +147,23 @@ final class LocalSession extends Notifier<PlayView> {
     if (LocalTable.isBot(player.userId)) return;
     ref.read(cueProvider)(move == null ? Cue.roll : Cue.send);
     move == null ? _throw(_spin) : _play(move);
+  }
+
+  /// The player goes while a computer player is on turn, in a game that allows
+  /// it. That one thinks again after it.
+  void cutIn(Object move) {
+    final game = _game;
+    if (game is! CutInGame || !state.hasStarted || state.isLocked) return;
+    final seat = state.snapshot.players.first.seat;
+    if (!game.mayCutIn(state.snapshot, seat)) return;
+    _coming?.cancel();
+    ref.read(cueProvider)(Cue.send);
+    final snapshot = state.snapshot;
+    state = PlayView(
+      snapshot: snapshot.copyWith(room: snapshot.room.copyWith(turnSeat: seat)),
+      last: state.last,
+    );
+    _play(move);
   }
 
   void _throw(Duration spin) {
@@ -259,9 +280,13 @@ final class LocalSession extends Notifier<PlayView> {
 
   /// [isStill] for a player who goes on, and needs less time to think.
   void _letComputerPlay(RoomSnapshot now, {bool isStill = false}) {
+    final game = _game;
+    final mayCutIn =
+        game is CutInGame && game.mayCutIn(now, now.players.first.seat);
     final thought =
         (_shortestThought + _chance.nextInt(_thoughtSpread)) ~/
-        (isStill ? 2 : 1);
+            (isStill ? 2 : 1) +
+        (mayCutIn ? _timeToCutIn : 0);
     _coming = Timer(
       Duration(milliseconds: thought),
       _game.isThrow(now)

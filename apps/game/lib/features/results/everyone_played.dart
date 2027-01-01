@@ -5,6 +5,7 @@ import 'package:game_night/features/results/game_hero.dart';
 import 'package:game_night/features/results/results_session.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 
 /// Everyone in a finished game, best first, with how each of them played.
@@ -40,6 +41,7 @@ class EveryonePlayed extends StatelessWidget {
             GameResultRow(
               player: player,
               place: side.place,
+              game: room.game,
               isMe: player.userId == userId,
               isBot: isBot(player.userId),
               note: [
@@ -61,6 +63,7 @@ class GameResultRow extends ConsumerWidget {
   const GameResultRow({
     required this.player,
     required this.place,
+    required this.game,
     required this.isMe,
     required this.isBot,
     required this.note,
@@ -70,6 +73,7 @@ class GameResultRow extends ConsumerWidget {
 
   final OutcomePlayer player;
   final int place;
+  final GameKind game;
   final bool isMe;
   final bool isBot;
   final String note;
@@ -84,7 +88,7 @@ class GameResultRow extends ConsumerWidget {
       color: seatColorOf(player),
       image: photoOf(ref, player),
       frame: frameOf(ref, player),
-      score: '${player.score}',
+      score: game.scoreText(player.score),
       note: note.isEmpty ? null : note,
       tag: isMe
           ? words.you

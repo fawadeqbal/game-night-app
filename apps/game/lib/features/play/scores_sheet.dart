@@ -73,9 +73,9 @@ class _ScoresSheet extends ConsumerWidget {
               name: table.isMe(player)
                   ? words.nameYou(player.name)
                   : player.name,
-              score: score,
+              score: view.room.game.scoreText(score),
               detail: detail,
-              share: score / full,
+              share: (score / full).clamp(0, 1),
               parts: parts,
               isOnTurn: view.isTurnOf(player.userId),
               turn: game.turnColor(table, player),

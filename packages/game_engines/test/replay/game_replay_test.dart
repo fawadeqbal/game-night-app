@@ -86,7 +86,8 @@ Map<int, int> _scores(RoomSnapshot snapshot) => {
 };
 
 void main() {
-  for (final game in GameKind.values) {
+  // What the players held isn't saved, so a game with cards has no replay.
+  for (final game in GameKind.values.where((game) => !game.hasHands)) {
     test('${game.id}: ends as it was saved', () {
       final record = _webGame(game);
       final replay = _replay(record)!;

@@ -22,10 +22,18 @@ enum LobbyStart {
   needsFour,
 
   /// Teams with two or three players.
-  teamsNeedFour;
+  teamsNeedFour,
+
+  /// The cards are for four players, or for three at least.
+  cardsNeedFour,
+  cardsNeedThree;
 
   bool get isReady => switch (this) {
-    needsTwo || needsFour || teamsNeedFour => false,
+    needsTwo ||
+    needsFour ||
+    teamsNeedFour ||
+    cardsNeedFour ||
+    cardsNeedThree => false,
     _ => true,
   };
 }
@@ -82,6 +90,11 @@ final class Lobby {
       < 2 => LobbyStart.needsTwo,
       _ => LobbyStart.teamsNeedFour,
     },
+    RungRules() || CallBreakRules() => switch (players.length) {
+      teamPlaces => room.hasTeams ? LobbyStart.teams : LobbyStart.together,
+      _ => LobbyStart.cardsNeedFour,
+    },
+    BluffRules() when players.length < 3 => LobbyStart.cardsNeedThree,
     KatRules() ||
     LudoRules() ||
     TicTacToeRules() when players.length < 2 => LobbyStart.needsTwo,

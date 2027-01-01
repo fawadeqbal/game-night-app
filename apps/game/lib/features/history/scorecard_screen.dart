@@ -105,7 +105,14 @@ class _RecordHeroState extends ConsumerState<_RecordHero> {
       },
       players: [
         for (final side in outcome.sides)
-          standOf(ref, words, record.game, side, me: outcome.mine),
+          standOf(
+            ref,
+            words,
+            record.game,
+            side,
+            me: outcome.mine,
+            rules: record.rules,
+          ),
       ],
       chips: [
         ResultChip(
@@ -204,7 +211,10 @@ class _Rounds extends StatelessWidget {
             totals: [
               (
                 words.cardTotal,
-                [for (final player in record.players) '${player.score}'],
+                [
+                  for (final player in record.players)
+                    record.game.scoreText(player.score),
+                ],
               ),
               (
                 words.cardPlace,
@@ -269,7 +279,7 @@ class _MovesState extends ConsumerState<_Moves> {
                 id: player.userId,
                 avatar: _avatarOf(player, 34),
                 name: player.name,
-                score: '${player.score}',
+                score: record.game.scoreText(player.score),
               ),
           ],
         ),

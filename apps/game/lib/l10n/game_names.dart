@@ -9,6 +9,9 @@ extension GameNames on AppLocalizations {
     GameKind.kat => gameKat,
     GameKind.ludo => gameLudo,
     GameKind.ticTacToe => gameTicTacToe,
+    GameKind.rung => gameRung,
+    GameKind.callBreak => gameCallBreak,
+    GameKind.bluff => gameBluff,
   };
 
   /// For a tab.
@@ -19,6 +22,9 @@ extension GameNames on AppLocalizations {
     GameKind.kat => gameKat,
     GameKind.ludo => gameLudo,
     GameKind.ticTacToe => gameTicTacToe,
+    GameKind.rung => gameRung,
+    GameKind.callBreak => gameCallBreak,
+    GameKind.bluff => gameBluff,
   };
 
   /// The game in a few words.
@@ -29,6 +35,9 @@ extension GameNames on AppLocalizations {
     GameKind.kat => tagKat,
     GameKind.ludo => tagLudo,
     GameKind.ticTacToe => tagTicTacToe,
+    GameKind.rung => tagRung,
+    GameKind.callBreak => tagCallBreak,
+    GameKind.bluff => tagBluff,
   };
 
   /// The game in a sentence or two.
@@ -39,5 +48,8 @@ extension GameNames on AppLocalizations {
     GameKind.kat => aboutKat,
     GameKind.ludo => aboutLudo,
     GameKind.ticTacToe => aboutTicTacToe,
+    GameKind.rung => aboutRung,
+    GameKind.callBreak => aboutCallBreak,
+    GameKind.bluff => aboutBluff,
   };
 }

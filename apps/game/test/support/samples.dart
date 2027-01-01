@@ -88,3 +88,34 @@ const withTicTacToe = AppConfig(
     ),
   },
 );
+
+/// What the server says once the card games are on.
+final withCards = AppConfig(
+  games: {
+    for (final game in GameKind.values)
+      if (game.hasHands)
+        game: GameSettings(
+          modes: const {PlayMode.cpu, PlayMode.room},
+          tables: const [50, 100, 250, 500, 1000, 5000, 25000, 100000],
+          freeTable: false,
+          quickRules: GameRules.of(game),
+          rankedRules: GameRules.of(game),
+          tournamentFees: const [],
+          freeTournaments: true,
+          winnerPercent: 70,
+        ),
+  },
+);
+
+/// Friends round a card table, in the seats from 0.
+List<RoomPlayer> cardPlayers(int count) => [
+  for (final (seat, name) in const [
+    'Ali',
+    'Sara',
+    'Omar',
+    'Hina',
+    'Bilal',
+    'Zara',
+  ].take(count).indexed)
+    RoomPlayer(userId: name.toLowerCase(), name: name, seat: seat),
+];

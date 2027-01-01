@@ -15,6 +15,7 @@ class RoundCard extends StatelessWidget {
     this.picture,
     this.next,
     this.isMine = false,
+    this.isOnCloth = false,
     super.key,
   });
 
@@ -32,6 +33,10 @@ class RoundCard extends StatelessWidget {
   /// What comes now. Null when that was the last one.
   final String? next;
   final bool isMine;
+
+  /// The game lies on the cloth of the whole screen, and has no edge of its own
+  /// where the dark could end.
+  final bool isOnCloth;
 
   static const _veil = Color(0x8C0A1410);
   static const _top = Color(0xFF24463B);
@@ -100,8 +105,17 @@ class RoundCard extends StatelessWidget {
     return Semantics(
       liveRegion: true,
       container: true,
-      child: ColoredBox(
-        color: _veil,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: isOnCloth ? null : _veil,
+          gradient: isOnCloth
+              ? RadialGradient(
+                  radius: .5,
+                  colors: [_veil, _veil, _veil.withValues(alpha: 0)],
+                  stops: const [0, .4, 1],
+                )
+              : null,
+        ),
         child: Center(
           child: FittedBox(
             fit: BoxFit.scaleDown,

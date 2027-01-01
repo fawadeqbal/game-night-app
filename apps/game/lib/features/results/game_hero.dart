@@ -62,6 +62,7 @@ class _GameHeroState extends ConsumerState<GameHero> {
             side,
             me: outcome.mine,
             gone: result.gone,
+            rules: room.rules,
           ),
       ],
       chips: [
@@ -138,6 +139,7 @@ PodiumPlayer standOf(
   OutcomeSide side, {
   OutcomeSide? me,
   Set<String> gone = const {},
+  GameRules? rules,
 }) {
   final first = side.players.first;
   final partner = side.players.length > 1 ? side.players[1] : null;
@@ -158,12 +160,12 @@ PodiumPlayer standOf(
     teamName: partner == null ? null : words.sideName(side),
     place: side.place,
     placeLabel: side.hasLeft ? '–' : words.place(side.place),
-    score: '${side.score}',
+    score: game.scoreText(side.score),
     unit: side.hasLeft
         ? words.unitLeft
         : hasGone
         ? words.unitGone
-        : words.unitOf(game),
+        : words.unitOf(game, rules),
     me: side == me,
     left: hasGone,
     forfeit: side.hasLeft,

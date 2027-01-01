@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:test/test.dart';
 
 import 'account.dart';
+import 'cards.dart';
 import 'harness.dart';
 import 'live.dart';
 import 'player.dart';
@@ -20,6 +21,7 @@ import 'support.dart';
 void main() {
   group('rooms', roomContracts);
   group('the same referee', refereeContracts);
+  group('cards', cardContracts);
   group('player', playerContracts);
   group('social', socialContracts);
   group('support', supportContracts);

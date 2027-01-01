@@ -36,6 +36,14 @@ void main() {
     expect(by(LeaderboardOrder.winRate).first, (1, 'b'));
   });
 
+  test('a game with cards is ranked by wins alone', () {
+    expect(LeaderboardOrder.forGame(GameKind.bluff), [
+      LeaderboardOrder.wins,
+      LeaderboardOrder.winRate,
+    ]);
+    expect(LeaderboardOrder.forGame(GameKind.ludo), LeaderboardOrder.values);
+  });
+
   test('nobody', () => expect(LeaderboardOrder.wins.rank(const []), isEmpty));
 
   test('a period starts at the same moment all day', () {

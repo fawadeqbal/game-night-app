@@ -28,9 +28,11 @@ extension ResultWords on AppLocalizations {
     _ => placeOther('$place'),
   };
 
-  String unitOf(GameKind game) => switch (game) {
+  String unitOf(GameKind game, [GameRules? rules]) => switch (game) {
     GameKind.snakes => unitSquare,
     GameKind.ludo => unitHome,
+    GameKind.bluff => unitCards,
+    GameKind.rung when rules is RungRules && rules.target == 0 => unitTricks,
     _ => unitPoints,
   };
 
@@ -105,17 +107,19 @@ extension ResultWords on AppLocalizations {
   }
 
   String _how(GameOutcome outcome, GameKind game) {
-    final top = outcome.sides.firstOrNull?.score ?? 0;
+    final score = outcome.sides.firstOrNull?.score ?? 0;
+    final top = game.scoreText(score);
     final names = listed(outcome.winners.map((p) => p.name));
     if (game == GameKind.ticTacToe) {
       return sentence(outcome.isTie ? tttEndFull : katEndRow);
     }
     if (outcome.isTie) {
-      return outcome.hasTeams ? whyTieTeams('$top') : whyTie(names, '$top');
+      return outcome.hasTeams ? whyTieTeams(top) : whyTie(names, top);
     }
     if (game == GameKind.ludo) return whyLudo;
-    if (outcome.hasTeams) return whyTeam(top, names);
-    return game == GameKind.snakes ? whySquare(names) : whyTop('$top');
+    if (game == GameKind.bluff) return sentence(blfNoCards);
+    if (outcome.hasTeams) return whyTeam(score, names);
+    return game == GameKind.snakes ? whySquare(names) : whyTop(top);
   }
 
   /// What a friend gets to read with the link. [place] is the room's name.

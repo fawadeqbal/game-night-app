@@ -85,6 +85,37 @@ void main() {
     }
   });
 
+  group('a game with cards', () {
+    testWidgets('with coins is by invitation', (tester) async {
+      fakes.config.kept.value = withCards;
+      final lobby = sampleLobby(
+        rules: const GameRules.rung(),
+        players: cardPlayers(4),
+        stake: 100,
+      );
+      // The server closes its door when the coins are set.
+      await open(
+        tester,
+        lobby.copyWith(room: lobby.room.copyWith(isPublic: false)),
+      );
+      expect(
+        find.textContaining('card tables are by invitation only'),
+        findsOne,
+      );
+      expect(find.text('Public'), findsNothing);
+    });
+
+    testWidgets('without them anyone may walk in', (tester) async {
+      fakes.config.kept.value = withCards;
+      await open(
+        tester,
+        sampleLobby(rules: const GameRules.bluff(), players: cardPlayers(2)),
+      );
+      expect(find.text('Public'), findsOne);
+      expect(find.text('Bluff needs 3 players or more'), findsOne);
+    });
+  });
+
   group('inviting', () {
     const link = 'https://play.fawadiqbal.dev/join/MKEM2K/';
     const text =

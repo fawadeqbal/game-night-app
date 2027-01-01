@@ -1,10 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:game_night/features/play/bluff/bluff_game.dart';
+import 'package:game_night/features/play/call_break/call_break_game.dart';
 import 'package:game_night/features/play/carrom/carrom_game.dart';
 import 'package:game_night/features/play/double_six/double_six_game.dart';
 import 'package:game_night/features/play/kat/kat_game.dart';
 import 'package:game_night/features/play/ludo/ludo_game.dart';
 import 'package:game_night/features/play/play_view.dart';
+import 'package:game_night/features/play/rung/rung_game.dart';
 import 'package:game_night/features/play/snakes/snakes_game.dart';
 import 'package:game_night/features/play/tic_tac_toe/tic_tac_toe_game.dart';
 import 'package:game_night/l10n/gen/app_localizations.dart';
@@ -116,6 +119,12 @@ abstract interface class SettledGame implements PlayGame {
   bool canOfferDraw(PlayTable table);
 }
 
+/// A game in which someone may go before it is their turn.
+abstract interface class CutInGame implements PlayGame {
+  /// Whether whoever sits in [seat] may, now.
+  bool mayCutIn(RoomSnapshot snapshot, int seat);
+}
+
 enum Settling { resign, offerDraw, acceptDraw, refuseDraw }
 
 const playGames = <GameKind, PlayGame>{
@@ -125,6 +134,9 @@ const playGames = <GameKind, PlayGame>{
   GameKind.carrom: CarromGameScreen(),
   GameKind.ludo: LudoGame(),
   GameKind.ticTacToe: TicTacToeGame(),
+  GameKind.rung: RungGame(),
+  GameKind.callBreak: CallBreakGame(),
+  GameKind.bluff: BluffGame(),
 };
 
 /// What a player's card says. The [marker] is what they play with, such as
@@ -180,6 +192,7 @@ final class PlayTable {
     this.onReroll,
     this.reroll,
     this.onSettle,
+    this.onCutIn,
     this.aim = noAim,
     this.onAim,
   });
@@ -218,6 +231,10 @@ final class PlayTable {
 
   /// Ends the game without a last move. Null where that can't be done.
   final void Function(Settling what)? onSettle;
+
+  /// Plays a move of this player while someone else is on turn, in a
+  /// [CutInGame]. Null where that can't be done.
+  final void Function(Object move)? onCutIn;
 
   /// How the player on turn lines up a shot on their own phone, a few times a
   /// second.

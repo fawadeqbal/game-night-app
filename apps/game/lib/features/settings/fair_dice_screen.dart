@@ -63,9 +63,10 @@ class _FairDiceScreenState extends ConsumerState<FairDiceScreen> {
           GameTabs(
             tabs: {
               _all: words.allGames,
-              // Nothing in Tic tac toe is left to chance.
+              // The others have no dice.
               for (final game in GameKind.values)
-                if (game != GameKind.ticTacToe) game.id: words.gameName(game),
+                if (game != GameKind.ticTacToe && !game.hasHands)
+                  game.id: words.gameName(game),
             },
             value: _asked.game?.id ?? _all,
             onChanged: (id) => setState(

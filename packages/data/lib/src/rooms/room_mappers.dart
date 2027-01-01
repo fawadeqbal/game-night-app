@@ -24,7 +24,11 @@ Room roomFromRow(Json row) {
     stake: row.integer('stake'),
     pot: row.integer('pot'),
     isPublic: row.flag('is_public'),
-    state: asJsonOrNull(row['state']) ?? const {},
+    state: {
+      ...?asJsonOrNull(row['state']),
+      // The player's own cards, beside what everyone sees.
+      'own': ?asJsonOrNull(row['my_cards']),
+    },
   );
 }
 

@@ -147,7 +147,7 @@ final class Party {
         (choose()! as TicTacToeMove).cell,
         seen: _seen(snapshot),
       ),
-      GameKind.ludo => throw UnsupportedError('Not on nearby phones yet'),
+      _ => throw UnsupportedError('Not on nearby phones'),
     });
   }
 

@@ -91,6 +91,7 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> with Submitting {
     final detail = table.stake == null
         ? words.friendlyNow
         : words.coinTableEntry(entry);
+    final mayBePublic = game.mayBePublic(hasCoins: table.stake != null);
     return GamePage(
       title: words.titleNewRoom,
       onBack: AppNavigation.of(context).back,
@@ -141,8 +142,11 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> with Submitting {
             title: words.stepSettings,
             children: [
               WhoCanJoin(
-                isPublic: setup.isPublic,
-                onChanged: (isPublic) => _setup.setPublic(isPublic: isPublic),
+                isPublic: setup.isPublic && mayBePublic,
+                onChanged: mayBePublic
+                    ? (isPublic) => _setup.setPublic(isPublic: isPublic)
+                    : null,
+                note: mayBePublic ? null : words.cardsInviteOnly,
               ),
               LabeledField(
                 label: words.playFor,

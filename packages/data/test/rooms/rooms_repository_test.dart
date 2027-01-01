@@ -56,6 +56,63 @@ void main() {
     );
   }
 
+  group('the cards of a player', () {
+    Map<String, Object?> row([Map<String, Object?> more = const {}]) => {
+      ..._room({
+        'game': 'rung',
+        'rules': {'sir': 1, 'to': 0, 'timer': 20},
+        'state': {
+          'n': [5, 5, 5, 5],
+        },
+        ...more,
+      }),
+      'players': <Object?>[],
+      'last_move': <Object?>[],
+      'newest': <Object?>[],
+    };
+
+    test('come beside what everyone sees', () async {
+      final own = {
+        'h': {
+          '1': ['AS'],
+        },
+      };
+      final rooms = answering((_) => row({'my_cards': own}));
+      final room = (await rooms.load('abc123')).value!.room;
+      expect(sent.single.url.queryParameters['select'], contains('my_cards'));
+      expect(room.state['own'], own);
+      expect(room.state['n'], hasLength(4));
+    });
+
+    test('are nothing for who watches', () async {
+      final rooms = answering((_) => row({'my_cards': null}));
+      expect(
+        (await rooms.load('abc123')).value!.room.state,
+        isNot(contains('own')),
+      );
+    });
+
+    test('a server from before them is asked again without', () async {
+      var asked = 0;
+      final rooms = SupabaseRoomsRepository(
+        fakeBackend((request) async {
+          asked++;
+          return request.url.queryParameters['select']!.contains('my_cards')
+              ? json(request, {
+                  'code': '42703',
+                  'message': 'column game_rooms.my_cards does not exist',
+                }, 400)
+              : json(request, row());
+        }),
+      );
+      expect((await rooms.load('abc123')).value!.room.code, 'ABC123');
+      expect(asked, 2);
+      // It is not asked for what it doesn't know a second time.
+      await rooms.load('abc123');
+      expect(asked, 3);
+    });
+  });
+
   test('creates a room with the rules in their stored form', () async {
     final rooms = answering((_) => 'ABC123');
     final code = await rooms.create(

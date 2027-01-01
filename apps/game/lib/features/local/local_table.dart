@@ -69,6 +69,11 @@ final class LocalTable {
     CarromRules(:final players) => (least: players, most: players),
     LudoRules(:final teams) =>
       teams ? (least: 4, most: 4) : (least: 2, most: 4),
+    RungRules() || CallBreakRules() => (least: 4, most: 4),
+    BluffRules() => (
+      least: BluffState.leastPlayers,
+      most: BluffState.mostPlayers,
+    ),
   };
 
   /// The seats of [count] computer players, after the one of the player.

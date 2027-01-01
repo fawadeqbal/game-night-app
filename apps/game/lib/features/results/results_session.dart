@@ -163,7 +163,7 @@ final class ResultSession extends Notifier<GameResult?> {
             forfeited: player.hasLeft,
             state: {
               'results': player.results,
-              if (snapshot.room.game == GameKind.snakes && !player.hasLeft)
+              if (_hasPlaces(snapshot.room.game) && !player.hasLeft)
                 'place': player.rank,
             },
           ),
@@ -181,6 +181,10 @@ final class ResultSession extends Notifier<GameResult?> {
       isNew: _sawIt,
     );
   }
+
+  /// A better score doesn't mean a better place there.
+  static bool _hasPlaces(GameKind game) =>
+      game == GameKind.snakes || game == GameKind.bluff;
 
   /// Asked again with the next reading of the room when it doesn't come.
   Future<void> _askRecord(Room room) async {

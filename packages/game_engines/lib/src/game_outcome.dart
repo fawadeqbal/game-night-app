@@ -114,7 +114,9 @@ final class GameOutcome {
   /// doubles game that someone left: it starts with two or four.
   static bool teamsIn(GameKind game, int players, [GameRules? rules]) =>
       players >= 3 &&
-      (game == GameKind.carrom || (rules is LudoRules && rules.teams));
+      (game == GameKind.carrom ||
+          game == GameKind.rung ||
+          (rules is LudoRules && rules.teams));
 
   /// The same, as someone who didn't play sees it.
   late final GameOutcome told = GameOutcome._(hasTeams: hasTeams, sides: sides);

@@ -5,16 +5,26 @@ library;
 export 'package:gn_domain/gn_domain.dart' show LudoRules, SnakesLevel;
 export 'package:gn_game_engines/gn_game_engines.dart'
     show
+        CardSuit,
         CarromBoard,
         CarromColor,
         KatBoard,
         KatSide,
         LudoSeat,
         LudoState,
+        PlayingCard,
         TicTacToeMark,
         TicTacToePosition;
 
 export 'src/base/board_grain.dart';
+export 'src/cards/card_hand.dart';
+export 'src/cards/card_spots.dart';
+export 'src/cards/card_table.dart';
+export 'src/cards/card_view.dart';
+export 'src/cards/pile_film.dart';
+export 'src/cards/pile_table_view.dart';
+export 'src/cards/trick_film.dart';
+export 'src/cards/trick_table_view.dart';
 export 'src/carrom/carrom_board_view.dart';
 export 'src/carrom/carrom_controls.dart'
     show carromBeside, carromControl, carromControlGap, carromTouch;

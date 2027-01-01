@@ -5,6 +5,7 @@ import 'package:gn_core/gn_core.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 
+import 'fake_cards.dart';
 import 'fake_rooms.dart';
 
 /// A server that plays by the real rules, with dice a test chose.
@@ -22,6 +23,12 @@ final class FakeMoves extends Fake implements GameMoves {
 
   /// The Ludo pieces asked for. A die is only thrown when there is none.
   final pieces = <int>[];
+
+  /// A game where everyone holds cards. Null for any other.
+  FakeCards? cards;
+
+  /// The moves with cards that were asked for, as the phone sent them.
+  final cardMoves = <Map<String, Object?>>[];
 
   /// What was asked besides moves.
   final asked = <String>[];
@@ -154,6 +161,35 @@ final class FakeMoves extends Fake implements GameMoves {
   }) {
     if (failure == null) cells.add(cell);
     return rollDoubleSix(roomId, seen: seen);
+  }
+
+  @override
+  Future<Result<Map<String, Object?>>> playCards(
+    String roomId,
+    Map<String, Object?> move, {
+    int? seen,
+  }) async {
+    cardMoves.add(move);
+    this.seen.add(seen);
+    await wait?.future;
+    if (failure case final failure?) return Err(failure);
+    final event = cards!.act(move, seat: cards!.mine);
+    _rooms.current = cards!.shown;
+    return Ok({'id': event.id, 'seat': event.seat, ...event.data});
+  }
+
+  /// Another player does what they can with their cards, or what is asked.
+  Future<void> theirCards({
+    Map<String, Object?>? move,
+    int? seat,
+    bool isAuto = false,
+  }) async {
+    final event = move == null
+        ? cards!.actForThem(isAuto: isAuto)
+        : cards!.act(move, seat: seat, isAuto: isAuto);
+    _rooms.current = cards!.shown;
+    _channel.tell(RoomUpdate.happened(event));
+    await _channel.refresh();
   }
 
   Future<Result<void>> _ask(String what) async {

@@ -97,7 +97,9 @@ final class NewRoomNotifier extends Notifier<NewRoom> {
       create: () => rooms.create(room.rulesOf(game), name: name),
       idOf: (code) async => (await rooms.load(code)).map((s) => s?.room.id),
       setPrice: stake == null ? null : (id) => rooms.setStake(id, stake),
-      open: room.isPublic ? (id) => rooms.setPublic(id, public: true) : null,
+      open: room.isPublic && game.mayBePublic(hasCoins: stake != null)
+          ? (id) => rooms.setPublic(id, public: true)
+          : null,
     );
   }
 }

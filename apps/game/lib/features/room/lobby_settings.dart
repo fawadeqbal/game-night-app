@@ -68,6 +68,8 @@ class _LobbySettingsState extends ConsumerState<LobbySettings> {
     );
   }
 
+  bool get _mayBePublic => _room.game.mayBePublic(hasCoins: _room.stake > 0);
+
   TablePot get _pot => TablePot(
     players: _lobby.players.length < 2 ? 2 : _lobby.players.length,
     canGrow: !_lobby.isFull && _room.game.canPotGrow,
@@ -119,7 +121,8 @@ class _LobbySettingsState extends ConsumerState<LobbySettings> {
   }) => [
     WhoCanJoin(
       isPublic: _room.isPublic,
-      onChanged: !isHost
+      note: _mayBePublic ? null : words.cardsInviteOnly,
+      onChanged: !isHost || !_mayBePublic
           ? null
           : (isPublic) => unawaited(
               _choose(

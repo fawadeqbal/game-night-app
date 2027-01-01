@@ -73,6 +73,9 @@ List<WidgetMoment> widgetMoments(
 /// A room is likely over after this.
 const _roomLasts = Duration(hours: 2);
 
+/// As many as there is room for, the oldest ones.
+const _gamesInWidget = 6;
+
 List<WidgetMoment> _play(
   WidgetSource source,
   AppLocalizations words,
@@ -95,7 +98,7 @@ List<WidgetMoment> _play(
             play: words.titleQuick,
             location: AppScreen.quick.path,
             games: [
-              for (final game in GameKind.values)
+              for (final game in GameKind.values.take(_gamesInWidget))
                 (
                   look: game.look,
                   name: words.gameShort(game),

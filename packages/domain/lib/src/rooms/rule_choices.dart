@@ -11,6 +11,9 @@ abstract final class RuleChoices {
     GameKind.carrom => const GameRules.carrom(),
     GameKind.ludo => const GameRules.ludo(),
     GameKind.ticTacToe => const GameRules.ticTacToe(),
+    GameKind.rung => const GameRules.rung(),
+    GameKind.callBreak => const GameRules.callBreak(),
+    GameKind.bluff => const GameRules.bluff(),
   };
 
   /// Seconds for a turn. 0 is no timer.
@@ -20,12 +23,16 @@ abstract final class RuleChoices {
     GameKind.ludo ||
     GameKind.ticTacToe => const [0, 10, 15, 20, 30],
     GameKind.kat => const [0, 20, 30, 45, 60],
-    GameKind.carrom => const [0, 15, 20, 30],
+    GameKind.carrom ||
+    GameKind.rung ||
+    GameKind.callBreak ||
+    GameKind.bluff => const [0, 15, 20, 30],
   };
 
   /// Whether there is anything to choose without the server, where nothing
   /// has a timer.
-  static bool hasOffline(GameKind game) => game != GameKind.ticTacToe;
+  static bool hasOffline(GameKind game) =>
+      game != GameKind.ticTacToe && game != GameKind.bluff;
 
   static const dice = [1, 2];
   static const leastResults = 1;
@@ -40,6 +47,9 @@ abstract final class RuleChoices {
 
   static const carromPlayers = [2, 4];
   static const carromTargets = [0, 12, 25];
+
+  static const rungTargets = [0, 5, 10];
+  static const callBreakHands = [1, 3, 5];
 
   /// The most boards a game to [target] points lasts.
   static int carromBoards(int target) => switch (target) {
@@ -87,5 +97,8 @@ extension TimerRules on GameRules {
     final CarromRules rules => rules.copyWith(timer: seconds),
     final LudoRules rules => rules.copyWith(timer: seconds),
     final TicTacToeRules rules => rules.copyWith(timer: seconds),
+    final RungRules rules => rules.copyWith(timer: seconds),
+    final CallBreakRules rules => rules.copyWith(timer: seconds),
+    final BluffRules rules => rules.copyWith(timer: seconds),
   };
 }

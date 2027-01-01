@@ -22,6 +22,9 @@ void main() {
       GameRules.carrom(players: 4, target: 29, timer: 10),
       GameRules.ludo(teams: true, pieces: 2, timer: 30),
       GameRules.ticTacToe(timer: 0),
+      GameRules.rung(isDouble: true, target: 10, timer: 0),
+      GameRules.callBreak(hands: 3, timer: 30),
+      GameRules.bluff(timer: 15),
     ];
     for (final rules in [...GameKind.values.map(GameRules.of), ...changed]) {
       expect(GameRules.fromMap(rules.game, rules.toMap()), rules);

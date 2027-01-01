@@ -53,6 +53,9 @@ class PlayScreen extends ConsumerWidget {
             onSettle: playGames[view.room.game] is SettledGame && view.isPlaying
                 ? (what) => unawaited(session.settle(what))
                 : null,
+            onCutIn: playGames[view.room.game] is CutInGame && isPlayer
+                ? (move) => unawaited(session.cutIn(move))
+                : null,
             aim: session.aim,
             onAim: session.sendAim,
           );

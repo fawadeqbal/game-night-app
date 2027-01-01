@@ -37,6 +37,16 @@ extension RulesWords on AppLocalizations {
       sumTicTacToe,
       if (timer > 0) sumTurns('$timer'),
     ],
+    RungRules(:final isDouble, :final target, :final timer) => [
+      isDouble ? rngDouble : rngSingle,
+      target == 0 ? sumOneHand : sumTo('$target'),
+      if (timer > 0) sumTurns('$timer'),
+    ],
+    CallBreakRules(:final hands, :final timer) => [
+      sumHands(hands),
+      if (timer > 0) sumTurns('$timer'),
+    ],
+    BluffRules(:final timer) => [sumBluff, if (timer > 0) sumTurns('$timer')],
     KatRules() => [
       morris('${rules.pieces}'),
       if (!rules.isSmallest) ...[

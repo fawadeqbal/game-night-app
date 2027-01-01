@@ -12,7 +12,10 @@ R=random.Random(7)
 W,H=346,410
 C={'double_six':('#E0564B','#7a1620'),'snakes':('#5CBF74','#164A2A'),'carrom':('#E2AD62','#7a4212'),'kat':('#6F9BE0','#1B2C63'),'ludo':('#F9A648','#8f3413'),
  'free':('#56A57C','#1F5239'),'cafe':('#4CC27A','#1D7444'),'lantern':('#F0A04B','#9A4A12'),'marble':('#9FB0C8','#4A5873'),'emerald':('#2FD69A','#0B6B4F'),'diamond':('#7FDCFF','#1F6F99'),'emperor':('#FF9A4A','#8F1730'),
- 'harbour':('#3FC1A8','#146E66'),'velvet':('#E2546F','#85173A'),'skyline':('#6F8CFF','#2F3FBD'),'sapphire':('#3FA9F5','#123E8C'),'golden':('#FFC94D','#A8620C'),'royal':('#B26CFF','#4A1D8F'),'tic_tac_toe':('#B98AF0','#43206F')}
+ 'harbour':('#3FC1A8','#146E66'),'velvet':('#E2546F','#85173A'),'skyline':('#6F8CFF','#2F3FBD'),'sapphire':('#3FA9F5','#123E8C'),'golden':('#FFC94D','#A8620C'),'royal':('#B26CFF','#4A1D8F'),'tic_tac_toe':('#B98AF0','#43206F'),
+ 'rung':('#45BBA8','#0F4A48'),'call_break':('#EE6F9F','#6B1743'),'bluff':('#B9CC52','#485512')}
+# The suits, in a box of 24, as in `boards.py`.
+exec(next(part for part in pathlib.Path(__file__).with_name('boards.py').read_text().split('\n\n\n') if 'SIGNS = {' in part).split('CARDS =')[0])
 def rect(x,y,w,h,f,o=1,r=0): return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{f}" opacity="{o}"/>'
 def stars(n,ymax=150):
     return ''.join(f'<circle cx="{R.uniform(8,338):.0f}" cy="{R.uniform(8,ymax):.0f}" r="{R.uniform(.5,1.5):.1f}" fill="#fff" opacity="{R.uniform(.25,.85):.2f}"/>' for _ in range(n))
@@ -53,6 +56,26 @@ def scene(n,l,d):
         for i in range(-6,7): s+=f'<path d="M173 190L{173+i*66-16} -60H{173+i*66+16}Z" fill="#e9d4ff" opacity=".1"/>'
         for x,y,k,t,o in((34,118,1.05,-14,0),(312,112,1.1,16,1),(92,92,.58,20,1),(254,90,.58,-18,0),(14,182,.7,12,1),(334,184,.72,-12,0),(173,76,.42,8,0)):
             s+=f'<g transform="translate({x} {y}) rotate({t}) scale({k})" fill="none" stroke-width="13" stroke-linecap="round" opacity=".92">'+('<circle r="23" stroke="#2b79b8"/><circle r="23" stroke="#6fd0f5" cy="-3"/>' if o else '<path d="M-20 -17L20 23M20 -17L-20 23" stroke="#b8452a"/><path d="M-20 -20L20 20M20 -20L-20 20" stroke="#ff8f6b"/>')+'</g>'
+    elif n=='rung':
+        s+=stars(24,110)+'<circle cx="173" cy="44" r="18" fill="#fff3c4"/><circle cx="173" cy="44" r="32" fill="#fff3c4" opacity=".18"/>'
+        for x,w,h in((34,92,104),(312,92,104)):
+            y=208-h; s+=rect(x-w/2,y,w,h,'#12605a')+rect(x-w/2-4,y-7,w+8,8,'#1c8379',1,2)
+            for i in range(5): s+=f'<path d="M{x-w/2+2+i*18.4} {y-7}v-7a7 7 0 0 1 14 0v7z" fill="#1c8379"/>'
+            for yy in(y+14,y+58):
+                for xx in(x-23,x+23): s+=f'<path d="M{xx-13} {yy+34}V{yy+14}Q{xx-13} {yy+2} {xx} {yy-4}Q{xx+13} {yy+2} {xx+13} {yy+14}V{yy+34}Z" fill="#ffd98a" opacity=".92"/><path d="M{xx} {yy-4}V{yy+34}M{xx-13} {yy+16}H{xx+13}" stroke="#12605a" stroke-width="2"/>'
+        s+='<path d="M70 78Q173 112 276 78" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>'
+        for i,k in enumerate('SHCD'):
+            x=101+i*48; y=(94,103,103,94)[i]; s+=f'<circle cx="{x}" cy="{y}" r="22" fill="#ffe7a8" opacity=".25"/><g transform="translate({x-14} {y-12}) scale(1.17)"><path d="{SIGNS[k]}" fill="{("#0b2b2b","#e2343f")[k in "HD"]}" stroke="#ffe7b0" stroke-width="1.6"/></g>'
+    elif n=='call_break':
+        for i in range(-6,7): s+=f'<path d="M173 190L{173+i*66-16} -60H{173+i*66+16}Z" fill="#ffd9ea" opacity=".11"/>'
+        for x,y,k,t in((36,112,3.1,-16),(310,112,3.1,16),(98,88,1.5,14),(250,88,1.5,-14),(12,184,1.9,10),(336,184,1.9,-10),(173,84,1.7,0)):
+            s+=f'<g transform="translate({x} {y}) rotate({t}) scale({k}) translate(-12 -12)"><path d="{SIGNS["S"]}" fill="#2d0a20" transform="translate(0 1.4)"/><path d="{SIGNS["S"]}" fill="#4a1233" stroke="#ffb3cf" stroke-width="{2.2/k:.2f}"/></g>'
+    elif n=='bluff':
+        for i in range(-6,7): s+=f'<path d="M173 190L{173+i*66-16} -60H{173+i*66+16}Z" fill="#f6ffc4" opacity=".1"/>'
+        for x,y,k,t in((40,122,1.15,-14),(308,120,1.15,12),(104,94,.62,16),(244,92,.62,-18)):
+            s+=f'<g transform="translate({x} {y}) rotate({t}) scale({k})"><rect x="-25" y="-35" width="50" height="70" rx="6" fill="#fdf4df"/><rect x="-21" y="-31" width="42" height="62" rx="4" fill="#14566b"/><rect x="-17.5" y="-27.500" width="35" height="55" rx="2" fill="none" stroke="#e9c272" stroke-width="1.5"/><path d="M-8 -8a8 8 0 1 1 12 7q-4 2.500 -4 7" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/><circle cy="15" r="3.4" fill="#ffd34d"/></g>'
+        for x,y,k,f in((173,92,.95,1),(12,186,.7,1),(336,186,.7,-1)):
+            s+=f'<g transform="translate({x} {y}) scale({k*f} {k})"><path d="M-30 -20H30a8 8 0 0 1 8 8V6a8 8 0 0 1 -8 8H0L-14 27V14H-30a8 8 0 0 1 -8 -8V-12a8 8 0 0 1 8 -8Z" fill="#fff8e2"/><circle cx="-15" cy="-3" r="4" fill="#5d6d17"/><circle cy="-3" r="4" fill="#5d6d17"/><circle cx="15" cy="-3" r="4" fill="#5d6d17"/></g>'
     elif n=='free':
         s+='<circle cx="292" cy="96" r="22" fill="#fff3c4"/><circle cx="292" cy="96" r="38" fill="#fff3c4" opacity=".2"/><path d="M0 170Q80 120 170 165T346 150V240H0Z" fill="#2c7a54"/>'
         for x,k in((26,1),(70,.7),(300,.9),(334,1.1)): s+=tree(x,206,k,'#1f6b45')
