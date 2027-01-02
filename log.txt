@@ -1,0 +1,65 @@
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+console The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+console The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+console The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+heap 22128765
+{"agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","w":390,"h":844,"dpr":1,"coi":true,"open":2497,"dart":"loader,buildConfig,supportsDart2Wasm"}
+{"mark":"ready"}
+{"name":"opening archery","fps":24,"median":16.7,"p95":150,"worst":483.3,"over50":14,"long":[[332,117],[849,483],[1015,133],[1515,333],[1899,283],[2115,200],[2332,150],[2549,183],[2849,117],[3349,217]],"busy":[[174,95],[370,142],[960,110]],"shaders":"0 in 0","marks":"resume:1@4 fetch:3@111 fetch:2@113 fetch:0@233 fetch:6@238","bits":"50,25,0,0"}
+{"mark":"board"}
+{"name":"waiting","fps":36.8,"median":33.3,"p95":50,"worst":66.7,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","marks":"-post:7@1299 -post:11@1417","bits":"0,0,0,0"}
+{"name":"drawing","fps":32.7,"median":33.3,"p95":83.3,"worst":116.7,"over50":2,"long":[[321,117]],"busy":[],"shaders":"0 in 0","marks":"-post:5@893 -post:5@1032","bits":"0,0,0,0"}
+{"name":"aiming","fps":32.6,"median":33.3,"p95":66.7,"worst":83.3,"over50":4,"long":[],"busy":[],"shaders":"0 in 0","marks":"-post:5@850 -post:7@1502","bits":"0,0,0,0"}
+{"mark":"aimed"}
+{"name":"flying","fps":29.7,"median":16.7,"p95":83.3,"worst":150,"over50":7,"long":[[1160,150]],"busy":[],"shaders":"0 in 0","marks":"","bits":"0,0,0,0"}
+{"name":"landed","fps":28.2,"median":33.3,"p95":66.7,"worst":116.7,"over50":5,"long":[[1686,117]],"busy":[],"shaders":"0 in 0","marks":"-post:5@272 -post:6@2120","bits":"0,0,0,0"}
+{"mark":"landed"}
+{"name":"waiting","fps":37.6,"median":16.7,"p95":50,"worst":66.7,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","marks":"-post:6@699 -post:6@1409 -post:12@1578 -post:6@1763","bits":"0,0,0,0"}
+{"name":"drawing","fps":34.3,"median":33.3,"p95":66.7,"worst":66.7,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","marks":"-post:7@724","bits":"0,0,0,0"}
+{"name":"aiming","fps":34.4,"median":33.3,"p95":50,"worst":83.3,"over50":4,"long":[],"busy":[],"shaders":"0 in 0","marks":"-post:11@1131 -post:5@1641","bits":"0,0,0,0"}
+{"name":"flying","fps":25,"median":33.3,"p95":116.7,"worst":200,"over50":4,"long":[[474,117],[1107,200],[1474,183]],"busy":[],"shaders":"0 in 0","marks":"-post:5@64","bits":"0,0,0,0"}
+{"name":"landed","fps":29,"median":33.3,"p95":66.7,"worst":183.3,"over50":5,"long":[[2077,183]],"busy":[],"shaders":"0 in 0","marks":"-post:7@227 -post:9@940 -post:6@1064 -post:5@1074 -post:7@1091 -post:7@1240 fetch:1@1989","bits":"0,0,0,0"}
+{"name":"waiting","fps":36.7,"median":16.7,"p95":50,"worst":83.3,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","marks":"-post:6@974","bits":"0,0,0,0"}
+{"name":"drawing","fps":34.9,"median":33.3,"p95":33.3,"worst":33.3,"over50":0,"long":[],"busy":[],"shaders":"0 in 0","marks":"-post:5@250","bits":"0,0,0,0"}
+{"name":"aiming","fps":33.6,"median":33.3,"p95":50,"worst":83.3,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","marks":"","bits":"0,0,0,0"}
+{"name":"flying","fps":22.8,"median":33.3,"p95":83.3,"worst":166.7,"over50":8,"long":[[380,167]],"busy":[],"shaders":"0 in 0","marks":"-post:5@72 -post:7@1573","bits":"0,0,0,0"}
+{"name":"landed","fps":26.2,"median":33.3,"p95":83.3,"worst":116.7,"over50":8,"long":[[1593,117]],"busy":[],"shaders":"0 in 0","marks":"","bits":"0,0,0,0"}
+{"name":"waiting","fps":36.4,"median":33.3,"p95":50,"worst":66.7,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","marks":"","bits":"0,0,0,0"}
+{"name":"drawing","fps":34.4,"median":16.7,"p95":66.7,"worst":83.3,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","marks":"","bits":"0,0,0,0"}
+{"name":"aiming","fps":32.1,"median":33.3,"p95":66.7,"worst":83.3,"over50":6,"long":[],"busy":[],"shaders":"0 in 0","marks":"-post:9@1833 -post:5@1887","bits":"0,0,0,0"}
+{"name":"flying","fps":23.8,"median":33.3,"p95":100,"worst":166.7,"over50":6,"long":[[1117,167]],"busy":[],"shaders":"0 in 0","marks":"","bits":"0,0,0,0"}
+{"name":"landed","fps":28.6,"median":33.3,"p95":83.3,"worst":150,"over50":10,"long":[[1765,150]],"busy":[],"shaders":"0 in 0","marks":"","bits":"0,0,0,0"}
+{"mark":"end"}
