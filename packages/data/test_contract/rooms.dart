@@ -182,9 +182,10 @@ void roomContracts() {
       'It is not your turn',
     );
     expect(
-      (await first.moves.shootArrow(room.id, {...shot, 't': 99999}))
-          .failure
-          .message,
+      (await first.moves.shootArrow(room.id, {
+        ...shot,
+        't': 99999,
+      })).failure.message,
       "That shot isn't possible",
     );
     // What a changed app adds to it counts for nothing.
