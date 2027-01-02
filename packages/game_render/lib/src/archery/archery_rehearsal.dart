@@ -12,6 +12,8 @@ import 'package:gn_game_render/src/archery/archery_scene.dart';
 final class ArcheryRehearsal {
   ArcheryRehearsal(double distance) : _scenes = _scenesAt(distance.round());
 
+  static const _pulls = 18;
+
   final List<ArcheryScene Function(Size size)> _scenes;
   int _next = 0;
 
@@ -59,13 +61,14 @@ final class ArcheryRehearsal {
     return [
       for (final near in const [0.0, .5, .9])
         (_) => stand.aiming(x: 0, y: 0, pull: 0, time: 0, near: near),
-      for (final pull in const [0.0, .2, .4, .6, .8, 1.0])
-        (size) => stand.aiming(
+      // Every picture of the bow, as each is new to the screen too.
+      for (var n = 0; n <= _pulls; n++)
+        (_) => stand.aiming(
           x: 0,
           y: 0,
-          pull: pull,
+          pull: n / _pulls,
           time: 0,
-          tired: pull / 2,
+          tired: n / _pulls / 2,
           drift: const Offset(4000, 0),
         ),
       for (final part in const [.02, .1, .2, .35, .5, .65, .78, .86, .93, .98])

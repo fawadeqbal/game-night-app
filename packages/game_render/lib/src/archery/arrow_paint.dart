@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_render/src/archery/archery_camera.dart';
+import 'package:gn_game_render/src/archery/soft_strip.dart';
 
 /// An arrow as it is in the air or in the target.
 typedef ArrowPose = ({
@@ -220,7 +221,7 @@ abstract final class ArrowPaint {
         camera.show(_plus(along(_vaneFrom + at), out, _thick * .8 + tall)),
     ];
     final foot = [
-      for (final (at, _) in _vane.reversed)
+      for (final (at, _) in _vane)
         camera.show(_plus(along(_vaneFrom + at), out, _thick * .8)),
     ];
     final light = _dot(_cross(way, out), sun);
@@ -232,22 +233,17 @@ abstract final class ArrowPaint {
       ArcheryColors.shaftDark,
       (.62 - light.abs() * .75).clamp(0, .55),
     )!;
-    final root = foot[foot.length ~/ 2];
-    final rim = edge[3];
-    canvas.drawPath(
-      Path()..addPolygon([...edge, ...foot], true),
-      Paint()
-        ..shader = Gradient.linear(
-          root,
-          rim,
-          [
-            Color.lerp(color, ArcheryColors.shaftDark, .42)!,
-            color,
-            Color.lerp(color, ArcheryColors.nockShine, .22)!,
-          ],
-          const [0, .45, 1],
-        ),
+    StripLine line(double up, Color color) => (
+      at: [
+        for (final (i, high) in edge.indexed) Offset.lerp(foot[i], high, up)!,
+      ],
+      colors: List.filled(edge.length, color),
     );
+    SoftStrip.paint(canvas, [
+      line(1, Color.lerp(color, ArcheryColors.nockShine, .22)!),
+      line(.45, color),
+      line(0, Color.lerp(color, ArcheryColors.shaftDark, .42)!),
+    ]);
   }
 
   static void _paintNock(

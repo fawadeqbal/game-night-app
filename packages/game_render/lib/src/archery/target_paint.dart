@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_render/src/archery/archery_camera.dart';
 import 'package:gn_game_render/src/archery/arrow_paint.dart';
+import 'package:gn_game_render/src/archery/soft_strip.dart';
 
 /// The target on its stand, with its shadow on the lawn and a small flag that
 /// shows the wind.
@@ -183,44 +184,26 @@ abstract final class TargetPaint {
       );
     }
 
-    final places = Float32List((_strips + 1) * 4);
-    final colors = Int32List((_strips + 1) * 2);
-    final edge = <Offset>[];
+    final upper = (at: <Offset>[], colors: <Color>[]);
+    final lower = (at: <Offset>[], colors: <Color>[]);
     for (var i = 0; i <= _strips; i++) {
-      final (upper, lower, bend) = at(i);
-      final a = camera.show(upper);
-      final b = camera.show(lower);
-      places.setAll(i * 4, [a.dx, a.dy, b.dx, b.dy]);
+      final (high, low, bend) = at(i);
       final shade = (.34 + bend * way * .52).clamp(0.0, 1.0);
       // A little darker toward its foot, which hangs away from the sun.
-      for (final (k, more) in const [(0, 0.0), (1, .16)]) {
-        colors[i * 2 + k] = Color.lerp(
-          ArcheryColors.flag,
-          ArcheryColors.flagShade,
-          (shade + more).clamp(0.0, 1.0),
-        )!.toARGB32();
-      }
-      edge
-        ..insert(0, a)
-        ..add(b);
-    }
-    final vertices = Vertices.raw(
-      VertexMode.triangleStrip,
-      places,
-      colors: colors,
-    );
-    // The smooth edge comes from the plain shape under it.
-    canvas
-      ..drawPath(
-        Path()..addPolygon(edge, true),
-        Paint()
-          ..color = Color.lerp(
+      for (final (line, spot, more) in [
+        (upper, high, 0.0),
+        (lower, low, .16),
+      ]) {
+        line.at.add(camera.show(spot));
+        line.colors.add(
+          Color.lerp(
             ArcheryColors.flag,
             ArcheryColors.flagShade,
-            .45,
+            (shade + more).clamp(0.0, 1.0),
           )!,
-      )
-      ..drawVertices(vertices, BlendMode.dst, Paint());
-    vertices.dispose();
+        );
+      }
+    }
+    SoftStrip.paint(canvas, [upper, lower]);
   }
 }

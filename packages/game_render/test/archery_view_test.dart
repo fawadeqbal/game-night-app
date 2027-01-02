@@ -30,7 +30,7 @@ void main() {
       while (tester.binding.hasScheduledFrame) {
         await tester.pump();
         expect(tester.takeException(), isNull);
-        expect(++moments, lessThan(60));
+        expect(++moments, lessThan(80));
       }
       expect(moments, greaterThan(15));
       await tester.pumpWidget(const SizedBox());
