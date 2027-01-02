@@ -50,9 +50,11 @@ class _CarromFineWheelState extends State<CarromFineWheel> {
           ? setState(() => _finger = event.pointer)
           : null,
       onPointerMove: (event) {
-        if (event.pointer != _finger || event.delta.dy == 0 || !_isMine) return;
-        setState(() => _rolled += event.delta.dy);
-        widget.onTurn!(event.delta.dy * _degrees);
+        // Its own way down, for one that lies on its side.
+        final by = event.localDelta.dy;
+        if (event.pointer != _finger || by == 0 || !_isMine) return;
+        setState(() => _rolled += by);
+        widget.onTurn!(by * _degrees);
       },
       onPointerUp: _lift,
       onPointerCancel: _lift,

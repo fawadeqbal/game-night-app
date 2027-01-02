@@ -74,37 +74,72 @@ abstract final class TargetPaint {
     vertices.dispose();
   }
 
-  static void _paintShadow(Canvas canvas, ArcheryCamera camera, double far) {
-    const sun = ArrowPaint.sun;
-    Offset thrown(double x, double z) {
-      final long = z / sun.$3;
-      return camera.show((x - sun.$1 * long, far + .1 - sun.$2 * long, .02));
-    }
+  // The shadow is a net of points that are darker or lighter, so that its soft
+  // edge costs nothing. They lie closer together where that edge is.
+  static const _shadowX = [
+    -.76, -.70, -.63, -.565, -.50, 0.0, .50, .565, .63, .70, .76, //
+  ];
+  static const _shadowZ = [
+    0.0, .30, .58, .63, .68, .74, 1.3, 1.86, 1.94, 2.0, 2.06, //
+  ];
+  static const _shadowRow = 11;
 
-    final size = camera.scale / math.max(camera.depth((0, far, 0)), .4);
-    final paint = Paint()
-      ..color = ArcheryColors.shadow.withValues(alpha: .5)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, size * .03);
-    canvas.drawPath(
-      Path()..addPolygon([
-        thrown(-_half, _middle - _half),
-        thrown(_half, _middle - _half),
-        thrown(_half, _middle + _half),
-        thrown(-_half, _middle + _half),
-      ], true),
-      paint,
-    );
-    for (final x in const [-.6, .6]) {
-      canvas.drawPath(
-        Path()..addPolygon([
-          thrown(x - .035, 0),
-          thrown(x + .035, 0),
-          thrown(x + .035, .64),
-          thrown(x - .035, .64),
-        ], true),
-        paint,
-      );
+  static final _shadowSpots = () {
+    final out = Float32List(_shadowRow * _shadowRow * 3);
+    const sun = ArrowPaint.sun;
+    var n = 0;
+    for (final z in _shadowZ) {
+      for (final x in _shadowX) {
+        final long = z / sun.$3;
+        out[n++] = x - sun.$1 * long;
+        out[n++] = .1 - sun.$2 * long;
+        out[n++] = .02;
+      }
     }
+    return out;
+  }();
+
+  static final _shadowColors = Int32List.fromList([
+    for (final z in _shadowZ)
+      for (final x in _shadowX)
+        (_dark(x.abs(), z) * 128).round() << 24 |
+            (ArcheryColors.shadow.toARGB32() & 0xFFFFFF),
+  ]);
+
+  /// How dark it is under [x] and [z] of the target, 0 to 1.
+  static double _dark(double x, double z) {
+    double edge(double inside, double soft) =>
+        ((inside / soft + 1) / 2).clamp(0.0, 1.0);
+    final board =
+        edge(_half - x, .05 + z * .02) *
+        edge(z - (_middle - _half), .06) *
+        edge(_middle + _half - z, .08);
+    final legs = z > .7 ? 0.0 : edge(.045 - (x - .6).abs(), .05);
+    return math.max(board, legs);
+  }
+
+  static final _shadowCorners = Uint16List.fromList([
+    for (var j = 0; j < _shadowRow - 1; j++)
+      for (var i = 0; i < _shadowRow - 1; i++)
+        for (final k in const [0, 1, 2, 2, 1, 3])
+          j * _shadowRow + i + (k & 1) + (k >> 1) * _shadowRow,
+  ]);
+
+  static void _paintShadow(Canvas canvas, ArcheryCamera camera, double far) {
+    final spots = Float32List.fromList(_shadowSpots);
+    for (var n = 1; n < spots.length; n += 3) {
+      spots[n] += far;
+    }
+    final places = Float32List(_shadowRow * _shadowRow * 2);
+    camera.showAll(spots, places);
+    final vertices = Vertices.raw(
+      VertexMode.triangles,
+      places,
+      colors: _shadowColors,
+      indices: _shadowCorners,
+    );
+    canvas.drawVertices(vertices, BlendMode.dst, Paint());
+    vertices.dispose();
   }
 
   static const _strips = 28;

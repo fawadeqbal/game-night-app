@@ -39,6 +39,14 @@ final class ArcheryPictures {
   final List<BowPicture> bow;
   final BowPicture bowGone;
 
+  /// Every picture once, in the order in which a shot needs them.
+  late final List<Image> every = [
+    far.image,
+    target,
+    for (final one in [...bow, bowGone].expand((one) => one)) one.image,
+    for (final one in [...plates, ...soft]) one.image,
+  ];
+
   static const _folder = 'packages/gn_game_render/assets/archery';
 
   /// The eye never goes further for the short distances.
@@ -73,12 +81,8 @@ final class ArcheryPictures {
     _loading = null;
     _turn++;
     if (all == null) return;
-    for (final plate in [...all.plates, ...all.soft, all.far]) {
-      plate.dispose();
-    }
-    all.target.dispose();
-    for (final one in [...all.bow, all.bowGone].expand((one) => one)) {
-      one.image.dispose();
+    for (final one in all.every) {
+      one.dispose();
     }
   }
 
@@ -97,9 +101,12 @@ final class ArcheryPictures {
       ];
       Future<Image> picture(String name) => readPicture('$_folder/$name.webp');
       const places = (RangePlate.columns + 1) * (RangePlate.rows + 1);
-      Future<RangePlate> plate(int i, Map<String, Object?> one) async =>
-          RangePlate(
-            image: await picture(one['name']! as String),
+      Future<RangePlate> plate(
+        int i,
+        Map<String, Object?> one, [
+        String look = '',
+      ]) async => RangePlate(
+            image: await picture('${one['name']}$look'),
             along: (one['along']! as num).toDouble(),
             view: (one['view']! as num) * math.pi / 180,
             nearness: _nearness(near, i * places, places),
@@ -115,10 +122,17 @@ final class ArcheryPictures {
         );
       }
 
-      final (plates, bows, target) = await (
+      bool isWide(Map<String, Object?> one) =>
+          (one['view']! as num) * math.pi / 180 > _narrow;
+      final (plates, soft, bows, target) = await (
         Future.wait([
           for (final (i, one) in named('plates').indexed)
             if (isFar || (one['along']! as num) < _nearEnd) plate(i, one),
+        ]),
+        Future.wait([
+          for (final (i, one) in named('plates').indexed)
+            if (isWide(one) && (isFar || (one['along']! as num) < _nearEnd))
+              plate(i, one, '_soft'),
         ]),
         Future.wait([
           for (final one in about['bow']! as List<Object?>)
@@ -129,21 +143,14 @@ final class ArcheryPictures {
         ]),
         picture(isFar ? 'target_large' : 'target_small'),
       ).wait;
-      final wide = [
-        for (final one in plates)
-          if (one.view > _narrow) one,
-      ]..sort((a, b) => a.along.compareTo(b.along));
+      int nearestFirst(RangePlate a, RangePlate b) =>
+          a.along.compareTo(b.along);
       final all = ArcheryPictures._(
-        plates: wide,
-        soft: [
-          for (final one in wide)
-            RangePlate(
-              image: _softened(one.image),
-              along: one.along,
-              view: one.view,
-              nearness: one.nearness,
-            ),
-        ],
+        plates: [
+          for (final one in plates)
+            if (one.view > _narrow) one,
+        ]..sort(nearestFirst),
+        soft: soft..sort(nearestFirst),
         far: plates.firstWhere((one) => one.view <= _narrow),
         target: target,
         // By name: 0 and up, and last the one without an arrow.
@@ -165,28 +172,6 @@ final class ArcheryPictures {
       final root = from.getUint16((at + i) * 2, Endian.little) / 65535;
       out[i] = root * root * 2;
     }
-    return out;
-  }
-
-  static Image _softened(Image image) {
-    const tall = 320.0;
-    final wide = (tall * image.width / image.height).roundToDouble();
-    final recorder = PictureRecorder();
-    Canvas(recorder).drawImageRect(
-      image,
-      Offset.zero & Size(image.width.toDouble(), image.height.toDouble()),
-      Offset.zero & Size(wide, tall),
-      Paint()
-        ..filterQuality = FilterQuality.medium
-        ..imageFilter = ImageFilter.blur(
-          sigmaX: 2.2,
-          sigmaY: 2.2,
-          tileMode: TileMode.clamp,
-        ),
-    );
-    final picture = recorder.endRecording();
-    final out = picture.toImageSync(wide.toInt(), tall.toInt());
-    picture.dispose();
     return out;
   }
 }

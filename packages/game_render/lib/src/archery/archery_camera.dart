@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui';
 
 /// A place on the range: metres to the right, toward the target, and up.
@@ -63,6 +64,22 @@ final class ArcheryCamera {
       middle.dx + right / far * _scale,
       middle.dy - up / far * _scale,
     );
+  }
+
+  /// The same as [show] for many at once: three numbers for each of [spots],
+  /// and two for each of [places].
+  void showAll(Float32List spots, Float32List places) {
+    final (x0, y0, z0) = at;
+    for (var n = 0, k = 0; n < places.length; n += 2, k += 3) {
+      final x = spots[k] - x0;
+      final y = spots[k + 1] - y0;
+      final z = spots[k + 2] - z0;
+      final ahead = y * _cosTurn + x * _sinTurn;
+      final deep = ahead * _cosTilt + z * _sinTilt;
+      final much = _scale / (deep > nearest ? deep : nearest);
+      places[n] = middle.dx + (x * _cosTurn - y * _sinTurn) * much;
+      places[n + 1] = middle.dy - (z * _cosTilt - ahead * _sinTilt) * much;
+    }
   }
 
   /// The camera that looks at [spot] from [at].

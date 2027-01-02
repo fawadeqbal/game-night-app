@@ -2,10 +2,11 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_render/src/archery/archery_camera.dart';
 import 'package:gn_game_render/src/archery/archery_pictures.dart';
+import 'package:gn_game_render/src/archery/archery_still.dart';
 import 'package:gn_game_render/src/archery/arrow_paint.dart';
+import 'package:gn_game_render/src/archery/sight_paint.dart';
 import 'package:gn_game_render/src/archery/target_paint.dart';
 
 /// An arrow that stays in the target: where it went in from the middle of the
@@ -55,6 +56,7 @@ final class BowPose {
     this.size = 1,
     this.slip = Offset.zero,
     this.lean = 0,
+    this.seen = 1,
   });
 
   /// 0 to 1.
@@ -65,6 +67,10 @@ final class BowPose {
   /// Away from its place, for a picture 1 high.
   final Offset slip;
   final double lean;
+
+  /// With both eyes open an archer sees the target through the bow. 1 hides
+  /// it, and less lets some of it through.
+  final double seen;
 }
 
 /// One moment on the range.
@@ -82,9 +88,14 @@ final class ArcheryScene {
     this.soft = 0,
     this.stuck = const [],
     this.flying,
+    this.loose,
     this.bow,
+    this.aim = Offset.zero,
+    this.drift,
     this.isAiming = false,
     this.tired = 0,
+    this.zoom = 1,
+    this.isStill = false,
   });
 
   final double distance;
@@ -105,16 +116,42 @@ final class ArcheryScene {
   final double soft;
 
   final List<StuckArrow> stuck;
+
+  /// The one that has just come and still trembles.
+  final StuckArrow? loose;
   final ArrowPose? flying;
 
   /// Null when it isn't in the picture.
   final BowPose? bow;
+
+  /// Where the sight is, to the right and up from straight ahead, in
+  /// millionths of the distance.
+  final Offset aim;
+
+  /// How far the wind takes the arrow from there, where the sight shows it.
+  final Offset? drift;
 
   /// The point of the sight is lit, with how far the string is drawn.
   final bool isAiming;
 
   /// How long it has been held too long, 0 to 1.
   final double tired;
+
+  /// How much larger the whole picture is than the eye sees it.
+  final double zoom;
+
+  /// The eye stays where it is, so the range behind everything can be kept.
+  final bool isStill;
+
+  /// Whether [other] has the same range, target and arrows from the same eye.
+  bool hasStillOf(ArcheryScene other) =>
+      identical(stuck, other.stuck) &&
+      at == other.at &&
+      turn == other.turn &&
+      tilt == other.tilt &&
+      view == other.view &&
+      soft == other.soft &&
+      distance == other.distance;
 }
 
 /// Draws an [ArcheryScene] over the whole of its box. [middle] is the place in
@@ -133,33 +170,41 @@ abstract final class ArcheryPaint {
     return 2 * math.atan(tall * most);
   }
 
+  /// The eye of [scene] in a box of [size].
+  static ArcheryCamera cameraOf(Size size, ArcheryScene scene, double middle) =>
+      ArcheryCamera(
+        at: scene.at,
+        frame: Offset.zero & size,
+        middle: Offset(size.width / 2, size.height * middle),
+        view: viewFor(size, scene.view),
+        turn: scene.turn,
+        tilt: scene.tilt,
+      );
+
   static void paint(
     Canvas canvas,
     Size size,
     ArcheryScene scene,
     ArcheryPictures pictures, {
     double middle = .46,
+    ArcheryStill? still,
   }) {
-    final frame = Offset.zero & size;
-    final camera = ArcheryCamera(
-      at: scene.at,
-      frame: frame,
-      middle: Offset(size.width / 2, size.height * middle),
-      view: viewFor(size, scene.view),
-      turn: scene.turn,
-      tilt: scene.tilt,
-    );
+    final camera = cameraOf(size, scene, middle);
     canvas
       ..save()
-      ..clipRect(frame);
-    if (scene.roll != 0) {
+      ..clipRect(camera.frame);
+    if (scene.roll != 0 || scene.zoom != 1) {
       canvas
         ..translate(camera.middle.dx, camera.middle.dy)
         ..rotate(scene.roll)
+        ..scale(scene.zoom)
         ..translate(-camera.middle.dx, -camera.middle.dy);
     }
-    _paintRange(canvas, camera, scene, pictures);
-    TargetPaint.paint(canvas, camera, pictures.target, scene.distance);
+    if (scene.isStill && still != null) {
+      still.paint(canvas, size, scene, pictures, middle);
+    } else {
+      paintBehind(canvas, camera, scene, pictures);
+    }
     TargetPaint.paintFlag(
       canvas,
       camera,
@@ -167,28 +212,50 @@ abstract final class ArcheryPaint {
       scene.wind,
       scene.time,
     );
-    final poses = [for (final one in scene.stuck) one.poseAt(scene.distance)]
-      ..sort((a, b) => b.tail.$2.compareTo(a.tail.$2));
-    for (final pose in poses) {
-      ArrowPaint.paintShadow(
-        canvas,
-        camera,
-        pose,
-        scene.distance,
-        StuckArrow.shown,
-      );
-    }
-    for (final pose in poses) {
-      ArrowPaint.paint(canvas, camera, pose, shown: StuckArrow.shown);
+    if (scene.loose?.poseAt(scene.distance) case final loose?) {
+      _paintStuck(canvas, camera, [loose], scene.distance);
     }
     if (scene.flying case final flying?) {
       ArrowPaint.paint(canvas, camera, flying);
     }
-    canvas.restore();
+    final sight =
+        camera.middle +
+        Offset(scene.aim.dx, -scene.aim.dy) * (camera.scale / 1000000);
     if (scene.bow case final bow?) {
-      _paintBow(canvas, size, camera.middle, bow, pictures);
+      SightPaint.paintBow(canvas, size, sight, bow, pictures);
     }
-    if (scene.isAiming) _paintSight(canvas, size, camera.middle, scene);
+    if (scene.isAiming) {
+      SightPaint.paint(canvas, size, sight, scene, camera.scale);
+    }
+    canvas.restore();
+  }
+
+  /// The range with the target and the arrows in it.
+  static void paintBehind(
+    Canvas canvas,
+    ArcheryCamera camera,
+    ArcheryScene scene,
+    ArcheryPictures pictures,
+  ) {
+    _paintRange(canvas, camera, scene, pictures);
+    TargetPaint.paint(canvas, camera, pictures.target, scene.distance);
+    final poses = [for (final one in scene.stuck) one.poseAt(scene.distance)]
+      ..sort((a, b) => b.tail.$2.compareTo(a.tail.$2));
+    _paintStuck(canvas, camera, poses, scene.distance);
+  }
+
+  static void _paintStuck(
+    Canvas canvas,
+    ArcheryCamera camera,
+    List<ArrowPose> poses,
+    double far,
+  ) {
+    for (final pose in poses) {
+      ArrowPaint.paintShadow(canvas, camera, pose, far, StuckArrow.shown);
+    }
+    for (final pose in poses) {
+      ArrowPaint.paint(canvas, camera, pose, shown: StuckArrow.shown);
+    }
   }
 
   static void _paintRange(
@@ -209,16 +276,17 @@ abstract final class ArcheryPaint {
       final gap = all[n + 1].along - all[n].along;
       next = ((along - all[n].along) / gap * 2.2 - 1.2).clamp(0.0, 1.0);
     }
+    // Close to the line a narrow view has a picture of its own.
+    final narrow = along < 1
+        ? (1 - (camera.view - .16) / .24).clamp(0.0, 1.0)
+        : 0.0;
+    if (narrow == 1) return pictures.far.paint(canvas, camera);
     if (scene.soft < 1) {
       all[n].paint(canvas, camera);
       if (next > 0) {
         all[n + 1].paint(canvas, camera, strength: next, isOver: true);
       }
-      // Close to the line a narrow view has a picture of its own.
-      final narrow = (1 - (camera.view - .12) / .24).clamp(0.0, 1.0);
-      if (along < 1 && narrow > 0) {
-        pictures.far.paint(canvas, camera, strength: narrow);
-      }
+      pictures.far.paint(canvas, camera, strength: narrow);
     }
     if (scene.soft > 0) {
       final soft = pictures.soft;
@@ -233,88 +301,4 @@ abstract final class ArcheryPaint {
       }
     }
   }
-
-  /// How high the whole box is for a thing one away, as the bow was pictured.
-  static const _high = 1.0634;
-
-  static void _paintBow(
-    Canvas canvas,
-    Size size,
-    Offset middle,
-    BowPose bow,
-    ArcheryPictures pictures,
-  ) {
-    final steps = pictures.bow.length - 1;
-    final pieces = bow.hasArrow
-        ? pictures.bow[(bow.pull * steps).round().clamp(0, steps)]
-        : pictures.bowGone;
-    final one = size.height / _high * bow.size;
-    final at = middle + bow.slip * size.height;
-    canvas
-      ..save()
-      ..translate(at.dx, at.dy)
-      ..rotate(bow.lean);
-    for (final (:image, at: place) in pieces) {
-      canvas.drawImageRect(
-        image,
-        Offset.zero & Size(image.width.toDouble(), image.height.toDouble()),
-        Rect.fromLTRB(
-          place.left * one,
-          place.top * one,
-          place.right * one,
-          place.bottom * one,
-        ),
-        Paint()..filterQuality = FilterQuality.medium,
-      );
-    }
-    canvas.restore();
-  }
-
-  static void _paintSight(
-    Canvas canvas,
-    Size size,
-    Offset middle,
-    ArcheryScene scene,
-  ) {
-    final point = math.max(2.2, size.shortestSide * .0062);
-    final pull = scene.bow?.pull ?? 0;
-    final ring = Rect.fromCircle(
-      center: middle,
-      radius: _ringWide * size.height / _high * (scene.bow?.size ?? 1),
-    );
-    final line = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = math.max(2.4, size.shortestSide * .0075);
-    // It closes while the string comes, and opens again as the arms tire.
-    final much = pull < 1 ? pull : 1 - scene.tired;
-    canvas
-      ..drawArc(
-        ring,
-        -math.pi / 2,
-        2 * math.pi * much,
-        false,
-        line
-          ..color = pull < 1
-              ? ArcheryColors.ringEdge
-              : Color.lerp(
-                  ArcheryColors.ready,
-                  ArcheryColors.point,
-                  scene.tired,
-                )!,
-      )
-      ..drawCircle(
-        middle,
-        point * 2.6,
-        Paint()
-          ..shader = Gradient.radial(middle, point * 2.6, [
-            ArcheryColors.point.withValues(alpha: .45),
-            ArcheryColors.point.withValues(alpha: 0),
-          ]),
-      )
-      ..drawCircle(middle, point, Paint()..color = ArcheryColors.point);
-  }
-
-  /// The ring of the sight, half as wide as it is, for a thing one away.
-  static const _ringWide = .0262;
 }

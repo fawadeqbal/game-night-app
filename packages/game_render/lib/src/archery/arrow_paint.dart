@@ -312,17 +312,20 @@ abstract final class ArrowPaint {
     final a = camera.show(thrown(tip));
     final b = camera.show(thrown(arrow.tail));
     final wide = math.max(_wide(camera, tip, _thick * 2), .8);
-    canvas.drawLine(
-      a,
-      b,
-      Paint()
-        ..shader = Gradient.linear(a, b, [
-          ArcheryColors.shadow.withValues(alpha: .55),
-          ArcheryColors.shadow.withValues(alpha: .16),
-        ])
-        ..strokeWidth = wide
-        ..strokeCap = StrokeCap.round
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, wide * .35),
-    );
+    // A wide faint line with a narrow one on it: soft without a blur, which
+    // is slow on a phone.
+    for (final (much, dark) in const [(1.7, .22), (.9, .38)]) {
+      canvas.drawLine(
+        a,
+        b,
+        Paint()
+          ..shader = Gradient.linear(a, b, [
+            ArcheryColors.shadow.withValues(alpha: dark),
+            ArcheryColors.shadow.withValues(alpha: dark * .28),
+          ])
+          ..strokeWidth = wide * much
+          ..strokeCap = StrokeCap.round,
+      );
+    }
   }
 }

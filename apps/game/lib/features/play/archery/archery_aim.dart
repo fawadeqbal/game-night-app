@@ -25,16 +25,16 @@ final class ArcheryAim {
     final seed = air.seed;
     final across = (seed % 1999) / 999 - 1;
     final down = (seed ~/ 1999 % 1999) / 1998;
-    return ArcheryAim(across * radius * .9, -(.55 + .6 * down) * radius);
+    return ArcheryAim(across * radius * .35, -(.2 + .25 * down) * radius);
   }
 
   final double x;
   final double y;
   final double pull;
 
-  /// Moved by a finger, and never so far that the target is out of sight.
+  /// Moved by a finger, and never so far that the sight leaves the range.
   ArcheryAim moved(double dx, double dy, ArcheryTarget target) {
-    final most = (target.radius * 2600000 / target.distance).clamp(
+    final most = (target.radius * 1250000 / target.distance).clamp(
       0.0,
       ArcheryShot.widest.toDouble(),
     );
@@ -47,12 +47,19 @@ final class ArcheryAim {
 
   ArcheryAim drawn(double pull) => ArcheryAim(x, y, pull);
 
+  /// The string only goes from full draw.
   ArcheryShot shotAt(int held) => ArcheryShot(
     x: x.round(),
     y: y.round(),
     held: held.clamp(0, ArcherySway.longest),
-    pull: (pull * 1000).round().clamp(0, 1000),
   );
+
+  @override
+  bool operator ==(Object other) =>
+      other is ArcheryAim && other.x == x && other.y == y && other.pull == pull;
+
+  @override
+  int get hashCode => Object.hash(x, y, pull);
 
   /// As phones tell each other about it.
   Map<String, Object?> write(int seat) => {

@@ -1,10 +1,18 @@
 /// How an archer's hands move while the string is held, in millionths of the
 /// distance. The same [seed] and time give the same on every phone and on the
 /// server, so only whole numbers and plain sums are in it.
+///
+/// Shots from before 1.21 had livelier hands. They keep them, so that saved
+/// games stay as they were: [ArcheryShot.hands] says which.
 final class ArcherySway {
-  const ArcherySway(this.seed);
+  const ArcherySway(this.seed) : much = null;
+
+  /// Hands that are calm enough to aim with at every distance: they move by
+  /// [much], a share of the target's rings in millionths of the distance.
+  const ArcherySway.calm(this.seed, double this.much);
 
   final int seed;
+  final double? much;
 
   /// The bow is at full draw after this many milliseconds, and the arms begin
   /// to tire after [steady]. After [longest] the string has to go.
@@ -12,14 +20,23 @@ final class ArcherySway {
   static const steady = 3600;
   static const longest = 9000;
 
+  /// Calm hands begin to tire after this.
+  static const rested = 4500;
+
   /// Where the ring moves to, [ms] after the draw began.
   (int, int) at(int ms) {
     final much = _reach(ms);
     return (_along(0, ms, much), _along(1, ms, much));
   }
 
-  /// Large while drawing, then calm, then larger all the time.
-  static double _reach(int ms) {
+  /// Large while drawing, then calm, then larger all the time. Calm hands
+  /// begin with none at all, so the sight doesn't jump when the string moves.
+  double _reach(int ms) {
+    if (much case final most?) {
+      if (ms < full) return most * (ms / full);
+      if (ms < rested) return most;
+      return most * (1 + (ms - rested) / (longest - rested));
+    }
     if (ms < full) return 2600 - 1300 * (ms / full);
     if (ms < steady) return 1300;
     return 1300 + 3200 * ((ms - steady) / (longest - steady));

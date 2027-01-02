@@ -12,6 +12,7 @@ final class ArcheryShot {
     required this.y,
     required this.held,
     this.pull = 1000,
+    this.hands = calm,
   });
 
   /// Where the ring is without the sway, from the middle of the face, in
@@ -25,6 +26,11 @@ final class ArcheryShot {
   /// How far the string is drawn, in thousandths.
   final int pull;
 
+  /// How its archer's hands move: [calm], or [lively] as before 1.21.
+  final int hands;
+  static const lively = 1;
+  static const calm = 2;
+
   static const widest = 60000;
 
   /// Less than this lets the string down again.
@@ -36,7 +42,20 @@ final class ArcheryShot {
       held >= 0 &&
       held <= ArcherySway.longest &&
       pull >= leastPull &&
-      pull <= 1000;
+      pull <= 1000 &&
+      (hands == lively || hands == calm);
+
+  /// How far the hands move the sight with this shot at [target].
+  (int, int) swayAt(ArcheryTarget target, int seed) =>
+      swayOf(target, seed, hands: hands).at(held);
+
+  static ArcherySway swayOf(
+    ArcheryTarget target,
+    int seed, {
+    int hands = calm,
+  }) => hands == lively
+      ? ArcherySway(seed)
+      : ArcherySway.calm(seed, target.ring * 1000000 * .65 / target.distance);
 }
 
 /// The air between the archer and the target, in tenths of metres a second.
@@ -59,7 +78,7 @@ final class ArcheryFlight {
     required ArcheryWind wind,
     required int seed,
   }) {
-    final (swayX, swayY) = ArcherySway(seed).at(shot.held);
+    final (swayX, swayY) = shot.swayAt(target, seed);
     final far = target.distance;
     final slopeX = (shot.x + swayX) / 1000000;
     final slopeZ =

@@ -14,9 +14,9 @@ final class ArcheryBrain {
 
   /// How far off it mostly is, in rings.
   double get _off => switch (level) {
-    BotLevel.easy => 4.2,
-    BotLevel.medium => 2.5,
-    BotLevel.hard => 1.1,
+    BotLevel.easy => 3.8,
+    BotLevel.medium => 2.0,
+    BotLevel.hard => .8,
   };
 
   ArcheryShot choose(ArcheryState state) {

@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/animation.dart';
 import 'package:game_night/features/play/archery/archery_aim.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
@@ -22,9 +20,7 @@ final class ArcheryShow {
     );
     final shot = event.shot;
     final flight = event.flight;
-    final sway = shot == null
-        ? (0, 0)
-        : ArcherySway(event.air.seed).at(shot.held);
+    final sway = shot?.swayAt(event.target, event.air.seed) ?? (0, 0);
     return ArcheryShow._(
       event: event,
       seat: seat,
@@ -121,35 +117,35 @@ final class ArcheryShow {
     );
   }
 
-  ArcheryScene at(double seconds, Size size, {required double time}) {
+  /// [near] is how far the eye has come to the target before the arrow goes.
+  ArcheryScene at(
+    double seconds,
+    Size size, {
+    required double time,
+    required double near,
+  }) {
     final film = this.film;
     if (film == null) {
-      return stand.aiming(x: 0, y: 0, pull: 0, time: time);
+      return stand.aiming(x: 0, y: 0, pull: 0, time: time, near: near);
     }
     if (seconds >= lead) {
       return film.at(seconds - lead, size, time: time);
     }
-    // As a person does it: up, back, and onto the middle.
+    // As a person does it: onto the middle while the string comes back.
     final t = seconds / lead;
-    final pull = math.min(1, t / .5).toDouble();
+    final pull = ((t - .35) / .4).clamp(0.0, 1.0);
     final rest = ArcheryAim.restOf(event.air, event.target);
-    final near = const Interval(
-      .15,
-      1,
-      curve: Curves.easeOutCubic,
+    final found = const Interval(
+      .1,
+      .9,
+      curve: Curves.easeInOutCubic,
     ).transform(t);
-    final wander = (1 - near) * .4;
     return stand.aiming(
-      x:
-          rest.x * (1 - near) +
-          film.fromX * near +
-          math.sin(t * 9) * wander * 900,
-      y:
-          rest.y * (1 - near) +
-          film.fromY * near +
-          math.cos(t * 7) * wander * 900,
+      x: rest.x + (film.fromX - rest.x) * found,
+      y: rest.y + (film.fromY - rest.y) * found,
       pull: pull * film.fromPull,
       time: time,
+      near: near,
     );
   }
 }

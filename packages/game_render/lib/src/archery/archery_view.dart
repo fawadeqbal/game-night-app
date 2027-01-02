@@ -2,10 +2,11 @@ import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_render/src/archery/archery_pictures.dart';
 import 'package:gn_game_render/src/archery/archery_scene.dart';
+import 'package:gn_game_render/src/archery/archery_still.dart';
 
 /// The range over the whole of its box. It draws again whenever [scene]
 /// changes, and nothing else does.
-class ArcheryView extends StatelessWidget {
+class ArcheryView extends StatefulWidget {
   const ArcheryView({
     required this.pictures,
     required this.scene,
@@ -21,20 +22,46 @@ class ArcheryView extends StatelessWidget {
   final double middle;
 
   @override
+  State<ArcheryView> createState() => _ArcheryViewState();
+}
+
+class _ArcheryViewState extends State<ArcheryView> {
+  final _still = ArcheryStill();
+
+  @override
+  void didUpdateWidget(ArcheryView old) {
+    super.didUpdateWidget(old);
+    if (old.pictures != widget.pictures) _still.startOver();
+  }
+
+  @override
+  void dispose() {
+    _still.letGo();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => RepaintBoundary(
     child: CustomPaint(
       size: Size.infinite,
-      painter: _RangePainter(pictures, scene, middle),
+      painter: _RangePainter(
+        widget.pictures,
+        widget.scene,
+        widget.middle,
+        _still,
+      ),
     ),
   );
 }
 
 class _RangePainter extends CustomPainter {
-  _RangePainter(this.pictures, this.scene, this.middle) : super(repaint: scene);
+  _RangePainter(this.pictures, this.scene, this.middle, this.still)
+    : super(repaint: scene);
 
   final ArcheryPictures? pictures;
   final ValueNotifier<ArcheryScene?> scene;
   final double middle;
+  final ArcheryStill still;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -44,7 +71,8 @@ class _RangePainter extends CustomPainter {
       canvas.drawRect(Offset.zero & size, Paint()..color = ArcheryColors.veil);
       return;
     }
-    ArcheryPaint.paint(canvas, size, now, all, middle: middle);
+    still.warm(canvas, all);
+    ArcheryPaint.paint(canvas, size, now, all, middle: middle, still: still);
   }
 
   @override
