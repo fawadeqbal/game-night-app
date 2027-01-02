@@ -51,7 +51,6 @@ final class ArcheryStand {
     required double time,
     double near = 1,
     double tired = 0,
-    Offset? drift,
   }) {
     final close = _ease(near);
     final drawn = _ease(pull);
@@ -67,7 +66,6 @@ final class ArcheryStand {
       zoom: 1 + closer * drawn,
       stuck: stuck,
       aim: Offset(x, y) * close,
-      drift: near >= 1 ? drift : null,
       bow: BowPose(
         pull: pull,
         size: _mix(.94, 1.04, close),

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_night/features/play/archery/archery_board_area.dart';
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/gn_game_engines.dart';
 import 'package:gn_game_render/gn_game_render.dart';
@@ -93,14 +94,13 @@ RoomSnapshot archeryAfter(
 ArcheryScene sceneOn(WidgetTester tester) =>
     tester.widget<ArcheryView>(find.byType(ArcheryView)).scene.value!;
 
-/// A finger that pulls the bar [far], and by itself all the way down.
-Future<TestGesture> drawBow(WidgetTester tester, {double far = 240}) async {
+/// A finger on the range that pulls down by [far], and by itself all the way.
+Future<TestGesture> drawBow(WidgetTester tester, {double far = 130}) async {
   final gesture = await tester.startGesture(
-    tester.getTopLeft(find.byType(ArcheryDrawBar)) +
-        const Offset(ArcheryDrawBar.touch / 2, 24),
+    tester.getCenter(find.byType(ArcheryBoardArea)),
   );
-  for (var i = 0; i < 12; i++) {
-    await gesture.moveBy(Offset(0, far / 12));
+  for (var i = 0; i < 10; i++) {
+    await gesture.moveBy(Offset(0, far / 10));
     await tester.pump(const Duration(milliseconds: 90));
   }
   return gesture;
