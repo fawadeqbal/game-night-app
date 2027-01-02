@@ -8,9 +8,25 @@ import 'package:flutter/services.dart';
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_render/src/archery/range_plate.dart';
 
-/// The bow at one moment, in pieces, each with its place round the ring of the
+/// A piece of the bow at one moment, with its place round the ring of the
 /// sight for a thing one away.
-typedef BowPicture = List<({Image image, Rect at})>;
+final class BowPiece {
+  BowPiece(this.image, this.at)
+    : paint = Paint()
+        ..shader = ImageShader(
+          image,
+          TileMode.decal,
+          TileMode.decal,
+          Matrix4.identity().storage,
+          filterQuality: FilterQuality.medium,
+        );
+
+  final Image image;
+  final Rect at;
+  final Paint paint;
+}
+
+typedef BowPicture = List<BowPiece>;
 
 /// Everything that the range is drawn from. `tools/art/archery` makes it.
 final class ArcheryPictures {
@@ -106,19 +122,19 @@ final class ArcheryPictures {
         Map<String, Object?> one, [
         String look = '',
       ]) async => RangePlate(
-            image: await picture('${one['name']}$look'),
-            along: (one['along']! as num).toDouble(),
-            view: (one['view']! as num) * math.pi / 180,
-            nearness: _nearness(near, i * places, places),
-          );
-      Future<({Image image, Rect at})> piece(Map<String, Object?> one) async {
+        image: await picture('${one['name']}$look'),
+        along: (one['along']! as num).toDouble(),
+        view: (one['view']! as num) * math.pi / 180,
+        nearness: _nearness(near, i * places, places),
+      );
+      Future<BowPiece> piece(Map<String, Object?> one) async {
         final at = [
           for (final side in one['at']! as List<Object?>)
             (side! as num).toDouble(),
         ];
-        return (
-          image: await picture(one['name']! as String),
-          at: Rect.fromLTRB(at[0], at[1], at[2], at[3]),
+        return BowPiece(
+          await picture(one['name']! as String),
+          Rect.fromLTRB(at[0], at[1], at[2], at[3]),
         );
       }
 

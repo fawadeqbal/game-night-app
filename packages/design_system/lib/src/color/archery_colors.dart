@@ -32,6 +32,7 @@ abstract final class ArcheryColors {
     Color(0xFFD8202C),
     Color(0xFFFFCB1F),
   ];
+  static const straw = Color(0xFFEBD596);
   static const stand = Color(0xFFB98F55);
 
   /// The arrow that shows the wind, from weak to strong.

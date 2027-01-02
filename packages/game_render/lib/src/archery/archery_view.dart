@@ -28,6 +28,15 @@ class ArcheryView extends StatefulWidget {
 class _ArcheryViewState extends State<ArcheryView> {
   final _still = ArcheryStill();
 
+  /// A phone may drop what was drawn beforehand while the app is away.
+  late final _away = AppLifecycleListener(onShow: _still.letGo);
+
+  @override
+  void initState() {
+    super.initState();
+    _away;
+  }
+
   @override
   void didUpdateWidget(ArcheryView old) {
     super.didUpdateWidget(old);
@@ -36,6 +45,7 @@ class _ArcheryViewState extends State<ArcheryView> {
 
   @override
   void dispose() {
+    _away.dispose();
     _still.letGo();
     super.dispose();
   }
@@ -49,19 +59,21 @@ class _ArcheryViewState extends State<ArcheryView> {
         widget.scene,
         widget.middle,
         _still,
+        MediaQuery.devicePixelRatioOf(context),
       ),
     ),
   );
 }
 
 class _RangePainter extends CustomPainter {
-  _RangePainter(this.pictures, this.scene, this.middle, this.still)
+  _RangePainter(this.pictures, this.scene, this.middle, this.still, this.sharp)
     : super(repaint: scene);
 
   final ArcheryPictures? pictures;
   final ValueNotifier<ArcheryScene?> scene;
   final double middle;
   final ArcheryStill still;
+  final double sharp;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -72,7 +84,15 @@ class _RangePainter extends CustomPainter {
       return;
     }
     still.warm(canvas, all);
-    ArcheryPaint.paint(canvas, size, now, all, middle: middle, still: still);
+    ArcheryPaint.paint(
+      canvas,
+      size,
+      now,
+      all,
+      middle: middle,
+      still: still,
+      sharp: sharp,
+    );
   }
 
   @override

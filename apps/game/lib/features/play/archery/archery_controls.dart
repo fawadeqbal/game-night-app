@@ -94,7 +94,7 @@ class ArcheryControls extends StatelessWidget {
         ),
         Positioned(
           right: _toEdge,
-          top: _top,
+          top: _top - ArcheryDrawBar.spare,
           bottom: 0,
           child: Semantics(
             label: words.arcDrawBar,

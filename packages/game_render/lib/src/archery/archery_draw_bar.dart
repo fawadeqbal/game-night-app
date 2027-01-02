@@ -39,6 +39,10 @@ class ArcheryDrawBar extends StatefulWidget {
   /// What a finger can touch of it.
   static const double touch = 72;
 
+  /// As far over the bar as this, a finger still has the knob: it starts at the
+  /// very top, and beside it a finger would move the sight.
+  static const double spare = 28;
+
   @override
   State<ArcheryDrawBar> createState() => _ArcheryDrawBarState();
 }
@@ -68,7 +72,7 @@ class _ArcheryDrawBarState extends State<ArcheryDrawBar> {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final way = box.maxHeight - _knob;
+      final way = box.maxHeight - ArcheryDrawBar.spare - _knob;
       final reach = math.min(way, _longest);
       final isPulling = _finger != null && _isMine;
       return Listener(
@@ -87,8 +91,9 @@ class _ArcheryDrawBarState extends State<ArcheryDrawBar> {
         },
         onPointerUp: _end,
         onPointerCancel: _end,
-        child: SizedBox(
+        child: Container(
           width: ArcheryDrawBar.touch,
+          padding: const EdgeInsets.only(top: ArcheryDrawBar.spare),
           child: Center(
             child: Opacity(
               opacity: _isMine ? 1 : .55,

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:gn_design_system/gn_design_system.dart';
@@ -23,27 +24,49 @@ abstract final class SightPaint {
         : pictures.bowGone;
     final one = size.height / _high * bow.size;
     final at = middle + bow.slip * size.height;
-    final paint = Paint()
-      ..filterQuality = FilterQuality.medium
-      ..color = Color.from(alpha: bow.seen, red: 0, green: 0, blue: 0);
     canvas
       ..save()
       ..translate(at.dx, at.dy)
-      ..rotate(bow.lean);
-    for (final (:image, at: place) in pieces) {
-      canvas.drawImageRect(
-        image,
-        Offset.zero & Size(image.width.toDouble(), image.height.toDouble()),
-        Rect.fromLTRB(
-          place.left * one,
-          place.top * one,
-          place.right * one,
-          place.bottom * one,
-        ),
-        paint,
-      );
+      ..rotate(bow.lean)
+      ..scale(one);
+    for (final piece in pieces) {
+      _paintPiece(canvas, piece, bow.seen);
     }
     canvas.restore();
+  }
+
+  /// From here down, under the ring for a thing one away, the bow hides what is
+  /// behind it again: nobody looks through hands.
+  static const _solidFrom = .06;
+  static const _solid = .15;
+
+  static void _paintPiece(Canvas canvas, BowPiece piece, double seen) {
+    final BowPiece(:image, at: place) = piece;
+    final levels = [
+      place.top,
+      for (final y in const [_solidFrom, (_solidFrom + _solid) / 2, _solid])
+        if (y > place.top && y < place.bottom) y,
+      place.bottom,
+    ];
+    final places = Float32List(levels.length * 4);
+    final inPicture = Float32List(levels.length * 4);
+    final colors = Int32List(levels.length * 2);
+    for (final (n, y) in levels.indexed) {
+      final deep = (y - place.top) / place.height * image.height;
+      places.setAll(n * 4, [place.left, y, place.right, y]);
+      inPicture.setAll(n * 4, [0, deep, image.width.toDouble(), deep]);
+      final solid = ((y - _solidFrom) / (_solid - _solidFrom)).clamp(0.0, 1.0);
+      final much = seen + (1 - seen) * solid;
+      colors.fillRange(n * 2, n * 2 + 2, (much * 255).round() << 24 | 0xFFFFFF);
+    }
+    final vertices = Vertices.raw(
+      VertexMode.triangleStrip,
+      places,
+      textureCoordinates: inPicture,
+      colors: colors,
+    );
+    canvas.drawVertices(vertices, BlendMode.srcIn, piece.paint);
+    vertices.dispose();
   }
 
   static void paint(

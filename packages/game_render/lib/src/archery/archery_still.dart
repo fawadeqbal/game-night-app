@@ -4,10 +4,12 @@ import 'package:gn_game_render/src/archery/archery_pictures.dart';
 import 'package:gn_game_render/src/archery/archery_scene.dart';
 
 /// Keeps the range, the target and the arrows in it for as long as the eye
-/// stays where it is. Only what moves in front of them is then worked out for
-/// every picture.
+/// stays where it is, soon as one flat image. Only what moves in front of them
+/// is then drawn for every picture.
 final class ArcheryStill {
   Picture? _kept;
+  Image? _image;
+  int _times = 0;
   ArcheryScene? _of;
   ArcheryPictures? _from;
   Size _size = Size.zero;
@@ -37,8 +39,9 @@ final class ArcheryStill {
     Size size,
     ArcheryScene scene,
     ArcheryPictures pictures,
-    double middle,
-  ) {
+    double middle, {
+    double sharp = 1,
+  }) {
     final isSame =
         _of != null &&
         scene.hasStillOf(_of!) &&
@@ -60,7 +63,39 @@ final class ArcheryStill {
       _size = size;
       _middle = middle;
     }
-    canvas.drawPicture(_kept!);
+    final kept = _kept;
+    if (kept != null && ++_times >= _enough) {
+      _kept = null;
+      _image = _flat(kept, size, sharp);
+      kept.dispose();
+    }
+    if (_image case final image?) {
+      canvas.drawImageRect(
+        image,
+        Offset.zero & Size(image.width.toDouble(), image.height.toDouble()),
+        Offset.zero & size,
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+    } else {
+      canvas.drawPicture(_kept!);
+    }
+  }
+
+  /// An eye that only rests for a moment isn't worth an image.
+  static const _enough = 4;
+
+  /// [sharp] is how many dots of the screen there are to a pixel.
+  static Image _flat(Picture kept, Size size, double sharp) {
+    final wide = (size.width * sharp).ceil();
+    final high = (size.height * sharp).ceil();
+    final recorder = PictureRecorder();
+    Canvas(recorder)
+      ..scale(wide / size.width, high / size.height)
+      ..drawPicture(kept);
+    final picture = recorder.endRecording();
+    final image = picture.toImageSync(wide, high);
+    picture.dispose();
+    return image;
   }
 
   /// The next pictures are new to the screen.
@@ -72,6 +107,9 @@ final class ArcheryStill {
   void letGo() {
     _kept?.dispose();
     _kept = null;
+    _image?.dispose();
+    _image = null;
+    _times = 0;
     _of = null;
   }
 }

@@ -206,8 +206,9 @@ final class ArcheryFilm {
     );
     final (goalTurn, goalTilt) = ArcheryCamera.toward(eye, goal);
     final found = _ease(u, .02, .42);
-    final knock = inside
-        ? math.exp(-since * 9) * math.sin(since * 70) * (since > 0 ? 1 : 0)
+    // By a third of a second there is less than a dot of it left.
+    final knock = inside && since > 0 && since < .35
+        ? math.exp(-since * 9) * math.sin(since * 70)
         : 0.0;
     final pull = fromPull.clamp(0.0, 1.0);
     final startView = stand.closeView;
@@ -231,6 +232,7 @@ final class ArcheryFilm {
       soft: _ease(u, .8, 1),
       stuck: stand.stuck,
       loose: done,
+      since: since,
       aim: Offset(fromX, fromY),
       flying: done != null || (since > 0 && !inside && flight.x != null)
           ? null

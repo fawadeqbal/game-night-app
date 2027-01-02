@@ -328,4 +328,38 @@ abstract final class ArrowPaint {
       );
     }
   }
+
+  /// Bits of straw that jump out where an arrow went in, [since] seconds after.
+  static void paintBits(
+    Canvas canvas,
+    ArcheryCamera camera,
+    ArrowPose arrow,
+    double shown,
+    double since,
+  ) {
+    const gone = .55;
+    if (since <= 0 || since >= gone) return;
+    final from = _plus(arrow.tail, arrow.way, shown);
+    final paint = Paint()
+      ..strokeCap = StrokeCap.round
+      ..color = ArcheryColors.straw.withValues(alpha: (1 - since / gone) * .95);
+    for (var n = 0; n < 14; n++) {
+      // Everywhere round the arrow, and each at a speed of its own.
+      final angle = n * 2.4 + arrow.spin;
+      final quick = .35 + (n * 37 % 11) / 11 * .9;
+      final x = math.cos(angle) * quick * since;
+      final z = (math.sin(angle) * quick + .5) * since - 4.9 * since * since;
+      final at = _plus(from, (x, -quick * .5 * since, z));
+      final turn = angle + since * (9 + n);
+      final long = .006 + n % 4 * .003;
+      paint.strokeWidth = math.max(_wide(camera, at, .0016), .8);
+      canvas.drawLine(
+        camera.show(at),
+        camera.show(
+          _plus(at, (math.cos(turn) * long, 0, math.sin(turn) * long)),
+        ),
+        paint,
+      );
+    }
+  }
 }

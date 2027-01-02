@@ -89,6 +89,7 @@ final class ArcheryScene {
     this.stuck = const [],
     this.flying,
     this.loose,
+    this.since = 0,
     this.bow,
     this.aim = Offset.zero,
     this.drift,
@@ -119,6 +120,9 @@ final class ArcheryScene {
 
   /// The one that has just come and still trembles.
   final StuckArrow? loose;
+
+  /// Seconds since that went in.
+  final double since;
   final ArrowPose? flying;
 
   /// Null when it isn't in the picture.
@@ -188,6 +192,7 @@ abstract final class ArcheryPaint {
     ArcheryPictures pictures, {
     double middle = .46,
     ArcheryStill? still,
+    double sharp = 1,
   }) {
     final camera = cameraOf(size, scene, middle);
     canvas
@@ -200,8 +205,9 @@ abstract final class ArcheryPaint {
         ..scale(scene.zoom)
         ..translate(-camera.middle.dx, -camera.middle.dy);
     }
-    if (scene.isStill && still != null) {
-      still.paint(canvas, size, scene, pictures, middle);
+    // A flat image ends at the box, so it can't be turned.
+    if (scene.isStill && scene.roll == 0 && still != null) {
+      still.paint(canvas, size, scene, pictures, middle, sharp: sharp);
     } else {
       paintBehind(canvas, camera, scene, pictures);
     }
@@ -214,6 +220,13 @@ abstract final class ArcheryPaint {
     );
     if (scene.loose?.poseAt(scene.distance) case final loose?) {
       _paintStuck(canvas, camera, [loose], scene.distance);
+      ArrowPaint.paintBits(
+        canvas,
+        camera,
+        loose,
+        StuckArrow.shown,
+        scene.since,
+      );
     }
     if (scene.flying case final flying?) {
       ArrowPaint.paint(canvas, camera, flying);
