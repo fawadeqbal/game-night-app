@@ -2919,7 +2919,7 @@
   "arcFliesHint": "دیکھیں کہاں لگتا ہے",
   "arcShoot": "تیر چلائیں",
   "arcMetres": "{n} میٹر",
-  "arcSpeed": "{n} m/s",
+  "arcSpeed": "⁦{n} m/s⁩",
   "arcNoWind": "ہوا نہیں",
   "arcWindLeft": "ہوا بائیں طرف، {n} میٹر فی سیکنڈ",
   "arcWindRight": "ہوا دائیں طرف، {n} میٹر فی سیکنڈ",

@@ -14,7 +14,6 @@ import '../../support/archery_hand.dart';
 import '../../support/fake_services.dart';
 import '../../support/looks.dart';
 import '../../support/pump_app.dart';
-import '../../support/samples.dart';
 
 void main() {
   setUpAll(loadFonts);
