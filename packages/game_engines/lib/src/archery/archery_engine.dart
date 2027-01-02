@@ -35,7 +35,7 @@ final class ArcheryEngine
 
   /// The strongest wind in tenths of metres a second. What is further away is
   /// moved much more by the same wind.
-  static int strongest({required bool isFar}) => isFar ? 32 : 50;
+  static int strongest({required bool isFar}) => isFar ? 18 : 30;
 
   /// New air for an arrow. Within a round the wind only changes a little from
   /// [before].

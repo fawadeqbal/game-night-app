@@ -148,7 +148,7 @@ void main() {
     // Within a round it only changes a little.
     for (final one in winds.values) {
       expect(one.reduce(max) - one.reduce(min), lessThanOrEqualTo(12));
-      expect(one.every((wind) => wind.abs() <= 50), isTrue);
+      expect(one.every((wind) => wind.abs() <= 30), isTrue);
     }
   });
 
@@ -196,8 +196,8 @@ void main() {
       final medium = mean(BotLevel.medium, isFar: isFar);
       final hard = mean(BotLevel.hard, isFar: isFar);
       expect(easy, inInclusiveRange(6, 7.6));
-      expect(medium, inInclusiveRange(7.6, 8.8));
-      expect(hard, inInclusiveRange(8.9, 9.7));
+      expect(medium, inInclusiveRange(8, 9.1));
+      expect(hard, inInclusiveRange(9.2, 9.95));
       expect(easy < medium && medium < hard, isTrue);
     }
   });

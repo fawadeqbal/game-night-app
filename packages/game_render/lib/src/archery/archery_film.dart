@@ -27,48 +27,64 @@ final class ArcheryStand {
   final double wind;
   final List<StuckArrow> stuck;
 
-  /// The view at full draw. The face takes a third of a phone's width.
+  /// The view while aiming. The face takes half of a phone's width and a bit.
   double get closeView =>
-      2 * math.atan(target.radius / (target.distance * .36) / .46);
+      2 * math.atan(target.radius / (target.distance * .256));
 
   /// Before that.
   double get openView => (closeView * 4.2).clamp(.40, .84);
 
+  /// So much larger everything gets while the string is drawn.
+  static const closer = .1;
+
+  /// How much the bow hides while aiming, 0 to 1.
+  static const seenThrough = .55;
+
   /// The range as the archer aims ([x], [y]) from the middle in millionths of
-  /// the distance, the sway in it, with the string drawn [pull] 0 to 1.
+  /// the distance, the sway in it, with the string drawn [pull] 0 to 1. The
+  /// eye stays on the target and the bow moves over it. [near] is how far the
+  /// eye has come from the whole range to the target.
   ArcheryScene aiming({
     required double x,
     required double y,
     required double pull,
     required double time,
+    double near = 1,
     double tired = 0,
+    Offset? drift,
   }) {
-    final close = _ease(pull, .1, 1);
-    final down = (ArcheryTarget.middle - ArcheryTarget.eye) / target.distance;
-    final raise = _ease(pull, 0, .35);
+    final close = _ease(near);
+    final drawn = _ease(pull);
     return ArcheryScene(
       distance: target.distance.toDouble(),
       wind: wind,
       time: time,
       at: const (0, 0, ArcheryTarget.eye),
-      turn: math.atan(x / 1000000),
-      tilt: math.atan(down + y / 1000000),
+      turn: 0,
+      tilt: _down,
       view: _mixView(openView, closeView, close),
-      soft: close * .55,
+      isStill: near >= 1,
+      zoom: 1 + closer * drawn,
       stuck: stuck,
+      aim: Offset(x, y) * close,
+      drift: near >= 1 ? drift : null,
       bow: BowPose(
         pull: pull,
-        size: _mix(.94, 1.12, close),
+        size: _mix(.94, 1.04, close),
         slip: Offset(
-          _mix(.02, 0, raise) + math.sin(time * 1.1) * .002,
-          _mix(.07, 0, raise) + math.sin(time * 1.7) * .003,
+          _mix(.02, 0, close) + math.sin(time * 1.1) * .0008,
+          _mix(.07, 0, close) + math.sin(time * 1.7) * .0012,
         ),
-        lean: _mix(.10, 0, raise),
+        lean: _mix(.10, 0, close),
+        seen: _mix(1, seenThrough, close),
       ),
-      isAiming: pull >= .35,
+      isAiming: near >= 1,
       tired: tired,
     );
   }
+
+  double get _down =>
+      math.atan((ArcheryTarget.middle - ArcheryTarget.eye) / target.distance);
 }
 
 /// An arrow from the string to the target, with the eye behind it.
@@ -162,7 +178,6 @@ final class ArcheryFilm {
     final gap = _mix(1.7, stop, _ease(u, .55, 1));
     final behind = math.max(0.0, math.min(tail.$2, end) + .74 - gap);
     final close = _ease(u, .5, 1);
-    final push = _ease(since, 0, look) * .14 * stop;
     final hitX = (flight.x ?? 0) / 10000;
     final hitZ = (flight.z ?? -6000) / 10000;
     final inside = flight.isStopped;
@@ -171,7 +186,7 @@ final class ArcheryFilm {
     final away = _ease(behind, 0, 3);
     final eye = (
       _mix(_mix(0, tail.$1 + .05, away), endX, close),
-      behind + push,
+      behind,
       // Arrows come down from high up on the long range. It stays with them.
       _mix(
         _mix(ArcheryTarget.eye, tail.$3 + .17, away),
@@ -181,9 +196,7 @@ final class ArcheryFilm {
     );
 
     // It looks where the archer looked, then past the arrow at the target.
-    final down = (ArcheryTarget.middle - ArcheryTarget.eye) / far;
-    final startTurn = math.atan(fromX / 1000000);
-    final startTilt = math.atan(down + fromY / 1000000);
+    final startTilt = stand._down;
     final goal = (
       inside ? _mix(head.$1 * .6, hitX * .3, close) : head.$1 * .5,
       far,
@@ -193,29 +206,34 @@ final class ArcheryFilm {
     );
     final (goalTurn, goalTilt) = ArcheryCamera.toward(eye, goal);
     final found = _ease(u, .02, .42);
-    final knock = inside
-        ? math.exp(-since * 9) * math.sin(since * 70) * (since > 0 ? 1 : 0)
+    // By a third of a second there is less than a dot of it left.
+    final knock = inside && since > 0 && since < .35
+        ? math.exp(-since * 9) * math.sin(since * 70)
         : 0.0;
     final pull = fromPull.clamp(0.0, 1.0);
-    final startView = stand.aiming(x: 0, y: 0, pull: pull, time: 0).view;
+    final startView = stand.closeView;
     final wobble = math.exp(-now * 7) * .022;
-    final soft = _mix(
-      _mix(.55 * pull, .18, _ease(u, 0, .3)),
-      .85,
-      _ease(u, .72, 1),
-    );
     final done = since > 0 ? stuckAt(since) : null;
     return ArcheryScene(
       distance: far,
       wind: stand.wind,
       time: time,
       at: eye,
-      turn: _mix(startTurn, goalTurn, found) + knock * .003,
-      tilt: _mix(startTilt, goalTilt, found) + knock * .006,
+      turn: _mix(0, goalTurn, found),
+      tilt: _mix(startTilt, goalTilt, found),
       view: _mixView(startView, endView, _ease(u, .03, .5)),
-      roll: knock * .003,
-      soft: soft,
-      stuck: [...stand.stuck, ?done],
+      // The blow goes through the eye, and then it comes a little closer.
+      roll: knock * .004,
+      zoom: since > 0
+          ? 1 + .11 * _ease(since, 0, look) + knock * .006
+          : _mix(1 + ArcheryStand.closer * _ease(pull), 1, _ease(u, .03, .4)),
+      isStill: since > 0,
+      // What is behind the target goes out of focus as it fills the view.
+      soft: _ease(u, .8, 1),
+      stuck: stand.stuck,
+      loose: done,
+      since: since,
+      aim: Offset(fromX, fromY),
       flying: done != null || (since > 0 && !inside && flight.x != null)
           ? null
           : (
@@ -233,7 +251,8 @@ final class ArcheryFilm {
           : BowPose(
               pull: pull,
               hasArrow: false,
-              size: _mix(1.12, 1.5, _ease(u, .04, .3)),
+              size: _mix(1.04, 1.5, _ease(u, .04, .3)),
+              seen: ArcheryStand.seenThrough,
               slip: Offset(
                 -.02 * _ease(u, 0, .1),
                 .95 * _ease(u, .05, .3) + math.sin(seconds * 130) * .004,

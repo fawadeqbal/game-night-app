@@ -33,6 +33,7 @@ final class ArcheryEvent {
         y: y.toInt(),
         held: held.toInt(),
         pull: (move['pull'] as num?)?.toInt() ?? 1000,
+        hands: (move['h'] as num?)?.toInt() ?? ArcheryShot.lively,
       ),
     _ => null,
   };
@@ -42,6 +43,7 @@ final class ArcheryEvent {
     'y': shot.y,
     't': shot.held,
     'pull': shot.pull,
+    if (shot.hands != ArcheryShot.lively) 'h': shot.hands,
   };
 
   final ArcheryShot? shot;

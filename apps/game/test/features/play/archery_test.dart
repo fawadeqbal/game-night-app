@@ -68,7 +68,7 @@ void main() {
     for (final look in Look.values) {
       testWidgets('your first arrow (${look.name})', (tester) async {
         await open(tester, archeryMatch(), look: look, hasPictures: true);
-        expect(hint(tester), 'Pull down to draw');
+        expect(hint(tester), 'Drag to aim');
         expect(find.text('15 m'), findsWidgets);
         await look.checkOwn('archery-start');
         await leave(tester);
@@ -87,29 +87,75 @@ void main() {
     }
   });
 
-  testWidgets('a pull draws, a finger aims, and the arrow goes when it lifts', (
+  testWidgets('a finger on the range aims, and the sight stays there', (
     tester,
   ) async {
     await open(tester, archeryMatch());
     final still = sceneOn(tester);
-    expect([still.bow!.pull, still.isAiming], [0, false]);
+    expect([still.bow!.pull, still.isAiming, still.isStill], [0, true, true]);
+    final range = tester.getCenter(find.byType(ArcheryBoardArea));
+    await tester.dragFrom(range, const Offset(60, -30));
+    await wait(tester, 200);
+    final moved = sceneOn(tester);
+    expect(moved.aim.dx, greaterThan(still.aim.dx));
+    expect(moved.aim.dy, greaterThan(still.aim.dy));
+    expect(moved.bow!.pull, 0);
+    expect([moved.at, moved.turn], [still.at, still.turn]);
 
-    final finger = await drawBow(tester);
+    await wait(tester, 2000);
+    expect(sceneOn(tester).aim, moved.aim);
+    expect(fakes.moves.seen, isEmpty);
+    await leave(tester);
+  });
+
+  testWidgets('the wheels move the sight a little', (tester) async {
+    await open(tester, archeryMatch());
+    final wheels = find.byType(CarromFineWheel);
+    Offset aim() => sceneOn(tester).aim;
+    final high = tester
+        .getCenter(wheels.at(0))
+        .dx
+        .compareTo(tester.getCenter(wheels.at(1)).dx);
+    expect(high, lessThan(0));
+
+    var before = aim();
+    await tester.dragFrom(tester.getCenter(wheels.at(0)), const Offset(0, -40));
+    await wait(tester, 100);
+    expect(aim().dx, before.dx);
+    expect(aim().dy, greaterThan(before.dy));
+
+    before = aim();
+    await tester.dragFrom(tester.getCenter(wheels.at(1)), const Offset(40, 0));
+    await wait(tester, 100);
+    expect(aim().dx, greaterThan(before.dx));
+    expect(aim().dy, before.dy);
+    await leave(tester);
+  });
+
+  testWidgets('the bar draws the bow, and the arrow goes when it is let go', (
+    tester,
+  ) async {
+    await open(tester, archeryMatch());
+    final bar = await drawBow(tester);
     expect(sceneOn(tester).bow!.pull, 1);
-    expect(hint(tester), 'Aim and let go');
+    expect(hint(tester), 'Let go to shoot');
 
-    final before = sceneOn(tester).turn;
-    await finger.moveBy(const Offset(60, 0));
+    // Another finger still aims.
+    final before = sceneOn(tester).aim;
+    final range = tester.getCenter(find.byType(ArcheryBoardArea));
+    final aiming = await tester.startGesture(range, pointer: 9);
+    await aiming.moveBy(const Offset(80, 0));
     await tester.pump(const Duration(milliseconds: 50));
-    expect(sceneOn(tester).turn, greaterThan(before));
+    expect(sceneOn(tester).aim.dx, greaterThan(before.dx));
+    await aiming.up();
+    expect(fakes.moves.seen, isEmpty);
 
-    await finger.up();
-    await tester.pump(const Duration(milliseconds: 50));
+    await bar.up();
     await wait(tester, 300);
     expect(sceneOn(tester).flying, isNotNull);
     expect(hint(tester), 'Arrow away');
     final shot = ArcheryEvent.shotIn(fakes.rooms.current!.lastMove!.data)!;
-    expect([shot.pull, shot.held > ArcherySway.full], [1000, true]);
+    expect([shot.pull, shot.hands], [1000, ArcheryShot.calm]);
 
     await wait(tester, 1500);
     final points = fakes.rooms.current!.lastMove!.data['p'];
@@ -120,29 +166,81 @@ void main() {
     await leave(tester);
   });
 
-  testWidgets('a string that is hardly drawn is let down', (tester) async {
+  testWidgets('a quick pull shoots as soon as the string is back', (
+    tester,
+  ) async {
     await open(tester, archeryMatch());
-    final finger = await tester.startGesture(
-      tester.getCenter(find.byType(ArcheryBoardArea)),
-    );
-    await finger.moveBy(const Offset(0, 24));
-    await wait(tester, 400);
-    expect(sceneOn(tester).bow!.pull, inInclusiveRange(.1, .34));
-    await finger.up();
-    await wait(tester, 100);
-    expect(fakes.moves.seen, isEmpty);
-    expect(hint(tester), 'Pull down to draw');
+    await tester.fling(find.byType(ArcheryDrawBar), const Offset(0, 220), 2000);
+    await wait(tester, 800);
+    expect(fakes.moves.seen, hasLength(1));
     await leave(tester);
   });
 
-  testWidgets('nobody holds a bow for ever', (tester) async {
+  testWidgets('a bar let go halfway shoots nothing and says why', (
+    tester,
+  ) async {
     await open(tester, archeryMatch());
-    final finger = await drawBow(tester);
-    await wait(tester, 8200);
-    expect(fakes.moves.seen, hasLength(1));
+    final finger = await drawBow(tester, far: 90);
+    expect(sceneOn(tester).bow!.pull, inInclusiveRange(.3, .8));
     await finger.up();
     await wait(tester, 100);
+    expect(fakes.moves.seen, isEmpty);
+    expect(sceneOn(tester).bow!.pull, 0);
+    expect(hint(tester), 'Drag to aim');
+    expect(line(tester), 'Pull the bar all the way down, then let go');
+    await leave(tester);
+  });
+
+  testWidgets('tired arms let the string down and nothing is lost', (
+    tester,
+  ) async {
+    await open(tester, archeryMatch());
+    final finger = await drawBow(tester);
+    await wait(tester, 8400);
+    expect(fakes.moves.seen, isEmpty);
+    expect(line(tester), 'Your arms got tired. Pull the bar again');
+    // The finger has to come off it first.
+    await finger.moveBy(const Offset(0, 5));
+    await wait(tester, 200);
+    expect(sceneOn(tester).bow!.pull, 0);
+    await finger.up();
+    final again = await drawBow(tester);
+    await again.up();
+    await wait(tester, 200);
     expect(fakes.moves.seen, hasLength(1));
+    await leave(tester);
+  });
+
+  testWidgets('the sight is where it was for the next arrow of a round', (
+    tester,
+  ) async {
+    final room = archeryMatch();
+    await open(tester, room);
+    final range = tester.getCenter(find.byType(ArcheryBoardArea));
+    await tester.dragFrom(range, const Offset(70, -40));
+    await wait(tester, 100);
+    final aim = sceneOn(tester).aim;
+    final bar = await drawBow(tester);
+    await bar.up();
+    await wait(tester, 6000);
+    await fakes.moves.theirArrow(shotAt(fakes.rooms.current!));
+    await wait(tester, 6000);
+    expect(hint(tester), 'Drag to aim');
+    expect(sceneOn(tester).aim, aim);
+    await leave(tester);
+  });
+
+  testWidgets('near targets show where the wind takes the arrow', (
+    tester,
+  ) async {
+    await open(tester, archeryMatch());
+    expect(sceneOn(tester).drift!.dx, greaterThan(0));
+    expect(line(tester), 'Bring the white ring to the middle');
+    await leave(tester);
+
+    await open(tester, archeryMatch(rules: const ArcheryRules(isFar: true)));
+    expect(sceneOn(tester).drift, isNull);
+    expect(line(tester), 'The wind blows right, so aim left of the middle');
     await leave(tester);
   });
 
@@ -152,7 +250,7 @@ void main() {
     var finger = await drawBow(tester);
     await finger.up();
     await wait(tester, 600);
-    expect(hint(tester), 'Pull down to draw');
+    expect(hint(tester), 'Drag to aim');
     expect(sceneOn(tester).stuck, isEmpty);
     fakes.moves.failure = null;
     finger = await drawBow(tester);
@@ -174,7 +272,7 @@ void main() {
     await wait(tester, 1300);
     expect(line(tester), 'Sara: Dead centre');
     await wait(tester, 4000);
-    expect(hint(tester), 'Pull down to draw');
+    expect(hint(tester), 'Drag to aim');
 
     final finger = await drawBow(tester);
     await finger.up();
@@ -224,7 +322,7 @@ void main() {
     await wait(tester, 2600);
     // It has landed, and doesn't fly again.
     expect(sceneOn(tester).flying, isNull);
-    expect(sceneOn(tester).stuck, hasLength(1));
+    expect(sceneOn(tester).loose, isNotNull);
     await wait(tester, 2500);
     expect(hint(tester), "Sara's turn");
     await leave(tester);

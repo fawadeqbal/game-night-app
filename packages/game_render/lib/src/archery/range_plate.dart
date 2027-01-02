@@ -81,6 +81,28 @@ final class RangePlate {
     return u * u * (3 - 2 * u);
   }
 
+  /// Where everything in it is, in metres: to the right, down the range and up.
+  late final _spots = () {
+    final up = math.tan(view / 2);
+    final right = up * image.width / image.height;
+    final out = Float32List((columns + 1) * (rows + 1) * 3);
+    for (var j = 0; j <= rows; j++) {
+      final z = (1 - 2 * j / rows) * up;
+      for (var i = 0; i <= columns; i++) {
+        final n = j * (columns + 1) + i;
+        final far = 1 / math.max(nearness[n], 1 / 4000);
+        out[n * 3] = (2 * i / columns - 1) * right * far;
+        out[n * 3 + 1] = along + far;
+        out[n * 3 + 2] = eye + z * far;
+      }
+    }
+    return out;
+  }();
+
+  // Filled again for every picture, which is quicker than new ones.
+  static final _places = Float32List((columns + 1) * (rows + 1) * 2);
+  static final _colors = Int32List((columns + 1) * (rows + 1));
+
   /// Draws it as [camera] sees it, [strength] 0 to 1. With [isOver] there is
   /// another one under it.
   void paint(
@@ -90,31 +112,18 @@ final class RangePlate {
     bool isOver = false,
   }) {
     if (strength <= 0) return;
-    final up = math.tan(view / 2);
-    final right = up * image.width / image.height;
-    final places = Float32List((columns + 1) * (rows + 1) * 2);
-    for (var j = 0; j <= rows; j++) {
-      final z = (1 - 2 * j / rows) * up;
-      for (var i = 0; i <= columns; i++) {
-        final n = j * (columns + 1) + i;
-        final near = math.max(nearness[n], 1 / 4000);
-        final x = (2 * i / columns - 1) * right;
-        final there = camera.show((x / near, along + 1 / near, eye + z / near));
-        places[n * 2] = there.dx;
-        places[n * 2 + 1] = there.dy;
+    camera.showAll(_spots, _places);
+    if (isOver) {
+      for (var n = 0; n < _colors.length; n++) {
+        _colors[n] = ((_fades[n] * strength * 255).round() << 24) | 0xFFFFFF;
       }
     }
     final vertices = Vertices.raw(
       VertexMode.triangles,
-      places,
+      _places,
       textureCoordinates: _inPicture,
       indices: _corners,
-      colors: isOver
-          ? Int32List.fromList([
-              for (final fade in _fades)
-                ((fade * strength * 255).round() << 24) | 0xFFFFFF,
-            ])
-          : null,
+      colors: isOver ? _colors : null,
     );
     canvas.drawVertices(
       vertices,
@@ -129,6 +138,4 @@ final class RangePlate {
     );
     vertices.dispose();
   }
-
-  void dispose() => image.dispose();
 }

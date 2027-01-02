@@ -100,6 +100,7 @@ final List<CatalogEntry> catalogEntries = [
   ),
   const CatalogEntry('Game', 'Archery wind', archeryWindUseCase, height: 260),
   const CatalogEntry('Game', 'Archery signs', archerySignsUseCase, height: 260),
+  const CatalogEntry('Game', 'Archery bar', archeryBarUseCase, height: 380),
   const CatalogEntry('Game', 'Playing cards', playingCardsUseCase, height: 560),
   const CatalogEntry('Game', 'Card tables', cardTablesUseCase, height: 720),
   const CatalogEntry('Game', 'Choice keys', choiceKeysUseCase, height: 420),

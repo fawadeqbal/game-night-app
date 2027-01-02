@@ -75,6 +75,10 @@ for name, (along, fov, w, h, _) in PLATES.items():
     elif name != 'near':
         quality = 62
     im.save(out / f'{name}.webp', quality=quality, method=6)
+    if fov >= 30:
+        # The same out of focus, for when the target fills the screen.
+        small = im.resize((round(320 * im.width / im.height), 320), Image.LANCZOS)
+        small.filter(ImageFilter.GaussianBlur(3.2)).save(out / f'{name}_soft.webp', quality=70, method=6)
     d = finer(calm(np.load(src / f'{name}.npy')))
     depths.append(np.round(np.sqrt(np.clip(d, 0, 2) / 2) * 65535).astype('<u2'))
     plates.append(dict(name=name, along=along, view=fov))
@@ -115,7 +119,8 @@ for f in sorted(src.glob('bow_*.png')):
             left / one - WIDE, top / one - UP, right / one - WIDE, bottom / one - UP)]))
     bows.append(parts)
 for f in sorted(src.glob('target_*.png')):
-    grown(Image.open(f)).save(out / f'{f.stem}.webp', quality=80, alpha_quality=88, method=6)
+    # The straw has so much in it that less will do.
+    grown(Image.open(f)).save(out / f'{f.stem}.webp', quality=62, alpha_quality=88, method=6)
 (out / 'archery.json').write_text(json.dumps(dict(plates=plates, bow=bows), separators=(',', ':')) + '\n')
 total = 0
 for f in sorted(out.iterdir()):

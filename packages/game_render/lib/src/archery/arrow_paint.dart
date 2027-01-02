@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:gn_design_system/gn_design_system.dart';
 import 'package:gn_game_render/src/archery/archery_camera.dart';
+import 'package:gn_game_render/src/archery/soft_strip.dart';
 
 /// An arrow as it is in the air or in the target.
 typedef ArrowPose = ({
@@ -220,7 +221,7 @@ abstract final class ArrowPaint {
         camera.show(_plus(along(_vaneFrom + at), out, _thick * .8 + tall)),
     ];
     final foot = [
-      for (final (at, _) in _vane.reversed)
+      for (final (at, _) in _vane)
         camera.show(_plus(along(_vaneFrom + at), out, _thick * .8)),
     ];
     final light = _dot(_cross(way, out), sun);
@@ -232,22 +233,17 @@ abstract final class ArrowPaint {
       ArcheryColors.shaftDark,
       (.62 - light.abs() * .75).clamp(0, .55),
     )!;
-    final root = foot[foot.length ~/ 2];
-    final rim = edge[3];
-    canvas.drawPath(
-      Path()..addPolygon([...edge, ...foot], true),
-      Paint()
-        ..shader = Gradient.linear(
-          root,
-          rim,
-          [
-            Color.lerp(color, ArcheryColors.shaftDark, .42)!,
-            color,
-            Color.lerp(color, ArcheryColors.nockShine, .22)!,
-          ],
-          const [0, .45, 1],
-        ),
+    StripLine line(double up, Color color) => (
+      at: [
+        for (final (i, high) in edge.indexed) Offset.lerp(foot[i], high, up)!,
+      ],
+      colors: List.filled(edge.length, color),
     );
+    SoftStrip.paint(canvas, [
+      line(1, Color.lerp(color, ArcheryColors.nockShine, .22)!),
+      line(.45, color),
+      line(0, Color.lerp(color, ArcheryColors.shaftDark, .42)!),
+    ]);
   }
 
   static void _paintNock(
@@ -312,17 +308,54 @@ abstract final class ArrowPaint {
     final a = camera.show(thrown(tip));
     final b = camera.show(thrown(arrow.tail));
     final wide = math.max(_wide(camera, tip, _thick * 2), .8);
-    canvas.drawLine(
-      a,
-      b,
-      Paint()
-        ..shader = Gradient.linear(a, b, [
-          ArcheryColors.shadow.withValues(alpha: .55),
-          ArcheryColors.shadow.withValues(alpha: .16),
-        ])
-        ..strokeWidth = wide
-        ..strokeCap = StrokeCap.round
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, wide * .35),
-    );
+    // A wide faint line with a narrow one on it: soft without a blur, which
+    // is slow on a phone.
+    for (final (much, dark) in const [(1.7, .22), (.9, .38)]) {
+      canvas.drawLine(
+        a,
+        b,
+        Paint()
+          ..shader = Gradient.linear(a, b, [
+            ArcheryColors.shadow.withValues(alpha: dark),
+            ArcheryColors.shadow.withValues(alpha: dark * .28),
+          ])
+          ..strokeWidth = wide * much
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+  }
+
+  /// Bits of straw that jump out where an arrow went in, [since] seconds after.
+  static void paintBits(
+    Canvas canvas,
+    ArcheryCamera camera,
+    ArrowPose arrow,
+    double shown,
+    double since,
+  ) {
+    const gone = .55;
+    if (since <= 0 || since >= gone) return;
+    final from = _plus(arrow.tail, arrow.way, shown);
+    final paint = Paint()
+      ..strokeCap = StrokeCap.round
+      ..color = ArcheryColors.straw.withValues(alpha: (1 - since / gone) * .95);
+    for (var n = 0; n < 14; n++) {
+      // Everywhere round the arrow, and each at a speed of its own.
+      final angle = n * 2.4 + arrow.spin;
+      final quick = .35 + (n * 37 % 11) / 11 * .9;
+      final x = math.cos(angle) * quick * since;
+      final z = (math.sin(angle) * quick + .5) * since - 4.9 * since * since;
+      final at = _plus(from, (x, -quick * .5 * since, z));
+      final turn = angle + since * (9 + n);
+      final long = .006 + n % 4 * .003;
+      paint.strokeWidth = math.max(_wide(camera, at, .0016), .8);
+      canvas.drawLine(
+        camera.show(at),
+        camera.show(
+          _plus(at, (math.cos(turn) * long, 0, math.sin(turn) * long)),
+        ),
+        paint,
+      );
+    }
   }
 }
