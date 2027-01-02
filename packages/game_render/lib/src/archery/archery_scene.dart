@@ -92,7 +92,7 @@ final class ArcheryScene {
     this.since = 0,
     this.bow,
     this.aim = Offset.zero,
-    this.isAiming = false,
+    this.lit = 0,
     this.tired = 0,
     this.zoom = 1,
     this.isStill = false,
@@ -131,8 +131,9 @@ final class ArcheryScene {
   /// millionths of the distance.
   final Offset aim;
 
-  /// The point of the sight is lit, with how far the string is drawn.
-  final bool isAiming;
+  /// How bright the point of the sight is, 0 to 1. Round it stands how far the
+  /// string is drawn.
+  final double lit;
 
   /// How long it has been held too long, 0 to 1.
   final double tired;
@@ -143,13 +144,28 @@ final class ArcheryScene {
   /// The eye stays where it is, so the range behind everything can be kept.
   final bool isStill;
 
-  /// Whether [other] has the same range, target and arrows from the same eye.
+  /// The eye is at the line and straight on, so that only its view can change.
+  bool get isAtLine => at.$2 == 0 && turn == 0 && soft == 0;
+
+  /// What is behind everything in it, through a glass that shows [view].
+  ArcheryScene behind(double view) => ArcheryScene(
+    distance: distance,
+    wind: wind,
+    time: time,
+    at: at,
+    turn: turn,
+    tilt: tilt,
+    view: view,
+    stuck: stuck,
+  );
+
+  /// Whether [other] has the same range, target and arrows from the same eye,
+  /// through whichever glass.
   bool hasStillOf(ArcheryScene other) =>
       identical(stuck, other.stuck) &&
       at == other.at &&
       turn == other.turn &&
       tilt == other.tilt &&
-      view == other.view &&
       soft == other.soft &&
       distance == other.distance;
 }
@@ -160,6 +176,11 @@ abstract final class ArcheryPaint {
   /// The most that fits across and up in the pictures of the range.
   static const _widest = .82;
   static const _highest = .98;
+
+  /// Through less than [narrowAt] there is only the picture for a narrow view,
+  /// and it comes in from [wideAt] on.
+  static const narrowAt = .24;
+  static const wideAt = .33;
 
   /// The view that shows [view] from top to bottom of a phone that is held
   /// upright, for a box of [size]. A wide box shows less above and below.
@@ -202,9 +223,9 @@ abstract final class ArcheryPaint {
         ..translate(-camera.middle.dx, -camera.middle.dy);
     }
     // A flat image ends at the box, so it can't be turned.
-    if (scene.isStill && scene.roll == 0 && still != null) {
-      still.paint(canvas, size, scene, pictures, middle, sharp: sharp);
-    } else {
+    if (still == null ||
+        scene.roll != 0 ||
+        !still.paint(canvas, size, scene, pictures, middle, sharp: sharp)) {
       paintBehind(canvas, camera, scene, pictures);
     }
     TargetPaint.paintFlag(
@@ -233,7 +254,7 @@ abstract final class ArcheryPaint {
     if (scene.bow case final bow?) {
       SightPaint.paintBow(canvas, size, sight, bow, pictures);
     }
-    if (scene.isAiming) {
+    if (scene.lit > 0) {
       SightPaint.paint(canvas, size, sight, scene);
     }
     canvas.restore();
@@ -287,7 +308,7 @@ abstract final class ArcheryPaint {
     }
     // Close to the line a narrow view has a picture of its own.
     final narrow = along < 1
-        ? (1 - (camera.view - .16) / .24).clamp(0.0, 1.0)
+        ? ((wideAt - camera.view) / (wideAt - narrowAt)).clamp(0.0, 1.0)
         : 0.0;
     if (narrow == 1) return pictures.far.paint(canvas, camera);
     if (scene.soft < 1) {

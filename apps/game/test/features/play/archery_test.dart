@@ -92,11 +92,15 @@ void main() {
   ) async {
     await open(tester, archeryMatch());
     final still = sceneOn(tester);
-    expect([still.bow!.pull, still.isAiming, still.isStill], [0, true, true]);
+    expect([still.bow!.pull, still.lit, still.isStill], [0, 0, true]);
     expect(find.byType(CarromFineWheel), findsNothing);
 
     final finger = await drawBow(tester);
-    expect(sceneOn(tester).bow!.pull, 1);
+    final held = sceneOn(tester);
+    expect([held.bow!.pull, held.lit, held.isStill], [1, 1, true]);
+    // The bow came up, and the eye went to the target.
+    expect(held.bow!.slip.dy, lessThan(still.bow!.slip.dy));
+    expect(held.view, lessThan(still.view / 3));
     expect(hint(tester), 'Aim and let go');
     final before = sceneOn(tester).aim;
     await finger.moveBy(const Offset(110, -40));
@@ -130,10 +134,16 @@ void main() {
     await open(tester, archeryMatch());
     final finger = await drawBow(tester, far: 55);
     expect(sceneOn(tester).bow!.pull, inInclusiveRange(.3, .8));
+    final wide = sceneOn(tester).view;
     await finger.up();
     await wait(tester, 100);
     expect(fakes.moves.seen, isEmpty);
+    // The string and the bow go back, and don't jump.
+    expect(sceneOn(tester).bow!.pull, inInclusiveRange(.01, .6));
+    expect(sceneOn(tester).view, greaterThan(wide));
+    await wait(tester, 600);
     expect(sceneOn(tester).bow!.pull, 0);
+    expect(sceneOn(tester).view, ArcheryStand.openView);
     expect(hint(tester), 'Pull down to draw');
     expect(line(tester), 'Pull all the way down, then let go');
     await leave(tester);
@@ -159,7 +169,7 @@ void main() {
     expect(line(tester), 'Your arms got tired. Pull down again');
     // The finger has to come off the range first.
     await finger.moveBy(const Offset(0, 5));
-    await wait(tester, 200);
+    await wait(tester, 400);
     expect(sceneOn(tester).bow!.pull, 0);
     await finger.up();
     final again = await drawBow(tester);
@@ -183,9 +193,11 @@ void main() {
     await fakes.moves.theirArrow(shotAt(fakes.rooms.current!));
     await wait(tester, 6000);
     expect(hint(tester), 'Pull down to draw');
-    final aim = sceneOn(tester).aim;
-    expect(aim.dx, closeTo(shot.x, 1));
-    expect(aim.dy, closeTo(shot.y, 1));
+    final again = await drawBow(tester);
+    // The hands move it by less than a ring.
+    final ring = ArcheryTarget.at(15).ring * 1000000 / 15;
+    expect(sceneOn(tester).aim.dx, closeTo(shot.x, ring));
+    await again.up();
     await leave(tester);
   });
 
