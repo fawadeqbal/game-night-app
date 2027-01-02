@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:gn_game_render/src/archery/archery_camera.dart';
+import 'package:gn_game_render/src/archery/archery_film.dart';
 import 'package:gn_game_render/src/archery/archery_pictures.dart';
 import 'package:gn_game_render/src/archery/archery_scene.dart';
 
@@ -97,9 +98,13 @@ final class ArcheryStill {
       ..translate(-now.middle.dx, -now.middle.dy);
     at(of).paint(canvas, size, sharp);
     canvas.restore();
-    // While the archer rests there is time to get the way in ready.
-    if (scene.isStill && scene.isAtLine && ++_rested == _enough * 2) {
-      at(_through).flatten(size, sharp);
+    // While the archer rests there is time to get the way in and its end ready.
+    if (scene.isStill && scene.isAtLine) {
+      _rested++;
+      if (_rested == _enough * 2) at(_through).flatten(size, sharp);
+      if (_rested == _enough * 3) {
+        at(ArcheryStand.holdView).flatten(size, sharp);
+      }
     }
     return true;
   }

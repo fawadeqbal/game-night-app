@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><base href="/"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><script>
+globalThis.benchSay = (l) => fetch('/log', {method: 'POST', body: l});
+benchSay(JSON.stringify({agent: navigator.userAgent, w: innerWidth, h: innerHeight, dpr: devicePixelRatio, coi: crossOriginIsolated, imageDecoder: typeof ImageDecoder}));
+addEventListener('error', (e) => benchSay(JSON.stringify({error: String(e.message)})));
+</script><script src="flutter_bootstrap.js" async></script></body></html>

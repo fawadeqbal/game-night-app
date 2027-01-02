@@ -1,0 +1,151 @@
+name: Scratch archery
+on:
+  push:
+    branches: [scratch/archery]
+permissions:
+  contents: write
+concurrency:
+  group: scratch-archery-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ${{ contains(matrix.part, 'iphone') && 'macos-15' || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [pair_js]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - if: matrix.part == 'contract' || matrix.part == 'both'
+        uses: supabase/setup-cli@v1
+        with:
+          version: 3.7.0
+      - name: All of it
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set +e
+          O=/tmp/out; mkdir -p $O
+          t() { timeout 1200 "$@" > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt; }
+          (cd packages/domain && dart run build_runner build > $O/build.txt 2>&1)
+          (cd apps/game && flutter gen-l10n > $O/l10n.txt 2>&1)
+          case $PART in
+            code)
+              dart format . > $O/format.txt 2>&1
+              git add -A packages/domain apps/game/lib/l10n
+              git status --short | grep -v '^D' | awk '{print $2}' | tar cf $O/gen.tar -T -
+              rm -rf apps/game/test/look packages/game_render/test/look
+              flutter analyze > $O/analyze.txt 2>&1
+              dart run tool/check_rules.dart > $O/rules.txt 2>&1 ;;
+            engines)
+              for d in core domain game_engines nearby voice data; do (cd packages/$d && dart test > $O/$d.txt 2>&1; echo "exit $?" >> $O/$d.txt); done ;;
+            web) python3 tool/web_build.py --env env/dev.example.json > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt; (cd apps/game/build/web && tar czf $O/web.tgz .) ;;
+            one) cd apps/game; for i in 1 2 3 4 5 6; do timeout 200 flutter test --reporter expanded test/features/play/archery_test.dart --timeout 60s 2>&1 | tail -3; done > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt ;;
+            bench*)
+              W=$GITHUB_WORKSPACE; mkdir -p $O/shots; cd $W; cp apps/game/test/look/bench.dart apps/game/lib/bench.dart
+              cp apps/game/test/look/bench.html apps/game/web/index.html
+              WASM=--wasm; [ $PART = bench_iphone ] && WASM=; (cd apps/game && flutter build web --release $WASM --no-web-resources-cdn -t lib/bench.dart --dart-define-from-file=env/dev.example.json > $O/web.txt 2>&1 || flutter build web --release $WASM --no-web-resources-cdn -t lib/bench.dart >> $O/web.txt 2>&1); tail -n 5 $O/web.txt
+              rm -f apps/game/build/web/flutter_service_worker.js
+              nohup python3 apps/game/test/look/serve.py apps/game/build/web > /dev/null 2>&1 &
+              sleep 3
+              case $PART in
+                bench)
+                  mkdir -p /tmp/pp && cd /tmp/pp && npm init -y > /dev/null && npm i puppeteer-core@24 > $O/npm.txt 2>&1
+                  cp $W/apps/game/test/look/slow.cjs . && timeout 200 node slow.cjs $O/shots 1 "" > $O/log.txt 2>&1 ;;
+                bench_iphone)
+                  xcrun simctl list devices available | grep -i iphone > $O/devices.txt
+                  ID=$(grep -oE '[0-9A-F-]{36}' $O/devices.txt | head -1)
+                  xcrun simctl boot $ID; xcrun simctl bootstatus $ID > /dev/null
+                  xcrun simctl openurl $ID "http://localhost:8123/"
+                  for i in $(seq 1 150); do sleep 1; [ $i = 30 ] && xcrun simctl io $ID screenshot $O/shots/at30.png > /dev/null 2>&1; grep -q '"end"' /tmp/drive.log 2>/dev/null && break; done ;;
+              esac
+              cat /tmp/drive.log >> $O/log.txt ;;
+            pair*)
+              W=$GITHUB_WORKSPACE; mkdir -p $O/shots; cd $W; cp -r apps/game/test/look /tmp/look
+              if [ $PART = pair_js ]; then E='&engine=js'; N=2; else E=; N=4; fi
+              ready() { cp /tmp/look/drive.js apps/game/build/web/
+                python3 -c "p='apps/game/build/web/index.html';s=open(p).read();open(p,'w').write(s.replace('</body>','<script src="/drive.js"></script></body>'))"; cp -r apps/game/build/web /tmp/$1; }
+              python3 tool/web_build.py --env env/dev.example.json > $O/web.txt 2>&1; ready new
+              git fetch -q --depth 1 origin main; git rm -rq apps packages; git checkout -q FETCH_HEAD -- apps packages; flutter pub get > $O/pub.txt 2>&1
+              (cd packages/domain && dart run build_runner build > $O/build.txt 2>&1); (cd apps/game && flutter gen-l10n > $O/l10n.txt 2>&1)
+              python3 tool/web_build.py --env env/dev.example.json > $O/web2.txt 2>&1; ready old
+              mkdir -p /tmp/pp && cd /tmp/pp && npm init -y > /dev/null && npm i puppeteer-core@24 > $O/npm.txt 2>&1; cp /tmp/look/slow.cjs .
+              for k in new old new old; do
+                rm -f /tmp/drive.log; python3 /tmp/look/serve.py /tmp/$k > /dev/null 2>&1 & S=$!; sleep 3
+                timeout 200 node slow.cjs $O/shots $N "?old=1$E#/offline/archery" > $O/node.txt 2>&1; kill $S; echo "{"run":"$k"}" >> $O/log.txt; grep -a name /tmp/drive.log | sed -E 's/"marks.*$/"x":0}/' >> $O/log.txt; sleep 2; done ;;
+            slow*|iphone*)
+              W=$GITHUB_WORKSPACE; mkdir -p $O/shots; cd $W
+              if [ "${PART%_old}" != "$PART" ]; then Q='?old=1#/offline/archery'; else Q='?old=1#/offline/archery'; fi
+              if [ $PART = slowjs_old ]; then cp -r apps/game/test/look /tmp/look; git fetch -q --depth 1 origin main; git rm -rq apps packages; git checkout -q FETCH_HEAD -- apps packages; cp -r /tmp/look apps/game/test/; flutter pub get > $O/pub.txt 2>&1
+                (cd packages/domain && dart run build_runner build > $O/build.txt 2>&1); (cd apps/game && flutter gen-l10n > $O/l10n.txt 2>&1); fi
+              case $PART in
+                slowjs_old) Q='?old=1&engine=js#/offline/archery'; export PROF=1; sed -i 's/"--wasm", /"--wasm", "--no-minify-js", /' tool/web_build.py ;;
+                *_quiet) Q='?quiet=1#/offline/archery' ;;
+                slowjs*) Q='?old=1&engine=js#/offline/archery'; export PROF=1; sed -i 's/"--wasm", /"--wasm", "--no-minify-js", /' tool/web_build.py ;;
+                *_main) Q='?main=1#/offline/archery' ;;
+                *_old) cp -r apps/game/test/look /tmp/look; git fetch -q --depth 1 origin main; git rm -rq apps packages; git checkout -q FETCH_HEAD -- apps packages; cp -r /tmp/look apps/game/test/; flutter pub get > $O/pub.txt 2>&1
+                  (cd packages/domain && dart run build_runner build > $O/build.txt 2>&1); (cd apps/game && flutter gen-l10n > $O/l10n.txt 2>&1) ;;
+              esac
+              python3 tool/web_build.py --env env/dev.example.json > $O/web.txt 2>&1; tail -n 3 $O/web.txt
+              cp apps/game/test/look/drive.js apps/game/build/web/
+              python3 -c "import re;p='apps/game/build/web/index.html';s=open(p).read();open(p,'w').write(s.replace('</body>','<script src="/drive.js"></script></body>'))"
+              nohup python3 apps/game/test/look/serve.py apps/game/build/web > /dev/null 2>&1 &
+              sleep 3
+              case $PART in
+                slow*)
+                  mkdir -p /tmp/pp && cd /tmp/pp && npm init -y > /dev/null && npm i puppeteer-core@24 > $O/npm.txt 2>&1
+                  cp $W/apps/game/test/look/slow.cjs . && timeout 400 node slow.cjs $O/shots $([ -n "$PROF" ] && echo 2 || echo 4) "$Q" > $O/log.txt 2>&1 ;;
+                iphone*)
+                  xcrun simctl list devices available | grep -i iphone > $O/devices.txt
+                  ID=$(grep -oE '[0-9A-F-]{36}' $O/devices.txt | head -1)
+                  xcrun simctl boot $ID; xcrun simctl bootstatus $ID > /dev/null
+                  xcrun simctl io $ID screenshot $O/shots/first.png > /dev/null 2>&1
+                  xcrun simctl openurl $ID "http://localhost:8123/$Q"
+                  if [ $PART = iphone_sample ]; then
+                    (for M in again1 again2; do
+                      for i in $(seq 1 900); do grep -q ""$M"" /tmp/drive.log 2>/dev/null && break; sleep .2; done
+                      for P in $(pgrep -f 'WebKit.WebContent|WebKit.GPU'); do ps -o pid,rss,%cpu,command -p $P >> $O/ps.txt; sample $P 3 2 -mayDie -file $O/$M-$P.txt > /dev/null 2>&1 & done; wait
+                    done) &
+                  fi
+                  for i in $(seq 1 420); do sleep 1; grep -q '"end"' /tmp/drive.log 2>/dev/null && break; done ;;
+              esac
+              cat /tmp/drive.log >> $O/log.txt ;;
+            live)
+              mkdir -p /tmp/pp $O/shots && cd /tmp/pp && npm init -y > /dev/null && npm i puppeteer-core@24 > $O/npm.txt 2>&1
+              cp $GITHUB_WORKSPACE/apps/game/test/look/chrome.cjs . && node chrome.cjs $O/shots https://game-night-web-test.vercel.app/ > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt ;;
+            chrome)
+              python3 tool/web_build.py --env env/dev.example.json > $O/web.txt 2>&1
+              (python3 apps/game/test/look/serve.py apps/game/build/web > /dev/null 2>&1 &) ; sleep 3
+              mkdir -p /tmp/pp $O/shots && cd /tmp/pp && npm init -y > /dev/null && npm i puppeteer-core@24 > $O/npm.txt 2>&1
+              cp $GITHUB_WORKSPACE/apps/game/test/look/chrome.cjs . && node chrome.cjs $O/shots > $O/log.txt 2>&1; echo "exit $?" >> $O/log.txt ;;
+            app?) cd apps/game && rm -rf test/look && t flutter test --total-shards 3 --shard-index $((${PART#app} - 1)) ;;
+            design)
+              for d in packages/design_system packages/game_render apps/widgetbook; do (cd $d && rm -rf test/look && flutter test > $O/$(basename $d).txt 2>&1; echo "exit $?" >> $O/$(basename $d).txt); done ;;
+            arc) cd apps/game && t flutter test --update-goldens test/features/play/archery_test.dart && mkdir -p $O/g && cp test/features/play/goldens/*archery* $O/g/ ;;
+            look) cd packages/game_render && t flutter test test/look --dart-define=OUT=$O/shots ;;
+            screens*) cd apps/game && t flutter test test/look --dart-define=OUT=$O/shots --dart-define=WHICH=${PART#screens_}_ ;;
+            goldens)
+              (cd packages/game_render && flutter test --update-goldens > $O/gr.txt 2>&1)
+              (cd apps/widgetbook && flutter test --update-goldens > $O/wb.txt 2>&1)
+              (cd apps/game && t flutter test --update-goldens $(grep -rlE 'checkOwn|matchesGoldenFile' test --include=*_test.dart | grep -v test/look))
+              cd $GITHUB_WORKSPACE
+              git status --short -uall > $O/changed.txt
+              git status --short -uall | grep png | awk '{print $2}' | tar cf $O/goldens.tar -T - ;;
+            contract)
+              sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+              bash tool/local_supabase.sh > /tmp/start.txt 2>&1; echo "exit $?" > $O/start.txt
+              t bash tool/contract_tests.sh ;;
+          esac
+          cd $GITHUB_WORKSPACE
+          for f in $(find . -path '*/test/*' -path '*failures*' -name '*.png' | head -60); do mkdir -p $O/failures; cp $f $O/failures/; done
+          for f in $O/*.txt; do grep "❌\| \[E\]" $f > $f.fails; grep -A25 "❌\| \[E\]" $f | head -c 60000 > $f.about; tail -c 60000 $f > $f.t; mv $f.t $f; done
+          cd $O && git init -q -b out . && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Output of ${GITHUB_SHA}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:scratch/archery-out-$PART

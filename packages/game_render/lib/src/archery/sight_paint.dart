@@ -90,6 +90,15 @@ abstract final class SightPaint {
       ..strokeWidth = math.max(2.4, size.shortestSide * .0075);
     // It closes while the string comes, and opens again as the arms tire.
     final much = pull < 1 ? pull : 1 - scene.tired;
+    // Its glow is a few rings, as a browser stops for a moment when it meets a
+    // new run of colours.
+    for (final wide in const [2.6, 2.0, 1.5]) {
+      canvas.drawCircle(
+        middle,
+        point * wide,
+        Paint()..color = seen(ArcheryColors.point, .15),
+      );
+    }
     canvas
       ..drawArc(
         ring,
@@ -106,15 +115,6 @@ abstract final class SightPaint {
                     scene.tired,
                   )!,
           ),
-      )
-      ..drawCircle(
-        middle,
-        point * 2.6,
-        Paint()
-          ..shader = Gradient.radial(middle, point * 2.6, [
-            seen(ArcheryColors.point, .45),
-            seen(ArcheryColors.point, 0),
-          ]),
       )
       ..drawCircle(middle, point, Paint()..color = seen(ArcheryColors.point));
   }
