@@ -1,0 +1,26 @@
+::group::❌ /home/runner/work/game-night-app/game-night-app/packages/game_render/test/look/archery_look_test.dart: range (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following PathAccessException was thrown while running async test code:
+Cannot create file, path = '/15_0.png' (OS Error: Permission denied, errno = 13)
+
+When the exception was thrown, this was the stack:
+#0      _File.throwIfError (dart:io/file_impl.dart:779:7)
+#1      _File.createSync (dart:io/file_impl.dart:340:5)
+#2      main.<anonymous closure>.<anonymous closure>.shot (file:///home/runner/work/game-night-app/game-night-app/packages/game_render/test/look/archery_look_test.dart:33:13)
+<asynchronous suspension>
+#3      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/game_render/test/look/archery_look_test.dart:61:11)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///home/runner/work/game-night-app/game-night-app/packages/game_render/test/look/archery_look_test.dart:14:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 2 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: range

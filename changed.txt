@@ -1,0 +1,6 @@
+ M apps/game/test/features/play/goldens/arcade_archery-start.png
+ M apps/game/test/features/play/goldens/base_archery-start.png
+ M apps/game/test/features/play/goldens/dark_archery-start.png
+ M apps/game/test/features/play/goldens/large_archery-start.png
+ M apps/game/test/features/play/goldens/royal_archery-start.png
+ M apps/game/test/features/play/goldens/small_archery-start.png
