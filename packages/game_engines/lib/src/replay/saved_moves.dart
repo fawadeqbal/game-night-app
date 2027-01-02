@@ -26,7 +26,8 @@ abstract interface class SavedMoves {
             GameKind.ticTacToe ||
             GameKind.rung ||
             GameKind.callBreak ||
-            GameKind.bluff) {
+            GameKind.bluff ||
+            GameKind.archery) {
       return const [];
     }
     final lists = {

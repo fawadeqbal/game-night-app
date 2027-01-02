@@ -64,7 +64,7 @@ final class LocalTable {
   /// How many can play by [rules]: a range for some games, one number for
   /// others.
   static ({int least, int most}) seatsOf(GameRules rules) => switch (rules) {
-    DoubleSixRules() || SnakesRules() => (least: 2, most: 4),
+    DoubleSixRules() || SnakesRules() || ArcheryRules() => (least: 2, most: 4),
     KatRules() || TicTacToeRules() => (least: 2, most: 2),
     CarromRules(:final players) => (least: players, most: players),
     LudoRules(:final teams) =>

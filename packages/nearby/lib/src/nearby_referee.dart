@@ -59,6 +59,7 @@ final class NearbyReferee {
 
   static int placesOf(GameRules rules) => switch (rules) {
     DoubleSixRules() || SnakesRules() => 8,
+    ArcheryRules() => 4,
     KatRules() || TicTacToeRules() => 2,
     CarromRules(:final players) => players,
     LudoRules() || RungRules() || CallBreakRules() => 4,

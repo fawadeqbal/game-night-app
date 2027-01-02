@@ -112,6 +112,10 @@ final class NearbyFriends {
         '',
         (choose()! as TicTacToeMove).cell,
       ),
+      GameKind.archery => moves.shootArrow(
+        '',
+        ArcheryEvent.writeShot((choose()! as ArcheryMove).shot!),
+      ),
       _ => throw UnsupportedError('Not on nearby phones'),
     });
   }

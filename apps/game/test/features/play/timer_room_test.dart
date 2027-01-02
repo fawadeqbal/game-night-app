@@ -64,6 +64,7 @@ final _games = <String, RoomSnapshot>{
   ),
   'ludo': _game(const LudoEngine(), const GameRules.ludo(timer: 15)),
   'tic_tac_toe': _game(const TicTacToeEngine(), const GameRules.ticTacToe()),
+  'archery': _game(const ArcheryEngine(), const GameRules.archery(timer: 15)),
   'kat': _game(const KatEngine(), const GameRules.kat(timer: 15)),
   'rung': _cards(const RungEngine(), const GameRules.rung(timer: 15)),
   'call_break': _cards(

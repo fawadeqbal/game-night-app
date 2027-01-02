@@ -14,6 +14,7 @@ void main() {
     (const SnakesRules(), ['Sara', 'Omar', 'Zara']),
     (const KatRules(), ['Sara']),
     (const TicTacToeRules(), ['Sara']),
+    (const ArcheryRules(), ['Sara', 'Omar', 'Zara']),
     (const CarromRules(), ['Sara']),
     (const CarromRules(players: 4), ['Sara', 'Omar', 'Zara']),
   ]) {

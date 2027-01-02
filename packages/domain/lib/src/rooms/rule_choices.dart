@@ -14,6 +14,7 @@ abstract final class RuleChoices {
     GameKind.rung => const GameRules.rung(),
     GameKind.callBreak => const GameRules.callBreak(),
     GameKind.bluff => const GameRules.bluff(),
+    GameKind.archery => const GameRules.archery(),
   };
 
   /// Seconds for a turn. 0 is no timer.
@@ -26,7 +27,8 @@ abstract final class RuleChoices {
     GameKind.carrom ||
     GameKind.rung ||
     GameKind.callBreak ||
-    GameKind.bluff => const [0, 15, 20, 30],
+    GameKind.bluff ||
+    GameKind.archery => const [0, 15, 20, 30],
   };
 
   /// Whether there is anything to choose without the server, where nothing
@@ -50,6 +52,7 @@ abstract final class RuleChoices {
 
   static const rungTargets = [0, 5, 10];
   static const callBreakHands = [1, 3, 5];
+  static const archeryRounds = [3, 6];
 
   /// The most boards a game to [target] points lasts.
   static int carromBoards(int target) => switch (target) {
@@ -100,5 +103,6 @@ extension TimerRules on GameRules {
     final RungRules rules => rules.copyWith(timer: seconds),
     final CallBreakRules rules => rules.copyWith(timer: seconds),
     final BluffRules rules => rules.copyWith(timer: seconds),
+    final ArcheryRules rules => rules.copyWith(timer: seconds),
   };
 }

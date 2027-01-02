@@ -16,6 +16,10 @@ export 'package:gn_game_engines/gn_game_engines.dart'
         TicTacToeMark,
         TicTacToePosition;
 
+export 'src/archery/archery_film.dart';
+export 'src/archery/archery_pictures.dart';
+export 'src/archery/archery_scene.dart';
+export 'src/archery/archery_view.dart';
 export 'src/base/board_grain.dart';
 export 'src/cards/card_hand.dart';
 export 'src/cards/card_spots.dart';

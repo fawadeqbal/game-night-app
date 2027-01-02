@@ -51,6 +51,13 @@ abstract interface class GameMoves {
     int? seen,
   });
 
+  /// Lets an arrow go. The server works out where it lands.
+  Future<Result<Map<String, Object?>>> shootArrow(
+    String roomId,
+    Map<String, Object?> shot, {
+    int? seen,
+  });
+
   Future<Result<Map<String, Object?>>> shootCarrom(
     String roomId,
     Map<String, Object?> shot,

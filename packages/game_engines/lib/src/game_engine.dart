@@ -51,6 +51,13 @@ abstract interface class GameEngine<S extends GameState, M> {
   S? passOn(S state);
 }
 
+/// An engine of a game that begins with something down to chance, such as the
+/// cards or the wind.
+abstract interface class DealtEngine<S extends GameState> {
+  /// [state] with that given out, for a phone that is the referee.
+  S deal(S state, Random random);
+}
+
 /// A game in progress, or just over. Never changes; a move makes a new one.
 abstract interface class GameState {
   /// Everyone in the game, in seat order.

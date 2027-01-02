@@ -46,8 +46,9 @@ void refereeContracts() {
       (await one.rooms.boardReady(id)).value;
     }
     room = (await host.rooms.load(code)).value!;
-    // The server tosses for the first break in carrom.
-    var state = engine.kind == GameKind.carrom
+    // The server tosses for the first break in carrom, and makes the wind.
+    var state =
+        engine.kind == GameKind.carrom || engine.kind == GameKind.archery
         ? engine.read(room)
         : engine.start(room.room.rules, count);
     seen = room.newestEvents.first;
@@ -128,6 +129,30 @@ void refereeContracts() {
         (moves, id, state) => moves.markTicTacToe(
           id,
           engine.choose(state as TicTacToeState, random, level: level).cell,
+          seen: seen,
+        ),
+      );
+    });
+  }
+
+  for (final (count, isFar, rounds) in const [
+    (2, false, 3),
+    (3, true, 6),
+    (4, true, 3),
+  ]) {
+    test('Archery with $count players, $rounds rounds at the '
+        '${isFar ? 'long' : 'short'} distances', () {
+      const engine = ArcheryEngine();
+      final random = Random(count);
+      return check(
+        engine,
+        GameRules.archery(isFar: isFar, rounds: rounds, timer: 0),
+        count,
+        (moves, id, state) => moves.shootArrow(
+          id,
+          ArcheryEvent.writeShot(
+            engine.choose(state as ArcheryState, random).shot!,
+          ),
           seen: seen,
         ),
       );

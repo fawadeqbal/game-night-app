@@ -56,6 +56,10 @@ final class SupabaseGameMoves implements GameMoves {
       _play('card_act', roomId, {'p_act': move, 'p_seen': seen});
 
   @override
+  Future<Result<Json>> shootArrow(String roomId, Json shot, {int? seen}) =>
+      _play('archery_shoot', roomId, {'p_shot': shot, 'p_seen': seen});
+
+  @override
   Future<Result<Json>> shootCarrom(String roomId, Json shot) =>
       _play('carrom_shot', roomId, {'p_shot': shot});
 

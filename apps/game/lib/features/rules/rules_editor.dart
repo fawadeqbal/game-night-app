@@ -34,6 +34,7 @@ class RulesEditor extends StatelessWidget {
         final LudoRules rules => _ludo(words, rules),
         final RungRules rules => _rung(words, rules),
         final CallBreakRules rules => _callBreak(words, rules),
+        final ArcheryRules rules => _archery(words, rules),
         TicTacToeRules() || BluffRules() => [
           if (!isOffline)
             _timer(
@@ -265,6 +266,37 @@ class RulesEditor extends StatelessWidget {
       onChanged: (n) => onChanged(rules.copyWith(hands: n)),
     ),
     if (!isOffline) _timer(words, words.ruleTurnTimer),
+  ];
+
+  List<Widget> _archery(AppLocalizations words, ArcheryRules rules) => [
+    LabeledField(
+      isLarge: true,
+      label: words.ruleRange,
+      note: rules.isFar ? words.arcLongNote : words.arcShortNote,
+      child: SegmentedChoice(
+        options: {false: words.arcShort, true: words.arcLong},
+        value: rules.isFar,
+        onChanged: (far) => onChanged(rules.copyWith(isFar: far)),
+      ),
+    ),
+    LabeledField(
+      isLarge: true,
+      label: words.ruleLength,
+      note: words.arcRoundsNote('${rules.rounds * 3}'),
+      child: SegmentedChoice(
+        options: {
+          for (final n in RuleChoices.archeryRounds) n: words.arcRounds(n),
+        },
+        value: rules.rounds,
+        onChanged: (n) => onChanged(rules.copyWith(rounds: n)),
+      ),
+    ),
+    if (!isOffline)
+      _timer(
+        words,
+        words.ruleShotTime,
+        rules.timer == 0 ? words.noCountdown : words.shotTimeOn,
+      ),
   ];
 
   List<Widget> _kat(AppLocalizations words, KatRules rules) => [

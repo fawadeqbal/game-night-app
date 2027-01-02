@@ -47,6 +47,11 @@ extension RulesWords on AppLocalizations {
       if (timer > 0) sumTurns('$timer'),
     ],
     BluffRules(:final timer) => [sumBluff, if (timer > 0) sumTurns('$timer')],
+    ArcheryRules(:final isFar, :final rounds, :final timer) => [
+      isFar ? sumArcLong : sumArcShort,
+      arcRounds(rounds),
+      if (timer > 0) sumShots('$timer'),
+    ],
     KatRules() => [
       morris('${rules.pieces}'),
       if (!rules.isSmallest) ...[

@@ -8,7 +8,8 @@ enum GameKind {
   ticTacToe('tic_tac_toe', isNew: true),
   rung('rung', isNew: true, isNearby: false),
   callBreak('call_break', isNew: true, isNearby: false),
-  bluff('bluff', isNew: true, isNearby: false);
+  bluff('bluff', isNew: true, isNearby: false),
+  archery('archery', isNew: true);
 
   const GameKind(this.id, {this.isNew = false, this.isNearby = true});
 

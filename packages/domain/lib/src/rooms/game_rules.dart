@@ -89,6 +89,16 @@ sealed class GameRules with _$GameRules {
 
   const factory GameRules.bluff({@Default(20) int timer}) = BluffRules;
 
+  const factory GameRules.archery({
+    /// From 40 to 90 metres at the large face. Otherwise from 10 to 35 at the
+    /// small one.
+    @Default(false) bool isFar,
+
+    /// How often the target moves back: 3 or 6 rounds of three arrows.
+    @Default(3) int rounds,
+    @Default(20) int timer,
+  }) = ArcheryRules;
+
   const GameRules._();
 
   /// The server's defaults for [game].
@@ -102,6 +112,7 @@ sealed class GameRules with _$GameRules {
     GameKind.rung => const GameRules.rung(),
     GameKind.callBreak => const GameRules.callBreak(),
     GameKind.bluff => const GameRules.bluff(),
+    GameKind.archery => const GameRules.archery(),
   };
 
   /// Reads the stored form. A missing or unknown value takes the default, so
@@ -153,6 +164,11 @@ sealed class GameRules with _$GameRules {
         timer: number('timer', 20),
       ),
       GameKind.bluff => GameRules.bluff(timer: number('timer', 20)),
+      GameKind.archery => GameRules.archery(
+        isFar: map['range'] == 'long',
+        rounds: number('rounds', 3) == 6 ? 6 : 3,
+        timer: number('timer', 20),
+      ),
     };
   }
 
@@ -170,6 +186,7 @@ sealed class GameRules with _$GameRules {
     RungRules() => GameKind.rung,
     CallBreakRules() => GameKind.callBreak,
     BluffRules() => GameKind.bluff,
+    ArcheryRules() => GameKind.archery,
   };
 
   Map<String, Object?> toMap() => switch (this) {
@@ -217,6 +234,11 @@ sealed class GameRules with _$GameRules {
       'timer': timer,
     },
     CallBreakRules(:final hands) => {'hands': hands, 'timer': timer},
+    ArcheryRules(:final isFar, :final rounds) => {
+      'range': isFar ? 'long' : 'short',
+      'rounds': rounds,
+      'timer': timer,
+    },
   };
 
   /// Partners sit opposite in 4-player Carrom, in Ludo for teams and in Rung.

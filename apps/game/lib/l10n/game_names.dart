@@ -12,6 +12,7 @@ extension GameNames on AppLocalizations {
     GameKind.rung => gameRung,
     GameKind.callBreak => gameCallBreak,
     GameKind.bluff => gameBluff,
+    GameKind.archery => gameArchery,
   };
 
   /// For a tab.
@@ -25,6 +26,7 @@ extension GameNames on AppLocalizations {
     GameKind.rung => gameRung,
     GameKind.callBreak => gameCallBreak,
     GameKind.bluff => gameBluff,
+    GameKind.archery => gameArchery,
   };
 
   /// The game in a few words.
@@ -38,6 +40,7 @@ extension GameNames on AppLocalizations {
     GameKind.rung => tagRung,
     GameKind.callBreak => tagCallBreak,
     GameKind.bluff => tagBluff,
+    GameKind.archery => tagArchery,
   };
 
   /// The game in a sentence or two.
@@ -51,5 +54,6 @@ extension GameNames on AppLocalizations {
     GameKind.rung => aboutRung,
     GameKind.callBreak => aboutCallBreak,
     GameKind.bluff => aboutBluff,
+    GameKind.archery => aboutArchery,
   };
 }

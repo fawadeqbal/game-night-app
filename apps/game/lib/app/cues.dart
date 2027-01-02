@@ -19,6 +19,12 @@ enum GameSound {
   /// One piece against another.
   clack,
   pocket,
+
+  /// The string of a bow, and the arrow through the air.
+  bow,
+
+  /// An arrow into straw.
+  arrow,
   tick,
   points,
   great,
@@ -104,6 +110,15 @@ enum Cue {
   otherShot(GameSound.shot, null),
   knock(GameSound.clack, null),
   pocket(GameSound.pocket, BuzzKind.medium),
+
+  /// The bow is at full draw.
+  fullDraw(GameSound.tick, BuzzKind.light),
+
+  /// The string goes, and the arrow with it.
+  bow(GameSound.bow, BuzzKind.medium),
+
+  /// An arrow goes into the target.
+  arrowIn(GameSound.arrow, BuzzKind.medium),
 
   /// A piece is put down.
   place(GameSound.clack, null),
