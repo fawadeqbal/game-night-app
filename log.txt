@@ -1,0 +1,88 @@
+{run:new}
+{"name":"opening archery","fps":10.8,"median":50,"p95":250,"worst":1066.6,"over50":22,"long":[[285,117],[685,400],[919,233],[2002,1067],[2252,150],[2652,167],[2919,250],[3502,217],[3868,117],[4252,217],[4418,167],[4635,217],[4768,117]],"busy":[[300,221],[941,251],[2005,1064],[2106,101],[2676,197],[3011,335],[3889,140],[4424,375],[4648,224]],"shaders":"106 in 1275","x":0}
+{"name":"waiting","fps":40.2,"median":16.7,"p95":50,"worst":50,"over50":0,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":32.4,"median":33.3,"p95":50,"worst":83.3,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":35.4,"median":33.3,"p95":33.3,"worst":50,"over50":0,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":30.8,"median":33.3,"p95":50,"worst":100,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":22.8,"median":33.3,"p95":66.7,"worst":133.3,"over50":4,"long":[[225,133]],"busy":[[2549,674]],"shaders":"4 in 78","x":0}
+{"name":"waiting","fps":37.1,"median":33.3,"p95":50,"worst":100,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":26.9,"median":33.3,"p95":83.3,"worst":100,"over50":7,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":30.8,"median":33.3,"p95":50,"worst":83.3,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":27.3,"median":33.3,"p95":66.7,"worst":183.3,"over50":4,"long":[[1027,183]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":28.6,"median":33.3,"p95":66.7,"worst":133.3,"over50":4,"long":[[653,133]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"waiting","fps":36.4,"median":33.3,"p95":50,"worst":66.7,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":28.8,"median":33.3,"p95":50,"worst":66.7,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":28.9,"median":33.3,"p95":66.7,"worst":83.3,"over50":5,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":26.8,"median":33.3,"p95":50,"worst":66.7,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":30.4,"median":33.3,"p95":66.7,"worst":83.3,"over50":8,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"waiting","fps":36.1,"median":33.3,"p95":50,"worst":66.7,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":29,"median":33.3,"p95":50,"worst":100,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":30.8,"median":33.3,"p95":50,"worst":66.7,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":28,"median":33.3,"p95":50,"worst":66.7,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":30.8,"median":33.3,"p95":50,"worst":66.7,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{run:old}
+{"name":"opening archery","fps":13.6,"median":33.3,"p95":266.7,"worst":866.6,"over50":19,"long":[[602,317],[818,217],[1102,283],[1968,867],[2201,133],[2368,150],[2851,267],[3385,150],[3585,133],[3935,183],[4085,150],[4235,150]],"busy":[[177,97],[300,123],[1115,516],[1983,868],[2205,222],[2537,127],[2955,366],[3412,162],[3587,135],[4094,344],[4252,158]],"shaders":"112 in 1590","x":0}
+{"name":"waiting","fps":34,"median":33.3,"p95":50,"worst":66.7,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":29.7,"median":33.3,"p95":66.7,"worst":116.7,"over50":2,"long":[[351,117]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":33.1,"median":33.3,"p95":50,"worst":66.7,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":25.5,"median":33.3,"p95":83.3,"worst":133.3,"over50":5,"long":[[1553,133]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":19.2,"median":33.3,"p95":100,"worst":150,"over50":6,"long":[[1093,133],[1793,150]],"busy":[[1137,161],[2550,695]],"shaders":"4 in 97","x":0}
+{"name":"waiting","fps":27.6,"median":33.3,"p95":83.3,"worst":100,"over50":4,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":27.1,"median":33.3,"p95":83.3,"worst":116.7,"over50":4,"long":[[345,117]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":30.8,"median":33.3,"p95":50,"worst":66.7,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":26.3,"median":33.3,"p95":66.7,"worst":83.3,"over50":5,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":25.3,"median":33.3,"p95":83.3,"worst":100,"over50":10,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"waiting","fps":18.8,"median":50,"p95":100,"worst":116.7,"over50":15,"long":[[2045,117]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":27.9,"median":33.3,"p95":66.7,"worst":83.3,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":27.5,"median":33.3,"p95":66.7,"worst":83.3,"over50":8,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":25.1,"median":33.3,"p95":83.3,"worst":100,"over50":5,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":21.8,"median":50,"p95":66.7,"worst":100,"over50":9,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"waiting","fps":18.4,"median":50,"p95":116.7,"worst":116.7,"over50":17,"long":[[176,117],[693,117],[2210,117]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":25.9,"median":33.3,"p95":100,"worst":100,"over50":4,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":30.3,"median":33.3,"p95":50,"worst":66.7,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":26.9,"median":33.3,"p95":66.7,"worst":100,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":24.5,"median":33.3,"p95":83.3,"worst":116.7,"over50":7,"long":[[1980,117]],"busy":[],"shaders":"0 in 0","x":0}
+{run:new}
+{"name":"opening archery","fps":14.6,"median":33.3,"p95":233.3,"worst":816.6,"over50":25,"long":[[265,117],[548,283],[1648,817],[1815,167],[2115,283],[2798,233],[3198,117],[3415,150],[3815,117],[3965,150],[4115,150],[4232,117],[4382,133]],"busy":[[347,182],[627,243],[1658,836],[1842,183],[2211,369],[2566,114],[2898,332],[3639,109],[3972,162],[4246,274]],"shaders":"106 in 1213","x":0}
+{"name":"waiting","fps":41.3,"median":16.7,"p95":33.3,"worst":50,"over50":0,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":32.4,"median":33.3,"p95":66.7,"worst":66.7,"over50":4,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":34.5,"median":33.3,"p95":50,"worst":66.7,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":29,"median":33.3,"p95":50,"worst":133.3,"over50":2,"long":[[1678,133]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":22.7,"median":33.3,"p95":50.5,"worst":116.7,"over50":3,"long":[[1084,117]],"busy":[[1084,112],[2508,645]],"shaders":"4 in 93","x":0}
+{"name":"waiting","fps":39.1,"median":33.3,"p95":33.3,"worst":50,"over50":0,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":31.3,"median":33.3,"p95":83.3,"worst":100,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":31.5,"median":33.3,"p95":66.7,"worst":66.7,"over50":4,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":28.7,"median":33.3,"p95":66.7,"worst":83.3,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":31.3,"median":33.3,"p95":50,"worst":66.7,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"waiting","fps":38.4,"median":16.7,"p95":50,"worst":50,"over50":0,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":28.7,"median":33.3,"p95":66.7,"worst":66.7,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":30.7,"median":33.3,"p95":50,"worst":66.7,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":26.8,"median":33.3,"p95":83.3,"worst":116.7,"over50":7,"long":[[1062,117],[1328,117]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":30,"median":33.3,"p95":50,"worst":83.3,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"waiting","fps":37.9,"median":33.3,"p95":50,"worst":50,"over50":0,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":29.5,"median":33.3,"p95":50,"worst":100,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":30.4,"median":33.3,"p95":50,"worst":66.7,"over50":4,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":29.8,"median":33.3,"p95":50,"worst":66.7,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":31.8,"median":33.3,"p95":50,"worst":66.7,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{run:old}
+{"name":"opening archery","fps":14.4,"median":33.3,"p95":216.7,"worst":850,"over50":22,"long":[[274,117],[624,333],[841,217],[1107,267],[1957,850],[2190,133],[2340,133],[2707,133],[3274,133],[3857,217],[3990,133],[4407,117]],"busy":[[163,93],[296,133],[1111,492],[1960,849],[2203,244],[2510,110],[2812,231],[3301,161],[3464,122],[3995,345],[4097,102]],"shaders":"112 in 1374","x":0}
+{"name":"waiting","fps":35.1,"median":33.3,"p95":50,"worst":66.7,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":32.1,"median":33.3,"p95":50,"worst":133.3,"over50":1,"long":[[752,133]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":33.5,"median":33.3,"p95":50,"worst":66.7,"over50":2,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":27.4,"median":33.3,"p95":83.3,"worst":133.3,"over50":4,"long":[[1240,133]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":20.3,"median":33.3,"p95":66.7,"worst":100,"over50":3,"long":[],"busy":[[2616,712]],"shaders":"4 in 46","x":0}
+{"name":"waiting","fps":27.6,"median":33.3,"p95":66.7,"worst":66.7,"over50":9,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":28.9,"median":33.3,"p95":66.7,"worst":83.3,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":31.2,"median":33.3,"p95":66.7,"worst":83.3,"over50":4,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":28.7,"median":33.3,"p95":83.3,"worst":100,"over50":4,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":23.9,"median":33.3,"p95":83.3,"worst":100,"over50":10,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"waiting","fps":19.2,"median":50,"p95":100,"worst":116.7,"over50":16,"long":[[401,117],[717,117]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":26,"median":33.3,"p95":66.7,"worst":66.7,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":29,"median":33.3,"p95":50,"worst":100,"over50":1,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":26.8,"median":33.3,"p95":83.3,"worst":116.7,"over50":5,"long":[[283,117],[883,117]],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":23.6,"median":33.3,"p95":83.3,"worst":100,"over50":8,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"waiting","fps":19.1,"median":50,"p95":100,"worst":100,"over50":12,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"drawing","fps":27,"median":33.3,"p95":66.7,"worst":66.7,"over50":4,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"aiming","fps":30.7,"median":33.3,"p95":50,"worst":66.7,"over50":3,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"flying","fps":27.6,"median":33.3,"p95":66.7,"worst":83.3,"over50":5,"long":[],"busy":[],"shaders":"0 in 0","x":0}
+{"name":"landed","fps":24.5,"median":33.3,"p95":66.7,"worst":116.7,"over50":4,"long":[[1782,117]],"busy":[],"shaders":"0 in 0","x":0}
