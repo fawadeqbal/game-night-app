@@ -10,6 +10,7 @@ import 'package:gn_design_system/src/tokens/breakpoints.dart';
 import 'package:gn_design_system/src/tokens/motion.dart';
 import 'package:gn_design_system/src/tokens/shadows.dart';
 import 'package:gn_design_system/src/tokens/typography.dart';
+import 'package:gn_design_system/src/widgets/kept_paint.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Where a player is in the game.
@@ -318,7 +319,14 @@ class PlayerSeat extends StatelessWidget {
         // CSS's inset ring, so it is painted over and takes no room.
         child: CustomPaint(
           painter: active
-              ? OutsideShadows(radius: 16, shadows: glowOf(info))
+              // Safari would work out its outline again for every picture of
+              // a game that moves all the time.
+              ? KeptPaint.painterOf(
+                  context,
+                  id: (PlayerSeat, info.light, info.turn?.rim),
+                  painter: OutsideShadows(radius: 16, shadows: glowOf(info)),
+                  reach: 30,
+                )
               : null,
           child: AnimatedContainer(
             duration: Motion.of(context).glow,

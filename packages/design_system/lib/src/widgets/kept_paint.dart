@@ -21,6 +21,22 @@ class KeptPaint extends StatelessWidget {
     super.key,
   });
 
+  /// Only its painter, for a widget that has a [CustomPaint] already. Where
+  /// shadows cost nothing it is [painter] itself.
+  static CustomPainter painterOf(
+    BuildContext context, {
+    required Object id,
+    required CustomPainter painter,
+    required double reach,
+  }) => KeptPictures.instance.isSlow
+      ? _KeptPainter(
+          id,
+          painter,
+          reach: reach,
+          sharpness: MediaQuery.devicePixelRatioOf(context),
+        )
+      : painter;
+
   /// Everything the picture depends on, such as a record of a kind and its
   /// colours. Two with the same id and size are the same picture.
   final Object id;
