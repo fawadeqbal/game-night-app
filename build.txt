@@ -1,0 +1,6 @@
+  compiling builders/aot
+  28s compiling builders/aot
+  0s freezed on 74 inputs; lib/gn_domain.dart
+  1s freezed on 74 inputs: 1 no-op; spent 1s sdk; lib/src/account/account.dart
+  2s freezed on 74 inputs: 21 output, 53 no-op; spent 1s sdk
+  Built with build_runner/aot in 31s; wrote 21 outputs.
