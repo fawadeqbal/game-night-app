@@ -59,8 +59,8 @@ final class ArcheryRehearsal {
       fromPull: 1,
     );
     return [
-      for (final near in const [0.0, .5, .9])
-        (_) => stand.aiming(x: 0, y: 0, pull: 0, time: 0, near: near),
+      for (final up in const [0.0, .5])
+        (_) => stand.aiming(x: 0, y: 0, pull: 0, time: 0, up: up),
       // Every picture of the bow, as each is new to the screen too.
       for (var n = 0; n <= _pulls; n++)
         (_) => stand.aiming(

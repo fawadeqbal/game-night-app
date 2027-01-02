@@ -117,23 +117,18 @@ final class ArcheryShow {
     );
   }
 
-  /// [near] is how far the eye has come to the target before the arrow goes.
-  ArcheryScene at(
-    double seconds,
-    Size size, {
-    required double time,
-    required double near,
-  }) {
+  ArcheryScene at(double seconds, Size size, {required double time}) {
     final film = this.film;
     if (film == null) {
-      return stand.aiming(x: 0, y: 0, pull: 0, time: time, near: near);
+      return stand.aiming(x: 0, y: 0, up: 0, pull: 0, time: time);
     }
     if (seconds >= lead) {
       return film.at(seconds - lead, size, time: time);
     }
-    // As a person does it: onto the middle while the string comes back.
+    // As a person does it: the bow comes up, the string goes back, and the
+    // sight comes onto the middle.
     final t = seconds / lead;
-    final pull = ((t - .35) / .4).clamp(0.0, 1.0);
+    final pull = ((t - .2) / .42).clamp(0.0, 1.0);
     final rest = ArcheryAim.restOf(event.air, event.target);
     final found = const Interval(
       .1,
@@ -143,9 +138,9 @@ final class ArcheryShow {
     return stand.aiming(
       x: rest.x + (film.fromX - rest.x) * found,
       y: rest.y + (film.fromY - rest.y) * found,
+      up: (t / .25).clamp(0, 1),
       pull: pull * film.fromPull,
       time: time,
-      near: near,
     );
   }
 }
