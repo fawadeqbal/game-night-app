@@ -1,0 +1,19 @@
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (dark)
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (large)
+  ... and 2 more
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (dark)
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (large)
+  ... and 2 more
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (dark)
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (large)
+  ... and 2 more
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (dark)
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (large)
+  ... and 2 more
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (dark)
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (large)
+  ... and 2 more
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (dark)
+  /home/runner/work/game-night-app/game-night-app/apps/game/test/features/play/archery_test.dart: on every phone your first arrow (large)
+  ... and 2 more
+exit 0
