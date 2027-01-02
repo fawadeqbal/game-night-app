@@ -27,62 +27,87 @@ final class ArcheryStand {
   final double wind;
   final List<StuckArrow> stuck;
 
-  /// The view while aiming. The face takes half of a phone's width and a bit.
-  double get closeView =>
-      2 * math.atan(target.radius / (target.distance * .256));
+  /// The view from the line before anyone draws, and at full draw. They are the
+  /// same for every target, so one that is further away looks it: the face is
+  /// as small as it is from there.
+  static const openView = .66;
+  static const holdView = .144;
 
-  /// Before that.
-  double get openView => (closeView * 4.2).clamp(.40, .84);
+  /// Millionths of the distance that a hand moves the sight by, for a screen
+  /// that is half as high. A small face asks for a finer hand, though for less
+  /// so than it looks, or no finger could do it.
+  double get handReach {
+    final seen = target.radius / target.distance;
+    final finer = math.sqrt(math.max(1, _easy / seen));
+    return seen / _faceForHands * finer * 1000000;
+  }
 
-  /// So much larger everything gets while the string is drawn.
-  static const closer = .1;
+  /// The face this large, as at 15 metres, or larger is as easy as it gets.
+  static const _easy = .02;
+  static const _faceForHands = .128;
 
   /// How much the bow hides while aiming, 0 to 1.
   static const seenThrough = .55;
 
-  /// The range as the archer aims ([x], [y]) from the middle in millionths of
-  /// the distance, the sway in it, with the string drawn [pull] 0 to 1. The
-  /// eye stays on the target and the bow moves over it. [near] is how far the
-  /// eye has come from the whole range to the target.
+  /// How far the eye has gone from [openView] to [holdView], with the bow [up]
+  /// and the string drawn [pull].
+  static double closeAt(double up, double pull) =>
+      _ease(up) * (.25 + .75 * _ease(pull));
+
+  /// The range as its archer sees it, aiming ([x], [y]) from the middle in
+  /// millionths of the distance, the sway in it.
+  ///
+  /// At rest the bow hangs low and the eye sees the whole range. [up] brings
+  /// the bow before it, and with the string drawn [pull] the eye goes to the
+  /// target. All of these go from 0 to 1. [ready] is how far the archer has
+  /// come to the line, and [walked] how far the target has gone back from where
+  /// it was in the last round, [from] metres away.
   ArcheryScene aiming({
     required double x,
     required double y,
     required double pull,
     required double time,
-    double near = 1,
+    double up = 1,
+    double ready = 1,
     double tired = 0,
+    double walked = 1,
+    int? from,
   }) {
-    final close = _ease(near);
-    final drawn = _ease(pull);
+    final raised = _ease(up);
+    final close = closeAt(up, pull);
+    final low = 1 - raised;
+    final far = target.distance.toDouble();
+    final away = from == null ? far : _mix(from.toDouble(), far, _ease(walked));
     return ArcheryScene(
-      distance: target.distance.toDouble(),
+      distance: away,
       wind: wind,
       time: time,
       at: const (0, 0, ArcheryTarget.eye),
       turn: 0,
-      tilt: _down,
-      view: _mixView(openView, closeView, close),
-      isStill: near >= 1,
-      zoom: 1 + closer * drawn,
+      tilt: _downTo(away),
+      view: _mixView(openView, holdView, close),
+      isStill: (close == 0 || close == 1) && away == far,
       stuck: stuck,
-      aim: Offset(x, y) * close,
+      aim: Offset(x, y) * raised,
       bow: BowPose(
         pull: pull,
-        size: _mix(.94, 1.04, close),
+        size: _mix(.9, 1.04, raised),
         slip: Offset(
-          _mix(.02, 0, close) + math.sin(time * 1.1) * .0008,
-          _mix(.07, 0, close) + math.sin(time * 1.7) * .0012,
+          -.03 * low + math.sin(time * 1.1) * (.0008 + .0016 * low),
+          .25 * low +
+              .5 * (1 - _ease(ready)) +
+              math.sin(time * 1.7) * (.0012 + .0026 * low),
         ),
-        lean: _mix(.10, 0, close),
-        seen: _mix(1, seenThrough, close),
+        lean: .37 * low,
+        seen: _mix(1, seenThrough, raised),
       ),
-      isAiming: near >= 1,
+      lit: _ease(up, .6, 1),
       tired: tired,
     );
   }
 
-  double get _down =>
-      math.atan((ArcheryTarget.middle - ArcheryTarget.eye) / target.distance);
+  static double _downTo(double away) =>
+      math.atan((ArcheryTarget.middle - ArcheryTarget.eye) / away);
 }
 
 /// An arrow from the string to the target, with the eye behind it.
@@ -194,7 +219,7 @@ final class ArcheryFilm {
     );
 
     // It looks where the archer looked, then past the arrow at the target.
-    final startTilt = stand._down;
+    final startTilt = ArcheryStand._downTo(far);
     final goal = (
       inside ? _mix(head.$1 * .6, hitX * .3, close) : head.$1 * .5,
       far,
@@ -209,7 +234,7 @@ final class ArcheryFilm {
         ? math.exp(-since * 9) * math.sin(since * 70)
         : 0.0;
     final pull = fromPull.clamp(0.0, 1.0);
-    final startView = stand.closeView;
+    final startView = ArcheryStand.holdView;
     final wobble = math.exp(-now * 7) * .022;
     final done = since > 0 ? stuckAt(since) : null;
     return ArcheryScene(
@@ -222,9 +247,7 @@ final class ArcheryFilm {
       view: _mixView(startView, endView, _ease(u, .03, .5)),
       // The blow goes through the eye, and then it comes a little closer.
       roll: knock * .004,
-      zoom: since > 0
-          ? 1 + .11 * _ease(since, 0, look) + knock * .006
-          : _mix(1 + ArcheryStand.closer * _ease(pull), 1, _ease(u, .03, .4)),
+      zoom: since > 0 ? 1 + .11 * _ease(since, 0, look) + knock * .006 : 1,
       isStill: since > 0,
       // What is behind the target goes out of focus as it fills the view.
       soft: _ease(u, .8, 1),

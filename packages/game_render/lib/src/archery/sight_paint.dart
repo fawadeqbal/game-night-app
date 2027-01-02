@@ -75,6 +75,9 @@ abstract final class SightPaint {
     Offset middle,
     ArcheryScene scene,
   ) {
+    final lit = scene.lit;
+    Color seen(Color one, [double much = 1]) =>
+        one.withValues(alpha: one.a * much * lit);
     final point = math.max(2.2, size.shortestSide * .0062);
     final pull = scene.bow?.pull ?? 0;
     final ring = Rect.fromCircle(
@@ -94,24 +97,26 @@ abstract final class SightPaint {
         2 * math.pi * much,
         false,
         line
-          ..color = pull < 1
-              ? ArcheryColors.ringEdge
-              : Color.lerp(
-                  ArcheryColors.ready,
-                  ArcheryColors.point,
-                  scene.tired,
-                )!,
+          ..color = seen(
+            pull < 1
+                ? ArcheryColors.ringEdge
+                : Color.lerp(
+                    ArcheryColors.ready,
+                    ArcheryColors.point,
+                    scene.tired,
+                  )!,
+          ),
       )
       ..drawCircle(
         middle,
         point * 2.6,
         Paint()
           ..shader = Gradient.radial(middle, point * 2.6, [
-            ArcheryColors.point.withValues(alpha: .45),
-            ArcheryColors.point.withValues(alpha: 0),
+            seen(ArcheryColors.point, .45),
+            seen(ArcheryColors.point, 0),
           ]),
       )
-      ..drawCircle(middle, point, Paint()..color = ArcheryColors.point);
+      ..drawCircle(middle, point, Paint()..color = seen(ArcheryColors.point));
   }
 
   /// The ring of the sight, half as wide as it is, for a thing one away.

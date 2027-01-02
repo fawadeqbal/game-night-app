@@ -148,7 +148,7 @@ class _ArcheryBoardAreaState extends ConsumerState<ArcheryBoardArea>
     _showFrom = _now;
     _shows++;
     _hasLanded = false;
-    _eye.forgetTheirs();
+    _eye.lower();
     _news = null;
     _nudge = null;
     if (show.lead == 0) ref.read(cueProvider)(Cue.bow);
@@ -192,17 +192,16 @@ class _ArcheryBoardAreaState extends ConsumerState<ArcheryBoardArea>
     _now = elapsed.inMicroseconds / Duration.microsecondsPerSecond;
     final show = _show;
     final state = _state;
-    final near = _eye.nearFor(
-      archeryTurnOf(_table, state),
-      _now,
-      isOver: show == null,
-    );
+    if (show == null) _eye.begin(archeryTurnOf(_table, state), state, _now);
     final isBusy =
-        show != null || near < 1 || _hand.isDrawing || _eye.isFollowing;
+        show != null ||
+        _hand.isDrawing ||
+        _eye.isFollowing ||
+        _eye.isMoving(_now);
     if (!isBusy && _now - _drawnAt < _calm) return;
     _drawnAt = _now;
     if (!_isPlaced) _findMiddle();
-    if (show != null) return _film(show, before, near);
+    if (show != null) return _film(show, before);
     if (_canPlay) {
       if (_hand.advance(_table, state, _now)) {
         ref.read(cueProvider)(Cue.fullDraw);
@@ -212,10 +211,10 @@ class _ArcheryBoardAreaState extends ConsumerState<ArcheryBoardArea>
         setState(() => _nudge = _Nudge.tired);
       }
     }
-    _stage.scene.value = _eye.look(_table, _hand, _now, near, isMine: _canPlay);
+    _stage.scene.value = _eye.look(_table, _hand, _now, isMine: _canPlay);
   }
 
-  void _film(ArcheryShow show, double before, double near) {
+  void _film(ArcheryShow show, double before) {
     final at = _now - _showFrom;
     final was = before - _showFrom;
     final cue = ref.read(cueProvider);
@@ -228,7 +227,7 @@ class _ArcheryBoardAreaState extends ConsumerState<ArcheryBoardArea>
       setState(() => _hasLanded = true);
       if (points == 10) cue(Cue.great);
     }
-    _stage.scene.value = show.at(at, _stage.size, time: _now, near: near);
+    _stage.scene.value = show.at(at, _stage.size, time: _now);
   }
 
   /// Tells the range where on the screen the ring is.
