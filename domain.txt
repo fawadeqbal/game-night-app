@@ -1,0 +1,73 @@
+
+::group::✅ Passing tests
+✅ test/match_end_test.dart: a knockout goes on, ends or is played again
+✅ test/match_end_test.dart: in a league everyone plays on, and a tie is a result
+✅ test/match_end_test.dart: someone who watched sees it as the winner does
+✅ test/bracket_test.dart: the plan of a knockout
+✅ test/bracket_test.dart: the plan when everyone plays everyone
+✅ test/bracket_test.dart: a knockout is in the round with a match to decide
+✅ test/bracket_test.dart: a knockout knows who comes through to a match
+✅ test/bracket_test.dart: a knockout tells each player what is next
+✅ test/bracket_test.dart: a knockout can be watched by the others
+✅ test/bracket_test.dart: a knockout ranks by how far they got
+✅ test/bracket_test.dart: everyone plays everyone counts points, then the difference
+✅ test/bracket_test.dart: everyone plays everyone a player who is done waits for the others
+✅ test/bracket_test.dart: a club match adds up for the clubs
+✅ test/history/fairness_test.dart: a few dice prove nothing
+✅ test/history/fairness_test.dart: near even is fair, and a loaded die is not
+✅ test/history/fairness_test.dart: shares add up to one
+✅ test/game_kind_test.dart: every game round-trips through its backend id
+✅ test/game_kind_test.dart: an unknown id is null, not a crash
+✅ test/game_kind_test.dart: with coins a card table is by invitation
+✅ test/game_kind_test.dart: Call Break counts in tenths
+✅ test/coin_tables_test.dart: a table wears the look it has reached
+✅ test/coin_tables_test.dart: the tiers run from the first look to the last
+✅ test/coin_tables_test.dart: the team's own looks take over
+✅ test/coin_tables_test.dart: a game is on until the team says otherwise
+✅ test/coin_tables_test.dart: a small Kat board has no taking or flying
+✅ test/coin_tables_test.dart: every start is one of the choices
+✅ test/season_test.dart: a season ends at midnight in Pakistan
+✅ test/season_test.dart: earlier seasons go back over the new year
+✅ test/season_test.dart: only a month is a season
+✅ test/season_test.dart: a tier fills up until the next one
+✅ test/account_test.dart: the step a player is on
+✅ test/account_test.dart: the name to show
+✅ test/account_test.dart: names
+✅ test/account_test.dart: emails and codes
+✅ test/leaderboard_order_test.dart: equal wins share a place, and the next one is left out
+✅ test/leaderboard_order_test.dart: by win rate
+✅ test/leaderboard_order_test.dart: a game with cards is ranked by wins alone
+✅ test/leaderboard_order_test.dart: nobody
+✅ test/leaderboard_order_test.dart: a period starts at the same moment all day
+✅ test/badge_test.dart: a badge is theirs once the count gets to its goal
+✅ test/badge_test.dart: which games made a number
+✅ test/lobby_test.dart: how each game starts, by players
+✅ test/lobby_test.dart: bots come only to a free room of the host that has space
+✅ test/lobby_test.dart: the pot counts a second player while the host is alone
+✅ test/lobby_test.dart: moving to a free place, and swapping
+✅ test/lobby_test.dart: old rooms with gaps in their seats go by order
+✅ test/after_game_test.dart: GameRewards are what changed during the game
+✅ test/after_game_test.dart: GameRewards of a new level fill its bar from the start
+✅ test/after_game_test.dart: GameRewards are never negative
+✅ test/after_game_test.dart: Rematch needs someone else
+✅ test/after_game_test.dart: Rematch says who asked and who is still thinking
+✅ test/after_game_test.dart: Rematch waits once this player is in, whoever asked first
+✅ test/after_game_test.dart: Rematch never waits for a bot
+✅ test/after_game_test.dart: A finished room closes later for friends than after a quick match
+✅ test/after_game_test.dart: A finished room closes only once it is finished
+✅ test/progress_test.dart: tomorrow the next day can be claimed and the challenges are new
+✅ test/progress_test.dart: after the seventh day comes the first
+✅ test/progress_test.dart: a missed day ends the streak, unless a freeze covers it
+✅ test/progress_test.dart: days missed before today count too
+✅ test/progress_test.dart: a day ends at midnight in Pakistan
+✅ test/room_json_test.dart: a room comes back as it was
+✅ test/room_json_test.dart: a message comes back as it was
+✅ test/room_json_test.dart: signals come back as they were, unknown ones are left out
+✅ test/game_rules_test.dart: every game keeps its rules through the stored form
+✅ test/game_rules_test.dart: missing and unknown values take the defaults
+✅ test/game_rules_test.dart: only 4-player Carrom and Ludo for teams have teams
+✅ test/game_rules_test.dart: without a server there is no timer and nothing to buy
+::endgroup::
+
+🎉 67 tests passed.
+exit 0

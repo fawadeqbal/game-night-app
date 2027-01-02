@@ -1,0 +1,16 @@
+
+::group::✅ Passing tests
+✅ test/voice_call_test.dart: three phones all hear each other, and one hangs up
+✅ test/voice_call_test.dart: muting shows on the others, and turns the microphone off
+✅ test/voice_call_test.dart: a player muted here is never played, whatever the speaker does
+✅ test/voice_call_test.dart: someone who vanished is let go after a while
+✅ test/voice_call_test.dart: a connection that hangs is restarted, built again, and gets a relay
+✅ test/voice_call_test.dart: the same player elsewhere ends it here
+✅ test/voice_call_test.dart: the ninth finds it full
+✅ test/voice_call_test.dart: without a microphone one listens, and can try again
+✅ test/voice_call_test.dart: shows who is talking, and not someone who is muted
+✅ test/voice_call_test.dart: nonsense is left out
+::endgroup::
+
+🎉 10 tests passed.
+exit 0
