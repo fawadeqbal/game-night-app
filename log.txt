@@ -1,0 +1,27 @@
+200 application/wasm http://localhost:8123/engine/95122026668d/skwasm.wasm
+200 application/wasm http://localhost:8123/v/22c0a7bfd120/main.dart.wasm
+200 text/javascript http://localhost:8123/v/22c0a7bfd120/main.dart.mjs
+200 text/javascript http://localhost:8123/engine/95122026668d/skwasm.js
+200 text/javascript http://localhost:8123/db/drift_worker-2.36.0.js
+200 application/wasm http://localhost:8123/db/sqlite3-3.9.3.wasm
+200 application/wasm http://localhost:8123/v/22c0a7bfd120/main.dart.wasm
+200 text/javascript http://localhost:8123/db/drift_worker-2.36.0.js
+200 application/wasm http://localhost:8123/db/sqlite3-3.9.3.wasm
+200 text/javascript http://localhost:8123/db/drift_worker-2.36.0.js
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+200 text/javascript http://localhost:8123/engine/95122026668d/skwasm.js
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+frames a second 12.666666666666666
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+frames a second 9.333333333333334
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+frames a second 8
+console Failed to load resource: net::ERR_CONNECTION_REFUSED
+exit 0
