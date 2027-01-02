@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:gn_design_system/src/color/game_colors.dart';
 import 'package:gn_design_system/src/color/glow.dart';
+import 'package:gn_design_system/src/game/archery_art.dart';
 import 'package:gn_design_system/src/game/art_canvas.dart';
 import 'package:gn_design_system/src/game/card_art.dart';
 import 'package:gn_design_system/src/game/card_paint.dart';
@@ -19,7 +20,8 @@ enum GameLook {
   ticTacToe(Color(0xFFB98AF0), Color(0xFF43206F), isFlat: true),
   rung(Color(0xFF45BBA8), Color(0xFF0F4A48)),
   callBreak(Color(0xFFEE6F9F), Color(0xFF6B1743)),
-  bluff(Color(0xFFB9CC52), Color(0xFF485512));
+  bluff(Color(0xFFB9CC52), Color(0xFF485512)),
+  archery(Color(0xFF5FB6E8), Color(0xFF12435F), isFlat: true);
 
   const GameLook(this.light, this.dark, {this.isFlat = false});
 
@@ -156,6 +158,8 @@ class _ArtPainter extends CustomPainter {
         paintCallBreakArt(canvas, ground: _ground);
       case GameLook.bluff:
         paintBluffArt(canvas, ground: _ground);
+      case GameLook.archery:
+        paintArcheryArt(canvas, ground: _ground);
     }
     canvas.restore();
   }
@@ -186,6 +190,8 @@ class _ArtPainter extends CustomPainter {
             GameLook.ludo ||
             GameLook.ticTacToe:
           box(29, 6, 92, 92, 9);
+        case GameLook.archery:
+          box(30, 5, 90, 90, 45);
         case GameLook.rung || GameLook.callBreak || GameLook.bluff:
           for (final turn in cardTurns(isFour: look == GameLook.callBreak)) {
             canvas.placed(

@@ -76,6 +76,14 @@ void main() {
     expect(bodyOf(sent), {'p_room': 'r1', 'p_cell': 4, 'p_seen': 41});
   });
 
+  test('Archery sends what the archer did, and nothing it came to', () async {
+    const shot = {'x': 120, 'y': -40, 't': 1800, 'pull': 1000};
+    await SupabaseGameMoves(answering({'mv': shot, 'p': 9}))
+        .shootArrow('r1', shot, seen: 41);
+    expect(sent.url.pathSegments.last, 'archery_shoot');
+    expect(bodyOf(sent), {'p_room': 'r1', 'p_shot': shot, 'p_seen': 41});
+  });
+
   test('a game with cards sends what the player does', () async {
     const call = {'t': 'rung', 'r': 'H'};
     await SupabaseGameMoves(answering({'t': 'rung'}))

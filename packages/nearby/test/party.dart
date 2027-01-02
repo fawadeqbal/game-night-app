@@ -15,6 +15,7 @@ final engines = GameEngines(const [
   KatEngine(),
   CarromEngine(),
   TicTacToeEngine(),
+  ArcheryEngine(),
 ]);
 
 final class _Clock implements Clock {
@@ -145,6 +146,11 @@ final class Party {
       GameKind.ticTacToe => moves.markTicTacToe(
         '',
         (choose()! as TicTacToeMove).cell,
+        seen: _seen(snapshot),
+      ),
+      GameKind.archery => moves.shootArrow(
+        '',
+        ArcheryEvent.writeShot((choose()! as ArcheryMove).shot!),
         seen: _seen(snapshot),
       ),
       _ => throw UnsupportedError('Not on nearby phones'),

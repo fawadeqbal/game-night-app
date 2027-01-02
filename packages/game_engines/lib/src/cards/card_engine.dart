@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:gn_domain/gn_domain.dart';
 import 'package:gn_game_engines/src/game_engine.dart';
 
@@ -9,10 +7,7 @@ import 'package:gn_game_engines/src/game_engine.dart';
 /// this phone may know. So the same moves can be followed by someone who
 /// watches, and a replay never needs what nobody saw.
 abstract interface class CardEngine<S extends GameState, M>
-    implements GameEngine<S, M> {
-  /// [state] with the cards given out, for a phone that is the referee.
-  S deal(S state, Random random);
-}
+    implements GameEngine<S, M>, DealtEngine<S> {}
 
 extension FollowedCards on CardEngine<GameState, Object?> {
   /// The table of [before] with [move] on it, as far as this phone can tell.

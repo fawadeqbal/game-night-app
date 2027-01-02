@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:game_night/features/play/archery/archery_game.dart';
 import 'package:game_night/features/play/bluff/bluff_game.dart';
 import 'package:game_night/features/play/call_break/call_break_game.dart';
 import 'package:game_night/features/play/carrom/carrom_game.dart';
@@ -137,6 +138,7 @@ const playGames = <GameKind, PlayGame>{
   GameKind.rung: RungGame(),
   GameKind.callBreak: CallBreakGame(),
   GameKind.bluff: BluffGame(),
+  GameKind.archery: ArcheryGame(),
 };
 
 /// What a player's card says. The [marker] is what they play with, such as

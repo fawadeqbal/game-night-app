@@ -41,8 +41,12 @@ final class RefereePlay {
     final toss = _table.room.rules is CarromRules
         ? _toss ??= _random.nextInt(count)
         : 0;
+    final engine = _table.engine;
+    final start = engine.start(_table.room.rules, count, round: round + toss);
     _table.put(
-      _table.engine.start(_table.room.rules, count, round: round + toss),
+      engine is DealtEngine<GameState>
+          ? (engine as DealtEngine<GameState>).deal(start, _random)
+          : start,
       isOpening: true,
     );
     _table.happen('start');
@@ -107,9 +111,15 @@ final class RefereePlay {
         if ((more['from'] as num?)?.toInt() case final from? when from < last) {
           refuse('The board changed. Try again');
         }
-        move = state is TicTacToeState
-            ? _table.engine.readMove(more)
-            : KatMove.fromMap(more);
+        move = switch (state) {
+          TicTacToeState() => _table.engine.readMove(more),
+          // The air of the next arrow is the referee's.
+          ArcheryState() => ArcheryMove(
+            ArcheryEvent.shotIn(more) ?? refuse("That move isn't allowed"),
+            next: ArcheryEngine.nextAir(state, _random),
+          ),
+          _ => KatMove.fromMap(more),
+        };
     }
     if (!_table.engine.allows(state, move)) refuse("That move isn't allowed");
     if (player.missedTurns > 0) {

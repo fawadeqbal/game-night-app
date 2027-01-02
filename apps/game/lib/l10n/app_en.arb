@@ -8436,5 +8436,186 @@
   "howBlfPassTitle": "Everyone passes",
   "howBlfPass": "The pile is put away unseen, and whoever played last starts the next round.",
   "howBlfWinTitle": "Get rid of your cards",
-  "howBlfWin": "The first with no cards wins, if nobody catches their last ones. The others are placed by how few they have left."
+  "howBlfWin": "The first with no cards wins, if nobody catches their last ones. The others are placed by how few they have left.",
+  "gameArchery": "Archery",
+  "tagArchery": "Draw, aim, let go",
+  "aboutArchery": "Draw the bow, watch the wind and hit the middle. The target moves further back every round.",
+  "ruleRange": "Distance",
+  "arcShort": "Short",
+  "arcLong": "Long",
+  "arcShortNote": "From 10 to 35 metres, at a small target.",
+  "arcLongNote": "From 40 to 90 metres, at a large target. The wind matters much more.",
+  "arcRounds": "{n, plural, one{1 round} other{{n} rounds}}",
+  "@arcRounds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "arcRoundsNote": "Three arrows a round, {n} arrows each. The target moves back after every round.",
+  "@arcRoundsNote": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sumArcShort": "Short distance",
+  "sumArcLong": "Long distance",
+  "arcPull": "Pull down to draw",
+  "arcPullHint": "Aim, then let go",
+  "arcDraw": "Keep pulling",
+  "arcDrawHint": "All the way down",
+  "arcHold": "Aim and let go",
+  "arcHoldHint": "Move your finger to aim",
+  "arcFlies": "Arrow away",
+  "arcFliesHint": "Watch where it lands",
+  "arcShoot": "Shoot",
+  "arcMetres": "{n} m",
+  "@arcMetres": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "arcSpeed": "{n} m/s",
+  "@arcSpeed": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "arcNoWind": "No wind",
+  "arcWindLeft": "Wind to the left, {n} metres a second",
+  "@arcWindLeft": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "arcWindRight": "Wind to the right, {n} metres a second",
+  "@arcWindRight": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "arcTargetAt": "Target at {n} metres",
+  "@arcTargetAt": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "arcRoundOf": "Round {n} of {all}",
+  "@arcRoundOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "arcArrowOf": "Arrow {n} of {all}",
+  "@arcArrowOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "arcMovesBack": "The target moves back",
+  "arcDecider": "Shoot-off",
+  "arcDeciderNote": "Level on points. The closest arrow wins",
+  "arcPoints": "{n, plural, one{1 point} other{{n} points}}",
+  "@arcPoints": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "arcCentre": "Dead centre",
+  "arcMiss": "Miss",
+  "arcMissed": "Missed the target",
+  "arcLate": "Too late, no arrow",
+  "arcOff": "{n} cm from the middle",
+  "@arcOff": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "arcBy": "{name}: {what}",
+  "@arcBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "arcYourPoints": "Your points",
+  "arcArrows": "Every arrow",
+  "arcArrowCount": "Arrows",
+  "arcTens": "Tens",
+  "arcAverage": "Average",
+  "arcStatTens": "{n, plural, one{1 ten} other{{n} tens}}",
+  "@arcStatTens": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "arcWhyDecider": "Level on points, and the closest arrow in the shoot-off.",
+  "arcTarget": "Target",
+  "howArcAimTitle": "Draw, aim, let go",
+  "howArcAim": "Put a finger on the screen and pull down to draw the bow. Move it to put the red point where you want to hit, then lift it. Under full draw the arrow falls short.",
+  "howArcSwayTitle": "Your hands move",
+  "howArcSway": "Once the ring turns green you are at full draw. Wait for a calm moment, but not too long: tired arms shake more, and after 9 seconds the arrow goes by itself.",
+  "howArcWindTitle": "Watch the wind",
+  "howArcWind": "The arrow at the top shows where the wind blows and how hard. It carries your arrow that way, so aim a little to the other side. The further the target, the more.",
+  "howArcPointsTitle": "10 in the middle",
+  "howArcPoints": "The middle gives 10 points and every ring further out one less. An arrow on a line gets the better ring. The most points win.",
+  "howArcRoundTitle": "Three arrows, then further back",
+  "howArcRound": "Everyone shoots one arrow in turn, three times round, with the same wind for each arrow. Then the target moves back. This game has {n} rounds, from {from} to {to} metres.",
+  "@howArcRound": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "howArcLevelTitle": "Level at the end?",
+  "howArcLevel": "Those who are level in first place shoot one more arrow each. The one closest to the middle wins.",
+  "howArcClockTitle": "{n} seconds for each arrow",
+  "@howArcClockTitle": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "howArcClock": "When time runs out, that arrow is lost."
 }

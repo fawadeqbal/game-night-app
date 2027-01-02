@@ -95,6 +95,24 @@ def pocket():
                (.17, .4 * struck([(180, .8, .03), (1200, .3, .01)], .2, noise=.2)))
 
 
+def bow():
+    """The string snaps forward, the limbs hum after it, and the arrow hisses away."""
+    t = seconds(.5)
+    hiss = band(chance.uniform(-1, 1, len(t)), 1500, 6500) * np.exp(-t / .10) * np.minimum(1, t / .012) * .55
+    hum = sum(v * np.sin(2 * np.pi * f * t * (1 - .03 * t)) * np.exp(-t / d)
+              for f, v, d in ((118, .55, .09), (236, .32, .06), (355, .16, .04)))
+    return mix(.5, (0, .9 * struck([(310, .9, .018), (720, .5, .010), (1900, .3, .005)], .12, noise=1.1)),
+               (.004, hum), (.008, hiss))
+
+
+def arrow():
+    """It goes deep into the straw, and the shaft trembles."""
+    t = seconds(.34)
+    tremble = .16 * np.sin(2 * np.pi * 92 * t) * np.exp(-t / .07) * (1 + .5 * np.sin(2 * np.pi * 23 * t))
+    return mix(.34, (0, struck([(95, 1, .035), (210, .7, .020), (640, .3, .008)], .2, noise=.9)),
+               (.002, .5 * band(chance.uniform(-1, 1, len(t)), 250, 2400) * np.exp(-t / .022)), (.01, tremble))
+
+
 def low(pitch):
     """A tired horn, for bad news. Not harsh: it is heard often."""
     t = seconds(.34)
@@ -187,6 +205,10 @@ def main():
     for name, notes in NOTES.items():
         save(f'arcade/{name}', tune(notes, .07, lambda f: blip(f, name == 'loss')), LOUD[name] * .55)
         save(f'chimes/{name}', tune(notes, .14, bell(.25 if name == 'tick' else .9)), LOUD[name] * .9)
+
+    # Last, so that the chance in the others stays as it was.
+    save('classic/bow', bow(), .6)
+    save('classic/arrow', arrow(), .65)
 
 
 if __name__ == '__main__':

@@ -13,6 +13,7 @@ enum TableScene {
   rung('rung'),
   callBreak('call_break'),
   bluff('bluff'),
+  archery('archery'),
   free('free'),
   cafe('cafe', table: 'Garden Café'),
   harbour('harbour', table: 'Harbour Club'),
@@ -40,6 +41,7 @@ enum TableScene {
     GameLook.rung => rung,
     GameLook.callBreak => callBreak,
     GameLook.bluff => bluff,
+    GameLook.archery => archery,
   };
 
   /// The scene of the coin table [name]. One that the server named anew gets

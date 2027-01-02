@@ -13,13 +13,14 @@ const _engines = <GameKind, GameEngine<GameState, Object?>>{
   GameKind.carrom: CarromEngine(),
   GameKind.ludo: LudoEngine(),
   GameKind.ticTacToe: TicTacToeEngine(),
+  GameKind.archery: ArcheryEngine(),
 };
 
 typedef _Json = Map<String, Object?>;
 
 /// Games as the web app's stand-in for the server saved them
-/// (`tools/ref_shots/scenarios/replay.py`). The web has no Ludo and no Tic tac toe,
-/// so those are from the server itself.
+/// (`tools/ref_shots/scenarios/replay.py`). The web has no Ludo, Tic tac toe or
+/// Archery, so those are from the server itself.
 final _games =
     (jsonDecode(File('test/replay/web_games.json').readAsStringSync()) as _Json)
         .map(
@@ -113,7 +114,11 @@ void main() {
     test('${game.id}: from before moves were saved', () {
       final record = _webGame(game, hasMoves: false);
       final replay = _replay(record);
-      if (game case GameKind.carrom || GameKind.ludo || GameKind.ticTacToe) {
+      if (game
+          case GameKind.carrom ||
+              GameKind.ludo ||
+              GameKind.ticTacToe ||
+              GameKind.archery) {
         return expect(replay, isNull);
       }
       final saved = _replay(_webGame(game))!;

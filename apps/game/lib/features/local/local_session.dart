@@ -131,7 +131,7 @@ final class LocalSession extends Notifier<PlayView> {
     final engine = _game.engine;
     final empty = _table.room(round: round, at: _startedAt);
     var start = engine.start(rules, players.length, round: round + _toss);
-    if (engine case final CardEngine<GameState, Object?> dealer) {
+    if (engine case final DealtEngine<GameState> dealer) {
       start = dealer.deal(start, _chance);
     }
     final first = engine.write(start, empty);

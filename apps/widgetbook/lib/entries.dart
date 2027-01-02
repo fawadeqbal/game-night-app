@@ -1,4 +1,5 @@
 import 'package:gn_design_system/gn_design_system.dart';
+import 'package:gn_widgetbook/use_cases/archery.dart';
 import 'package:gn_widgetbook/use_cases/buttons.dart';
 import 'package:gn_widgetbook/use_cases/cards.dart';
 import 'package:gn_widgetbook/use_cases/carrom.dart';
@@ -123,6 +124,8 @@ final List<CatalogEntry> catalogEntries = [
     ticTacToeHintUseCase,
     height: 300,
   ),
+  const CatalogEntry('Game', 'Archery wind', archeryWindUseCase, height: 260),
+  const CatalogEntry('Game', 'Archery signs', archerySignsUseCase, height: 260),
   const CatalogEntry('Game', 'Playing cards', playingCardsUseCase, height: 560),
   const CatalogEntry('Game', 'Card tables', cardTablesUseCase, height: 720),
   const CatalogEntry('Game', 'Choice keys', choiceKeysUseCase, height: 420),

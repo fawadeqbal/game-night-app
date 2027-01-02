@@ -89,6 +89,22 @@ const withTicTacToe = AppConfig(
   },
 );
 
+/// What the server says once Archery is on.
+const withArchery = AppConfig(
+  games: {
+    GameKind.archery: GameSettings(
+      modes: {PlayMode.cpu, PlayMode.room, PlayMode.quick},
+      tables: [50, 100, 250, 500, 1000, 5000, 25000, 100000],
+      freeTable: false,
+      quickRules: GameRules.archery(),
+      rankedRules: GameRules.archery(),
+      tournamentFees: [],
+      freeTournaments: true,
+      winnerPercent: 70,
+    ),
+  },
+);
+
 /// What the server says once the card games are on.
 final withCards = AppConfig(
   games: {

@@ -97,7 +97,8 @@ final class Lobby {
     BluffRules() when players.length < 3 => LobbyStart.cardsNeedThree,
     KatRules() ||
     LudoRules() ||
-    TicTacToeRules() when players.length < 2 => LobbyStart.needsTwo,
+    TicTacToeRules() ||
+    ArcheryRules() when players.length < 2 => LobbyStart.needsTwo,
     _ => players.length < 2 ? LobbyStart.solo : LobbyStart.together,
   };
 

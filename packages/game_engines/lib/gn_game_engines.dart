@@ -2,6 +2,13 @@
 /// [GameOutcome].
 library;
 
+export 'src/archery/archery_brain.dart';
+export 'src/archery/archery_engine.dart';
+export 'src/archery/archery_event.dart';
+export 'src/archery/archery_flight.dart';
+export 'src/archery/archery_range.dart';
+export 'src/archery/archery_state.dart';
+export 'src/archery/archery_sway.dart';
 export 'src/bluff/bluff_engine.dart';
 export 'src/bluff/bluff_event.dart';
 export 'src/bluff/bluff_state.dart';

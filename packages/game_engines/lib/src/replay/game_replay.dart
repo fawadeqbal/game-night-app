@@ -1,4 +1,6 @@
 import 'package:gn_domain/gn_domain.dart';
+import 'package:gn_game_engines/src/archery/archery_engine.dart';
+import 'package:gn_game_engines/src/archery/archery_event.dart';
 import 'package:gn_game_engines/src/carrom/carrom_engine.dart';
 import 'package:gn_game_engines/src/carrom/carrom_event.dart';
 import 'package:gn_game_engines/src/double_six/double_six_engine.dart';
@@ -177,7 +179,13 @@ final class _Player {
         isOld: !CarromEvent.hasLaw(first.data),
       );
     }
-    return engine.read(empty);
+    return engine.read(
+      engine is ArcheryEngine
+          ? empty.copyWith(
+              room: empty.room.copyWith(state: {'f': empty.room.turnSeat}),
+            )
+          : empty,
+    );
   }
 
   /// Only those who still play count for the engine.
@@ -208,6 +216,23 @@ final class _Player {
       return roll.done == expected - 1
           ? dice.write(state.withoutLastOf(entry.seat), turned)
           : turned;
+    }
+    if (engine is ArcheryEngine) {
+      // Every arrow is saved with the wind and the sway it had.
+      final ArcheryEvent(:air, :number, :arrow) = ArcheryEvent.fromMap(
+        entry.data,
+      );
+      return now.copyWith(
+        room: now.room.copyWith(
+          turnSeat: entry.seat,
+          state: {
+            ...now.room.state,
+            ...air.toMap(),
+            'r': arrow.round,
+            'a': number,
+          },
+        ),
+      );
     }
     // In Kat the position says whose turn it is.
     return engine is KatEngine

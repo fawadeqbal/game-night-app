@@ -18,6 +18,9 @@ final class FakeMoves extends Fake implements GameMoves {
   final katMoves = <KatMove>[];
   final strokes = <CarromStroke>[];
 
+  /// The arrows of archery. Null is one that was lost.
+  final arrows = <ArcheryShot?>[];
+
   /// The cells of Tic tac toe.
   final cells = <int>[];
 
@@ -63,6 +66,14 @@ final class FakeMoves extends Fake implements GameMoves {
         const TicTacToeEngine(),
         now,
         TicTacToeMove(cells.removeAt(0)),
+      ),
+      GameKind.archery => _play(
+        const ArcheryEngine(),
+        now,
+        ArcheryMove(
+          arrows.removeAt(0),
+          next: const ArcheryAir(seed: 20270102, wind: ArcheryWind(14, 3)),
+        ),
       ),
       GameKind.snakes => _play(
         const SnakesEngine(),
@@ -117,6 +128,11 @@ final class FakeMoves extends Fake implements GameMoves {
     return _theirTurn(isAuto: isAuto);
   }
 
+  Future<void> theirArrow(ArcheryShot? shot, {bool isAuto = false}) {
+    arrows.add(shot);
+    return _theirTurn(isAuto: isAuto);
+  }
+
   Future<void> theirStroke(CarromStroke stroke) {
     strokes.add(stroke);
     return _theirTurn(isAuto: false);
@@ -160,6 +176,16 @@ final class FakeMoves extends Fake implements GameMoves {
     int? seen,
   }) {
     if (failure == null) cells.add(cell);
+    return rollDoubleSix(roomId, seen: seen);
+  }
+
+  @override
+  Future<Result<Map<String, Object?>>> shootArrow(
+    String roomId,
+    Map<String, Object?> shot, {
+    int? seen,
+  }) {
+    if (failure == null) arrows.add(ArcheryEvent.shotIn({'mv': shot}));
     return rollDoubleSix(roomId, seen: seen);
   }
 

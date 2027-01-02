@@ -13,6 +13,7 @@ extension GameLooks on GameKind {
     GameKind.rung => GameLook.rung,
     GameKind.callBreak => GameLook.callBreak,
     GameKind.bluff => GameLook.bluff,
+    GameKind.archery => GameLook.archery,
   };
 
   /// More than two can put coins in, so the pot may grow past twice the entry.

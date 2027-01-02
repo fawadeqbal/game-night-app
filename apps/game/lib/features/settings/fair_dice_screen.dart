@@ -65,7 +65,9 @@ class _FairDiceScreenState extends ConsumerState<FairDiceScreen> {
               _all: words.allGames,
               // The others have no dice.
               for (final game in GameKind.values)
-                if (game != GameKind.ticTacToe && !game.hasHands)
+                if (game != GameKind.ticTacToe &&
+                    game != GameKind.archery &&
+                    !game.hasHands)
                   game.id: words.gameName(game),
             },
             value: _asked.game?.id ?? _all,

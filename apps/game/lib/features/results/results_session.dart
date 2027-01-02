@@ -184,7 +184,9 @@ final class ResultSession extends Notifier<GameResult?> {
 
   /// A better score doesn't mean a better place there.
   static bool _hasPlaces(GameKind game) =>
-      game == GameKind.snakes || game == GameKind.bluff;
+      game == GameKind.snakes ||
+      game == GameKind.bluff ||
+      game == GameKind.archery;
 
   /// Asked again with the next reading of the room when it doesn't come.
   Future<void> _askRecord(Room room) async {

@@ -171,6 +171,34 @@ void roomContracts() {
     (await ali.rooms.close(room.id)).value;
   });
 
+  test('Archery: the server alone says where an arrow goes', () async {
+    final room = await playing(const GameRules.archery(timer: 0));
+    final snapshot = (await ali.rooms.load(room.code)).value!;
+    final first = atTurn(room, snapshot);
+    final second = identical(first, ali) ? sara : ali;
+    const shot = {'x': 0, 'y': 0, 't': 1500, 'pull': 1000};
+    expect(
+      (await second.moves.shootArrow(room.id, shot)).failure.message,
+      'It is not your turn',
+    );
+    expect(
+      (await first.moves.shootArrow(room.id, {...shot, 't': 99999}))
+          .failure
+          .message,
+      "That shot isn't possible",
+    );
+    // What a changed app adds to it counts for nothing.
+    final told = (await first.moves.shootArrow(room.id, {
+      ...shot,
+      'x': 59000,
+      'p': 10,
+      'i': true,
+    })).value;
+    expect([told['p'], told['i']], [0, false]);
+    (await sara.rooms.forfeit(room.id)).value;
+    (await ali.rooms.close(room.id)).value;
+  });
+
   test('Tic tac toe: a taken square, a draw, rematch with X swapped', () async {
     final room = await playing(const GameRules.ticTacToe(timer: 0));
     final snapshot = (await ali.rooms.load(room.code)).value!;
@@ -351,7 +379,12 @@ void roomContracts() {
     (await ali.rooms.close(id)).value;
   });
 
-  for (final game in [GameKind.kat, GameKind.ludo, GameKind.ticTacToe]) {
+  for (final game in [
+    GameKind.kat,
+    GameKind.ludo,
+    GameKind.ticTacToe,
+    GameKind.archery,
+  ]) {
     test('quick match of ${game.id} brings two players together', () async {
       await Future.wait([ali.give(coins: 500), sara.give(coins: 500)]);
       final stake = (await ali.config.current().load()).value
