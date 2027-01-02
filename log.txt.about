@@ -1,0 +1,20 @@
+::group::❌ (setUpAll) (failed)
+Binding has not yet been initialized.
+The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+package:flutter/src/foundation/binding.dart 338:9      BindingBase.checkInstance.<fn>
+package:flutter/src/foundation/binding.dart 425:6      BindingBase.checkInstance
+package:flutter/src/services/binding.dart 74:54        ServicesBinding.instance
+package:flutter/src/services/asset_bundle.dart 328:54  PlatformAssetBundle.load
+package:flutter/src/services/asset_bundle.dart 92:33   AssetBundle.loadString
+package:flutter/src/services/asset_bundle.dart 193:56  CachingAssetBundle.loadString.<fn>
+dart:_compact_hash                                     _LinkedHashMapMixin.putIfAbsent
+package:flutter/src/services/asset_bundle.dart 193:27  CachingAssetBundle.loadString
+package:gn_testing/src/fonts.dart 33:22                loadFonts
+test/look/archery_look_test.dart 21:11                 main.<fn>
+::endgroup::
+
+::error::0 tests passed, 1 failed.
+exit 1
