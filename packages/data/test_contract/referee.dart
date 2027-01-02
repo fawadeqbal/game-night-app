@@ -47,7 +47,8 @@ void refereeContracts() {
     }
     room = (await host.rooms.load(code)).value!;
     // The server tosses for the first break in carrom, and makes the wind.
-    var state = engine.kind == GameKind.carrom || engine.kind == GameKind.archery
+    var state =
+        engine.kind == GameKind.carrom || engine.kind == GameKind.archery
         ? engine.read(room)
         : engine.start(room.room.rules, count);
     seen = room.newestEvents.first;
