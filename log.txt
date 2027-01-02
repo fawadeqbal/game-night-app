@@ -1,0 +1,30 @@
+heap 17080365
+{"agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","w":390,"h":844,"dpr":1,"coi":true,"imageDecoder":"undefined"}
+{"name":"load long","ms":221}
+{"name":"nothing","fps":59,"build":0.101,"raster":0.195}
+{"name":"far plate","fps":62,"build":0.18,"raster":0.854}
+{"name":"plate and target","fps":59,"build":0.236,"raster":0.916}
+{"name":"behind","fps":62,"build":0.566,"raster":1.79}
+{"name":"still: with arrows","fps":59,"build":0.109,"raster":0.515}
+{"name":"flag","fps":62,"build":0.135,"raster":0.254}
+{"name":"bow seen through","fps":58,"build":0.125,"raster":0.706}
+{"name":"aiming","fps":61,"build":0.216,"raster":0.799}
+{"name":"drawing","fps":58,"build":0.234,"raster":1.52}
+{"name":"flying 0.1","fps":48,"build":0.605,"raster":2.026}
+{"name":"flying 0.3","fps":60,"build":0.63,"raster":1.829}
+{"name":"flying 0.5","fps":58,"build":0.525,"raster":1.459}
+{"name":"flying 0.7","fps":59,"build":0.62,"raster":1.709}
+{"name":"flying 0.85","fps":49,"build":0.82,"raster":2.05}
+{"name":"flying 0.97","fps":48,"build":0.63,"raster":1.565}
+{"name":"landed","fps":56,"build":0.256,"raster":0.825}
+{"name":"wheel","fps":59,"build":0.109,"raster":0.809}
+{"name":"wheel light","fps":57,"build":0.105,"raster":0.635}
+{"name":"controls light false","fps":58,"build":0.134,"raster":1.255}
+{"name":"controls light true","fps":58,"build":0.125,"raster":1.0}
+{"name":"all light false","fps":58,"build":0.27,"raster":1.489}
+{"name":"all light true","fps":59,"build":0.245,"raster":1.351}
+{"name":"draw bar","fps":59,"build":0.091,"raster":0.515}
+{"name":"draw bar not mine","fps":59,"build":0.089,"raster":0.529}
+{"name":"wind pill","fps":61,"build":0.12,"raster":0.391}
+{"name":"hint","fps":58,"build":0.145,"raster":0.38}
+{"mark":"end"}
