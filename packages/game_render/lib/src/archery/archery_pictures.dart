@@ -86,7 +86,8 @@ final class ArcheryPictures {
     final turn = _turn;
     try {
       final (list, near) = await (
-        rootBundle.loadString('$_folder/archery.json'),
+        // Read once a game, so there is nothing to keep it for.
+        rootBundle.loadString('$_folder/archery.json', cache: false),
         rootBundle.load('$_folder/nearness.bin'),
       ).wait;
       final about = jsonDecode(list) as Map<String, Object?>;
