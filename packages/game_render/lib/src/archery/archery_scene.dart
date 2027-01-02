@@ -92,7 +92,6 @@ final class ArcheryScene {
     this.since = 0,
     this.bow,
     this.aim = Offset.zero,
-    this.drift,
     this.isAiming = false,
     this.tired = 0,
     this.zoom = 1,
@@ -131,9 +130,6 @@ final class ArcheryScene {
   /// Where the sight is, to the right and up from straight ahead, in
   /// millionths of the distance.
   final Offset aim;
-
-  /// How far the wind takes the arrow from there, where the sight shows it.
-  final Offset? drift;
 
   /// The point of the sight is lit, with how far the string is drawn.
   final bool isAiming;
@@ -238,7 +234,7 @@ abstract final class ArcheryPaint {
       SightPaint.paintBow(canvas, size, sight, bow, pictures);
     }
     if (scene.isAiming) {
-      SightPaint.paint(canvas, size, sight, scene, camera.scale);
+      SightPaint.paint(canvas, size, sight, scene);
     }
     canvas.restore();
   }

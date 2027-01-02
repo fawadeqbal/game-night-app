@@ -74,7 +74,6 @@ abstract final class SightPaint {
     Size size,
     Offset middle,
     ArcheryScene scene,
-    double scale,
   ) {
     final point = math.max(2.2, size.shortestSide * .0062);
     final pull = scene.bow?.pull ?? 0;
@@ -86,14 +85,6 @@ abstract final class SightPaint {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = math.max(2.4, size.shortestSide * .0075);
-    if (scene.drift case final drift?) {
-      _paintDrift(
-        canvas,
-        middle,
-        Offset(drift.dx, -drift.dy) * (scale / 1000000),
-        point,
-      );
-    }
     // It closes while the string comes, and opens again as the arms tire.
     final much = pull < 1 ? pull : 1 - scene.tired;
     canvas
@@ -121,36 +112,6 @@ abstract final class SightPaint {
           ]),
       )
       ..drawCircle(middle, point, Paint()..color = ArcheryColors.point);
-  }
-
-  /// The way the wind takes the arrow: dots that end where it comes down.
-  static void _paintDrift(Canvas canvas, Offset from, Offset by, double point) {
-    final long = by.distance;
-    final end = from + by;
-    for (var at = point * 3; at < long - point * 3; at += point * 2.6) {
-      canvas.drawCircle(
-        from + by * (at / long),
-        point * .55,
-        Paint()..color = ArcheryColors.drift,
-      );
-    }
-    canvas
-      ..drawCircle(
-        end,
-        point * 2.5,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = point * 1.9
-          ..color = ArcheryColors.driftEdge,
-      )
-      ..drawCircle(
-        end,
-        point * 2.5,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = point * 1.1
-          ..color = ArcheryColors.drift,
-      );
   }
 
   /// The ring of the sight, half as wide as it is, for a thing one away.

@@ -1,5 +1,4 @@
 import 'package:gn_design_system/gn_design_system.dart';
-import 'package:gn_game_render/gn_game_render.dart';
 import 'package:gn_widgetbook/use_cases/on_felt.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,8 +15,8 @@ Widget archeryWindUseCase(BuildContext context) => const OnFelt(
 Widget archerySignsUseCase(BuildContext context) => const OnFelt(
   children: [
     HintPill(
-      title: 'Drag to aim',
-      detail: 'Then pull the bar down',
+      title: 'Pull down to draw',
+      detail: 'Aim, then let go',
       isMine: true,
       picture: TargetFace(),
     ),
@@ -31,24 +30,6 @@ Widget archerySignsUseCase(BuildContext context) => const OnFelt(
         ArrowVanes(3, size: 30),
         SightRing(),
       ],
-    ),
-  ],
-);
-
-/// The bar that draws the bow: at rest, half way, all the way, and when it is
-/// someone else's turn.
-Widget archeryBarUseCase(BuildContext context) => OnFelt(
-  children: [
-    SizedBox(
-      height: 300,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final pull in const [0.0, .5, 1.0])
-            ArcheryDrawBar(pull: pull, onPull: (_) {}),
-          const ArcheryDrawBar(pull: 0),
-        ],
-      ),
     ),
   ],
 );

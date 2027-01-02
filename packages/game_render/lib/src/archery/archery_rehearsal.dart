@@ -69,7 +69,6 @@ final class ArcheryRehearsal {
           pull: n / _pulls,
           time: 0,
           tired: n / _pulls / 2,
-          drift: const Offset(4000, 0),
         ),
       for (final part in const [.02, .1, .2, .35, .5, .65, .78, .86, .93, .98])
         (size) => film.at(film.airTime * part, size, time: part),

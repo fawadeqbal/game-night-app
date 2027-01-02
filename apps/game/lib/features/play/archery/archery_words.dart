@@ -15,14 +15,13 @@ extension ArcheryWords on AppLocalizations {
       ? arcWindRight(speedOf(wind))
       : arcWindLeft(speedOf(wind));
 
-  /// What to do with the sight for the arrow that is up. So little wind doesn't
-  /// move an arrow out of its ring.
-  String taskFor(ArcheryState state) {
-    final across = state.air.wind.across;
-    if (!state.rules.isFar) return arcTaskRing;
-    if (across.abs() < 3) return arcTaskStill;
-    return across > 0 ? arcTaskLeft : arcTaskRight;
-  }
+  /// What to do with the sight: to which side of the middle it has to be, -1
+  /// for left, or 0 for straight at it.
+  String taskFor(int lean) => lean == 0
+      ? arcTaskStill
+      : lean < 0
+      ? arcTaskLeft
+      : arcTaskRight;
 
   /// What an arrow came to, in a line. [name] is null for you.
   String landed(ArcheryArrow arrow, {String? name}) {

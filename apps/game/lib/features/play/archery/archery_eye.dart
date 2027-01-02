@@ -17,10 +17,13 @@ final class ArcheryEye {
   /// Seconds for the eye to come to the target when a turn begins.
   static const _raise = .65;
 
+  /// A wind that moves the arrow by less than this share of a ring is no matter.
+  static const _slight = .6;
+
   RoomSnapshot? _readFrom;
   late ArcheryState _state;
   ArcheryStand? _stand;
-  Offset? _drift;
+  late int _lean;
 
   /// Whose arrow the eye came to the target for, and since when.
   ArcheryTurnKey? _upFor;
@@ -48,23 +51,28 @@ final class ArcheryEye {
     return _state;
   }
 
-  /// The target with the arrows in it, and where the wind takes the next one.
-  /// Only the near targets show that: far out it is the archer's to judge.
+  /// The target with the arrows in it.
   ArcheryStand standOf(ArcheryState state) {
     if (_stand case final stand?) return stand;
-    final landed = state.rules.isFar
-        ? null
-        : ArcheryFlight.of(
-            const ArcheryShot(x: 0, y: 0, held: 0),
-            target: state.target,
-            wind: state.air.wind,
-            seed: state.air.seed,
-          );
-    final much = 100 / state.target.distance;
-    _drift = landed?.x == null
-        ? null
-        : Offset(landed!.x! * much, landed.z! * much);
+    final landed =
+        ArcheryFlight.of(
+          const ArcheryShot(x: 0, y: 0, held: 0),
+          target: state.target,
+          wind: state.air.wind,
+          seed: state.air.seed,
+        ).x ??
+        0;
+    _lean = landed.abs() < state.target.ring * 10000 * _slight
+        ? 0
+        : -landed.sign;
     return _stand = ArcheryShow.standOf(state);
+  }
+
+  /// To which side of the middle to aim, as the wind blows: -1 is left, and 0
+  /// where it hardly moves the arrow.
+  int leanOn(ArcheryState state) {
+    standOf(state);
+    return _lean;
   }
 
   /// How far the eye has come to the target, 0 to 1. It starts again for every
@@ -94,14 +102,7 @@ final class ArcheryEye {
   }) {
     final state = stateOf(table);
     if (isMine) {
-      return _sight(
-        state,
-        hand.on(table, state),
-        hand.heldAt(now),
-        now,
-        near,
-        hasDrift: true,
-      );
+      return _sight(state, hand.on(table, state), hand.heldAt(now), now, near);
     }
     final told = ArcheryAim.read(table.aim.value, seat: state.turn);
     if (told == null || table.isMyTurn) {
@@ -121,9 +122,8 @@ final class ArcheryEye {
     ArcheryAim aim,
     int held,
     double now,
-    double near, {
-    bool hasDrift = false,
-  }) {
+    double near,
+  ) {
     final stand = standOf(state);
     final (swayX, swayY) = aim.pull == 0
         ? (0, 0)
@@ -135,7 +135,6 @@ final class ArcheryEye {
       pull: aim.pull,
       time: now,
       near: near,
-      drift: hasDrift ? _drift : null,
       tired: ((held - ArcherySway.rested) / tires).clamp(0, 1),
     );
   }

@@ -15,8 +15,6 @@ final class ArcheryStage {
   /// What is straight ahead, 0 to 1 from the top of the screen.
   final middle = ValueNotifier<double>(.46);
 
-  /// How far the string is drawn, 0 to 1, for the bar that does it.
-  final pull = ValueNotifier<double>(0);
   Size size = Size.zero;
   bool _isOpen = true;
 
@@ -31,7 +29,6 @@ final class ArcheryStage {
     scene.dispose();
     pictures.dispose();
     middle.dispose();
-    pull.dispose();
   }
 }
 
