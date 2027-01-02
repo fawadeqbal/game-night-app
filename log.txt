@@ -1,0 +1,27 @@
+{"agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1","w":402,"h":678,"dpr":3,"coi":true,"open":3040,"dart":"loader,buildConfig,supportsDart2Wasm"}
+{"mark":"ready"}
+{"name":"opening archery","fps":6.1,"median":35,"p95":1251,"worst":1684,"over50":10,"long":[[219,119],[1470,1251],[1652,182],[2067,345],[2408,103],[4127,1684],[4819,692]],"busy":[[1350,1131],[1652,185],[2067,344],[2408,120],[4128,1684],[4746,618]],"marks":"resume:0@4 fetch:1@128 fetch:1@129 fetch:2@1357 fetch:1@1358 fetch:1@1359 fetch:1@1360 fetch:1@1361 fetch:1@1362 fetch:1@1364 fetch:1@1365 fetch:1@1365 fetch:1@1366 fetch:1@1367 fetch:1@1369 fetch:1@1370 fetch:1@1371 fetch:2@1374 fetch:2@1376 fetch:2@1379 fetch:0@1380 fetch:1@1380 fetch:1@1381 fetch:1@1382 fetch:0@1383 fetch:0@1383 fetch:0@1383 fetch:1@1384 fetch:1@1385 fetch:1@1385 fetch:1@1386 fetch:0@1386 fetch:1@1387 fetch:0@1388 fetch:1@1388 fetch:1@1389 fetch:1@1390 fetch:1@1391 fetch:1@1392 fetch:1@1393","bits":"46,25,122,231"}
+{"mark":"board"}
+{"name":"waiting","fps":36.2,"median":23,"p95":57,"worst":96,"over50":7,"long":[],"busy":[],"marks":"","bits":"0,0,229,3"}
+{"name":"drawing","fps":3.2,"median":65,"p95":433,"worst":433,"over50":2,"long":[[571,433]],"busy":[[552,414],[1260,696]],"marks":"","bits":"0,0,35,70"}
+{"name":"aiming","fps":31.8,"median":29,"p95":64,"worst":89,"over50":5,"long":[],"busy":[[279,96]],"marks":"","bits":"0,0,427,4"}
+{"mark":"aimed"}
+{"name":"flying","fps":0.9,"median":1632,"p95":1632,"worst":1632,"over50":2,"long":[[1716,1632]],"busy":[[84,95],[1578,1494],[2175,464]],"marks":"","bits":"0,0,38,57"}
+{"name":"landed","fps":17.7,"median":18,"p95":234,"worst":1204,"over50":2,"long":[[637,234],[1841,1204]],"busy":[[615,219],[1814,1178]],"marks":"","bits":"0,0,149,2"}
+{"mark":"landed"}
+{"name":"waiting","fps":51.5,"median":17,"p95":32,"worst":110,"over50":2,"long":[[1353,110]],"busy":[],"marks":"","bits":"0,0,369,7"}
+{"name":"drawing","fps":3.8,"median":64,"p95":833,"worst":833,"over50":3,"long":[[1023,833]],"busy":[[977,788],[1565,543]],"marks":"","bits":"0,0,50,60"}
+{"name":"aiming","fps":31.3,"median":28,"p95":42,"worst":190,"over50":2,"long":[[1566,190]],"busy":[[1555,184]],"marks":"","bits":"0,0,478,4"}
+{"name":"flying","fps":0.9,"median":220.6,"p95":220.6,"worst":220.6,"over50":2,"long":[[221,221]],"busy":[[220,228],[2189,1907]],"marks":"","bits":"0,0,21,1"}
+{"name":"landed","fps":57.1,"median":17,"p95":23,"worst":54,"over50":1,"long":[],"busy":[],"marks":"fetch:8@1217","bits":"0,0,462,4"}
+{"name":"waiting","fps":59.9,"median":17,"p95":18,"worst":31,"over50":0,"long":[],"busy":[],"marks":"","bits":"0,0,498,5"}
+{"name":"drawing","fps":24.3,"median":35,"p95":87,"worst":179,"over50":4,"long":[[212,179]],"busy":[[197,164],[298,91]],"marks":"","bits":"0,0,278,225"}
+{"name":"aiming","fps":10.1,"median":36,"p95":59,"worst":80,"over50":7,"long":[],"busy":[[2408,1402]],"marks":"","bits":"0,0,189,8"}
+{"name":"flying","fps":44.8,"median":19,"p95":43,"worst":59,"over50":2,"long":[],"busy":[],"marks":"","bits":"0,0,329,5"}
+{"name":"landed","fps":45.3,"median":18,"p95":48,"worst":95,"over50":4,"long":[],"busy":[[143,94]],"marks":"","bits":"0,0,395,8"}
+{"name":"waiting","fps":58.7,"median":17,"p95":21,"worst":81,"over50":1,"long":[],"busy":[],"marks":"","bits":"0,0,539,7"}
+{"name":"drawing","fps":19.6,"median":36,"p95":96,"worst":140,"over50":7,"long":[[801,140]],"busy":[[797,138],[1123,143]],"marks":"","bits":"0,0,261,75"}
+{"name":"aiming","fps":24.8,"median":36,"p95":54,"worst":152,"over50":6,"long":[[615,152]],"busy":[[609,126]],"marks":"fetch:72@608","bits":"0,0,514,5"}
+{"name":"flying","fps":4.3,"median":48,"p95":242,"worst":242,"over50":4,"long":[[101,101],[343,242]],"busy":[[337,343],[2791,2013]],"marks":"","bits":"0,0,148,6"}
+{"name":"landed","fps":48.1,"median":18,"p95":31,"worst":86,"over50":2,"long":[],"busy":[],"marks":"","bits":"0,0,461,12"}
+{"mark":"end"}
