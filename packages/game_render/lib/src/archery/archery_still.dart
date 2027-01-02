@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:gn_game_render/src/archery/archery_pictures.dart';
 import 'package:gn_game_render/src/archery/archery_scene.dart';
 
@@ -64,7 +65,7 @@ final class ArcheryStill {
       _middle = middle;
     }
     final kept = _kept;
-    if (kept != null && ++_times >= _enough) {
+    if (_canBeFlat && kept != null && ++_times >= _enough) {
       _kept = null;
       _image = _flat(kept, size, sharp);
       kept.dispose();
@@ -80,6 +81,10 @@ final class ArcheryStill {
       canvas.drawPicture(_kept!);
     }
   }
+
+  /// In Safari the app draws on the page's own thread, and there an image takes
+  /// over a second to make. The picture is quicker to draw again.
+  static const _canBeFlat = !kIsWeb || kIsWasm;
 
   /// An eye that only rests for a moment isn't worth an image.
   static const _enough = 4;

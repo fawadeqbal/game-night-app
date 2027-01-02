@@ -69,6 +69,7 @@ class ArcheryControls extends StatelessWidget {
               constraints: const BoxConstraints(maxHeight: _wheel),
               child: CarromFineWheel(
                 label: words.arcFineHigh,
+                isLight: true,
                 onTurn: (by) => onRoll(Offset(0, by * _pixels)),
               ),
             ),
@@ -86,6 +87,7 @@ class ArcheryControls extends StatelessWidget {
                 quarterTurns: 3,
                 child: CarromFineWheel(
                   label: words.arcFineWide,
+                  isLight: true,
                   onTurn: (by) => onRoll(Offset(by * _pixels, 0)),
                 ),
               ),

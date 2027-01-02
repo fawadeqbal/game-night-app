@@ -181,27 +181,27 @@ class _SlotPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final box = Offset.zero & size;
     final shape = RRect.fromRectAndRadius(box, Radius.circular(size.width / 2));
-    canvas
-      ..drawRRect(shape, Paint()..color = ArcheryColors.glass)
-      ..save()
-      ..clipRRect(shape.deflate(3));
-    if (pull > 0) {
-      final isFull = pull >= 1;
-      canvas.drawRect(
-        Rect.fromLTRB(
-          0,
-          0,
-          size.width,
-          size.width + (size.height - size.width) * pull,
-        ),
-        Paint()
-          ..shader = ui.Gradient.linear(
-            box.topCenter,
-            box.bottomCenter,
-            isFull ? ArcheryColors.drawnFull : ArcheryColors.drawn,
-          ),
-      );
-    }
+    canvas.drawRRect(shape, Paint()..color = ArcheryColors.glass);
+    final inner = shape.deflate(3);
+    final isFull = pull >= 1;
+    // There is a hint of it from the start. A browser stands still for a moment
+    // when it first meets a kind of drawing, and that isn't while it is pulled.
+    final much = pull > 0 ? 1.0 : .01;
+    canvas.drawRRect(
+      RRect.fromLTRBR(
+        inner.left,
+        inner.top,
+        inner.right,
+        inner.top + inner.width + (inner.height - inner.width) * pull,
+        inner.tlRadius,
+      ),
+      Paint()
+        ..shader = ui.Gradient.linear(box.topCenter, box.bottomCenter, [
+          for (final color
+              in isFull ? ArcheryColors.drawnFull : ArcheryColors.drawn)
+            color.withValues(alpha: color.a * much),
+        ]),
+    );
     for (var n = 1; n < 6; n++) {
       final y = size.width / 2 + (size.height - size.width) * n / 6;
       canvas.drawLine(
@@ -214,7 +214,6 @@ class _SlotPainter extends CustomPainter {
       );
     }
     canvas
-      ..restore()
       // Where the knob has to go.
       ..drawCircle(
         Offset(size.width / 2, size.height - size.width / 2),

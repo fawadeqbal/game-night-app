@@ -319,21 +319,20 @@ class _ArcheryBoardAreaState extends ConsumerState<ArcheryBoardArea>
                   child: SizedBox.square(key: _ring, dimension: 1),
                 ),
                 Positioned.fill(
-                  child: AnimatedSwitcher(
-                    duration: Motion.of(context).fade,
-                    child: !_canPlay
-                        ? const SizedBox.shrink()
-                        : ArcheryControls(
-                            pull: _stage.pull,
-                            onDrag: _dragged,
-                            onDragEnd: (event) => _hand.lift(event.pointer),
-                            onRoll: _rolled,
-                            onPull: _pull,
-                            onLetGo: _letGo,
-                            onLost: _hand.letDown,
-                            isNew: !_hand.hasPulled,
-                          ),
-                  ),
+                  // They go at once. To fade them is heavy for a phone, and
+                  // just then the arrow leaves.
+                  child: !_canPlay
+                      ? const SizedBox.shrink()
+                      : ArcheryControls(
+                          pull: _stage.pull,
+                          onDrag: _dragged,
+                          onDragEnd: (event) => _hand.lift(event.pointer),
+                          onRoll: _rolled,
+                          onPull: _pull,
+                          onLetGo: _letGo,
+                          onLost: _hand.letDown,
+                          isNew: !_hand.hasPulled,
+                        ),
                 ),
                 Positioned.fill(
                   child: IgnorePointer(

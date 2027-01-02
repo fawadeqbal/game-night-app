@@ -127,7 +127,7 @@ abstract final class SightPaint {
   static void _paintDrift(Canvas canvas, Offset from, Offset by, double point) {
     final long = by.distance;
     final end = from + by;
-    for (var at = point * 3; at < long - point * 2; at += point * 2.6) {
+    for (var at = point * 3; at < long - point * 3; at += point * 2.6) {
       canvas.drawCircle(
         from + by * (at / long),
         point * .55,
@@ -137,18 +137,18 @@ abstract final class SightPaint {
     canvas
       ..drawCircle(
         end,
-        point * 1.9,
+        point * 2.5,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = point * 1.7
+          ..strokeWidth = point * 1.9
           ..color = ArcheryColors.driftEdge,
       )
       ..drawCircle(
         end,
-        point * 1.9,
+        point * 2.5,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = point * .9
+          ..strokeWidth = point * 1.1
           ..color = ArcheryColors.drift,
       );
   }

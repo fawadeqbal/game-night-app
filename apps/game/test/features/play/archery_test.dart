@@ -235,7 +235,7 @@ void main() {
   ) async {
     await open(tester, archeryMatch());
     expect(sceneOn(tester).drift!.dx, greaterThan(0));
-    expect(line(tester), 'Bring the end of the dots to the middle');
+    expect(line(tester), 'Bring the white ring to the middle');
     await leave(tester);
 
     await open(tester, archeryMatch(rules: const ArcheryRules(isFar: true)));

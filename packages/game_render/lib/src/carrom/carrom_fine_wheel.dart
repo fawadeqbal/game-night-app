@@ -8,13 +8,22 @@ import 'package:gn_game_render/src/carrom/carrom_controls.dart';
 /// A wheel that turns the line a little: a tenth of a degree for a pixel, for
 /// the last touch.
 class CarromFineWheel extends StatefulWidget {
-  const CarromFineWheel({required this.label, this.onTurn, super.key});
+  const CarromFineWheel({
+    required this.label,
+    this.onTurn,
+    this.isLight = false,
+    super.key,
+  });
 
   final String label;
 
   /// Turns the line by so many degrees, clockwise. Null when it isn't theirs
   /// to turn: it stays where it is, but dimmed.
   final ValueChanged<double>? onTurn;
+
+  /// For a game that draws the whole screen again all the time: its shade is a
+  /// few lines and not a blur, which looks the same and costs a phone less.
+  final bool isLight;
 
   @override
   State<CarromFineWheel> createState() => _CarromFineWheelState();
@@ -67,6 +76,7 @@ class _CarromFineWheelState extends State<CarromFineWheel> {
               size: const Size(carromControl, double.infinity),
               painter: _WheelPainter(
                 _rolled,
+                isLight: widget.isLight,
                 ring: _finger == null
                     ? null
                     : TurnTint.of(context)?.light ??
@@ -81,9 +91,10 @@ class _CarromFineWheelState extends State<CarromFineWheel> {
 }
 
 class _WheelPainter extends CustomPainter {
-  const _WheelPainter(this.rolled, {this.ring});
+  const _WheelPainter(this.rolled, {required this.isLight, this.ring});
 
   final double rolled;
+  final bool isLight;
   final Color? ring;
 
   /// From one tooth to the next, where it faces the player.
@@ -149,11 +160,24 @@ class _WheelPainter extends CustomPainter {
         Paint()..color = CarromColors.inlay,
       );
     }
+    if (isLight) {
+      const shade = CarromColors.slotShade;
+      for (final wide in const [2.0, 5.0, 9.0]) {
+        canvas.drawRRect(
+          slot,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = wide
+            ..color = shade.withValues(alpha: shade.a * .3),
+        );
+      }
+    }
     canvas.restore();
+    if (isLight) return;
     paintInsetShadow(canvas, slot, Offset.zero, 6, CarromColors.slotShade);
   }
 
   @override
   bool shouldRepaint(_WheelPainter old) =>
-      old.rolled != rolled || old.ring != ring;
+      old.rolled != rolled || old.ring != ring || old.isLight != isLight;
 }

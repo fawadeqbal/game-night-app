@@ -19,8 +19,8 @@ extension ArcheryWords on AppLocalizations {
   /// move an arrow out of its ring.
   String taskFor(ArcheryState state) {
     final across = state.air.wind.across;
+    if (!state.rules.isFar) return arcTaskRing;
     if (across.abs() < 3) return arcTaskStill;
-    if (!state.rules.isFar) return arcTaskDots;
     return across > 0 ? arcTaskLeft : arcTaskRight;
   }
 

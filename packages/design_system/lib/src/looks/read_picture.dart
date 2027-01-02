@@ -1,7 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:gn_design_system/src/looks/picture_codec.dart'
-    if (dart.library.js_interop) 'package:gn_design_system/src/looks/picture_codec_web.dart';
+import 'package:flutter/services.dart';
 
 /// Reads the picture [asset].
 ///
@@ -11,7 +10,11 @@ Future<ui.Image> readPicture(String asset) async {
   const waits = [Duration(seconds: 1), Duration(seconds: 4)];
   for (var attempt = 0; ; attempt++) {
     try {
-      return await decodePicture(asset);
+      final buffer = await rootBundle.loadBuffer(asset);
+      final codec = await ui.instantiateImageCodecFromBuffer(buffer);
+      final image = (await codec.getNextFrame()).image;
+      codec.dispose();
+      return image;
     } on Object {
       if (attempt == waits.length) rethrow;
     }
