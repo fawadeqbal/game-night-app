@@ -1,0 +1,29 @@
+{"agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1","w":402,"h":678,"dpr":3,"coi":true,"imageDecoder":"undefined"}
+{"name":"load long","ms":1013}
+{"name":"nothing","fps":60,"build":0.78,"raster":0.18}
+{"name":"far plate","fps":50,"build":0.82,"raster":0.34}
+{"name":"plate and target","fps":56,"build":0.9,"raster":0.38}
+{"name":"behind","fps":54,"build":1.74,"raster":1.62}
+{"name":"still: with arrows","fps":52,"build":0.42,"raster":1.1}
+{"name":"flag","fps":48,"build":0.6,"raster":1.24}
+{"name":"bow seen through","fps":38,"build":0.72,"raster":0.3}
+{"name":"aiming","fps":39,"build":0.78,"raster":2.12}
+{"name":"drawing","fps":35,"build":1.04,"raster":2.96}
+{"name":"flying 0.1","fps":38,"build":2.24,"raster":2.24}
+{"name":"flying 0.3","fps":43,"build":1.92,"raster":1.8}
+{"name":"flying 0.5","fps":37,"build":1.98,"raster":1.44}
+{"name":"flying 0.7","fps":36,"build":2.16,"raster":1.68}
+{"name":"flying 0.85","fps":44,"build":2.62,"raster":1.84}
+{"name":"flying 0.97","fps":34,"build":2.48,"raster":2.44}
+{"name":"landed","fps":21,"build":1.2,"raster":1.88}
+{"name":"wheel","fps":36,"build":0.52,"raster":0.6}
+{"name":"wheel light","fps":54,"build":0.48,"raster":0.44}
+{"name":"controls light false","fps":55,"build":0.54,"raster":0.84}
+{"name":"controls light true","fps":56,"build":0.46,"raster":0.7}
+{"name":"all light false","fps":62,"build":0.68,"raster":2.54}
+{"name":"all light true","fps":62,"build":0.64,"raster":2.38}
+{"name":"draw bar","fps":63,"build":0.4,"raster":0.36}
+{"name":"draw bar not mine","fps":58,"build":0.5,"raster":0.46}
+{"name":"wind pill","fps":51,"build":1.08,"raster":0.58}
+{"mark":"end"}
+{"name":"hint","fps":42,"build":1.64,"raster":0.48}
